@@ -1,10 +1,12 @@
 """Shared network-profile inputs for builds and evidence; no downloads at runtime."""
 import hashlib
+import importlib.util
 from pathlib import Path
 import shutil
 
-EXTENSION_NAMES=('host_web','host_transfer','host_ssh','host_snmp','host_tls','host_quic','host_backend','host_database')
-LIBRARIES=('curl','ssh','netsnmp','ssl','crypto','z','sqlite3')
+EXTENSION_NAMES=('host_web','host_transfer','host_ssh','host_snmp','host_tls','host_quic','host_backend','host_database',
+                 'host_xml','host_regex','host_unicode')
+LIBRARIES=('curl','ssh','netsnmp','ssl','crypto','z','sqlite3','xml2','pcre2-8','icuuc','icudata')
 
 
 def extension_sources(root):
@@ -16,14 +18,31 @@ def sdk(root):
     return Path(root)/'3rd_party/install'
 
 
+def verify_sdk(root, prefix=None):
+    root=Path(root)
+    # This module is a trusted build/evidence helper. Never import code from
+    # the SDK/source root argument when merely inspecting a subject snapshot.
+    trusted=Path(__file__).resolve().parents[1]/'3rd_party'
+    records={}
+    for name in ('curl_patch','backend_providers'):
+        spec=importlib.util.spec_from_file_location('cmotive_'+name,trusted/(name+'.py'))
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        records[name]=module.verify_sdk(root/'3rd_party',sdk(root) if prefix is None else prefix)
+    return records
+
+
 def compile_flags(root):
+    verify_sdk(root)
     prefix=sdk(root)
     if not (prefix/'include/curl/curl.h').is_file():
         raise RuntimeError('Source-built private network SDK missing: '+str(prefix))
-    return ['-DCMOTIVE_HAVE_NETWORK=1','-I'+str(prefix/'include')]
+    return ['-DCMOTIVE_HAVE_NETWORK=1','-DCMOTIVE_HAVE_XML=1',
+            '-DCMOTIVE_HAVE_REGEX=1','-DCMOTIVE_HAVE_UNICODE=1',
+            '-I'+str(prefix/'include'),'-I'+str(prefix/'include/libxml2')]
 
 
 def link_flags(root, *, relative=False):
+    verify_sdk(root)
     prefix=sdk(root)
     runtime_path='$ORIGIN/../3rd_party/install/lib' if relative else str(prefix/'lib')
     return ['-L'+str(prefix/'lib'),'-Wl,-rpath,'+runtime_path,*('-l'+name for name in LIBRARIES)]
@@ -32,8 +51,8 @@ def link_flags(root, *, relative=False):
 def source_inputs(root):
     root=Path(root);base=root/'3rd_party';paths=[]
     if base.is_dir():
-        paths += [p for p in base.iterdir() if p.is_file() and p.suffix in {'.json','.py','.sh','.txt','.md','.c'}]
-        for directory in ('downloads','licenses','test-downloads'):
+        paths += [p for p in base.iterdir() if p.is_file() and p.suffix in {'.json','.py','.sh','.txt','.md','.c','.patch'}]
+        for directory in ('downloads','licenses','test-downloads','source-verification'):
             paths += [p for p in (base/directory).rglob('*') if p.is_file()]
     return sorted(set(paths))
 
@@ -45,6 +64,7 @@ def sdk_inputs(root):
 
 def sdk_manifest(root):
     root=Path(root)
+    if sdk(root).is_dir():verify_sdk(root)
     return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sdk_inputs(root)}
 
 
@@ -57,6 +77,7 @@ def stage_sdk(root,destination,*,test_tools=False):
     root,destination=Path(root),Path(destination)
     prefix=sdk(root)
     if not prefix.is_dir():raise RuntimeError('Missing private network SDK')
+    verify_sdk(root)
     shutil.copytree(prefix,sdk(destination),symlinks=False,dirs_exist_ok=True)
     for p in source_inputs(root):
         target=destination/p.relative_to(root);target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,target)

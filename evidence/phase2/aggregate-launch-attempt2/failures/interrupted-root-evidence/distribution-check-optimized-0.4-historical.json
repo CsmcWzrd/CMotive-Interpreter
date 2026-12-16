@@ -1,0 +1,279 @@
+{
+  "status": "PASS",
+  "archive": "CMotive-Interpreter-0.4.0-dev-linux-x86_64.zip",
+  "archive_sha256": "0210e13bef3099a460b1700586f617d97f4b1117e22885f682f77081c30ed623",
+  "checks": [
+    "all_release_file_hashes",
+    "every_packaged_exz_verified_by_native_vm",
+    "prebuilt_examples_in_relocated_utf8_space_path",
+    "compile_and_run_without_python_or_external_parrot_on_PATH",
+    "library_execution_warns_and_halts",
+    "invalid_case_marker_preserves_existing_output",
+    "independent_xz_padding_member_hash_validation"
+  ],
+  "binary_sha256": {
+    "CMotive": "ccdf65013f980cca386607edbc00eba7ad55ce4bc3374452a7d153a825341e48",
+    "CMotiveBCC": "33e50e4d69faa096818b242f1240ee0ae57228ccf97696e277e5590794218a24"
+  },
+  "commands": [
+    {
+      "argv": [
+        "<release>/bin/CMotiveBCC",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "CMotiveBCC 0.4.0-dev; Parrot 8.2.0-devel / PBC 13.1 (Artistic License 2.0); EXZ format 2\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<release>/bin/CMotive",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "CMotive 0.4.0-dev; Parrot 8.2.0-devel / PBC 13.1 (Artistic License 2.0); EXZ format 2\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<release>/bin/CMotive",
+        "--verify",
+        "<release>/examples/classes.exz"
+      ],
+      "exit": 0,
+      "stdout": "Verified 1 module, EXZ format 2, executable.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<release>/bin/CMotive",
+        "--verify",
+        "<release>/examples/linked.exz"
+      ],
+      "exit": 0,
+      "stdout": "Verified 2 modules, EXZ format 2, executable.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<release>/bin/CMotive",
+        "--verify",
+        "<release>/examples/math.exz"
+      ],
+      "exit": 0,
+      "stdout": "Verified 1 module, EXZ format 2, library.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<release>/bin/CMotive",
+        "--verify",
+        "<release>/examples/sample-example.exz"
+      ],
+      "exit": 0,
+      "stdout": "Verified 2 modules, EXZ format 2, executable.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<release>/bin/CMotive",
+        "--verify",
+        "<release>/stdlib/CMotiveAndObjective.exz"
+      ],
+      "exit": 0,
+      "stdout": "Verified 1 module, EXZ format 2, library.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<release>/bin/CMotive",
+        "examples/classes.exz"
+      ],
+      "exit": 0,
+      "stdout": "42\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<release>/bin/CMotive",
+        "examples/linked.exz"
+      ],
+      "exit": 0,
+      "stdout": "55\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<release>/bin/CMotive",
+        "examples/sample-example.exz"
+      ],
+      "exit": 0,
+      "stdout": "Sorted values from interpreted CMotiveAndObjective:\n10\n20\n30\nInterpreted SHA-256 check passed.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<release>/bin/CMotiveBCC",
+        "examples/classes.CMOT",
+        "-o",
+        "classes-new.exz"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<release>/bin/CMotive",
+        "classes-new.exz"
+      ],
+      "exit": 0,
+      "stdout": "42\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<release>/bin/CMotiveBCC",
+        "examples/math.HMTV",
+        "--library",
+        "-o",
+        "math-new.exz"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<release>/bin/CMotiveBCC",
+        "examples/linked.CMTV",
+        "--link",
+        "math-new.exz",
+        "-o",
+        "linked-new.exz"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<release>/bin/CMotive",
+        "linked-new.exz"
+      ],
+      "exit": 0,
+      "stdout": "55\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<release>/bin/CMotiveBCC",
+        "examples/sample-example.CMOT",
+        "--link",
+        "stdlib/CMotiveAndObjective.exz",
+        "-o",
+        "sample-new.exz"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<release>/bin/CMotive",
+        "sample-new.exz"
+      ],
+      "exit": 0,
+      "stdout": "Sorted values from interpreted CMotiveAndObjective:\n10\n20\n30\nInterpreted SHA-256 check passed.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<release>/bin/CMotive",
+        "stdlib/CMotiveAndObjective.exz"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "CMotive: WARNING: interpreted libraries cannot be executed directly\n"
+    },
+    {
+      "argv": [
+        "<release>/bin/CMotiveBCC",
+        "<release>/broken.CMOT",
+        "-o",
+        "<release>/preserve.exz"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "CMotiveBCC: /tmp/cmotive-relocated-l867jl3z/clean distribution \u03a9/CMotive-Interpreter-0.4.0-dev/broken.CMOT: exact #####CMotive / #####CMotive-End boundary lines required\n"
+    }
+  ],
+  "independent_archives": [
+    {
+      "file": "examples/classes.exz",
+      "physical_bytes": 4096,
+      "kind": 1,
+      "entries": [
+        {
+          "name": "classes.EXZCMOT",
+          "bytecode_bytes": 15424
+        }
+      ]
+    },
+    {
+      "file": "examples/linked.exz",
+      "physical_bytes": 4096,
+      "kind": 1,
+      "entries": [
+        {
+          "name": "linked.EXZCMOT",
+          "bytecode_bytes": 12112
+        },
+        {
+          "name": "math.LIBCMOT",
+          "bytecode_bytes": 12368
+        }
+      ]
+    },
+    {
+      "file": "examples/math.exz",
+      "physical_bytes": 4096,
+      "kind": 2,
+      "entries": [
+        {
+          "name": "math.LIBCMOT",
+          "bytecode_bytes": 12368
+        }
+      ]
+    },
+    {
+      "file": "examples/sample-example.exz",
+      "physical_bytes": 98304,
+      "kind": 1,
+      "entries": [
+        {
+          "name": "CMotiveAndObjective.LIBCMOT",
+          "bytecode_bytes": 1610656
+        },
+        {
+          "name": "sample-example.EXZCMOT",
+          "bytecode_bytes": 27424
+        }
+      ]
+    },
+    {
+      "file": "stdlib/CMotiveAndObjective.exz",
+      "physical_bytes": 98304,
+      "kind": 2,
+      "entries": [
+        {
+          "name": "CMotiveAndObjective.LIBCMOT",
+          "bytecode_bytes": 1610656
+        }
+      ]
+    }
+  ],
+  "host_scope": "current Linux x86_64 only",
+  "native_host_commands": true,
+  "interpreted_tool_images": false
+}

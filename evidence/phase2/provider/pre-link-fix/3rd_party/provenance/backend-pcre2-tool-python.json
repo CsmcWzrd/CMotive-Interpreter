@@ -1,0 +1,21 @@
+{
+  "label": "backend-pcre2-tool-python",
+  "command": [
+    "python3",
+    "--version"
+  ],
+  "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-obm33v0r/build",
+  "environment_overrides": {
+    "PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "PKG_CONFIG_PATH": "",
+    "CFLAGS": "-O2 -g",
+    "CXXFLAGS": "-O2 -g",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "TZ": "UTC",
+    "PKG_CONFIG_LIBDIR": ""
+  },
+  "exit_status": 0,
+  "elapsed_seconds": 0.0,
+  "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/backend-pcre2-tool-python.log"
+}

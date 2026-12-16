@@ -1,0 +1,76 @@
+{
+  "schema": "cmotive-adapter-static-review-observation-v1",
+  "origin": "Transcription of observed tool results, not a synthesized runtime receipt or rerun.",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "checks": [
+    {
+      "name": "xml-before",
+      "argv": [
+        "timeout",
+        "30s",
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-DCMOTIVE_HAVE_XML=1",
+        "-I3rd_party/install/include/libxml2",
+        "-fsyntax-only",
+        "src/host_xml.c"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2",
+      "exit_code": 1,
+      "tool_chunk_id": "93b446",
+      "source_sha256": "4aa1c8ce5eeb9a45f32f9f3293d4a56352c3380ff9e77fc94cb1e2c76e80718c",
+      "errors": [
+        {
+          "line": 184,
+          "function": "cmx_declaration"
+        },
+        {
+          "line": 215,
+          "function": "cmx_resolve_entity"
+        },
+        {
+          "line": 319,
+          "function": "cmx_string_copy"
+        },
+        {
+          "line": 454,
+          "function": "cmx_document_release"
+        }
+      ],
+      "diagnostic": "-Werror=misleading-indentation; all four reported by GCC 14.2.0"
+    },
+    {
+      "name": "regex-before",
+      "argv": [
+        "timeout",
+        "30s",
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-DCMOTIVE_HAVE_REGEX=1",
+        "-I3rd_party/install/include",
+        "-fsyntax-only",
+        "src/host_regex.c"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2",
+      "exit_code": 0,
+      "tool_chunk_id": "e05da8",
+      "source_sha256": "41259596597d6c4ed4a99e2eaf8ea75a71734f8ac5b494740f3f0f6314f96ee0",
+      "combined_output": ""
+    }
+  ],
+  "qualification_credit": false
+}

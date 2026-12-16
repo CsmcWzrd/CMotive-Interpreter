@@ -1,0 +1,23 @@
+{
+  "status": "REPRODUCED",
+  "scope": "Focused four-function driver regression against unchanged seven-patch runtime",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "tests/test_driver_hardening.py",
+    "DriverHardening.test_repeated_compilation_is_reproducible_across_allocator_patterns"
+  ],
+  "exit": 1,
+  "seconds": 0.917,
+  "patterns": [
+    17,
+    85,
+    170,
+    239
+  ],
+  "compiler_sha256": "f4eb0e4cfef74cee070a338ec1b95e096590976a4be30719f09d7479d5384d7f",
+  "runtime_sha256": "1a6bdebd46b0b33b9b7b2f0bdd2595cbd92db1312a2c47c85a113eb5c7018f00",
+  "test_sha256": "d45b5c8c0b947212c7edb9f271a3f12e54cef633fecbfc9018d3a630b9ecf058",
+  "log": "evidence/debug-growth-driver-before.log",
+  "log_sha256": "8a4ff05d58cd94cd4fb2bac8f3b2296e70c1dbae148c5552976bf826b0a126a6",
+  "canonical_runtime_unchanged": true
+}

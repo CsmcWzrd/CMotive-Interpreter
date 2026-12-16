@@ -1,0 +1,918 @@
+{
+  "status": "APPLIED_AFTER_FOCUSED_VALIDATION_AND_INDEPENDENT_REVIEW",
+  "production_ready": false,
+  "changes": [
+    {
+      "path": "src/compiler.c",
+      "before_sha256": "ce1e1eff671bfc405788182f97aada5882f8b1df5467370ee9d7dbe5eda89438",
+      "after_sha256": "a0481d127b3b9102578bc677140b2b00228bc25055e4358312447ec38de8be2f"
+    },
+    {
+      "path": "tests/test_compiler_semantics.py",
+      "before_sha256": "d9b08cbaf745434d256dfa4028e2c736f47d88be2040bc1a9da9ea89b35d8809",
+      "after_sha256": "7c61f74f04af48415e1365108db13fdaa959266aee8840c3128e446c88a3d307"
+    },
+    {
+      "path": "stdlib/include/Sys/Unicode.HMOT",
+      "before_sha256": "b3daed358d7e4d0dc86f8a33b6bfa115863b22eae5347ca7a1903f8a1bd5989e",
+      "after_sha256": "20f63a1da5cf3abd8c678603e3c2f805b70b46b54db212c6f7542d3a2dbe286a"
+    },
+    {
+      "path": "tests/test_unicode.py",
+      "before_sha256": "1cc137495529f292a6da1d4e25cbb0f743a467cb7e6563b1eff5dc9100e397a2",
+      "after_sha256": "7893e1c7c11f8fd60b1ad2bad155e7ec44b21be22e7661025785152a70d2502c"
+    }
+  ],
+  "applied_at_utc": "2026-12-15T10:50:52.102500+00:00",
+  "evidence": {
+    "managed-host-null-correction/compiler-null-preflight.patch": {
+      "sha256": "3d501976059c3f98892771dc2b9272216111651c684d5e801f15c6e90b631565",
+      "bytes": 984,
+      "mode": 420
+    },
+    "managed-host-null-correction/focused-result.json": {
+      "sha256": "0712156ad30d694186806197496da849a8dc13e52a90aa2693e3eff7ee2c3d22",
+      "bytes": 11351,
+      "mode": 420
+    },
+    "managed-host-null-correction/run_focused.py": {
+      "sha256": "518759c3af79c53d1b5b2de02c9b5864e15eaac6ada85b2a0d8c315a716e62a4",
+      "bytes": 6426,
+      "mode": 420
+    },
+    "managed-host-null-correction/managed-host-null.patch": {
+      "sha256": "643a718012888dccbc6749bab503883eee1f8530afadc5a7aa14858ff4189926",
+      "bytes": 3796,
+      "mode": 420
+    },
+    "managed-host-null-correction/candidate-validation.json": {
+      "sha256": "7e2c04f27a2630feda4553183f11c8c001414e97a5b08551bb39e5cf735e67d1",
+      "bytes": 2539,
+      "mode": 420
+    },
+    "managed-host-null-correction/README.md": {
+      "sha256": "fc22ae87edf885026e2e0a704938019b7963ae4d9dcc2c00d6ff84c58b88b67b",
+      "bytes": 5655,
+      "mode": 420
+    },
+    "managed-host-null-correction/original.json": {
+      "sha256": "020f625ea7a32c0099dcf34e8aa930e0e13acf70a95428e83b49820ab9f191f9",
+      "bytes": 770,
+      "mode": 420
+    },
+    "managed-host-null-correction/focused-controls-attempt2.json": {
+      "sha256": "36282eb222687be48e866b04a3713597395d527569de0666513bbfe5c9892845",
+      "bytes": 2151,
+      "mode": 420
+    },
+    "managed-host-null-correction/focused-logs/compile-staged-compiler.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "managed-host-null-correction/focused-logs/host-null-lifetime-range-controls.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "managed-host-null-correction/focused-logs/diagnostic-compiler-loader.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "managed-host-null-correction/focused-logs/original-xml-null-range-bom.stderr": {
+      "sha256": "8c330dcbb5e73273b5c8113068719684ab224f7bf339aa8ee9558af0d49461c6",
+      "bytes": 98,
+      "mode": 420
+    },
+    "managed-host-null-correction/focused-logs/diagnostic-compiler-version.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "managed-host-null-correction/focused-logs/link-diagnostic-compiler.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "managed-host-null-correction/focused-logs/original-xml-null-range-bom.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "managed-host-null-correction/focused-logs/link-diagnostic-compiler.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "managed-host-null-correction/focused-logs/diagnostic-compiler-loader.stdout": {
+      "sha256": "ae87fbec35cb618612e8f09e530e9648c519d1843cd2618f943ae8b1eff962f9",
+      "bytes": 2437,
+      "mode": 420
+    },
+    "managed-host-null-correction/focused-logs/host-null-lifetime-range-controls-attempt2.stderr": {
+      "sha256": "231d347f5c5dc7559c067d9fd80e10d6e5af4fc9e496d3fc81fbf5c91ce68ded",
+      "bytes": 556,
+      "mode": 420
+    },
+    "managed-host-null-correction/focused-logs/diagnostic-compiler-version.stdout": {
+      "sha256": "2819671fcef64b487d0d7e4e9fe4d63d2ea002a78244bd4cdd2ea09df165b1c7",
+      "bytes": 103,
+      "mode": 420
+    },
+    "managed-host-null-correction/focused-logs/compile-staged-compiler.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "managed-host-null-correction/focused-logs/host-null-lifetime-range-controls.stderr": {
+      "sha256": "a253720905bd13e76415df89df7016578cf44eb26e1cd18f314c6ae30447caeb",
+      "bytes": 1823,
+      "mode": 420
+    },
+    "managed-host-null-correction/focused-logs/host-null-lifetime-range-controls-attempt2.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "managed-host-null-correction/original-failure/evidence/network-test_xml.log": {
+      "sha256": "ad9259246e18c8bf906522bd7434cd44f125c46f751cb624f283e241bdce3e61",
+      "bytes": 1561,
+      "mode": 420
+    },
+    "managed-host-null-correction/original-failure/docs/XML.md": {
+      "sha256": "d97849f09d3b21b6d58a58610df52e351e79f5ec5f574ac8a25a9ae69ab5f337",
+      "bytes": 10084,
+      "mode": 420
+    },
+    "managed-host-null-correction/original-failure/stdlib/include/Sys/XML.HMOT": {
+      "sha256": "c4ddce1f338564b00874f059aa494d2c74ccc88261b4f0c033e61932b50f86f5",
+      "bytes": 6073,
+      "mode": 420
+    },
+    "managed-host-null-correction/original-failure/src/host_bridge.c": {
+      "sha256": "42d1353e29b10ac2fc1a60a8afdf1e5bd5f0b1662785bdc32a6fcdcc4c51a921",
+      "bytes": 28349,
+      "mode": 420
+    },
+    "managed-host-null-correction/original-failure/src/xml_intrinsics.def": {
+      "sha256": "ac061411f994d900b59ecac7b3893fa8f7c7e225fbb0c98790172de1617a4a9e",
+      "bytes": 2603,
+      "mode": 420
+    },
+    "managed-host-null-correction/attempt1-fixture-correction/focused-result.json": {
+      "sha256": "0712156ad30d694186806197496da849a8dc13e52a90aa2693e3eff7ee2c3d22",
+      "bytes": 11351,
+      "mode": 420
+    },
+    "managed-host-null-correction/attempt1-fixture-correction/run_focused.py": {
+      "sha256": "518759c3af79c53d1b5b2de02c9b5864e15eaac6ada85b2a0d8c315a716e62a4",
+      "bytes": 6426,
+      "mode": 420
+    },
+    "managed-host-null-correction/attempt1-fixture-correction/note.json": {
+      "sha256": "af05c1cf69ce54ad096ca89a2643b0c21a22d4e5e381366bfe2fa28a20578123",
+      "bytes": 578,
+      "mode": 420
+    },
+    "managed-host-null-correction/attempt1-fixture-correction/focused-logs/compile-staged-compiler.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "managed-host-null-correction/attempt1-fixture-correction/focused-logs/host-null-lifetime-range-controls.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "managed-host-null-correction/attempt1-fixture-correction/focused-logs/diagnostic-compiler-loader.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "managed-host-null-correction/attempt1-fixture-correction/focused-logs/original-xml-null-range-bom.stderr": {
+      "sha256": "8c330dcbb5e73273b5c8113068719684ab224f7bf339aa8ee9558af0d49461c6",
+      "bytes": 98,
+      "mode": 420
+    },
+    "managed-host-null-correction/attempt1-fixture-correction/focused-logs/diagnostic-compiler-version.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "managed-host-null-correction/attempt1-fixture-correction/focused-logs/link-diagnostic-compiler.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "managed-host-null-correction/attempt1-fixture-correction/focused-logs/original-xml-null-range-bom.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "managed-host-null-correction/attempt1-fixture-correction/focused-logs/link-diagnostic-compiler.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "managed-host-null-correction/attempt1-fixture-correction/focused-logs/diagnostic-compiler-loader.stdout": {
+      "sha256": "ae87fbec35cb618612e8f09e530e9648c519d1843cd2618f943ae8b1eff962f9",
+      "bytes": 2437,
+      "mode": 420
+    },
+    "managed-host-null-correction/attempt1-fixture-correction/focused-logs/diagnostic-compiler-version.stdout": {
+      "sha256": "2819671fcef64b487d0d7e4e9fe4d63d2ea002a78244bd4cdd2ea09df165b1c7",
+      "bytes": 103,
+      "mode": 420
+    },
+    "managed-host-null-correction/attempt1-fixture-correction/focused-logs/compile-staged-compiler.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "managed-host-null-correction/attempt1-fixture-correction/focused-logs/host-null-lifetime-range-controls.stderr": {
+      "sha256": "a253720905bd13e76415df89df7016578cf44eb26e1cd18f314c6ae30447caeb",
+      "bytes": 1823,
+      "mode": 420
+    },
+    "managed-host-null-correction/attempt1-fixture-correction/after/tests/test_compiler_semantics.py": {
+      "sha256": "75e52c83969864841318f43c30c753ff3530839ff231723dff31c683a954c993",
+      "bytes": 16165,
+      "mode": 420
+    },
+    "managed-host-null-correction/before/tests/test_compiler_semantics.py": {
+      "sha256": "d9b08cbaf745434d256dfa4028e2c736f47d88be2040bc1a9da9ea89b35d8809",
+      "bytes": 13586,
+      "mode": 420
+    },
+    "managed-host-null-correction/before/src/compiler.c": {
+      "sha256": "ce1e1eff671bfc405788182f97aada5882f8b1df5467370ee9d7dbe5eda89438",
+      "bytes": 230439,
+      "mode": 420
+    },
+    "managed-host-null-correction/diagnostic-build/link.map": {
+      "sha256": "d6b4ade0765bbeefad222b6fe5090819a01262377340795de880ef1e95ea8f9a",
+      "bytes": 114520,
+      "mode": 420
+    },
+    "managed-host-null-correction/diagnostic-build/compiler.o": {
+      "sha256": "efd54bb43ba1287cd9778bd1a32c495816a4a689b6847a1c5d8f1ee82f8a8aca",
+      "bytes": 2141264,
+      "mode": 420
+    },
+    "managed-host-null-correction/diagnostic-build/libexec/CMotiveBCC.exz": {
+      "sha256": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47",
+      "bytes": 4096,
+      "mode": 420
+    },
+    "managed-host-null-correction/diagnostic-build/bin/CMotiveBCC": {
+      "sha256": "ce9448a8f9943a9f29a3afc4bc21236b3e2a7a54b011fdf3c5f0e0d94db62c33",
+      "bytes": 1649552,
+      "mode": 493
+    },
+    "managed-host-null-correction/after/tests/test_compiler_semantics.py": {
+      "sha256": "7c61f74f04af48415e1365108db13fdaa959266aee8840c3128e446c88a3d307",
+      "bytes": 16182,
+      "mode": 420
+    },
+    "managed-host-null-correction/after/src/compiler.c": {
+      "sha256": "a0481d127b3b9102578bc677140b2b00228bc25055e4358312447ec38de8be2f",
+      "bytes": 230482,
+      "mode": 420
+    },
+    "unicode-qualification-correction/EVIDENCE-INVENTORY.json": {
+      "sha256": "fb33c412056144702c64f6b0021c399b5b6d9d5bfc09635d81c0c746ff34cf61",
+      "bytes": 25149,
+      "mode": 420
+    },
+    "unicode-qualification-correction/input-identities.json": {
+      "sha256": "06124657f5f6af88e739fe175f85e7be1c9c7706f0b9888e1a275ab8bd392f97",
+      "bytes": 4132,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-result.json": {
+      "sha256": "fe284bee1c05f02b63a347118ba9a76d10fec8772fb476ddd33ef976db9abb3c",
+      "bytes": 28268,
+      "mode": 420
+    },
+    "unicode-qualification-correction/unicode-candidate.patch": {
+      "sha256": "4c2ba4d14fed3b0db10439c27a838412001bcc486c681376b32c52b485c8ae25",
+      "bytes": 4600,
+      "mode": 420
+    },
+    "unicode-qualification-correction/run_focused.py": {
+      "sha256": "e888c539b5260b1cc4dae232afd79be7b8ee46cd38aa358eb54f54081ba3a2a4",
+      "bytes": 7697,
+      "mode": 420
+    },
+    "unicode-qualification-correction/README.md": {
+      "sha256": "a742e288ee09899dac5fc2444f22fdb875ecc7f32ddbf15cc8d2d8cff90366be",
+      "bytes": 5084,
+      "mode": 420
+    },
+    "unicode-qualification-correction/parser-controls.json": {
+      "sha256": "74b985576ae7f80ff817d483329aa6e4e9bc36a1158d4a0ca8f6483ff9023687",
+      "bytes": 2391,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-unittest.log": {
+      "sha256": "65117b6111c6a8b976ec911d2c431ceebb6d03d4f3ba461dd9d9dc735a1f138b",
+      "bytes": 400,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-011.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-007.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-009.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-009.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-008.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-008.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-010.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-004.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-002.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-010.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-004.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-011.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-001.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-001.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-007.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-006.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-002.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-003.stdout": {
+      "sha256": "0a61165f84e3f9f7237a08d8ac6a91a302730098ec382692a10c801bf6727ed3",
+      "bytes": 16,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-005.stdout": {
+      "sha256": "0a61165f84e3f9f7237a08d8ac6a91a302730098ec382692a10c801bf6727ed3",
+      "bytes": 16,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-006.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-003.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/focused-logs/command-005.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    "unicode-qualification-correction/original/evidence/native-components-sanitized-unicode.log": {
+      "sha256": "1121da25794e4161863aec9632ea80ac32b99961acb7a039cb30428cb0d4c93f",
+      "bytes": 633,
+      "mode": 420
+    },
+    "unicode-qualification-correction/original/evidence/network-test_unicode.log": {
+      "sha256": "fe52ca53c3070d52185080dd64be02f71469e039649388a11eb4d5406fcba2e2",
+      "bytes": 6609,
+      "mode": 420
+    },
+    "unicode-qualification-correction/original/evidence/native-components-ordinary-unicode.log": {
+      "sha256": "1121da25794e4161863aec9632ea80ac32b99961acb7a039cb30428cb0d4c93f",
+      "bytes": 633,
+      "mode": 420
+    },
+    "unicode-qualification-correction/original/tests/test_unicode.py": {
+      "sha256": "1cc137495529f292a6da1d4e25cbb0f743a467cb7e6563b1eff5dc9100e397a2",
+      "bytes": 15301,
+      "mode": 420
+    },
+    "unicode-qualification-correction/original/tests/test_unicode.c": {
+      "sha256": "f0ece4f7f593239eeea807c62761bce44bc026e14c564a9a7d85ad45c21528c9",
+      "bytes": 23091,
+      "mode": 420
+    },
+    "unicode-qualification-correction/original/docs/UNICODE.md": {
+      "sha256": "5cafa17346aa6a4e2da8a5de9ac28c57bcf641d111cdb3fb67b7fa50bb19ce88",
+      "bytes": 14894,
+      "mode": 420
+    },
+    "unicode-qualification-correction/original/stdlib/include/Sys/Unicode.HMOT": {
+      "sha256": "b3daed358d7e4d0dc86f8a33b6bfa115863b22eae5347ca7a1903f8a1bd5989e",
+      "bytes": 3486,
+      "mode": 420
+    },
+    "unicode-qualification-correction/original/src/compiler.c": {
+      "sha256": "ce1e1eff671bfc405788182f97aada5882f8b1df5467370ee9d7dbe5eda89438",
+      "bytes": 230439,
+      "mode": 420
+    },
+    "unicode-qualification-correction/original/src/host_bridge.c": {
+      "sha256": "42d1353e29b10ac2fc1a60a8afdf1e5bd5f0b1662785bdc32a6fcdcc4c51a921",
+      "bytes": 28349,
+      "mode": 420
+    },
+    "unicode-qualification-correction/original/src/host_unicode.c": {
+      "sha256": "745e81c8074756ac5a31ae739beaf986bf5429d529d3a0d31749cb10ab8f32c6",
+      "bytes": 21456,
+      "mode": 420
+    },
+    "unicode-qualification-correction/original/src/host_services.c": {
+      "sha256": "caed1f5388caca987a393f6f2b8324a7ed0eaf9a4b9e3bc870e3b8cfe79d0a79",
+      "bytes": 75681,
+      "mode": 420
+    },
+    "unicode-qualification-correction/original/src/unicode_intrinsics.def": {
+      "sha256": "0e789b1c07a670daafedfffb6264a5c0355ed6f0bbc377a6a5c0578cc13e2dba",
+      "bytes": 902,
+      "mode": 420
+    },
+    "unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library/unicode-2.CMOT": {
+      "sha256": "1b0a493bf6cd4237239b1b30868ae1268f660d68ae64f857fe2c95534649f374",
+      "bytes": 6911,
+      "mode": 420
+    },
+    "unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library/unicode-2.exz": {
+      "sha256": "4d6ce100eff06feb37400f4180f24b34248324b5f6f3c221abdde93f67d9f86a",
+      "bytes": 135168,
+      "mode": 384
+    },
+    "unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library/unicode-1.CMOT": {
+      "sha256": "9ad8c47e2a9d11ad3ba8a60fc4158bb61a2e68703656a2c47df74830a8084644",
+      "bytes": 6950,
+      "mode": 420
+    },
+    "unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library/unicode-1.exz": {
+      "sha256": "0ff85ae2c8a209b2f1dc320f2c7ceb631289650e3a12a31b580dc670a51cb5c5",
+      "bytes": 28672,
+      "mode": 384
+    },
+    "unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-2.CMOT": {
+      "sha256": "c64c851d64b9978a53999e4bcc5b9a1709b67996b6c26e5728273bacbf70e939",
+      "bytes": 756,
+      "mode": 420
+    },
+    "unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-2.exz": {
+      "sha256": "bbbce50929ef598e4e0dd15e423b9004129f33dec24b6449d3846d0e13afb0a5",
+      "bytes": 16384,
+      "mode": 384
+    },
+    "unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/input.bin": {
+      "sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+      "bytes": 1,
+      "mode": 420
+    },
+    "unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-1.CMOT": {
+      "sha256": "4179db83817d8baeb04a7e4f19afb5a4402c1421039b6c34746b1e77b66a947e",
+      "bytes": 766,
+      "mode": 420
+    },
+    "unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/output.bin": {
+      "sha256": "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+      "bytes": 4096,
+      "mode": 420
+    },
+    "unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-3.exz": {
+      "sha256": "c9ec852d124ea10d906a3778a55a828bb2c8bdfbf9d2c7b3aeb080e22ec9b9cf",
+      "bytes": 12288,
+      "mode": 384
+    },
+    "unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-3.CMOT": {
+      "sha256": "dd389bec6157487fd16dc55b3ac54a5480c4f3912f33f86c9e1eecb3f371702b",
+      "bytes": 237,
+      "mode": 420
+    },
+    "unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-1.exz": {
+      "sha256": "59de4df1d20710859038bd032fdac22b0d06555071a40cc4e724afbddcf2e7fd",
+      "bytes": 16384,
+      "mode": 384
+    },
+    "unicode-qualification-correction/candidate/tests/test_unicode.py": {
+      "sha256": "7893e1c7c11f8fd60b1ad2bad155e7ec44b21be22e7661025785152a70d2502c",
+      "bytes": 17256,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/Sys.CMOT": {
+      "sha256": "2d26ad48fbe4fe858e588311cc1c14057d1846b149027b055a60bd5f45e560ec",
+      "bytes": 588,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/Sys.exz": {
+      "sha256": "7c3c31b0876ba10d32bf48034c7e8b0e7ae991dcfb4873ce63a2914b1530b23f",
+      "bytes": 118784,
+      "mode": 384
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/HashSetI64.HMOT": {
+      "sha256": "326a79f189d0412ed78e5714a197982c2a0785e138e55de49401dc157eb823fa",
+      "bytes": 1978,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Base64Url.HMOT": {
+      "sha256": "41f390de5d35496472fad9c29e46c3597dd1a4e9c8093af1595a3ae2164e7c74",
+      "bytes": 2132,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/SListI64.HMOT": {
+      "sha256": "d87a66f15bd4f6f6a2fea380b8f9425df4601e9d2dfaddfbbc58014eb572ca34",
+      "bytes": 2565,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Checksums.HMOT": {
+      "sha256": "dfc0a328ead87b952b73882a688ea6d198778c7374a2289c2ec5b3d2daee93a0",
+      "bytes": 1366,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/IntegerMath.HMOT": {
+      "sha256": "e6fa3c10e113354ea558663bbf40ccb6b5a0f17d8abd278c51ff4df3a3a3f308",
+      "bytes": 1051,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/BinaryHeapI64.HMOT": {
+      "sha256": "7396e4ca66716fbbad02df6d1f1431e191e146c53202e7acd0b07bcea1e0ef5e",
+      "bytes": 1314,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/ByteStrings.HMOT": {
+      "sha256": "0e0b355f4c80c1315535daf16528eea540af8e2617cba2a41e412cec44336959",
+      "bytes": 1169,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/SortedMapI64.HMOT": {
+      "sha256": "3d247c1985fdf037506dbf8abe18688a841b5705585effcdaed4cc2ae3791eb8",
+      "bytes": 2043,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Ascii.HMOT": {
+      "sha256": "7ea45009c9e84ba83937d9dd1762b244e7fe987c4431b2cdfdf812deaefaa9c6",
+      "bytes": 1418,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Date.HMOT": {
+      "sha256": "b72a32b7823b3f9f9a93bb5a57e670d7cbc2c33e50b0d3ff7c88d22fda271c35",
+      "bytes": 1289,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Hex.HMOT": {
+      "sha256": "0a5391acbc596048926f2c98fb7e8d405efd2b1b2ea726abc55a1c6fb1f366d6",
+      "bytes": 912,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/IntegerText.HMOT": {
+      "sha256": "09bace29f58d091c22b5fd10e77ec66a59f4f8d374a73e472fc67c6aa7a90456",
+      "bytes": 3041,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/MultiMapI64.HMOT": {
+      "sha256": "aba54383dcce86681ab115cf5c5d43cc8024d53dd82a2047f5277b1061041042",
+      "bytes": 1969,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/DListI64.HMOT": {
+      "sha256": "c74df581f6f2e6a281c8c515f9e38ccd9e9253c62fc686fcda2050b37e874e20",
+      "bytes": 3117,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/JsonString.HMOT": {
+      "sha256": "812c3fe18bfbcd0a49e09bdeb36940d6d2d7a076fc49e32972367ba4fa858ea9",
+      "bytes": 1444,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/AlgorithmsI64.HMOT": {
+      "sha256": "99de28056d70d87a166aa34dd6c5b187e9364cabec36f14f484ccb89778b7986",
+      "bytes": 4391,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Bytes.HMOT": {
+      "sha256": "fe9bf8d3fa9b8e85d23c9b895e27f3bd0e6bea787ef6d3496f4323b6fa476306",
+      "bytes": 1436,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/JsonTokens.HMOT": {
+      "sha256": "160a89874eda37678d752eb5712d128c29d0135ff2a756a79397eb1a4e60bf90",
+      "bytes": 866,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Sha256.HMOT": {
+      "sha256": "5be631a06e460601a719e601a51f93ecb859219e6440cfee1ec1edabe055fab1",
+      "bytes": 2817,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Uri.HMOT": {
+      "sha256": "742f3648db3a914f3646e780daeec9576e3d28eab239c536f84bf6bb6638ecfb",
+      "bytes": 1768,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Uuid.HMOT": {
+      "sha256": "1bb7d5aa034ae42f3f6a925e64a7507ca7ad6106d5201470240548c97d166ae0",
+      "bytes": 1587,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Utf16.HMOT": {
+      "sha256": "509fa14dba3a7c46246d93e7364bd9694405fbf5283516935b1ead07d08a483d",
+      "bytes": 1932,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Utf32.HMOT": {
+      "sha256": "b08e46554a3fe222cd567f9db8285db7ad2c3ffa9f5b1a863078ce907e0b71ea",
+      "bytes": 1252,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/RedBlackTreeI64.HMOT": {
+      "sha256": "9fa00fdf75525ed1d711ca8d6431f2d197f92acf5aada511e53bdf5c90231c9e",
+      "bytes": 5465,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/VarInt.HMOT": {
+      "sha256": "87932302bce4ba7667c1b2659041864087c1e4ff30fe2b219994ca877d33756e",
+      "bytes": 1453,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Base64.HMOT": {
+      "sha256": "ef595b3626abf94513979de3a70de0011fbaf50e5e636de347137cf9f3620fa6",
+      "bytes": 2187,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/StackI64.HMOT": {
+      "sha256": "e4fb1ed2f730e83c9cca1234eba8f6cf97744c1881813f7c512fde5fd6a5104d",
+      "bytes": 916,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/BitManip.HMOT": {
+      "sha256": "a17900472e37338d59d83e2b4a4bd489a69b404751f145ed6186ff34c648d7b6",
+      "bytes": 1120,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Endian.HMOT": {
+      "sha256": "05de23274a98e34d1811b23b063f18df7bfee582ac773fe84b3d220ace9e2f89",
+      "bytes": 953,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/ArrayVectorI64.HMOT": {
+      "sha256": "48c425a75ceb59c84c6fb1b524a3b9f5f4a91d71b33ea81961699bd8a1f97494",
+      "bytes": 1633,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Pcg32.HMOT": {
+      "sha256": "9222c70726885ef19fe7be33e492789efbe466592104ea093660c04e0b0af0fe",
+      "bytes": 1008,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Utf8.HMOT": {
+      "sha256": "867c6eaf95acbfbaec51e3a9935ee879e18d130fd40f64d72ccc58463a799201",
+      "bytes": 3137,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Csv.HMOT": {
+      "sha256": "fc6715be73e23a158a7710c19971d02384cb9e9b1e3a71eddc1772cb37aab576",
+      "bytes": 1491,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/HashMapI64.HMOT": {
+      "sha256": "e0017c140e6478c0ffbc399353c22d8b0d32018248330e2f80b4db155079a323",
+      "bytes": 2523,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/QueueI64.HMOT": {
+      "sha256": "389144d4ecfd7a353f48fa6bf037fcc87571d9b6215a265b3e1e1dda4ebcc3ee",
+      "bytes": 1152,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/CheckedInt.HMOT": {
+      "sha256": "7d2314bdf37c1419550e6b74373478971dd4ad85bcc7fad09f36e549721169cf",
+      "bytes": 1352,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Internal/JsonLex.HMOT": {
+      "sha256": "2f2d56df980fbcec9ca9784168664e67e8d6418ce9fb804906c42ed859413f8f",
+      "bytes": 2787,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Internal/SLNode.HMOT": {
+      "sha256": "0414ef63a32b3db438add86e415fd6dfd540c3eeeb0cab585a772f4f86f22b09",
+      "bytes": 138,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Internal/DLNode.HMOT": {
+      "sha256": "5b7c15112d342772034c58617e515cd6974801c6a406f3bd7807d727fd8e06da",
+      "bytes": 169,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Internal/HashOps.HMOT": {
+      "sha256": "e08bf8d84588cb6dd8d81bb45bfa51d6955b713d9e988b381fbb99c94a3799dc",
+      "bytes": 733,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Internal/RBNode.HMOT": {
+      "sha256": "175e2a2bd15cae967ac03874342f7bec7499fae14781c677be1e7f9e0c0fdc6c",
+      "bytes": 216,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Internal/JsonOps.HMOT": {
+      "sha256": "82dc25680da63e875727a36ef4473aba5f9335c158b4b41bee647c612c83ec40",
+      "bytes": 1808,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/CMotiveAndObjective/Internal/RBTreeOps.HMOT": {
+      "sha256": "c878c32ced563ed28ffa7770fdf077869bacee530203ebc1dac9078c645a0633",
+      "bytes": 1597,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/Logging.HMOT": {
+      "sha256": "e86091f1a2e8ec4750e1da296322150948b7af5c1695a27c983ae557a44acb7f",
+      "bytes": 2836,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/Database.HMOT": {
+      "sha256": "174b5618bb194cecbe8c0c2ce782d0d27e565652a169f4825187b9fa85671441",
+      "bytes": 5455,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/Locks.HMOT": {
+      "sha256": "e75d5edaa993aea3f72e583960f54b0c80f730c33a6b30229a7b264d27eda43b",
+      "bytes": 18049,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/String.HMOT": {
+      "sha256": "db8b49c964030a09fa6dd1609391dda33e91372ed53a15514c43d56429877872",
+      "bytes": 14335,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/QUIC.HMOT": {
+      "sha256": "db5e27f5ac6cff1246ba1c8c5937663fa2f5bccff72693e854d196b58970cdc8",
+      "bytes": 3767,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/Net.HMOT": {
+      "sha256": "f65bc9b2e2d9bf3f553ac7ff0f8f1f7ea996688b2038381fdd1a00f3feb6a48f",
+      "bytes": 5786,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/TLS.HMOT": {
+      "sha256": "cf03847cb44060612126894a0ac0902f64722accc02ad2b27fe7fad6e2f459e0",
+      "bytes": 2578,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/Thread.HMOT": {
+      "sha256": "c298d55e3b99d5f43669ad263093556ecd63c119511e89832a1563a7aa7c7535",
+      "bytes": 4140,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/Algorithms.HMOT": {
+      "sha256": "9cb5ee4ea79f0ef24032140ca67ed597d62e1e9bb8de8ef886c230722932446a",
+      "bytes": 14323,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/STL.HMOT": {
+      "sha256": "8ae3258caf3cf540e5865ea194c7e21aef2f66794405c6579c9c1a84aa2d6dbd",
+      "bytes": 20309,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/Stdio.HMOT": {
+      "sha256": "b69644e259318bfc33f8730a28a8844f037ab0d4f8ff0db7b45c9e27342c21eb",
+      "bytes": 844,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/XML.HMOT": {
+      "sha256": "c4ddce1f338564b00874f059aa494d2c74ccc88261b4f0c033e61932b50f86f5",
+      "bytes": 6073,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/File.HMOT": {
+      "sha256": "093d20f7930cab50e8497b1cbeef915494490c5ad873324e50e20e36745a8309",
+      "bytes": 2302,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/Filesystem.HMOT": {
+      "sha256": "6e988e1dce69028ed1bd3e9600507ac958e77f80fd8a6dcc96285bf28b02f580",
+      "bytes": 3394,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/Math.HMOT": {
+      "sha256": "e8fd52f1a4843ca0a234e0e0580e72bcd114eb53c857ebbfc546bcb08d9dccea",
+      "bytes": 9991,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/Exception.HMOT": {
+      "sha256": "cb08d47129b7cb86920db210b886b3466caa7213ebcfcc7d9f30f103dbd2e0d6",
+      "bytes": 752,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/MathExtended.HMOT": {
+      "sha256": "fc5b02e50db26e15ac45f1843b9133c1451936dc7f547223c0778f8663d35c96",
+      "bytes": 8505,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/SSH.HMOT": {
+      "sha256": "8e384816f4678465923f8211eb64909cce1b9cfb44af661a1c31851b38d9feef",
+      "bytes": 2597,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/IO.HMOT": {
+      "sha256": "3c15550b30ddb782dc67c654705f810db4e6106f4723091a147f0301a30a6e65",
+      "bytes": 9117,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/Regex.HMOT": {
+      "sha256": "37af1c50ecaaef2ce830ac911b97613d1775595161c98b10e4d2b2973618b4dc",
+      "bytes": 6762,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/Wide.HMOT": {
+      "sha256": "a42599cc50d660fe3473a476bfcf4f96085d8e1c3a12d20f36484131629611f6",
+      "bytes": 8597,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/Web.HMOT": {
+      "sha256": "cba723129ec575f5be45b3633bba0626f54f658c5a54ec1031e56436890ea0fb",
+      "bytes": 4684,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/Unicode.HMOT": {
+      "sha256": "20f63a1da5cf3abd8c678603e3c2f805b70b46b54db212c6f7542d3a2dbe286a",
+      "bytes": 3843,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/Backend.HMOT": {
+      "sha256": "9e91b346e32d1e52aa41966af9c0e35250c0e3451feedcea02da01dae4edb12b",
+      "bytes": 3042,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/Network.HMOT": {
+      "sha256": "4994655801c222a181ed77ab526caf4d8dbbc5714f7f96b4455cbb830a2c7bce",
+      "bytes": 9653,
+      "mode": 420
+    },
+    "unicode-qualification-correction/candidate/stdlib/include/Sys/SNMP.HMOT": {
+      "sha256": "4bc54b1b0c7dcaef0379db9d9eb8f272ce7fdc69786a80fe2bc04ed9478ac4a6",
+      "bytes": 4377,
+      "mode": 420
+    }
+  },
+  "excluded_symlinks": [],
+  "source_build_required": true,
+  "provider_rebuild_required": false,
+  "review": "Independent read-only review found no actionable defect; null gateway rejection, nonnull lifetime/bounds checks, native Unicode error ordering and exact group inventory remain enforced."
+}

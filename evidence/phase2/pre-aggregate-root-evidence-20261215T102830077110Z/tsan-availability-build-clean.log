@@ -1,0 +1,11 @@
+STDOUT
+
+STDERR
+/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/clean.c: In function ‘main’:
+/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/clean.c:27:5: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+   27 |     if(counter!=400000)return 14; if(pthread_mutex_destroy(&lock))return 15;
+      |     ^~
+/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/clean.c:27:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   27 |     if(counter!=400000)return 14; if(pthread_mutex_destroy(&lock))return 15;
+      |                                   ^~
+cc1: all warnings being treated as errors

@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "candidate": {
+    "work": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/empty-export-qualification-un0a2ric",
+    "tree": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/empty-export-qualification-un0a2ric/parrot-master",
+    "patch_file": "cmotive-parrot-empty-string-export.patch",
+    "patch_sha256": "937f92403616289ff5b0cdefd8efa6cf384e06663ad26a5c0bf04436cf42a61b",
+    "original_sha256": "db45a1ee88b7d233881c7ddc83365da3b7dd8deb2b35a62c881ae1750064c162",
+    "patched_sha256": "f454117df9378334246ad5b37c6d4b3044b126c90c0828b0b6978d6b1a9d9d36"
+  },
+  "commands": [
+    {
+      "name": "configure",
+      "command": [
+        "perl",
+        "Configure.pl",
+        "--nomanicheck",
+        "--without-gmp",
+        "--without-libffi",
+        "--without-icu",
+        "--without-gettext",
+        "--without-opengl",
+        "--without-readline",
+        "--without-pcre",
+        "--without-zlib",
+        "--cc=cc",
+        "--link=cc",
+        "--ld=cc",
+        "--ccflags=-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all",
+        "--linkflags=-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all",
+        "--ldflags=-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all",
+        "--prefix=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/empty-export-qualification-un0a2ric/install"
+      ],
+      "exit": 0,
+      "seconds": 6.237,
+      "log": "evidence/empty-export-configure.log",
+      "log_sha256": "9c8d736f4e9e2cb34758eb5820633c759b76b0d0dd994a7fefb1334fa4f2d882"
+    },
+    {
+      "name": "build",
+      "command": [
+        "make",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 57.216,
+      "log": "evidence/empty-export-build.log",
+      "log_sha256": "4628f4420f3f5d73c1f3b7375be84fe01093e5462fb7f78197b58bc88370b7c0"
+    }
+  ],
+  "flags": "-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all",
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:detect_stack_use_after_return=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "runtime_sha256": "20b5de1bd1849f15279aecf29ffc77fa79c1b96b581c059c525f32853fc0b20a"
+}

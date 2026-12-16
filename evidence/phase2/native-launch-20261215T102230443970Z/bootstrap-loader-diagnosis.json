@@ -1,0 +1,44 @@
+{
+  "status": "DIAGNOSED_NO_REPAIR_APPLIED",
+  "failure_receipt": "evidence/phase2/native-Linux-x86_64-installation.json",
+  "failed_command": "native-build",
+  "failed_exit": 2,
+  "actual_tool_exit": 127,
+  "reason": "Recovered upstream Parrot SDK frontend has an absolute RUNPATH referencing the original workspace; CMake executes it directly to compile callback fixtures.",
+  "tool": {
+    "path": "vendor/parrot-master/parrot",
+    "sha256": "7357ebda05c3c4ef69a1d08c468e11f91cf384f24038ae342e122e2b4b4c3bc0",
+    "dynamic": {
+      "needed": [
+        "libparrot.so.8.2.0",
+        "libc.so.6"
+      ],
+      "rpath": [],
+      "runpath": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/blib/lib"
+      ],
+      "soname": null,
+      "interpreter": "/lib64/ld-linux-x86-64.so.2"
+    }
+  },
+  "paired_runtime": {
+    "path": "vendor/parrot-master/blib/lib/libparrot.so.8.2.0",
+    "sha256": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+    "dynamic": {
+      "needed": [
+        "libm.so.6",
+        "libc.so.6"
+      ],
+      "rpath": [],
+      "runpath": [],
+      "soname": "libparrot.so.8.2.0",
+      "interpreter": null
+    }
+  },
+  "CMakeLists_sha256": "815387209bda753e71b9f700dc7832db89a5ccddb2634b30aab5d1cc4b1ceb4c",
+  "product_source_changed": false,
+  "provider_sdk_changed": false,
+  "ctest_cases_completed": 0,
+  "suites_completed": 0,
+  "proposed_tool_only_repair": "Retain original SDK frontend bytes/hash, then set its RUNPATH to $ORIGIN/blib/lib using the pinned patchelf tool and verify with loader overrides removed; parent coordination required before mutation."
+}

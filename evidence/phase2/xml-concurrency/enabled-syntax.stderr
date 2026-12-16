@@ -1,0 +1,20 @@
+tests/test_xml.c: In function ‘boundary_contracts’:
+tests/test_xml.c:249:9: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+  249 |         if(name>CMX_NAME_LIMIT)CHECK(one(c,"document_error_code",id)==CMX_LIMIT);close_owner(c,1,id);free(input);
+      |         ^~
+tests/test_xml.c:249:82: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  249 |         if(name>CMX_NAME_LIMIT)CHECK(one(c,"document_error_code",id)==CMX_LIMIT);close_owner(c,1,id);free(input);
+      |                                                                                  ^~~~~~~~~~~
+tests/test_xml.c:256:9: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+  256 |         if(attributes>CMX_ATTRIBUTE_LIMIT)CHECK(one(c,"document_error_code",id)==CMX_LIMIT);close_owner(c,1,id);free(input);
+      |         ^~
+tests/test_xml.c:256:93: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  256 |         if(attributes>CMX_ATTRIBUTE_LIMIT)CHECK(one(c,"document_error_code",id)==CMX_LIMIT);close_owner(c,1,id);free(input);
+      |                                                                                             ^~~~~~~~~~~
+tests/test_xml.c:264:9: error: this ‘else’ clause does not guard... [-Werror=misleading-indentation]
+  264 |         else CHECK(one(c,"document_error_code",id)==CMX_LIMIT);close_owner(c,1,id);free(input);
+      |         ^~~~
+tests/test_xml.c:264:64: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘else’
+  264 |         else CHECK(one(c,"document_error_code",id)==CMX_LIMIT);close_owner(c,1,id);free(input);
+      |                                                                ^~~~~~~~~~~
+cc1: all warnings being treated as errors

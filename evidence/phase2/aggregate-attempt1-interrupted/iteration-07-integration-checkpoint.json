@@ -1,0 +1,36 @@
+{
+  "kind": "INTEGRATION_CHECKPOINT",
+  "version": "0.7.0-dev",
+  "module_abi": 6,
+  "created_at_utc": "2026-12-11T06:15:00.046505+00:00",
+  "production_ready": false,
+  "status": "FOCUSED_TESTS_PASS_FINAL_QUALIFICATION_PENDING",
+  "source_fingerprint": "befcbecd2ed2968a0991e0f60f18a7719bb439a1c568c8b30a9c30c7fa5fa4c9",
+  "test_fingerprint": "b194bf7dbe1e4ccab279bb072366661f43d1be509140aded640594eb2e3a7b3e",
+  "binary_sha256": {
+    "bin/CMotive": "8d2d3a9e9d64e6b8a0e08a27d62b65a9a79953bdbb407c7347484197396bdbf4",
+    "bin/CMotiveBCC": "01bdcbfc564320b10bc7e84f4397ba40d741cb894aa0d7e2d0dcd33153b33806",
+    "lib/libparrot.so.8.2.0": "4555e0eef596830ceb833e7ad1c30a771491fd1d3f3e3ba7218615ed351ead34",
+    "stdlib/CMotiveAndObjective.exz": "57774b68e9c611f56acbd6f519f40450f3b0c75beaf42620f888cc7808ee0a97",
+    "stdlib/Sys.exz": "d0e3b7cfb3d257487851890135995e85e6f90de8948790458804eeab6f342481",
+    "stdlib/SysSTL.exz": "34957067fbd8b86c69701eafa14bd22ba1afd39cfa7c794ef871188aade0bdda",
+    "libexec/CMotive.exz": "53dd7cae009cee1b2b93af4c1177968f33cc6c2eea79ad910732e1ad84b005fd",
+    "libexec/CMotiveBCC.exz": "7abb006b313b82f330f9ec9c174fbe86ec5406ea5dbd94b0917dc8fa1a193f9e"
+  },
+  "focused_results": {
+    "formatted_output_groups": 44,
+    "format_library_groups": 26,
+    "real_pbc_gateway_scenarios": 40,
+    "gateway_checks": 441,
+    "independent_review_probes": 8
+  },
+  "required_final_work": [
+    "make qualify (31 jobs)",
+    "tools/qualify_race.py (8 components + 9 suites)",
+    "release gate",
+    "package and extracted-distribution validation",
+    "retained qualification closure"
+  ],
+  "prior_evidence_rule": "Existing generic qualification receipts may be from 0.6 and are stale for this implementation. They must not qualify 0.7 without rerunning all required workflows.",
+  "recovery": "Rebuild offline from the pinned original sources. Preserve newer edits. Current source/test/binary identities are above. Continue from docs/PRODUCTION-FOLLOWUP.md; keep production blockers open."
+}

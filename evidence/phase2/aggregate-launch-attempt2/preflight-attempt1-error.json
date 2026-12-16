@@ -1,0 +1,8 @@
+{
+  "status": "PRELAUNCH_HELPER_ERROR",
+  "qualifier_started": false,
+  "operation": "Find pinned CMake wheel row by name",
+  "error": "AssertionError at inline preflight line 22: expected one row where name == cmake",
+  "reason": "Preflight helper assumed lock row naming instead of inspecting the actual lock schema",
+  "source_sdk_test_files_changed": false
+}

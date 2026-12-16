@@ -1,0 +1,19 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_STDIO_HMOT
+#define CMOTIVE_SYS_STDIO_HMOT
+Package Sys::Stdio {
+Plugin Sys::IO
+
+
+// Preserve the original qualified Stdio API as checked IO forwarding functions.
+Int32 print text : Char* () { Return Sys::IO::print(text); }
+Int32 println text : Char* () { Return Sys::IO::println(text); }
+Int32 printf format : Char* () { Return Sys::IO::printf(format); }
+Int32 printf format : Char* values : Const Sys::IO::FormatArguments* () { Return Sys::IO::printf(format,values); }
+Int32 sprintf destination : Char* format : Char* () { Return Sys::IO::sprintf(destination,format); }
+Int32 sprintf destination : Char* format : Char* values : Const Sys::IO::FormatArguments* () { Return Sys::IO::sprintf(destination,format,values); }
+Int32 scanf format : Char* () { Return Sys::IO::scanf(format); }
+
+}
+#endif
+#####CMotive-End

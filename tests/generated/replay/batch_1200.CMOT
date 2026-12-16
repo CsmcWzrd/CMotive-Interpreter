@@ -1,0 +1,228 @@
+#####CMotive
+I32 Case1200 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Power((U64)(1),(U32)(2),b2);
+If (actual != (I32)(0)) { Println("case 1200: IntegerMath.Power result"); Println(actual); Return 1; }
+e2 : U64[1] = {1};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1200: IntegerMath.Power buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1201 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Power((U64)(18446744073709551615),(U32)(34),b2);
+If (actual != (I32)(-2)) { Println("case 1201: IntegerMath.Power result"); Println(actual); Return 1; }
+e2 : U64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1201: IntegerMath.Power buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1202 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Power((U64)(1),(U32)(12),b2);
+If (actual != (I32)(0)) { Println("case 1202: IntegerMath.Power result"); Println(actual); Return 1; }
+e2 : U64[1] = {1};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1202: IntegerMath.Power buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1203 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Power((U64)(2),(U32)(62),b2);
+If (actual != (I32)(0)) { Println("case 1203: IntegerMath.Power result"); Println(actual); Return 1; }
+e2 : U64[1] = {4611686018427387904};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1203: IntegerMath.Power buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1204 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Power((U64)(1),(U32)(5),b2);
+If (actual != (I32)(0)) { Println("case 1204: IntegerMath.Power result"); Println(actual); Return 1; }
+e2 : U64[1] = {1};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1204: IntegerMath.Power buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1205 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Power((U64)(100),(U32)(3),b2);
+If (actual != (I32)(0)) { Println("case 1205: IntegerMath.Power result"); Println(actual); Return 1; }
+e2 : U64[1] = {1000000};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1205: IntegerMath.Power buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1206 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Power((U64)(1),(U32)(37),b2);
+If (actual != (I32)(0)) { Println("case 1206: IntegerMath.Power result"); Println(actual); Return 1; }
+e2 : U64[1] = {1};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1206: IntegerMath.Power buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1207 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Power((U64)(100),(U32)(4),b2);
+If (actual != (I32)(0)) { Println("case 1207: IntegerMath.Power result"); Println(actual); Return 1; }
+e2 : U64[1] = {100000000};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1207: IntegerMath.Power buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1208 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Power((U64)(100),(U32)(51),b2);
+If (actual != (I32)(-2)) { Println("case 1208: IntegerMath.Power result"); Println(actual); Return 1; }
+e2 : U64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1208: IntegerMath.Power buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1209 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Power((U64)(1),(U32)(57),b2);
+If (actual != (I32)(0)) { Println("case 1209: IntegerMath.Power result"); Println(actual); Return 1; }
+e2 : U64[1] = {1};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1209: IntegerMath.Power buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1210 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Power((U64)(1),(U32)(62),b2);
+If (actual != (I32)(0)) { Println("case 1210: IntegerMath.Power result"); Println(actual); Return 1; }
+e2 : U64[1] = {1};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1210: IntegerMath.Power buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1211 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Power((U64)(0),(U32)(55),b2);
+If (actual != (I32)(0)) { Println("case 1211: IntegerMath.Power result"); Println(actual); Return 1; }
+e2 : U64[1] = {0};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1211: IntegerMath.Power buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1212 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Power((U64)(0),(U32)(29),b2);
+If (actual != (I32)(0)) { Println("case 1212: IntegerMath.Power result"); Println(actual); Return 1; }
+e2 : U64[1] = {0};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1212: IntegerMath.Power buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1213 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Power((U64)(100),(U32)(39),b2);
+If (actual != (I32)(-2)) { Println("case 1213: IntegerMath.Power result"); Println(actual); Return 1; }
+e2 : U64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1213: IntegerMath.Power buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1214 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Power((U64)(1),(U32)(59),b2);
+If (actual != (I32)(0)) { Println("case 1214: IntegerMath.Power result"); Println(actual); Return 1; }
+e2 : U64[1] = {1};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1214: IntegerMath.Power buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1215 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Power((U64)(3),(U32)(18),b2);
+If (actual != (I32)(0)) { Println("case 1215: IntegerMath.Power result"); Println(actual); Return 1; }
+e2 : U64[1] = {387420489};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1215: IntegerMath.Power buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1216 () {
+obj : IntegerMath;
+actual : U64 = obj.Sqrt((U64)(7904806788934915240));
+If (actual != (U64)(2811548823)) { Println("case 1216: IntegerMath.Sqrt result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1217 () {
+obj : IntegerMath;
+actual : U64 = obj.Sqrt((U64)(11574122659149402223));
+If (actual != (U64)(3402076227)) { Println("case 1217: IntegerMath.Sqrt result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1218 () {
+obj : IntegerMath;
+actual : U64 = obj.Sqrt((U64)(12373979109274247641));
+If (actual != (U64)(3517666713)) { Println("case 1218: IntegerMath.Sqrt result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1219 () {
+obj : IntegerMath;
+actual : U64 = obj.Sqrt((U64)(2329847671944281984));
+If (actual != (U64)(1526383854)) { Println("case 1219: IntegerMath.Sqrt result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1220 () {
+obj : IntegerMath;
+actual : U64 = obj.Sqrt((U64)(1579815582487844582));
+If (actual != (U64)(1256907149)) { Println("case 1220: IntegerMath.Sqrt result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1221 () {
+obj : IntegerMath;
+actual : U64 = obj.Sqrt((U64)(17872517239776887937));
+If (actual != (U64)(4227590003)) { Println("case 1221: IntegerMath.Sqrt result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1222 () {
+obj : IntegerMath;
+actual : U64 = obj.Sqrt((U64)(11817885199146365658));
+If (actual != (U64)(3437715113)) { Println("case 1222: IntegerMath.Sqrt result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1223 () {
+obj : IntegerMath;
+actual : U64 = obj.Sqrt((U64)(16560644106340311743));
+If (actual != (U64)(4069477129)) { Println("case 1223: IntegerMath.Sqrt result"); Println(actual); Return 1; }
+Return 0; }
+I32 main () {
+If (Case1200() != 0) { Return 1; }
+If (Case1201() != 0) { Return 1; }
+If (Case1202() != 0) { Return 1; }
+If (Case1203() != 0) { Return 1; }
+If (Case1204() != 0) { Return 1; }
+If (Case1205() != 0) { Return 1; }
+If (Case1206() != 0) { Return 1; }
+If (Case1207() != 0) { Return 1; }
+If (Case1208() != 0) { Return 1; }
+If (Case1209() != 0) { Return 1; }
+If (Case1210() != 0) { Return 1; }
+If (Case1211() != 0) { Return 1; }
+If (Case1212() != 0) { Return 1; }
+If (Case1213() != 0) { Return 1; }
+If (Case1214() != 0) { Return 1; }
+If (Case1215() != 0) { Return 1; }
+If (Case1216() != 0) { Return 1; }
+If (Case1217() != 0) { Return 1; }
+If (Case1218() != 0) { Return 1; }
+If (Case1219() != 0) { Return 1; }
+If (Case1220() != 0) { Return 1; }
+If (Case1221() != 0) { Return 1; }
+If (Case1222() != 0) { Return 1; }
+If (Case1223() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

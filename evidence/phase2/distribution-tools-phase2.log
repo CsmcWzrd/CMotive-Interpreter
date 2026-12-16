@@ -1,0 +1,76 @@
+test_atomic_package_preserves_old_file_on_late_failure (__main__.DistributionToolsTests.test_atomic_package_preserves_old_file_on_late_failure) ... ok
+test_extract_rejects_unsafe_and_conflicting_members_before_writing (__main__.DistributionToolsTests.test_extract_rejects_unsafe_and_conflicting_members_before_writing) ... ok
+test_exz_rehashed_malformed_headers_names_padding_and_profile (__main__.DistributionToolsTests.test_exz_rehashed_malformed_headers_names_padding_and_profile) ... ok
+test_exz_rejects_concatenation_truncation_and_wrong_checksum (__main__.DistributionToolsTests.test_exz_rejects_concatenation_truncation_and_wrong_checksum) ... ok
+test_exz_valid_and_all_packaged_archives_get_native_verification (__main__.DistributionToolsTests.test_exz_valid_and_all_packaged_archives_get_native_verification) ... ok
+test_fixture_package_ignores_generated_caches_and_preserves_source_and_data (__main__.DistributionToolsTests.test_fixture_package_ignores_generated_caches_and_preserves_source_and_data) ... ok
+test_fresh_not_ga_report_allowed_and_stale_report_refused (__main__.DistributionToolsTests.test_fresh_not_ga_report_allowed_and_stale_report_refused) ... ok
+test_manifest_complete_and_unchanged (__main__.DistributionToolsTests.test_manifest_complete_and_unchanged) ... ok
+test_manifest_omissions_duplicates_and_unsafe_paths (__main__.DistributionToolsTests.test_manifest_omissions_duplicates_and_unsafe_paths) ... ok
+test_native_gate_rejects_wrong_binary_unstable_missing_suite_and_changed_log (__main__.DistributionToolsTests.test_native_gate_rejects_wrong_binary_unstable_missing_suite_and_changed_log) ... ok
+test_package_member_preflight_refuses_missing_unsafe_and_nonregular (__main__.DistributionToolsTests.test_package_member_preflight_refuses_missing_unsafe_and_nonregular) ... ok
+test_package_roundtrip_determinism_and_source_preservation (__main__.DistributionToolsTests.test_package_roundtrip_determinism_and_source_preservation) ... ok
+test_private_dependency_lock_rejects_unsafe_names_duplicates_and_non_source_profiles (__main__.DistributionToolsTests.test_private_dependency_lock_rejects_unsafe_names_duplicates_and_non_source_profiles) ... ok
+test_private_dependency_sources_preserve_locks_archives_and_all_notices (__main__.DistributionToolsTests.test_private_dependency_sources_preserve_locks_archives_and_all_notices) ... ERROR
+test_private_dependency_sources_reject_missing_or_changed_required_files (__main__.DistributionToolsTests.test_private_dependency_sources_reject_missing_or_changed_required_files) ... ok
+test_private_runtime_probe_requires_exact_locked_versions_and_real_digest (__main__.DistributionToolsTests.test_private_runtime_probe_requires_exact_locked_versions_and_real_digest) ... ERROR
+test_validation_remains_active_under_python_optimization (__main__.DistributionToolsTests.test_validation_remains_active_under_python_optimization) ... ok
+
+======================================================================
+ERROR: test_private_dependency_sources_preserve_locks_archives_and_all_notices (__main__.DistributionToolsTests.test_private_dependency_sources_preserve_locks_archives_and_all_notices)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tools/native_evidence.py", line 434, in safe_path
+    result.resolve(strict=True).relative_to(root)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1240, in resolve
+    s = self._flavour.realpath(self, strict=strict)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 424, in realpath
+  File "<frozen posixpath>", line 468, in _joinrealpath
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/cmotive-distribution-test-8smanaqn/1-private-release/3rd_party/backend-profiles.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_distribution_tools.py", line 350, in test_private_dependency_sources_preserve_locks_archives_and_all_notices
+    a = distribution.native.dependency_sources(make)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tools/native_evidence.py", line 769, in dependency_sources
+    profile_path = safe_path(root, (base / "backend-profiles.json").as_posix())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tools/native_evidence.py", line 436, in safe_path
+    raise ValueError("Retained path is absent or escapes its root: " + name) from error
+ValueError: Retained path is absent or escapes its root: 3rd_party/backend-profiles.json
+
+======================================================================
+ERROR: test_private_runtime_probe_requires_exact_locked_versions_and_real_digest (__main__.DistributionToolsTests.test_private_runtime_probe_requires_exact_locked_versions_and_real_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tools/native_evidence.py", line 434, in safe_path
+    result.resolve(strict=True).relative_to(root)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1240, in resolve
+    s = self._flavour.realpath(self, strict=strict)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 424, in realpath
+  File "<frozen posixpath>", line 468, in _joinrealpath
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/cmotive-distribution-test-5922p7fu/1-private-release/3rd_party/backend-profiles.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_distribution_tools.py", line 391, in test_private_runtime_probe_requires_exact_locked_versions_and_real_digest
+    sources = distribution.native.dependency_sources(root)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tools/native_evidence.py", line 769, in dependency_sources
+    profile_path = safe_path(root, (base / "backend-profiles.json").as_posix())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tools/native_evidence.py", line 436, in safe_path
+    raise ValueError("Retained path is absent or escapes its root: " + name) from error
+ValueError: Retained path is absent or escapes its root: 3rd_party/backend-profiles.json
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.635s
+
+FAILED (errors=2)

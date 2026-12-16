@@ -1,0 +1,26 @@
+{
+  "version": "0.6.0-dev",
+  "status": "TESTED_DEVELOPMENT_RELEASE",
+  "production_ready": false,
+  "evidence_fresh": true,
+  "source_fingerprint": "67008114880a66fcf1c41e5eb147df43a16f78d8a9616c8d8fccc6f005891164",
+  "test_fingerprint": "0e1bd247f18397755637542c92491922f67c818d1d9bdea0f44bd5911aed2750",
+  "runtime_archive_sha256": "bec9dba50a01d9bd49a837c8c3315c88304390ee8ab865395c4644280d75fccf",
+  "distribution_checks": {
+    "normal": "PASS",
+    "optimized_python": "PASS"
+  },
+  "linux_qualification_jobs": 29,
+  "ordinary_components": 15,
+  "asan_ubsan_components": 15,
+  "asan_ubsan_command_suites": 13,
+  "tsan_components": 7,
+  "tsan_interpreted_suites": 7,
+  "clean_build_identical_exz": 11,
+  "defined_scenarios": 322,
+  "blockers": [
+    "ORIGINAL_LANGUAGE_PARITY",
+    "NATIVE_PLATFORM_QUALIFICATION",
+    "LEAK_QUALIFICATION"
+  ]
+}

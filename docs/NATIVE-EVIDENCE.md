@@ -184,9 +184,14 @@ allows the native loader to locate the recorded DLL/dylib dependencies.
 
 ## Required execution and verification
 
-The enabled network/backend profile requires 82 distinct command records and
-33 suites: the 80 base/suite records plus two private-provider probe commands.
-It includes:
+The current enabled network/backend profile requires 90 distinct command
+records and all 41 required suites: 47 base commands, one command for each
+required suite, and two private-provider probe commands. The verifier derives
+this inventory from `BASE_COMMANDS` and `SUITES` in `tools/native_evidence.py`,
+with the private-runtime commands added when the external profile is enabled.
+These counts describe the current required workload; they do not claim that
+it has executed or passed. Changes to the declared inventory change the
+required workload rather than grandfathering an earlier receipt. It includes:
 
 - Native configure, build, CTest and installation, plus the compiled host probe.
 - Original and relocated command versions, all eight source-extension forms,
@@ -205,8 +210,12 @@ It includes:
 - The complete scalar/vector standard-library replay, stateful models, Sys,
   generic STL, compatibility and extended-precision suites.
 - Pinned patch installer tests and native-evidence validator tests.
+- Runtime/exception and sorting diagnostics, provider IMAP evidence and build
+  receipt controls, and installed-adapter command bindings.
 - HTTP/mail/Telnet, SSH/SNMP, TLS/QUIC, web helpers, crypto/compression, SQLite
   and compiler NonCopyable ownership contracts through the installed commands.
+- XML, regular-expression and Unicode services through the installed commands,
+  together with their native adapter contracts.
 
 The original example inventory remains explicitly check-only. Its completed
 inventory is required, but accepted source files are not counted as executed

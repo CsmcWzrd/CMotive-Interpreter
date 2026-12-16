@@ -1,0 +1,21 @@
+{
+  "scope": "same instrumented command snapshot, updated VM integer-word semantics and missing example fixtures",
+  "runtime_sha256": "9f7c8bc3c7aa8f72a3a43ec610d57644a1e88a5c6fbf54f9cd43cff137c23b8c",
+  "snapshot": "build/sanitized-commands-7zeh3b88/project",
+  "tests": [
+    {
+      "suite": "test_sys_stdlib.py",
+      "exit": 0,
+      "seconds": 18.292,
+      "log": "evidence/sanitized-commands-arithmetic-test_sys_stdlib.log",
+      "log_sha256": "11be4f9544a0d3fa792ddd27a9aae238ed213001f9016a57cb5c218f50ee9469"
+    },
+    {
+      "suite": "test_sys_stl.py",
+      "exit": 0,
+      "seconds": 11.652,
+      "log": "evidence/sanitized-commands-arithmetic-test_sys_stl.log",
+      "log_sha256": "7fd5593980656b6285140a7b8e5420c1c9aea303aec95cfc5fc958dedb2b1b0e"
+    }
+  ]
+}

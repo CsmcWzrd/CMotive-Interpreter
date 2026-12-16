@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "runtime_diagnostics_methods": 13,
+  "native_runtime_checks_per_mode": 151,
+  "apache_methods": 15,
+  "apache_http_methods": 13,
+  "native_process_checks_per_mode": 144,
+  "observed_http_requests": 41,
+  "concurrency": [
+    {
+      "mpm": "event",
+      "observed_worker_pids": [
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247
+      ],
+      "peak_observed_interpreter_processes": 8,
+      "requests": 8
+    },
+    {
+      "mpm": "worker",
+      "observed_worker_pids": [
+        414,
+        415,
+        416,
+        417,
+        418,
+        419,
+        420,
+        421
+      ],
+      "peak_observed_interpreter_processes": 8,
+      "requests": 8
+    }
+  ],
+  "servers": [
+    {
+      "name": "server-1-event",
+      "mpm": "event",
+      "exit_code": 0,
+      "forced_stop": false
+    },
+    {
+      "name": "server-2-event",
+      "mpm": "event",
+      "exit_code": 0,
+      "forced_stop": false
+    },
+    {
+      "name": "server-3-worker",
+      "mpm": "worker",
+      "exit_code": 0,
+      "forced_stop": false
+    }
+  ],
+  "relocation_passed": true,
+  "retained_fixtures": 13,
+  "source_inputs_unchanged": true,
+  "binary_inputs_unchanged": true,
+  "qualification_receipt": "evidence/phase2/apache/qualification-20261215T101934100905Z/receipt.json",
+  "apache_receipt": "evidence/phase2/apache/backend-20261215T101944703459Z/receipt.json",
+  "production_ready": false
+}

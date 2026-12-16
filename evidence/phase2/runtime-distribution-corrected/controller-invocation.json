@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/workspace/scratch/91d2091f9332/recovery/validate_phase2_runtime.py",
+    "--archive",
+    "/workspace/scratch/91d2091f9332/deliverables/CMotive-Interpreter-0.9.0-dev-Linux-x86_64-development-runtime.zip",
+    "--archive-sha256",
+    "2f785a37b71ecb089e8e98299439b95c4c9bbca0ba77d8378c20b7dea7d3fffc",
+    "--output-dir",
+    "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2",
+    "--native-helper",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/tools/native_evidence.py",
+    "--native-helper-sha256",
+    "029f63101fc588c97df49b137f5cefda1bb4dca70aab290757848caaad3f3a0b"
+  ],
+  "controller_sha256": "652884b355c5c2c124e9ceb9d50e3ff992db8c4ddcc3266b2c732a5c9c7af38f",
+  "cwd": "/workspace/scratch/91d2091f9332",
+  "environment": {
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONUTF8": "1",
+    "TZ": "UTC"
+  },
+  "exit_status": 0,
+  "format": 1,
+  "native_helper_sha256": "029f63101fc588c97df49b137f5cefda1bb4dca70aab290757848caaad3f3a0b",
+  "qualification_credit": false,
+  "runtime_report_sha256": "4d9759e0a4b2383827cff8fc98080a051ea887ad48ba594a4b618a67198499fd",
+  "seconds": 13.357674717999544,
+  "status": "PASS",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "0bd4dd193764ef4db35f62d30f9c6d7273fe5634d37cb02140b8c72d652c493a",
+  "timeout_seconds": 300,
+  "validator_sha256": "69493b77bcd4c8124243a0691c95808370e230edfc859c8d4f8130f6c7d7ebbb"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "original_source": "cmotive-0.3.0-selfhost/quality-assurance/cases/features/21_io_string_wide_math.CMOT",
+  "scope": "Original raw/multiline fixed Char array declarations observed via exact output on the patched Parrot runtime",
+  "original_declarations_preserved": true,
+  "compiler": "bin/CMotiveBCC",
+  "compiler_sha256": "33e50e4d69faa096818b242f1240ee0ae57228ccf97696e277e5590794218a24",
+  "runtime_sha256": "ccdf65013f980cca386607edbc00eba7ad55ce4bc3374452a7d153a825341e48",
+  "parrot_library_sha256": "20abe700867721ef568b951f470901231e9fc60e5ee06213ab52a705b24acee4",
+  "parrot_patch_sha256": "130b5ec309d4607f6b371156ecbbd8f34d8e7fe86da38f15a024de26e0dd9bdb",
+  "stdout": " leading \"quoted\" {json} } and { braces / slash \nfirst\nsecond\n",
+  "source": "I32 main () {\nraw : Char[160] = Contains { leading \"quoted\" {json} /} and /{ braces // slash };\nmultiline : Char[64] = Contains {first\nsecond};\nPrintln(raw); Println(multiline); Return 0;\n}"
+}

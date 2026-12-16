@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-c",
+    "print('success')"
+  ],
+  "cwd": "/workspace/scratch/91d2091f9332/recovery/qualification-supervisor",
+  "exit_code": 0,
+  "finished_utc": "2026-12-15T11:03:09.435236+00:00",
+  "format": 1,
+  "helper": {
+    "path": "/workspace/scratch/91d2091f9332/recovery/qualification-supervisor/controls-20261215T110309368793Z/success/launch.json.supervisor.py",
+    "sha256": "95a398ef829fafbda48ee66ec82607d80c08c122ed0073aaf24753621497a43d"
+  },
+  "label": "qualification",
+  "log": "/workspace/scratch/91d2091f9332/recovery/qualification-supervisor/controls-20261215T110309368793Z/success/launch.log",
+  "log_sha256": "81b2bd4ea98c8db66554fbc8d7637a1a69a130f331feb732b75caab4c4868fd5",
+  "owned_group_after_exit": [],
+  "owned_pid": 6,
+  "owned_process_group": 6,
+  "ownership_scope": "Only the process group created by start_new_session=True; no global process search or unrelated signals",
+  "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+  "pid_namespace": "pid:[4026532390]",
+  "production_ready": false,
+  "provenance": "Reusable reconstruction of the native-attempt-3 inline supervisor; not a recovered historical script",
+  "seconds": 0.016747661999943375,
+  "signals": [],
+  "started_utc": "2026-12-15T11:03:09.418291+00:00",
+  "status": "PASS",
+  "stop_request_path": "/workspace/scratch/91d2091f9332/recovery/qualification-supervisor/controls-20261215T110309368793Z/success/STOP_REQUESTED.json",
+  "timeout_seconds": 30.0,
+  "tracked_output_sha256": {},
+  "tracked_outputs": [
+    "/workspace/scratch/91d2091f9332/recovery/qualification-supervisor/controls-20261215T110309368793Z/success/tracked.json"
+  ]
+}

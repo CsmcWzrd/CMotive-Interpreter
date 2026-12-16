@@ -1,0 +1,13 @@
+make: Entering directory '/workspace/scratch/91d2091f9332/cmotive-phase2/apache'
+"/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/bin/apxs" -c -Wc,-std=c11 -Wc,-Wall -Wc,-Wextra -Wc,-Werror mod_cmotive.c cmotive_process.c
+/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/build-1/libtool --silent --mode=compile gcc -std=gnu23 -prefer-pic -O2 -g -fstack-protector-strong  -DLINUX -D_REENTRANT -D_GNU_SOURCE  -I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/include  -I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/include/apr-1   -I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/include/apr-1 -I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/include -std=c11 -Wall -Wextra -Werror  -c -o mod_cmotive.lo mod_cmotive.c && touch mod_cmotive.slo
+/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/build-1/libtool --silent --mode=compile gcc -std=gnu23 -prefer-pic -O2 -g -fstack-protector-strong  -DLINUX -D_REENTRANT -D_GNU_SOURCE  -I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/include  -I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/include/apr-1   -I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/include/apr-1 -I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/include -std=c11 -Wall -Wextra -Werror  -c -o cmotive_process.lo cmotive_process.c && touch cmotive_process.slo
+cmotive_process.c:2:9: error: "_GNU_SOURCE" redefined [-Werror]
+    2 | #define _GNU_SOURCE
+      |         ^~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+cc1: all warnings being treated as errors
+apxs:Error: Command failed with rc=65536
+.
+make: *** [Makefile:7: mod_cmotive.so] Error 1
+make: Leaving directory '/workspace/scratch/91d2091f9332/cmotive-phase2/apache'

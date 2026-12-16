@@ -1,0 +1,71 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_UNICODE_HMOT
+#define CMOTIVE_SYS_UNICODE_HMOT
+// Stateless Unicode class; ordinary value copies are safe.
+// All text sizes are UTF-8 bytes, including embedded NUL. Locale is NUL-free.
+// Transform/size return >=0 bytes or a documented negative error. Validation
+// returns 0 for valid UTF-8 or a negative error. Host errors still halt.
+Package Sys {
+Class Unicode {
+    Public {
+        Boolean Available () { Return cmotive_sys_unicode_available()!=0; }
+        Char* Version () { Return cmotive_sys_unicode_version(); }
+        Char* UnicodeVersion () { Return cmotive_sys_unicode_unicode_version(); }
+        Char* DataVersion () { Return cmotive_sys_unicode_data_version(); }
+        Char* InitializationError () { Return cmotive_sys_unicode_initialization_error(); }
+        Char* ErrorText code : Int () { Return cmotive_sys_unicode_error_text(code); }
+        Int ValidateUTF8 input : Void* count : Int () {
+            Return cmotive_sys_unicode_validate((Char*)input,count);
+        }
+        // Form: 0 NFC, 1 NFD, 2 NFKC, 3 NFKD. No implicit NFKC_Casefold.
+        Int NormalizeSize input : Void* count : Int form : Int () {
+            Return cmotive_sys_unicode_normalize_size((Char*)input,count,form);
+        }
+        Int Normalize input : Void* count : Int form : Int output : Void* capacity : Int () {
+            Return cmotive_sys_unicode_normalize((Char*)input,count,form,(Char*)output,capacity);
+        }
+        Int NFC input : Void* count : Int output : Void* capacity : Int () {
+            Return This.Normalize(input,count,0,output,capacity);
+        }
+        Int NFD input : Void* count : Int output : Void* capacity : Int () {
+            Return This.Normalize(input,count,1,output,capacity);
+        }
+        Int NFKC input : Void* count : Int output : Void* capacity : Int () {
+            Return This.Normalize(input,count,2,output,capacity);
+        }
+        Int NFKD input : Void* count : Int output : Void* capacity : Int () {
+            Return This.Normalize(input,count,3,output,capacity);
+        }
+        // special_i: 0 default folding; 1 ICU EXCLUDE_SPECIAL_I/Turkic rules.
+        Int FoldSize input : Void* count : Int special_i : Int () {
+            Return cmotive_sys_unicode_fold_size((Char*)input,count,special_i);
+        }
+        Int Fold input : Void* count : Int special_i : Int output : Void* capacity : Int () {
+            Return cmotive_sys_unicode_fold((Char*)input,count,special_i,(Char*)output,capacity);
+        }
+        // Locale must be supplied. Empty string is explicit root; NULL never
+        // requests the ambient process default. Nonempty input is an ICU
+        // fully consumed language tag, not an arbitrary ICU locale ID.
+        // Map Null to a bounded invalid tag so the host reports -11005 and
+        // LastError normally, including provider availability and input checks.
+        Int LowerSize input : Void* count : Int locale : Char* () {
+            If (locale == Null) { locale = "_"; }
+            Return cmotive_sys_unicode_lower_size((Char*)input,count,locale);
+        }
+        Int Lower input : Void* count : Int locale : Char* output : Void* capacity : Int () {
+            If (locale == Null) { locale = "_"; }
+            Return cmotive_sys_unicode_lower((Char*)input,count,locale,(Char*)output,capacity);
+        }
+        Int UpperSize input : Void* count : Int locale : Char* () {
+            If (locale == Null) { locale = "_"; }
+            Return cmotive_sys_unicode_upper_size((Char*)input,count,locale);
+        }
+        Int Upper input : Void* count : Int locale : Char* output : Void* capacity : Int () {
+            If (locale == Null) { locale = "_"; }
+            Return cmotive_sys_unicode_upper((Char*)input,count,locale,(Char*)output,capacity);
+        }
+    }
+};
+}
+#endif
+#####CMotive-End

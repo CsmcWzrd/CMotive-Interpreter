@@ -13,6 +13,10 @@ _NATIVE_SPEC = importlib.util.spec_from_file_location(
     'cmotive_native_evidence_for_release', Path(__file__).resolve().with_name('native_evidence.py'))
 platform_evidence = importlib.util.module_from_spec(_NATIVE_SPEC)
 _NATIVE_SPEC.loader.exec_module(platform_evidence)
+_PROVIDER_SPEC = importlib.util.spec_from_file_location(
+    'cmotive_provider_imap_evidence_for_release', Path(__file__).resolve().with_name('provider_imap_evidence.py'))
+provider_imap_evidence = importlib.util.module_from_spec(_PROVIDER_SPEC)
+_PROVIDER_SPEC.loader.exec_module(provider_imap_evidence)
 NATIVE_TARGETS = {
     'Linux-x86_64': 'Linux-x86_64',
     'Windows-x86_64': 'Windows-x86_64',
@@ -32,17 +36,31 @@ REQUIRED_SUITES = frozenset(('integration', 'driver-hardening', 'compiler-semant
     'original-semantic-probes', 'main-arguments', 'sys-compatibility', 'native-components',
     'original-language-replay', 'sanitized-commands', 'sys-extended', 'clean-build',
     'release-evidence', 'original-examples-inventory', 'class-value-arrays',
-    'legacy-compatibility', 'array-value-models', 'native-evidence', 'formatted-output', 'format-library', 'network-backend'))
+    'legacy-compatibility', 'array-value-models', 'native-evidence', 'formatted-output', 'format-library', 'network-backend',
+    'runtime-diagnostics', 'sorting-diagnostic', 'provider-imap-evidence', 'provider-build-records', 'adapter-bindings', 'apache-backend'))
 NATIVE_COMPONENTS = frozenset(('exz', 'platform', 'compiler-fuzz', 'preprocessor',
     'host-services', 'extended-bridge', 'format-bridge', 'embedding', 'embedding-lifetime',
-    'lifetime-paths', 'master-lifetime', 'callback', 'alarm', 'offsets', 'random', 'integer-opcodes'))
-VM_COMPONENTS = NATIVE_COMPONENTS - {'exz', 'platform', 'compiler-fuzz', 'preprocessor', 'host-services'}
+    'lifetime-paths', 'master-lifetime', 'callback', 'alarm', 'offsets', 'random', 'integer-opcodes',
+    'xml', 'regex', 'unicode'))
+VM_COMPONENTS = NATIVE_COMPONENTS - {'exz', 'platform', 'compiler-fuzz', 'preprocessor', 'host-services', 'xml', 'regex', 'unicode'}
+BACKEND_NATIVE_MARKERS = {
+    'xml': r'^xml: ([1-9][0-9]*) checks passed\n\Z',
+    'regex': r'^regex native: ([1-9][0-9]*) checks passed\n\Z',
+    'unicode': r'^Unicode native: ([1-9][0-9]*) checks passed\n\Z',
+}
+BACKEND_SNAPSHOT_INPUTS = (
+    'src/host_extensions.h', 'src/host_intrinsics.def', 'stdlib/Sys.CMOT',
+    'src/host_xml.c', 'src/xml_intrinsics.def', 'stdlib/include/Sys/XML.HMOT', 'tests/test_xml.c', 'tests/test_xml.py',
+    'src/host_regex.c', 'src/regex_intrinsics.def', 'stdlib/include/Sys/Regex.HMOT', 'tests/test_regex.c', 'tests/test_regex.py',
+    'src/host_unicode.c', 'src/unicode_intrinsics.def', 'stdlib/include/Sys/Unicode.HMOT', 'tests/test_unicode.c', 'tests/test_unicode.py',
+)
 SANITIZED_SUITES = frozenset(('test_tool_images', 'test_integration',
     'test_compiler_semantics', 'test_language_completion', 'test_main_arguments',
     'test_driver_hardening', 'test_sys_stdlib', 'test_sys_stl',
     'test_sys_compatibility', 'test_sys_extended', 'test_class_value_arrays',
     'test_legacy_compatibility', 'test_array_value_models', 'test_formatted_output', 'test_format_library',
-    'test_web_backend', 'test_backend_services', 'test_network_transfer', 'test_ssh_snmp', 'test_tls_quic', 'test_database', 'test_noncopyable'))
+    'test_web_backend', 'test_backend_services', 'test_network_transfer', 'test_ssh_snmp', 'test_tls_quic', 'test_database', 'test_noncopyable',
+    'test_xml', 'test_regex', 'test_unicode', 'test_runtime_diagnostics'))
 
 
 def sha(path):
@@ -79,10 +97,11 @@ def source_fingerprint():
               'vendor/parrot-runtime-patches.json')]
     paths += list((ROOT/'vendor').glob('*.zip'))
     paths += list((ROOT/'vendor').glob('*.patch'))
+    paths += platform_evidence.phase2_product_inputs(ROOT)
     base = ROOT/'3rd_party'
     if base.is_dir():
-        paths += [p for p in base.iterdir() if p.is_file() and p.suffix in {'.json', '.py', '.sh', '.txt', '.md', '.c'}]
-        for directory in ('downloads', 'licenses', 'test-downloads'):
+        paths += [p for p in base.iterdir() if p.is_file() and p.suffix in {'.json', '.py', '.sh', '.txt', '.md', '.c', '.patch'}]
+        for directory in ('downloads', 'licenses', 'test-downloads', 'source-verification'):
             paths += [p for p in (base/directory).rglob('*') if p.is_file()]
     return fingerprint(paths)
 
@@ -92,19 +111,30 @@ def test_fingerprint():
     fixtures = ROOT/'tests/fixtures'
     paths += [p for p in fixtures.rglob('*') if p.is_file() and p.suffix not in {'.pyc', '.pyo'}
               and '__pycache__' not in p.relative_to(fixtures).parts[:-1]]
+    paths += platform_evidence.phase2_test_inputs(ROOT)
     paths += [ROOT/name for name in ('stdlib/api-baseline.json', 'tools/qualify_linux.py',
               'tools/release_gate.py', 'tools/package_release.py',
               'tools/check_distribution.py', 'tools/build_examples.sh',
               'tools/qualify_native.py', 'tools/test_host_services.sh',
               'tools/qualify_native_components.py', 'tools/qualify_sanitized_commands.py',
               'tools/check_clean_build.py', 'tools/qualify_race.py',
-              'tools/native_evidence.py', 'tools/qualification_preflight.py', 'tools/network_build.py', 'tools/qualify_network.py')]
+              'tools/native_evidence.py', 'tools/qualification_preflight.py', 'tools/network_build.py', 'tools/qualify_network.py',
+              'tools/diagnose_sorting.py', 'tools/provider_imap_evidence.py')]
     return fingerprint(paths)
 
 
 def current_binary_hashes():
     paths = list(BINARY_PATHS)
     paths += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'3rd_party/install/lib').glob('*.so*')) if p.is_file() and not p.is_symlink()]
+    # The threaded backend is an executed product, not only a source recipe.
+    # Bind its server, native module and private DSOs to the same receipt.
+    apache = ROOT / '3rd_party/apache/install'
+    paths += [p.relative_to(ROOT).as_posix() for p in
+              [ROOT/'apache/mod_cmotive.so', apache/'bin/httpd']
+              if p.is_file() and not p.is_symlink()]
+    for directory in ('lib', 'modules'):
+        paths += [p.relative_to(ROOT).as_posix() for p in sorted((apache/directory).glob('*.so*'))
+                  if p.is_file() and not p.is_symlink()]
     return {name: sha(ROOT/name) if (ROOT/name).is_file() else None for name in paths}
 
 
@@ -358,6 +388,15 @@ def native_component_errors(report, source_id, test_id, binaries):
         command = commands.get(str(row.get('mode'))+'-'+str(row.get('name')), {})
         if command.get('exit') != 0 or command.get('log') != row.get('run_log') or command.get('log_sha256') != row.get('run_log_sha256'):
             errors.append(component + ': run does not match a successful command record')
+        if row.get('name') in BACKEND_NATIVE_MARKERS:
+            log = safe_report_path(row.get('run_log'))
+            match = re.search(BACKEND_NATIVE_MARKERS[row['name']], log.read_text(errors='replace'), re.MULTILINE) if log is not None else None
+            argv = command.get('command', [])
+            work = retained_path(report.get('work_directory'))
+            binary = work / str(row.get('mode')) / row['name'] if work is not None else None
+            if (match is None or type(row.get('checks')) is not int or row['checks'] != int(match.group(1)) or
+                    binary is None or not isinstance(argv, list) or len(argv) != 1 or retained_path(argv[0]) != binary):
+                errors.append(component + ': new backend native assertions did not finish')
         if row.get('name') != 'integer-opcodes':
             build = commands.get(str(row.get('mode'))+'-'+str(row.get('name'))+'-build', {})
             if build.get('exit') != 0 or build.get('log') != row.get('build_log'):
@@ -385,10 +424,14 @@ def network_snapshot_errors(report, label):
     peers = {p.relative_to(ROOT).as_posix():sha(p) for p in (ROOT/'3rd_party/test-tools').rglob('*')
              if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc'}
     base = ROOT/'3rd_party'
-    paths = [p for p in base.glob('*') if p.is_file() and p.suffix in {'.json','.py','.sh','.txt','.md','.c'}]
-    paths += [p for name in ('downloads','licenses','test-downloads') for p in (base/name).rglob('*') if p.is_file()]
+    paths = [p for p in base.glob('*') if p.is_file() and p.suffix in {'.json','.py','.sh','.txt','.md','.c','.patch'}]
+    paths += [p for name in ('downloads','licenses','test-downloads','source-verification') for p in (base/name).rglob('*') if p.is_file()]
     sources = {p.relative_to(ROOT).as_posix():sha(p) for p in paths}
     errors = []
+    try:
+        platform_evidence._network_build_module().verify_sdk(ROOT)
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError) as error:
+        errors.append(label + ': diagnostic SDK source-build identity is invalid: ' + str(error))
     if not sdk or report.get('network_sdk_sha256') != sdk:
         errors.append(label + ': complete diagnostic SDK identity is missing or changed')
     if not peers or report.get('peer_tool_sha256') != peers:
@@ -431,7 +474,7 @@ def sanitized_command_errors(report, source_id, test_id, binaries, components):
         errors.append(label + ': runtime differs from the instrumented component qualification')
     required = ('tools/qualify_sanitized_commands.py', 'tools/release_gate.py',
                 'src/compiler.c', 'src/host_bridge.c', 'src/host_services.c',
-                'src/driver.c', 'vendor/parrot-runtime-patches.json')
+                'src/driver.c', 'vendor/parrot-runtime-patches.json') + BACKEND_SNAPSHOT_INPUTS
     errors += check_manifest(report.get('snapshot_input_sha256'), required, label)
     errors += retained_manifest_errors(report.get('snapshot_directory'), report.get('snapshot_input_sha256'), required, label + ': snapshot inputs')
     suites = report.get('suites', [])
@@ -538,12 +581,38 @@ def clean_build_errors(report, source_id, test_id, binaries):
                         external.get('recipe_sha256') != sha(ROOT/'3rd_party/build_native.py') or
                         external.get('lock_sha256') != sha(ROOT/'3rd_party/lock.json')):
                     errors.append(label + ': private SDK was not built from current locked sources')
-            except (ValueError, OSError, KeyError, TypeError):
+                rebuilt = retained_path(directory)
+                if rebuilt is None:
+                    raise ValueError('rebuilt SDK directory is absent')
+                states = platform_evidence._network_build_module().verify_sdk(rebuilt)
+                curl_state, backend_state = states['curl_patch'], states['backend_providers']
+                if (external.get('curl_modification_state_sha256') != sha(rebuilt/'3rd_party/install/share/cmotive/curl-modification.json') or
+                        external.get('curl_modification_inputs') != curl_state['inputs'] or
+                        external.get('backend_provider_state_sha256') != sha(rebuilt/'3rd_party/install/share/cmotive/backend-providers.json') or
+                        external.get('backend_provider_inputs') != backend_state['inputs'] or
+                        external.get('backend_observed_features') != backend_state['observed_features']):
+                    errors.append(label + ': current provider source-build/probe/artifact binding differs')
+            except (ValueError, OSError, KeyError, TypeError, RuntimeError):
                 errors.append(label + ': malformed third-party build receipt')
         dependency_manifest = build.get('third_party_sdk_sha256')
         dependency_required = ('3rd_party/install/include/curl/curl.h', '3rd_party/install/include/sqlite3.h',
-                               '3rd_party/install/lib/libcurl.so.4', '3rd_party/install/lib/libsqlite3.so.0')
+                               '3rd_party/install/lib/libcurl.so.4', '3rd_party/install/lib/libsqlite3.so.0',
+                               '3rd_party/install/include/libxml2/libxml/parser.h', '3rd_party/install/include/pcre2.h',
+                               '3rd_party/install/include/unicode/uvernum.h',
+                               '3rd_party/install/lib/libxml2.so.16', '3rd_party/install/lib/libpcre2-8.so.0',
+                               '3rd_party/install/lib/libicuuc.so.79', '3rd_party/install/lib/libicudata.so.79',
+                               '3rd_party/install/bin/cmotive-backend-probe',
+                               '3rd_party/install/share/cmotive/curl-modification.json',
+                               '3rd_party/install/share/cmotive/backend-providers.json')
         errors += retained_manifest_errors(directory, dependency_manifest, dependency_required, label + ': rebuilt private SDK')
+        sdk_root = retained_path(str(Path(directory)/'3rd_party/install')) if isinstance(directory, str) else None
+        if sdk_root is None or not sdk_root.is_dir():
+            errors.append(label + ': rebuilt private SDK directory is absent')
+        else:
+            sdk_paths = [path for path in sdk_root.rglob('*') if path.is_file()]
+            measured_sdk = {'3rd_party/install/' + path.relative_to(sdk_root).as_posix(): sha(path) for path in sdk_paths}
+            if any(path.is_symlink() for path in sdk_paths) or dependency_manifest != measured_sdk:
+                errors.append(label + ': complete rebuilt private SDK inventory differs')
         resolutions = build.get('loader_resolution', [])
         required_binaries = {'bin/CMotive', 'bin/CMotiveBCC', 'bin/build-tool-images', 'vendor/parrot-master/parrot'}
         if not isinstance(resolutions, list):
@@ -568,11 +637,30 @@ def clean_build_errors(report, source_id, test_id, binaries):
                 errors.append(label + ': loader record differs from its executed command')
             if row.get('binary', '').startswith('bin/'):
                 loaded = row.get('private_network_sha256')
+                sonames = row.get('private_network_sonames')
                 prefix = str(PurePosixPath(directory)/'3rd_party/install/lib')+'/' if isinstance(directory, str) else ''
-                if not isinstance(loaded, dict) or len(loaded) < 11 or not prefix or any(not name.startswith(prefix) for name in loaded):
+                stems = {stem for values in platform_evidence.PRIVATE_LIBRARY_STEMS.values() for stem in values}
+                if (not isinstance(loaded, dict) or not isinstance(sonames, dict) or not prefix or
+                        any(not isinstance(name, str) or not name.startswith(prefix) for name in loaded) or
+                        set(sonames.values()) != set(loaded) or
+                        any(not isinstance(name, str) or not any(name == stem or name.startswith(stem + '.') for stem in stems) for name in sonames) or
+                        not all(any(name == stem or name.startswith(stem + '.') for name in sonames) for stem in stems)):
                     errors.append(label + ': fresh command did not identify all private dependency libraries')
                 else:
                     errors += check_manifest(loaded, set(loaded), label + ': freshly loaded private dependencies')
+                    log = safe_report_path(row.get('log'))
+                    observed = {}
+                    if log is not None:
+                        for soname, resolved in re.findall(r'^\s*(\S+)\s*=>\s*(.*?)\s+\(0x[0-9a-fA-F]+\)\s*$', log.read_text(errors='replace'), re.MULTILINE):
+                            if not any(soname == stem or soname.startswith(stem + '.') for stem in stems):
+                                continue
+                            path = retained_path(resolved)
+                            if soname in observed or path is None:
+                                errors.append(label + ': duplicate or external private dependency in loader output')
+                            else:
+                                observed[soname] = path.relative_to(ROOT.resolve()).as_posix()
+                    if observed != sonames:
+                        errors.append(label + ': private dependency inventory differs from the executed loader output')
     comparisons = report.get('comparisons', [])
     if not isinstance(comparisons, list):
         return errors + [label + ': invalid comparisons']
@@ -617,7 +705,7 @@ def race_receipt_errors(report, source_id, test_id, binaries):
         if report.get(flag) is not True:
             errors.append(label + ': ' + flag + ' not established')
     required_inputs = ('tools/qualify_race.py', 'tools/release_gate.py', 'src/compiler.c',
-                       'src/host_services.c', 'src/host_bridge.c', 'vendor/parrot-runtime-patches.json')
+                       'src/host_services.c', 'src/host_bridge.c', 'vendor/parrot-runtime-patches.json') + BACKEND_SNAPSHOT_INPUTS
     errors += check_manifest(report.get('snapshot_input_sha256'), required_inputs, label)
     errors += retained_manifest_errors(report.get('snapshot_directory'), report.get('snapshot_input_sha256'), required_inputs, label + ': copied inputs')
     errors += retained_manifest_errors(report.get('snapshot_directory'), report.get('artifact_sha256'), BINARY_PATHS, label + ': artifacts')
@@ -628,13 +716,15 @@ def race_receipt_errors(report, source_id, test_id, binaries):
     artifacts = report.get('artifact_sha256', {})
     if not isinstance(artifacts, dict) or artifacts.get('lib/libparrot.so.8.2.0') != report.get('instrumented_runtime_sha256'):
         errors.append(label + ': command runtime differs from the instrumented SDK')
-    components_required = {'host-services', 'embedding', 'embedding-lifetime', 'lifetime-paths', 'extended-bridge', 'format-bridge', 'callback', 'alarm'}
-    suites_required = {'test_tool_images', 'test_sys_stdlib', 'test_sys_stl', 'test_sys_compatibility', 'test_sys_extended', 'test_class_value_arrays', 'test_array_value_models', 'test_formatted_output', 'test_format_library', 'test_web_backend', 'test_backend_services', 'test_network_transfer', 'test_ssh_snmp', 'test_tls_quic', 'test_database', 'test_noncopyable'}
+    native_components = {'host-services', 'xml', 'regex', 'unicode'}
+    components_required = native_components | {'embedding', 'embedding-lifetime', 'lifetime-paths', 'extended-bridge', 'format-bridge', 'callback', 'alarm'}
+    suites_required = {'test_tool_images', 'test_sys_stdlib', 'test_sys_stl', 'test_sys_compatibility', 'test_sys_extended', 'test_class_value_arrays', 'test_array_value_models', 'test_formatted_output', 'test_format_library', 'test_web_backend', 'test_backend_services', 'test_network_transfer', 'test_ssh_snmp', 'test_tls_quic', 'test_database', 'test_noncopyable', 'test_xml', 'test_regex', 'test_unicode'}
     commands_required = {'probe-build-clean', 'probe-build-intentional-race', 'probe-clean', 'probe-intentional-race',
                          'parrot-patches', 'parrot-configure', 'parrot-build', 'parrot-symbols', 'command-images',
                          'command-link-CMotive', 'command-link-CMotiveBCC', 'command-link-build-tool-images',
                          'library-CMotiveAndObjective', 'library-Sys', 'library-SysSTL'}
     commands_required |= components_required | {name+'-build' for name in components_required} | suites_required
+    commands_required.add('unicode-concurrent-first')
     rows = report.get('commands')
     if report.get('runtime_reused') is True:
         record = report.get('runtime_build_receipt', {})
@@ -705,13 +795,56 @@ def race_receipt_errors(report, source_id, test_id, binaries):
         if not isinstance(row, dict):
             continue
         name = row.get('name')
-        if row.get('status') != 'PASS' or (name != 'host-services' and row.get('whole_vm_instrumented') is not True):
+        if row.get('status') != 'PASS' or (name not in native_components and row.get('whole_vm_instrumented') is not True):
             errors.append(label + ': component did not pass with required instrumentation')
         errors += evidence_log_errors(row, label + ': component', 'run_log', 'run_log_sha256')
         command = commands.get(name, {})
         if command.get('exit') != 0 or command.get('log') != row.get('run_log') or command.get('log_sha256') != row.get('run_log_sha256'):
             errors.append(label + ': component does not match its executed command')
         errors += retained_manifest_errors(report.get('work_directory'), {name: row.get('binary_sha256')}, (name,), label + ': component binary')
+        if name in BACKEND_NATIVE_MARKERS:
+            log = safe_report_path(row.get('run_log'))
+            match = re.search(BACKEND_NATIVE_MARKERS[name], log.read_text(errors='replace'), re.MULTILINE) if log is not None else None
+            build_argv = commands.get(name + '-build', {}).get('command', [])
+            expected_source = 'tests/test_' + name + '.c'
+            argv = command.get('command', [])
+            work = retained_path(report.get('work_directory'))
+            binary = work / name if work is not None else None
+            if (match is None or type(row.get('checks')) is not int or row['checks'] != int(match.group(1)) or
+                    row.get('whole_vm_instrumented') is not False or row.get('external_provider_instrumented') is not False or
+                    not isinstance(build_argv, list) or '-fsanitize=thread' not in build_argv or
+                    build_argv.count(expected_source) != 1 or 'src/host_' + name + '.c' in build_argv or
+                    binary is None or not isinstance(argv, list) or len(argv) != 1 or retained_path(argv[0]) != binary):
+                errors.append(label + ': backend adapter assertion or first-party TSan profile differs: ' + str(name))
+        if name == 'unicode':
+            first = row.get('concurrent_first_use', {})
+            executed = commands.get('unicode-concurrent-first', {})
+            log = safe_report_path(first.get('log')) if isinstance(first, dict) else None
+            output = log.read_text(errors='replace') if log is not None else ''
+            match = re.fullmatch(r'Unicode group concurrent_first_use: ([1-9][0-9]*) checks passed\nUnicode native: \1 checks passed\n', output)
+            argv = executed.get('command', [])
+            work = retained_path(report.get('work_directory'))
+            binary = work / 'unicode' if work is not None else None
+            if (not isinstance(first, dict) or first.get('command') != 'unicode-concurrent-first' or
+                    first.get('log') != executed.get('log') or first.get('log_sha256') != executed.get('log_sha256') or
+                    log is None or sha(log) != first.get('log_sha256') or match is None or
+                    type(first.get('checks')) is not int or first['checks'] != int(match.group(1)) or
+                    binary is None or not isinstance(argv, list) or len(argv) != 2 or retained_path(argv[0]) != binary or argv[1] != 'concurrent-first'):
+                errors.append(label + ': fresh-process Unicode simultaneous initialization is incomplete')
+    audit_record = report.get('native_backend_loader_audit', {})
+    audit_path = retained_path(audit_record.get('path')) if isinstance(audit_record, dict) else None
+    work = retained_path(report.get('work_directory'))
+    snapshot = retained_path(report.get('snapshot_directory'))
+    try:
+        if audit_path is None or work is None or snapshot is None or sha(audit_path) != audit_record.get('sha256'):
+            raise ValueError('retained native backend loader audit is missing or changed')
+        expected_audit = platform_evidence.audit_linux_runtime(work, [work / name for name in ('xml', 'regex', 'unicode')],
+            platform_evidence.runtime_libraries(snapshot / '3rd_party/install/lib'),
+            sanitizer_pins=report.get('sanitizer_runtime_sha256'))
+        if json.loads(audit_path.read_text()) != expected_audit:
+            raise ValueError('native backend loader observation differs from the exact TSan pins/private SDK')
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        errors.append(label + ': ' + str(error))
     suites = report.get('suites', [])
     if not isinstance(suites, list):
         errors.append(label + ': invalid interpreted-suite records')
@@ -725,7 +858,7 @@ def race_receipt_errors(report, source_id, test_id, binaries):
         if row.get('status') != 'PASS' or row.get('exit') != 0 or commands.get(row.get('name')) != row:
             errors.append(label + ': interpreted suite does not match a passing executed command')
         errors += evidence_log_errors(row, label + ': interpreted suite')
-    if report.get('completed_native_components') != 1 or report.get('completed_whole_vm_components') != len(components_required) - 1 or report.get('completed_interpreted_suites') != len(suites_required):
+    if report.get('completed_native_components') != len(native_components) or report.get('completed_whole_vm_components') != len(components_required - native_components) or report.get('completed_interpreted_suites') != len(suites_required):
         errors.append(label + ': recorded completion totals differ from required scope')
     if report.get('host', {}).get('system') != 'Linux' or report.get('host', {}).get('machine') != 'x86_64':
         errors.append(label + ': wrong execution host')
@@ -808,6 +941,7 @@ def network_unittest_result_errors(text, count, skipped, label, *, allow_strict_
 
 def network_receipt_errors(report, source_id=None, test_id=None, binaries=None):
     errors = []
+    errors += provider_imap_evidence.receipt_errors(ROOT, report.get('provider_imap'))
     source_id = source_fingerprint() if source_id is None else source_id
     test_id = test_fingerprint() if test_id is None else test_id
     binaries = current_binary_hashes() if binaries is None else binaries
@@ -815,10 +949,15 @@ def network_receipt_errors(report, source_id=None, test_id=None, binaries=None):
         errors.append('network/backend qualification is absent or failed')
     if report.get('source_fingerprint') != source_id or report.get('test_fingerprint') != test_id or report.get('binary_sha256') != binaries:
         errors.append('network/backend source, tests or binary identity differs')
+    try:
+        platform_evidence._network_build_module().verify_sdk(ROOT)
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError) as error:
+        errors.append('network/backend current private source-build identity is invalid: ' + str(error))
     for name in ('source_identity_unchanged', 'test_identity_unchanged', 'binary_identity_unchanged', 'sdk_identity_unchanged', 'peer_identity_unchanged'):
         if report.get(name) is not True:
             errors.append('network/backend stability not established: ' + name)
-    expected = {'test_web_backend', 'test_backend_services', 'test_network_transfer', 'test_ssh_snmp', 'test_tls_quic', 'test_database', 'test_noncopyable'}
+    expected = {'test_web_backend', 'test_backend_services', 'test_network_transfer', 'test_ssh_snmp', 'test_tls_quic', 'test_database', 'test_noncopyable',
+                'test_xml', 'test_regex', 'test_unicode'}
     rows = report.get('suites', [])
     if not isinstance(rows, list) or {r.get('name') for r in rows if isinstance(r, dict)} != expected or len(rows) != len(expected):
         errors.append('network/backend suite inventory differs')
@@ -934,7 +1073,7 @@ def evaluate():
         'full_imap4rev2_conformance':False,
         'remaining':['Complete RFC9051 interoperability/conformance beyond the tested UID/search subset',
                      'Asynchronous transfer cancellation and scheduler integration',
-                     'Further requested backend facilities: XML/Unicode/regex engines and server/gateway APIs'],
+                     'Remaining typed IMAP operations and broader MIME/session/database facilities beyond the documented APIs'],
         'implemented_scope_document':'docs/PYTHON-PHP-BACKEND-MAP.md'}})
     if errors:
         blockers.append({'id': 'EVIDENCE_FRESHNESS', 'detail': errors})
@@ -1005,7 +1144,7 @@ def evaluate():
             'evidence_errors': race_errors,
         }})
     return {
-        'version': '0.8.0-dev', 'status': 'NOT_GA' if blockers else 'GA',
+        'version': '0.9.0-dev', 'status': 'NOT_GA' if blockers else 'GA',
         'production_ready': not blockers, 'evidence_fresh': not errors,
         'source_fingerprint': source_id, 'test_fingerprint': test_fingerprint(),
         'binary_sha256': current_binary_hashes(),

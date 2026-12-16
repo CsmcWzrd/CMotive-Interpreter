@@ -1,0 +1,33 @@
+{
+  "rows": [
+    {
+      "flags": 0,
+      "exit": 0,
+      "stdout": "{\"cycles\":36,\"flags\":0,\"live_bytes_after_4\":4590477,\"live_bytes_after_20\":22650893,\"live_bytes_after_36\":40711309}\n",
+      "stderr": ""
+    },
+    {
+      "flags": 512,
+      "exit": 0,
+      "stdout": "{\"cycles\":36,\"flags\":512,\"live_bytes_after_4\":75317,\"live_bytes_after_20\":75317,\"live_bytes_after_36\":75317}\n",
+      "stderr": ""
+    }
+  ],
+  "compiler_command": [
+    "cc",
+    "-std=c11",
+    "-O1",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-fno-omit-frame-pointer",
+    "-DCM_SANITIZER_ALLOCATION_COUNTERS",
+    "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/include",
+    "tests/test_parrot_lifetime.c",
+    "-L/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib",
+    "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib",
+    "-lparrot",
+    "-o",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/test_parrot_lifetime"
+  ]
+}

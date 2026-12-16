@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "commands": [
+    {
+      "name": "parrot",
+      "command": [
+        "sh",
+        "tools/build_parrot.sh",
+        "vendor/parrot-master"
+      ],
+      "exit": 0,
+      "seconds": 30.437,
+      "log": "evidence/canonical-seven-patch-parrot.log",
+      "log_sha256": "f9fd1960f4ffb9dcbb77509350b36f8b266b6a11e40f3063a16b0df4cd55226e"
+    },
+    {
+      "name": "commands-libraries",
+      "command": [
+        "make",
+        "-B",
+        "-j2",
+        "CFLAGS=-O2 -g -Werror",
+        "all",
+        "stdlib"
+      ],
+      "exit": 0,
+      "seconds": 18.047,
+      "log": "evidence/canonical-seven-patch-commands-libraries.log",
+      "log_sha256": "43d30145dfafa5da71791d23075176dd1719b6cb769e3a45c3bf582d42672a53"
+    },
+    {
+      "name": "examples",
+      "command": [
+        "sh",
+        "tools/build_examples.sh"
+      ],
+      "exit": 0,
+      "seconds": 2.275,
+      "log": "evidence/canonical-seven-patch-examples.log",
+      "log_sha256": "434b692204487eb0a0cfe3f4970ec4679933345a6bb6f7c0348fffbd08e83162"
+    }
+  ]
+}

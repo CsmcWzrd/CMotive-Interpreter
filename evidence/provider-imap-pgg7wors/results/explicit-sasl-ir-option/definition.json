@@ -1,0 +1,19 @@
+{
+  "auth": "PLAIN",
+  "caller_ir": true,
+  "certificate": "server",
+  "coalesce": false,
+  "completion": "OK",
+  "completion_text": "capabilities complete",
+  "expected_phase": "refresh",
+  "implicit_tls": false,
+  "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+  "ir": true,
+  "name": "explicit-sasl-ir-option",
+  "policy": "default",
+  "reports": [
+    "IMAP4rev1 AUTH=PLAIN"
+  ],
+  "result": 0,
+  "starttls_status": "OK"
+}

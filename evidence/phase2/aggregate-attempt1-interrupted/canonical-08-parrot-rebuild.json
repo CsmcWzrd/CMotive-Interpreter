@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "scope": "Canonical ordinary Parrot SDK/runtime reconstruction, command relink and generated EXZ stability; aggregate qualification remains separate.",
+  "archive_sha256": "ed78ba952fcb80611c46eb83974ac4a37c7be415818344dd6dac2a43761aaa8f",
+  "old_canonical_runtime_sha256": "4555e0eef596830ceb833e7ad1c30a771491fd1d3f3e3ba7218615ed351ead34",
+  "old_recovered_sdk_runtime_sha256": "d7ccae05188f03967c45e462607d8baac0f083d64652188b294e4e22f96be107",
+  "canonical_runtime_sha256": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+  "sdk_runtime_sha256": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+  "sdk_config_sha256": "fd79f2d546d7e62e2ba827de03144f5eddc1a732e74947da6ee6d55a29525cd3",
+  "sdk_makefile_sha256": "d35a8ee420a798936402b7aa8315a3dd9eccc5e067faa0fcf484351b00a5e111",
+  "sdk_executable_sha256": "7357ebda05c3c4ef69a1d08c468e11f91cf384f24038ae342e122e2b4b4c3bc0",
+  "recipe_sha256": "90bb1d62f734d858270bd8f125b14eb8a8012337e4694f37399478c3a932febf",
+  "commands": [
+    "sh tools/build_parrot.sh",
+    "make -B -j2 all stdlib",
+    "sh tools/build_examples.sh"
+  ],
+  "logs": {
+    "evidence/parrot-configure.log": "47e61bd06a2874210d02e9900efc842df41c88325ec00eceb1a2809936305fd2",
+    "evidence/parrot-build.log": "ff3bae35d49d7837ab8fcc84b8c7e05e9ab74fcd592af17dfb8bd7493b340013",
+    "evidence/parrot-version.txt": "fbfa1ed683d8c627522533e78ca55a1dba965e69ffc29db0e5e2c59e91f3ab0d"
+  },
+  "exz_byte_identical_to_before_rebuild": true,
+  "exz_sha256": {
+    "libexec/CMotiveBCC.exz": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47",
+    "libexec/CMotive.exz": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e",
+    "stdlib/CMotiveAndObjective.exz": "b98ed8bd76de303798ac4606df014cafc8ddc2295479c79d9630522682c78df6",
+    "stdlib/SysSTL.exz": "1d05d27fc188ecb505859f90e3710a659229cb11d13f3ccf9f94c52727a2d8ca",
+    "stdlib/Sys.exz": "add8c67954f18a8195eee2852fb2df0c7a712bcbe56d0a4fbac7158b951d11a9",
+    "examples/sys-library-demo.exz": "0697662306e652ad0bdf1a0c392166f064d735949bf282618fbda2163cf1e991",
+    "examples/formatted-output.exz": "a7c5f7e13164b4afce003cfd60565730a39d5889cf7d4eb6c6b17b17b72c9b78",
+    "examples/math.exz": "0b00cfd8e9fc8467b844ae618a00829f9d48711acd7cb9067b27de58abea9387",
+    "examples/sample-example.exz": "bf28f5ab1dc6d978065d4e45f2371033fcc290c321db445df30bee2023f02408",
+    "examples/linked.exz": "687f17da80b559abace67562b8f6c805b95164e982630aa2705e3ad903e7be1c",
+    "examples/stl-library-demo.exz": "dd5da3bcec5cb5a073070ae98518fec4e16c1c9f932f727281035524ac2bd691",
+    "examples/classes.exz": "197da4e6c61d99e5b06a91e1efe0ce25d9896d3a76861e76e7c90a8287a54dd6"
+  },
+  "command_versions": {
+    "bin/CMotive": "CMotive 0.8.0-dev; Parrot 8.2.0-devel / PBC 13.1 (Artistic License 2.0); EXZ format 2; module ABI 7",
+    "bin/CMotiveBCC": "CMotiveBCC 0.8.0-dev; Parrot 8.2.0-devel / PBC 13.1 (Artistic License 2.0); EXZ format 2; module ABI 7"
+  }
+}

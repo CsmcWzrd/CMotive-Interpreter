@@ -55,7 +55,7 @@ typedef struct resource {
     } object;
 } resource;
 struct cm_host_context {
-    FILE *input, *output, *diagnostics;
+    FILE *input, *output, *diagnostics, *log_output, *log_file;
     resource *handles;
     int64_t next_id, current_thread;
     int last_error, log_level;
@@ -145,12 +145,14 @@ cm_host_context *cm_host_create(FILE *input, FILE *output, FILE *diagnostics) {
     if(!context->numeric_locale){free(context->handles);free(context);return NULL;}
 #endif
     context->input=input?input:stdin; context->output=output?output:stdout; context->diagnostics=diagnostics?diagnostics:stderr;
+    context->log_output=context->diagnostics;
     context->next_id=1;
     return context;
 }
 void cm_host_destroy(cm_host_context *context) {
     size_t i;
     if (!context) return;
+    if (context->log_file) fclose(context->log_file);
     for(i=0;i<CM_HOST_MAX_HANDLES;i++) {
         resource *r=&context->handles[i];
         if(r->kind==R_FILE) fclose(r->object.file);
@@ -208,6 +210,20 @@ void *cm_host_resource_get(cm_host_context *context,int64_t id,const char *type,
     r=get_handle(context,id,R_EXTENSION,error,capacity);if(!r)return NULL;
     if(strcmp(r->object.extension.type,type)){fail(error,capacity,"host extension resource has the wrong type");return NULL;}
     return r->object.extension.data;
+}
+int cm_host_resource_find_unique(cm_host_context *context,const char *type,void **out,
+                                 char *error,size_t capacity) {
+    size_t i;void *found=NULL;
+    if(out)*out=NULL;
+    if(!context||!type||!*type||!out)
+        return fail(error,capacity,"private host state requires a context, type and output");
+    for(i=0;i<CM_HOST_MAX_HANDLES;++i){
+        resource *r=&context->handles[i];
+        if(r->kind!=R_EXTENSION||strcmp(r->object.extension.type,type))continue;
+        if(found)return fail(error,capacity,"private host state type is not unique");
+        found=r->object.extension.data;
+    }
+    *out=found;return 1;
 }
 int cm_host_resource_close(cm_host_context *context,int64_t id,const char *type,char *error,size_t capacity) {
     resource *r;void *data;cm_host_resource_destructor destroy;
@@ -585,6 +601,20 @@ static int io_call(cm_host_context *context,const char *name,cm_host_value *a,si
     if(!strcmp(suffix,"validate_values_format")){output_format parsed;return parse_output_format(string_arg(&a[0]),NULL,0,1,&parsed,error,capacity);}
     if(!strcmp(suffix,"format_values")||!strcmp(suffix,"sprintf_values"))return formatted_values_call(context,a,count,!strcmp(suffix,"sprintf_values"),r,error,capacity);
     if(!strncmp(suffix,"format_",7)||!strcmp(suffix,"validate_output_format"))return stream_format_call(context,suffix,a,r,error,capacity);
+    if(!strcmp(suffix,"read_bytes")||!strcmp(suffix,"write_bytes")) {
+        size_t requested=0,transferred;
+        if(!requested_bytes(&a[0],a[1].integer,&requested,error,capacity))return 0;
+        errno=0;
+        if(!strcmp(suffix,"read_bytes")) {
+            transferred=requested?fread(a[0].data,1,requested,context->input):0;
+            a[0].size=transferred;r->integer=(int64_t)transferred;
+            if(ferror(context->input)){context->last_error=errno?errno:EIO;if(!transferred)r->integer=-1;}
+        } else {
+            transferred=requested?fwrite(a[0].data,1,requested,context->output):0;
+            r->integer=finish_console_output(context,transferred==requested?(int64_t)transferred:-1);
+        }
+        return 1;
+    }
     if(!strcmp(suffix,"print")||!strcmp(suffix,"println")) {
         size_t n=a[0].size,written=fwrite(string_arg(&a[0]),1,n,context->output);
         wrote_output=1;
@@ -629,6 +659,43 @@ static int io_call(cm_host_context *context,const char *name,cm_host_value *a,si
     }else return fail(error,capacity,"unknown I/O service");
     if(wrote_output)r->integer=finish_console_output(context,r->integer);
     else if(r->integer<0&&r->kind==CM_HOST_INTEGER)context->last_error=errno?errno:EIO;
+    return 1;
+}
+static int logging_call(cm_host_context *context,const char *name,cm_host_value *a,
+                        cm_host_value *r,char *error,size_t capacity) {
+    static const char *levels[]={"trace","debug","info","warn","error","fatal"};
+    int i,rc=0;
+    if(!strcmp(name,"set_level")) {
+        if(a[0].integer<0||a[0].integer>5)return fail(error,capacity,"logging level must be between 0 and 5");
+        r->integer=context->log_level;context->log_level=(int)a[0].integer;return 1;
+    }
+    if(!strcmp(name,"set_file")) {
+        FILE *fresh;
+        if(a[1].integer!=0&&a[1].integer!=1)return fail(error,capacity,"logging append flag must be 0 or 1");
+        errno=0;fresh=fopen(string_arg(&a[0]),a[1].integer?"ab":"wb");
+        if(!fresh){context->last_error=errno?errno:EIO;r->integer=-1;return 1;}
+        /* Opening a replacement must succeed before the previous destination
+         * is closed. No interpreter or request owns another context's sink. */
+        if(context->log_file){errno=0;rc=fclose(context->log_file);}
+        context->log_file=fresh;context->log_output=fresh;
+    } else if(!strcmp(name,"set_console")) {
+        if(a[0].integer!=1&&a[0].integer!=2)return fail(error,capacity,"logging console must be 1 (stdout) or 2 (stderr)");
+        errno=0;if(context->log_file)rc=fclose(context->log_file);
+        context->log_file=NULL;context->log_output=a[0].integer==1?context->output:context->diagnostics;
+    } else if(!strcmp(name,"flush")) {
+        errno=0;rc=fflush(context->log_output);
+    } else {
+        for(i=0;i<6;i++)if(!strcmp(name,levels[i])) {
+            if(i<context->log_level){r->integer=0;return 1;}
+            errno=0;rc=fprintf(context->log_output,"[%s] %s\n",levels[i],string_arg(&a[0]));
+            if(rc>=0&&fflush(context->log_output)!=0)rc=-1;
+            r->integer=rc;
+            if(rc<0)context->last_error=errno?errno:EIO;
+            return 1;
+        }
+        return fail(error,capacity,"unknown logging service");
+    }
+    r->integer=rc<0?-1:0;if(rc<0)context->last_error=errno?errno:EIO;
     return 1;
 }
 static int file_call(cm_host_context *context,const char *suffix,cm_host_value *a,cm_host_value *r,char *error,size_t capacity) {
@@ -1071,11 +1138,10 @@ int cm_host_call(cm_host_context *context,const char *operation,cm_host_value *a
     if(!strncmp(suffix,"quic_",5))return cm_quic_call(context,suffix+5,arguments,result,error,error_capacity);
     if(!strncmp(suffix,"backend_",8))return cm_backend_call(context,suffix+8,arguments,result,error,error_capacity);
     if(!strncmp(suffix,"db_",3))return cm_database_call(context,suffix+3,arguments,result,error,error_capacity);
+    if(!strncmp(suffix,"xml_",4))return cm_xml_call(context,suffix+4,arguments,result,error,error_capacity);
+    if(!strncmp(suffix,"regex_",6))return cm_regex_call(context,suffix+6,arguments,result,error,error_capacity);
+    if(!strncmp(suffix,"unicode_",8))return cm_unicode_call(context,suffix+8,arguments,result,error,error_capacity);
     if(!strncmp(suffix,"locks_",6))return locks_call(context,suffix+6,arguments,result,error,error_capacity);
-    if(!strncmp(suffix,"logging_",8)) {
-        static const char *levels[]={"trace","debug","info","warn","error","fatal"};int i;
-        if(!strcmp(suffix+8,"set_level")){if(arguments[0].integer<0||arguments[0].integer>5)return fail(error,error_capacity,"logging level must be between 0 and 5");result->integer=context->log_level;context->log_level=(int)arguments[0].integer;return 1;}
-        for(i=0;i<6;i++)if(!strcmp(suffix+8,levels[i])){if(i>=context->log_level)result->integer=fprintf(context->diagnostics,"[%s] %s\n",levels[i],string_arg(&arguments[0]));return 1;}
-    }
+    if(!strncmp(suffix,"logging_",8))return logging_call(context,suffix+8,arguments,result,error,error_capacity);
     return fail(error,error_capacity,"unimplemented host service dispatch");
 }

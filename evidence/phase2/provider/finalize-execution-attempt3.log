@@ -1,0 +1,52 @@
+{
+  "status": "INCREMENTAL_PRIVATE_SDK_READY",
+  "created_utc": "2026-12-15T10:18:05.870460+00:00",
+  "freshly_compiled_providers": [
+    "curl",
+    "icu",
+    "libxml2",
+    "pcre2"
+  ],
+  "inherited_providers": [
+    "openssl",
+    "nghttp2",
+    "nghttp3",
+    "ngtcp2",
+    "libssh",
+    "net-snmp",
+    "zlib",
+    "sqlite"
+  ],
+  "scope": "Four selected source builds, configured new-provider upstream checks, feature probes and original/relocated private-loader audit. Not a fresh build of all dependencies or CMotive production qualification.",
+  "backend_state_sha256": "23cc80b2a4d9fb497bc2c000c5c7f869a0f3b6ec504af241e2233ad1526206b1",
+  "curl_state_sha256": "75e16eef6ea81c9f56571b58881f5e8807a08c6b54343bdd9cd31f49ddf3fb5f",
+  "backend_observed_features": {
+    "format": 1,
+    "status": "PASS",
+    "libxml2": {
+      "version": "2.15.4",
+      "encoded_version": "21504",
+      "required_features": true
+    },
+    "pcre2": {
+      "version": "10.49",
+      "unicode_version": "17.0.0",
+      "unicode": 1,
+      "jit": 0,
+      "never_backslash_c": 1,
+      "newline": 2,
+      "bsr": 1,
+      "captures": true
+    },
+    "icu": {
+      "version": "79.1",
+      "unicode_version": "18.0",
+      "data_version": "79.1",
+      "no_files": true,
+      "normalization_and_fold": true,
+      "locale_data_and_casing": true
+    }
+  },
+  "curl_modification_id": "cmotive-imap-capability-v2",
+  "loader_audit_sha256": "3e5eb15a6e2c9114a2f7f7736a7dbe1d43e63234695679664783a898c75d6a1e"
+}

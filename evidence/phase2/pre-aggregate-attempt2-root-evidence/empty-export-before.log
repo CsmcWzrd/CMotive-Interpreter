@@ -1,0 +1,10 @@
+src/string/api.c:2457:5: runtime error: null pointer passed as argument 2, which is declared to never be null
+    #0 0x7fb7b9dd61ee in Parrot_str_to_encoded_cstring src/string/api.c:2457
+    #1 0x7fb7b9dd62ca in Parrot_str_to_cstring src/string/api.c:2403
+    #2 0x7fb7b9f18f08 in Parrot_api_string_export_ascii src/embed/strings.c:47
+    #3 0x56401d2f0029 in string_exports tests/test_parrot_callback.c:50
+    #4 0x56401d2f0029 in main tests/test_parrot_callback.c:95
+    #5 0x7fb7b8a22ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #6 0x7fb7b8a22d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #7 0x56401d2ef4c0 in _start (/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/empty-export-qualification-un0a2ric/exports-before+0x64c0) (BuildId: 80aa880df6398653980b91500e7f8396f35a2603)
+

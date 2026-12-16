@@ -1,0 +1,756 @@
+{
+  "compiler_sha256": "72108b13cca945b6fe249fe1ea2b33d13a0ae36b5ade3f3fa4ae1f61448d3ed0",
+  "vm_sha256": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+  "canonical_commands": true,
+  "baseline_source": "/workspace/scratch/91d2091f9332/cmotive-phase2/vendor/cmotive-frontend-0.3.0-source.zip",
+  "cases": [
+    {
+      "name": "basic.CMOT",
+      "baseline_sha256": "92192d2bcc71dd465fd287dde5bacc43bec1a083c8f6ea4e49dc0560df6dab67",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "classes.CMOT",
+      "baseline_sha256": "01f51781dc59397e6b20bb9736a720c3984a53289bb75ffa019b7ee170cd5bae",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_algorithms.CMOT",
+      "baseline_sha256": "ca6537f65e721fa8c396cb831d933d02cbe12fd8bc55c216258f30f8bf6d82c8",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_algorithms_object_methods.CMOT",
+      "baseline_sha256": "6cf08f9e2fe617e0982ad65a28d11adb6d9fccb0c482430b0112398ebd52d8d7",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_auto_getset.CMOT",
+      "baseline_sha256": "4df969089a8cf0f20fa0f857ce434cfbdc837058cf305144d07bac86856bf3b5",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_class_lifecycle.CMOT",
+      "baseline_sha256": "ea94922c7460560010cfc067e3133602c00debb719bbc2855251fbffaee0770a",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_classes_main.CMOT",
+      "baseline_sha256": "ff790c4d5d6af5ab29816a0139b3d0739777bbddaf274c7f91d940adace4b8d6",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_constructor_type_overload.CMOT",
+      "baseline_sha256": "d8f3e1c7c510781bc05d3401882aba9fc2d1a598af64c9a155dddd71b54422a5",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_control_flow.CMTV",
+      "baseline_sha256": "b954039a7b10422b244c045f91db499731b629a9059ec8083a87879297cce96a",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_debug_symbols.CMOT",
+      "baseline_sha256": "e6a88e195bbe355e3e29437fe76a9c5edf68b56d0e3d1eb9ef92138adde6e121",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_dynamic_struct.CMOT",
+      "baseline_sha256": "0e797d764bfd3c6cbb7cb1f1af9266df0e686c219963bc7754ff954566c5d03d",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_exception_destructor_unwind.CMOT",
+      "baseline_sha256": "970b0d0185e79862015b3a4b3e266667e5b9e86d04aa80e6d69cd751fb81afb2",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_exception_unwinding.CMOT",
+      "baseline_sha256": "6862c773bd990e14aaf4b73de4683fce54458cdc422f44d3be1f6b300d6a1bb0",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_filesystem_object_methods.CMOT",
+      "baseline_sha256": "3ee01449bf5dd1a428a1d9bce8718d3d1074e96d8dab9469c0134e7d823bd782",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_formal_main.CMOT",
+      "baseline_sha256": "cc9cf0fe5e84eb576723c45befaf7413b0d70e25f474fac96f51c5b537c5eb81",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_fptr_function_pointer.CMOT",
+      "baseline_sha256": "f2bf48a6385da9e52aa9a78a218d897b9d66da42ec82cd7da045dcb33a3737f5",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_global_anywhere.CMOT",
+      "baseline_sha256": "19ebc405316073150db71389d13821239b8ff0ee027588b6c6771d1dfb981b1f",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_invalid_base.CMOT",
+      "baseline_sha256": "6fba3db534e37fdf65726ff3e1f39478bd13468c635952d61bd646b136d35e86",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_io_object_methods.CMOT",
+      "baseline_sha256": "a691944d7af737ef480c0135e3e03a7e4d4e8dff4afd150fd2cd2657378b9275",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_keyword_synonyms.CMOT",
+      "baseline_sha256": "b727c7c0e0170ad703a7068cd1c57c3333e9d93890b73ffd4cbfdf63477389d1",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_net_native_sockets.CMOT",
+      "baseline_sha256": "db7599058b6ec4dd753e7a6c847e4cdffa5d73a4ba1b067d0a9b0a7acb3782a3",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_net_object_methods.CMOT",
+      "baseline_sha256": "6ea7cc4b5f53d9430301d740f1ca98178bda5fc76a3f7da7e643b373266e5baf",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_operation_overload.CMOT",
+      "baseline_sha256": "feec0dfbf5796335c8379014713b567669d3142fccd588921551e0ec715bf0ff",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_overridable_pure_virtual.CMOT",
+      "baseline_sha256": "90c63d682f91e0da51bfd796eeb9795e7e98e4f0c2a97e2cecbbb33aeda118ca",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_package_loading.CMOT",
+      "baseline_sha256": "7fd62b7ad241b8a311a71c9dc2f801b1475612f9e7410b3af799297da46784ef",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_package_method_mangling.CMOT",
+      "baseline_sha256": "ea44090a20571bc2deccf5772c46bf2168bac06060f3276253ea900592deb5b8",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_preprocessor.CMOT",
+      "baseline_sha256": "112a116958aa89a9cbd7bca7cc201df6865a9cf9dae8788bcf08cfd9f6ef5a1c",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_stl_containers.CMOT",
+      "baseline_sha256": "5e83afe7bac7dfd2bb535b1dabf31fe93b1d98040149422afbd96be7b73dda2e",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_stl_object_methods.CMOT",
+      "baseline_sha256": "23728a6b4a5e4ba3e8331ada372d03a29d21afb52230d03f7b043f883ce946aa",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_string_wide_object_methods.CMOT",
+      "baseline_sha256": "87c1ae1786a70ec32f751de8aea02a1f8bcc4f626fcd99e20f65687e2dcb015e",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_sys_io_rename.CMOT",
+      "baseline_sha256": "3f4221a2a79b4c081044a8ad86cc426d0e727242234352c4f7b3d45d8826350f",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_sys_packages_expanded.CMOT",
+      "baseline_sha256": "eb2f39a6bb8f0a8495e5352c5f36dbfa30d2f9513a36f4188fe6626298ce7a9b",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_sys_stl_template.CMOT",
+      "baseline_sha256": "136d42c4652522feab985aeff30a3dad9dbfb3b450c67bdb9edec80285205711",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_target_hit_direct.CMOT",
+      "baseline_sha256": "6cffd828fc27917ce5fe9b38ff003c6147bc4c818f6670acfe0b8c8d1869919d",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_target_hit_object.CMOT",
+      "baseline_sha256": "9915373752e22b064aa46924019e64a1bdb0e8e23a476b1ca44a0b95d0a259c1",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_target_hit_sender.CMOT",
+      "baseline_sha256": "5356b073af8abbdaaa56410b007fb0f17bed2ddb091fe93e3c9dedc05df98952",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_template_instantiation.CMOT",
+      "baseline_sha256": "d42a939ae802e341c5b416c66b802bf5a2034a6ac4a7e5dd1055d252086fb127",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_thread_native.CMOT",
+      "baseline_sha256": "9626ca287a69597810015e2ef20379db3134e583f1848a457c29370ad0d39b22",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_thread_object_methods.CMOT",
+      "baseline_sha256": "fc65194c097b468fd41983c578295e57a7c1eb62ed05ae356f3cd4a39a68927c",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_tstore_threadstore.CMOT",
+      "baseline_sha256": "136ba834479b0d5c4f1ea8fc04f23fdb6933e885c6e4ae61089d1d751bd69179",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "cmotive_virtual_dispatch.CMOT",
+      "baseline_sha256": "251f15913d0c7f35be81bb8835e2a86b6d15c4d2ab87fcec2e86948f568999ad",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "control_flow.CMOT",
+      "baseline_sha256": "59b2e435be527f616106aad8a4df6cb1708175a449a8ab7ddb1b764426285286",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "include.CMOT",
+      "baseline_sha256": "b2e2273c0e693d8714d21c8c2bc4dc97ac905c5917ad9ef877a6228c5291c1a3",
+      "status": "ACCEPTED_CHECK_ONLY",
+      "exit": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "semantic_probes": [
+    {
+      "name": "private_field_access",
+      "expected": "reject",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: <semantic probe>/private_field_access.CMOT:4:42: member 'Secret.value' is not accessible\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "name": "private_method_access",
+      "expected": "reject",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: <semantic probe>/private_method_access.CMOT:4:45: member 'Secret.Hidden' is not accessible\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "name": "const_assignment",
+      "expected": "reject",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: <semantic probe>/const_assignment.CMOT:3:47: assignment to Const-qualified object\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "name": "double_arithmetic",
+      "expected": 0,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "double_return",
+      "expected": 0,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "constructor_destructor",
+      "expected": 0,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "automatic_destructor_scope_exit",
+      "expected": 0,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "inherited_field",
+      "expected": 0,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "overloaded_function",
+      "expected": 0,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "u64_logical_shift",
+      "expected": 0,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "int_alias_64bits",
+      "expected": 0,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "uint_alias_64bits",
+      "expected": 0,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "float_rounding",
+      "expected": 0,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "i32_signed_narrowing",
+      "expected": 0,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "array_argument_alias",
+      "expected": 0,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    }
+  ],
+  "scope": "original acceptance inventory plus fifteen executable independent semantic probes; acceptance alone is not execution coverage",
+  "evidence_schema": 1,
+  "run_id": "1e2d296875cf448baae4ae43581bdb23",
+  "status": "PASS",
+  "started_at_utc": "2026-12-15T11:13:21.153138+00:00",
+  "command": [
+    "tests/test_original_conformance.py"
+  ],
+  "process_id": 1341,
+  "build_identity_unchanged": true,
+  "input_identity_unchanged": true,
+  "evidence_errors": [],
+  "elapsed_seconds": 3.085,
+  "source_fingerprint": "9ba89eab017a51367376f198e369ef097ca0a06e8b335e59e69016200c0ec5ff",
+  "binary_sha256": {
+    "bin/CMotive": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+    "bin/CMotiveBCC": "72108b13cca945b6fe249fe1ea2b33d13a0ae36b5ade3f3fa4ae1f61448d3ed0",
+    "lib/libparrot.so.8.2.0": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+    "stdlib/CMotiveAndObjective.exz": "f95b8c46badcb1c17b4774156d520fa87e9992a6e7f343e90eeabfcff32eb3c9",
+    "stdlib/Sys.exz": "5211a27f50ca03db4bf36f2d89f3e5b7890e0ec17bbb6e30c2ce2710690d85cf",
+    "stdlib/SysSTL.exz": "2bf3feceab0ef5ab3b11903cfbc0d6dc16f68279b0d79a996df655428d4c4d58",
+    "libexec/CMotive.exz": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e",
+    "libexec/CMotiveBCC.exz": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47",
+    "3rd_party/install/lib/libcrypto.so": "70b17dc9a8aa5277163430cb4752fff5957a7272b1f3f85a040f11971431f70e",
+    "3rd_party/install/lib/libcrypto.so.3": "70b17dc9a8aa5277163430cb4752fff5957a7272b1f3f85a040f11971431f70e",
+    "3rd_party/install/lib/libcurl.so": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467",
+    "3rd_party/install/lib/libcurl.so.4": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467",
+    "3rd_party/install/lib/libcurl.so.4.8.0": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467",
+    "3rd_party/install/lib/libicudata.so": "342e80b9dd1471026e6c72e1edf9aabceabf0226fa3cb9703b161032f5186de4",
+    "3rd_party/install/lib/libicudata.so.79": "342e80b9dd1471026e6c72e1edf9aabceabf0226fa3cb9703b161032f5186de4",
+    "3rd_party/install/lib/libicudata.so.79.1": "342e80b9dd1471026e6c72e1edf9aabceabf0226fa3cb9703b161032f5186de4",
+    "3rd_party/install/lib/libicuuc.so": "9c8b76ab08f6dcf8d12c6a047e426163161256702c13085190d19a697ff445f8",
+    "3rd_party/install/lib/libicuuc.so.79": "9c8b76ab08f6dcf8d12c6a047e426163161256702c13085190d19a697ff445f8",
+    "3rd_party/install/lib/libicuuc.so.79.1": "9c8b76ab08f6dcf8d12c6a047e426163161256702c13085190d19a697ff445f8",
+    "3rd_party/install/lib/libnetsnmp.so": "304fb0278d0dfb2cae5ba09abb8f3938cc15d8890051ad2cbddc80be0dcf94d7",
+    "3rd_party/install/lib/libnetsnmp.so.45": "304fb0278d0dfb2cae5ba09abb8f3938cc15d8890051ad2cbddc80be0dcf94d7",
+    "3rd_party/install/lib/libnetsnmp.so.45.0.0": "304fb0278d0dfb2cae5ba09abb8f3938cc15d8890051ad2cbddc80be0dcf94d7",
+    "3rd_party/install/lib/libnetsnmpagent.so": "51339187d5923b1c07d100091ec490483e9030412a2d62460006e5b887204fa9",
+    "3rd_party/install/lib/libnetsnmpagent.so.45": "51339187d5923b1c07d100091ec490483e9030412a2d62460006e5b887204fa9",
+    "3rd_party/install/lib/libnetsnmpagent.so.45.0.0": "51339187d5923b1c07d100091ec490483e9030412a2d62460006e5b887204fa9",
+    "3rd_party/install/lib/libnetsnmphelpers.so": "d8c5af1e55494e6c3816e305a3bce19880010e6ec363687acf3c3c5e603e2faa",
+    "3rd_party/install/lib/libnetsnmphelpers.so.45": "d8c5af1e55494e6c3816e305a3bce19880010e6ec363687acf3c3c5e603e2faa",
+    "3rd_party/install/lib/libnetsnmphelpers.so.45.0.0": "d8c5af1e55494e6c3816e305a3bce19880010e6ec363687acf3c3c5e603e2faa",
+    "3rd_party/install/lib/libnetsnmpmibs.so": "f9bfe5eb8331b1ca65e6567bb6af355519da9aefa7536871416bbbede96b4909",
+    "3rd_party/install/lib/libnetsnmpmibs.so.45": "f9bfe5eb8331b1ca65e6567bb6af355519da9aefa7536871416bbbede96b4909",
+    "3rd_party/install/lib/libnetsnmpmibs.so.45.0.0": "f9bfe5eb8331b1ca65e6567bb6af355519da9aefa7536871416bbbede96b4909",
+    "3rd_party/install/lib/libnetsnmptrapd.so": "1d062851bec7d0e6f8d6e2e8523dad0903681111712656271db9e9b35316995e",
+    "3rd_party/install/lib/libnetsnmptrapd.so.45": "1d062851bec7d0e6f8d6e2e8523dad0903681111712656271db9e9b35316995e",
+    "3rd_party/install/lib/libnetsnmptrapd.so.45.0.0": "1d062851bec7d0e6f8d6e2e8523dad0903681111712656271db9e9b35316995e",
+    "3rd_party/install/lib/libnghttp2.so": "0b330ee6a991ead2db6c95a232e042cc8a8977501d0b98d4b7db6aa744715501",
+    "3rd_party/install/lib/libnghttp2.so.14": "0b330ee6a991ead2db6c95a232e042cc8a8977501d0b98d4b7db6aa744715501",
+    "3rd_party/install/lib/libnghttp2.so.14.30.0": "0b330ee6a991ead2db6c95a232e042cc8a8977501d0b98d4b7db6aa744715501",
+    "3rd_party/install/lib/libnghttp3.so": "8f4cbbfb43b7bb7cd5cd9613f37425e69f6df733a6ea900b1583ed084ea718fb",
+    "3rd_party/install/lib/libnghttp3.so.9": "8f4cbbfb43b7bb7cd5cd9613f37425e69f6df733a6ea900b1583ed084ea718fb",
+    "3rd_party/install/lib/libnghttp3.so.9.9.0": "8f4cbbfb43b7bb7cd5cd9613f37425e69f6df733a6ea900b1583ed084ea718fb",
+    "3rd_party/install/lib/libngtcp2.so": "e6b37d8d4f0f7d5e1ce139b4fd4a96f19b325fc36b2b24b9eb15e4026d5a5536",
+    "3rd_party/install/lib/libngtcp2.so.16": "e6b37d8d4f0f7d5e1ce139b4fd4a96f19b325fc36b2b24b9eb15e4026d5a5536",
+    "3rd_party/install/lib/libngtcp2.so.16.12.0": "e6b37d8d4f0f7d5e1ce139b4fd4a96f19b325fc36b2b24b9eb15e4026d5a5536",
+    "3rd_party/install/lib/libngtcp2_crypto_ossl.so": "ab089cfa5f6f6271d669778e7d7de3e089344f95408689aabe1ecbaaae80663d",
+    "3rd_party/install/lib/libngtcp2_crypto_ossl.so.0": "ab089cfa5f6f6271d669778e7d7de3e089344f95408689aabe1ecbaaae80663d",
+    "3rd_party/install/lib/libngtcp2_crypto_ossl.so.0.3.2": "ab089cfa5f6f6271d669778e7d7de3e089344f95408689aabe1ecbaaae80663d",
+    "3rd_party/install/lib/libpcre2-8.so": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+    "3rd_party/install/lib/libpcre2-8.so.0": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+    "3rd_party/install/lib/libpcre2-8.so.0.16.1": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+    "3rd_party/install/lib/libsqlite3.so": "826c41cbfda6d9299bd3264e7c5be30605cd9880e61572b59d8d97c229ade076",
+    "3rd_party/install/lib/libsqlite3.so.0": "826c41cbfda6d9299bd3264e7c5be30605cd9880e61572b59d8d97c229ade076",
+    "3rd_party/install/lib/libsqlite3.so.3.55.0": "826c41cbfda6d9299bd3264e7c5be30605cd9880e61572b59d8d97c229ade076",
+    "3rd_party/install/lib/libssh.so": "7f1758af6b095ed1266eaee76a2a39ae594cbcfea6369e86b7e9699d1ef361f6",
+    "3rd_party/install/lib/libssh.so.4": "7f1758af6b095ed1266eaee76a2a39ae594cbcfea6369e86b7e9699d1ef361f6",
+    "3rd_party/install/lib/libssh.so.4.12.0": "7f1758af6b095ed1266eaee76a2a39ae594cbcfea6369e86b7e9699d1ef361f6",
+    "3rd_party/install/lib/libssl.so": "21787efc4fb467b078de49105db2d88a6b99f8e7f501f50c121e38ab471b92a1",
+    "3rd_party/install/lib/libssl.so.3": "21787efc4fb467b078de49105db2d88a6b99f8e7f501f50c121e38ab471b92a1",
+    "3rd_party/install/lib/libxml2.so": "bae744116c8d3f3e1ab475c55406c9ea88f9e467f27f4fbdd58f085e32d4670e",
+    "3rd_party/install/lib/libxml2.so.16": "bae744116c8d3f3e1ab475c55406c9ea88f9e467f27f4fbdd58f085e32d4670e",
+    "3rd_party/install/lib/libxml2.so.16.1.4": "bae744116c8d3f3e1ab475c55406c9ea88f9e467f27f4fbdd58f085e32d4670e",
+    "3rd_party/install/lib/libz.so": "55f35a15f4ce0d6ba585ad18fd84b8b634e286c1f72a034647665bfd2f3cefe5",
+    "3rd_party/install/lib/libz.so.1": "55f35a15f4ce0d6ba585ad18fd84b8b634e286c1f72a034647665bfd2f3cefe5",
+    "3rd_party/install/lib/libz.so.1.4": "55f35a15f4ce0d6ba585ad18fd84b8b634e286c1f72a034647665bfd2f3cefe5",
+    "apache/mod_cmotive.so": "2833dfca0ed5894cc5f5f7b543b0a29255d87bf14df140a2f4f00d40309df664",
+    "3rd_party/apache/install/bin/httpd": "70ec5300f5c2ba86d6fc5ea02c02c498fe637a2e38d431ffb4621c6035c8528b",
+    "3rd_party/apache/install/lib/libapr-1.so": "36afa23271246ee4ce3a950dc9da8ae20bed8945712b3c7330d2b8bdbebba0b4",
+    "3rd_party/apache/install/lib/libapr-1.so.0": "36afa23271246ee4ce3a950dc9da8ae20bed8945712b3c7330d2b8bdbebba0b4",
+    "3rd_party/apache/install/lib/libapr-1.so.0.7.6": "36afa23271246ee4ce3a950dc9da8ae20bed8945712b3c7330d2b8bdbebba0b4",
+    "3rd_party/apache/install/lib/libaprutil-1.so": "fd1db408bbbd26ffe12b1dff52a1f93768d944f7103525e3c51fbe61589c5ec7",
+    "3rd_party/apache/install/lib/libaprutil-1.so.0": "fd1db408bbbd26ffe12b1dff52a1f93768d944f7103525e3c51fbe61589c5ec7",
+    "3rd_party/apache/install/lib/libaprutil-1.so.0.6.6": "fd1db408bbbd26ffe12b1dff52a1f93768d944f7103525e3c51fbe61589c5ec7",
+    "3rd_party/apache/install/lib/libexpat.so": "0500b8858fe3c3d2df715b923f47bac5947fec20e22ae447b5cf1957d3912d39",
+    "3rd_party/apache/install/lib/libexpat.so.1": "0500b8858fe3c3d2df715b923f47bac5947fec20e22ae447b5cf1957d3912d39",
+    "3rd_party/apache/install/lib/libexpat.so.1.14.0": "0500b8858fe3c3d2df715b923f47bac5947fec20e22ae447b5cf1957d3912d39",
+    "3rd_party/apache/install/lib/libpcre2-8.so": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+    "3rd_party/apache/install/lib/libpcre2-8.so.0": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+    "3rd_party/apache/install/lib/libpcre2-8.so.0.16.1": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+    "3rd_party/apache/install/modules/mod_authz_core.so": "e4399a62c3d0da42a3af27ab18067b642fd1f21739cea5c91ba58828eb391d46",
+    "3rd_party/apache/install/modules/mod_cmotive.so": "2833dfca0ed5894cc5f5f7b543b0a29255d87bf14df140a2f4f00d40309df664",
+    "3rd_party/apache/install/modules/mod_dir.so": "f15caf3220ae2c74ad3894982f2496f3e44eb55d7266ff0c11ef69aaad5a30ae",
+    "3rd_party/apache/install/modules/mod_mime.so": "a4321c7c83b89dae919975685451b3383ffdb93a0b456b96033ac4a95b714fa3",
+    "3rd_party/apache/install/modules/mod_mpm_event.so": "fbac41e7f5b87fb3362676d670903f177754524326dfeb6f13116e14692667fb",
+    "3rd_party/apache/install/modules/mod_mpm_worker.so": "a0dd4cb7582d7d15cdca7a1131f415b333608d44cdb3038c19acd309c2613e9a",
+    "3rd_party/apache/install/modules/mod_unixd.so": "81a0287e41a2c1949427b40c8bcf1b74f955dddc68df2414d4e12892ec330aaa"
+  },
+  "input_sha256": {
+    "Makefile": "6dbc8f47d688c93e1d076ecb92357e9b910fa68f97d388356a4ecaa8a6be88c6",
+    "stdlib/CMotiveAndObjective.CMOT": "4a6c35f44223b4a27f16f038e873183feba2198e4e764c45995f27103d768895",
+    "tests/evidence_helpers.py": "3e075d5cd479d8e4619ddab06bf3dfa92c5e1c45ae0f7eff61bef9ac7b509493",
+    "tests/test_original_conformance.py": "0c0f5374ed8ac2c6700c4da9787570eedaced784488c677a36bf1f69d193253c",
+    "tools/release_gate.py": "7ec887f3d71531f0c2b863558bf348451ef388df3432d5348f79bbd45384ad85",
+    "vendor/cmotive-frontend-0.3.0-source.zip": "555e81bf59f4b99d80765d01cb7dbb35797ddd35507076297dfa1364843a8c0f"
+  },
+  "summary": {
+    "original_source_cases": 43,
+    "accepted_checks": 43,
+    "rejected_or_unsupported": 0,
+    "semantic_probes": 15,
+    "semantic_pass": 15,
+    "semantic_gaps": [],
+    "unsupported_probes": []
+  },
+  "production_ready": false,
+  "finished_at_utc": "2026-12-15T11:13:24.237749+00:00"
+}

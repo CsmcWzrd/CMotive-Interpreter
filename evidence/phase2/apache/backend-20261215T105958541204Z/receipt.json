@@ -1,0 +1,2094 @@
+{
+  "architecture": "one interpreter process per Apache request",
+  "binary_manifest": {
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/bin/httpd": "70ec5300f5c2ba86d6fc5ea02c02c498fe637a2e38d431ffb4621c6035c8528b",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libapr-1.so": "36afa23271246ee4ce3a950dc9da8ae20bed8945712b3c7330d2b8bdbebba0b4",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libapr-1.so.0": "36afa23271246ee4ce3a950dc9da8ae20bed8945712b3c7330d2b8bdbebba0b4",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libapr-1.so.0.7.6": "36afa23271246ee4ce3a950dc9da8ae20bed8945712b3c7330d2b8bdbebba0b4",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libaprutil-1.so": "fd1db408bbbd26ffe12b1dff52a1f93768d944f7103525e3c51fbe61589c5ec7",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libaprutil-1.so.0": "fd1db408bbbd26ffe12b1dff52a1f93768d944f7103525e3c51fbe61589c5ec7",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libaprutil-1.so.0.6.6": "fd1db408bbbd26ffe12b1dff52a1f93768d944f7103525e3c51fbe61589c5ec7",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libexpat.so": "0500b8858fe3c3d2df715b923f47bac5947fec20e22ae447b5cf1957d3912d39",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libexpat.so.1": "0500b8858fe3c3d2df715b923f47bac5947fec20e22ae447b5cf1957d3912d39",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libexpat.so.1.14.0": "0500b8858fe3c3d2df715b923f47bac5947fec20e22ae447b5cf1957d3912d39",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libpcre2-8.so": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libpcre2-8.so.0": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libpcre2-8.so.0.16.1": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_authz_core.so": "e4399a62c3d0da42a3af27ab18067b642fd1f21739cea5c91ba58828eb391d46",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_cmotive.so": "2833dfca0ed5894cc5f5f7b543b0a29255d87bf14df140a2f4f00d40309df664",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_dir.so": "f15caf3220ae2c74ad3894982f2496f3e44eb55d7266ff0c11ef69aaad5a30ae",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_mime.so": "a4321c7c83b89dae919975685451b3383ffdb93a0b456b96033ac4a95b714fa3",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_mpm_event.so": "fbac41e7f5b87fb3362676d670903f177754524326dfeb6f13116e14692667fb",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_mpm_worker.so": "a0dd4cb7582d7d15cdca7a1131f415b333608d44cdb3038c19acd309c2613e9a",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_unixd.so": "81a0287e41a2c1949427b40c8bcf1b74f955dddc68df2414d4e12892ec330aaa",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/engines-3/afalg.so": "47778f8c2f2cb44abbfc8bfd78a4d5aa8b1d3346d63f5a92203b69ad13d75f21",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/engines-3/capi.so": "bc633df3593716815a80a762582ac41d02f2e298b2deb4bdc46d8703fbf55025",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/engines-3/loader_attic.so": "23ed37ce53a4c03ff15cadfbf4c01860e07ff615cf38e5c5380625bbdaaf74cf",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/engines-3/padlock.so": "4556d79f09eb0a27bf55f8bcc4af0e6494d9d24b12a41e5e51c922f3de9803d8",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcrypto.so": "70b17dc9a8aa5277163430cb4752fff5957a7272b1f3f85a040f11971431f70e",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcrypto.so.3": "70b17dc9a8aa5277163430cb4752fff5957a7272b1f3f85a040f11971431f70e",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4.8.0": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libicudata.so": "342e80b9dd1471026e6c72e1edf9aabceabf0226fa3cb9703b161032f5186de4",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libicudata.so.79": "342e80b9dd1471026e6c72e1edf9aabceabf0226fa3cb9703b161032f5186de4",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libicudata.so.79.1": "342e80b9dd1471026e6c72e1edf9aabceabf0226fa3cb9703b161032f5186de4",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libicuuc.so": "9c8b76ab08f6dcf8d12c6a047e426163161256702c13085190d19a697ff445f8",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libicuuc.so.79": "9c8b76ab08f6dcf8d12c6a047e426163161256702c13085190d19a697ff445f8",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libicuuc.so.79.1": "9c8b76ab08f6dcf8d12c6a047e426163161256702c13085190d19a697ff445f8",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnetsnmp.so": "304fb0278d0dfb2cae5ba09abb8f3938cc15d8890051ad2cbddc80be0dcf94d7",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnetsnmp.so.45": "304fb0278d0dfb2cae5ba09abb8f3938cc15d8890051ad2cbddc80be0dcf94d7",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnetsnmp.so.45.0.0": "304fb0278d0dfb2cae5ba09abb8f3938cc15d8890051ad2cbddc80be0dcf94d7",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnetsnmpagent.so": "51339187d5923b1c07d100091ec490483e9030412a2d62460006e5b887204fa9",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnetsnmpagent.so.45": "51339187d5923b1c07d100091ec490483e9030412a2d62460006e5b887204fa9",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnetsnmpagent.so.45.0.0": "51339187d5923b1c07d100091ec490483e9030412a2d62460006e5b887204fa9",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnetsnmphelpers.so": "d8c5af1e55494e6c3816e305a3bce19880010e6ec363687acf3c3c5e603e2faa",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnetsnmphelpers.so.45": "d8c5af1e55494e6c3816e305a3bce19880010e6ec363687acf3c3c5e603e2faa",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnetsnmphelpers.so.45.0.0": "d8c5af1e55494e6c3816e305a3bce19880010e6ec363687acf3c3c5e603e2faa",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnetsnmpmibs.so": "f9bfe5eb8331b1ca65e6567bb6af355519da9aefa7536871416bbbede96b4909",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnetsnmpmibs.so.45": "f9bfe5eb8331b1ca65e6567bb6af355519da9aefa7536871416bbbede96b4909",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnetsnmpmibs.so.45.0.0": "f9bfe5eb8331b1ca65e6567bb6af355519da9aefa7536871416bbbede96b4909",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnetsnmptrapd.so": "1d062851bec7d0e6f8d6e2e8523dad0903681111712656271db9e9b35316995e",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnetsnmptrapd.so.45": "1d062851bec7d0e6f8d6e2e8523dad0903681111712656271db9e9b35316995e",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnetsnmptrapd.so.45.0.0": "1d062851bec7d0e6f8d6e2e8523dad0903681111712656271db9e9b35316995e",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnghttp2.so": "0b330ee6a991ead2db6c95a232e042cc8a8977501d0b98d4b7db6aa744715501",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnghttp2.so.14": "0b330ee6a991ead2db6c95a232e042cc8a8977501d0b98d4b7db6aa744715501",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnghttp2.so.14.30.0": "0b330ee6a991ead2db6c95a232e042cc8a8977501d0b98d4b7db6aa744715501",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnghttp3.so": "8f4cbbfb43b7bb7cd5cd9613f37425e69f6df733a6ea900b1583ed084ea718fb",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnghttp3.so.9": "8f4cbbfb43b7bb7cd5cd9613f37425e69f6df733a6ea900b1583ed084ea718fb",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libnghttp3.so.9.9.0": "8f4cbbfb43b7bb7cd5cd9613f37425e69f6df733a6ea900b1583ed084ea718fb",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libngtcp2.so": "e6b37d8d4f0f7d5e1ce139b4fd4a96f19b325fc36b2b24b9eb15e4026d5a5536",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libngtcp2.so.16": "e6b37d8d4f0f7d5e1ce139b4fd4a96f19b325fc36b2b24b9eb15e4026d5a5536",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libngtcp2.so.16.12.0": "e6b37d8d4f0f7d5e1ce139b4fd4a96f19b325fc36b2b24b9eb15e4026d5a5536",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libngtcp2_crypto_ossl.so": "ab089cfa5f6f6271d669778e7d7de3e089344f95408689aabe1ecbaaae80663d",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libngtcp2_crypto_ossl.so.0": "ab089cfa5f6f6271d669778e7d7de3e089344f95408689aabe1ecbaaae80663d",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libngtcp2_crypto_ossl.so.0.3.2": "ab089cfa5f6f6271d669778e7d7de3e089344f95408689aabe1ecbaaae80663d",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libpcre2-8.so": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libpcre2-8.so.0": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libpcre2-8.so.0.16.1": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libsqlite3.so": "826c41cbfda6d9299bd3264e7c5be30605cd9880e61572b59d8d97c229ade076",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libsqlite3.so.0": "826c41cbfda6d9299bd3264e7c5be30605cd9880e61572b59d8d97c229ade076",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libsqlite3.so.3.55.0": "826c41cbfda6d9299bd3264e7c5be30605cd9880e61572b59d8d97c229ade076",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libssh.so": "7f1758af6b095ed1266eaee76a2a39ae594cbcfea6369e86b7e9699d1ef361f6",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libssh.so.4": "7f1758af6b095ed1266eaee76a2a39ae594cbcfea6369e86b7e9699d1ef361f6",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libssh.so.4.12.0": "7f1758af6b095ed1266eaee76a2a39ae594cbcfea6369e86b7e9699d1ef361f6",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libssl.so": "21787efc4fb467b078de49105db2d88a6b99f8e7f501f50c121e38ab471b92a1",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libssl.so.3": "21787efc4fb467b078de49105db2d88a6b99f8e7f501f50c121e38ab471b92a1",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libxml2.so": "bae744116c8d3f3e1ab475c55406c9ea88f9e467f27f4fbdd58f085e32d4670e",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libxml2.so.16": "bae744116c8d3f3e1ab475c55406c9ea88f9e467f27f4fbdd58f085e32d4670e",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libxml2.so.16.1.4": "bae744116c8d3f3e1ab475c55406c9ea88f9e467f27f4fbdd58f085e32d4670e",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libz.so": "55f35a15f4ce0d6ba585ad18fd84b8b634e286c1f72a034647665bfd2f3cefe5",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libz.so.1": "55f35a15f4ce0d6ba585ad18fd84b8b634e286c1f72a034647665bfd2f3cefe5",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libz.so.1.4": "55f35a15f4ce0d6ba585ad18fd84b8b634e286c1f72a034647665bfd2f3cefe5",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/ossl-modules/legacy.so": "8bf81ef9227746a07ffadfb93062ef17ade2862860deac29c987fddcc899c796",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/apache/mod_cmotive.so": "2833dfca0ed5894cc5f5f7b543b0a29255d87bf14df140a2f4f00d40309df664",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotive": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC": "72108b13cca945b6fe249fe1ea2b33d13a0ae36b5ade3f3fa4ae1f61448d3ed0",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/lib/libparrot.so.8.2.0": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/libexec/CMotive.exz": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/libexec/CMotiveBCC.exz": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47"
+  },
+  "concurrency": [
+    {
+      "mpm": "worker",
+      "observed_worker_pids": [
+        414,
+        415,
+        416,
+        417,
+        418,
+        419,
+        420,
+        424
+      ],
+      "peak_observed_interpreter_processes": 8,
+      "requests": 8
+    }
+  ],
+  "errors": 0,
+  "failures": 1,
+  "fixtures": {
+    "bad-framing": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/bad-framing.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/bad-framing.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/bad-framing.exz",
+      "exz_sha256": "93f5747a831c947988c554047f0c2111740ad27e40df2a7796d1d963d02afb40",
+      "seconds": 0.04778276900015044,
+      "source": "fixtures/bad-framing.CMOT",
+      "source_sha256": "fb9ac352816bf8ef08cfb87b8f6dc84b12e96b58210cf140ab2c3b474f062f06",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "concurrent": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/concurrent.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/concurrent.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/concurrent.exz",
+      "exz_sha256": "adc4ec391175b4fbefc36ed233e0180b27c1a1a3cfee65e0906a527d0ef0bd4c",
+      "seconds": 0.21645332499974757,
+      "source": "fixtures/concurrent.CMOT",
+      "source_sha256": "9b9ff92f3b8debad064db22cbc93525b0dcafc237685c2adfac943cd85dc2a13",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "created": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/created.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/created.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/created.exz",
+      "exz_sha256": "4a277f17094512824a640077a3c3333f9c1a58ddbed7712259b96af81c2396b8",
+      "seconds": 0.0518850320004276,
+      "source": "fixtures/created.CMOT",
+      "source_sha256": "c02af77b0f29634c31b8b380c0442b5e1717da7a01432bc87c298f393eaeee3c",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "duplicate-status": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/duplicate-status.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/duplicate-status.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/duplicate-status.exz",
+      "exz_sha256": "a671e512b6c6cdbc43ab2cb974ea134432f91bb4f6ba5fb83635c77ec4056fd5",
+      "seconds": 0.051369247999900836,
+      "source": "fixtures/duplicate-status.CMOT",
+      "source_sha256": "53ed6ce141a48fbfcd6ad4de5caa934ab4d8595dd0525794f25e4545d2452e74",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "echo": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/echo.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/echo.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/echo.exz",
+      "exz_sha256": "60f551368ca428c80861a1b91996abba64e8510e9302b2e40922e359636bbb26",
+      "seconds": 0.2053459609996935,
+      "source": "fixtures/echo.CMOT",
+      "source_sha256": "85bd830b0a8416fd6801fc38a5b03f22821a3926141b72a3765eeab99a41aeb8",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "empty": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/empty.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/empty.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/empty.exz",
+      "exz_sha256": "f8bddc4b91880e939ac96a746bca378178cd6abc6c7e57692c930aa62b38f2b3",
+      "seconds": 0.04812508900067769,
+      "source": "fixtures/empty.CMOT",
+      "source_sha256": "72702f537b8fd5045cef0d01f39542fbf32457722fed04f6df9395e875a1a8f5",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "exception": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/exception.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/exception.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/exception.exz",
+      "exz_sha256": "9eec1d7211a97d0a70d29bcc65454983591b0077df524861b64e492225bb724d",
+      "seconds": 0.0611989730005007,
+      "source": "fixtures/exception.CMOT",
+      "source_sha256": "dead4148fe05751497ddf190e1975586ae1354ec6f96893b355bfd657752b881",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "exit": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/exit.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/exit.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/exit.exz",
+      "exz_sha256": "e2154ec80645fd4670cca1da49ddbadcaf4557fa5b7f0c3767bfb0c5bc6bcfef",
+      "seconds": 0.05026624299989635,
+      "source": "fixtures/exit.CMOT",
+      "source_sha256": "033fd2d6457e3bc4273f50b33011d98af56f1e2cd227a03172495cd5a667a341",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "logging": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/logging.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/logging.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/logging.exz",
+      "exz_sha256": "51ed3da81815b506c9075dfa03a0d95231ea761e139affe25e0fa77960ee9117",
+      "seconds": 0.08711633300026733,
+      "source": "fixtures/logging.CMOT",
+      "source_sha256": "42ddad07bc74acdff2e442d2d209e6aedf3b2b2eb94934f2bc234960c6fe23fc",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "no-headers": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/no-headers.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/no-headers.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/no-headers.exz",
+      "exz_sha256": "76f215f122e380bd5e24574dd94a637dd282e95a13d044f13a3604dec82ff0b7",
+      "seconds": 0.056084384999849135,
+      "source": "fixtures/no-headers.CMOT",
+      "source_sha256": "a00a59f8837b2f96b967fbc39f64710b50057765590294478712e6522f28b6c5",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "stderr-limit": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/stderr-limit.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/stderr-limit.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/stderr-limit.exz",
+      "exz_sha256": "5ddbc84bd96e9f8e09e276df9ac565e92c60bddb237aa5389a26e979798c082d",
+      "seconds": 0.13577664500007813,
+      "source": "fixtures/stderr-limit.CMOT",
+      "source_sha256": "e63967ae2f25779b0b73da74dd11034558121f03f852f3dfa41fc413cb0352c0",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "stdout-limit": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/stdout-limit.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/stdout-limit.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/stdout-limit.exz",
+      "exz_sha256": "6817cb96a09f80e2608771a68f9d71d92be803535e296bf1b8427a9ba10a5dbc",
+      "seconds": 0.22938783500012505,
+      "source": "fixtures/stdout-limit.CMOT",
+      "source_sha256": "970ab97e6c68f7eb86f9d5e9106eaeb97d0a9e3ebdeee164b092818497d9cfbc",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "timeout": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/timeout.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-m_0eh6bi/applications/timeout.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/timeout.exz",
+      "exz_sha256": "76d0277a50926a067c6eed613b6b6c7263b73158ee4973e5a2e0a433bec9e9c0",
+      "seconds": 0.22031598199919245,
+      "source": "fixtures/timeout.CMOT",
+      "source_sha256": "9275af79da15cc6bf0adc6b0c26c22ac4575ac46f84696d948cf4f96b79082d4",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    }
+  },
+  "format": 1,
+  "host": {
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "native_checks": [
+    {
+      "binary_sha256": "c465ab62675b822d0dadd0a2e8acc0d8d62098c35aa8851103c2e9ad122c8d46",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-pthread",
+        "-Iapache",
+        "-DCMOTIVE_TEST_ASAN=1",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "tests/test_apache_process.c",
+        "apache/cmotive_process.c",
+        "-o",
+        "/tmp/cmotive-process-test-e56glph7/process-test"
+      ],
+      "exit_code": 0,
+      "instrumented": true,
+      "output": "PASS: 144 isolated request-process checks, eight concurrent invocations\n"
+    },
+    {
+      "binary_sha256": "68f7a568b90e25d80b446d7850cb2ae3b4b2800134b17ed467682112f841d2ed",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-pthread",
+        "-Iapache",
+        "tests/test_apache_process.c",
+        "apache/cmotive_process.c",
+        "-o",
+        "/tmp/cmotive-process-test-_uakl7fx/process-test"
+      ],
+      "exit_code": 0,
+      "instrumented": false,
+      "output": "PASS: 144 isolated request-process checks, eight concurrent invocations\n"
+    }
+  ],
+  "production_ready": false,
+  "relocation": {
+    "apache_runtime": {
+      "bin/httpd": "70ec5300f5c2ba86d6fc5ea02c02c498fe637a2e38d431ffb4621c6035c8528b",
+      "lib/libapr-1.so": "36afa23271246ee4ce3a950dc9da8ae20bed8945712b3c7330d2b8bdbebba0b4",
+      "lib/libapr-1.so.0": "36afa23271246ee4ce3a950dc9da8ae20bed8945712b3c7330d2b8bdbebba0b4",
+      "lib/libapr-1.so.0.7.6": "36afa23271246ee4ce3a950dc9da8ae20bed8945712b3c7330d2b8bdbebba0b4",
+      "lib/libaprutil-1.so": "fd1db408bbbd26ffe12b1dff52a1f93768d944f7103525e3c51fbe61589c5ec7",
+      "lib/libaprutil-1.so.0": "fd1db408bbbd26ffe12b1dff52a1f93768d944f7103525e3c51fbe61589c5ec7",
+      "lib/libaprutil-1.so.0.6.6": "fd1db408bbbd26ffe12b1dff52a1f93768d944f7103525e3c51fbe61589c5ec7",
+      "lib/libexpat.so": "0500b8858fe3c3d2df715b923f47bac5947fec20e22ae447b5cf1957d3912d39",
+      "lib/libexpat.so.1": "0500b8858fe3c3d2df715b923f47bac5947fec20e22ae447b5cf1957d3912d39",
+      "lib/libexpat.so.1.14.0": "0500b8858fe3c3d2df715b923f47bac5947fec20e22ae447b5cf1957d3912d39",
+      "lib/libpcre2-8.so": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+      "lib/libpcre2-8.so.0": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+      "lib/libpcre2-8.so.0.16.1": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+      "modules/mod_authz_core.so": "e4399a62c3d0da42a3af27ab18067b642fd1f21739cea5c91ba58828eb391d46",
+      "modules/mod_cmotive.so": "2833dfca0ed5894cc5f5f7b543b0a29255d87bf14df140a2f4f00d40309df664",
+      "modules/mod_dir.so": "f15caf3220ae2c74ad3894982f2496f3e44eb55d7266ff0c11ef69aaad5a30ae",
+      "modules/mod_mime.so": "a4321c7c83b89dae919975685451b3383ffdb93a0b456b96033ac4a95b714fa3",
+      "modules/mod_mpm_event.so": "fbac41e7f5b87fb3362676d670903f177754524326dfeb6f13116e14692667fb",
+      "modules/mod_mpm_worker.so": "a0dd4cb7582d7d15cdca7a1131f415b333608d44cdb3038c19acd309c2613e9a",
+      "modules/mod_unixd.so": "81a0287e41a2c1949427b40c8bcf1b74f955dddc68df2414d4e12892ec330aaa"
+    },
+    "cmotive_commands": {
+      "compiler": {
+        "path": "/tmp/cmotive-httpd-m_0eh6bi/moved distribution/cmotive/bin/CMotiveBCC",
+        "sha256": "72108b13cca945b6fe249fe1ea2b33d13a0ae36b5ade3f3fa4ae1f61448d3ed0"
+      },
+      "compiler_image": {
+        "path": "/tmp/cmotive-httpd-m_0eh6bi/moved distribution/cmotive/libexec/CMotiveBCC.exz",
+        "sha256": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47"
+      },
+      "parrot_runtime": {
+        "path": "/tmp/cmotive-httpd-m_0eh6bi/moved distribution/cmotive/lib/libparrot.so.8.2.0",
+        "sha256": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a"
+      },
+      "vm": {
+        "path": "/tmp/cmotive-httpd-m_0eh6bi/moved distribution/cmotive/bin/CMotive",
+        "sha256": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6"
+      },
+      "vm_image": {
+        "path": "/tmp/cmotive-httpd-m_0eh6bi/moved distribution/cmotive/libexec/CMotive.exz",
+        "sha256": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e"
+      }
+    },
+    "cmotive_runtime": {
+      "3rd_party/install/lib/engines-3/afalg.so": "47778f8c2f2cb44abbfc8bfd78a4d5aa8b1d3346d63f5a92203b69ad13d75f21",
+      "3rd_party/install/lib/engines-3/capi.so": "bc633df3593716815a80a762582ac41d02f2e298b2deb4bdc46d8703fbf55025",
+      "3rd_party/install/lib/engines-3/loader_attic.so": "23ed37ce53a4c03ff15cadfbf4c01860e07ff615cf38e5c5380625bbdaaf74cf",
+      "3rd_party/install/lib/engines-3/padlock.so": "4556d79f09eb0a27bf55f8bcc4af0e6494d9d24b12a41e5e51c922f3de9803d8",
+      "3rd_party/install/lib/libcrypto.so": "70b17dc9a8aa5277163430cb4752fff5957a7272b1f3f85a040f11971431f70e",
+      "3rd_party/install/lib/libcrypto.so.3": "70b17dc9a8aa5277163430cb4752fff5957a7272b1f3f85a040f11971431f70e",
+      "3rd_party/install/lib/libcurl.so": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467",
+      "3rd_party/install/lib/libcurl.so.4": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467",
+      "3rd_party/install/lib/libcurl.so.4.8.0": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467",
+      "3rd_party/install/lib/libicudata.so": "342e80b9dd1471026e6c72e1edf9aabceabf0226fa3cb9703b161032f5186de4",
+      "3rd_party/install/lib/libicudata.so.79": "342e80b9dd1471026e6c72e1edf9aabceabf0226fa3cb9703b161032f5186de4",
+      "3rd_party/install/lib/libicudata.so.79.1": "342e80b9dd1471026e6c72e1edf9aabceabf0226fa3cb9703b161032f5186de4",
+      "3rd_party/install/lib/libicuuc.so": "9c8b76ab08f6dcf8d12c6a047e426163161256702c13085190d19a697ff445f8",
+      "3rd_party/install/lib/libicuuc.so.79": "9c8b76ab08f6dcf8d12c6a047e426163161256702c13085190d19a697ff445f8",
+      "3rd_party/install/lib/libicuuc.so.79.1": "9c8b76ab08f6dcf8d12c6a047e426163161256702c13085190d19a697ff445f8",
+      "3rd_party/install/lib/libnetsnmp.so": "304fb0278d0dfb2cae5ba09abb8f3938cc15d8890051ad2cbddc80be0dcf94d7",
+      "3rd_party/install/lib/libnetsnmp.so.45": "304fb0278d0dfb2cae5ba09abb8f3938cc15d8890051ad2cbddc80be0dcf94d7",
+      "3rd_party/install/lib/libnetsnmp.so.45.0.0": "304fb0278d0dfb2cae5ba09abb8f3938cc15d8890051ad2cbddc80be0dcf94d7",
+      "3rd_party/install/lib/libnetsnmpagent.so": "51339187d5923b1c07d100091ec490483e9030412a2d62460006e5b887204fa9",
+      "3rd_party/install/lib/libnetsnmpagent.so.45": "51339187d5923b1c07d100091ec490483e9030412a2d62460006e5b887204fa9",
+      "3rd_party/install/lib/libnetsnmpagent.so.45.0.0": "51339187d5923b1c07d100091ec490483e9030412a2d62460006e5b887204fa9",
+      "3rd_party/install/lib/libnetsnmphelpers.so": "d8c5af1e55494e6c3816e305a3bce19880010e6ec363687acf3c3c5e603e2faa",
+      "3rd_party/install/lib/libnetsnmphelpers.so.45": "d8c5af1e55494e6c3816e305a3bce19880010e6ec363687acf3c3c5e603e2faa",
+      "3rd_party/install/lib/libnetsnmphelpers.so.45.0.0": "d8c5af1e55494e6c3816e305a3bce19880010e6ec363687acf3c3c5e603e2faa",
+      "3rd_party/install/lib/libnetsnmpmibs.so": "f9bfe5eb8331b1ca65e6567bb6af355519da9aefa7536871416bbbede96b4909",
+      "3rd_party/install/lib/libnetsnmpmibs.so.45": "f9bfe5eb8331b1ca65e6567bb6af355519da9aefa7536871416bbbede96b4909",
+      "3rd_party/install/lib/libnetsnmpmibs.so.45.0.0": "f9bfe5eb8331b1ca65e6567bb6af355519da9aefa7536871416bbbede96b4909",
+      "3rd_party/install/lib/libnetsnmptrapd.so": "1d062851bec7d0e6f8d6e2e8523dad0903681111712656271db9e9b35316995e",
+      "3rd_party/install/lib/libnetsnmptrapd.so.45": "1d062851bec7d0e6f8d6e2e8523dad0903681111712656271db9e9b35316995e",
+      "3rd_party/install/lib/libnetsnmptrapd.so.45.0.0": "1d062851bec7d0e6f8d6e2e8523dad0903681111712656271db9e9b35316995e",
+      "3rd_party/install/lib/libnghttp2.so": "0b330ee6a991ead2db6c95a232e042cc8a8977501d0b98d4b7db6aa744715501",
+      "3rd_party/install/lib/libnghttp2.so.14": "0b330ee6a991ead2db6c95a232e042cc8a8977501d0b98d4b7db6aa744715501",
+      "3rd_party/install/lib/libnghttp2.so.14.30.0": "0b330ee6a991ead2db6c95a232e042cc8a8977501d0b98d4b7db6aa744715501",
+      "3rd_party/install/lib/libnghttp3.so": "8f4cbbfb43b7bb7cd5cd9613f37425e69f6df733a6ea900b1583ed084ea718fb",
+      "3rd_party/install/lib/libnghttp3.so.9": "8f4cbbfb43b7bb7cd5cd9613f37425e69f6df733a6ea900b1583ed084ea718fb",
+      "3rd_party/install/lib/libnghttp3.so.9.9.0": "8f4cbbfb43b7bb7cd5cd9613f37425e69f6df733a6ea900b1583ed084ea718fb",
+      "3rd_party/install/lib/libngtcp2.so": "e6b37d8d4f0f7d5e1ce139b4fd4a96f19b325fc36b2b24b9eb15e4026d5a5536",
+      "3rd_party/install/lib/libngtcp2.so.16": "e6b37d8d4f0f7d5e1ce139b4fd4a96f19b325fc36b2b24b9eb15e4026d5a5536",
+      "3rd_party/install/lib/libngtcp2.so.16.12.0": "e6b37d8d4f0f7d5e1ce139b4fd4a96f19b325fc36b2b24b9eb15e4026d5a5536",
+      "3rd_party/install/lib/libngtcp2_crypto_ossl.so": "ab089cfa5f6f6271d669778e7d7de3e089344f95408689aabe1ecbaaae80663d",
+      "3rd_party/install/lib/libngtcp2_crypto_ossl.so.0": "ab089cfa5f6f6271d669778e7d7de3e089344f95408689aabe1ecbaaae80663d",
+      "3rd_party/install/lib/libngtcp2_crypto_ossl.so.0.3.2": "ab089cfa5f6f6271d669778e7d7de3e089344f95408689aabe1ecbaaae80663d",
+      "3rd_party/install/lib/libpcre2-8.so": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+      "3rd_party/install/lib/libpcre2-8.so.0": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+      "3rd_party/install/lib/libpcre2-8.so.0.16.1": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+      "3rd_party/install/lib/libsqlite3.so": "826c41cbfda6d9299bd3264e7c5be30605cd9880e61572b59d8d97c229ade076",
+      "3rd_party/install/lib/libsqlite3.so.0": "826c41cbfda6d9299bd3264e7c5be30605cd9880e61572b59d8d97c229ade076",
+      "3rd_party/install/lib/libsqlite3.so.3.55.0": "826c41cbfda6d9299bd3264e7c5be30605cd9880e61572b59d8d97c229ade076",
+      "3rd_party/install/lib/libssh.so": "7f1758af6b095ed1266eaee76a2a39ae594cbcfea6369e86b7e9699d1ef361f6",
+      "3rd_party/install/lib/libssh.so.4": "7f1758af6b095ed1266eaee76a2a39ae594cbcfea6369e86b7e9699d1ef361f6",
+      "3rd_party/install/lib/libssh.so.4.12.0": "7f1758af6b095ed1266eaee76a2a39ae594cbcfea6369e86b7e9699d1ef361f6",
+      "3rd_party/install/lib/libssl.so": "21787efc4fb467b078de49105db2d88a6b99f8e7f501f50c121e38ab471b92a1",
+      "3rd_party/install/lib/libssl.so.3": "21787efc4fb467b078de49105db2d88a6b99f8e7f501f50c121e38ab471b92a1",
+      "3rd_party/install/lib/libxml2.so": "bae744116c8d3f3e1ab475c55406c9ea88f9e467f27f4fbdd58f085e32d4670e",
+      "3rd_party/install/lib/libxml2.so.16": "bae744116c8d3f3e1ab475c55406c9ea88f9e467f27f4fbdd58f085e32d4670e",
+      "3rd_party/install/lib/libxml2.so.16.1.4": "bae744116c8d3f3e1ab475c55406c9ea88f9e467f27f4fbdd58f085e32d4670e",
+      "3rd_party/install/lib/libz.so": "55f35a15f4ce0d6ba585ad18fd84b8b634e286c1f72a034647665bfd2f3cefe5",
+      "3rd_party/install/lib/libz.so.1": "55f35a15f4ce0d6ba585ad18fd84b8b634e286c1f72a034647665bfd2f3cefe5",
+      "3rd_party/install/lib/libz.so.1.4": "55f35a15f4ce0d6ba585ad18fd84b8b634e286c1f72a034647665bfd2f3cefe5",
+      "3rd_party/install/lib/ossl-modules/legacy.so": "8bf81ef9227746a07ffadfb93062ef17ade2862860deac29c987fddcc899c796",
+      "bin/CMotive": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+      "bin/CMotiveBCC": "72108b13cca945b6fe249fe1ea2b33d13a0ae36b5ade3f3fa4ae1f61448d3ed0",
+      "lib/libparrot.so.8.2.0": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+      "libexec/CMotive.exz": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e",
+      "libexec/CMotiveBCC.exz": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47"
+    },
+    "passed": true,
+    "runtime_library_search_environment": "removed"
+  },
+  "requests": [
+    {
+      "body_sha256": "ef17a39b9680b18209556c8e856a4b9b49d3cf97d1fb5e9e3f8f5c2285ffe20d",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:00 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "1486"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 1027,
+      "response_bytes": 1486,
+      "seconds": 0.05680329400001938,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/echo.exz?identity=one%20two&n=7"
+    },
+    {
+      "body_sha256": "35d69c6dc1541efb1f2604894dbf54d366536a78d14628307846b84f1adc08cf",
+      "chunked": true,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:00 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "1206"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 768,
+      "response_bytes": 1206,
+      "seconds": 0.04850228900068032,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/echo.exz?chunked=1"
+    },
+    {
+      "body_sha256": "4948549d4dded10c9883f4a273f08537ff5c66dd8eeeeb0dcbd8e6d7b2fd27ab",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:00 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "4531"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 4096,
+      "response_bytes": 4531,
+      "seconds": 0.05563848899964796,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/echo.exz?exact=4096"
+    },
+    {
+      "body_sha256": "f8929804b1c4cff0cbd807a85080d23aa00f60b3eb971c83d804a7387638f52e",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:00 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "356"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 4097,
+      "response_bytes": 356,
+      "seconds": 0.0005226370003583725,
+      "server": "server-1-event",
+      "status": 413,
+      "target": "/echo.exz"
+    },
+    {
+      "body_sha256": "f8929804b1c4cff0cbd807a85080d23aa00f60b3eb971c83d804a7387638f52e",
+      "chunked": true,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:00 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "356"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 4097,
+      "response_bytes": 356,
+      "seconds": 0.00033910799993464025,
+      "server": "server-1-event",
+      "status": 413,
+      "target": "/echo.exz"
+    },
+    {
+      "body_sha256": "984e9d85c69de197d8f72f011c4131f9ce67e19ce34ded03bf17decffa300fbd",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:00 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "287"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 287,
+      "seconds": 1.5048183819999394,
+      "server": "server-1-event",
+      "status": 504,
+      "target": "/timeout.exz"
+    },
+    {
+      "body_sha256": "a453301d786a0b1617edc4c581bd7390514b54a5cec801ec85517e3c5f972ad7",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:02 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "453"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 16,
+      "response_bytes": 453,
+      "seconds": 0.06206138299967279,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/echo.exz?after=timeout"
+    },
+    {
+      "body_sha256": "a0b0fd3a023e8834050145259026823837c62be4b76d298751284741b31e9735",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:02 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "480"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 39,
+      "response_bytes": 480,
+      "seconds": 0.41601149100006296,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/concurrent.exz?request=2"
+    },
+    {
+      "body_sha256": "76561d6526bef864883af6aa0e3971ebd36af9816759c504c7db9b9a15cbef06",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:02 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "492"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 51,
+      "response_bytes": 492,
+      "seconds": 0.42726318200038804,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/concurrent.exz?request=6"
+    },
+    {
+      "body_sha256": "0bca34bd5fafd46e044d0e65e0e696873b2240f57c5411fc86907a37e54abc23",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:02 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "486"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 45,
+      "response_bytes": 486,
+      "seconds": 0.4276497669998207,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/concurrent.exz?request=4"
+    },
+    {
+      "body_sha256": "e8fe564e243c128b6b543b8a3d8b80ffabac150f92f43ceb4c3288021e8258ce",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:02 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "474"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 33,
+      "response_bytes": 474,
+      "seconds": 0.43338940200010256,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/concurrent.exz?request=0"
+    },
+    {
+      "body_sha256": "81ad8872b1755fa47ae5342859a80e0a556117757b18beb3f69111473da8bb95",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:02 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "477"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 36,
+      "response_bytes": 477,
+      "seconds": 0.4331116719995407,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/concurrent.exz?request=1"
+    },
+    {
+      "body_sha256": "b4537987be316dd61a7343c2598e105f1a19837f65856bccd36d54395c914331",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:02 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "495"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 54,
+      "response_bytes": 495,
+      "seconds": 0.4378234010000597,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/concurrent.exz?request=7"
+    },
+    {
+      "body_sha256": "91dcb4962bf9ac83ca63b5cf6a8aed74d223ea0fbf1ae467b3cd13b6e9881881",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:02 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "489"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 48,
+      "response_bytes": 489,
+      "seconds": 0.4370303919995422,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/concurrent.exz?request=5"
+    },
+    {
+      "body_sha256": "92510d7f28ba98e35888ee4b88dc99e95dd77d20c88721eac8f1bb3b8fc05b33",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:02 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "483"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 42,
+      "response_bytes": 483,
+      "seconds": 0.44980681099968933,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/concurrent.exz?request=3"
+    },
+    {
+      "body_sha256": "37badf2839d103f306b737c672ab9f3c4e78b6666aae6d8f439669360a68a010",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:02 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "466"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 15,
+      "response_bytes": 466,
+      "seconds": 0.45864117900055135,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/concurrent.exz?during=restart"
+    },
+    {
+      "body_sha256": "c60705adc62825c94ed05c1e28c81c1339ce7159ffb2449c9dfd88323513c1ac",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "451"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 14,
+      "response_bytes": 451,
+      "seconds": 1.6077304459995503,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/echo.exz?after=restart"
+    },
+    {
+      "body_sha256": "e8d62af144267cd52a34c10b3d58629946494f3f1888e2a65e6c5ba8693838cd",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "272"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 272,
+      "seconds": 0.020280640000237327,
+      "server": "server-1-event",
+      "status": 502,
+      "target": "/no-headers.exz"
+    },
+    {
+      "body_sha256": "e8d62af144267cd52a34c10b3d58629946494f3f1888e2a65e6c5ba8693838cd",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "272"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 272,
+      "seconds": 0.012617330000466609,
+      "server": "server-1-event",
+      "status": 502,
+      "target": "/bad-framing.exz"
+    },
+    {
+      "body_sha256": "e8d62af144267cd52a34c10b3d58629946494f3f1888e2a65e6c5ba8693838cd",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "272"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 272,
+      "seconds": 0.014652353000201401,
+      "server": "server-1-event",
+      "status": 502,
+      "target": "/duplicate-status.exz"
+    },
+    {
+      "body_sha256": "e8d62af144267cd52a34c10b3d58629946494f3f1888e2a65e6c5ba8693838cd",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "272"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 272,
+      "seconds": 0.01444833200002904,
+      "server": "server-1-event",
+      "status": 502,
+      "target": "/exit.exz"
+    },
+    {
+      "body_sha256": "e8d62af144267cd52a34c10b3d58629946494f3f1888e2a65e6c5ba8693838cd",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "272"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 272,
+      "seconds": 0.1465330199998789,
+      "server": "server-1-event",
+      "status": 502,
+      "target": "/stdout-limit.exz"
+    },
+    {
+      "body_sha256": "e8d62af144267cd52a34c10b3d58629946494f3f1888e2a65e6c5ba8693838cd",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:05 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "272"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 272,
+      "seconds": 0.016383994000534585,
+      "server": "server-1-event",
+      "status": 502,
+      "target": "/stderr-limit.exz"
+    },
+    {
+      "body_sha256": "c930f05933e72d8fc7b5565581bd1372189b731355121fb952bc19d9edd41e92",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:05 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "7"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/plain"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 7,
+      "seconds": 0.013728460000493214,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/logging.exz"
+    },
+    {
+      "body_sha256": "9448f8a1159c9b14e3e1b9d8eab1a6ddf88d26e1f888a34cef430c756e4e6e1e",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:05 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "236"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 236,
+      "seconds": 0.003674950999993598,
+      "server": "server-1-event",
+      "status": 404,
+      "target": "/missing.exz"
+    },
+    {
+      "body_sha256": "9448f8a1159c9b14e3e1b9d8eab1a6ddf88d26e1f888a34cef430c756e4e6e1e",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:05 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "236"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 236,
+      "seconds": 0.0003553240003384417,
+      "server": "server-1-event",
+      "status": 404,
+      "target": "/ordinary.txt"
+    },
+    {
+      "body_sha256": "81e9d989bdf9a9f5cc523480dddd4f7c5587b328eba7bdb200ffcf9a59b930f8",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:08 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "444"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 11,
+      "response_bytes": 444,
+      "seconds": 0.05160917899956985,
+      "server": "server-2-event",
+      "status": 200,
+      "target": "/echo.exz?relocated=1"
+    },
+    {
+      "body_sha256": "59134a4054b27a3fc30e1ac81d9b9168dc0561f65982151324a021fe8ce88d06",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:08 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Set-Cookie",
+          "first=1"
+        ],
+        [
+          "Set-Cookie",
+          "second=2"
+        ],
+        [
+          "Content-Length",
+          "8"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/plain"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 8,
+      "seconds": 0.020311151999521826,
+      "server": "server-1-event",
+      "status": 201,
+      "target": "/created.exz"
+    },
+    {
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:08 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Set-Cookie",
+          "first=1"
+        ],
+        [
+          "Set-Cookie",
+          "second=2"
+        ],
+        [
+          "Content-Length",
+          "8"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/plain"
+        ]
+      ],
+      "method": "HEAD",
+      "request_bytes": 0,
+      "response_bytes": 0,
+      "seconds": 0.013257276999866008,
+      "server": "server-1-event",
+      "status": 201,
+      "target": "/created.exz"
+    },
+    {
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:08 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Connection",
+          "close"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 0,
+      "seconds": 0.013793880999401154,
+      "server": "server-1-event",
+      "status": 204,
+      "target": "/empty.exz"
+    },
+    {
+      "body_sha256": "e8d62af144267cd52a34c10b3d58629946494f3f1888e2a65e6c5ba8693838cd",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:08 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "272"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 272,
+      "seconds": 0.014452466999500757,
+      "server": "server-1-event",
+      "status": 502,
+      "target": "/exception.exz"
+    },
+    {
+      "body_sha256": "8b4af03c3fde61148bcb14ff11ff094f2451153fff1c30cb99702af114ace552",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:08 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "247"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 247,
+      "seconds": 0.044932314000107,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/echo.exz"
+    },
+    {
+      "body_sha256": "2b86515f708f2fd0a753ad92fe3e7f54a8371ab31f92be8fbf6cb47ee5b69d3b",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:08 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "246"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 246,
+      "seconds": 0.06399093000072753,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/echo.exz"
+    },
+    {
+      "body_sha256": "6a4a615e64fa7dc67a770047cff64fd75f39796c4d69324eb5d2fc1b8d3387cb",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:09 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "486"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 45,
+      "response_bytes": 486,
+      "seconds": 0.41015087899995706,
+      "server": "server-3-worker",
+      "status": 200,
+      "target": "/concurrent.exz?request=4"
+    },
+    {
+      "body_sha256": "3ad6b3d336e75cc46770f0256ca7b24c2e36bd1441ce4f61c4e0d6f8b501c44d",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:09 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "480"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 39,
+      "response_bytes": 480,
+      "seconds": 0.41658007800015184,
+      "server": "server-3-worker",
+      "status": 200,
+      "target": "/concurrent.exz?request=2"
+    },
+    {
+      "body_sha256": "b2111c5c61252007dacec98a45eec56162198ca321b11ab334cbc858dde6ec1d",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:09 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "495"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 54,
+      "response_bytes": 495,
+      "seconds": 0.42557901199961634,
+      "server": "server-3-worker",
+      "status": 200,
+      "target": "/concurrent.exz?request=7"
+    },
+    {
+      "body_sha256": "3c73746aaa96ce0cc3c17f0b55e14b1f96200035a2cd7364d1d00acd41bf004e",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:09 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "477"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 36,
+      "response_bytes": 477,
+      "seconds": 0.43032044200026576,
+      "server": "server-3-worker",
+      "status": 200,
+      "target": "/concurrent.exz?request=1"
+    },
+    {
+      "body_sha256": "7274a0429cb28a8bca11fd8afce0b42d6a8bad3f6a68b1528ffa4685ea1d47aa",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:09 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "474"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 33,
+      "response_bytes": 474,
+      "seconds": 0.43197542500001873,
+      "server": "server-3-worker",
+      "status": 200,
+      "target": "/concurrent.exz?request=0"
+    },
+    {
+      "body_sha256": "78bf0f67563fb8e70964e72ac2f1efec67e620a18cb6482dd58686891a5371ef",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:09 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "483"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 42,
+      "response_bytes": 483,
+      "seconds": 0.43147425499955716,
+      "server": "server-3-worker",
+      "status": 200,
+      "target": "/concurrent.exz?request=3"
+    },
+    {
+      "body_sha256": "e02b0e4bed0e92240551ad2bde130f6b0493111e00ffb2f8d68302910e6f2fb3",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:09 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "492"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 51,
+      "response_bytes": 492,
+      "seconds": 0.439276589999281,
+      "server": "server-3-worker",
+      "status": 200,
+      "target": "/concurrent.exz?request=6"
+    },
+    {
+      "body_sha256": "bf26367a7375ba4cee0e5e20eb7f755c28204389fda0025dfcc917ff3e3ca4ec",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 11:00:09 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "489"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 48,
+      "response_bytes": 489,
+      "seconds": 0.4552684609998323,
+      "server": "server-3-worker",
+      "status": 200,
+      "target": "/concurrent.exz?request=5"
+    }
+  ],
+  "selected_tests": [],
+  "servers": [
+    {
+      "configuration_sha256": "3a44043694f0365f2b8588e545586aa47e9853fd47b3b7ce1718526a2e3c459f",
+      "exit_code": 0,
+      "logs_sha256": {
+        "error.log": "8b95b82b647637544c1f195ef4b490c78f67c4ce430c9e54c92a7b8ae6a39e00",
+        "httpd.conf": "3a44043694f0365f2b8588e545586aa47e9853fd47b3b7ce1718526a2e3c459f",
+        "launcher.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mapped_objects": [
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/bin/httpd",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libapr-1.so.0",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libaprutil-1.so.0",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libexpat.so.1",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libpcre2-8.so.0",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_authz_core.so",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_cmotive.so",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_mpm_event.so",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_unixd.so"
+      ],
+      "module_check": "Loaded Modules:\n core_module (static)\n so_module (static)\n http_module (static)\n mpm_event_module (shared)\n unixd_module (shared)\n authz_core_module (shared)\n cmotive_module (shared)\n",
+      "module_check_exit": 0,
+      "mpm": "event",
+      "name": "server-1-event",
+      "parent_pid": 205,
+      "port": 40107,
+      "sdk": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install",
+      "vm": "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotive"
+    },
+    {
+      "configuration_sha256": "e8cf6108420890c73251d59a536101480f445af319cbe87cd8974198a2e0f960",
+      "exit_code": 0,
+      "logs_sha256": {
+        "error.log": "967d40a0524d138990af86aa54bc11263225b9fa039a559302d76e29f12c2b97",
+        "httpd.conf": "e8cf6108420890c73251d59a536101480f445af319cbe87cd8974198a2e0f960",
+        "launcher.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mapped_objects": [
+        "/tmp/cmotive-httpd-m_0eh6bi/moved distribution/apache/bin/httpd",
+        "/tmp/cmotive-httpd-m_0eh6bi/moved distribution/apache/lib/libapr-1.so.0",
+        "/tmp/cmotive-httpd-m_0eh6bi/moved distribution/apache/lib/libaprutil-1.so.0",
+        "/tmp/cmotive-httpd-m_0eh6bi/moved distribution/apache/lib/libexpat.so.1",
+        "/tmp/cmotive-httpd-m_0eh6bi/moved distribution/apache/lib/libpcre2-8.so.0",
+        "/tmp/cmotive-httpd-m_0eh6bi/moved distribution/apache/modules/mod_authz_core.so",
+        "/tmp/cmotive-httpd-m_0eh6bi/moved distribution/apache/modules/mod_cmotive.so",
+        "/tmp/cmotive-httpd-m_0eh6bi/moved distribution/apache/modules/mod_mpm_event.so",
+        "/tmp/cmotive-httpd-m_0eh6bi/moved distribution/apache/modules/mod_unixd.so",
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0"
+      ],
+      "module_check": "Loaded Modules:\n core_module (static)\n so_module (static)\n http_module (static)\n mpm_event_module (shared)\n unixd_module (shared)\n authz_core_module (shared)\n cmotive_module (shared)\n",
+      "module_check_exit": 0,
+      "mpm": "event",
+      "name": "server-2-event",
+      "parent_pid": 360,
+      "port": 46431,
+      "sdk": "/tmp/cmotive-httpd-m_0eh6bi/moved distribution/apache",
+      "vm": "/tmp/cmotive-httpd-m_0eh6bi/moved distribution/cmotive/bin/CMotive"
+    },
+    {
+      "configuration_sha256": "6d790b36ab19e17af6ccef8a63eb09b14b140cbde1e6f6d2c2455f5e547f8cd7",
+      "exit_code": 0,
+      "logs_sha256": {
+        "error.log": "a3494473196b36eb9dea0c7363369d5293e47b801b047309f592e194535c004b",
+        "httpd.conf": "6d790b36ab19e17af6ccef8a63eb09b14b140cbde1e6f6d2c2455f5e547f8cd7",
+        "launcher.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mapped_objects": [
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/bin/httpd",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libapr-1.so.0",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libaprutil-1.so.0",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libexpat.so.1",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libpcre2-8.so.0",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_authz_core.so",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_cmotive.so",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_mpm_worker.so",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_unixd.so"
+      ],
+      "module_check": "Loaded Modules:\n core_module (static)\n so_module (static)\n http_module (static)\n mpm_worker_module (shared)\n unixd_module (shared)\n authz_core_module (shared)\n cmotive_module (shared)\n",
+      "module_check_exit": 0,
+      "mpm": "worker",
+      "name": "server-3-worker",
+      "parent_pid": 394,
+      "port": 40853,
+      "sdk": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install",
+      "vm": "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotive"
+    }
+  ],
+  "skipped": 0,
+  "source_manifest": {
+    "3rd_party/apache/downloads/apr-1.7.6.tar.bz2": "49030d92d2575da735791b496dc322f3ce5cff9494779ba8cc28c7f46c5deb32",
+    "3rd_party/apache/downloads/apr-1.7.6.tar.bz2.asc": "24c2f1ab9c7b9cc9410f44ddd7a659316993685fd9c4f8c4b7bc67eb3e83e331",
+    "3rd_party/apache/downloads/apr-1.7.6.tar.bz2.sha256": "0be3e0446dea446b7717dd24f636452e8322995afe1c93ff5c21c1cdea3d69fb",
+    "3rd_party/apache/downloads/apr-util-1.6.6.tar.bz2": "aa77dd25f036731b7246abbfbebe6cc813b42799b62c874bc82bd4e1f90f2918",
+    "3rd_party/apache/downloads/apr-util-1.6.6.tar.bz2.asc": "8c2241aa4b967835a427d590d57ff5086f1db435faf6b4ee76cbed36e7714db8",
+    "3rd_party/apache/downloads/apr-util-1.6.6.tar.bz2.sha256": "9a13c07b7e46a6898e4f9965591e716df2d4fea3e640d172ef4a05636100b1bb",
+    "3rd_party/apache/downloads/expat-2.11.0.tar.xz": "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa",
+    "3rd_party/apache/downloads/expat-2.9.0-release.json": "f6ca84c767b319e9eb0b12622cf237c157af3548e4c891f657263e048b1a5c8c",
+    "3rd_party/apache/downloads/httpd-2.4.72.tar.bz2": "da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051",
+    "3rd_party/apache/downloads/httpd-2.4.72.tar.bz2.asc": "9021d36dbb757cb69d29cb02395ed36592e943b6078de211aaea3eee61c4bfab",
+    "3rd_party/apache/downloads/httpd-2.4.72.tar.bz2.sha256": "811cde2fbead82c1abe5fa1386780a8f77c28e5787c135cc4d39cdcbd76ef442",
+    "3rd_party/apache/licenses/apr-LICENSE": "f854aeef66ecd55a126226e82b3f26793fc3b1c584647f6a0edc5639974c38ad",
+    "3rd_party/apache/licenses/apr-NOTICE": "252c3a65e94f29e17e3e21a850aee2419990fe269ea7bde8329906a3fdf4f5a1",
+    "3rd_party/apache/licenses/apr-util-LICENSE": "ef5609d18601645ad6fe22c6c122094be40e976725c1d0490778abacc836e7a2",
+    "3rd_party/apache/licenses/apr-util-NOTICE": "ae9ea247e33f1b4fcb49b697241e3f95df9ea0e770eedb189a0ab5fd10ced4c1",
+    "3rd_party/apache/licenses/expat-COPYING": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+    "3rd_party/apache/licenses/httpd-LICENSE": "47b8c2b6c3309282a99d4a3001575c790fead690cc14734628c4667d2bbffc43",
+    "3rd_party/apache/licenses/httpd-NOTICE": "e13ed577b7fb9084118758837ff30d14824ff7efab958000295067428712149c",
+    "apache/Makefile": "3d839ecd7723821a14249d08bd6cc702cad2bd6547d89fe5e1c69540b5a1dd87",
+    "apache/build_server.py": "dc90cdc91b5ce8af4145d7d8dfde808d318b686eebe73d0b4f954fb6e866af6f",
+    "apache/cmotive_process.c": "624e6018616814c1d065bdcced22ea1531704c75ab624c24befdb2376a40487e",
+    "apache/cmotive_process.h": "92c58d966bb7b8d2464cfcfbac67d0ec4342b5931dbb9d55c58266e263431d1f",
+    "apache/dependencies.lock.json": "9fd60e31071f7932ac6e438d66c31b7a782b2ba4181d09f5912782e646da898c",
+    "apache/mod_cmotive.c": "f9b70b62851c1b8b6f0e5782c43a9c9b35c84218880e720e1f15ef7917bbf5b6",
+    "stdlib/include/CMotiveAndObjective/AlgorithmsI64.HMOT": "99de28056d70d87a166aa34dd6c5b187e9364cabec36f14f484ccb89778b7986",
+    "stdlib/include/CMotiveAndObjective/ArrayVectorI64.HMOT": "48c425a75ceb59c84c6fb1b524a3b9f5f4a91d71b33ea81961699bd8a1f97494",
+    "stdlib/include/CMotiveAndObjective/Ascii.HMOT": "7ea45009c9e84ba83937d9dd1762b244e7fe987c4431b2cdfdf812deaefaa9c6",
+    "stdlib/include/CMotiveAndObjective/Base64.HMOT": "ef595b3626abf94513979de3a70de0011fbaf50e5e636de347137cf9f3620fa6",
+    "stdlib/include/CMotiveAndObjective/Base64Url.HMOT": "41f390de5d35496472fad9c29e46c3597dd1a4e9c8093af1595a3ae2164e7c74",
+    "stdlib/include/CMotiveAndObjective/BinaryHeapI64.HMOT": "7396e4ca66716fbbad02df6d1f1431e191e146c53202e7acd0b07bcea1e0ef5e",
+    "stdlib/include/CMotiveAndObjective/BitManip.HMOT": "a17900472e37338d59d83e2b4a4bd489a69b404751f145ed6186ff34c648d7b6",
+    "stdlib/include/CMotiveAndObjective/ByteStrings.HMOT": "0e0b355f4c80c1315535daf16528eea540af8e2617cba2a41e412cec44336959",
+    "stdlib/include/CMotiveAndObjective/Bytes.HMOT": "fe9bf8d3fa9b8e85d23c9b895e27f3bd0e6bea787ef6d3496f4323b6fa476306",
+    "stdlib/include/CMotiveAndObjective/CheckedInt.HMOT": "7d2314bdf37c1419550e6b74373478971dd4ad85bcc7fad09f36e549721169cf",
+    "stdlib/include/CMotiveAndObjective/Checksums.HMOT": "dfc0a328ead87b952b73882a688ea6d198778c7374a2289c2ec5b3d2daee93a0",
+    "stdlib/include/CMotiveAndObjective/Csv.HMOT": "fc6715be73e23a158a7710c19971d02384cb9e9b1e3a71eddc1772cb37aab576",
+    "stdlib/include/CMotiveAndObjective/DListI64.HMOT": "c74df581f6f2e6a281c8c515f9e38ccd9e9253c62fc686fcda2050b37e874e20",
+    "stdlib/include/CMotiveAndObjective/Date.HMOT": "b72a32b7823b3f9f9a93bb5a57e670d7cbc2c33e50b0d3ff7c88d22fda271c35",
+    "stdlib/include/CMotiveAndObjective/Endian.HMOT": "05de23274a98e34d1811b23b063f18df7bfee582ac773fe84b3d220ace9e2f89",
+    "stdlib/include/CMotiveAndObjective/HashMapI64.HMOT": "e0017c140e6478c0ffbc399353c22d8b0d32018248330e2f80b4db155079a323",
+    "stdlib/include/CMotiveAndObjective/HashSetI64.HMOT": "326a79f189d0412ed78e5714a197982c2a0785e138e55de49401dc157eb823fa",
+    "stdlib/include/CMotiveAndObjective/Hex.HMOT": "0a5391acbc596048926f2c98fb7e8d405efd2b1b2ea726abc55a1c6fb1f366d6",
+    "stdlib/include/CMotiveAndObjective/IntegerMath.HMOT": "e6fa3c10e113354ea558663bbf40ccb6b5a0f17d8abd278c51ff4df3a3a3f308",
+    "stdlib/include/CMotiveAndObjective/IntegerText.HMOT": "09bace29f58d091c22b5fd10e77ec66a59f4f8d374a73e472fc67c6aa7a90456",
+    "stdlib/include/CMotiveAndObjective/Internal/DLNode.HMOT": "5b7c15112d342772034c58617e515cd6974801c6a406f3bd7807d727fd8e06da",
+    "stdlib/include/CMotiveAndObjective/Internal/HashOps.HMOT": "e08bf8d84588cb6dd8d81bb45bfa51d6955b713d9e988b381fbb99c94a3799dc",
+    "stdlib/include/CMotiveAndObjective/Internal/JsonLex.HMOT": "2f2d56df980fbcec9ca9784168664e67e8d6418ce9fb804906c42ed859413f8f",
+    "stdlib/include/CMotiveAndObjective/Internal/JsonOps.HMOT": "82dc25680da63e875727a36ef4473aba5f9335c158b4b41bee647c612c83ec40",
+    "stdlib/include/CMotiveAndObjective/Internal/RBNode.HMOT": "175e2a2bd15cae967ac03874342f7bec7499fae14781c677be1e7f9e0c0fdc6c",
+    "stdlib/include/CMotiveAndObjective/Internal/RBTreeOps.HMOT": "c878c32ced563ed28ffa7770fdf077869bacee530203ebc1dac9078c645a0633",
+    "stdlib/include/CMotiveAndObjective/Internal/SLNode.HMOT": "0414ef63a32b3db438add86e415fd6dfd540c3eeeb0cab585a772f4f86f22b09",
+    "stdlib/include/CMotiveAndObjective/JsonString.HMOT": "812c3fe18bfbcd0a49e09bdeb36940d6d2d7a076fc49e32972367ba4fa858ea9",
+    "stdlib/include/CMotiveAndObjective/JsonTokens.HMOT": "160a89874eda37678d752eb5712d128c29d0135ff2a756a79397eb1a4e60bf90",
+    "stdlib/include/CMotiveAndObjective/MultiMapI64.HMOT": "aba54383dcce86681ab115cf5c5d43cc8024d53dd82a2047f5277b1061041042",
+    "stdlib/include/CMotiveAndObjective/Pcg32.HMOT": "9222c70726885ef19fe7be33e492789efbe466592104ea093660c04e0b0af0fe",
+    "stdlib/include/CMotiveAndObjective/QueueI64.HMOT": "389144d4ecfd7a353f48fa6bf037fcc87571d9b6215a265b3e1e1dda4ebcc3ee",
+    "stdlib/include/CMotiveAndObjective/RedBlackTreeI64.HMOT": "9fa00fdf75525ed1d711ca8d6431f2d197f92acf5aada511e53bdf5c90231c9e",
+    "stdlib/include/CMotiveAndObjective/SListI64.HMOT": "d87a66f15bd4f6f6a2fea380b8f9425df4601e9d2dfaddfbbc58014eb572ca34",
+    "stdlib/include/CMotiveAndObjective/Sha256.HMOT": "5be631a06e460601a719e601a51f93ecb859219e6440cfee1ec1edabe055fab1",
+    "stdlib/include/CMotiveAndObjective/SortedMapI64.HMOT": "3d247c1985fdf037506dbf8abe18688a841b5705585effcdaed4cc2ae3791eb8",
+    "stdlib/include/CMotiveAndObjective/StackI64.HMOT": "e4fb1ed2f730e83c9cca1234eba8f6cf97744c1881813f7c512fde5fd6a5104d",
+    "stdlib/include/CMotiveAndObjective/Uri.HMOT": "742f3648db3a914f3646e780daeec9576e3d28eab239c536f84bf6bb6638ecfb",
+    "stdlib/include/CMotiveAndObjective/Utf16.HMOT": "509fa14dba3a7c46246d93e7364bd9694405fbf5283516935b1ead07d08a483d",
+    "stdlib/include/CMotiveAndObjective/Utf32.HMOT": "b08e46554a3fe222cd567f9db8285db7ad2c3ffa9f5b1a863078ce907e0b71ea",
+    "stdlib/include/CMotiveAndObjective/Utf8.HMOT": "867c6eaf95acbfbaec51e3a9935ee879e18d130fd40f64d72ccc58463a799201",
+    "stdlib/include/CMotiveAndObjective/Uuid.HMOT": "1bb7d5aa034ae42f3f6a925e64a7507ca7ad6106d5201470240548c97d166ae0",
+    "stdlib/include/CMotiveAndObjective/VarInt.HMOT": "87932302bce4ba7667c1b2659041864087c1e4ff30fe2b219994ca877d33756e",
+    "stdlib/include/Sys/Algorithms.HMOT": "9cb5ee4ea79f0ef24032140ca67ed597d62e1e9bb8de8ef886c230722932446a",
+    "stdlib/include/Sys/Backend.HMOT": "9e91b346e32d1e52aa41966af9c0e35250c0e3451feedcea02da01dae4edb12b",
+    "stdlib/include/Sys/Database.HMOT": "174b5618bb194cecbe8c0c2ce782d0d27e565652a169f4825187b9fa85671441",
+    "stdlib/include/Sys/Exception.HMOT": "cb08d47129b7cb86920db210b886b3466caa7213ebcfcc7d9f30f103dbd2e0d6",
+    "stdlib/include/Sys/File.HMOT": "093d20f7930cab50e8497b1cbeef915494490c5ad873324e50e20e36745a8309",
+    "stdlib/include/Sys/Filesystem.HMOT": "6e988e1dce69028ed1bd3e9600507ac958e77f80fd8a6dcc96285bf28b02f580",
+    "stdlib/include/Sys/IO.HMOT": "3c15550b30ddb782dc67c654705f810db4e6106f4723091a147f0301a30a6e65",
+    "stdlib/include/Sys/Locks.HMOT": "e75d5edaa993aea3f72e583960f54b0c80f730c33a6b30229a7b264d27eda43b",
+    "stdlib/include/Sys/Logging.HMOT": "e86091f1a2e8ec4750e1da296322150948b7af5c1695a27c983ae557a44acb7f",
+    "stdlib/include/Sys/Math.HMOT": "e8fd52f1a4843ca0a234e0e0580e72bcd114eb53c857ebbfc546bcb08d9dccea",
+    "stdlib/include/Sys/MathExtended.HMOT": "fc5b02e50db26e15ac45f1843b9133c1451936dc7f547223c0778f8663d35c96",
+    "stdlib/include/Sys/Net.HMOT": "f65bc9b2e2d9bf3f553ac7ff0f8f1f7ea996688b2038381fdd1a00f3feb6a48f",
+    "stdlib/include/Sys/Network.HMOT": "4994655801c222a181ed77ab526caf4d8dbbc5714f7f96b4455cbb830a2c7bce",
+    "stdlib/include/Sys/QUIC.HMOT": "db5e27f5ac6cff1246ba1c8c5937663fa2f5bccff72693e854d196b58970cdc8",
+    "stdlib/include/Sys/Regex.HMOT": "37af1c50ecaaef2ce830ac911b97613d1775595161c98b10e4d2b2973618b4dc",
+    "stdlib/include/Sys/SNMP.HMOT": "4bc54b1b0c7dcaef0379db9d9eb8f272ce7fdc69786a80fe2bc04ed9478ac4a6",
+    "stdlib/include/Sys/SSH.HMOT": "8e384816f4678465923f8211eb64909cce1b9cfb44af661a1c31851b38d9feef",
+    "stdlib/include/Sys/STL.HMOT": "8ae3258caf3cf540e5865ea194c7e21aef2f66794405c6579c9c1a84aa2d6dbd",
+    "stdlib/include/Sys/Stdio.HMOT": "b69644e259318bfc33f8730a28a8844f037ab0d4f8ff0db7b45c9e27342c21eb",
+    "stdlib/include/Sys/String.HMOT": "db8b49c964030a09fa6dd1609391dda33e91372ed53a15514c43d56429877872",
+    "stdlib/include/Sys/TLS.HMOT": "cf03847cb44060612126894a0ac0902f64722accc02ad2b27fe7fad6e2f459e0",
+    "stdlib/include/Sys/Thread.HMOT": "c298d55e3b99d5f43669ad263093556ecd63c119511e89832a1563a7aa7c7535",
+    "stdlib/include/Sys/Unicode.HMOT": "20f63a1da5cf3abd8c678603e3c2f805b70b46b54db212c6f7542d3a2dbe286a",
+    "stdlib/include/Sys/Web.HMOT": "cba723129ec575f5be45b3633bba0626f54f658c5a54ec1031e56436890ea0fb",
+    "stdlib/include/Sys/Wide.HMOT": "a42599cc50d660fe3473a476bfcf4f96085d8e1c3a12d20f36484131629611f6",
+    "stdlib/include/Sys/XML.HMOT": "c4ddce1f338564b00874f059aa494d2c74ccc88261b4f0c033e61932b50f86f5",
+    "tests/test_apache_backend.py": "8c349f7ca679a7c4fecb9416c8925a021b4ee1694c01ec175793f40e421642ee",
+    "tests/test_apache_process.c": "17b61d1e49d437cf0f2c99c10bc80a32022aefff9c0b6d64f64e2b818b5a6310"
+  },
+  "started_utc": "20261215T105958541204Z",
+  "status": "FAIL",
+  "tests_run": 15
+}

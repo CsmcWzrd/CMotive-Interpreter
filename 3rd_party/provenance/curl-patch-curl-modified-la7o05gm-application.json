@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "fresh_extraction": true,
+  "inputs": {
+    "files_sha256": {
+      "build.py": "4ae4b7407b3c71a8340b9f233358a17cfa251168ca9ab6ccb4158fe47d3eec5b",
+      "build_native.py": "41842108bb902213bc333d9af9564414a2d3dcc4a14efe20ca46998ad2d36d54",
+      "curl-8.24.0-imap-capability-v2.patch": "512f30dc18ae8a67ad57f2fd65ece0446f91a06b1040a2845de0858f931da41d",
+      "curl-patches.json": "9d5c6f4905de5f0b4f869e584ee07d463c286ba8a4124aa3fbba7996caadae18",
+      "curl_patch.py": "a65110f0dfb2ede48df13a13b79be4831003429e42d1892eb9bbafdf6ecd195f",
+      "licenses/curl-IMAP-MODIFICATION.txt": "2d4c380780f5da1c574d4261637bc6cda9abff44e0bcea8ba684729f95809836",
+      "lock.json": "6dd58dbb8686e8ff2020976aabfc12ecac7f07b7e03d1ab0725a2554cc8b49a8",
+      "relocate.py": "9300f0facdb25b48b15590c886f18777f9734bffd723aae19f242d203d1bd8c4"
+    },
+    "format": 1,
+    "modification_id": "cmotive-imap-capability-v2",
+    "original_archive": {
+      "filename": "curl-8.24.0.tar.xz",
+      "sha256": "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174"
+    },
+    "provider": "curl",
+    "version": "8.24.0"
+  },
+  "source": "build/curl-modified-la7o05gm/curl-8.24.0",
+  "source_archive_sha256": "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174",
+  "status": "APPLIED_NOT_BUILT",
+  "steps": [
+    {
+      "command_receipt": "provenance/curl-patch-curl-modified-la7o05gm.json",
+      "command_receipt_sha256": "9224e3d02b12b3fad3969171b1de8c322cd54ca4aa89fdf75353af411a683763",
+      "command_record": {
+        "command": [
+          "patch",
+          "--batch",
+          "--forward",
+          "--fuzz=0",
+          "--no-backup-if-mismatch",
+          "-p1",
+          "-i",
+          "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/curl-8.24.0-imap-capability-v2.patch"
+        ],
+        "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/curl-modified-la7o05gm/curl-8.24.0",
+        "elapsed_seconds": 0.0,
+        "environment_overrides": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "LD_LIBRARY_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+          "PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+          "PKG_CONFIG_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig"
+        },
+        "exit_status": 0,
+        "label": "curl-patch-curl-modified-la7o05gm",
+        "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/curl-patch-curl-modified-la7o05gm.log"
+      },
+      "log": "logs/curl-patch-curl-modified-la7o05gm.log",
+      "log_sha256": "5a1c6353575bc5fd1e9899a61bd489c9b87d30c4b5a80448cd5b669e13542962",
+      "patch": "curl-8.24.0-imap-capability-v2.patch",
+      "patch_sha256": "512f30dc18ae8a67ad57f2fd65ece0446f91a06b1040a2845de0858f931da41d",
+      "postimage_sha256": "d39aef5c4c09043aa5ba281ad31e4c66e6fcc51be732b5b7f92759f48543abd0",
+      "preimage_sha256": "724f1ffe4f4b047fddcd39acd2e0016cd117bca82190236171f3601506337b68",
+      "target": "lib/imap.c"
+    }
+  ]
+}

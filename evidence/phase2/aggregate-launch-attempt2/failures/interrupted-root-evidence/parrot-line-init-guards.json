@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "name": "unknown",
+      "argv": [
+        "sh",
+        "/workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-b/tools/build_parrot.sh",
+        "/workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-b/evidence/patch-guard-tests/unknown"
+      ],
+      "exit": 4,
+      "stderr": "Unknown or partially patched Parrot scanner source; re-extract the supplied pinned archive.\n",
+      "input_files_unchanged": true,
+      "status": "PASS"
+    },
+    {
+      "name": "partial",
+      "argv": [
+        "sh",
+        "/workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-b/tools/build_parrot.sh",
+        "/workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-b/evidence/patch-guard-tests/partial"
+      ],
+      "exit": 4,
+      "stderr": "Unknown or partially patched Parrot scanner source; re-extract the supplied pinned archive.\n",
+      "input_files_unchanged": true,
+      "status": "PASS"
+    },
+    {
+      "name": "corrupt_patch",
+      "argv": [
+        "sh",
+        "/workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-b/evidence/patch-guard-tests/corrupt-patch/tools/build_parrot.sh",
+        "/workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-b/vendor/parrot-master"
+      ],
+      "exit": 4,
+      "stderr": "Missing or modified CMotive Parrot scanner patch; refusing unknown patch input.\n",
+      "input_files_unchanged": true,
+      "status": "PASS"
+    }
+  ]
+}

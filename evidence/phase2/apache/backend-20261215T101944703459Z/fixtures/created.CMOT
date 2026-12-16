@@ -1,0 +1,5 @@
+#####CMotive
+I32 main () { Println("Status: 201 Created");
+Println("Content-Type: text/plain"); Println("Set-Cookie: first=1"); Println("Set-Cookie: second=2");
+Println(""); Println("created"); Return 0; }
+#####CMotive-End

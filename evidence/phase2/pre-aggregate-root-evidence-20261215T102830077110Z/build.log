@@ -1,0 +1,284 @@
+cc -std=c11 -O2 -g -Isrc -DCM_EXZ_LZMA_ABI_SHIM=1 -I../recovered/parrot-master/include -Wall -Wextra -Wpedantic src/source.c src/preprocess.c src/compiler.c src/exz.c src/parrot_bridge.c src/platform.c src/driver.c -Llib -Wl,-rpath,'$ORIGIN/../lib' -l:libparrot.so.8.2.0 -l:liblzma.so.5 -lm -o bin/CMotive
+cc -std=c11 -DCMOTIVE_BCC -O2 -g -Isrc -DCM_EXZ_LZMA_ABI_SHIM=1 -I../recovered/parrot-master/include -Wall -Wextra -Wpedantic src/source.c src/preprocess.c src/compiler.c src/exz.c src/parrot_bridge.c src/platform.c src/driver.c -Llib -Wl,-rpath,'$ORIGIN/../lib' -l:libparrot.so.8.2.0 -l:liblzma.so.5 -lm -o bin/CMotiveBCC
+src/preprocess.c: In function ‘define’:
+src/preprocess.c:63:5: warning: this ‘while’ clause does not guard... [-Wmisleading-indentation]
+   63 |     while(idnext((unsigned char)*s))s++;n=(size_t)(s-begin);
+      |     ^~~~~
+src/preprocess.c:63:41: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘while’
+   63 |     while(idnext((unsigned char)*s))s++;n=(size_t)(s-begin);
+      |                                         ^
+src/preprocess.c:70:13: warning: this ‘while’ clause does not guard... [-Wmisleading-indentation]
+   70 |             while(idnext((unsigned char)*s))s++;n=(size_t)(s-begin);
+      |             ^~~~~
+src/preprocess.c:70:49: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘while’
+   70 |             while(idnext((unsigned char)*s))s++;n=(size_t)(s-begin);
+      |                                                 ^
+src/preprocess.c: In function ‘undefine’:
+src/preprocess.c:96:5: warning: this ‘while’ clause does not guard... [-Wmisleading-indentation]
+   96 |     while(idnext((unsigned char)*s))s++;n=(size_t)(s-a);if(*space(s))return error(p,"unexpected text after #undef");
+      |     ^~~~~
+src/preprocess.c:96:41: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘while’
+   96 |     while(idnext((unsigned char)*s))s++;n=(size_t)(s-a);if(*space(s))return error(p,"unexpected text after #undef");
+      |                                         ^
+src/preprocess.c: In function ‘expand’:
+src/preprocess.c:142:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  142 |             if(put(p,&b,s,(size_t)(e-s)))goto bad;s=e;continue;
+      |             ^~
+src/preprocess.c:142:51: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  142 |             if(put(p,&b,s,(size_t)(e-s)))goto bad;s=e;continue;
+      |                                                   ^
+src/preprocess.c:149:13: warning: this ‘while’ clause does not guard... [-Wmisleading-indentation]
+  149 |             while(idnext((unsigned char)*e))e++;value=lookup(p,a,(size_t)(e-a))!=NULL;e=space(e);
+      |             ^~~~~
+src/preprocess.c:149:49: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘while’
+  149 |             while(idnext((unsigned char)*e))e++;value=lookup(p,a,(size_t)(e-a))!=NULL;e=space(e);
+      |                                                 ^~~~~
+src/preprocess.c:151:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  151 |             if(ch(p,&b,value?'1':'0'))goto bad;s=e;continue;
+      |             ^~
+src/preprocess.c:151:48: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  151 |             if(ch(p,&b,value?'1':'0'))goto bad;s=e;continue;
+      |                                                ^
+src/preprocess.c:164:13: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  164 |             for(i=0;i<PP_MAX_PARAMS;i++)free(args[i]);free(value);free(replacement);
+      |             ^~~
+src/preprocess.c:164:55: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  164 |             for(i=0;i<PP_MAX_PARAMS;i++)free(args[i]);free(value);free(replacement);
+      |                                                       ^~~~
+src/preprocess.c:167:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  167 |         if(!m&&put(p,&b,s,(size_t)(e-s)))goto bad;s=e;
+      |         ^~
+src/preprocess.c:167:51: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  167 |         if(!m&&put(p,&b,s,(size_t)(e-s)))goto bad;s=e;
+      |                                                   ^
+src/preprocess.c: In function ‘operator_info’:
+src/preprocess.c:200:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  200 |     if(!strncmp(s,"||",2))return 1;if(!strncmp(s,"&&",2))return 2;
+      |     ^~
+src/preprocess.c:200:36: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  200 |     if(!strncmp(s,"||",2))return 1;if(!strncmp(s,"&&",2))return 2;
+      |                                    ^~
+src/preprocess.c:205:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  205 |     if(*s=='|')return 3;if(*s=='^')return 4;if(*s=='&')return 5;
+      |     ^~
+src/preprocess.c:205:25: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  205 |     if(*s=='|')return 3;if(*s=='^')return 4;if(*s=='&')return 5;
+      |                         ^~
+src/preprocess.c:206:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  206 |     if(*s=='<'||*s=='>')return 7;if(*s=='+'||*s=='-')return 9;
+      |     ^~
+src/preprocess.c:206:34: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  206 |     if(*s=='<'||*s=='>')return 7;if(*s=='+'||*s=='-')return 9;
+      |                                  ^~
+src/preprocess.c:207:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  207 |     if(*s=='*'||*s=='/'||*s=='%')return 10;return 0;
+      |     ^~
+src/preprocess.c:207:44: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  207 |     if(*s=='*'||*s=='/'||*s=='%')return 10;return 0;
+      |                                            ^~~~~~
+src/preprocess.c: In function ‘arithmetic’:
+src/preprocess.c:211:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  211 |         if(!strncmp(op,"||",2))return a||b;if(!strncmp(op,"&&",2))return a&&b;
+      |         ^~
+src/preprocess.c:211:44: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  211 |         if(!strncmp(op,"||",2))return a||b;if(!strncmp(op,"&&",2))return a&&b;
+      |                                            ^~
+src/preprocess.c:212:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  212 |         if(!strncmp(op,"==",2))return a==b;if(!strncmp(op,"!=",2))return a!=b;
+      |         ^~
+src/preprocess.c:212:44: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  212 |         if(!strncmp(op,"==",2))return a==b;if(!strncmp(op,"!=",2))return a!=b;
+      |                                            ^~
+src/preprocess.c:213:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  213 |         if(!strncmp(op,"<=",2))return a<=b;if(!strncmp(op,">=",2))return a>=b;
+      |         ^~
+src/preprocess.c:213:44: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  213 |         if(!strncmp(op,"<=",2))return a<=b;if(!strncmp(op,">=",2))return a>=b;
+      |                                            ^~
+src/preprocess.c: In function ‘condition’:
+src/preprocess.c:241:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  241 |     if(!expanded)return -1;e=(Expr){p,expanded,0,0};v=expression(&e,1);if(!e.bad&&*space(e.s))expr_error(&e,"trailing text in conditional expression");
+      |     ^~
+src/preprocess.c:241:28: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  241 |     if(!expanded)return -1;e=(Expr){p,expanded,0,0};v=expression(&e,1);if(!e.bad&&*space(e.s))expr_error(&e,"trailing text in conditional expression");
+      |                            ^
+src/preprocess.c: In function ‘identifier’:
+src/preprocess.c:252:5: warning: this ‘while’ clause does not guard... [-Wmisleading-indentation]
+  252 |     while(idnext((unsigned char)*s))s++;if(*space(s))return error(p,"unexpected text after macro identifier");
+      |     ^~~~~
+src/preprocess.c:252:41: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘while’
+  252 |     while(idnext((unsigned char)*s))s++;if(*space(s))return error(p,"unexpected text after macro identifier");
+      |                                         ^~
+src/preprocess.c: In function ‘selector’:
+src/preprocess.c:258:5: warning: this ‘while’ clause does not guard... [-Wmisleading-indentation]
+  258 |     while(a<s)key[n++]=(char)toupper((unsigned char)*a++);key[n]=0;s=space(s);
+      |     ^~~~~
+src/preprocess.c:258:59: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘while’
+  258 |     while(a<s)key[n++]=(char)toupper((unsigned char)*a++);key[n]=0;s=space(s);
+      |                                                           ^~~
+src/preprocess.c:259:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  259 |     if(*s!=':')return error(p,"Plugcase requires SELECTOR: condition");s=space(s+1);
+      |     ^~
+src/preprocess.c:259:72: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  259 |     if(*s!=':')return error(p,"Plugcase requires SELECTOR: condition");s=space(s+1);
+      |                                                                        ^
+src/preprocess.c:264:9: warning: this ‘while’ clause does not guard... [-Wmisleading-indentation]
+  264 |         while(a<s)word[n++]=(char)toupper((unsigned char)*a++);word[n]=0;known=0;
+      |         ^~~~~
+src/preprocess.c:264:64: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘while’
+  264 |         while(a<s)word[n++]=(char)toupper((unsigned char)*a++);word[n]=0;known=0;
+      |                                                                ^~~~
+src/preprocess.c:309:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  309 |     if(*s)return error(p,"unexpected text in Plugcase platform list");*value=evaluate&&matches;return 0;
+      |     ^~
+src/preprocess.c:309:71: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  309 |     if(*s)return error(p,"unexpected text in Plugcase platform list");*value=evaluate&&matches;return 0;
+      |                                                                       ^
+src/preprocess.c: In function ‘cm_pp_line’:
+src/preprocess.c:368:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  368 |         if(*s==';')s=space(s+1);if(*s){error(p,"unexpected Plugin text");free(name.s);goto done;}
+      |         ^~
+src/preprocess.c:368:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  368 |         if(*s==';')s=space(s+1);if(*s){error(p,"unexpected Plugin text");free(name.s);goto done;}
+      |                                 ^~
+src/preprocess.c: In function ‘define’:
+src/preprocess.c:63:5: warning: this ‘while’ clause does not guard... [-Wmisleading-indentation]
+   63 |     while(idnext((unsigned char)*s))s++;n=(size_t)(s-begin);
+      |     ^~~~~
+src/preprocess.c:63:41: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘while’
+   63 |     while(idnext((unsigned char)*s))s++;n=(size_t)(s-begin);
+      |                                         ^
+src/preprocess.c:70:13: warning: this ‘while’ clause does not guard... [-Wmisleading-indentation]
+   70 |             while(idnext((unsigned char)*s))s++;n=(size_t)(s-begin);
+      |             ^~~~~
+src/preprocess.c:70:49: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘while’
+   70 |             while(idnext((unsigned char)*s))s++;n=(size_t)(s-begin);
+      |                                                 ^
+src/preprocess.c: In function ‘undefine’:
+src/preprocess.c:96:5: warning: this ‘while’ clause does not guard... [-Wmisleading-indentation]
+   96 |     while(idnext((unsigned char)*s))s++;n=(size_t)(s-a);if(*space(s))return error(p,"unexpected text after #undef");
+      |     ^~~~~
+src/preprocess.c:96:41: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘while’
+   96 |     while(idnext((unsigned char)*s))s++;n=(size_t)(s-a);if(*space(s))return error(p,"unexpected text after #undef");
+      |                                         ^
+src/preprocess.c: In function ‘expand’:
+src/preprocess.c:142:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  142 |             if(put(p,&b,s,(size_t)(e-s)))goto bad;s=e;continue;
+      |             ^~
+src/preprocess.c:142:51: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  142 |             if(put(p,&b,s,(size_t)(e-s)))goto bad;s=e;continue;
+      |                                                   ^
+src/preprocess.c:149:13: warning: this ‘while’ clause does not guard... [-Wmisleading-indentation]
+  149 |             while(idnext((unsigned char)*e))e++;value=lookup(p,a,(size_t)(e-a))!=NULL;e=space(e);
+      |             ^~~~~
+src/preprocess.c:149:49: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘while’
+  149 |             while(idnext((unsigned char)*e))e++;value=lookup(p,a,(size_t)(e-a))!=NULL;e=space(e);
+      |                                                 ^~~~~
+src/preprocess.c:151:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  151 |             if(ch(p,&b,value?'1':'0'))goto bad;s=e;continue;
+      |             ^~
+src/preprocess.c:151:48: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  151 |             if(ch(p,&b,value?'1':'0'))goto bad;s=e;continue;
+      |                                                ^
+src/preprocess.c:164:13: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  164 |             for(i=0;i<PP_MAX_PARAMS;i++)free(args[i]);free(value);free(replacement);
+      |             ^~~
+src/preprocess.c:164:55: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  164 |             for(i=0;i<PP_MAX_PARAMS;i++)free(args[i]);free(value);free(replacement);
+      |                                                       ^~~~
+src/preprocess.c:167:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  167 |         if(!m&&put(p,&b,s,(size_t)(e-s)))goto bad;s=e;
+      |         ^~
+src/preprocess.c:167:51: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  167 |         if(!m&&put(p,&b,s,(size_t)(e-s)))goto bad;s=e;
+      |                                                   ^
+src/preprocess.c: In function ‘operator_info’:
+src/preprocess.c:200:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  200 |     if(!strncmp(s,"||",2))return 1;if(!strncmp(s,"&&",2))return 2;
+      |     ^~
+src/preprocess.c:200:36: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  200 |     if(!strncmp(s,"||",2))return 1;if(!strncmp(s,"&&",2))return 2;
+      |                                    ^~
+src/preprocess.c:205:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  205 |     if(*s=='|')return 3;if(*s=='^')return 4;if(*s=='&')return 5;
+      |     ^~
+src/preprocess.c:205:25: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  205 |     if(*s=='|')return 3;if(*s=='^')return 4;if(*s=='&')return 5;
+      |                         ^~
+src/preprocess.c:206:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  206 |     if(*s=='<'||*s=='>')return 7;if(*s=='+'||*s=='-')return 9;
+      |     ^~
+src/preprocess.c:206:34: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  206 |     if(*s=='<'||*s=='>')return 7;if(*s=='+'||*s=='-')return 9;
+      |                                  ^~
+src/preprocess.c:207:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  207 |     if(*s=='*'||*s=='/'||*s=='%')return 10;return 0;
+      |     ^~
+src/preprocess.c:207:44: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  207 |     if(*s=='*'||*s=='/'||*s=='%')return 10;return 0;
+      |                                            ^~~~~~
+src/preprocess.c: In function ‘arithmetic’:
+src/preprocess.c:211:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  211 |         if(!strncmp(op,"||",2))return a||b;if(!strncmp(op,"&&",2))return a&&b;
+      |         ^~
+src/preprocess.c:211:44: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  211 |         if(!strncmp(op,"||",2))return a||b;if(!strncmp(op,"&&",2))return a&&b;
+      |                                            ^~
+src/preprocess.c:212:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  212 |         if(!strncmp(op,"==",2))return a==b;if(!strncmp(op,"!=",2))return a!=b;
+      |         ^~
+src/preprocess.c:212:44: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  212 |         if(!strncmp(op,"==",2))return a==b;if(!strncmp(op,"!=",2))return a!=b;
+      |                                            ^~
+src/preprocess.c:213:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  213 |         if(!strncmp(op,"<=",2))return a<=b;if(!strncmp(op,">=",2))return a>=b;
+      |         ^~
+src/preprocess.c:213:44: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  213 |         if(!strncmp(op,"<=",2))return a<=b;if(!strncmp(op,">=",2))return a>=b;
+      |                                            ^~
+src/preprocess.c: In function ‘condition’:
+src/preprocess.c:241:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  241 |     if(!expanded)return -1;e=(Expr){p,expanded,0,0};v=expression(&e,1);if(!e.bad&&*space(e.s))expr_error(&e,"trailing text in conditional expression");
+      |     ^~
+src/preprocess.c:241:28: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  241 |     if(!expanded)return -1;e=(Expr){p,expanded,0,0};v=expression(&e,1);if(!e.bad&&*space(e.s))expr_error(&e,"trailing text in conditional expression");
+      |                            ^
+src/preprocess.c: In function ‘identifier’:
+src/preprocess.c:252:5: warning: this ‘while’ clause does not guard... [-Wmisleading-indentation]
+  252 |     while(idnext((unsigned char)*s))s++;if(*space(s))return error(p,"unexpected text after macro identifier");
+      |     ^~~~~
+src/preprocess.c:252:41: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘while’
+  252 |     while(idnext((unsigned char)*s))s++;if(*space(s))return error(p,"unexpected text after macro identifier");
+      |                                         ^~
+src/preprocess.c: In function ‘selector’:
+src/preprocess.c:258:5: warning: this ‘while’ clause does not guard... [-Wmisleading-indentation]
+  258 |     while(a<s)key[n++]=(char)toupper((unsigned char)*a++);key[n]=0;s=space(s);
+      |     ^~~~~
+src/preprocess.c:258:59: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘while’
+  258 |     while(a<s)key[n++]=(char)toupper((unsigned char)*a++);key[n]=0;s=space(s);
+      |                                                           ^~~
+src/preprocess.c:259:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  259 |     if(*s!=':')return error(p,"Plugcase requires SELECTOR: condition");s=space(s+1);
+      |     ^~
+src/preprocess.c:259:72: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  259 |     if(*s!=':')return error(p,"Plugcase requires SELECTOR: condition");s=space(s+1);
+      |                                                                        ^
+src/preprocess.c:264:9: warning: this ‘while’ clause does not guard... [-Wmisleading-indentation]
+  264 |         while(a<s)word[n++]=(char)toupper((unsigned char)*a++);word[n]=0;known=0;
+      |         ^~~~~
+src/preprocess.c:264:64: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘while’
+  264 |         while(a<s)word[n++]=(char)toupper((unsigned char)*a++);word[n]=0;known=0;
+      |                                                                ^~~~
+src/preprocess.c:309:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  309 |     if(*s)return error(p,"unexpected text in Plugcase platform list");*value=evaluate&&matches;return 0;
+      |     ^~
+src/preprocess.c:309:71: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  309 |     if(*s)return error(p,"unexpected text in Plugcase platform list");*value=evaluate&&matches;return 0;
+      |                                                                       ^
+src/preprocess.c: In function ‘cm_pp_line’:
+src/preprocess.c:368:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  368 |         if(*s==';')s=space(s+1);if(*s){error(p,"unexpected Plugin text");free(name.s);goto done;}
+      |         ^~
+src/preprocess.c:368:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  368 |         if(*s==';')s=space(s+1);if(*s){error(p,"unexpected Plugin text");free(name.s);goto done;}
+      |                                 ^~

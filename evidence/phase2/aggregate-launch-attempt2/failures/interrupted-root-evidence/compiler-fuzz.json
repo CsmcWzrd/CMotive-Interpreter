@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "scope": "C compiler parser and emitter only; no Parrot execution or complete language conformance claim",
+  "cases": 1513,
+  "accepted_cases": 67,
+  "rejected_cases": 1446,
+  "invariant_checks": 6298,
+  "mutation_seed": "0x434d4f5449564532",
+  "max_generated_source_bytes": 4095,
+  "sanitizers": [
+    "AddressSanitizer",
+    "UndefinedBehaviorSanitizer"
+  ],
+  "environment": "ASAN_OPTIONS=detect_leaks=0:quarantine_size_mb=16:allocator_may_return_null=1 UBSAN_OPTIONS=halt_on_error=1",
+  "leak_sanitizer": "not run; execution environment is under ptrace",
+  "compiler_version": "cc (Debian 14.2.0-19) 14.2.0",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "sha256": {
+    "src/compiler.c": "390b188b0d4c9df99fda6440476e2bb24b5f0adec8c93ca7307270a793754478",
+    "src/compiler.h": "3347014b4c9de58049459513e74131f5135f219809dbe799b4b754c4943c10fe",
+    "tests/test_compiler_fuzz.c": "5994b66cbd2b2af51be25a51c598f7d95ab16a1e293445466ff972782c8a717f",
+    "build/runtime-smoke/test_compiler_fuzz": "f7cb2264b73510012b251328a138766ffc3cdc2b9cab040aee4c36f59c8ecec6"
+  },
+  "evidence": [
+    "evidence/compiler-fuzz-build.log",
+    "evidence/compiler-fuzz-sanitized.log"
+  ],
+  "production_ready": false,
+  "command": "cc -std=c11 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Isrc tests/test_compiler_fuzz.c src/compiler.c -lm -o build/runtime-smoke/test_compiler_fuzz",
+  "log_sha256": {
+    "evidence/compiler-fuzz-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/compiler-fuzz-sanitized.log": "adcd6b4f51ee2d2fab31e544bba2b533879ca4969432fb89d239f2ee3c55ae97"
+  },
+  "build_warnings": 0
+}

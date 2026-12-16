@@ -1,0 +1,1509 @@
+echo "Need to make bootstrap-nci. src/nci/core_thunks.c is outdated"
+Need to make bootstrap-nci. src/nci/core_thunks.c is outdated
+echo "Need to make bootstrap-nci. src/nci/extra_thunks.c is outdated"
+Need to make bootstrap-nci. src/nci/extra_thunks.c is outdated
+/usr/bin/perl tools/build/namealias_c.pl
+Can't exec "gperf": No such file or directory at tools/build/namealias_c.pl line 40.
+gperf not available or failed. Using the prepared src/string/namealias.c
+frontend/parrot2/prt0.pir out of date. Need to call: make parrot bootstrap-prt0
+./parrot -o parrot-prove.pbc runtime/parrot/bin/prove.pir
+./pbc_to_exe parrot-prove.pbc
+./parrot -o t/op/testlib/test_strings.pbc t/op/testlib/test_strings.pir
+/usr/bin/perl tools/build/addgenerated.pl "t/op/testlib/test_strings.pbc" "[test]"
+./parrot -o t/pmc/testlib/annotations.pbc t/pmc/testlib/annotations.pir
+/usr/bin/perl tools/build/addgenerated.pl "t/pmc/testlib/annotations.pbc" "[test]"
+./parrot -a -o t/pmc/testlib/number.pbc t/pmc/testlib/number.pasm
+/usr/bin/perl tools/build/addgenerated.pl "t/pmc/testlib/number.pbc" "[test]"
+/usr/bin/perl t/harness --gc-debug
+t/configure/002-messages.t .................. ok
+t/configure/001-options.t ................... ok
+t/configure/003-steplist.t .................. ok
+t/configure/004-configure.t ................. 
+ok 26 # skip If you have already completed configuration,
+ok 27 # skip If you have already completed configuration,
+ok
+t/configure/005-run_one_step.t .............. ok
+t/configure/006-bad_step.t .................. ok
+t/configure/007-verbose_two.t ............... ok
+t/configure/008-file_based_configuration.t .. ok
+t/configure/011-no_description.t ............ ok
+t/configure/012-verbose.t ................... ok
+t/configure/013-die.t ....................... ok
+t/configure/015-no_return.t ................. ok
+t/configure/016-no_return_but_result.t ...... ok
+t/configure/019-version.t ................... ok
+t/configure/020-version.t ................... ok
+t/configure/021-version.t ................... ok
+t/configure/022-version.t ................... ok
+t/configure/024-version.t ................... ok
+t/configure/023-version.t ................... ok
+t/configure/026-options_test.t .............. ok
+t/configure/027-option_or_data.t ............ ok
+t/configure/025-options_test.t .............. ok
+t/configure/028-option_or_data.t ............ ok
+t/configure/029-option_or_data.t ............ ok
+t/configure/030-option_or_data.t ............ ok
+t/configure/031-base.t ...................... ok
+t/configure/032-data.t ...................... ok
+t/configure/033-step.t ...................... ok
+t/configure/034-step.t ...................... ok
+t/configure/035-step.t ...................... ok
+t/configure/037-run_single_step.t ........... ok
+t/configure/038-run_single_step.t ........... ok
+t/configure/039-run_single_step.t ........... ok
+t/configure/041-return_undef.t .............. ok
+t/configure/042-list_of_steps.t ............. ok
+t/configure/043-verbose_step.t .............. ok
+t/configure/044-slurp_file.t ................ ok
+t/configure/045-generated_file_header.t ..... ok
+t/configure/046-inter.t ..................... ok
+t/configure/047-inter.t ..................... ok
+t/configure/048-return_result_undef.t ....... ok
+t/configure/050-fatal.t ..................... ok
+t/configure/049-options_test_prepare.t ...... ok
+t/configure/051-fatal_step.t ................ ok
+t/configure/059-silent.t .................... ok
+t/configure/062-sha1.t ...................... skipped: Relevant only when working in a development repo and prior to configuration
+t/configure/063-git_describe.t .............. skipped: Relevant only when working in a development repo and prior to configuration
+t/postconfigure/01-options.t ................ ok
+t/postconfigure/02-data_get_PConfig.t ....... ok
+t/postconfigure/05-trace.t .................. skipped: Tests irrelevant unless configuration completed with tracing requested
+t/postconfigure/06-data_get_PConfig_Temp.t .. ok
+t/compilers/imcc/reg/spill.t ................ ok
+t/compilers/imcc/reg/spill_old.t ............ ok
+t/compilers/imcc/reg/alloc.t ................ ok
+t/compilers/imcc/syn/clash.t ................ ok
+t/compilers/imcc/syn/errors.t ............... ok
+t/compilers/imcc/syn/const.t ................ ok
+t/compilers/imcc/syn/file.t ................. 
+ok 13 # skip multiple loading not speced - failing
+ok
+t/compilers/imcc/syn/keyed.t ................ 
+ok 1 # skip experimental
+ok
+t/compilers/imcc/syn/hll.t .................. ok
+t/compilers/imcc/syn/labels.t ............... ok
+t/compilers/imcc/syn/objects.t .............. ok
+t/compilers/imcc/syn/op.t ................... ok
+t/compilers/imcc/syn/pasm.t ................. ok
+t/compilers/imcc/syn/macro.t ................ ok
+t/compilers/imcc/syn/pod.t .................. 
+ok 4 # skip Closing out of pod from included files
+ok
+t/compilers/imcc/syn/regressions.t .......... 
+ok 18 # skip No limit on key size
+ok
+t/compilers/imcc/syn/scope.t ................ ok
+t/compilers/imcc/syn/subflags.t ............. ok
+t/compilers/imcc/syn/symbols.t .............. ok
+t/compilers/imcc/syn/tail.t ................. ok
+t/compilers/imcc/syn/veracity.t ............. ok
+t/op/00ff-dos.t ............................. ok
+t/op/00ff-unix.t ............................ ok
+t/op/64bit.t ................................ ok
+t/op/annotate-old.t ......................... ok
+t/op/annotate.t ............................. ok
+t/op/arithmetics.t .......................... ok
+t/op/arithmetics_pmc.t ...................... 
+ok 21 #skip will not test BigInt or BigNum without gmp
+ok 22 #skip will not test BigInt or BigNum without gmp
+ok 23 #skip will not test BigInt or BigNum without gmp
+ok 24 #skip will not test BigInt or BigNum without gmp
+ok 25 #skip will not test BigInt or BigNum without gmp
+ok 26 #skip will not test BigInt or BigNum without gmp
+ok 27 #skip will not test BigInt or BigNum without gmp
+ok 28 #skip will not test BigInt or BigNum without gmp
+ok 29 #skip will not test BigInt or BigNum without gmp
+ok 30 #skip will not test BigInt or BigNum without gmp
+ok 31 #skip will not test BigInt or BigNum without gmp
+ok 32 #skip will not test BigInt or BigNum without gmp
+ok 33 #skip will not test BigInt or BigNum without gmp
+ok 34 #skip will not test BigInt or BigNum without gmp
+ok 35 #skip will not test BigInt or BigNum without gmp
+ok 36 #skip will not test BigInt or BigNum without gmp
+ok 37 #skip will not test BigInt or BigNum without gmp
+ok 38 #skip will not test BigInt or BigNum without gmp
+ok 39 #skip will not test BigInt or BigNum without gmp
+ok 40 #skip will not test BigInt or BigNum without gmp
+ok
+t/op/basic.t ................................ ok
+t/op/box.t .................................. ok
+t/compilers/imcc/syn/pcc.t .................. ok
+t/op/cc_params.t ............................ ok
+t/op/calling.t .............................. 
+not ok 17 - argc mismatch, too many - no getparams # TODO no get_params at all
+not ok 96 - arg mismatch with no params # TODO GH #600
+ok
+t/op/cc_params_old.t ........................ ok
+t/op/cmp-nonbranch.t ........................ ok
+t/op/cc_state.t ............................. 
+not ok 6 - positional found, named expected # TODO cc processor state missing
+not ok 8 - G2: argument underflow: required slurpy param # TODO failing
+ok
+t/op/comp.t ................................. ok
+t/op/copy.t ................................. ok
+t/op/exit.t ................................. ok
+t/op/fetch.t ................................ ok
+t/op/gc-active-buffers.t .................... ok
+t/op/exceptions.t ........................... ok
+t/op/gc-leaky-call.t ........................ 
+not ok 1 - #TODO performed 0 (which should be >=1) GC string collect runs (not entirely necessary)
+ok
+t/op/gc-non-recursive.t ..................... ok
+t/op/gc-stress.t ............................ 
+ok 1 # skip GC stress tests fail with asan GH #1256
+ok 2 # skip GC stress tests fail with asan GH #1256
+ok
+t/op/gc.t ................................... ok
+t/op/globals.t .............................. ok
+t/op/ifunless.t ............................. ok
+t/op/inf_nan.t .............................. ok
+t/op/integer.t .............................. ok
+t/op/interp.t ............................... ok
+t/op/jit.t .................................. ok
+t/op/jitn.t ................................. ok
+t/op/lexicals.t ............................. 
+not ok 41 - find_lex: (Perl6 OUTER::) # TODO not yet implemented
+ok
+t/op/literal-old.t .......................... ok
+t/op/literal.t .............................. ok
+t/op/load_bytecode.t ........................ ok
+t/op/number.t ............................... ok
+t/op/say.t .................................. ok
+t/op/spawnw.t ............................... ok
+t/op/sprintf.t .............................. 
+ok 5 #skip parrot extension (%B)
+ok 7 #skip perl5-specific extension (%D)
+ok 9 #skip perl5-specific extension (%F)
+ok 16 #skip parrot extension (%H)
+ok 20 #skip parrot extension (%L)
+ok 23 #skip perl5-specific extension (%O)
+ok 24 #skip parrot extension (%P)
+ok 27 #skip parrot extension (%S)
+ok 29 #skip perl5-specific extension (%U)
+not ok 64 # TODO 
+ok 71 #skip perl5-specific extension (%v...)
+ok 72 #skip perl5-specific extension (%v...)
+ok 73 #skip perl5-specific extension (%v...)
+ok 74 #skip perl5-specific extension (%v...)
+ok 75 #skip perl5-specific extension (%v...)
+ok 76 #skip perl5-specific extension (%v...)
+ok 77 #skip perl5-specific extension (%v...)
+ok 78 #skip perl5-specific extension (%v...)
+ok 79 #skip perl5-specific extension (%v...)
+ok 80 #skip perl5-specific extension (%v...)
+ok 81 #skip perl5-specific extension (%v...)
+ok 82 #skip perl5-specific extension (%v...)
+ok 83 #skip perl5-specific extension (%v...)
+ok 84 #skip perl5-specific extension (%v...)
+ok 85 #skip perl5-specific extension (%v...)
+ok 86 #skip perl5-specific extension (%v...)
+ok 87 #skip perl5-specific extension (%v...)
+ok 88 #skip perl5-specific extension (%v...)
+ok 89 #skip perl5-specific extension (%v...)
+ok 90 #skip perl5-specific extension (%v...)
+ok 91 #skip perl5-specific extension (%v...)
+ok 92 #skip perl5-specific extension (%v...)
+ok 93 #skip perl5-specific extension (%v...)
+ok 94 #skip perl5-specific extension (%v...)
+ok 95 #skip perl5-specific extension (%v...)
+ok 96 #skip perl5-specific extension (%v...)
+ok 97 #skip perl5-specific extension (%v...)
+ok 98 #skip perl5-specific extension (%v...)
+ok 99 #skip perl5-specific extension (%v...)
+ok 114 #skip harness needs support for * modifier
+ok 131 #skip harness needs support for * modifier
+ok 141 #skip harness needs support for * modifier
+ok 144 #skip perl5 expression as test value
+not ok 153 # TODO 
+ok 161 #skip harness needs support for * modifier
+ok 166 #skip harness needs support for * modifier
+not ok 187 # TODO 
+not ok 191 # TODO 
+ok 193 #skip perl5-specific test
+ok 200 #skip perl5-specific test
+ok 201 #skip perl5-specific test
+ok 202 #skip parrot extension (%p)
+ok 204 #skip parrot extension (%r)
+ok 210 #skip harness needs support for * modifier
+ok 214 #skip harness needs support for * modifier
+not ok 223 # TODO 
+ok 233 #skip harness needs support for * modifier
+ok 234 #skip perl5-specific extension (%v...)
+ok 235 #skip perl5-specific extension (%v...)
+ok 238 #skip perl5-specific test
+ok 239 #skip perl5-specific test
+ok 240 #skip perl5-specific test
+ok 241 #skip perl5-specific test
+ok 242 #skip perl5-specific test
+ok 243 #skip perl5-specific test
+ok 244 #skip perl5-specific test
+ok 245 #skip perl5-specific test
+ok 246 #skip perl5-specific test
+ok 247 #skip perl5-specific test
+ok 248 #skip perl5-specific test
+ok 249 #skip perl5-specific test
+ok 250 #skip perl5-specific test
+ok 251 #skip perl5-specific test
+ok 252 #skip perl5-specific extension (%v...)
+ok 253 #skip perl5-specific extension (%v...)
+ok 254 #skip perl5-specific extension (%v...)
+ok 255 #skip perl5-specific extension (%v...)
+ok 256 #skip perl5-specific extension (%v...)
+ok 257 #skip perl5-specific extension (%v...)
+ok 258 #skip perl5-specific extension (%v...)
+ok 259 #skip perl5-specific extension (%v...)
+ok 260 #skip perl5-specific extension (%v...)
+ok 261 #skip perl5-specific extension (%v...)
+ok 262 #skip perl5-specific extension (%v...)
+ok 263 #skip perl5-specific extension (%v...)
+ok 264 #skip perl5-specific extension (%v...)
+ok 265 #skip perl5-specific extension (%v...)
+ok 266 #skip perl5-specific extension (%v...)
+ok 267 #skip perl5-specific extension (%v...)
+ok 268 #skip perl5-specific extension (%v...)
+ok 269 #skip perl5-specific extension (%v...)
+ok 270 #skip perl5-specific extension (%v...)
+ok 271 #skip perl5-specific extension (%v...)
+ok 272 #skip perl5-specific extension (%v...)
+ok 273 #skip perl5-specific extension (%v...)
+ok 274 #skip perl5-specific extension (%v...)
+ok 275 #skip perl5-specific extension (%v...)
+ok 276 #skip perl5-specific extension (%v...)
+ok 277 #skip perl5-specific extension (%v...)
+ok 278 #skip perl5-specific extension (%v...)
+ok 279 #skip perl5-specific extension (%v...)
+ok 280 #skip perl5-specific extension (%v...)
+ok 281 #skip perl5-specific extension (%v...)
+ok 282 #skip perl5-specific extension (%v...)
+ok 283 #skip perl5-specific extension (%v...)
+ok 284 #skip perl5-specific extension (%v...)
+ok 285 #skip perl5-specific extension (%v...)
+ok 286 #skip perl5-specific extension (%v...)
+ok 287 #skip perl5-specific extension (%v...)
+ok 288 #skip perl5-specific extension (%v...)
+ok 289 #skip perl5-specific extension (%v...)
+ok 290 #skip perl5-specific extension (%v...)
+ok 291 #skip perl5-specific extension (%v...)
+ok 292 #skip perl5-specific extension (%v...)
+ok 293 #skip perl5-specific extension (%v...)
+ok 294 #skip perl5-specific extension (%v...)
+ok 295 #skip perl5-specific extension (%v...)
+ok 296 #skip perl5-specific extension (%v...)
+ok 297 #skip perl5-specific extension (%v...)
+ok 298 #skip perl5-specific extension (%v...)
+ok 300 #skip harness needs support for * modifier
+not ok 304 # TODO 
+not ok 305 # TODO 
+not ok 306 # TODO 
+ok 307 #skip perl5-specific extension (%v...)
+ok 308 #skip perl5-specific extension (%v...)
+ok
+t/op/sprintf2.t ............................. ok
+t/op/string.t ............................... ok
+t/op/string_cclass.t ........................ 
+ok 7 # skip unicode support unavailable
+ok 8 # skip unicode support unavailable
+ok 9 # skip unicode support unavailable
+ok
+t/op/string_cmp.t ........................... ok
+t/op/gc-leaky-box.t ......................... 
+not ok 1 - #TODO performed 0 (which should be >=1) GC string collect runs (not entirely necessary)
+ok
+t/op/string_mem.t ........................... 
+ok 6 #skip Test disabled on not GC MS
+ok 7 #skip Test disabled on not GC MS
+ok
+t/op/string_cs.t ............................ 
+ok 44 # skip no ICU lib
+ok 45 # skip no ICU lib
+ok 46 # skip no ICU lib
+ok 47 # skip no ICU lib
+ok 48 # skip no ICU lib
+ok 49 # skip no ICU lib
+ok 50 # skip no ICU lib
+ok 51 # skip no ICU lib
+ok 52 # skip no ICU lib
+ok 53 # skip no ICU lib
+ok 54 # skip no ICU lib
+ok 55 # skip no ICU lib
+ok
+t/op/stringu.t .............................. 
+ok 47 # skip no ICU lib
+ok
+t/op/vivify.t ............................... ok
+t/pmc/addrregistry.t ........................ ok
+t/op/time.t ................................. ok
+t/pmc/arrayiterator.t ....................... ok
+t/pmc/bigint.t .............................. 
+ok 1 #skip skipped
+ok 2 #skip skipped
+ok 3 #skip skipped
+ok 4 #skip skipped
+ok 5 #skip skipped
+ok 6 #skip skipped
+ok 7 #skip skipped
+ok 8 #skip skipped
+ok 9 #skip skipped
+ok 10 #skip skipped
+ok 11 #skip skipped
+ok 12 #skip skipped
+ok 13 #skip skipped
+ok 14 #skip skipped
+ok 15 #skip skipped
+ok 16 #skip skipped
+ok 17 #skip skipped
+ok 18 #skip skipped
+ok 19 #skip skipped
+ok 20 #skip skipped
+ok 21 #skip skipped
+ok 22 #skip skipped
+ok 23 #skip skipped
+ok 24 #skip skipped
+ok 25 #skip skipped
+ok 26 #skip skipped
+ok 27 #skip skipped
+ok 28 #skip skipped
+ok 29 #skip skipped
+ok 30 #skip skipped
+ok 31 #skip skipped
+ok 32 #skip skipped
+ok 33 #skip skipped
+ok 34 #skip skipped
+ok 35 #skip skipped
+ok 36 #skip skipped
+ok 37 #skip skipped
+ok 38 #skip skipped
+ok 39 #skip skipped
+ok 40 #skip skipped
+ok 41 #skip skipped
+ok 42 #skip skipped
+ok 43 #skip skipped
+ok 44 #skip skipped
+ok 45 #skip skipped
+ok 46 #skip skipped
+ok 47 #skip skipped
+ok 48 #skip skipped
+ok 49 #skip skipped
+ok 50 #skip skipped
+ok 51 #skip skipped
+ok 52 #skip skipped
+ok 53 #skip skipped
+ok 54 #skip skipped
+ok 55 #skip skipped
+ok 56 #skip skipped
+ok 57 #skip skipped
+ok 58 #skip skipped
+ok 59 #skip skipped
+ok 60 #skip skipped
+ok 61 #skip skipped
+ok 62 #skip skipped
+ok 63 #skip skipped
+ok 64 #skip skipped
+ok 65 #skip skipped
+ok 66 #skip skipped
+ok 67 #skip skipped
+ok 68 #skip skipped
+ok 69 #skip skipped
+ok 70 #skip skipped
+ok 71 #skip skipped
+ok 72 #skip skipped
+ok 73 #skip skipped
+ok 74 #skip skipped
+ok 75 #skip skipped
+ok 76 #skip skipped
+ok 77 #skip skipped
+ok 78 #skip skipped
+ok 79 #skip skipped
+ok 80 #skip skipped
+ok 81 #skip skipped
+ok 82 #skip skipped
+ok 83 #skip skipped
+ok 84 #skip skipped
+ok 85 #skip skipped
+ok 86 #skip skipped
+ok 87 #skip skipped
+ok 88 #skip skipped
+ok 89 #skip skipped
+ok
+t/pmc/bignum.t .............................. skipped: No BigNum PMC enabled
+t/pmc/boolean.t ............................. ok
+t/pmc/alarm.t ............................... ok
+t/pmc/bytebuffer2.t ......................... ok
+t/pmc/bytebuffer.t .......................... ok
+t/pmc/callcontext.t ......................... ok
+t/pmc/capture.t ............................. ok
+t/pmc/class.t ............................... 
+not ok 29 # TODO classes don't seem to call methods yet:  GH #396
+ok
+t/pmc/config.t .............................. ok
+t/pmc/complex.t ............................. 
+ok 118 #skip instantiate n/y
+ok 119 #skip instantiate n/y
+ok 120 #skip instantiate n/y
+ok 121 #skip instantiate n/y
+ok 151 #skip inf is not platform-independent
+not ok 552 # TODO 
+not ok 553 # TODO 
+not ok 554 # TODO 
+not ok 559 # TODO 
+not ok 561 # TODO 
+not ok 566 # TODO 
+not ok 582 # TODO 
+not ok 613 # TODO 
+not ok 617 # TODO 
+not ok 618 # TODO 
+not ok 619 # TODO 
+not ok 620 # TODO 
+not ok 622 # TODO 
+not ok 630 # TODO 
+ok
+t/pmc/context.t ............................. ok
+t/pmc/continuation.t ........................ ok
+t/pmc/default.t ............................. ok
+t/pmc/env.t ................................. ok
+t/pmc/eventhandler.t ........................ ok
+t/pmc/coroutine.t ........................... 
+not ok 9 - Call an exited coroutine # TODO goes one iteration too far GH #1106
+not ok 13 - Final return from coroutine # TODO one invoke too many GH #1106
+not ok 17 - autoreset # TODO one invoke too many GH #1106
+ok
+t/pmc/exception.t ........................... ok
+t/pmc/exceptionhandler.t .................... ok
+t/pmc/exception-old.t ....................... 
+not ok 18 - invoke handler in calling sub # TODO deprecate rethrow
+ok
+t/pmc/exporter.t ............................ ok
+t/pmc/fixedbooleanarray.t ................... ok
+t/pmc/fixedfloatarray.t ..................... ok
+t/pmc/fixedintegerarray.t ................... ok
+t/pmc/fixedpmcarray.t ....................... ok
+t/pmc/filehandle.t .......................... 
+ok 5 # skip no async calls yet
+ok 26 # skip Timely destruction is deprecated. GH #278
+ok
+t/pmc/float.t ............................... ok
+t/pmc/fixedstringarray.t .................... ok
+t/pmc/globals.t ............................. ok
+t/pmc/handle.t .............................. ok
+t/pmc/hash.t ................................ ok
+t/pmc/hashiterator.t ........................ ok
+t/pmc/hashiteratorkey.t ..................... ok
+t/pmc/imageio.t ............................. ok
+t/pmc/imageiosize.t ......................... ok
+t/pmc/imageiostrings.t ...................... ok
+t/pmc/integer.t ............................. 
+ok 9 #skip This test requires sysinfo
+ok 113 #skip No BigInt library
+ok 114 #skip No BigInt library
+ok 115 #skip No BigInt library
+ok 116 #skip No BigInt library
+ok 117 #skip No BigInt library
+ok 118 #skip No BigInt library
+ok 119 #skip No BigInt library
+ok 120 #skip No BigInt library
+ok 121 #skip No BigInt library
+ok 122 #skip No BigInt library
+ok 123 #skip No BigInt library
+ok 124 #skip No BigInt library
+ok 125 #skip No BigInt library
+ok 126 #skip No BigInt library
+ok 127 #skip No BigInt library
+ok 128 #skip No BigInt library
+ok 129 #skip No BigInt library
+ok 130 #skip No BigInt library
+ok 131 #skip No BigInt library
+ok 132 #skip No BigInt library
+ok 133 #skip No BigInt library
+ok 134 #skip No BigInt library
+ok 135 #skip No BigInt library
+ok 136 #skip No BigInt library
+ok 137 #skip No BigInt library
+ok 138 #skip No BigInt library
+ok 139 #skip No BigInt library
+ok 140 #skip No BigInt library
+ok 141 #skip No BigInt library
+ok 142 #skip No BigInt library
+ok
+t/pmc/freeze.t .............................. ok
+t/pmc/io_iterator.t ......................... 
+not ok 1 - new # TODO not yet implemented
+not ok 2 - shift # TODO not yet implemented: GH #549
+not ok 3 - get_bool (vtable) # TODO not yet implemented
+ok
+t/pmc/io_status.t ........................... 
+not ok 1 - new # TODO not yet implemented
+not ok 2 - get_integer (vtable) # TODO not yet implemented
+not ok 3 - get_bool (vtable) # TODO not yet implemented
+not ok 4 - return # TODO not yet implemented
+not ok 5 - error # TODO not yet implemented
+not ok 6 - throw # TODO not yet implemented
+ok
+t/pmc/io_stdin.t ............................ ok
+t/pmc/io.t .................................. 
+ok 2 # skip clone not finished yet
+ok
+t/pmc/key.t ................................. ok
+t/pmc/lexinfo.t ............................. ok
+t/pmc/lexpad.t .............................. ok
+t/pmc/managedstruct.t ....................... ok
+t/pmc/mappedbytearray.t ..................... ok
+t/pmc/iterator.t ............................ 
+not ok 7 - custom subclass, set_integer_native # TODO subclassing init VTABLE method is not properly overridden.
+not ok 22 - adding keys during iteration # TODO adding keys during iteration
+not ok 27 - cloned iterator doesn't copy the array to which it 'points' # TODO cloned iterator doesn't copy the array to which it 'points'
+ok
+t/pmc/multisub.t ............................ ok
+t/pmc/multidispatch.t ....................... 
+not ok 1 - Integer_divide_Integer  10 / 3 = 1003 # TODO TT #452
+not ok 2 - 1+1=3 # TODO TT #452
+not ok 3 - PASM divide - override builtin 10 / 3 = 42 # TODO TT #452
+not ok 4 - INTVAL return numeq # TODO TT #452
+not ok 7 - PASM MMD divide - loaded sub # TODO TT #452
+not ok 19 - MMD on PMC types - Any # TODO GH #328
+not ok 22 - add as method - inherited # TODO GH #328
+ok
+t/pmc/namespace-subs.t ...................... ok
+t/pmc/namespace.t ........................... ok
+t/pmc/nativepccmethod.t ..................... ok
+t/pmc/namespace-old.t ....................... 
+not ok 38 - HLL_map on namespace # TODO GH #404
+ok
+t/pmc/null.t ................................ ok
+t/pmc/object-meths.t ........................ 
+ok 14 # skip currently broken
+ok 25 # skip no bound NCI method
+ok
+t/pmc/object-mro.t .......................... ok
+t/pmc/object.t .............................. 
+not ok 4 # TODO GH #1010 allow normal Object instantiaton
+ok
+t/pmc/opcode.t .............................. ok
+t/pmc/oplib.t ............................... 
+not ok 9 # TODO Implement cacheing, Opcode.is_same, or change comparison
+ok
+t/pmc/nci.t ................................. 
+ok 62 # skip 234 signatures only with libffi
+ok 63 # skip 234 signatures only with libffi
+ok 64 # skip 234 signatures only with libffi
+ok 65 # skip 234 signatures only with libffi
+ok 66 # skip 234 signatures only with libffi
+ok
+t/pmc/orderedhashiterator.t ................. ok
+t/pmc/orderedhash.t ......................... 
+ok 28 # skip odd, tightly-coupled, defacto behaviour is not worth testing
+ok
+t/pmc/os_unicode.t .......................... ok
+t/pmc/packfile.t ............................ 
+ok 44 #skip test_synonyms crash on many platforms. See GH #514
+ok 45 #skip test_synonyms crash on many platforms. See GH #514
+ok
+t/pmc/packfileannotation.t .................. ok
+t/pmc/packfileannotations.t ................. ok
+t/pmc/packfilebytecodesegment.t ............. ok
+t/pmc/packfileconstanttable.t ............... ok
+t/pmc/packfiledirectory.t ................... ok
+t/pmc/packfileopmap.t ....................... ok
+t/pmc/packfilerawsegment.t .................. ok
+t/pmc/packfilesegment.t ..................... ok
+t/pmc/packfileview.t ........................ ok
+t/pmc/parrotclass.t ......................... ok
+t/pmc/parrotinterpreter.t ................... ok
+t/pmc/os.t .................................. 
+ok 28 # skip chroot not available if not root
+ok
+t/pmc/parrotlibrary.t ....................... ok
+t/pmc/parrotio.t ............................ 
+not ok 2 - open and close - synchronous # TODO not yet implemented
+ok 3 # skip no async calls yet
+not ok 4 - print, read, and readline - synchronous # TODO not yet implemented
+not ok 5 - buffer_type # TODO not yet implemented
+ok
+t/pmc/parrotobject.t ........................ ok
+t/pmc/pmclist.t ............................. ok
+t/pmc/pmcproxy.t ............................ ok
+t/pmc/pointer.t ............................. ok
+t/pmc/prop.t ................................ ok
+t/pmc/pmc.t ................................. ok
+t/pmc/resizablebooleanarray.t ............... ok
+t/pmc/resizablefloatarray.t ................. ok
+t/pmc/resizableintegerarray.t ............... ok
+t/pmc/resizablestringarray.t ................ ok
+t/pmc/ro.t .................................. ok
+t/pmc/role.t ................................ ok
+t/pmc/scalar.t .............................. ok
+t/pmc/schedulermessage.t .................... ok
+t/pmc/signal.t .............................. skipped: signal tests too instable in parallel, run it alone
+t/pmc/resizablepmcarray.t ................... ok
+t/pmc/sockaddr.t ............................ ok
+Can't bind closed socket
+current instr.: 'test_unix_socket' pc 586 (t/pmc/socket.t:178)
+called from Sub 'main' pc 119 (t/pmc/socket.t:42)
+t/pmc/socket.t .............................. 
+Dubious, test returned 1 (wstat 256, 0x100)
+Failed 12/24 subtests 
+t/pmc/socket_ipv6.t ......................... ok
+t/pmc/string.t .............................. 
+not ok 102 # TODO 
+ok
+t/pmc/stringbuilder.t ....................... ok
+t/pmc/stringiterator.t ...................... ok
+t/pmc/structview.t .......................... ok
+t/pmc/stringhandle.t ........................ 
+ok 5 # skip no async calls yet
+not ok 9 - print errors # TODO no errors until 8.3.0
+not ok 10 - read/write mode errors # TODO no errors until 8.3.0
+not ok 13 - record_separator # TODO not yet implemented
+not ok 20 - readall - flushed stringhandle errors # TODO no errors until 8.3.0
+not ok 24 - readall() - on closed stringhandle # TODO no errors until 8.3.0
+ok
+t/pmc/sys.t ................................. ok
+t/pmc/task.t ................................ 
+ok 7 #SKIP task.kill - no reliable test yet [GH #907]
+ok
+t/pmc/task_primes.t ......................... ok
+t/pmc/sub.t ................................. 
+not ok 71 - Thaw PIR subclass # TODO See GH #276
+ok
+t/pmc/undef.t ............................... ok
+t/pmc/unmanagedstruct.t ..................... ok
+t/oo/attributes.t ........................... ok
+t/oo/composition.t .......................... ok
+t/oo/inheritance.t .......................... ok
+t/oo/isa.t .................................. ok
+t/oo/metamodel.t ............................ 
+not ok 6 # TODO not implemented: GH #410
+ok
+t/oo/methods.t .............................. ok
+t/oo/mro-c3.t ............................... 
+not ok 13 # TODO See TT#1426
+ok
+t/oo/names.t ................................ ok
+t/oo/new-old.t .............................. ok
+t/oo/new.t .................................. ok
+t/oo/objects.t .............................. ok
+t/oo/ops.t .................................. ok
+t/oo/proxy.t ................................ ok
+t/oo/root_new.t ............................. ok
+t/oo/subclass.t ............................. ok
+t/oo/vtableoverride.t ....................... ok
+t/pir/interop.t ............................. ok
+t/pir/macro.t ............................... ok
+t/pir/pbc_fallback.t ........................ ok
+t/pir/registernames.t ....................... ok
+t/pir/timer_exit.t .......................... ok
+t/native_pbc/header.t ....................... ok
+t/native_pbc/integer.t ...................... ok
+t/native_pbc/number.t ....................... 
+not ok 7 - 8_16_be=>8_8_le big-endian 64 bit opcode_t, 8 byte intval, 16 byte long double # TODO 8_16_be=>8_8_le yet untested. Please report success.
+ok
+t/native_pbc/string.t ....................... ok
+t/src/basic.t ............................... ok
+t/src/checkdepend.t ......................... ok
+t/src/embed.t ............................... 
+not ok 3 - Parrot_compile_string populates the error string when an opcode is given improper arguments # TODO Must explicitly set a PIR compreg
+not ok 4 - Parrot_compile_string populates the error string when given invalid language string # TODO Must explicitly set a PIR compreg
+not ok 5 - Parrot_compile_string populates the error string when there is an IMCC syntax error # TODO TT #1610 : does not properly catch IMCC errors
+not ok 6 - Hello world from main # TODO Must explicitly set a PIR compreg
+not ok 7 - Hello world from a sub # TODO Must explicitly set a PIR compreg
+not ok 8 - calling a sub with string argument and return a string # TODO Must explicitly set a PIR compreg
+not ok 9 - returning a Float PMC # TODO Must explicitly set a PIR compreg
+not ok 10 - returning two Float PMCs in a ResizablePMCArray # TODO Must explicitly set a PIR compreg
+not ok 11 - calling a sub with string argument and return a numeric # TODO Must explicitly set a PIR compreg
+not ok 12 - Insert external sub in namespace # TODO Must explicitly set a PIR compreg
+ok 13 # skip TT #306; many symbols not exported, embedding parrot fails
+ok
+t/src/exit.t ................................ ok
+t/pmc/timer.t ............................... ok
+t/src/extend.t .............................. 
+not ok 15 - eval code through a parrot sub # TODO #829
+not ok 16 - compile string in a fresh interp # TODO #829
+ok
+t/src/misc.t ................................ 
+not ok 3 - Parrot_secret_snprintf # TODO Parrot_secret_snprintf is more sprintf than snprintf
+ok
+t/src/pointer_array.t ....................... ok
+t/src/threads.t ............................. ok
+t/src/threads_io.t .......................... ok
+t/src/warnings.t ............................ ok
+t/src/embed/api.t ........................... ok
+t/src/embed/pmc.t ........................... ok
+t/src/embed/strings.t ....................... ok
+t/run/debugger_options.t .................... ok
+t/run/exit.t ................................ ok
+t/run/options.t ............................. ok
+t/perl/Parrot_Distribution.t ................ ok
+t/perl/Parrot_Docs.t ........................ ok
+t/perl/Parrot_IO.t .......................... ok
+# no extension recognized for t/perl/testlib/hello
+# no extension recognized for t/perl/testlib/hello
+# no extension recognized for t/perl/testlib/hello
+t/perl/Parrot_Test.t ........................ 
+ok 107 # skip feature not DWIMming even though test passes
+ok
+t/compilers/pct/complete_workflow.t ......... ok
+t/compilers/pct/past.t ...................... ok
+t/compilers/pct/pct_hllcompiler.t ........... ok
+t/compilers/pct/post.t ...................... ok
+t/compilers/pge/00-basic.t .................. ok
+t/compilers/pge/02-match.t .................. ok
+t/compilers/pge/03-optable.t ................ ok
+t/compilers/pge/04-compile.t ................ ok
+t/compilers/pge/06-grammar.t ................ ok
+t/compilers/pge/pge-hs.t .................... ok
+t/compilers/pge/pge.t ....................... ok
+t/compilers/pge/pge_examples.t .............. ok
+t/compilers/pge/pge_globs.t ................. ok
+t/compilers/pge/pge_text.t .................. ok
+t/compilers/pge/pge_util.t .................. ok
+t/compilers/pge/regression.t ................ ok
+t/src/extend_vtable.t ....................... ok
+t/compilers/pge/p5regex/p5rx.t .............. 
+not ok 116 # TODO 
+not ok 119 # TODO 
+not ok 120 # TODO 
+not ok 123 # TODO 
+not ok 124 # TODO 
+not ok 127 # TODO 
+ok 138 #skip [re_tests:138] parser bug
+ok 139 #skip [re_tests:139] broken col 4?
+ok 143 #skip [re_tests:143] bug or error
+ok 144 #skip [re_tests:144] bug or error
+ok 148 #skip [re_tests:148] bug or error
+ok 149 #skip [re_tests:149] bug or error
+ok 155 #skip [re_tests:155] bug or error
+ok 167 #skip [re_tests:167] bug or error
+not ok 234 # TODO 
+not ok 235 # TODO 
+not ok 236 # TODO 
+not ok 246 # TODO 
+not ok 247 # TODO 
+ok 248 #skip [re_tests:248] bug or error
+ok 249 #skip [re_tests:249] bug or error
+ok 252 #skip [re_tests:252] bug or error
+not ok 254 # TODO 
+not ok 256 # TODO 
+not ok 257 # TODO 
+ok 264 #skip [re_tests:264] trailing modifiers
+ok 265 #skip [re_tests:265] trailing modifiers
+ok 266 #skip [re_tests:266] trailing modifiers
+ok 267 #skip [re_tests:267] trailing modifiers
+ok 268 #skip [re_tests:268] trailing modifiers
+ok 269 #skip [re_tests:269] trailing modifiers
+ok 270 #skip [re_tests:270] trailing modifiers
+ok 271 #skip [re_tests:271] trailing modifiers
+ok 272 #skip [re_tests:272] trailing modifiers
+ok 273 #skip [re_tests:273] trailing modifiers
+ok 274 #skip [re_tests:274] trailing modifiers
+ok 275 #skip [re_tests:275] trailing modifiers
+ok 276 #skip [re_tests:276] trailing modifiers
+ok 277 #skip [re_tests:277] trailing modifiers
+ok 278 #skip [re_tests:278] trailing modifiers
+ok 279 #skip [re_tests:279] trailing modifiers
+ok 280 #skip [re_tests:280] trailing modifiers
+ok 281 #skip [re_tests:281] trailing modifiers
+ok 282 #skip [re_tests:282] trailing modifiers
+ok 283 #skip [re_tests:283] trailing modifiers
+ok 284 #skip [re_tests:284] trailing modifiers
+ok 285 #skip [re_tests:285] trailing modifiers
+ok 286 #skip [re_tests:286] trailing modifiers
+ok 287 #skip [re_tests:287] trailing modifiers
+ok 288 #skip [re_tests:288] trailing modifiers
+ok 289 #skip [re_tests:289] trailing modifiers
+ok 290 #skip [re_tests:290] trailing modifiers
+ok 291 #skip [re_tests:291] trailing modifiers
+ok 292 #skip [re_tests:292] trailing modifiers
+ok 293 #skip [re_tests:293] trailing modifiers
+ok 294 #skip [re_tests:294] trailing modifiers
+ok 295 #skip [re_tests:295] trailing modifiers
+ok 296 #skip [re_tests:296] trailing modifiers
+ok 297 #skip [re_tests:297] trailing modifiers
+ok 298 #skip [re_tests:298] trailing modifiers
+ok 299 #skip [re_tests:299] trailing modifiers
+ok 300 #skip [re_tests:300] trailing modifiers
+ok 301 #skip [re_tests:301] trailing modifiers
+ok 302 #skip [re_tests:302] trailing modifiers
+ok 303 #skip [re_tests:303] trailing modifiers
+ok 304 #skip [re_tests:304] trailing modifiers
+ok 305 #skip [re_tests:305] trailing modifiers
+ok 306 #skip [re_tests:306] trailing modifiers
+ok 307 #skip [re_tests:307] trailing modifiers
+ok 308 #skip [re_tests:308] bug or error
+ok 309 #skip [re_tests:309] bug or error
+ok 310 #skip [re_tests:310] bug or error
+ok 311 #skip [re_tests:311] trailing modifiers
+ok 312 #skip [re_tests:312] trailing modifiers
+ok 313 #skip [re_tests:313] trailing modifiers
+ok 314 #skip [re_tests:314] trailing modifiers
+ok 315 #skip [re_tests:315] trailing modifiers
+ok 316 #skip [re_tests:316] trailing modifiers
+ok 317 #skip [re_tests:317] trailing modifiers
+ok 318 #skip [re_tests:318] trailing modifiers
+ok 319 #skip [re_tests:319] trailing modifiers
+ok 320 #skip [re_tests:320] trailing modifiers
+ok 321 #skip [re_tests:321] trailing modifiers
+ok 322 #skip [re_tests:322] bug or error
+ok 323 #skip [re_tests:323] bug or error
+ok 324 #skip [re_tests:324] trailing modifiers
+ok 325 #skip [re_tests:325] bug or error
+ok 326 #skip [re_tests:326] trailing modifiers
+ok 327 #skip [re_tests:327] trailing modifiers
+ok 328 #skip [re_tests:328] trailing modifiers
+ok 329 #skip [re_tests:329] trailing modifiers
+ok 330 #skip [re_tests:330] bug or error
+ok 331 #skip [re_tests:331] bug or error
+ok 332 #skip [re_tests:332] trailing modifiers
+ok 333 #skip [re_tests:333] trailing modifiers
+ok 334 #skip [re_tests:334] trailing modifiers
+ok 335 #skip [re_tests:335] trailing modifiers
+ok 336 #skip [re_tests:336] bug or error
+ok 337 #skip [re_tests:337] trailing modifiers
+ok 338 #skip [re_tests:338] trailing modifiers
+ok 339 #skip [re_tests:339] trailing modifiers
+ok 340 #skip [re_tests:340] trailing modifiers
+ok 341 #skip [re_tests:341] trailing modifiers
+ok 342 #skip [re_tests:342] trailing modifiers
+ok 343 #skip [re_tests:343] trailing modifiers
+ok 344 #skip [re_tests:344] trailing modifiers
+ok 345 #skip [re_tests:345] trailing modifiers
+ok 346 #skip [re_tests:346] trailing modifiers
+ok 347 #skip [re_tests:347] bug or error
+ok 348 #skip [re_tests:348] trailing modifiers
+ok 349 #skip [re_tests:349] trailing modifiers
+ok 350 #skip [re_tests:350] trailing modifiers
+ok 351 #skip [re_tests:351] trailing modifiers
+ok 352 #skip [re_tests:352] trailing modifiers
+ok 353 #skip [re_tests:353] trailing modifiers
+ok 354 #skip [re_tests:354] trailing modifiers
+ok 355 #skip [re_tests:355] trailing modifiers
+ok 356 #skip [re_tests:356] trailing modifiers
+ok 357 #skip [re_tests:357] trailing modifiers
+ok 358 #skip [re_tests:358] trailing modifiers
+ok 359 #skip [re_tests:359] trailing modifiers
+ok 360 #skip [re_tests:360] trailing modifiers
+ok 361 #skip [re_tests:361] trailing modifiers
+ok 362 #skip [re_tests:362] trailing modifiers
+ok 363 #skip [re_tests:363] trailing modifiers
+ok 364 #skip [re_tests:364] trailing modifiers
+ok 365 #skip [re_tests:365] trailing modifiers
+ok 366 #skip [re_tests:366] trailing modifiers
+ok 367 #skip [re_tests:367] trailing modifiers
+ok 368 #skip [re_tests:368] trailing modifiers
+ok 369 #skip [re_tests:369] trailing modifiers
+ok 370 #skip [re_tests:370] trailing modifiers
+ok 371 #skip [re_tests:371] trailing modifiers
+ok 372 #skip [re_tests:372] trailing modifiers
+ok 373 #skip [re_tests:373] trailing modifiers
+ok 374 #skip [re_tests:374] trailing modifiers
+ok 375 #skip [re_tests:375] trailing modifiers
+ok 376 #skip [re_tests:376] trailing modifiers
+ok 377 #skip [re_tests:377] trailing modifiers
+ok 378 #skip [re_tests:378] trailing modifiers
+ok 379 #skip [re_tests:379] trailing modifiers
+ok 380 #skip [re_tests:380] trailing modifiers
+ok 381 #skip [re_tests:381] trailing modifiers
+ok 382 #skip [re_tests:382] trailing modifiers
+ok 383 #skip [re_tests:383] trailing modifiers
+ok 384 #skip [re_tests:384] trailing modifiers
+ok 385 #skip [re_tests:385] trailing modifiers
+ok 386 #skip [re_tests:386] trailing modifiers
+ok 387 #skip [re_tests:387] trailing modifiers
+ok 388 #skip [re_tests:388] trailing modifiers
+ok 389 #skip [re_tests:389] trailing modifiers
+ok 390 #skip [re_tests:390] trailing modifiers
+ok 391 #skip [re_tests:391] trailing modifiers
+ok 392 #skip [re_tests:392] trailing modifiers
+ok 393 #skip [re_tests:393] trailing modifiers
+ok 394 #skip [re_tests:394] trailing modifiers
+ok 395 #skip [re_tests:395] trailing modifiers
+not ok 396 # TODO 
+not ok 397 # TODO 
+not ok 398 # TODO 
+ok 408 #skip [re_tests:408] bug or error
+not ok 419 # TODO 
+not ok 422 # TODO 
+not ok 429 # TODO 
+not ok 432 # TODO 
+not ok 434 # TODO 
+not ok 435 # TODO 
+ok 436 #skip [re_tests:436] bug or error
+not ok 439 # TODO 
+not ok 446 # TODO 
+not ok 447 # TODO 
+not ok 448 # TODO 
+not ok 449 # TODO 
+not ok 452 # TODO 
+not ok 453 # TODO 
+not ok 454 # TODO 
+not ok 455 # TODO 
+ok 458 #skip [re_tests:458] unknown reason
+ok 459 #skip [re_tests:459] unknown reason
+ok 460 #skip [re_tests:460] unknown reason
+ok 461 #skip [re_tests:461] unknown reason
+ok 462 #skip [re_tests:462] unknown reason
+ok 463 #skip [re_tests:463] unknown reason
+ok 464 #skip [re_tests:464] unknown reason
+ok 465 #skip [re_tests:465] unknown reason
+ok 466 #skip [re_tests:466] unknown reason
+ok 467 #skip [re_tests:467] unknown reason
+ok 468 #skip [re_tests:468] unknown reason
+ok 469 #skip [re_tests:469] unknown reason
+ok 470 #skip [re_tests:470] unknown reason
+ok 471 #skip [re_tests:471] unknown reason
+ok 472 #skip [re_tests:472] unknown reason
+ok 473 #skip [re_tests:473] unknown reason
+ok 474 #skip [re_tests:474] unknown reason
+ok 475 #skip [re_tests:475] unknown reason
+ok 476 #skip [re_tests:476] unknown reason
+ok 477 #skip [re_tests:477] unknown reason
+ok 478 #skip [re_tests:478] unknown reason
+ok 479 #skip [re_tests:479] unknown reason
+ok 480 #skip [re_tests:480] unknown reason
+ok 483 #skip [re_tests:483] 
+ok 484 #skip [re_tests:484] 
+ok 487 #skip [re_tests:487] bug or error
+ok 488 #skip [re_tests:488] bug or error
+ok 489 #skip [re_tests:489] bug or error
+ok 490 #skip [re_tests:490] bug or error
+ok 491 #skip [re_tests:491] kills a parrot
+ok 492 #skip [re_tests:492] bug or error
+ok 493 #skip [re_tests:493] kills a parrot
+not ok 495 # TODO 
+ok 496 #skip [re_tests:496] 
+not ok 498 # TODO 
+not ok 500 # TODO 
+not ok 501 # TODO 
+ok 502 #skip [re_tests:502] unknown reason
+not ok 503 # TODO 
+not ok 504 # TODO 
+not ok 505 # TODO 
+not ok 506 # TODO 
+not ok 507 # TODO 
+not ok 508 # TODO 
+not ok 509 # TODO 
+not ok 510 # TODO 
+not ok 511 # TODO 
+not ok 512 # TODO 
+not ok 515 # TODO 
+not ok 521 # TODO 
+not ok 522 # TODO 
+not ok 523 # TODO 
+not ok 524 # TODO 
+not ok 527 # TODO 
+not ok 528 # TODO 
+ok 531 #skip [re_tests:531] bug or error
+ok 532 #skip [re_tests:532] bug or error
+not ok 535 # TODO 
+not ok 536 # TODO 
+not ok 539 # TODO 
+not ok 540 # TODO 
+not ok 541 # TODO 
+not ok 544 # TODO 
+not ok 545 # TODO 
+ok 556 #skip [re_tests:556] kills a parrot
+ok 557 #skip [re_tests:557] kills a parrot
+not ok 559 # TODO 
+ok 563 #skip [re_tests:563] bug or error
+ok 564 #skip [re_tests:564] bug or error
+ok 566 #skip [re_tests:566] bug or error
+ok 568 #skip [re_tests:568] kills a parrot
+ok 569 #skip [re_tests:569] kills a parrot
+ok 570 #skip [re_tests:570] kills a parrot
+ok 571 #skip [re_tests:571] kills a parrot
+ok 572 #skip [re_tests:572] kills a parrot
+ok 573 #skip [re_tests:573] kills a parrot
+ok 574 #skip [re_tests:574] kills a parrot
+ok 575 #skip [re_tests:575] kills a parrot
+ok 576 #skip [re_tests:576] kills a parrot
+ok 577 #skip [re_tests:577] kills a parrot
+ok 578 #skip [re_tests:578] kills a parrot
+ok 579 #skip [re_tests:579] kills a parrot
+ok 580 #skip [re_tests:580] kills a parrot
+ok 581 #skip [re_tests:581] kills a parrot
+ok 582 #skip [re_tests:582] kills a parrot
+ok 583 #skip [re_tests:583] kills a parrot
+ok 584 #skip [re_tests:584] kills a parrot
+ok 585 #skip [re_tests:585] kills a parrot
+ok 586 #skip [re_tests:586] kills a parrot
+ok 587 #skip [re_tests:587] kills a parrot
+ok 588 #skip [re_tests:588] kills a parrot
+ok 589 #skip [re_tests:589] kills a parrot
+ok 590 #skip [re_tests:590] kills a parrot
+ok 591 #skip [re_tests:591] kills a parrot
+ok 592 #skip [re_tests:592] kills a parrot
+ok 593 #skip [re_tests:593] bug or error
+ok 594 #skip [re_tests:594] bug or error
+not ok 595 # TODO 
+not ok 596 # TODO 
+ok 597 #skip [re_tests:597] unknown reason
+ok 598 #skip [re_tests:598] bug or error
+ok 599 #skip [re_tests:599] bug or error
+not ok 600 # TODO 
+not ok 601 # TODO 
+not ok 603 # TODO 
+not ok 604 # TODO 
+not ok 606 # TODO 
+not ok 607 # TODO 
+ok 609 #skip [re_tests:609] unknown reason
+ok 610 #skip [re_tests:610] unknown reason
+ok 611 #skip [re_tests:611] unknown reason
+ok 612 #skip [re_tests:612] unknown reason
+ok 613 #skip [re_tests:613] unknown reason
+ok 614 #skip [re_tests:614] unknown reason
+ok 615 #skip [re_tests:615] unknown reason
+ok 616 #skip [re_tests:616] unknown reason
+ok 617 #skip [re_tests:617] unknown reason
+not ok 621 # TODO 
+not ok 623 # TODO 
+not ok 624 # TODO 
+not ok 625 # TODO 
+ok 627 #skip [re_tests:627] unknown reason
+ok 628 #skip [re_tests:628] unknown reason
+ok 629 #skip [re_tests:629] unknown reason
+ok 630 #skip [re_tests:630] unknown reason
+ok 631 #skip [re_tests:631] unknown reason
+ok 632 #skip [re_tests:632] unknown reason
+ok 633 #skip [re_tests:633] unknown reason
+ok 634 #skip [re_tests:634] unknown reason
+ok 635 #skip [re_tests:635] unknown reason
+not ok 639 # TODO 
+not ok 641 # TODO 
+not ok 642 # TODO 
+not ok 643 # TODO 
+ok 645 #skip [re_tests:645] unknown reason
+ok 646 #skip [re_tests:646] unknown reason
+ok 647 #skip [re_tests:647] unknown reason
+ok 648 #skip [re_tests:648] unknown reason
+ok 649 #skip [re_tests:649] unknown reason
+ok 650 #skip [re_tests:650] unknown reason
+ok 651 #skip [re_tests:651] unknown reason
+ok 652 #skip [re_tests:652] unknown reason
+ok 653 #skip [re_tests:653] unknown reason
+ok 663 #skip [re_tests:663] unknown reason
+ok 664 #skip [re_tests:664] unknown reason
+ok 665 #skip [re_tests:665] unknown reason
+ok 666 #skip [re_tests:666] unknown reason
+ok 667 #skip [re_tests:667] unknown reason
+ok 668 #skip [re_tests:668] unknown reason
+ok 669 #skip [re_tests:669] unknown reason
+ok 670 #skip [re_tests:670] unknown reason
+ok 671 #skip [re_tests:671] unknown reason
+ok 681 #skip [re_tests:681] unknown reason
+ok 682 #skip [re_tests:682] unknown reason
+ok 683 #skip [re_tests:683] unknown reason
+ok 684 #skip [re_tests:684] unknown reason
+ok 685 #skip [re_tests:685] unknown reason
+ok 686 #skip [re_tests:686] unknown reason
+ok 687 #skip [re_tests:687] unknown reason
+ok 688 #skip [re_tests:688] unknown reason
+ok 689 #skip [re_tests:689] unknown reason
+not ok 693 # TODO 
+not ok 695 # TODO 
+not ok 696 # TODO 
+not ok 697 # TODO 
+ok 699 #skip [re_tests:699] unknown reason
+ok 700 #skip [re_tests:700] unknown reason
+ok 701 #skip [re_tests:701] unknown reason
+ok 702 #skip [re_tests:702] unknown reason
+ok 703 #skip [re_tests:703] unknown reason
+ok 704 #skip [re_tests:704] unknown reason
+ok 705 #skip [re_tests:705] unknown reason
+ok 706 #skip [re_tests:706] unknown reason
+ok 707 #skip [re_tests:707] unknown reason
+ok 717 #skip [re_tests:717] unknown reason
+ok 718 #skip [re_tests:718] unknown reason
+ok 719 #skip [re_tests:719] unknown reason
+ok 720 #skip [re_tests:720] unknown reason
+ok 721 #skip [re_tests:721] unknown reason
+ok 722 #skip [re_tests:722] unknown reason
+ok 723 #skip [re_tests:723] unknown reason
+ok 724 #skip [re_tests:724] unknown reason
+ok 725 #skip [re_tests:725] unknown reason
+ok 735 #skip [re_tests:735] unknown reason
+ok 736 #skip [re_tests:736] unknown reason
+ok 737 #skip [re_tests:737] unknown reason
+ok 738 #skip [re_tests:738] unknown reason
+ok 739 #skip [re_tests:739] unknown reason
+ok 740 #skip [re_tests:740] unknown reason
+ok 741 #skip [re_tests:741] unknown reason
+ok 742 #skip [re_tests:742] unknown reason
+ok 743 #skip [re_tests:743] unknown reason
+not ok 747 # TODO 
+not ok 749 # TODO 
+not ok 750 # TODO 
+not ok 751 # TODO 
+ok 753 #skip [re_tests:753] unknown reason
+ok 754 #skip [re_tests:754] unknown reason
+ok 755 #skip [re_tests:755] unknown reason
+ok 756 #skip [re_tests:756] unknown reason
+ok 757 #skip [re_tests:757] unknown reason
+ok 758 #skip [re_tests:758] unknown reason
+ok 759 #skip [re_tests:759] unknown reason
+ok 760 #skip [re_tests:760] unknown reason
+ok 761 #skip [re_tests:761] unknown reason
+ok 771 #skip [re_tests:771] unknown reason
+ok 772 #skip [re_tests:772] unknown reason
+ok 773 #skip [re_tests:773] unknown reason
+ok 774 #skip [re_tests:774] unknown reason
+ok 775 #skip [re_tests:775] unknown reason
+ok 776 #skip [re_tests:776] unknown reason
+ok 777 #skip [re_tests:777] unknown reason
+ok 778 #skip [re_tests:778] unknown reason
+ok 779 #skip [re_tests:779] unknown reason
+ok 789 #skip [re_tests:789] unknown reason
+ok 790 #skip [re_tests:790] unknown reason
+ok 791 #skip [re_tests:791] unknown reason
+ok 792 #skip [re_tests:792] unknown reason
+ok 793 #skip [re_tests:793] unknown reason
+ok 794 #skip [re_tests:794] unknown reason
+ok 795 #skip [re_tests:795] unknown reason
+ok 796 #skip [re_tests:796] unknown reason
+ok 797 #skip [re_tests:797] unknown reason
+ok 800 #skip [re_tests:800] 
+not ok 801 # TODO 
+ok 802 #skip [re_tests:802] 
+ok 803 #skip [re_tests:803] 
+ok 805 #skip [re_tests:805] 
+ok 806 #skip [re_tests:806] hangs a parrot
+ok 807 #skip [re_tests:807] hangs a parrot
+ok 808 #skip [re_tests:808] hangs a parrot
+ok 809 #skip [re_tests:809] hangs a parrot
+ok 810 #skip [re_tests:810] hangs a parrot
+ok 811 #skip [re_tests:811] hangs a parrot
+ok 812 #skip [re_tests:812] hangs a parrot
+ok 813 #skip [re_tests:813] hangs a parrot
+ok 814 #skip [re_tests:814] hangs a parrot
+ok 815 #skip [re_tests:815] hangs a parrot
+ok 816 #skip [re_tests:816] hangs a parrot
+ok 817 #skip [re_tests:817] hangs a parrot
+ok 818 #skip [re_tests:818] hangs a parrot
+ok 819 #skip [re_tests:819] hangs a parrot
+ok 820 #skip [re_tests:820] hangs a parrot
+ok 821 #skip [re_tests:821] hangs a parrot
+ok 822 #skip [re_tests:822] hangs a parrot
+ok 823 #skip [re_tests:823] hangs a parrot
+not ok 827 # TODO 
+ok 828 #skip [re_tests:828] 
+ok 829 #skip [re_tests:829] 
+ok 830 #skip [re_tests:830] 
+ok 834 #skip [re_tests:834] 
+ok 835 #skip [re_tests:835] 
+ok 836 #skip [re_tests:836] 
+ok 838 #skip [re_tests:838] 
+not ok 858 # TODO 
+ok 859 #skip [re_tests:859] 
+ok 862 #skip [re_tests:862] 
+not ok 865 # TODO 
+not ok 866 # TODO 
+ok 877 #skip [re_tests:877] 
+ok 879 #skip [re_tests:879] [ID 20010811.006]
+not ok 881 # TODO 
+ok 886 #skip [re_tests:886] 
+not ok 887 # TODO 
+not ok 888 # TODO 
+not ok 890 # TODO 
+not ok 891 # TODO 
+not ok 893 # TODO 
+not ok 896 # TODO 
+not ok 897 # TODO 
+not ok 898 # TODO 
+not ok 899 # TODO 
+not ok 901 # TODO 
+not ok 904 # TODO 
+not ok 905 # TODO 
+not ok 907 # TODO 
+not ok 908 # TODO 
+not ok 910 # TODO 
+not ok 913 # TODO 
+not ok 914 # TODO 
+not ok 915 # TODO 
+not ok 916 # TODO 
+not ok 918 # TODO 
+not ok 921 # TODO 
+not ok 922 # TODO 
+not ok 923 # TODO 
+ok 924 #skip [re_tests:924] 
+ok 926 #skip [re_tests:926] [perl #18019]
+not ok 927 # TODO 
+not ok 928 # TODO 
+not ok 929 # TODO 
+not ok 930 # TODO 
+not ok 931 # TODO 
+not ok 932 # TODO 
+not ok 933 # TODO 
+not ok 934 # TODO 
+not ok 935 # TODO 
+not ok 936 # TODO 
+not ok 937 # TODO 
+not ok 938 # TODO 
+not ok 939 # TODO 
+not ok 940 # TODO 
+not ok 941 # TODO 
+not ok 942 # TODO 
+ok 944 #skip [re_tests:944] unknown reason
+ok 945 #skip [re_tests:945] unknown reason
+ok 957 #skip [re_tests:957] 
+ok 958 #skip [re_tests:958] 
+not ok 959 # TODO 
+not ok 960 # TODO 
+ok
+t/compilers/pge/perl6regex/01-regex.t ....... 
+not ok 93 # TODO leading |
+not ok 99 # TODO feature
+not ok 417 # TODO adverbs before backtrack(?)
+not ok 458 # TODO reversed character range
+not ok 489 # TODO feature
+not ok 490 # TODO feature
+not ok 491 # TODO feature
+not ok 492 # TODO feature
+not ok 493 # TODO feature
+not ok 494 # TODO feature
+not ok 495 # TODO feature
+not ok 676 # TODO feature
+not ok 710 # TODO feature
+not ok 712 # TODO feature
+not ok 714 # TODO feature
+not ok 732 # TODO feature
+not ok 737 # TODO feature
+not ok 742 # TODO feature
+not ok 743 # TODO feature
+ok
+t/compilers/tge/basic.t ..................... ok
+t/compilers/tge/grammar.t ................... 
+not ok 3 - two rules of the same name can apply to the same node, when called with a different dummy type # TODO unresolved bug; see: GH #388
+ok
+t/compilers/tge/parser.t .................... ok
+t/compilers/pge/perl6regex/context.t ........ 
+not ok 16 - numbered as named ($2 => $/[1]) # TODO not yet implemented
+ok
+t/compilers/opsc/01-parse.t ................. ok
+t/compilers/opsc/03-past-declarator.t ....... ok
+t/compilers/opsc/03-past-macros.t ........... skipped: (no reason given)
+t/compilers/opsc/01-parse-body.t ............ ok
+t/compilers/opsc/03-past.t .................. ok
+t/compilers/opsc/04-op.t .................... ok
+t/compilers/opsc/05-oplib.t ................. ok
+t/compilers/opsc/07-op-to-c.t ............... ok
+t/compilers/opsc/06-opsfile.t ............... ok
+t/compilers/data_json/from_parrot.t ......... ok
+t/compilers/data_json/to_parrot.t ........... ok
+ext/nqp-rx/t/nqp/01-literals.t .............. ok
+ext/nqp-rx/t/nqp/02-if.t .................... ok
+t/compilers/opsc/08-emitter.t ............... ok
+ext/nqp-rx/t/nqp/04-unless.t ................ ok
+ext/nqp-rx/t/nqp/05-comments.t .............. ok
+ext/nqp-rx/t/nqp/06-args-pos.t .............. ok
+ext/nqp-rx/t/nqp/03-if-else.t ............... ok
+ext/nqp-rx/t/nqp/07-boolean.t ............... ok
+ext/nqp-rx/t/nqp/08-blocks.t ................ ok
+ext/nqp-rx/t/nqp/09-var.t ................... ok
+ext/nqp-rx/t/nqp/10-cmp.t ................... ok
+ext/nqp-rx/t/nqp/12-logical.t ............... ok
+ext/nqp-rx/t/nqp/11-sub.t ................... ok
+ext/nqp-rx/t/nqp/13-op.t .................... ok
+ext/nqp-rx/t/nqp/15-list.t .................. ok
+ext/nqp-rx/t/nqp/14-while.t ................. ok
+ext/nqp-rx/t/nqp/16-ternary.t ............... ok
+ext/nqp-rx/t/nqp/17-positional.t ............ ok
+ext/nqp-rx/t/nqp/19-inline.t ................ ok
+ext/nqp-rx/t/nqp/18-associative.t ........... ok
+ext/nqp-rx/t/nqp/20-return.t ................ ok
+ext/nqp-rx/t/nqp/21-contextual.t ............ ok
+ext/nqp-rx/t/nqp/22-optional-args.t ......... ok
+ext/nqp-rx/t/nqp/24-module.t ................ ok
+ext/nqp-rx/t/nqp/23-named-args.t ............ ok
+ext/nqp-rx/t/nqp/25-class.t ................. ok
+ext/nqp-rx/t/nqp/26-methodops.t ............. ok
+ext/nqp-rx/t/nqp/27-self.t .................. ok
+ext/nqp-rx/t/nqp/28-subclass.t .............. ok
+ext/nqp-rx/t/nqp/29-make.t .................. ok
+ext/nqp-rx/t/nqp/30-pirop.t ................. ok
+ext/nqp-rx/t/nqp/31-grammar.t ............... ok
+ext/nqp-rx/t/nqp/33-init.t .................. ok
+ext/nqp-rx/t/nqp/32-protoregex.t ............ ok
+ext/nqp-rx/t/nqp/35-prefix-sigil.t .......... ok
+ext/nqp-rx/t/nqp/36-callable.t .............. ok
+ext/nqp-rx/t/nqp/34-rxcodeblock.t ........... ok
+ext/nqp-rx/t/nqp/37-slurpy.t ................ ok
+ext/nqp-rx/t/nqp/38-quotes.t ................ ok
+ext/nqp-rx/t/nqp/39-pointy.t ................ ok
+ext/nqp-rx/t/nqp/41-flat.t .................. ok
+ext/nqp-rx/t/nqp/40-lists.t ................. ok
+ext/nqp-rx/t/nqp/43-package-var.t ........... ok
+ext/nqp-rx/t/nqp/42-cond-loop.t ............. ok
+ext/nqp-rx/t/nqp/45-smartmatch.t ............ ok
+ext/nqp-rx/t/nqp/44-try-catch.t ............. ok
+ext/nqp-rx/t/nqp/46-charspec.t .............. ok
+ext/nqp-rx/t/nqp/48-closure.t ............... ok
+ext/nqp-rx/t/nqp/47-loop-control.t .......... ok
+ext/nqp-rx/t/nqp/50-regex.t ................. ok
+ext/nqp-rx/t/nqp/51-multi.t ................. ok
+ext/nqp-rx/t/nqp/52-vtable.t ................ ok
+ext/nqp-rx/t/nqp/67-threads.t ............... ok
+t/dynoplibs/debug.t ......................... ok
+ext/nqp-rx/t/nqp/49-regex-interpolation.t ... ok
+t/dynoplibs/io-old.t ........................ ok
+t/dynoplibs/io.t ............................ ok
+t/dynoplibs/math.t .......................... ok
+t/dynoplibs/obscure.t ....................... ok
+t/dynoplibs/pmc_pow.t ....................... 
+ok 3 #skip will not test BigInt or BigNum without gmp
+ok 4 #skip will not test BigInt or BigNum without gmp
+ok
+t/dynoplibs/string_pmc_bitwise.t ............ ok
+t/dynoplibs/time.t .......................... ok
+t/dynoplibs/time_old.t ...................... ok
+t/dynoplibs/trans-infnan.t .................. ok
+t/dynoplibs/sysinfo.t ....................... 
+ok 13 # skip Tests only meaningful on Win32
+ok 14 # skip Tests only meaningful on Win32
+ok
+t/dynoplibs/trans.t ......................... 
+ok 71 #skip No integer overflow tests for 32-bit INTVALs
+ok 72 #skip No integer overflow tests for 32-bit INTVALs
+ok 73 #skip No integer overflow tests for 32-bit INTVALs
+ok 74 #skip No integer overflow tests for 32-bit INTVALs
+ok 75 #skip No integer overflow tests for 32-bit INTVALs
+ok 76 #skip No integer overflow tests for 32-bit INTVALs
+ok 77 #skip No integer overflow tests for 32-bit INTVALs
+ok 78 #skip No integer overflow tests for 32-bit INTVALs
+ok 79 #skip No integer overflow tests for 32-bit INTVALs
+ok 80 #skip No integer overflow tests for 32-bit INTVALs
+ok 81 #skip No integer overflow tests for 32-bit INTVALs
+ok 82 #skip No integer overflow tests for 32-bit INTVALs
+ok 83 #skip No integer overflow tests for 32-bit INTVALs
+ok 84 #skip No integer overflow tests for 32-bit INTVALs
+ok 85 #skip No integer overflow tests for 32-bit INTVALs
+ok 86 #skip No integer overflow tests for 32-bit INTVALs
+ok 87 #skip No integer overflow tests for 32-bit INTVALs
+ok 88 #skip No integer overflow tests for 32-bit INTVALs
+ok 89 #skip No integer overflow tests for 32-bit INTVALs
+ok 90 #skip No integer overflow tests for 32-bit INTVALs
+ok 91 #skip No integer overflow tests for 32-bit INTVALs
+ok 92 #skip No integer overflow tests for 32-bit INTVALs
+ok 93 #skip No integer overflow tests for 32-bit INTVALs
+ok 94 #skip No integer overflow tests for 32-bit INTVALs
+ok 95 #skip No integer overflow tests for 32-bit INTVALs
+ok 96 #skip No integer overflow tests for 32-bit INTVALs
+ok 97 #skip No integer overflow tests for 32-bit INTVALs
+ok 98 #skip No integer overflow tests for 32-bit INTVALs
+ok 99 #skip No integer overflow tests for 32-bit INTVALs
+ok 100 #skip No integer overflow tests for 32-bit INTVALs
+ok 101 #skip No integer overflow tests for 32-bit INTVALs
+ok 102 #skip No integer overflow tests for 32-bit INTVALs
+ok 103 #skip No integer overflow tests for 32-bit INTVALs
+ok 104 #skip No integer overflow tests for 32-bit INTVALs
+ok 105 #skip No integer overflow tests for 32-bit INTVALs
+ok 106 #skip No integer overflow tests for 32-bit INTVALs
+ok 107 #skip No integer overflow tests for 32-bit INTVALs
+ok 108 #skip No integer overflow tests for 32-bit INTVALs
+ok 109 #skip No integer overflow tests for 32-bit INTVALs
+ok 110 #skip No integer overflow tests for 32-bit INTVALs
+ok
+t/dynoplibs/trans-old.t ..................... ok
+t/dynpmc/dynlexpad.t ........................ ok
+t/dynpmc/foo-01.t ........................... ok
+t/dynpmc/file.t ............................. ok
+t/dynpmc/foo-02.t ........................... ok
+t/dynpmc/foo-03.t ........................... ok
+t/dynpmc/foo-04.t ........................... ok
+t/dynpmc/foo-05.t ........................... ok
+t/dynpmc/foo-06.t ........................... ok
+t/dynpmc/foo-07.t ........................... 
+ok 1 #skip No BigInt Lib configured
+ok 2 #skip No BigInt Lib configured
+ok 3 #skip No BigInt Lib configured
+ok
+t/dynpmc/foo-08.t ........................... ok
+t/dynpmc/foo-09.t ........................... ok
+t/dynpmc/foo-10.t ........................... ok
+t/dynpmc/foo2.t ............................. ok
+t/dynpmc/gziphandle.t ....................... skipped: No zlib library available
+t/dynpmc/rational.t ......................... skipped: GMP not found, skipping Rational tests
+t/dynpmc/pccmethod_test.t ................... ok
+t/dynpmc/select.t ........................... ok
+t/dynpmc/subclass_with_pir_method.t ......... 
+not ok 1 - subclass with pir method - .loadlib # TODO PMCs don't obey HLL namespaces
+not ok 2 - subclass with pir method - .HLL # TODO PMCs don't obey HLL namespaces
+ok
+t/dynpmc/subproxy.t ......................... ok
+t/library/archive_tar.t ..................... ok
+t/dynpmc/rotest.t ........................... ok
+t/library/archive_zip.t ..................... skipped: No zlib library available
+t/library/cgi_query_hash.t .................. ok
+t/library/configure.t ....................... ok
+t/library/coroutine.t ....................... ok
+t/library/distutils.t ....................... ok
+t/library/getopt_obj.t ...................... ok
+t/library/hllmacros.t ....................... ok
+t/library/iter.t ............................ ok
+t/library/lib_search_path.t ................. ok
+t/library/lwp.t ............................. ok
+t/library/dumper.t .......................... ok
+t/library/md5.t ............................. ok
+t/library/mime_base64u.t .................... ok
+t/library/nciutils.t ........................ ok
+t/library/mime_base64.t ..................... 
+ok 522 #skip \0\0\0 fails to compare for unknown reasons GH #855
+ok
+t/library/osutils.t ......................... ok
+t/library/p6object.t ........................ 
+not ok 182 # TODO unimplemented: GH #403
+ok
+t/library/parrotlib.t ....................... ok
+t/library/pcre.t ............................ 
+ok 1 # skip no pcre
+ok 2 # skip no pcre
+ok
+t/library/pg.t .............................. 
+ok 1 #skip loadlib pg failed
+ok
+t/library/rand.t ............................ ok
+t/library/range.t ........................... ok
+t/library/sha.t ............................. ok
+t/library/string_utils.t .................... ok
+t/library/tap_parser.t ...................... ok
+t/library/tcl_lib.t ......................... ok
+t/library/test_builder_done_testing.t ....... ok
+t/library/test_builder_tester.t ............. ok
+t/library/test_class.t ...................... ok
+t/library/test_more.t ....................... ok
+t/library/uri.t ............................. ok
+t/library/uri_escape.t ...................... ok
+t/library/uuid.t ............................ ok
+t/library/streams.t ......................... 
+ok 18 # skip broken method invocation
+ok 20 # skip broken method invocation
+ok
+t/library/yaml_dumper.t ..................... 
+not ok 7 - properties # TODO not yet implemented
+not ok 8 - indent string # TODO not supported
+not ok 9 - back-referencing properties # TODO not yet implemented
+not ok 10 - self-referential properties (1) # TODO not yet implemented
+not ok 11 - self-referential properties (2) # TODO not yet implemented
+not ok 26 - custom dumper # TODO not yet implemented
+ok
+t/ext/winxed/compreg.t ...................... ok
+t/tools/create_language.t ................... ok
+t/tools/dump_pbc.t .......................... ok
+t/tools/mk_language_shell.t ................. ok
+t/tools/parrot_config.t ..................... ok
+t/tools/pbc_disassemble.t ................... ok
+t/tools/pbc_dump.t .......................... ok
+t/library/yaml_tiny.t ....................... 
+not ok 16 # TODO one_hash2
+not ok 18 # TODO hash_in_hash
+not ok 19 # TODO hash_in_array
+ok
+t/tools/pbc_merge.t ......................... ok
+t/profiling/profiling.t ..................... ok
+
+Test Summary Report
+-------------------
+t/pmc/socket.t                            (Wstat: 256 (exited 1) Tests: 13 Failed: 1)
+  Failed test:  13
+  Non-zero exit status: 1
+  Parse errors: Bad plan.  You planned 24 tests but ran 13.
+Files=446, Tests=14277, 126 wallclock secs ( 1.82 usr  0.62 sys + 153.40 cusr 78.00 csys = 233.84 CPU)
+Result: FAIL
+make: *** [Makefile:8965: test_core] Error 1

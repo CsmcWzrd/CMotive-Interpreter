@@ -1,0 +1,109 @@
+
+Dynamic section at offset 0x22178 contains 28 entries:
+  Tag        Type                         Name/Value
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000000e (SONAME)             Library soname: [libz.so.1]
+ 0x000000000000000c (INIT)               0x3000
+ 0x000000000000000d (FINI)               0x16a18
+ 0x0000000000000019 (INIT_ARRAY)         0x1dc50
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x1dc58
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x1f7a8
+ 0x0000000000000005 (STRTAB)             0x1fb78
+ 0x0000000000000006 (SYMTAB)             0x630
+ 0x000000000000000a (STRSZ)              1536 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x1dfe8
+ 0x0000000000000002 (PLTRELSZ)           1248 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x1f50
+ 0x0000000000000007 (RELA)               0x1c38
+ 0x0000000000000008 (RELASZ)             792 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffc (VERDEF)             0x19b0
+ 0x000000006ffffffd (VERDEFNUM)          17
+ 0x000000006ffffffe (VERNEED)            0x1c08
+ 0x000000006fffffff (VERNEEDNUM)         1
+ 0x000000006ffffff0 (VERSYM)             0x18a0
+ 0x000000006ffffff9 (RELACOUNT)          29
+ 0x0000000000000000 (NULL)               0x0
+
+Version symbols section '.gnu.version' contains 133 entries:
+ Addr: 0x00000000000018a0  Offset: 0x000018a0  Link: 1 (.dynsym)
+  000:   0 (*local*)      12 (GLIBC_2.2.5)  12 (GLIBC_2.2.5)   1 (*global*)   
+  004:  12 (GLIBC_2.2.5)  12 (GLIBC_2.2.5)  12 (GLIBC_2.2.5)  12 (GLIBC_2.2.5)
+  008:  12 (GLIBC_2.2.5)  12 (GLIBC_2.2.5)  12 (GLIBC_2.2.5)  12 (GLIBC_2.2.5)
+  00c:  12 (GLIBC_2.2.5)   1 (*global*)     13 (GLIBC_2.14)   12 (GLIBC_2.2.5)
+  010:  12 (GLIBC_2.2.5)  12 (GLIBC_2.2.5)  12 (GLIBC_2.2.5)   1 (*global*)   
+  014:  12 (GLIBC_2.2.5)  12 (GLIBC_2.2.5)   5 (ZLIB_1.2.2)    1 (*global*)   
+  018:   1 (*global*)      f (ZLIB_1.2.12)   e (ZLIB_1.2.9)    1 (*global*)   
+  01c:   6 (ZLIB_1.2.2.3)   4 (ZLIB_1.2.0.8)   1 (*global*)      1 (*global*)   
+  020:   3 (ZLIB_1.2.0.2)   1 (*global*)      1 (*global*)      9 (ZLIB_1.2.3.4)
+  024:   1 (*global*)      e (ZLIB_1.2.9)    e (ZLIB_1.2.9)    5 (ZLIB_1.2.2) 
+  028:   f (ZLIB_1.2.12)   4 (ZLIB_1.2.0.8)   1 (*global*)      2 (ZLIB_1.2.0) 
+  02c:   a (ZLIB_1.2.3.5)   e (ZLIB_1.2.9)    1 (*global*)      1 (*global*)   
+  030:   e (ZLIB_1.2.9)    b (ZLIB_1.2.5.1)   c (ZLIB_1.2.5.2)   c (ZLIB_1.2.5.2)
+  034:   1 (*global*)      1 (*global*)     11 (ZLIB_1.3.2)    e (ZLIB_1.2.9) 
+  038:  11 (ZLIB_1.3.2)    f (ZLIB_1.2.12)   1 (*global*)     10 (ZLIB_1.3.1.2)
+  03c:   1 (*global*)      5 (ZLIB_1.2.2)    1 (*global*)      1 (*global*)   
+  040:   1 (*global*)      d (ZLIB_1.2.7.1)   1 (*global*)      1 (*global*)   
+  044:  11 (ZLIB_1.3.2)    1 (*global*)      8 (ZLIB_1.2.3.3)   9 (ZLIB_1.2.3.4)
+  048:  11 (ZLIB_1.3.2)    8 (ZLIB_1.2.3.3)   1 (*global*)      3 (ZLIB_1.2.0.2)
+  04c:   6 (ZLIB_1.2.2.3)   6 (ZLIB_1.2.2.3)   1 (*global*)      b (ZLIB_1.2.5.1)
+  050:   7 (ZLIB_1.2.2.4)   8 (ZLIB_1.2.3.3)   1 (*global*)      1 (*global*)   
+  054:   c (ZLIB_1.2.5.2)   a (ZLIB_1.2.3.5)   2 (ZLIB_1.2.0)    1 (*global*)   
+  058:   d (ZLIB_1.2.7.1)  11 (ZLIB_1.3.2)    1 (*global*)      d (ZLIB_1.2.7.1)
+  05c:   2 (ZLIB_1.2.0)    1 (*global*)      e (ZLIB_1.2.9)    1 (*global*)   
+  060:   7 (ZLIB_1.2.2.4)   5 (ZLIB_1.2.2)    1 (*global*)      1 (*global*)   
+  064:   a (ZLIB_1.2.3.5)   1 (*global*)     11 (ZLIB_1.3.2)    1 (*global*)   
+  068:   3 (ZLIB_1.2.0.2)   2 (ZLIB_1.2.0)    8 (ZLIB_1.2.3.3)   8 (ZLIB_1.2.3.3)
+  06c:   1 (*global*)      a (ZLIB_1.2.3.5)   9 (ZLIB_1.2.3.4)   a (ZLIB_1.2.3.5)
+  070:   1 (*global*)      2 (ZLIB_1.2.0)   11 (ZLIB_1.3.2)    1 (*global*)   
+  074:   8 (ZLIB_1.2.3.3)   1 (*global*)      a (ZLIB_1.2.3.5)   1 (*global*)   
+  078:   2 (ZLIB_1.2.0)    f (ZLIB_1.2.12)   c (ZLIB_1.2.5.2)   1 (*global*)   
+  07c:   5 (ZLIB_1.2.2)    e (ZLIB_1.2.9)    1 (*global*)      3 (ZLIB_1.2.0.2)
+  080:   e (ZLIB_1.2.9)    8 (ZLIB_1.2.3.3)   2 (ZLIB_1.2.0)   10 (ZLIB_1.3.1.2)
+  084:   1 (*global*)   
+
+Version definition section '.gnu.version_d' contains 17 entries:
+ Addr: 0x00000000000019b0  Offset: 0x000019b0  Link: 28 (.dynstr)
+  000000: Rev: 1  Flags: BASE  Index: 1  Cnt: 1  Name: libz.so.1
+  0x001c: Rev: 1  Flags: none  Index: 2  Cnt: 1  Name: ZLIB_1.2.0
+  0x0038: Rev: 1  Flags: none  Index: 3  Cnt: 2  Name: ZLIB_1.2.0.2
+  0x0054: Parent 1: ZLIB_1.2.0
+  0x005c: Rev: 1  Flags: none  Index: 4  Cnt: 2  Name: ZLIB_1.2.0.8
+  0x0078: Parent 1: ZLIB_1.2.0.2
+  0x0080: Rev: 1  Flags: none  Index: 5  Cnt: 2  Name: ZLIB_1.2.2
+  0x009c: Parent 1: ZLIB_1.2.0.8
+  0x00a4: Rev: 1  Flags: none  Index: 6  Cnt: 2  Name: ZLIB_1.2.2.3
+  0x00c0: Parent 1: ZLIB_1.2.2
+  0x00c8: Rev: 1  Flags: none  Index: 7  Cnt: 2  Name: ZLIB_1.2.2.4
+  0x00e4: Parent 1: ZLIB_1.2.2.3
+  0x00ec: Rev: 1  Flags: none  Index: 8  Cnt: 2  Name: ZLIB_1.2.3.3
+  0x0108: Parent 1: ZLIB_1.2.2.4
+  0x0110: Rev: 1  Flags: none  Index: 9  Cnt: 2  Name: ZLIB_1.2.3.4
+  0x012c: Parent 1: ZLIB_1.2.3.3
+  0x0134: Rev: 1  Flags: none  Index: 10  Cnt: 2  Name: ZLIB_1.2.3.5
+  0x0150: Parent 1: ZLIB_1.2.3.4
+  0x0158: Rev: 1  Flags: none  Index: 11  Cnt: 2  Name: ZLIB_1.2.5.1
+  0x0174: Parent 1: ZLIB_1.2.3.5
+  0x017c: Rev: 1  Flags: none  Index: 12  Cnt: 2  Name: ZLIB_1.2.5.2
+  0x0198: Parent 1: ZLIB_1.2.5.1
+  0x01a0: Rev: 1  Flags: none  Index: 13  Cnt: 2  Name: ZLIB_1.2.7.1
+  0x01bc: Parent 1: ZLIB_1.2.5.2
+  0x01c4: Rev: 1  Flags: none  Index: 14  Cnt: 2  Name: ZLIB_1.2.9
+  0x01e0: Parent 1: ZLIB_1.2.7.1
+  0x01e8: Rev: 1  Flags: none  Index: 15  Cnt: 2  Name: ZLIB_1.2.12
+  0x0204: Parent 1: ZLIB_1.2.9
+  0x020c: Rev: 1  Flags: none  Index: 16  Cnt: 2  Name: ZLIB_1.3.1.2
+  0x0228: Parent 1: ZLIB_1.2.12
+  0x0230: Rev: 1  Flags: none  Index: 17  Cnt: 2  Name: ZLIB_1.3.2
+  0x024c: Parent 1: ZLIB_1.3.1.2
+
+Version needs section '.gnu.version_r' contains 1 entry:
+ Addr: 0x0000000000001c08  Offset: 0x00001c08  Link: 28 (.dynstr)
+  000000: Version: 1  File: libc.so.6  Cnt: 2
+  0x0010:   Name: GLIBC_2.14  Flags: none  Version: 19
+  0x0020:   Name: GLIBC_2.2.5  Flags: none  Version: 18

@@ -1,0 +1,64 @@
+Patched runtime SHA256: 20abe700867721ef568b951f470901231e9fc60e5ee06213ab52a705b24acee4
+COMMAND ["perl", "t/harness", "t/src/embed.t", "t/src/embed/api.t", "t/src/embed/strings.t", "t/src/embed/pmc.t", "t/op/arithmetics.t", "t/pmc/class.t", "t/pmc/object.t", "t/pmc/integer.t", "t/pmc/string.t"]
+t/src/embed.t .......... 
+not ok 3 - Parrot_compile_string populates the error string when an opcode is given improper arguments # TODO Must explicitly set a PIR compreg
+not ok 4 - Parrot_compile_string populates the error string when given invalid language string # TODO Must explicitly set a PIR compreg
+not ok 5 - Parrot_compile_string populates the error string when there is an IMCC syntax error # TODO TT #1610 : does not properly catch IMCC errors
+not ok 6 - Hello world from main # TODO Must explicitly set a PIR compreg
+not ok 7 - Hello world from a sub # TODO Must explicitly set a PIR compreg
+not ok 8 - calling a sub with string argument and return a string # TODO Must explicitly set a PIR compreg
+not ok 9 - returning a Float PMC # TODO Must explicitly set a PIR compreg
+not ok 10 - returning two Float PMCs in a ResizablePMCArray # TODO Must explicitly set a PIR compreg
+not ok 11 - calling a sub with string argument and return a numeric # TODO Must explicitly set a PIR compreg
+not ok 12 - Insert external sub in namespace # TODO Must explicitly set a PIR compreg
+ok 13 # skip TT #306; many symbols not exported, embedding parrot fails
+ok
+t/src/embed/api.t ...... ok
+t/src/embed/strings.t .. ok
+t/src/embed/pmc.t ...... ok
+t/op/arithmetics.t ..... ok
+t/pmc/class.t .......... 
+not ok 29 # TODO classes don't seem to call methods yet:  GH #396
+ok
+t/pmc/object.t ......... 
+not ok 4 # TODO GH #1010 allow normal Object instantiaton
+ok
+t/pmc/integer.t ........ 
+ok 9 #skip This test requires sysinfo
+ok 113 #skip No BigInt library
+ok 114 #skip No BigInt library
+ok 115 #skip No BigInt library
+ok 116 #skip No BigInt library
+ok 117 #skip No BigInt library
+ok 118 #skip No BigInt library
+ok 119 #skip No BigInt library
+ok 120 #skip No BigInt library
+ok 121 #skip No BigInt library
+ok 122 #skip No BigInt library
+ok 123 #skip No BigInt library
+ok 124 #skip No BigInt library
+ok 125 #skip No BigInt library
+ok 126 #skip No BigInt library
+ok 127 #skip No BigInt library
+ok 128 #skip No BigInt library
+ok 129 #skip No BigInt library
+ok 130 #skip No BigInt library
+ok 131 #skip No BigInt library
+ok 132 #skip No BigInt library
+ok 133 #skip No BigInt library
+ok 134 #skip No BigInt library
+ok 135 #skip No BigInt library
+ok 136 #skip No BigInt library
+ok 137 #skip No BigInt library
+ok 138 #skip No BigInt library
+ok 139 #skip No BigInt library
+ok 140 #skip No BigInt library
+ok 141 #skip No BigInt library
+ok 142 #skip No BigInt library
+ok
+t/pmc/string.t ......... 
+not ok 102 # TODO 
+ok
+All tests successful.
+Files=9, Tests=507,  3 wallclock secs ( 0.07 usr  0.01 sys +  2.03 cusr  0.69 csys =  2.80 CPU)
+Result: PASS

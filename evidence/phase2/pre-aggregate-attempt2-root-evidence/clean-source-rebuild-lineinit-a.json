@@ -1,0 +1,589 @@
+{
+  "status": "FAIL",
+  "started_utc": "2026-12-07T12:30:56.490036+00:00",
+  "stage": "/workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-a",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "kernel": "6.18.64",
+    "libc": [
+      "glibc",
+      "2.41"
+    ]
+  },
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "tools/bootstrap.sh"
+      ],
+      "cwd": "/workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-a",
+      "exit": 0,
+      "elapsed_seconds": 41.766
+    },
+    {
+      "argv": [
+        "sh",
+        "tools/build_examples.sh"
+      ],
+      "cwd": "/workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-a",
+      "exit": 0,
+      "elapsed_seconds": 1.17
+    }
+  ],
+  "gaps": [
+    "One or more regenerated EXZ archives differ from the frozen build"
+  ],
+  "inputs": [
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 5234,
+      "sha256": "748a2cbf6b6cb232a0330f0325548e13f730e5e66e17cdc365822b428c0b1cdc"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1338,
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+    },
+    {
+      "path": "Makefile",
+      "bytes": 1211,
+      "sha256": "5c8fdd34508b11cebc3a83a5ff3a4a3bc4e09c92fc913ec1c24cd5466d7a524a"
+    },
+    {
+      "path": "examples/classes.CMOT",
+      "bytes": 372,
+      "sha256": "fd424f21eab660393eaf6decc9590aebb5c5705cb35b48bf28dc73e5fd21a65d"
+    },
+    {
+      "path": "examples/linked.CMTV",
+      "bytes": 146,
+      "sha256": "268c21caad87c4a201e5b87d96b50e056d38e81f6781dd8b92c0edc8817144b7"
+    },
+    {
+      "path": "examples/math.HMTV",
+      "bytes": 158,
+      "sha256": "618bd5ad2401be65d5723c55604d9c2862c29649cb1ef8d023e9ce0dc2e42d20"
+    },
+    {
+      "path": "examples/sample-example.CMOT",
+      "bytes": 702,
+      "sha256": "fa46dd2aca5020afc5157710cfd51a66624b5a821a9ae57905a225ec7746c7ab"
+    },
+    {
+      "path": "licenses/Boost-1.0.txt",
+      "bytes": 1338,
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+    },
+    {
+      "path": "licenses/CMotive-Frontend-MIT.txt",
+      "bytes": 1077,
+      "sha256": "962aac7ed1c0a5b7f3dfd8cdfc565291032efb2fcc3d98f022e48aca878e0423"
+    },
+    {
+      "path": "licenses/Parrot-Artistic-2.0.txt",
+      "bytes": 8902,
+      "sha256": "c53c6b96081b0a5b9b2fb4d0133d55c20e5e00e4c127ade62f03434ee7b3d2de"
+    },
+    {
+      "path": "src/compiler.c",
+      "bytes": 80667,
+      "sha256": "390b188b0d4c9df99fda6440476e2bb24b5f0adec8c93ca7307270a793754478"
+    },
+    {
+      "path": "src/compiler.h",
+      "bytes": 769,
+      "sha256": "3347014b4c9de58049459513e74131f5135f219809dbe799b4b754c4943c10fe"
+    },
+    {
+      "path": "src/driver.c",
+      "bytes": 16139,
+      "sha256": "f88b60d8a9c71b95467d4eefa69055ff76bb02be8406517d65b41914a60fff55"
+    },
+    {
+      "path": "src/exz.c",
+      "bytes": 19682,
+      "sha256": "a98e04d71c94f69d897785bd40deb73a35249b697309ac1d70d6d62e352e3972"
+    },
+    {
+      "path": "src/exz.h",
+      "bytes": 1903,
+      "sha256": "32ce2e391e6cf09bbd3a9ac0462afb1e791f2cb006825f0634e3f821407b9d51"
+    },
+    {
+      "path": "src/parrot_bridge.c",
+      "bytes": 9373,
+      "sha256": "6e0fcc7a0b9e1cd2c5b834cd365cd8e5855f56fef39405753096f3b55e162ca2"
+    },
+    {
+      "path": "src/parrot_bridge.h",
+      "bytes": 1071,
+      "sha256": "9916fa70136be4edaeb7f17b3cd55a30f9b1537e71a277481cdea2c94357e5ed"
+    },
+    {
+      "path": "src/platform.c",
+      "bytes": 8152,
+      "sha256": "e8faf3f5ae41919a828d0d53372efcfb87423c9cb2e89db1b513b573bd4a0c23"
+    },
+    {
+      "path": "src/platform.h",
+      "bytes": 1107,
+      "sha256": "0a0bc6b536321f518eb195de04a9f5f3b0ceb70f371c43bfce2088c8d9b52a72"
+    },
+    {
+      "path": "src/preprocess.c",
+      "bytes": 29694,
+      "sha256": "95398716c6dbc45c29559f672806892cbe95397c90726d078c8a5141a172eb04"
+    },
+    {
+      "path": "src/preprocess.h",
+      "bytes": 1813,
+      "sha256": "fa9821f68debab46d725a02d1a93cd4becdb80135a74c6bc2fdce69c27118785"
+    },
+    {
+      "path": "src/source.c",
+      "bytes": 8786,
+      "sha256": "76bb6a119a16d9f5a0e6c00a357ea9025586e6ef14c398eae9b9d293f708ac12"
+    },
+    {
+      "path": "src/source.h",
+      "bytes": 508,
+      "sha256": "db5d7af4aab55dedf5600560cd2b9f6c0bffac7f008a78edeecb69580e5078be"
+    },
+    {
+      "path": "stdlib/API-SIGNATURES.md",
+      "bytes": 9200,
+      "sha256": "2b9e0a40eb53ac914cfbd121faa5712e594fd9b8ea31bb797607d8c2815af9bd"
+    },
+    {
+      "path": "stdlib/CMotiveAndObjective.CMOT",
+      "bytes": 1697,
+      "sha256": "4a6c35f44223b4a27f16f038e873183feba2198e4e764c45995f27103d768895"
+    },
+    {
+      "path": "stdlib/SOURCE-PROVENANCE.json",
+      "bytes": 15079,
+      "sha256": "775a1a49540495aa14c71c188fc94eeda0f495f8ecaf02d05ca7e9a0a59a4ddf"
+    },
+    {
+      "path": "stdlib/api-baseline.json",
+      "bytes": 42263,
+      "sha256": "160b1acfaaa0e4edfe2d6e0781e20a1b23ea9fb52bca0f076d86d71e8c0c59e3"
+    },
+    {
+      "path": "stdlib/baseline-smoke.CMOT",
+      "bytes": 4248,
+      "sha256": "a1ca3ac985b16b92d215e76fbaed27007c8874c02a8118f7258fe7a894e34931"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/AlgorithmsI64.HMOT",
+      "bytes": 4391,
+      "sha256": "99de28056d70d87a166aa34dd6c5b187e9364cabec36f14f484ccb89778b7986"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/ArrayVectorI64.HMOT",
+      "bytes": 1633,
+      "sha256": "48c425a75ceb59c84c6fb1b524a3b9f5f4a91d71b33ea81961699bd8a1f97494"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Ascii.HMOT",
+      "bytes": 1418,
+      "sha256": "7ea45009c9e84ba83937d9dd1762b244e7fe987c4431b2cdfdf812deaefaa9c6"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Base64.HMOT",
+      "bytes": 2187,
+      "sha256": "ef595b3626abf94513979de3a70de0011fbaf50e5e636de347137cf9f3620fa6"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Base64Url.HMOT",
+      "bytes": 2132,
+      "sha256": "41f390de5d35496472fad9c29e46c3597dd1a4e9c8093af1595a3ae2164e7c74"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/BinaryHeapI64.HMOT",
+      "bytes": 1314,
+      "sha256": "7396e4ca66716fbbad02df6d1f1431e191e146c53202e7acd0b07bcea1e0ef5e"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/BitManip.HMOT",
+      "bytes": 1120,
+      "sha256": "a17900472e37338d59d83e2b4a4bd489a69b404751f145ed6186ff34c648d7b6"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/ByteStrings.HMOT",
+      "bytes": 1169,
+      "sha256": "0e0b355f4c80c1315535daf16528eea540af8e2617cba2a41e412cec44336959"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Bytes.HMOT",
+      "bytes": 1436,
+      "sha256": "fe9bf8d3fa9b8e85d23c9b895e27f3bd0e6bea787ef6d3496f4323b6fa476306"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/CheckedInt.HMOT",
+      "bytes": 1352,
+      "sha256": "7d2314bdf37c1419550e6b74373478971dd4ad85bcc7fad09f36e549721169cf"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Checksums.HMOT",
+      "bytes": 1366,
+      "sha256": "dfc0a328ead87b952b73882a688ea6d198778c7374a2289c2ec5b3d2daee93a0"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Csv.HMOT",
+      "bytes": 1491,
+      "sha256": "fc6715be73e23a158a7710c19971d02384cb9e9b1e3a71eddc1772cb37aab576"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/DListI64.HMOT",
+      "bytes": 3105,
+      "sha256": "32619821587ceb13e26d4bbc9f4002c796275ccbd163761c2a7677b80a2f1fba"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Date.HMOT",
+      "bytes": 1289,
+      "sha256": "b72a32b7823b3f9f9a93bb5a57e670d7cbc2c33e50b0d3ff7c88d22fda271c35"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Endian.HMOT",
+      "bytes": 953,
+      "sha256": "05de23274a98e34d1811b23b063f18df7bfee582ac773fe84b3d220ace9e2f89"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/HashMapI64.HMOT",
+      "bytes": 2523,
+      "sha256": "e0017c140e6478c0ffbc399353c22d8b0d32018248330e2f80b4db155079a323"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/HashSetI64.HMOT",
+      "bytes": 1978,
+      "sha256": "326a79f189d0412ed78e5714a197982c2a0785e138e55de49401dc157eb823fa"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Hex.HMOT",
+      "bytes": 912,
+      "sha256": "0a5391acbc596048926f2c98fb7e8d405efd2b1b2ea726abc55a1c6fb1f366d6"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/IntegerMath.HMOT",
+      "bytes": 1051,
+      "sha256": "e6fa3c10e113354ea558663bbf40ccb6b5a0f17d8abd278c51ff4df3a3a3f308"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/IntegerText.HMOT",
+      "bytes": 3041,
+      "sha256": "09bace29f58d091c22b5fd10e77ec66a59f4f8d374a73e472fc67c6aa7a90456"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Internal/DLNode.HMOT",
+      "bytes": 169,
+      "sha256": "5b7c15112d342772034c58617e515cd6974801c6a406f3bd7807d727fd8e06da"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Internal/HashOps.HMOT",
+      "bytes": 733,
+      "sha256": "e08bf8d84588cb6dd8d81bb45bfa51d6955b713d9e988b381fbb99c94a3799dc"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Internal/JsonLex.HMOT",
+      "bytes": 2787,
+      "sha256": "2f2d56df980fbcec9ca9784168664e67e8d6418ce9fb804906c42ed859413f8f"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Internal/JsonOps.HMOT",
+      "bytes": 1808,
+      "sha256": "82dc25680da63e875727a36ef4473aba5f9335c158b4b41bee647c612c83ec40"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Internal/RBNode.HMOT",
+      "bytes": 216,
+      "sha256": "175e2a2bd15cae967ac03874342f7bec7499fae14781c677be1e7f9e0c0fdc6c"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Internal/RBTreeOps.HMOT",
+      "bytes": 1597,
+      "sha256": "c878c32ced563ed28ffa7770fdf077869bacee530203ebc1dac9078c645a0633"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Internal/SLNode.HMOT",
+      "bytes": 138,
+      "sha256": "0414ef63a32b3db438add86e415fd6dfd540c3eeeb0cab585a772f4f86f22b09"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/JsonString.HMOT",
+      "bytes": 1444,
+      "sha256": "812c3fe18bfbcd0a49e09bdeb36940d6d2d7a076fc49e32972367ba4fa858ea9"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/JsonTokens.HMOT",
+      "bytes": 866,
+      "sha256": "160a89874eda37678d752eb5712d128c29d0135ff2a756a79397eb1a4e60bf90"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/MultiMapI64.HMOT",
+      "bytes": 1969,
+      "sha256": "aba54383dcce86681ab115cf5c5d43cc8024d53dd82a2047f5277b1061041042"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Pcg32.HMOT",
+      "bytes": 1008,
+      "sha256": "9222c70726885ef19fe7be33e492789efbe466592104ea093660c04e0b0af0fe"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/QueueI64.HMOT",
+      "bytes": 1152,
+      "sha256": "389144d4ecfd7a353f48fa6bf037fcc87571d9b6215a265b3e1e1dda4ebcc3ee"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/RedBlackTreeI64.HMOT",
+      "bytes": 5453,
+      "sha256": "b0844e08b588088c33f45d21ed5ca2e104d7f73bf4410299c0100e3354d295fb"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/SListI64.HMOT",
+      "bytes": 2553,
+      "sha256": "b58d5c687061aaf3ecec81463ecf51ed0104f12423521cb82ad574f159bcb1d9"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Sha256.HMOT",
+      "bytes": 2817,
+      "sha256": "5be631a06e460601a719e601a51f93ecb859219e6440cfee1ec1edabe055fab1"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/SortedMapI64.HMOT",
+      "bytes": 2043,
+      "sha256": "3d247c1985fdf037506dbf8abe18688a841b5705585effcdaed4cc2ae3791eb8"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/StackI64.HMOT",
+      "bytes": 916,
+      "sha256": "e4fb1ed2f730e83c9cca1234eba8f6cf97744c1881813f7c512fde5fd6a5104d"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Uri.HMOT",
+      "bytes": 1768,
+      "sha256": "742f3648db3a914f3646e780daeec9576e3d28eab239c536f84bf6bb6638ecfb"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Utf16.HMOT",
+      "bytes": 1932,
+      "sha256": "509fa14dba3a7c46246d93e7364bd9694405fbf5283516935b1ead07d08a483d"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Utf32.HMOT",
+      "bytes": 1252,
+      "sha256": "b08e46554a3fe222cd567f9db8285db7ad2c3ffa9f5b1a863078ce907e0b71ea"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Utf8.HMOT",
+      "bytes": 3137,
+      "sha256": "867c6eaf95acbfbaec51e3a9935ee879e18d130fd40f64d72ccc58463a799201"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/Uuid.HMOT",
+      "bytes": 1587,
+      "sha256": "1bb7d5aa034ae42f3f6a925e64a7507ca7ad6106d5201470240548c97d166ae0"
+    },
+    {
+      "path": "stdlib/include/CMotiveAndObjective/VarInt.HMOT",
+      "bytes": 1453,
+      "sha256": "87932302bce4ba7667c1b2659041864087c1e4ff30fe2b219994ca877d33756e"
+    },
+    {
+      "path": "tools/bootstrap.sh",
+      "bytes": 782,
+      "sha256": "281c9a87a1b941d97cc006ab2f7190953957003a77eb87275ae1283eb1bb239a"
+    },
+    {
+      "path": "tools/build_examples.sh",
+      "bytes": 510,
+      "sha256": "ec2c03d36121af0a72cb44b1c654d30c251b13083243ba65c749f6cda05e7924"
+    },
+    {
+      "path": "tools/build_parrot.sh",
+      "bytes": 3582,
+      "sha256": "fc2d542d5ef6301e5ef1f140591aede8cc76e16953f7a124fe334c0937a63214"
+    },
+    {
+      "path": "vendor/cmotive-frontend-0.3.0-source.zip",
+      "bytes": 424142,
+      "sha256": "555e81bf59f4b99d80765d01cb7dbb35797ddd35507076297dfa1364843a8c0f"
+    },
+    {
+      "path": "vendor/cmotive-parrot-line-init.patch",
+      "bytes": 1276,
+      "sha256": "130b5ec309d4607f6b371156ecbbd8f34d8e7fe86da38f15a024de26e0dd9bdb"
+    },
+    {
+      "path": "vendor/parrot-source-8.2.0.zip",
+      "bytes": 5587960,
+      "sha256": "ed78ba952fcb80611c46eb83974ac4a37c7be415818344dd6dac2a43761aaa8f"
+    }
+  ],
+  "input_file_count": 77,
+  "input_manifest_sha256": "d3d98694e6b77212dbfda8c30f02656cab508851972b51feebea980ccfe074ed",
+  "initial_state": {
+    "bin_present": false,
+    "lib_present": false,
+    "extracted_parrot_present": false,
+    "exz_files": [],
+    "all_copied_paths_are_regular_files": true
+  },
+  "expected_exz_sha256": {
+    "stdlib/CMotiveAndObjective.exz": "cf07c612e7636bc5d563210b0f4bad576c7199b41fed43ba617d0d5c32860433",
+    "examples/math.exz": "691a763b96f47cd7973bf23abd77bc4d17269e21d0738ced28faf18ede1f152e",
+    "examples/sample-example.exz": "1619c9e7707d98681f6d4398edadb1afe091e9733b1ada0832574bbc220ca6ce",
+    "examples/linked.exz": "ea76da457a96fa553cf3c32ada77e08fba7c33dab7738c80606c97723b794ea5",
+    "examples/classes.exz": "2618ad8025f453d6dd3c9a73ec40a8d05f69e0a5c0ead6aeddbf9a85a6fad611"
+  },
+  "build_environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "CMOTIVE_BUILD_JOBS": "4",
+    "TMPDIR": "/workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-a/temporary",
+    "HOME": "preserved unchanged, not used as a source input",
+    "LD_LIBRARY_PATH": "unset",
+    "PARROT_LIBRARY": "unset"
+  },
+  "dependencies": [
+    {
+      "argv": [
+        "cc",
+        "--version"
+      ],
+      "exit": 0,
+      "output": "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+    },
+    {
+      "argv": [
+        "perl",
+        "-e",
+        "print \"$^V\\n\""
+      ],
+      "exit": 0,
+      "output": "v5.40.1"
+    },
+    {
+      "argv": [
+        "make",
+        "--version"
+      ],
+      "exit": 0,
+      "output": "GNU Make 4.4.1\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2023 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law."
+    },
+    {
+      "argv": [
+        "unzip",
+        "-v"
+      ],
+      "exit": 0,
+      "output": "UnZip 6.00 of 20 April 2009, by Debian. Original by Info-ZIP.\n\nLatest sources and executables are at ftp://ftp.info-zip.org/pub/infozip/ ;\nsee ftp://ftp.info-zip.org/pub/infozip/UnZip.html for other sites.\n\nCompiled with gcc 14.2.0 for Unix (Linux ELF).\n\nUnZip special compilation options:\n        ACORN_FTYPE_NFS\n        COPYRIGHT_CLEAN (PKZIP 0.9x unreducing method not supported)\n        SET_DIR_ATTRIB\n        SYMLINKS (symbolic links supported, if RTL and file system permit)\n        TIMESTAMP\n        UNIXBACKUP\n        USE_EF_UT_TIME\n        USE_UNSHRINK (PKZIP/Zip 1.x unshrinking method supported)\n        USE_DEFLATE64 (PKZIP 4.x Deflate64(tm) supported)\n        UNICODE_SUPPORT [wide-chars, char coding: other] (handle UTF-8 paths)\n        LARGE_FILE_SUPPORT (large files over 2 GiB supported)\n        ZIP64_SUPPORT (archives using Zip64 for large files supported)\n        USE_BZIP2 (PKZIP 4.6+, using bzip2 lib version 1.0.8, 13-Jul-2019)\n        VMS_TEXT_CONV\n        WILD_STOP_AT_DIR\n        [decryption, version 2.11 of 05 Jan 2007]\n\nUnZip and ZipInfo environment options:\n           UNZIP:  [none]\n        UNZIPOPT:  [none]\n         ZIPINFO:  [none]\n      ZIPINFOOPT:  [none]"
+    },
+    {
+      "argv": [
+        "ldd",
+        "--version"
+      ],
+      "exit": 0,
+      "output": "ldd (Debian GLIBC 2.41-12+deb13u5) 2.41\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\nWritten by Roland McGrath and Ulrich Drepper."
+    }
+  ],
+  "exz_comparisons": [
+    {
+      "path": "examples/classes.exz",
+      "frozen_sha256": "2618ad8025f453d6dd3c9a73ec40a8d05f69e0a5c0ead6aeddbf9a85a6fad611",
+      "rebuilt_sha256": "cdf187dfe1f653e6db185cb0c0e2070a6c244082195d022bc46e395d25a63932",
+      "equal": false
+    },
+    {
+      "path": "examples/linked.exz",
+      "frozen_sha256": "ea76da457a96fa553cf3c32ada77e08fba7c33dab7738c80606c97723b794ea5",
+      "rebuilt_sha256": "4d0d9637eb039f42c36d384f9976c3eb11bc6093ef1e5c034246892e8243965d",
+      "equal": false
+    },
+    {
+      "path": "examples/math.exz",
+      "frozen_sha256": "691a763b96f47cd7973bf23abd77bc4d17269e21d0738ced28faf18ede1f152e",
+      "rebuilt_sha256": "1b5b50373f0d8ae25264146e418265b488513229eaae30c05e9e7db10ffbd944",
+      "equal": false
+    },
+    {
+      "path": "examples/sample-example.exz",
+      "frozen_sha256": "1619c9e7707d98681f6d4398edadb1afe091e9733b1ada0832574bbc220ca6ce",
+      "rebuilt_sha256": "49436532763593b0646aae1e339ef60a038f323cb5c9461b7c697af438ba74e2",
+      "equal": false
+    },
+    {
+      "path": "stdlib/CMotiveAndObjective.exz",
+      "frozen_sha256": "cf07c612e7636bc5d563210b0f4bad576c7199b41fed43ba617d0d5c32860433",
+      "rebuilt_sha256": "2e700931f0d7e99f96e4c682be2298a1b011189962d8c0186cab356716da419b",
+      "equal": false
+    }
+  ],
+  "byte_identical_exz_count": 0,
+  "frozen_root_artifacts_unchanged": true,
+  "rebuilt_artifacts": {
+    "bin/CMotive": {
+      "bytes": 553136,
+      "sha256": "3745502c93aac16a29974c068d598341dd9ff476e458e212aa327d38e884cf5f"
+    },
+    "bin/CMotiveBCC": {
+      "bytes": 564968,
+      "sha256": "0c125db58f191892ff243e5b742628ebd2bc779756d1105ef5e65e7845224a7b"
+    },
+    "lib/libparrot.so.8.2.0": {
+      "bytes": 11169104,
+      "sha256": "8c99c1f8cf122d535486c0f45285f0d754774da436e5d1d22f1c29f7a7b9b059"
+    }
+  },
+  "dynamic_dependencies": [
+    {
+      "argv": [
+        "ldd",
+        "/workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-a/bin/CMotive"
+      ],
+      "exit": 0,
+      "output": "linux-vdso.so.1 (0x00007f81508f4000)\n\tlibparrot.so.8.2.0 => /workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-a/bin/../lib/libparrot.so.8.2.0 (0x00007f8150400000)\n\tliblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x00007f81503ac000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f81502bc000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f81500c8000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f81508f6000)"
+    },
+    {
+      "argv": [
+        "ldd",
+        "/workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-a/bin/CMotiveBCC"
+      ],
+      "exit": 0,
+      "output": "linux-vdso.so.1 (0x00007f940f978000)\n\tlibparrot.so.8.2.0 => /workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-a/bin/../lib/libparrot.so.8.2.0 (0x00007f940f400000)\n\tliblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x00007f940f8f2000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f940f310000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f940f11c000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f940f97a000)"
+    }
+  ],
+  "dynamic_headers": [
+    {
+      "argv": [
+        "readelf",
+        "-d",
+        "/workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-a/bin/CMotive"
+      ],
+      "exit": 0,
+      "output": "Dynamic section at offset 0x26d98 contains 30 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libparrot.so.8.2.0]\n 0x0000000000000001 (NEEDED)             Shared library: [liblzma.so.5]\n 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/../lib]\n 0x000000000000000c (INIT)               0x2000\n 0x000000000000000d (FINI)               0x1e6e4\n 0x0000000000000019 (INIT_ARRAY)         0x27c90\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x27c98\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3b0\n 0x0000000000000005 (STRTAB)             0xc20\n 0x0000000000000006 (SYMTAB)             0x3e0\n 0x000000000000000a (STRSZ)              1328 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x27fe8\n 0x0000000000000002 (PLTRELSZ)           1920 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x1660\n 0x0000000000000007 (RELA)               0x12a0\n 0x0000000000000008 (RELASZ)             960 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000006ffffffb (FLAGS_1)            Flags: PIE\n 0x000000006ffffffe (VERNEED)            0x1200\n 0x000000006fffffff (VERNEEDNUM)         3\n 0x000000006ffffff0 (VERSYM)             0x1150\n 0x000000006ffffff9 (RELACOUNT)          33\n 0x0000000000000000 (NULL)               0x0"
+    },
+    {
+      "argv": [
+        "readelf",
+        "-d",
+        "/workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-a/bin/CMotiveBCC"
+      ],
+      "exit": 0,
+      "output": "Dynamic section at offset 0x27d98 contains 30 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libparrot.so.8.2.0]\n 0x0000000000000001 (NEEDED)             Shared library: [liblzma.so.5]\n 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/../lib]\n 0x000000000000000c (INIT)               0x2000\n 0x000000000000000d (FINI)               0x1f150\n 0x0000000000000019 (INIT_ARRAY)         0x28c90\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x28c98\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3b0\n 0x0000000000000005 (STRTAB)             0xc20\n 0x0000000000000006 (SYMTAB)             0x3e0\n 0x000000000000000a (STRSZ)              1324 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x28fe8\n 0x0000000000000002 (PLTRELSZ)           1920 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x1660\n 0x0000000000000007 (RELA)               0x12a0\n 0x0000000000000008 (RELASZ)             960 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000006ffffffb (FLAGS_1)            Flags: PIE\n 0x000000006ffffffe (VERNEED)            0x1200\n 0x000000006fffffff (VERNEEDNUM)         3\n 0x000000006ffffff0 (VERSYM)             0x114c\n 0x000000006ffffff9 (RELACOUNT)          33\n 0x0000000000000000 (NULL)               0x0"
+    }
+  ],
+  "no_original_build_in_loader_resolution": true,
+  "offline_scope": "Bootstrap/build/example scripts use local copied archives and system build tools; no fetch or package-manager step was used. No network namespace claim.",
+  "finished_utc": "2026-12-07T12:31:39.553069+00:00",
+  "elapsed_seconds": 43.063,
+  "logs": [
+    "evidence/clean-source-rebuild-lineinit-a.log",
+    "evidence/clean-source-rebuild-lineinit-a-parrot-configure.log",
+    "evidence/clean-source-rebuild-lineinit-a-parrot-build.log",
+    "evidence/clean-source-rebuild-lineinit-a-parrot-version.txt"
+  ]
+}

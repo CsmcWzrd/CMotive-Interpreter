@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "build_receipt": "evidence/phase2/apache/build-20261215T101828807918Z/receipt.json",
+  "commands": 33,
+  "symlinks_remaining": [],
+  "module_alias_equal": true,
+  "objects": {
+    "3rd_party/apache/install/bin/httpd": {
+      "sha256": "70ec5300f5c2ba86d6fc5ea02c02c498fe637a2e38d431ffb4621c6035c8528b",
+      "needed": [
+        "libpcre2-8.so.0",
+        "libaprutil-1.so.0",
+        "libapr-1.so.0",
+        "libc.so.6"
+      ],
+      "rpath": [],
+      "runpath": [
+        "$ORIGIN/../lib"
+      ]
+    },
+    "3rd_party/apache/install/modules/mod_cmotive.so": {
+      "sha256": "2833dfca0ed5894cc5f5f7b543b0a29255d87bf14df140a2f4f00d40309df664",
+      "needed": [
+        "libc.so.6"
+      ],
+      "rpath": [],
+      "runpath": [
+        "$ORIGIN/../lib"
+      ]
+    },
+    "3rd_party/apache/install/lib/libpcre2-8.so.0": {
+      "sha256": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+      "needed": [
+        "libc.so.6"
+      ],
+      "rpath": [],
+      "runpath": [
+        "$ORIGIN"
+      ]
+    }
+  },
+  "production_ready": false
+}

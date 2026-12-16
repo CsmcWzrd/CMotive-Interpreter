@@ -1,0 +1,49 @@
+{
+  "errors": [],
+  "events": [
+    {
+      "event": "accepted"
+    },
+    {
+      "authenticated": false,
+      "command": "CAPABILITY",
+      "event": "command",
+      "secure": false,
+      "selected": false
+    },
+    {
+      "event": "initial-capabilities-sent"
+    },
+    {
+      "authenticated": false,
+      "command": "STARTTLS",
+      "event": "command",
+      "secure": false,
+      "selected": false
+    },
+    {
+      "certificate": "server",
+      "event": "tls-upgrade-attempt"
+    },
+    {
+      "event": "tls-ready",
+      "version": "TLSv1.3"
+    },
+    {
+      "authenticated": false,
+      "command": "CAPABILITY",
+      "event": "command",
+      "secure": true,
+      "selected": false
+    },
+    {
+      "coalesced": false,
+      "completion": "NO",
+      "event": "current-capabilities-sent",
+      "report_count": 1
+    },
+    {
+      "event": "client-eof"
+    }
+  ]
+}

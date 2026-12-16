@@ -1,0 +1,148 @@
+#####CMotive
+I32 Case696 () {
+obj : BitManip;
+actual : I32 = obj.PopCount((U64)(7087298718238790019));
+If (actual != (I32)(27)) { Println("case 696: BitManip.PopCount result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case697 () {
+obj : BitManip;
+actual : I32 = obj.PopCount((U64)(9689909152860281285));
+If (actual != (I32)(26)) { Println("case 697: BitManip.PopCount result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case698 () {
+obj : BitManip;
+actual : I32 = obj.PopCount((U64)(8517959469785398336));
+If (actual != (I32)(36)) { Println("case 698: BitManip.PopCount result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case699 () {
+obj : BitManip;
+actual : I32 = obj.PopCount((U64)(2701706970024227587));
+If (actual != (I32)(33)) { Println("case 699: BitManip.PopCount result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case700 () {
+obj : BitManip;
+actual : I32 = obj.PopCount((U64)(8857700556857122419));
+If (actual != (I32)(43)) { Println("case 700: BitManip.PopCount result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case701 () {
+obj : BitManip;
+actual : I32 = obj.PopCount((U64)(47134668685713952));
+If (actual != (I32)(29)) { Println("case 701: BitManip.PopCount result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case702 () {
+obj : BitManip;
+actual : I32 = obj.PopCount((U64)(12827039931087932111));
+If (actual != (I32)(33)) { Println("case 702: BitManip.PopCount result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case703 () {
+obj : BitManip;
+actual : I32 = obj.PopCount((U64)(10166528592789799053));
+If (actual != (I32)(30)) { Println("case 703: BitManip.PopCount result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case704 () {
+obj : BitManip;
+actual : U64 = obj.ReverseBits((U64)(11828166775169900607));
+If (actual != (U64)(18160246810292544549)) { Println("case 704: BitManip.ReverseBits result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case705 () {
+obj : BitManip;
+actual : U64 = obj.ReverseBits((U64)(3772581187883706605));
+If (actual != (U64)(13192314809366305324)) { Println("case 705: BitManip.ReverseBits result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case706 () {
+obj : BitManip;
+actual : U64 = obj.ReverseBits((U64)(6642051887045260142));
+If (actual != (U64)(8560728058488861754)) { Println("case 706: BitManip.ReverseBits result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case707 () {
+obj : BitManip;
+actual : U64 = obj.ReverseBits((U64)(3954959539073418967));
+If (actual != (U64)(16961050809362761580)) { Println("case 707: BitManip.ReverseBits result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case708 () {
+obj : BitManip;
+actual : U64 = obj.ReverseBits((U64)(15917927209918559552));
+If (actual != (U64)(193124646204991291)) { Println("case 708: BitManip.ReverseBits result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case709 () {
+obj : BitManip;
+actual : U64 = obj.ReverseBits((U64)(4064240318582027298));
+If (actual != (U64)(4913259425875682844)) { Println("case 709: BitManip.ReverseBits result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case710 () {
+obj : BitManip;
+actual : U64 = obj.ReverseBits((U64)(13654992766092114315));
+If (actual != (U64)(15104878035370901949)) { Println("case 710: BitManip.ReverseBits result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case711 () {
+obj : BitManip;
+actual : U64 = obj.ReverseBits((U64)(5203105132817422269));
+If (actual != (U64)(13684215267765562386)) { Println("case 711: BitManip.ReverseBits result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case712 () {
+obj : BitManip;
+actual : U64 = obj.ReverseBits((U64)(15297917437022123702));
+If (actual != (U64)(7884869697764110891)) { Println("case 712: BitManip.ReverseBits result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case713 () {
+obj : BitManip;
+actual : U64 = obj.ReverseBits((U64)(4459275398546712238));
+If (actual != (U64)(8459941954776549308)) { Println("case 713: BitManip.ReverseBits result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case714 () {
+obj : BitManip;
+actual : U64 = obj.ReverseBits((U64)(152630558460984061));
+If (actual != (U64)(13789449578338220096)) { Println("case 714: BitManip.ReverseBits result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case715 () {
+obj : BitManip;
+actual : U64 = obj.ReverseBits((U64)(9168115164568045990));
+If (actual != (U64)(7319140885345459454)) { Println("case 715: BitManip.ReverseBits result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case716 () {
+obj : BitManip;
+actual : U64 = obj.ReverseBits((U64)(7222767318204858036));
+If (actual != (U64)(3277889447331773478)) { Println("case 716: BitManip.ReverseBits result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case717 () {
+obj : BitManip;
+actual : U64 = obj.ReverseBits((U64)(12510061853860200639));
+If (actual != (U64)(18230854594606741941)) { Println("case 717: BitManip.ReverseBits result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case718 () {
+obj : BitManip;
+actual : U64 = obj.ReverseBits((U64)(15929017581993493246));
+If (actual != (U64)(9169669441237872827)) { Println("case 718: BitManip.ReverseBits result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case719 () {
+obj : BitManip;
+actual : U64 = obj.ReverseBits((U64)(16921681612302470930));
+If (actual != (U64)(5256318684834016087)) { Println("case 719: BitManip.ReverseBits result"); Println(actual); Return 1; }
+Return 0; }
+I32 main () {
+If (Case696() != 0) { Return 1; }
+If (Case697() != 0) { Return 1; }
+If (Case698() != 0) { Return 1; }
+If (Case699() != 0) { Return 1; }
+If (Case700() != 0) { Return 1; }
+If (Case701() != 0) { Return 1; }
+If (Case702() != 0) { Return 1; }
+If (Case703() != 0) { Return 1; }
+If (Case704() != 0) { Return 1; }
+If (Case705() != 0) { Return 1; }
+If (Case706() != 0) { Return 1; }
+If (Case707() != 0) { Return 1; }
+If (Case708() != 0) { Return 1; }
+If (Case709() != 0) { Return 1; }
+If (Case710() != 0) { Return 1; }
+If (Case711() != 0) { Return 1; }
+If (Case712() != 0) { Return 1; }
+If (Case713() != 0) { Return 1; }
+If (Case714() != 0) { Return 1; }
+If (Case715() != 0) { Return 1; }
+If (Case716() != 0) { Return 1; }
+If (Case717() != 0) { Return 1; }
+If (Case718() != 0) { Return 1; }
+If (Case719() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

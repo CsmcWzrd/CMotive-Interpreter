@@ -1,0 +1,17 @@
+test_atomic_package_preserves_old_file_on_late_failure (__main__.DistributionToolsTests.test_atomic_package_preserves_old_file_on_late_failure) ... ok
+test_extract_rejects_unsafe_and_conflicting_members_before_writing (__main__.DistributionToolsTests.test_extract_rejects_unsafe_and_conflicting_members_before_writing) ... ok
+test_exz_rehashed_malformed_headers_names_padding_and_profile (__main__.DistributionToolsTests.test_exz_rehashed_malformed_headers_names_padding_and_profile) ... ok
+test_exz_rejects_concatenation_truncation_and_wrong_checksum (__main__.DistributionToolsTests.test_exz_rejects_concatenation_truncation_and_wrong_checksum) ... ok
+test_exz_valid_and_all_packaged_archives_get_native_verification (__main__.DistributionToolsTests.test_exz_valid_and_all_packaged_archives_get_native_verification) ... ok
+test_fresh_not_ga_report_allowed_and_stale_report_refused (__main__.DistributionToolsTests.test_fresh_not_ga_report_allowed_and_stale_report_refused) ... ok
+test_manifest_complete_and_unchanged (__main__.DistributionToolsTests.test_manifest_complete_and_unchanged) ... ok
+test_manifest_omissions_duplicates_and_unsafe_paths (__main__.DistributionToolsTests.test_manifest_omissions_duplicates_and_unsafe_paths) ... ok
+test_native_gate_rejects_wrong_binary_unstable_missing_suite_and_changed_log (__main__.DistributionToolsTests.test_native_gate_rejects_wrong_binary_unstable_missing_suite_and_changed_log) ... ok
+test_package_member_preflight_refuses_missing_unsafe_and_nonregular (__main__.DistributionToolsTests.test_package_member_preflight_refuses_missing_unsafe_and_nonregular) ... ok
+test_package_roundtrip_determinism_and_source_preservation (__main__.DistributionToolsTests.test_package_roundtrip_determinism_and_source_preservation) ... ok
+test_validation_remains_active_under_python_optimization (__main__.DistributionToolsTests.test_validation_remains_active_under_python_optimization) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.325s
+
+OK

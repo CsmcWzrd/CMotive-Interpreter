@@ -14,6 +14,7 @@ test_embedded_object_cycle_is_rejected (__main__.CompilerSemantics.test_embedded
 test_fractional_boolean_and_truncation (__main__.CompilerSemantics.test_fractional_boolean_and_truncation) ... ok
 test_global_and_field_character_array_initializers (__main__.CompilerSemantics.test_global_and_field_character_array_initializers) ... ok
 test_globals_and_scope_destructor (__main__.CompilerSemantics.test_globals_and_scope_destructor) ... ok
+test_host_preflight_preserves_nonnull_lifetime_and_pointer_bounds (__main__.CompilerSemantics.test_host_preflight_preserves_nonnull_lifetime_and_pointer_bounds) ... ok
 test_inheritance_cycle_is_rejected (__main__.CompilerSemantics.test_inheritance_cycle_is_rejected) ... ok
 test_internal_class_metadata_names_are_reserved (__main__.CompilerSemantics.test_internal_class_metadata_names_are_reserved) ... ok
 test_linked_library_global_initializes (__main__.CompilerSemantics.test_linked_library_global_initializes) ... ok
@@ -23,6 +24,7 @@ test_narrow_binary_integer_promotion (__main__.CompilerSemantics.test_narrow_bin
 test_narrow_unary_integer_promotion (__main__.CompilerSemantics.test_narrow_unary_integer_promotion) ... ok
 test_native_integer_aliases_are_64_bits (__main__.CompilerSemantics.test_native_integer_aliases_are_64_bits) ... ok
 test_nonrepresentable_floating_casts_raise_errors (__main__.CompilerSemantics.test_nonrepresentable_floating_casts_raise_errors) ... ok
+test_null_host_arguments_reach_managed_gateway (__main__.CompilerSemantics.test_null_host_arguments_reach_managed_gateway) ... ok
 test_object_address_and_dereference (__main__.CompilerSemantics.test_object_address_and_dereference) ... ok
 test_original_inheritance_grammar_and_lifecycle (__main__.CompilerSemantics.test_original_inheritance_grammar_and_lifecycle) ... ok
 test_pointer_element_width_mismatch_is_rejected (__main__.CompilerSemantics.test_pointer_element_width_mismatch_is_rejected) ... ok
@@ -37,10 +39,11 @@ test_signed_unsigned_reference_aliases_preserve_bits (__main__.CompilerSemantics
 test_unknown_type_and_call_are_rejected (__main__.CompilerSemantics.test_unknown_type_and_call_are_rejected) ... ok
 test_unrelated_class_pointer_assignment_is_rejected (__main__.CompilerSemantics.test_unrelated_class_pointer_assignment_is_rejected) ... ok
 test_unsigned_64_printing (__main__.CompilerSemantics.test_unsigned_64_printing) ... ok
+test_valid_host_ranges_references_and_null_free_are_preserved (__main__.CompilerSemantics.test_valid_host_ranges_references_and_null_free_are_preserved) ... ok
 test_void_expression_cannot_be_used_as_value (__main__.CompilerSemantics.test_void_expression_cannot_be_used_as_value) ... ok
 test_zero_bypasses_field_and_constructor_initialization (__main__.CompilerSemantics.test_zero_bypasses_field_and_constructor_initialization) ... ok
 
 ----------------------------------------------------------------------
-Ran 41 tests in 7.393s
+Ran 44 tests in 3.450s
 
 OK

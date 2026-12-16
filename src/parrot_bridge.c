@@ -25,6 +25,20 @@ static int fail(char *error, size_t capacity, const char *message)
     return 0;
 }
 
+static void append_backtrace(char *error, size_t capacity, const char *backtrace)
+{
+    static const char truncated[] = "\n[call stack truncated]";
+    size_t used;
+    int written;
+    if (!error || !capacity || !backtrace || !*backtrace) return;
+    used = strlen(error);
+    if (used >= capacity) return;
+    written = snprintf(error + used, capacity - used, "\nCall stack:\n%s", backtrace);
+    if (written >= 0 && (size_t)written >= capacity - used &&
+        capacity > sizeof(truncated))
+        memcpy(error + capacity - sizeof(truncated), truncated, sizeof(truncated));
+}
+
 /* On a normal Parrot `exit`, is_error is false and the requested exit code is
  * available even though the execution API itself returns false. */
 static int result(Parrot_PMC interp, int execution, int *status,
@@ -32,19 +46,48 @@ static int result(Parrot_PMC interp, int execution, int *status,
 {
     Parrot_Int is_error = 1, code = 1;
     Parrot_PMC exception = NULL;
-    Parrot_String message = NULL;
+    Parrot_String message = NULL, backtrace = NULL;
     char *text = NULL;
+    int retained = 0;
     if (!Parrot_api_get_result(interp, &is_error, &exception, &code, &message))
         return fail(error, capacity, "Cannot retrieve Parrot error state");
     if (execution && !is_error) {
         if (status) *status = (int)code;
         return 1;
     }
+    /* get_result cleared the final-exception root. Pin it before any string
+     * export/backtrace allocation; do not use its message if pinning failed. */
+    if (is_error && !cm_pmc_is_null(interp, exception)) {
+        retained = Parrot_api_pmc_keep_alive(interp, exception, 1);
+        if (!retained)
+            return fail(error, capacity, "Cannot retain Parrot exception for diagnostics");
+    }
     if (message && Parrot_api_string_export_ascii(interp, message, &text) && text) {
         (void)fail(error, capacity, text);
         (void)Parrot_api_string_free_exported_ascii(interp, text);
     }
     else (void)fail(error, capacity, "Parrot rejected the bytecode operation");
+    /* get_result clears the VM's final-exception root. Retain that object while
+     * the public backtrace API allocates its result, then release both exports
+     * before interpreter destruction. Runtime frames are truthful PBC/PIR
+     * locations; this does not claim original CMotive source-line mapping. */
+    if (retained) {
+        text = NULL;
+        if (Parrot_api_get_exception_backtrace(interp, exception, &backtrace) &&
+            backtrace && Parrot_api_string_export_ascii(interp, backtrace, &text) && text) {
+            /* The pinned public API emits the current stack followed by saved
+             * stacks newest first. Report the original failure, rather than
+             * the final compiler cleanup/forwarding helper. Each CMotive
+             * exception stores only one original snapshot. */
+            static const char separator[] = "\nthrown from:\n";
+            const char *original = text, *next;
+            while ((next = strstr(original, separator)) != NULL)
+                original = next + sizeof(separator) - 1;
+            append_backtrace(error, capacity, original);
+        }
+        if (text) (void)Parrot_api_string_free_exported_ascii(interp, text);
+        (void)Parrot_api_pmc_keep_alive(interp, exception, 0);
+    }
     return 0;
 }
 

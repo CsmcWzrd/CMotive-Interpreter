@@ -1,0 +1,31 @@
+{
+  "application_policy": "Apply the full v2 patch once to freshly authenticated original source; never stack Option A or v1.",
+  "format": 1,
+  "license_notice": "licenses/curl-IMAP-MODIFICATION.txt",
+  "modification_id": "cmotive-imap-capability-v2",
+  "patches": [
+    {
+      "file": "curl-8.24.0-imap-capability-v2.patch",
+      "sha256": "512f30dc18ae8a67ad57f2fd65ece0446f91a06b1040a2845de0858f931da41d",
+      "strip": 1,
+      "targets": [
+        {
+          "path": "lib/imap.c",
+          "postimage_bytes": 72881,
+          "postimage_sha256": "d39aef5c4c09043aa5ba281ad31e4c66e6fcc51be732b5b7f92759f48543abd0",
+          "preimage_bytes": 69067,
+          "preimage_sha256": "724f1ffe4f4b047fddcd39acd2e0016cd117bca82190236171f3601506337b68"
+        }
+      ]
+    }
+  ],
+  "provider": "curl",
+  "scope": "Selected guarded post-STARTTLS capability-refresh v2. Local modification, not an upstream release or a new upstream signature.",
+  "source_license": "curl license; original copyright/SPDX and COPYING retained",
+  "upstream_archive": {
+    "filename": "curl-8.24.0.tar.xz",
+    "root": "curl-8.24.0",
+    "sha256": "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174"
+  },
+  "version": "8.24.0"
+}

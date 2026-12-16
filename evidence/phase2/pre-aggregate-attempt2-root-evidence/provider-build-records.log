@@ -1,0 +1,29 @@
+test_changed_loader_artifact_binding_is_rejected (__main__.BackendLifecycleTests.test_changed_loader_artifact_binding_is_rejected) ... ok
+test_changed_raw_log_is_rejected_before_ready (__main__.BackendLifecycleTests.test_changed_raw_log_is_rejected_before_ready) ... ok
+test_complete_real_metadata_lifecycle_preserves_all_raw_records (__main__.BackendLifecycleTests.test_complete_real_metadata_lifecycle_preserves_all_raw_records) ... ok
+test_each_raw_command_is_required_for_publication (__main__.BackendLifecycleTests.test_each_raw_command_is_required_for_publication) ... ok
+test_each_required_ready_field_is_enforced (__main__.BackendLifecycleTests.test_each_required_ready_field_is_enforced) ... ok
+test_extra_inherited_provider_cannot_acquire_fresh_backend_credit (__main__.BackendLifecycleTests.test_extra_inherited_provider_cannot_acquire_fresh_backend_credit) ... ok
+test_missing_probe_compilation_is_rejected (__main__.BackendLifecycleTests.test_missing_probe_compilation_is_rejected) ... ok
+test_missing_retained_raw_proof_is_rejected_on_replay (__main__.BackendLifecycleTests.test_missing_retained_raw_proof_is_rejected_on_replay) ... ok
+test_new_build_invalidates_startup_and_failure_cannot_reuse_ready (__main__.BackendLifecycleTests.test_new_build_invalidates_startup_and_failure_cannot_reuse_ready) ... ok
+test_probe_failure_and_private_loader_fallback_are_rejected (__main__.BackendLifecycleTests.test_probe_failure_and_private_loader_fallback_are_rejected) ... ok
+test_recipe_change_invalidates_startup_replay (__main__.BackendLifecycleTests.test_recipe_change_invalidates_startup_replay) ... ok
+test_relocated_ready_sdk_replays_without_original_raw_tree (__main__.BackendLifecycleTests.test_relocated_ready_sdk_replays_without_original_raw_tree) ... ok
+test_reused_source_cannot_be_relabeled_as_fresh (__main__.BackendLifecycleTests.test_reused_source_cannot_be_relabeled_as_fresh) ... ok
+test_sdk_replay_binds_headers_pkgconfig_data_and_probe (__main__.BackendLifecycleTests.test_sdk_replay_binds_headers_pkgconfig_data_and_probe) ... ok
+test_changed_build_log_prevents_publication (__main__.CurlLifecycleTests.test_changed_build_log_prevents_publication) ... ok
+test_changed_patch_raw_receipt_prevents_publication (__main__.CurlLifecycleTests.test_changed_patch_raw_receipt_prevents_publication) ... ok
+test_changed_provider_or_recipe_invalidates_replay (__main__.CurlLifecycleTests.test_changed_provider_or_recipe_invalidates_replay) ... ok
+test_consistently_edited_failed_build_record_cannot_publish (__main__.CurlLifecycleTests.test_consistently_edited_failed_build_record_cannot_publish) ... ok
+test_each_required_ready_field_is_enforced (__main__.CurlLifecycleTests.test_each_required_ready_field_is_enforced) ... ok
+test_missing_or_failed_native_build_phase_is_rejected_on_replay (__main__.CurlLifecycleTests.test_missing_or_failed_native_build_phase_is_rejected_on_replay) ... ok
+test_new_attempt_invalidates_ready_and_retains_prior_state (__main__.CurlLifecycleTests.test_new_attempt_invalidates_ready_and_retains_prior_state) ... ok
+test_patch_raw_receipt_survives_aggregate_and_ready_replay (__main__.CurlLifecycleTests.test_patch_raw_receipt_survives_aggregate_and_ready_replay) ... ok
+test_relocated_ready_sdk_replays_without_original_raw_tree (__main__.CurlLifecycleTests.test_relocated_ready_sdk_replays_without_original_raw_tree) ... ok
+test_reused_extraction_cannot_receive_fresh_credit (__main__.CurlLifecycleTests.test_reused_extraction_cannot_receive_fresh_credit) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.926s
+
+OK

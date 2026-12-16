@@ -66,7 +66,15 @@ SUITES = {
     "backend-services": ("tests/test_backend_services.py", None),
     "database": ("tests/test_database.py", None),
     "noncopyable": ("tests/test_noncopyable.py", None),
+    "xml": ("tests/test_xml.py", None),
+    "regex": ("tests/test_regex.py", None),
+    "unicode": ("tests/test_unicode.py", None),
     "native-evidence": ("tests/test_native_evidence.py", None),
+    "runtime-diagnostics": ("tests/test_runtime_diagnostics.py", None),
+    "sorting-diagnostic": ("tests/test_sorting_diagnostic.py", None),
+    "provider-imap-evidence": ("tests/test_provider_imap_evidence.py", None),
+    "provider-build-records": ("tests/test_provider_build_records.py", None),
+    "adapter-bindings": ("tests/test_adapter_bindings.py", None),
 }
 # Strict LSan has a separate gate. These exact ordinary TLS cases include the
 # declared ASan/UBSan run, but never silently count the strict detector as PASS.
@@ -133,6 +141,7 @@ PRIVATE_LIBRARY_STEMS = {
     "nghttp2": ("libnghttp2.so",), "nghttp3": ("libnghttp3.so",),
     "ngtcp2": ("libngtcp2.so", "libngtcp2_crypto_ossl.so"), "libssh": ("libssh.so",),
     "net-snmp": ("libnetsnmp.so",), "zlib": ("libz.so",), "sqlite": ("libsqlite3.so",),
+    "libxml2": ("libxml2.so",), "pcre2": ("libpcre2-8.so",), "icu": ("libicuuc.so", "libicudata.so"),
 }
 SANITIZER_RUNTIME_SONAMES = {
     "libasan.so": "libasan.so.8", "libubsan.so": "libubsan.so.1", "libtsan.so": "libtsan.so.2",
@@ -298,7 +307,7 @@ def audit_linux_runtime(root, programs, libraries=None, *, sanitizer_pins=None):
 
     Receipts contain root-relative filenames and hashes, never ASLR addresses
     or the old SDK/build prefix. The OS C/C++ runtime and exact baseline
-    liblzma/libcrypt ABIs are allowed; SDK curl/SSH/SNMP/TLS/QUIC/zlib/SQLite
+    liblzma/libcrypt ABIs are allowed; SDK curl/SSH/SNMP/TLS/QUIC/zlib/SQLite/XML/PCRE2/ICU
     may not fall back.
     """
     root = Path(root).resolve()
@@ -599,6 +608,25 @@ def save_json(path, report):
             os.unlink(temporary)
 
 
+def phase2_product_inputs(root):
+    """Apache source/recipes and corresponding sources, excluding build output."""
+    root = Path(root)
+    module = root / "apache"
+    paths = [p for p in module.rglob("*") if p.is_file()
+             and "__pycache__" not in p.parts and "build" not in p.relative_to(module).parts
+             and (p.suffix in {".c", ".h", ".py", ".json", ".md", ".in", ".conf"} or p.name == "Makefile")]
+    for name in ("downloads", "licenses"):
+        paths += [p for p in (root / "3rd_party/apache" / name).rglob("*") if p.is_file()]
+    return sorted(set(paths))
+
+
+def phase2_test_inputs(root):
+    """Retain the nested public-provider harness without generated caches."""
+    base = Path(root) / "tests/provider_imap"
+    return sorted(p for p in base.rglob("*") if p.is_file()
+                  and p.suffix not in {".pyc", ".pyo"} and "__pycache__" not in p.parts)
+
+
 def input_files(root):
     """The retained source/test snapshot deliberately excludes generated products."""
     root = Path(root)
@@ -619,7 +647,60 @@ def input_files(root):
     # logs/provenance contain old absolute paths and are separate evidence;
     # generated SDK binaries receive their own measured identity below.
     paths += _network_build_module().source_inputs(root)
+    paths += phase2_product_inputs(root) + phase2_test_inputs(root)
     return sorted(set(path for path in paths if path.is_file()))
+
+
+def declared_curl_modification_inputs(root, base, licenses, library):
+    """Inspect declared local patch inputs as data; never execute bundle recipes."""
+    pin = library.get("source_modifications")
+    filename_pattern = r"[A-Za-z0-9][A-Za-z0-9_.+-]*"
+    def leaf(value):
+        return isinstance(value, str) and re.fullmatch(filename_pattern, value) is not None
+    if (not isinstance(pin, dict) or not leaf(pin.get("manifest")) or
+            not valid_digest(pin.get("sha256")) or not leaf(pin.get("id"))):
+        raise ValueError("Invalid local curl modification pin")
+    manifest_path = safe_path(root, (base / pin["manifest"]).as_posix())
+    if manifest_path.stat().st_size > 65536 or sha(manifest_path) != pin["sha256"]:
+        raise ValueError("Local curl modification manifest hash/size mismatch")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if (not isinstance(manifest, dict) or manifest.get("format") != 1 or
+            manifest.get("provider") != "curl" or manifest.get("version") != library["version"] or
+            manifest.get("modification_id") != pin["id"]):
+        raise ValueError("Local curl modification identity mismatch")
+    original = manifest.get("upstream_archive")
+    if (not isinstance(original, dict) or original.get("filename") != library["filename"] or
+            original.get("sha256") != library["sha256"] or not leaf(original.get("root"))):
+        raise ValueError("Modified provider changed the original archive pin")
+    patches = manifest.get("patches")
+    if not isinstance(patches, list) or len(patches) != 1 or not isinstance(patches[0], dict):
+        raise ValueError("Expected one full local curl patch")
+    patch = patches[0]; targets = patch.get("targets")
+    if (not leaf(patch.get("file")) or not valid_digest(patch.get("sha256")) or
+            patch.get("strip") != 1 or not isinstance(targets, list) or len(targets) != 1 or
+            not isinstance(targets[0], dict) or targets[0].get("path") != "lib/imap.c"):
+        raise ValueError("Invalid local curl patch scope")
+    target = targets[0]
+    for stage in ("preimage", "postimage"):
+        size = target.get(stage + "_bytes")
+        if not valid_digest(target.get(stage + "_sha256")) or type(size) is not int or not 0 < size <= 2097152:
+            raise ValueError("Invalid curl source-target identity")
+    patch_path = safe_path(root, (base / patch["file"]).as_posix())
+    if patch_path.stat().st_size > 2097152 or sha(patch_path) != patch["sha256"]:
+        raise ValueError("Local curl patch digest/size mismatch")
+    headers = [line for line in patch_path.read_text(encoding="utf-8").splitlines()
+               if line.startswith(("--- ", "+++ "))]
+    if headers != ["--- a/lib/imap.c", "+++ b/lib/imap.c"]:
+        raise ValueError("Local curl patch names an unexpected target")
+    notice = manifest.get("license_notice")
+    if not isinstance(notice, str) or not notice.startswith("licenses/") or not leaf(notice[len("licenses/"):]):
+        raise ValueError("Invalid local curl modification notice path")
+    notice_path = safe_path(root, (licenses / notice[len("licenses/"):]).as_posix())
+    if not notice_path.stat().st_size:
+        raise ValueError("Empty local curl modification notice")
+    # The Python helper is retained/hashed as source data, never imported here.
+    safe_path(root, (base / "curl_patch.py").as_posix())
+    return ["curl_patch.py", pin["manifest"], patch["file"]]
 
 
 def dependency_sources(root):
@@ -679,6 +760,48 @@ def dependency_sources(root):
     filenames = ["build.py", "build_native.py", "relocate.py", "runtime-feature-probe.c", "README.md"]
     if "sqlite" in names:
         filenames.append("sqlite-feature-test.c")
+    curl_rows = [row for row in lock["libraries"] if row.get("name") == "curl"]
+    if curl_rows and curl_rows[0].get("source_modifications") is not None:
+        filenames += declared_curl_modification_inputs(root, base, licenses, curl_rows[0])
+    backend_names = {"libxml2", "pcre2", "icu"}
+    if names & backend_names:
+        if not backend_names <= names:
+            raise ValueError("The backend provider source inventory is partial")
+        profile_path = safe_path(root, (base / "backend-profiles.json").as_posix())
+        profile = json.loads(profile_path.read_text(encoding="utf-8"))
+        providers = profile.get("providers", [])
+        if (profile.get("format") != 1 or profile.get("target") != "linux-x86_64" or
+                not isinstance(providers, list) or
+                [p.get("name") for p in providers if isinstance(p, dict)] != ["libxml2", "pcre2", "icu"] or len(providers) != 3):
+            raise ValueError("The backend provider profile is incomplete or malformed")
+        for provider in providers:
+            locked = [row for row in lock["libraries"] if row.get("name") == provider["name"]][0]
+            if (provider.get("version") != locked["version"] or provider.get("archive") !=
+                    {key: locked[key] for key in ("filename", "sha256")}):
+                raise ValueError("A backend provider profile differs from the retained source lock")
+            required_notices = provider.get("notice_files")
+            if not isinstance(required_notices, list) or not required_notices:
+                raise ValueError("Backend per-file notice inventory is absent")
+            for notice in required_notices:
+                relative = PurePosixPath(notice) if isinstance(notice, str) else PurePosixPath()
+                if relative.parts[:1] != ("licenses",):
+                    raise ValueError("Unsafe backend notice inventory")
+                path = safe_path(root, (base / relative).as_posix())
+                if not path.stat().st_size:
+                    raise ValueError("An additional backend notice is empty")
+                # Verify that the conventional install copy retains the same
+                # bytes; no helper from a subject source bundle is imported.
+                conventional = safe_path(root, (licenses / Path(*relative.parts[1:])).as_posix())
+                if sha(path) != sha(conventional):
+                    raise ValueError("Backend recipe/install notice copies differ")
+        filenames += ["backend_providers.py", "backend-profiles.json", "backend-feature-probe.c"]
+        verification = root / base / "source-verification"
+        retained = [p for p in verification.rglob("*") if p.is_file()]
+        if not retained or len(retained) > 1024:
+            raise ValueError("Backend acquisition evidence is absent or unbounded")
+        for path in retained:
+            relative = path.relative_to(root).as_posix()
+            recipes[relative] = sha(safe_path(root, relative))
     for filename in filenames:
         relative = (base / filename).as_posix()
         recipes[relative] = sha(safe_path(root, relative))
@@ -729,6 +852,35 @@ def private_runtime_probe(libraries):
       cmotive_sys_db_connection_changes(database) != 1 || cmotive_sys_db_connection_close(database) != 1) { Return 6; }
   Println(cmotive_sys_db_version());
 '''
+    backend = ""
+    if "libxml2" in libraries:
+        backend += '''  If (cmotive_sys_xml_available() != 1) { Return 7; }
+  document : Void* = cmotive_sys_xml_document_new();
+  If (document == Null || cmotive_sys_xml_document_parse(document,"<r><a/></r>",11) != 1 ||
+      cmotive_sys_xml_document_element_count(document) != 2 || cmotive_sys_xml_document_close(document) != 1) { Return 8; }
+  Println(cmotive_sys_xml_version());
+'''
+    if "pcre2" in libraries:
+        backend += '''  If (cmotive_sys_regex_available() != 1) { Return 9; }
+  code : Int = 0; offset : Int = -1;
+  pattern : Void* = cmotive_sys_regex_compile("(a)?(b)",7,0,0,&code,&offset);
+  If (pattern == Null || code != 0) { Return 10; }
+  capture : Void* = cmotive_sys_regex_match(pattern,"b",1,0,0,&code);
+  If (capture == Null || code != 0 || cmotive_sys_regex_match_matched(capture) != 1 ||
+      cmotive_sys_regex_match_group_matched(capture,1) != 0 || cmotive_sys_regex_match_group_matched(capture,2) != 1 ||
+      cmotive_sys_regex_match_start(capture,2) != 0 || cmotive_sys_regex_match_end(capture,2) != 1 ||
+      cmotive_sys_regex_match_close(capture) != 1 || cmotive_sys_regex_pattern_close(pattern) != 1) { Return 11; }
+  Println(cmotive_sys_regex_version()); Println(cmotive_sys_regex_unicode_version());
+'''
+    if "icu" in libraries:
+        backend += '''  If (cmotive_sys_unicode_available() != 1) { Return 12; }
+  combining : Uchar[3]; normalized : Uchar[8];
+  combining[0] = 101; combining[1] = 204; combining[2] = 129;
+  If (cmotive_sys_unicode_validate(combining,3) != 0 ||
+      cmotive_sys_unicode_normalize(combining,3,0,normalized,8) != 2 || normalized[0] != 195 || normalized[1] != 169 ||
+      cmotive_sys_unicode_lower("I",1,"tr",normalized,8) != 2 || normalized[0] != 196 || normalized[1] != 177) { Return 13; }
+  Println(cmotive_sys_unicode_version()); Println(cmotive_sys_unicode_unicode_version()); Println(cmotive_sys_unicode_data_version());
+'''
     return '''#####CMotive
 Int32 main () {
   If (cmotive_sys_ssh_available() != 1 || cmotive_sys_snmp_available() != 1 || cmotive_sys_backend_available() != 1) { Return 1; }
@@ -742,7 +894,7 @@ Int32 main () {
   Println(cmotive_sys_backend_crypto_version());
   Println(cmotive_sys_backend_compression_version());
   Println(cmotive_sys_transfer_capabilities());
-''' + database + '''  Return 0;
+''' + database + backend + '''  Return 0;
 }
 #####CMotive-End
 '''
@@ -751,7 +903,9 @@ Int32 main () {
 def verify_private_runtime_output(stdout, sources):
     rows = stdout.splitlines()
     versions = sources["versions"]
-    if len(rows) != (7 if "sqlite" in sources["libraries"] else 6):
+    libraries = sources["libraries"]
+    expected_rows = 6 + int("sqlite" in libraries) + int("libxml2" in libraries) + 2 * int("pcre2" in libraries) + 3 * int("icu" in libraries)
+    if len(rows) != expected_rows:
         raise ValueError("Interpreted private-runtime probe produced incomplete output")
     expected = hashlib.sha256(b"abc").hexdigest()
     if (rows[0] != expected or rows[1].split("/", 1)[0] != versions["libssh"] or
@@ -764,6 +918,20 @@ def verify_private_runtime_output(stdout, sources):
             raise ValueError("Relocated curl did not use the locked private dependency: " + name)
     if "sqlite" in sources["libraries"] and rows[6] != versions["sqlite"]:
         raise ValueError("Interpreted SQLite differs from the locked private library")
+    cursor = 6 + int("sqlite" in libraries)
+    if "libxml2" in libraries:
+        if rows[cursor] != versions["libxml2"]:
+            raise ValueError("Interpreted XML differs from the locked private library")
+        cursor += 1
+    if "pcre2" in libraries:
+        if rows[cursor:cursor+2] != [versions["pcre2"], "17.0.0"]:
+            raise ValueError("Interpreted PCRE2 code/Unicode versions differ from the pinned profile")
+        cursor += 2
+    if "icu" in libraries:
+        if rows[cursor:cursor+2] != [versions["icu"], "18.0"] or re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,3}", rows[cursor+2]) is None:
+            raise ValueError("Interpreted ICU code/Unicode versions or observed DataVersion are invalid")
+        # DataVersion is an observed value from the loaded data resource. It is
+        # not inferred from the library release or treated as a guessed pin.
     return True
 
 

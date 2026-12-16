@@ -17,7 +17,47 @@ execution-profile differences. See
 [ITERATION-06-REVIEW.md](ITERATION-06-REVIEW.md).
 
 
-## 0.8 network/backend packet and priority
+## Current phase-two state: 0.9.0-dev
+
+The phase-two source integrates the former XML, PCRE2, ICU and IMAP candidates.
+The pinned curl, libxml2, PCRE2 and ICU providers have been compiled and used;
+the eight other source-built provider libraries are retained from the recovered
+interpreter checkpoint. Current commands, bytecode images, the three standard
+libraries and the supplied examples have been rebuilt. The Apache module uses
+one interpreter process per request under the event and worker MPMs. File and
+console logging, binary streams and bounded original runtime call stacks are
+implemented. See [PHASE2-GUIDE.md](PHASE2-GUIDE.md) for the current interfaces.
+
+`IMAPClient.RequireRev2(True)` and its connection-bound capability/activation
+path are now integrated. The curl capability-reset correction is also integrated
+and its separate 29-case provider fixture has passed. These results supersede
+the implementation-status statements in the historical 0.8 section below; the
+original six-case investigation and its unexpected failure remain unchanged
+historical evidence. Complete RFC 9051 conformance is still outstanding.
+
+The active work is qualification of the integrated build. A first broad run
+exposed XML null-argument diagnostics and Unicode null-locale/parser defects.
+Their guarded corrections and original failures are retained under
+`evidence/phase2/backend-corrections/` and
+`evidence/phase2/aggregate-attempt1-interrupted/`. Qualification also exposed a
+two-read process-observation race in the Apache test, with its separate retained
+correction packet. Current results belong in `VERIFICATION.md` and the generated
+readiness report; this work plan does not grant qualification credit.
+
+After that qualification and a saved checkpoint, remaining source work includes
+broader typed IMAP/MIME operations and interoperability, asynchronous
+cancellation, network database drivers and pooling, XML XPath/serialization,
+Unicode collation, and broader library completion. Native simultaneous task
+execution, original-source debugging and the existing language/platform
+requirements remain separate. Actual missing OS/CPU runs and a usable leak
+detector require suitable execution hosts; repeating the same Linux run cannot
+satisfy them.
+
+## Historical 0.8 network/backend packet and priority
+
+The following packet and isolated provider investigation describe the earlier
+0.8 state. Statements that a candidate is unintegrated apply to that historical
+state, not the current phase-two implementation described above.
 
 The requested network/backend work takes priority for this continuation. It adds
 HTTP/1.1, HTTP/2, HTTP/3, SMTP, POP3, an explicit IMAP UID/search subset, Telnet,

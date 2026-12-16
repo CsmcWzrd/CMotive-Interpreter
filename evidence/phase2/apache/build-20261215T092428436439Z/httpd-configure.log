@@ -1,0 +1,291 @@
+checking for chosen layout... Apache
+checking for working mkdir -p... yes
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking target system type... x86_64-pc-linux-gnu
+configure: 
+configure: Configuring Apache Portable Runtime library...
+configure: 
+checking for APR... yes
+  setting CC to "gcc"
+  setting CPP to "gcc -E"
+  setting CPPFLAGS to " -DLINUX -D_REENTRANT -D_GNU_SOURCE"
+configure: 
+configure: Configuring Apache Portable Runtime Utility library...
+configure: 
+checking for APR-util... yes
+  adding "-L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib" to LDFLAGS
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to enable C23 features... -std=gnu23
+checking how to run the C preprocessor... gcc -E
+/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/build/pcre2-config
+checking for -pcre2-config... no
+checking for -pcre-config... no
+checking for pcre2-config... no
+checking for pcre-config... no
+configure: Using external PCRE library from /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/build/pcre2-config
+  setting PCRE_INCLUDES to "-I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../include "
+  setting PCRE_LIBS to "-L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib -lpcre2-8 "
+configure: 
+configure: Configuring Apache httpd...
+configure: 
+  setting INCLUDES to "-I."
+  adding "-I$(top_builddir)/include" to INCLUDES
+  adding "-I$(top_srcdir)/os/$(OS_DIR)" to INCLUDES
+  adding "-I$(top_srcdir)/include" to INCLUDES
+  adding "-I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/include/apr-1" to INCLUDES
+  adding "-I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/include" to INCLUDES
+  adding "-I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../include" to INCLUDES
+checking for egrep -e... (cached) /usr/bin/grep -E
+configure: 
+configure: Applying OS-specific hints for httpd...
+configure: 
+  forcing SINGLE_LISTEN_UNSERIALIZED_ACCEPT to "1"
+  forcing AP_NONBLOCK_WHEN_MULTI_LISTEN to "1"
+checking for rm... /usr/bin/rm
+checking for pkg-config... /usr/bin/pkg-config
+checking for rsync... no
+checking for git... /usr/local/bin/git
+checking for gawk... no
+checking for mawk... mawk
+checking whether ln -s works... yes
+checking for ranlib... ranlib
+checking for lynx... no
+checking for links... no
+checking for elinks... no
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for wchar.h... yes
+checking for minix/config.h... no
+checking whether it is safe to define __EXTENSIONS__... yes
+checking whether _XOPEN_SOURCE should be defined... no
+checking for library containing strerror... none required
+checking for APR version 1.3.0 or later... yes
+checking for APR-util version 1.3.0 or later... yes
+checking for egrep... (cached) /usr/bin/grep -E
+checking for string.h... (cached) yes
+checking for limits.h... yes
+checking for unistd.h... (cached) yes
+checking for sys/socket.h... yes
+checking for pwd.h... yes
+checking for grp.h... yes
+checking for strings.h... (cached) yes
+checking for sys/prctl.h... yes
+checking for sys/procctl.h... no
+checking for sys/processor.h... no
+checking for sys/sem.h... yes
+checking for sys/sdt.h... no
+checking for sys/loadavg.h... no
+checking for sys/wait.h that is POSIX.1 compatible... yes
+checking for an ANSI C-conforming const... yes
+checking for library containing sqrt... -lm
+checking for library containing crypt... -lcrypt
+checking whether crypt() supports SHA-2... yes
+checking for getpwnam... yes
+checking for getgrnam... yes
+checking for initgroups... yes
+checking for bindprocessor... no
+checking for prctl... yes
+checking for procctl... no
+checking for timegm... yes
+checking for getpgid... yes
+checking for fopen64... yes
+checking for getloadavg... yes
+checking for gettid... yes
+checking for void pointer length... no
+checking for tm_gmtoff in struct tm... yes
+checking for sd_notify in -lsystemd-daemon... no
+mkdir modules
+mkdir modules/aaa
+checking whether to enable mod_authn_file... no
+checking whether to enable mod_authn_dbm... no (none)
+checking whether to enable mod_authn_anon... no (none)
+checking whether to enable mod_authn_dbd... no (none)
+checking whether to enable mod_authn_socache... no (none)
+checking whether to enable mod_authn_core... no
+checking whether to enable mod_authz_host... no
+checking whether to enable mod_authz_groupfile... no
+checking whether to enable mod_authz_user... no
+checking whether to enable mod_authz_dbm... no (none)
+checking whether to enable mod_authz_owner... no (none)
+checking whether to enable mod_authz_dbd... no (none)
+checking whether to enable mod_authz_core... shared
+checking whether to enable mod_authnz_ldap... no (none)
+checking whether to enable mod_authnz_fcgi... no
+checking whether to enable mod_access_compat... no
+checking whether to enable mod_auth_basic... no
+checking whether to enable mod_auth_form... no (none)
+checking whether to enable mod_auth_digest... no (none)
+checking whether to enable mod_allowmethods... no (none)
+  adding "-I$(top_srcdir)/modules/aaa" to INCLUDES
+mkdir modules/arch
+mkdir modules/arch/win32
+checking whether to enable mod_isapi... no
+mkdir modules/cache
+checking whether to enable mod_file_cache... no (none)
+checking whether to enable mod_cache... no (none)
+checking whether to enable mod_cache_disk... no (none)
+checking whether to enable mod_cache_socache... no (none)
+checking whether to enable mod_socache_shmcb... no (none)
+checking whether to enable mod_socache_dbm... no (none)
+checking whether to enable mod_socache_memcache... no (none)
+checking whether to enable mod_socache_redis... no (none)
+checking whether to enable mod_socache_dc... no
+  adding "-I$(top_srcdir)/modules/cache" to INCLUDES
+mkdir modules/core
+  setting HTTPD_LDFLAGS to "-export-dynamic"
+checking whether to enable mod_so... static
+  setting AP_LIBS to "$(MOD_SO_LDADD)"
+checking whether to enable mod_watchdog... no (none)
+checking whether to enable mod_macro... no (none)
+  adding "-I$(top_srcdir)/modules/core" to INCLUDES
+mkdir modules/database
+checking whether to enable mod_dbd... no (none)
+  adding "-I$(top_srcdir)/modules/database" to INCLUDES
+mkdir modules/debugging
+checking whether to enable mod_bucketeer... no
+checking whether to enable mod_dumpio... no (none)
+mkdir modules/echo
+checking whether to enable mod_echo... no
+mkdir modules/examples
+checking whether to enable mod_example_hooks... no
+checking whether to enable mod_case_filter... no
+checking whether to enable mod_case_filter_in... no
+checking whether to enable mod_example_ipc... no
+mkdir modules/experimental
+mkdir modules/filters
+checking whether to enable mod_buffer... no (none)
+checking whether to enable mod_data... no
+checking whether to enable mod_ratelimit... no (none)
+checking whether to enable mod_reqtimeout... no
+checking whether to enable mod_ext_filter... no (none)
+checking whether to enable mod_request... no (none)
+checking whether to enable mod_include... no (none)
+checking whether to enable mod_filter... no
+checking whether to enable mod_reflector... no
+checking whether to enable mod_substitute... no (none)
+checking whether to enable mod_sed... no (none)
+checking whether to enable mod_charset_lite... no
+checking whether to enable mod_deflate... no (none)
+checking whether to enable mod_xml2enc... no
+checking whether to enable mod_proxy_html... no
+checking whether to enable mod_brotli... no (none)
+  adding "-I$(top_srcdir)/modules/filters" to INCLUDES
+mkdir modules/http
+checking whether to enable mod_http... static
+  adding "$(MOD_HTTP_LDADD)" to AP_LIBS
+checking whether to enable mod_mime... shared
+mkdir modules/ldap
+checking whether to enable mod_ldap... no (none)
+  adding "-I$(top_srcdir)/modules/ldap" to INCLUDES
+mkdir modules/loggers
+checking whether to enable mod_log_config... no
+checking whether to enable mod_log_debug... no (none)
+checking whether to enable mod_log_forensic... no
+checking whether to enable mod_logio... no (none)
+  adding "-I$(top_srcdir)/modules/loggers" to INCLUDES
+mkdir modules/lua
+checking whether to enable mod_lua... no
+  adding "-I$(top_srcdir)/modules/lua" to INCLUDES
+mkdir modules/metadata
+checking whether to enable mod_env... no
+checking whether to enable mod_mime_magic... no
+checking whether to enable mod_cern_meta... no
+checking whether to enable mod_expires... no (none)
+checking whether to enable mod_headers... no
+checking whether to enable mod_ident... no
+checking whether to enable mod_usertrack... no
+checking whether to enable mod_unique_id... no (none)
+checking whether to enable mod_setenvif... no
+checking whether to enable mod_version... no
+checking whether to enable mod_remoteip... no (none)
+mkdir modules/proxy
+checking whether to enable mod_proxy... no (none)
+checking whether to enable mod_proxy_connect... no (none)
+checking whether to enable mod_proxy_ftp... no (none)
+checking whether to enable mod_proxy_http... no (none)
+checking whether to enable mod_proxy_fcgi... no (none)
+checking whether to enable mod_proxy_scgi... no (none)
+checking whether to enable mod_proxy_uwsgi... no (none)
+checking for gcc -std=gnu23 options to detect undeclared functions... none needed
+checking for gcc -std=gnu23 options to ignore future-version functions... none needed
+checking whether to enable mod_proxy_fdpass... no (none)
+checking whether to enable mod_proxy_wstunnel... no (none)
+checking whether to enable mod_proxy_ajp... no (none)
+checking whether to enable mod_proxy_balancer... no (none)
+checking whether to enable mod_proxy_express... no (none)
+checking whether to enable mod_proxy_hcheck... no (none)
+  adding "-I$(top_srcdir)/modules/proxy" to INCLUDES
+  adding "-I$(top_srcdir)/modules/http2" to INCLUDES
+mkdir modules/session
+checking whether to enable mod_session... no (none)
+checking whether to enable mod_session_cookie... no (none)
+configure: WARNING: Your APR does not include SSL/EVP support. To enable it: configure --with-crypto
+checking whether to enable mod_session_crypto... no
+checking whether to enable mod_session_dbd... no (none)
+  adding "-I$(top_srcdir)/modules/session" to INCLUDES
+mkdir modules/slotmem
+checking whether to enable mod_slotmem_shm... no (none)
+checking whether to enable mod_slotmem_plain... no
+mkdir modules/ssl
+checking whether to enable mod_ssl... no
+  adding "-I$(top_srcdir)/modules/ssl" to INCLUDES
+mkdir modules/test
+checking whether to enable mod_optional_hook_export... no
+checking whether to enable mod_optional_hook_import... no
+checking whether to enable mod_optional_fn_import... no
+checking whether to enable mod_optional_fn_export... no
+checking whether to enable mod_dialup... no
+  adding "-I$(top_srcdir)/modules/test" to INCLUDES
+checking for target platform... unix
+checking for rlim_t... yes
+checking for sys/time.h... yes
+checking for sys/resource.h... yes
+checking for sys/sem.h... (cached) yes
+checking for sys/ipc.h... yes
+checking for setsid... yes
+checking for killpg... yes
+checking for bstring.h... no
+checking for unistd.h... (cached) yes
+checking for syslog... yes
+checking for sys/times.h... yes
+checking for times... yes
+  adding "-I$(top_srcdir)/server" to INCLUDES
+checking whether APR supports thread-safe pollsets... checking for kqueue... no
+checking for port_create... no
+checking for epoll_create... yes
+yes
+checking if event MPM supports this platform... yes
+checking if mpmt_os2 MPM supports this platform... no
+checking if prefork MPM supports this platform... yes
+checking if WinNT MPM supports this platform... no
+checking if worker MPM supports this platform... yes
+mkdir modules/http2
+checking whether to enable mod_http2... no
+checking whether to enable mod_proxy_http2... no
+mkdir modules/md
+  adding "-I$(top_srcdir)/modules/md" to INCLUDES
+checking whether to enable mod_md... no (none)
+mkdir modules/proxy/balancers
+checking whether to enable mod_lbmethod_byrequests... no
+checking whether to enable mod_lbmethod_bytraffic... no
+checking whether to enable mod_lbmethod_bybusyness... no
+checking whether to enable mod_lbmethod_heartbeat... no
+checking which MPM to use by default... event
+configure: error: MPM event,worker does not support dynamic loading.

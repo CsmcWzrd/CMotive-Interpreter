@@ -1,0 +1,40 @@
+CMotive local curl modification: guarded IMAP capability refresh, v2
+
+Base: curl 8.24.0; its original release archive and upstream signature provenance
+remain unchanged. This local patch is not an upstream-signed curl release.
+
+Selected patch SHA256:
+512f30dc18ae8a67ad57f2fd65ece0446f91a06b1040a2845de0858f931da41d
+Original lib/imap.c SHA256:
+724f1ffe4f4b047fddcd39acd2e0016cd117bca82190236171f3601506337b68
+Modified lib/imap.c SHA256:
+d39aef5c4c09043aa5ba281ad31e4c66e6fcc51be732b5b7f92759f48543abd0
+
+The local modification and retained provider source use the following upstream
+curl license. Existing copyright/SPDX text in lib/imap.c is preserved. The
+complete original archive, exact local patch, target hashes and build recipe
+must travel together. Generated application/build/SDK receipts state what was
+actually applied and built; presence of this notice alone makes no such claim.
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright (c) 1996 - 2026, Daniel Stenberg, <daniel@haxx.se>, and many
+contributors, see the THANKS file.
+
+All rights reserved.
+
+Permission to use, copy, modify, and distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright
+notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF THIRD PARTY RIGHTS. IN
+NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+OR OTHER DEALINGS IN THE SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall not
+be used in advertising or otherwise to promote the sale, use or other dealings
+in this Software without prior written authorization of the copyright holder.

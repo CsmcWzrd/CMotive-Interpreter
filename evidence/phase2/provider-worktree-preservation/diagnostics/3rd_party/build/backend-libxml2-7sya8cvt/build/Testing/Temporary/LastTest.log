@@ -1,0 +1,140 @@
+Start testing: Dec 15 09:37 UTC
+----------------------------------------------------------
+1/8 Testing: runtest
+1/8 Test: runtest
+Command: "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-libxml2-7sya8cvt/build/runtest" "--out" "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-libxml2-7sya8cvt/build"
+Directory: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/sources/backend-libxml2-twu237n5/libxml2-2.15.4
+"runtest" start time: Dec 15 09:37 UTC
+Output:
+----------------------------------------------------------
+runtest requires output to be enabled in libxml2
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"runtest" end time: Dec 15 09:37 UTC
+"runtest" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/8 Testing: runsuite
+2/8 Test: runsuite
+Command: "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-libxml2-7sya8cvt/build/runsuite"
+Directory: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/sources/backend-libxml2-twu237n5/libxml2-2.15.4
+"runsuite" start time: Dec 15 09:37 UTC
+Output:
+----------------------------------------------------------
+runsuite requires support for schemas and xpath in libxml2
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"runsuite" end time: Dec 15 09:37 UTC
+"runsuite" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/8 Testing: testapi
+3/8 Test: testapi
+Command: "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-libxml2-7sya8cvt/build/testapi"
+Directory: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-libxml2-7sya8cvt/build
+"testapi" start time: Dec 15 09:37 UTC
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"testapi" end time: Dec 15 09:37 UTC
+"testapi" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/8 Testing: testcatalog
+4/8 Test: testcatalog
+Command: "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-libxml2-7sya8cvt/build/testcatalog"
+Directory: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/sources/backend-libxml2-twu237n5/libxml2-2.15.4
+"testcatalog" start time: Dec 15 09:37 UTC
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"testcatalog" end time: Dec 15 09:37 UTC
+"testcatalog" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/8 Testing: testchar
+5/8 Test: testchar
+Command: "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-libxml2-7sya8cvt/build/testchar"
+Directory: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-libxml2-7sya8cvt/build
+"testchar" start time: Dec 15 09:37 UTC
+Output:
+----------------------------------------------------------
+testing char range: 1 2 3 4 done
+testing 1 byte char in document: 1 2 3 4 done
+testing 2 byte char in document: 1 2 3 4 done
+<end of output>
+Test time =   0.52 sec
+----------------------------------------------------------
+Test Passed.
+"testchar" end time: Dec 15 09:37 UTC
+"testchar" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/8 Testing: testdict
+6/8 Test: testdict
+Command: "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-libxml2-7sya8cvt/build/testdict"
+Directory: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-libxml2-7sya8cvt/build
+"testdict" start time: Dec 15 09:37 UTC
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.74 sec
+----------------------------------------------------------
+Test Passed.
+"testdict" end time: Dec 15 09:37 UTC
+"testdict" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/8 Testing: testparser
+7/8 Test: testparser
+Command: "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-libxml2-7sya8cvt/build/testparser"
+Directory: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/sources/backend-libxml2-twu237n5/libxml2-2.15.4
+"testparser" start time: Dec 15 09:37 UTC
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.53 sec
+----------------------------------------------------------
+Test Passed.
+"testparser" end time: Dec 15 09:37 UTC
+"testparser" time elapsed: 00:00:01
+----------------------------------------------------------
+
+8/8 Testing: testrecurse
+8/8 Test: testrecurse
+Command: "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-libxml2-7sya8cvt/build/testrecurse"
+Directory: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/sources/backend-libxml2-twu237n5/libxml2-2.15.4
+"testrecurse" start time: Dec 15 09:37 UTC
+Output:
+----------------------------------------------------------
+## Parsing recursive test cases
+## Parsing recursive test cases (no substitution)
+## Parsing recursive test cases (SAX)
+## Parsing recursive test cases (SAX, no substitution)
+## Parsing non-recursive test cases
+## Parsing non-recursive test cases (SAX)
+## Parsing non-recursive huge case
+## Parsing non-recursive huge case (no substitution)
+## Parsing non-recursive huge case (SAX)
+## Parsing non-recursive huge case (SAX, no substitution)
+## Parsing non-recursive huge DTD case
+Total 49 tests, no errors
+<end of output>
+Test time =   0.45 sec
+----------------------------------------------------------
+Test Passed.
+"testrecurse" end time: Dec 15 09:37 UTC
+"testrecurse" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 15 09:37 UTC

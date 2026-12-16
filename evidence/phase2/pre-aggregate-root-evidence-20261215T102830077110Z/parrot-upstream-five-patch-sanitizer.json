@@ -1,0 +1,17 @@
+{
+  "command": [
+    "make",
+    "test"
+  ],
+  "test_jobs": 2,
+  "exit": 2,
+  "seconds": 132.998,
+  "runtime_sha256": "9f7c8bc3c7aa8f72a3a43ec610d57644a1e88a5c6fbf54f9cd43cff137c23b8c",
+  "patch_manifest_sha256": "13f0d537481bbcf58268a6ea9a7178ad0a07a4a97aed3f56268d0978b509837c",
+  "log": "evidence/parrot-upstream-five-patch-sanitizer.log",
+  "log_sha256": "5947851333e3465222a7b08e5e23367e201c952c256bdbd77f9807eac985488f",
+  "env": {
+    "ASAN_OPTIONS": "detect_leaks=0:detect_stack_use_after_return=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  }
+}

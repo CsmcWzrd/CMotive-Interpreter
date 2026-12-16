@@ -1,0 +1,30 @@
+{
+  "status": "OBSERVED_FAILURE_RETAINED",
+  "observed_at_utc": "2026-12-15T11:15:47.260759+00:00",
+  "test": "WebBackend.test_invalid_native_text_and_null_rejected",
+  "subtest_expression": "Null",
+  "expected_diagnostic_substring": "managed allocation",
+  "observed_diagnostic": "CMotive: host service requires a bounded managed array",
+  "null_input_rejected": true,
+  "test_methods_executed": 14,
+  "failed_assertions": 1,
+  "source_or_test_changes": false,
+  "rerun_performed": false,
+  "aggregate_continues_under_full_suite_instruction": true,
+  "files": [
+    {
+      "source": "evidence/network-test_web_backend.log",
+      "retained": "evidence/phase2/aggregate-launch-attempt2/failures/web-null-diagnostic/network-test_web_backend.log",
+      "bytes": 1534,
+      "sha256": "9ec9cbdb43b9186b303cf2333aded0bb3574f9c177476bfebe4a9ab714b5c12c",
+      "mode": "0644"
+    },
+    {
+      "source": "tests/test_web_backend.py",
+      "retained": "evidence/phase2/aggregate-launch-attempt2/failures/web-null-diagnostic/test_web_backend.py",
+      "bytes": 13405,
+      "sha256": "2fe33ffe5821e30a3e673e6b307150f0978a3a829dba05d6e1ac9a9c68b088cf",
+      "mode": "0644"
+    }
+  ]
+}

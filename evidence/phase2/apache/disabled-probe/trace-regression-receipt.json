@@ -1,0 +1,44 @@
+{
+  "profile": "provider-disabled diagnostic commands",
+  "results": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_runtime_diagnostics.py",
+        "RuntimeDiagnostics.test_repeated_forwarding_preserves_stack_payload_and_cleanup_order",
+        "RuntimeDiagnostics.test_utf8_message_and_caught_null_text_payload",
+        "RuntimeDiagnostics.test_nonzero_normal_exit_has_no_failure_trace"
+      ],
+      "exit_code": 0,
+      "log": "evidence/phase2/apache/disabled-probe/trace-regression-0.log"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_class_value_arrays.py"
+      ],
+      "exit_code": 0,
+      "log": "evidence/phase2/apache/disabled-probe/trace-regression-1.log"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_language_completion.py"
+      ],
+      "exit_code": 0,
+      "log": "evidence/phase2/apache/disabled-probe/trace-regression-2.log"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_sys_stdlib.py",
+        "SysExecution.test_thread_interleaving_shared_data_and_join",
+        "SysExecution.test_detached_thread_drains_on_normal_return",
+        "SysExecution.test_thread_lifecycle_and_callback_failures",
+        "SysExecution.test_exception_class_and_original_qualified_alias"
+      ],
+      "exit_code": 0,
+      "log": "evidence/phase2/apache/disabled-probe/trace-regression-3.log"
+    }
+  ]
+}

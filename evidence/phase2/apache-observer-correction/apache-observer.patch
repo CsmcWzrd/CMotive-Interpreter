@@ -1,0 +1,46 @@
+--- a/tests/test_apache_backend.py
++++ b/tests/test_apache_backend.py
+@@ -49,19 +49,25 @@
+         (EVIDENCE / "receipt.json").write_text(json.dumps(RECORD, indent=2, sort_keys=True) + "\n")
+ 
+ 
+-def active_workers(executable, fixture):
++def active_worker_arguments(executable, fixture):
++    # Keep each matching argv from the same read that established identity.
++    # A normally exiting worker can expose an empty cmdline before it is reaped.
+     expected = [os.fsencode(executable), os.fsencode(fixture)]
+-    found = set()
++    found = {}
+     for entry in Path("/proc").iterdir():
+         if not entry.name.isdecimal():
+             continue
+         try:
+             arguments = (entry / "cmdline").read_bytes().split(b"\0")
+             if arguments[:2] == expected:
+-                found.add(int(entry.name))
++                found[int(entry.name)] = arguments
+         except (FileNotFoundError, ProcessLookupError, PermissionError):
+             pass
+     return found
++
++
++def active_workers(executable, fixture):
++    return set(active_worker_arguments(executable, fixture))
+ 
+ 
+ class Server:
+@@ -407,12 +413,8 @@
+         with ThreadPoolExecutor(max_workers=8) as pool:
+             futures = [pool.submit(request, i) for i in range(8)]
+             while not all(future.done() for future in futures):
+-                current = active_workers(server.vm, fixture)
+-                for pid in current:
+-                    try:
+-                        arguments = Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")
+-                    except FileNotFoundError:
+-                        continue
++                current = active_worker_arguments(server.vm, fixture)
++                for pid, arguments in current.items():
+                     self.assertEqual(arguments[2:4], [b"--", b"/proc/self/fd/3"])
+                     self.assertNotIn(b"local-metadata-sentinel", b"\0".join(arguments))
+                     self.assertNotIn(b"metadata-cookie", b"\0".join(arguments))

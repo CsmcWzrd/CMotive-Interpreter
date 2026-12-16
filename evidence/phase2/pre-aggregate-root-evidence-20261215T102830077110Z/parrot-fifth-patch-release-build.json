@@ -1,0 +1,31 @@
+{
+  "steps": [
+    {
+      "command": [
+        "perl",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tools/apply_parrot_patches.pl",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/release/parrot-master"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "make",
+        "-j4"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test_parrot_integer_ops.py",
+        "--parrot",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/release/parrot-master/parrot"
+      ],
+      "exit": 0
+    }
+  ],
+  "seconds": 12.42,
+  "log_sha256": "767516f5390d9447e053bf1efb63e548117d1bbb70d85016b17bae2cf62c54dc",
+  "runtime_sha256": "12fc91ff6fa37d0284d68dea3690165fe5259fc776ef239c1cb1fef183ef9bc2"
+}

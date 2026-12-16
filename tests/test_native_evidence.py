@@ -372,6 +372,38 @@ class NativeEvidenceTests(unittest.TestCase):
         if text:
             self.assertIn(text, "\n".join(errors))
 
+    def backend_source_bundle(self, name, *, installed=False):
+        """Small synthetic source inventory, never extracted or executed."""
+        root = self.fixture.work / name
+        base = Path("share/cmotive/3rd_party" if installed else "3rd_party")
+        licenses = Path("share/cmotive/licenses/third_party" if installed else "3rd_party/licenses")
+        rows, providers = [], []
+        for provider, version in (("libxml2", "2.15.4"), ("pcre2", "10.49"), ("icu", "79.1")):
+            archive = provider + "-" + version + ".tar.xz"
+            data = ("SYNTHETIC archive metadata fixture for " + provider + "\n").encode()
+            self.fixture.write(root / base / "downloads" / archive, data)
+            pin = {"filename": archive, "sha256": hashlib.sha256(data).hexdigest()}
+            rows.append({"name": provider, "version": version, "source_build_required": True,
+                         "linkage": "shared", **pin})
+            notices = [provider + "-LICENSE.txt", provider + "/NOTICE.txt"]
+            for notice in notices:
+                value = "SYNTHETIC retained notice " + notice + "\n"
+                self.fixture.write(root / base / "licenses" / notice, value)
+                self.fixture.write(root / licenses / notice, value)
+            providers.append({"name": provider, "version": version, "archive": pin,
+                              "notice_files": ["licenses/" + value for value in notices]})
+        self.fixture.write_json(root / base / "lock.json", {"schema_version": 1, "libraries": rows})
+        self.fixture.write_json(root / base / "backend-profiles.json",
+                                {"format": 1, "target": "linux-x86_64", "providers": providers})
+        for filename in ("build.py", "build_native.py", "relocate.py", "runtime-feature-probe.c",
+                         "README.md", "backend_providers.py", "backend-feature-probe.c"):
+            # A source inspector must retain this as data, not import it.
+            value = "raise AssertionError('source inventory imported a subject recipe')\n" if filename.endswith(".py") else "synthetic retained source\n"
+            self.fixture.write(root / base / filename, value)
+        self.fixture.write_json(root / base / "source-verification/acquisition.json",
+                                {"status": "SYNTHETIC_NO_ACQUISITION"})
+        return root, base, licenses
+
     def test_complete_synthetic_schema_only_is_accepted_with_explicit_test_opt_in(self):
         self.assertEqual(self.errors(), [])
         f = self.fixture
@@ -640,7 +672,8 @@ class NativeEvidenceTests(unittest.TestCase):
     def test_private_source_snapshot_excludes_build_products_and_cache(self):
         root = self.fixture.root
         expected = ["3rd_party/lock.json", "3rd_party/build.py", "3rd_party/downloads/source.tar.xz",
-                    "3rd_party/licenses/library-LICENSE.txt", "3rd_party/test-downloads/peer.whl"]
+                    "3rd_party/licenses/library-LICENSE.txt", "3rd_party/test-downloads/peer.whl",
+                    "3rd_party/curl-local.patch", "3rd_party/source-verification/acquisition.json"]
         excluded = ["3rd_party/provenance/absolute-build-paths.json", "3rd_party/logs/build.log",
                     "3rd_party/install/lib/private.so", "tests/fixtures/__pycache__/peer.pyc"]
         for relative in expected + excluded:
@@ -792,7 +825,8 @@ class NativeEvidenceTests(unittest.TestCase):
                      "libnetsnmp.so.45", "libnetsnmpagent.so.45", "libnetsnmphelpers.so.45",
                      "libnetsnmpmibs.so.45", "libnetsnmptrapd.so.45", "libnghttp2.so.14",
                      "libnghttp3.so.9", "libngtcp2.so.16", "libngtcp2_crypto_ossl.so.0",
-                     "libz.so.1", "libsqlite3.so.0")
+                     "libz.so.1", "libsqlite3.so.0", "libxml2.so.16", "libpcre2-8.so.0",
+                     "libicuuc.so.79", "libicudata.so.79")
         for stems in native.PRIVATE_LIBRARY_STEMS.values():
             for stem in stems:
                 self.assertTrue(any(name.startswith(stem + ".") for name in providers), stem)
@@ -801,6 +835,126 @@ class NativeEvidenceTests(unittest.TestCase):
                 with self.subTest(name=name, diagnostic=diagnostic), \
                         self.assertRaisesRegex(ValueError, "fell back outside its installation: " + re.escape(name)):
                     self._audit_external_dependencies((name,), diagnostic=diagnostic)
+
+
+    def test_each_backend_native_suite_requires_one_complete_execution(self):
+        self.assertEqual(self.errors(), [])
+        for name in ("xml", "regex", "unicode"):
+            for defect in ("missing-suite", "duplicate-suite", "missing-command", "selected-method"):
+                with self.subTest(suite=name, defect=defect):
+                    changed = copy.deepcopy(self.fixture.report)
+                    suite = next(row for row in changed["suites"] if row["name"] == name)
+                    command = next(row for row in changed["commands"] if row["name"] == "suite-" + name)
+                    if defect == "missing-suite": changed["suites"].remove(suite)
+                    elif defect == "duplicate-suite": changed["suites"].append(copy.deepcopy(suite))
+                    elif defect == "missing-command": changed["commands"].remove(command)
+                    else: command["command"].append("Checks.test_one")
+                    self.rejected(changed)
+
+    def test_backend_native_suite_raw_failure_overrides_pass_record(self):
+        self.assertEqual(self.errors(), [])
+        for name in ("xml", "regex", "unicode"):
+            with self.subTest(suite=name):
+                changed = copy.deepcopy(self.fixture.report)
+                command = next(row for row in changed["commands"] if row["name"] == "suite-" + name)
+                path = self.fixture.root / command["stderr"]
+                saved = path.read_bytes()
+                try:
+                    path.write_text("Ran 1 test in 0.01s\n\nFAILED (errors=1)\n")
+                    command["stderr_sha256"] = native.sha(path)
+                    self.rejected(changed)
+                finally:
+                    path.write_bytes(saved)
+
+    def test_backend_source_bundles_bind_both_layouts_without_recipe_imports(self):
+        identities = []
+        for installed in (False, True):
+            with self.subTest(installed=installed):
+                root, base, _ = self.backend_source_bundle("source-layout-" + str(installed), installed=installed)
+                result = native.dependency_sources(root)
+                self.assertEqual(result["libraries"], ["icu", "libxml2", "pcre2"])
+                self.assertIn((base / "backend_providers.py").as_posix(), result["recipes"])
+                self.assertIn((base / "source-verification/acquisition.json").as_posix(), result["recipes"])
+                self.assertEqual(len(result["archives"]), 3)
+                self.assertEqual(len(result["notices"]), 6)
+                identities.append(native.dependency_identity(result))
+        self.assertEqual(identities[0], identities[1], "Make and CMake retain the same source/notice bytes under different prefixes")
+
+    def test_backend_source_inventory_rejects_partial_changed_or_missing_provenance(self):
+        defects = ("partial-providers", "duplicate-profile", "changed-archive", "profile-pin-mismatch",
+                   "missing-verification", "empty-notice", "changed-install-notice", "unsafe-notice")
+        for defect in defects:
+            with self.subTest(defect=defect):
+                root, base, licenses = self.backend_source_bundle("source-defect-" + defect, installed=True)
+                self.assertEqual(native.dependency_sources(root)["libraries"], ["icu", "libxml2", "pcre2"])
+                lock_path, profile_path = root / base / "lock.json", root / base / "backend-profiles.json"
+                lock, profile = json.loads(lock_path.read_text()), json.loads(profile_path.read_text())
+                if defect == "partial-providers":
+                    lock["libraries"].pop()
+                    self.fixture.write_json(lock_path, lock)
+                elif defect == "duplicate-profile":
+                    profile["providers"].append(copy.deepcopy(profile["providers"][0]))
+                    self.fixture.write_json(profile_path, profile)
+                elif defect == "changed-archive":
+                    self.fixture.write(root / base / "downloads" / lock["libraries"][0]["filename"], b"changed source archive")
+                elif defect == "profile-pin-mismatch":
+                    profile["providers"][0]["archive"]["sha256"] = "0" * 64
+                    self.fixture.write_json(profile_path, profile)
+                elif defect == "missing-verification":
+                    (root / base / "source-verification/acquisition.json").unlink()
+                elif defect == "empty-notice":
+                    self.fixture.write(root / base / "licenses/libxml2/NOTICE.txt", b"")
+                elif defect == "changed-install-notice":
+                    self.fixture.write(root / licenses / "libxml2/NOTICE.txt", b"another notice")
+                else:
+                    profile["providers"][0]["notice_files"] = ["/outside/NOTICE.txt"]
+                    self.fixture.write_json(profile_path, profile)
+                with self.assertRaises((ValueError, OSError)):
+                    native.dependency_sources(root)
+
+    def test_backend_runtime_inventory_requires_icu_data_and_each_provider(self):
+        root = self.fixture.work / "backend-runtime-inventory"
+        names = ("libxml2.so.16", "libpcre2-8.so.0", "libicuuc.so.79", "libicudata.so.79")
+        paths = [root / "lib" / name for name in names]
+        for path in paths:
+            self.fixture.write(path, dynamic_object_bytes(needed=(), soname=path.name))
+        sources = {"libraries": ["libxml2", "pcre2", "icu"]}
+        expected = {path.relative_to(root).as_posix(): native.sha(path) for path in paths}
+        self.assertEqual(native.private_runtime_inventory(root, sources), expected)
+        for path in paths:
+            saved = path.read_bytes()
+            try:
+                with self.subTest(missing=path.name):
+                    path.unlink()
+                    with self.assertRaisesRegex(ValueError, "no retained runtime DSO"):
+                        native.private_runtime_inventory(root, sources)
+                    path.write_bytes(dynamic_object_bytes(needed=(), soname="libunrelated.so.1"))
+                    with self.assertRaisesRegex(ValueError, "no retained runtime DSO"):
+                        native.private_runtime_inventory(root, sources)
+            finally:
+                path.write_bytes(saved)
+
+    def test_private_runtime_probe_output_binds_backend_versions_and_observed_data(self):
+        versions = {name: "1.0" for name in ("libssh", "net-snmp", "openssl", "zlib", "curl", "nghttp2", "nghttp3", "ngtcp2", "sqlite")}
+        versions.update(libxml2="2.15.4", pcre2="10.49", icu="79.1")
+        sources = {"libraries": sorted(versions), "versions": versions}
+        rows = [hashlib.sha256(b"abc").hexdigest(), "1.0/fixture", "1.0", "OpenSSL 1.0 fixture", "1.0",
+                "libcurl/1.0 OpenSSL/1.0 libssh/1.0 nghttp2/1.0 nghttp3/1.0 ngtcp2/1.0",
+                "1.0", "2.15.4", "10.49", "17.0.0", "79.1", "18.0", "123.4"]
+        self.assertTrue(native.verify_private_runtime_output("\n".join(rows) + "\n", sources))
+        # The data version is observed, not guessed from the release number.
+        for observed in ("0", "0.0", "9", "123.4.5.6"):
+            changed = list(rows); changed[12] = observed
+            self.assertTrue(native.verify_private_runtime_output("\n".join(changed) + "\n", sources))
+        for index,value in ((7,"2.15.3"), (8,"10.48"), (9,"16.0.0"), (10,"78.1"), (11,"17.0"),
+                            (12,""), (12,"unknown"), (12,"123.4.5.6.7")):
+            with self.subTest(row=index, value=value):
+                changed = list(rows); changed[index] = value
+                with self.assertRaises(ValueError):
+                    native.verify_private_runtime_output("\n".join(changed) + "\n", sources)
+        for changed in (rows[:-1], rows + [rows[-1]]):
+            with self.assertRaises(ValueError):
+                native.verify_private_runtime_output("\n".join(changed) + "\n", sources)
 
 
 if __name__ == "__main__":

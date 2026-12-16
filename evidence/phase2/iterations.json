@@ -1,0 +1,73 @@
+{
+  "version": "0.9.0-dev",
+  "status": "IN_PROGRESS",
+  "production_ready": false,
+  "iterations": [
+    {
+      "id": "P2-01",
+      "work": "Recover interpreter checkpoint and iteration43 standard library",
+      "status": "completed",
+      "evidence": [
+        "source-integration.json",
+        "stdlib-source-preservation.json"
+      ]
+    },
+    {
+      "id": "P2-02",
+      "work": "Integrate XML regex Unicode IMAP source/build/test candidates",
+      "status": "integrated_current_enabled_commands_and_examples_built",
+      "evidence": [
+        "source-integration.json",
+        "provider/candidate-integration.json"
+      ]
+    },
+    {
+      "id": "P2-03",
+      "work": "Compile pinned providers and execute actual provider fixtures",
+      "status": "selected_four_source_builds_and_configured_checks_passed_ready_29_provider_cases_passed"
+    },
+    {
+      "id": "P2-04",
+      "work": "Add file/console logging binary streams and runtime call stacks",
+      "status": "final_canonical_diagnostics_13_methods_and_native_151_checks_per_mode_passed"
+    },
+    {
+      "id": "P2-05",
+      "work": "Build threaded Apache backend with request-isolated processes",
+      "status": "final_canonical_apache_15_methods_41_requests_event_worker_concurrency_and_relocation_passed"
+    },
+    {
+      "id": "P2-06",
+      "work": "Preserve and diagnose interrupted sorting run on new runtime",
+      "status": "new_bounded_diagnostic_pass_original_cause_unresolved"
+    },
+    {
+      "id": "P2-07",
+      "work": "Execute integrated functional native installation and instrumentation gates",
+      "status": "two_full_attempts_interrupted_for_identified_defects_corrected_aggregate3_and_native5_required"
+    },
+    {
+      "id": "P2-08",
+      "work": "Package and validate saved distribution/checkpoint",
+      "status": "checkpoint1_and_runtime1_saved_and_validated_complete_current_checkpoint2_in_preparation"
+    },
+    {
+      "id": "P2-09",
+      "work": "Correct discovered API boundary, restored SDK tool, version-check and Apache observer defects",
+      "status": "reviewed_applied_rebuilt_affected_focused_suites_passed",
+      "evidence": [
+        "backend-corrections/APPLICATION.json",
+        "apache-observer-correction/APPLICATION.json"
+      ]
+    },
+    {
+      "id": "P2-10",
+      "work": "Preserve gateway diagnostic compatibility across Web/XML/compiler after null preflight correction",
+      "status": "single_literal_reviewed_applied_rebuilt_82_unchanged_methods_passed",
+      "evidence": [
+        "gateway-diagnostic-compatibility/APPLICATION.json",
+        "gateway-diagnostic-focused/result.json"
+      ]
+    }
+  ]
+}

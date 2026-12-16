@@ -1,0 +1,27 @@
+test_aliasing_and_header_free_interpreted_library (__main__.UnicodeServices.test_aliasing_and_header_free_interpreted_library) ... ok
+test_context_sensitive_greek_and_lithuanian (__main__.UnicodeServices.test_context_sensitive_greek_and_lithuanian) ... ok
+test_default_casefold_against_common_subset (__main__.UnicodeServices.test_default_casefold_against_common_subset) ... ok
+test_empty_input_and_zero_capacity (__main__.UnicodeServices.test_empty_input_and_zero_capacity) ... ok
+test_explicit_provider_accepted_generic_and_legacy_tags (__main__.UnicodeServices.test_explicit_provider_accepted_generic_and_legacy_tags) ... ok
+test_explicit_root_lower_upper (__main__.UnicodeServices.test_explicit_root_lower_upper) ... ok
+test_external_icu_data_environment_does_not_supply_a_fallback (__main__.UnicodeServices.test_external_icu_data_environment_does_not_supply_a_fallback) ... ok
+test_invalid_and_partially_consumed_locale_tags (__main__.UnicodeServices.test_invalid_and_partially_consumed_locale_tags) ... ok
+test_locale_input_255_256_boundary (__main__.UnicodeServices.test_locale_input_255_256_boundary) ... ok
+test_mode_flags_and_null_locale_reject (__main__.UnicodeServices.test_mode_flags_and_null_locale_reject) ... ok
+test_native_asan_ubsan (__main__.UnicodeServices.test_native_asan_ubsan) ... ok
+test_native_disabled (__main__.UnicodeServices.test_native_disabled) ... ok
+test_native_ordinary (__main__.UnicodeServices.test_native_ordinary) ... ok
+test_normalization_against_independent_legacy_subset (__main__.UnicodeServices.test_normalization_against_independent_legacy_subset) ... ok
+test_nul_and_supplementary_round_trip (__main__.UnicodeServices.test_nul_and_supplementary_round_trip) ... ok
+test_null_locale_preserves_host_error_in_header_and_library (__main__.UnicodeServices.test_null_locale_preserves_host_error_in_header_and_library) ... ok
+test_output_and_intermediate_limits (__main__.UnicodeServices.test_output_and_intermediate_limits) ... ok
+test_provider_versions_and_stateless_copy (__main__.UnicodeServices.test_provider_versions_and_stateless_copy) ... ok
+test_size_queries_and_short_outputs_are_transactional (__main__.UnicodeServices.test_size_queries_and_short_outputs_are_transactional) ... ok
+test_special_i_fold_is_explicit_and_locale_independent (__main__.UnicodeServices.test_special_i_fold_is_explicit_and_locale_independent) ... ok
+test_strict_utf8_rejects_invalid_bytes_after_nul (__main__.UnicodeServices.test_strict_utf8_rejects_invalid_bytes_after_nul) ... ok
+test_turkish_tags_strip_only_keywords (__main__.UnicodeServices.test_turkish_tags_strip_only_keywords) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 86.439s
+
+OK

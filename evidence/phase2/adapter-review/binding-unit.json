@@ -1,0 +1,25 @@
+{
+  "schema": "cmotive-adapter-binding-unit-check-v1",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "tests/test_adapter_bindings.py"
+  ],
+  "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2",
+  "timeout_seconds": 60,
+  "exit_code": 0,
+  "elapsed_seconds": 0.307115,
+  "source_sha256": {
+    "tests/test_adapter_bindings.py": "3c259420336637c09c536893133ab5c8914c1039d12e32185801ab6dfc275926",
+    "tests/test_regex.py": "32a2a35f8e2cbf7b54f98be1daff4330e7b2a810594a5ce7b5a0780719cfe988",
+    "tests/test_unicode.py": "1cc137495529f292a6da1d4e25cbb0f743a467cb7e6563b1eff5dc9100e397a2",
+    "tests/native_tools.py": "9034085ef87f859b599e61e0d52fcce5936a1bbea4e7531db4dedd2a23e9cda3",
+    "tools/native_evidence.py": "93eefe8cf4050e0d8ad1f5b36e99207463210d28d7dffd823162898b5059a366",
+    "tests/test_native_evidence.py": "af9880683ecfcaaf4ec41cae7b4bcf959cc76f8c6ac32778d344175ebb498cdd"
+  },
+  "source_identity_unchanged": true,
+  "stdout_file": "binding-unit.stdout",
+  "stderr_file": "binding-unit.stderr",
+  "scope": "Synthetic manifest and intercepted subprocess policy tests only; no compiler, VM, native adapter or provider execution.",
+  "qualification_credit": false
+}

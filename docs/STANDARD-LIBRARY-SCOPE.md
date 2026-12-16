@@ -1,6 +1,6 @@
 # Standard-library migration scope
 
-The 0.8.0-dev interpreter distributes three real bytecode libraries under module
+The 0.9.0-dev interpreter distributes three real bytecode libraries under module
 ABI 7:
 
 | Archive | Migrated CMotive source and executed role |

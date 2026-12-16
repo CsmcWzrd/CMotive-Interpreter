@@ -1,0 +1,19 @@
+{
+  "auth": null,
+  "caller_ir": false,
+  "certificate": "server",
+  "coalesce": false,
+  "completion": "NO",
+  "completion_text": "capabilities complete",
+  "expected_phase": "refresh",
+  "implicit_tls": false,
+  "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+  "ir": false,
+  "name": "refresh-no-after-report",
+  "policy": "default",
+  "reports": [
+    "IMAP4rev1 AUTH=PLAIN"
+  ],
+  "result": 8,
+  "starttls_status": "OK"
+}

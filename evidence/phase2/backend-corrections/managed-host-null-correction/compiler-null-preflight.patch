@@ -1,0 +1,16 @@
+--- a/src/compiler.c
++++ b/src/compiler.c
+@@ -2819,10 +2819,11 @@
+             else valid=valid&&t.bits==8&&!t.num;
+             if(!valid)fail(e->c,et(e,0),"host intrinsic '%s' argument %d has incompatible managed pointer type",h->name,i+1);
+             if((code=='B'||code=='I'||code=='N')&&(t.quals&1u))fail(e->c,et(e,0),"host intrinsic '%s' cannot write through Const pointer",h->name);
+-            if(eq(h->name,"cmotive_sys_string_free")) {
++            /* The gateway owns null-argument policy (including free(NULL)).
++             * Keep offset/lifetime checks for every non-null managed pointer. */
++            {
+                 int valid=label(e);out(e,"    if_null %s, L%d\n    '%s'(%s,0)\nL%d:\n",args[i].r,valid,helper(e,"offset"),args[i].r,valid);
+             }
+-            else out(e,"    '%s'(%s, 0)\n",helper(e,"offset"),args[i].r);
+         }
+         out(e,"    %s[%d] = %s\n",array,i,boxed(e,args[i]));
+         out(e,"    %s[%d] = %s\n",types,i,quote(e->c,

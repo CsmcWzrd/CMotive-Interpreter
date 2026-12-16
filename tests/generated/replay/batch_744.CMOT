@@ -1,0 +1,468 @@
+#####CMotive
+I32 Case744 () {
+obj : BitManip;
+actual : U64 = obj.RotateRight((U64)(13551509443201458289),(U32)(1));
+If (actual != (U64)(15999126758455504952)) { Println("case 744: BitManip.RotateRight result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case745 () {
+obj : BitManip;
+actual : U64 = obj.RotateRight((U64)(1351647333117885926),(U32)(127));
+If (actual != (U64)(2703294666235771852)) { Println("case 745: BitManip.RotateRight result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case746 () {
+obj : BitManip;
+actual : U64 = obj.RotateRight((U64)(2290628553098105113),(U32)(1));
+If (actual != (U64)(10368686313403828364)) { Println("case 746: BitManip.RotateRight result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case747 () {
+obj : BitManip;
+actual : U64 = obj.RotateRight((U64)(16831604136020634330),(U32)(1));
+If (actual != (U64)(8415802068010317165)) { Println("case 747: BitManip.RotateRight result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case748 () {
+obj : BitManip;
+actual : U64 = obj.RotateRight((U64)(8314725544464570297),(U32)(127));
+If (actual != (U64)(16629451088929140594)) { Println("case 748: BitManip.RotateRight result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case749 () {
+obj : BitManip;
+actual : U64 = obj.RotateRight((U64)(14455342282672438277),(U32)(64));
+If (actual != (U64)(14455342282672438277)) { Println("case 749: BitManip.RotateRight result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case750 () {
+obj : BitManip;
+actual : U64 = obj.RotateRight((U64)(5557578519003882240),(U32)(4294967295));
+If (actual != (U64)(11115157038007764480)) { Println("case 750: BitManip.RotateRight result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case751 () {
+obj : BitManip;
+actual : U64 = obj.RotateRight((U64)(17099345933393020894),(U32)(4294967295));
+If (actual != (U64)(15751947793076490173)) { Println("case 751: BitManip.RotateRight result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case752 () {
+obj : ByteStrings;
+b0 : Uchar[59] = {118,244,154,65,197,171,78,87,159,163,149,35,222,57,244,200,246,172,78,87,40,130,103,150,87,165,236,51,12,155,50,248,144,170,240,208,34,114,65,239,119,39,172,73,130,178,119,113,59,34,143,174,107,150,25,248,198,48,164};
+b3 : I64[1] = {-1};
+b4 : I64[1] = {0};
+b5 : I64[1] = {59};
+actual : I32 = obj.SplitNext(b0,(I64)(59),(Uchar)(32),b3,b4,b5);
+If (actual != (I32)(1)) { Println("case 752: ByteStrings.SplitNext result"); Println(actual); Return 1; }
+e0 : Uchar[59] = {118,244,154,65,197,171,78,87,159,163,149,35,222,57,244,200,246,172,78,87,40,130,103,150,87,165,236,51,12,155,50,248,144,170,240,208,34,114,65,239,119,39,172,73,130,178,119,113,59,34,143,174,107,150,25,248,198,48,164};
+k0 : I64 = 0; While (k0 < 59) {
+If (b0[k0] != e0[k0]) { Println("case 752: ByteStrings.SplitNext buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-1};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 752: ByteStrings.SplitNext buffer 3"); Println(k3); Return 1; }
+k3++; }
+e4 : I64[1] = {0};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 752: ByteStrings.SplitNext buffer 4"); Println(k4); Return 1; }
+k4++; }
+e5 : I64[1] = {59};
+k5 : I64 = 0; While (k5 < 1) {
+If (b5[k5] != e5[k5]) { Println("case 752: ByteStrings.SplitNext buffer 5"); Println(k5); Return 1; }
+k5++; }
+Return 0; }
+I32 Case753 () {
+obj : ByteStrings;
+b0 : Uchar[69] = {222,213,1,176,96,125,22,228,77,118,228,211,57,143,238,182,37,78,239,224,141,212,166,13,148,251,206,199,96,251,117,228,108,106,103,91,116,59,200,4,144,237,110,250,9,179,37,222,177,63,84,50,193,199,17,174,194,10,97,175,99,207,23,155,165,3,141,86,208};
+b3 : I64[1] = {0};
+b4 : I64[1] = {0};
+b5 : I64[1] = {69};
+actual : I32 = obj.SplitNext(b0,(I64)(69),(Uchar)(255),b3,b4,b5);
+If (actual != (I32)(0)) { Println("case 753: ByteStrings.SplitNext result"); Println(actual); Return 1; }
+e0 : Uchar[69] = {222,213,1,176,96,125,22,228,77,118,228,211,57,143,238,182,37,78,239,224,141,212,166,13,148,251,206,199,96,251,117,228,108,106,103,91,116,59,200,4,144,237,110,250,9,179,37,222,177,63,84,50,193,199,17,174,194,10,97,175,99,207,23,155,165,3,141,86,208};
+k0 : I64 = 0; While (k0 < 69) {
+If (b0[k0] != e0[k0]) { Println("case 753: ByteStrings.SplitNext buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-1};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 753: ByteStrings.SplitNext buffer 3"); Println(k3); Return 1; }
+k3++; }
+e4 : I64[1] = {0};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 753: ByteStrings.SplitNext buffer 4"); Println(k4); Return 1; }
+k4++; }
+e5 : I64[1] = {69};
+k5 : I64 = 0; While (k5 < 1) {
+If (b5[k5] != e5[k5]) { Println("case 753: ByteStrings.SplitNext buffer 5"); Println(k5); Return 1; }
+k5++; }
+Return 0; }
+I32 Case754 () {
+obj : ByteStrings;
+b0 : Uchar[70] = {20,211,93,174,198,9,172,199,211,187,218,27,5,8,62,140,232,245,0,35,149,74,19,251,50,62,204,231,232,91,52,247,183,101,21,218,108,204,86,169,230,83,20,115,172,27,146,195,128,0,224,103,72,109,37,19,231,232,67,240,127,247,9,71,187,153,9,142,5,134};
+b3 : I64[1] = {0};
+b4 : I64[1] = {50};
+b5 : I64[1] = {20};
+actual : I32 = obj.SplitNext(b0,(I64)(70),(Uchar)(32),b3,b4,b5);
+If (actual != (I32)(0)) { Println("case 754: ByteStrings.SplitNext result"); Println(actual); Return 1; }
+e0 : Uchar[70] = {20,211,93,174,198,9,172,199,211,187,218,27,5,8,62,140,232,245,0,35,149,74,19,251,50,62,204,231,232,91,52,247,183,101,21,218,108,204,86,169,230,83,20,115,172,27,146,195,128,0,224,103,72,109,37,19,231,232,67,240,127,247,9,71,187,153,9,142,5,134};
+k0 : I64 = 0; While (k0 < 70) {
+If (b0[k0] != e0[k0]) { Println("case 754: ByteStrings.SplitNext buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-1};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 754: ByteStrings.SplitNext buffer 3"); Println(k3); Return 1; }
+k3++; }
+e4 : I64[1] = {0};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 754: ByteStrings.SplitNext buffer 4"); Println(k4); Return 1; }
+k4++; }
+e5 : I64[1] = {70};
+k5 : I64 = 0; While (k5 < 1) {
+If (b5[k5] != e5[k5]) { Println("case 754: ByteStrings.SplitNext buffer 5"); Println(k5); Return 1; }
+k5++; }
+Return 0; }
+I32 Case755 () {
+obj : ByteStrings;
+b0 : Uchar[67] = {6,132,47,103,140,193,248,110,142,223,230,241,123,140,114,7,165,54,205,45,5,66,239,235,177,24,207,240,160,41,119,65,209,192,52,29,143,44,188,157,79,12,60,172,236,109,66,118,46,201,226,137,228,82,51,120,171,89,137,154,178,200,138,189,212,64,59};
+b3 : I64[1] = {-1};
+b4 : I64[1] = {0};
+b5 : I64[1] = {67};
+actual : I32 = obj.SplitNext(b0,(I64)(67),(Uchar)(0),b3,b4,b5);
+If (actual != (I32)(1)) { Println("case 755: ByteStrings.SplitNext result"); Println(actual); Return 1; }
+e0 : Uchar[67] = {6,132,47,103,140,193,248,110,142,223,230,241,123,140,114,7,165,54,205,45,5,66,239,235,177,24,207,240,160,41,119,65,209,192,52,29,143,44,188,157,79,12,60,172,236,109,66,118,46,201,226,137,228,82,51,120,171,89,137,154,178,200,138,189,212,64,59};
+k0 : I64 = 0; While (k0 < 67) {
+If (b0[k0] != e0[k0]) { Println("case 755: ByteStrings.SplitNext buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-1};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 755: ByteStrings.SplitNext buffer 3"); Println(k3); Return 1; }
+k3++; }
+e4 : I64[1] = {0};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 755: ByteStrings.SplitNext buffer 4"); Println(k4); Return 1; }
+k4++; }
+e5 : I64[1] = {67};
+k5 : I64 = 0; While (k5 < 1) {
+If (b5[k5] != e5[k5]) { Println("case 755: ByteStrings.SplitNext buffer 5"); Println(k5); Return 1; }
+k5++; }
+Return 0; }
+I32 Case756 () {
+obj : ByteStrings;
+b0 : Uchar[53] = {100,37,54,12,42,221,123,23,5,23,107,118,70,158,25,1,211,21,246,0,213,186,200,64,239,162,253,143,42,106,90,85,160,254,179,242,45,143,15,100,199,113,47,6,161,9,107,50,217,0,142,228,222};
+b3 : I64[1] = {0};
+b4 : I64[1] = {0};
+b5 : I64[1] = {53};
+actual : I32 = obj.SplitNext(b0,(I64)(53),(Uchar)(255),b3,b4,b5);
+If (actual != (I32)(0)) { Println("case 756: ByteStrings.SplitNext result"); Println(actual); Return 1; }
+e0 : Uchar[53] = {100,37,54,12,42,221,123,23,5,23,107,118,70,158,25,1,211,21,246,0,213,186,200,64,239,162,253,143,42,106,90,85,160,254,179,242,45,143,15,100,199,113,47,6,161,9,107,50,217,0,142,228,222};
+k0 : I64 = 0; While (k0 < 53) {
+If (b0[k0] != e0[k0]) { Println("case 756: ByteStrings.SplitNext buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-1};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 756: ByteStrings.SplitNext buffer 3"); Println(k3); Return 1; }
+k3++; }
+e4 : I64[1] = {0};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 756: ByteStrings.SplitNext buffer 4"); Println(k4); Return 1; }
+k4++; }
+e5 : I64[1] = {53};
+k5 : I64 = 0; While (k5 < 1) {
+If (b5[k5] != e5[k5]) { Println("case 756: ByteStrings.SplitNext buffer 5"); Println(k5); Return 1; }
+k5++; }
+Return 0; }
+I32 Case757 () {
+obj : ByteStrings;
+b0 : Uchar[56] = {197,208,8,168,207,43,147,248,159,67,143,14,169,111,199,43,147,77,22,195,240,45,45,203,100,98,223,238,61,185,226,173,18,21,142,141,169,1,147,97,72,78,12,101,96,60,112,128,83,240,129,252,253,34,83,119};
+b3 : I64[1] = {0};
+b4 : I64[1] = {0};
+b5 : I64[1] = {56};
+actual : I32 = obj.SplitNext(b0,(I64)(56),(Uchar)(32),b3,b4,b5);
+If (actual != (I32)(0)) { Println("case 757: ByteStrings.SplitNext result"); Println(actual); Return 1; }
+e0 : Uchar[56] = {197,208,8,168,207,43,147,248,159,67,143,14,169,111,199,43,147,77,22,195,240,45,45,203,100,98,223,238,61,185,226,173,18,21,142,141,169,1,147,97,72,78,12,101,96,60,112,128,83,240,129,252,253,34,83,119};
+k0 : I64 = 0; While (k0 < 56) {
+If (b0[k0] != e0[k0]) { Println("case 757: ByteStrings.SplitNext buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-1};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 757: ByteStrings.SplitNext buffer 3"); Println(k3); Return 1; }
+k3++; }
+e4 : I64[1] = {0};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 757: ByteStrings.SplitNext buffer 4"); Println(k4); Return 1; }
+k4++; }
+e5 : I64[1] = {56};
+k5 : I64 = 0; While (k5 < 1) {
+If (b5[k5] != e5[k5]) { Println("case 757: ByteStrings.SplitNext buffer 5"); Println(k5); Return 1; }
+k5++; }
+Return 0; }
+I32 Case758 () {
+obj : ByteStrings;
+b0 : Uchar[53] = {100,37,54,12,42,221,123,23,5,23,107,118,70,158,25,1,211,21,246,0,213,186,200,64,239,162,253,143,42,106,90,85,160,254,179,242,45,143,15,100,199,113,47,6,161,9,107,50,217,0,142,228,222};
+b3 : I64[1] = {20};
+b4 : I64[1] = {0};
+b5 : I64[1] = {19};
+actual : I32 = obj.SplitNext(b0,(I64)(53),(Uchar)(0),b3,b4,b5);
+If (actual != (I32)(0)) { Println("case 758: ByteStrings.SplitNext result"); Println(actual); Return 1; }
+e0 : Uchar[53] = {100,37,54,12,42,221,123,23,5,23,107,118,70,158,25,1,211,21,246,0,213,186,200,64,239,162,253,143,42,106,90,85,160,254,179,242,45,143,15,100,199,113,47,6,161,9,107,50,217,0,142,228,222};
+k0 : I64 = 0; While (k0 < 53) {
+If (b0[k0] != e0[k0]) { Println("case 758: ByteStrings.SplitNext buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {50};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 758: ByteStrings.SplitNext buffer 3"); Println(k3); Return 1; }
+k3++; }
+e4 : I64[1] = {20};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 758: ByteStrings.SplitNext buffer 4"); Println(k4); Return 1; }
+k4++; }
+e5 : I64[1] = {29};
+k5 : I64 = 0; While (k5 < 1) {
+If (b5[k5] != e5[k5]) { Println("case 758: ByteStrings.SplitNext buffer 5"); Println(k5); Return 1; }
+k5++; }
+Return 0; }
+I32 Case759 () {
+obj : ByteStrings;
+b0 : Uchar[3] = {55,218,142};
+b3 : I64[1] = {0};
+b4 : I64[1] = {0};
+b5 : I64[1] = {3};
+actual : I32 = obj.SplitNext(b0,(I64)(3),(Uchar)(255),b3,b4,b5);
+If (actual != (I32)(0)) { Println("case 759: ByteStrings.SplitNext result"); Println(actual); Return 1; }
+e0 : Uchar[3] = {55,218,142};
+k0 : I64 = 0; While (k0 < 3) {
+If (b0[k0] != e0[k0]) { Println("case 759: ByteStrings.SplitNext buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-1};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 759: ByteStrings.SplitNext buffer 3"); Println(k3); Return 1; }
+k3++; }
+e4 : I64[1] = {0};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 759: ByteStrings.SplitNext buffer 4"); Println(k4); Return 1; }
+k4++; }
+e5 : I64[1] = {3};
+k5 : I64 = 0; While (k5 < 1) {
+If (b5[k5] != e5[k5]) { Println("case 759: ByteStrings.SplitNext buffer 5"); Println(k5); Return 1; }
+k5++; }
+Return 0; }
+I32 Case760 () {
+obj : ByteStrings;
+b0 : Uchar[48] = {96,187,249,68,63,213,161,5,163,254,131,206,184,183,182,46,66,49,205,180,134,36,205,101,228,98,56,27,87,28,79,18,26,142,198,252,248,180,231,169,236,30,22,247,74,58,101,241};
+b3 : I64[1] = {-1};
+b4 : I64[1] = {0};
+b5 : I64[1] = {48};
+actual : I32 = obj.SplitNext(b0,(I64)(48),(Uchar)(32),b3,b4,b5);
+If (actual != (I32)(1)) { Println("case 760: ByteStrings.SplitNext result"); Println(actual); Return 1; }
+e0 : Uchar[48] = {96,187,249,68,63,213,161,5,163,254,131,206,184,183,182,46,66,49,205,180,134,36,205,101,228,98,56,27,87,28,79,18,26,142,198,252,248,180,231,169,236,30,22,247,74,58,101,241};
+k0 : I64 = 0; While (k0 < 48) {
+If (b0[k0] != e0[k0]) { Println("case 760: ByteStrings.SplitNext buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-1};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 760: ByteStrings.SplitNext buffer 3"); Println(k3); Return 1; }
+k3++; }
+e4 : I64[1] = {0};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 760: ByteStrings.SplitNext buffer 4"); Println(k4); Return 1; }
+k4++; }
+e5 : I64[1] = {48};
+k5 : I64 = 0; While (k5 < 1) {
+If (b5[k5] != e5[k5]) { Println("case 760: ByteStrings.SplitNext buffer 5"); Println(k5); Return 1; }
+k5++; }
+Return 0; }
+I32 Case761 () {
+obj : ByteStrings;
+b0 : Uchar[44] = {59,13,250,54,244,83,193,113,28,213,229,233,17,217,19,110,207,246,111,222,1,0,133,113,176,131,217,94,198,0,25,173,142,224,148,222,240,17,111,237,148,33,157,254};
+b3 : I64[1] = {0};
+b4 : I64[1] = {0};
+b5 : I64[1] = {44};
+actual : I32 = obj.SplitNext(b0,(I64)(44),(Uchar)(255),b3,b4,b5);
+If (actual != (I32)(0)) { Println("case 761: ByteStrings.SplitNext result"); Println(actual); Return 1; }
+e0 : Uchar[44] = {59,13,250,54,244,83,193,113,28,213,229,233,17,217,19,110,207,246,111,222,1,0,133,113,176,131,217,94,198,0,25,173,142,224,148,222,240,17,111,237,148,33,157,254};
+k0 : I64 = 0; While (k0 < 44) {
+If (b0[k0] != e0[k0]) { Println("case 761: ByteStrings.SplitNext buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-1};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 761: ByteStrings.SplitNext buffer 3"); Println(k3); Return 1; }
+k3++; }
+e4 : I64[1] = {0};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 761: ByteStrings.SplitNext buffer 4"); Println(k4); Return 1; }
+k4++; }
+e5 : I64[1] = {44};
+k5 : I64 = 0; While (k5 < 1) {
+If (b5[k5] != e5[k5]) { Println("case 761: ByteStrings.SplitNext buffer 5"); Println(k5); Return 1; }
+k5++; }
+Return 0; }
+I32 Case762 () {
+obj : ByteStrings;
+b0 : Uchar[9] = {57,81,193,167,169,6,98,198,107};
+b3 : I64[1] = {-1};
+b4 : I64[1] = {0};
+b5 : I64[1] = {9};
+actual : I32 = obj.SplitNext(b0,(I64)(9),(Uchar)(255),b3,b4,b5);
+If (actual != (I32)(1)) { Println("case 762: ByteStrings.SplitNext result"); Println(actual); Return 1; }
+e0 : Uchar[9] = {57,81,193,167,169,6,98,198,107};
+k0 : I64 = 0; While (k0 < 9) {
+If (b0[k0] != e0[k0]) { Println("case 762: ByteStrings.SplitNext buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-1};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 762: ByteStrings.SplitNext buffer 3"); Println(k3); Return 1; }
+k3++; }
+e4 : I64[1] = {0};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 762: ByteStrings.SplitNext buffer 4"); Println(k4); Return 1; }
+k4++; }
+e5 : I64[1] = {9};
+k5 : I64 = 0; While (k5 < 1) {
+If (b5[k5] != e5[k5]) { Println("case 762: ByteStrings.SplitNext buffer 5"); Println(k5); Return 1; }
+k5++; }
+Return 0; }
+I32 Case763 () {
+obj : ByteStrings;
+b0 : Uchar[67] = {6,132,47,103,140,193,248,110,142,223,230,241,123,140,114,7,165,54,205,45,5,66,239,235,177,24,207,240,160,41,119,65,209,192,52,29,143,44,188,157,79,12,60,172,236,109,66,118,46,201,226,137,228,82,51,120,171,89,137,154,178,200,138,189,212,64,59};
+b3 : I64[1] = {0};
+b4 : I64[1] = {0};
+b5 : I64[1] = {67};
+actual : I32 = obj.SplitNext(b0,(I64)(67),(Uchar)(255),b3,b4,b5);
+If (actual != (I32)(0)) { Println("case 763: ByteStrings.SplitNext result"); Println(actual); Return 1; }
+e0 : Uchar[67] = {6,132,47,103,140,193,248,110,142,223,230,241,123,140,114,7,165,54,205,45,5,66,239,235,177,24,207,240,160,41,119,65,209,192,52,29,143,44,188,157,79,12,60,172,236,109,66,118,46,201,226,137,228,82,51,120,171,89,137,154,178,200,138,189,212,64,59};
+k0 : I64 = 0; While (k0 < 67) {
+If (b0[k0] != e0[k0]) { Println("case 763: ByteStrings.SplitNext buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-1};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 763: ByteStrings.SplitNext buffer 3"); Println(k3); Return 1; }
+k3++; }
+e4 : I64[1] = {0};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 763: ByteStrings.SplitNext buffer 4"); Println(k4); Return 1; }
+k4++; }
+e5 : I64[1] = {67};
+k5 : I64 = 0; While (k5 < 1) {
+If (b5[k5] != e5[k5]) { Println("case 763: ByteStrings.SplitNext buffer 5"); Println(k5); Return 1; }
+k5++; }
+Return 0; }
+I32 Case764 () {
+obj : ByteStrings;
+b0 : Uchar[13] = {177,64,106,254,13,227,2,218,81,20,82,46,240};
+b3 : I64[1] = {0};
+b4 : I64[1] = {0};
+b5 : I64[1] = {13};
+actual : I32 = obj.SplitNext(b0,(I64)(13),(Uchar)(255),b3,b4,b5);
+If (actual != (I32)(0)) { Println("case 764: ByteStrings.SplitNext result"); Println(actual); Return 1; }
+e0 : Uchar[13] = {177,64,106,254,13,227,2,218,81,20,82,46,240};
+k0 : I64 = 0; While (k0 < 13) {
+If (b0[k0] != e0[k0]) { Println("case 764: ByteStrings.SplitNext buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-1};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 764: ByteStrings.SplitNext buffer 3"); Println(k3); Return 1; }
+k3++; }
+e4 : I64[1] = {0};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 764: ByteStrings.SplitNext buffer 4"); Println(k4); Return 1; }
+k4++; }
+e5 : I64[1] = {13};
+k5 : I64 = 0; While (k5 < 1) {
+If (b5[k5] != e5[k5]) { Println("case 764: ByteStrings.SplitNext buffer 5"); Println(k5); Return 1; }
+k5++; }
+Return 0; }
+I32 Case765 () {
+obj : ByteStrings;
+b0 : Uchar[55] = {205,207,219,178,154,29,151,155,158,36,29,121,162,180,97,233,60,214,178,219,188,44,126,112,18,81,254,211,10,137,150,93,191,121,56,139,192,120,205,94,8,165,233,181,201,255,237,39,185,5,130,106,254,186,182};
+b3 : I64[1] = {0};
+b4 : I64[1] = {0};
+b5 : I64[1] = {55};
+actual : I32 = obj.SplitNext(b0,(I64)(55),(Uchar)(0),b3,b4,b5);
+If (actual != (I32)(0)) { Println("case 765: ByteStrings.SplitNext result"); Println(actual); Return 1; }
+e0 : Uchar[55] = {205,207,219,178,154,29,151,155,158,36,29,121,162,180,97,233,60,214,178,219,188,44,126,112,18,81,254,211,10,137,150,93,191,121,56,139,192,120,205,94,8,165,233,181,201,255,237,39,185,5,130,106,254,186,182};
+k0 : I64 = 0; While (k0 < 55) {
+If (b0[k0] != e0[k0]) { Println("case 765: ByteStrings.SplitNext buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-1};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 765: ByteStrings.SplitNext buffer 3"); Println(k3); Return 1; }
+k3++; }
+e4 : I64[1] = {0};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 765: ByteStrings.SplitNext buffer 4"); Println(k4); Return 1; }
+k4++; }
+e5 : I64[1] = {55};
+k5 : I64 = 0; While (k5 < 1) {
+If (b5[k5] != e5[k5]) { Println("case 765: ByteStrings.SplitNext buffer 5"); Println(k5); Return 1; }
+k5++; }
+Return 0; }
+I32 Case766 () {
+obj : ByteStrings;
+b0 : Uchar[13] = {89,151,100,28,135,208,49,23,11,230,226,189,157};
+b3 : I64[1] = {-1};
+b4 : I64[1] = {0};
+b5 : I64[1] = {13};
+actual : I32 = obj.SplitNext(b0,(I64)(13),(Uchar)(0),b3,b4,b5);
+If (actual != (I32)(1)) { Println("case 766: ByteStrings.SplitNext result"); Println(actual); Return 1; }
+e0 : Uchar[13] = {89,151,100,28,135,208,49,23,11,230,226,189,157};
+k0 : I64 = 0; While (k0 < 13) {
+If (b0[k0] != e0[k0]) { Println("case 766: ByteStrings.SplitNext buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-1};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 766: ByteStrings.SplitNext buffer 3"); Println(k3); Return 1; }
+k3++; }
+e4 : I64[1] = {0};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 766: ByteStrings.SplitNext buffer 4"); Println(k4); Return 1; }
+k4++; }
+e5 : I64[1] = {13};
+k5 : I64 = 0; While (k5 < 1) {
+If (b5[k5] != e5[k5]) { Println("case 766: ByteStrings.SplitNext buffer 5"); Println(k5); Return 1; }
+k5++; }
+Return 0; }
+I32 Case767 () {
+obj : ByteStrings;
+b0 : Uchar[67] = {9,172,107,205,219,27,64,123,135,186,18,181,171,154,27,50,154,102,170,254,43,116,38,60,148,31,201,122,32,134,213,199,5,180,3,121,155,37,227,43,203,106,87,26,8,133,4,84,31,240,182,89,14,209,199,36,59,236,183,176,174,137,111,249,156,94,117};
+b3 : I64[1] = {0};
+b4 : I64[1] = {1};
+b5 : I64[1] = {66};
+actual : I32 = obj.SplitNext(b0,(I64)(67),(Uchar)(0),b3,b4,b5);
+If (actual != (I32)(0)) { Println("case 767: ByteStrings.SplitNext result"); Println(actual); Return 1; }
+e0 : Uchar[67] = {9,172,107,205,219,27,64,123,135,186,18,181,171,154,27,50,154,102,170,254,43,116,38,60,148,31,201,122,32,134,213,199,5,180,3,121,155,37,227,43,203,106,87,26,8,133,4,84,31,240,182,89,14,209,199,36,59,236,183,176,174,137,111,249,156,94,117};
+k0 : I64 = 0; While (k0 < 67) {
+If (b0[k0] != e0[k0]) { Println("case 767: ByteStrings.SplitNext buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-1};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 767: ByteStrings.SplitNext buffer 3"); Println(k3); Return 1; }
+k3++; }
+e4 : I64[1] = {0};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 767: ByteStrings.SplitNext buffer 4"); Println(k4); Return 1; }
+k4++; }
+e5 : I64[1] = {67};
+k5 : I64 = 0; While (k5 < 1) {
+If (b5[k5] != e5[k5]) { Println("case 767: ByteStrings.SplitNext buffer 5"); Println(k5); Return 1; }
+k5++; }
+Return 0; }
+I32 main () {
+If (Case744() != 0) { Return 1; }
+If (Case745() != 0) { Return 1; }
+If (Case746() != 0) { Return 1; }
+If (Case747() != 0) { Return 1; }
+If (Case748() != 0) { Return 1; }
+If (Case749() != 0) { Return 1; }
+If (Case750() != 0) { Return 1; }
+If (Case751() != 0) { Return 1; }
+If (Case752() != 0) { Return 1; }
+If (Case753() != 0) { Return 1; }
+If (Case754() != 0) { Return 1; }
+If (Case755() != 0) { Return 1; }
+If (Case756() != 0) { Return 1; }
+If (Case757() != 0) { Return 1; }
+If (Case758() != 0) { Return 1; }
+If (Case759() != 0) { Return 1; }
+If (Case760() != 0) { Return 1; }
+If (Case761() != 0) { Return 1; }
+If (Case762() != 0) { Return 1; }
+If (Case763() != 0) { Return 1; }
+If (Case764() != 0) { Return 1; }
+If (Case765() != 0) { Return 1; }
+If (Case766() != 0) { Return 1; }
+If (Case767() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

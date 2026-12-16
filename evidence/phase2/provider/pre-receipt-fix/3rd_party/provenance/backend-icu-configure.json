@@ -1,0 +1,37 @@
+{
+  "label": "backend-icu-configure",
+  "command": [
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/sources/backend-icu-658z5sr_/icu/source/configure",
+    "--prefix=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-icu-kreysjca/install",
+    "--libdir=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-icu-kreysjca/install/lib",
+    "--enable-shared",
+    "--disable-static",
+    "--with-data-packaging=library",
+    "--enable-tools",
+    "--enable-tests",
+    "--disable-samples",
+    "--disable-extras",
+    "--disable-icuio",
+    "--disable-layoutex",
+    "--disable-plugins",
+    "--disable-dyload",
+    "--enable-renaming",
+    "--disable-icu-config"
+  ],
+  "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-icu-kreysjca/build",
+  "environment_overrides": {
+    "PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "PKG_CONFIG_PATH": "",
+    "CFLAGS": "-O2 -g",
+    "CXXFLAGS": "-O2 -g -std=c++17",
+    "PYTHON": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "PYTHON3": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "TZ": "UTC",
+    "PKG_CONFIG_LIBDIR": ""
+  },
+  "exit_status": 0,
+  "elapsed_seconds": 4.38,
+  "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/backend-icu-configure.log"
+}

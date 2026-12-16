@@ -38,7 +38,7 @@ Version: 8.24.0
 Source: https://curl.se/download/curl-8.24.0.tar.gz
 Requires.private: zlib,openssl,libssh,libnghttp2,libngtcp2,libngtcp2_crypto_ossl,libnghttp3
 Libs: -L${libdir} -lcurl
-Libs.private: -L${prefix}/lib -lnghttp3 -lngtcp2_crypto_ossl -lngtcp2 -lnghttp2 -lssh -lssl -lcrypto -lssl -lcrypto -lz
+Libs.private: -L${prefix}/lib/pkgconfig/../../lib -L${prefix}/lib -L${prefix}/lib/pkgconfig/../../lib -lnghttp3 -lngtcp2_crypto_ossl -lngtcp2 -lnghttp2 -lssh -lssl -lcrypto -lssl -lcrypto -lz
 Cflags: -I${includedir}
 Cflags.private: -DCURL_STATICLIB
 Link.ABI: c

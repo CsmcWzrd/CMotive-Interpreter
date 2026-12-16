@@ -1,0 +1,14 @@
+test_repeated_compilation_is_reproducible_across_allocator_patterns (__main__.DriverHardening.test_repeated_compilation_is_reproducible_across_allocator_patterns) ... FAIL
+
+======================================================================
+FAIL: test_repeated_compilation_is_reproducible_across_allocator_patterns (__main__.DriverHardening.test_repeated_compilation_is_reproducible_across_allocator_patterns)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_driver_hardening.py", line 250, in test_repeated_compilation_is_reproducible_across_allocator_patterns
+    self.assertEqual(len({data for _,data in archives}),1,
+AssertionError: 4 != 1 : EXZ changed despite identical source, module name and PIR: [(17, '239a389d8d73b4d61d16e84bf519875c79b628e76eaeb68f34a55dfa2f956367'), (85, '97e29775303b66391c582c3fc80eeb2a6699d702d46b5ec014bf0e76d0b76d0e'), (170, '073881dc3bc456ceb827e0005a1724c3bfebe5bd031f07d561bfa33bfb9da8dd'), (239, 'a4fa040ea0862e4204429c58051db241f41192accad0dec4bfe0b8f88f96b5c2')]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.831s
+
+FAILED (failures=1)

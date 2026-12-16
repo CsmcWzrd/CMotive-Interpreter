@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "status": "STAGED_NOT_APPLIED",
+  "created_utc": "2026-12-15T11:01:18.219701+00:00",
+  "scope": "test-only single-read Apache worker argv observation",
+  "before_sha256": "8c349f7ca679a7c4fecb9416c8925a021b4ee1694c01ec175793f40e421642ee",
+  "after_sha256": "6cc410bcc6407fd81db14e736cd21638bcd2604eaba7193e73c64cc66a40810f",
+  "patch_sha256": "509d5392b3631910bf8b36ccd4896f4e181566d33ce99f8a7cb23c88dcaeb142",
+  "canonical_unchanged": true,
+  "original_failure": {
+    "evidence/phase2/apache/qualification-20261215T105947078049Z/receipt.json": "d921f09854942013f049d56fe7949361abbf1f9dd29b180bc214a267c1ad6eea",
+    "evidence/phase2/apache/qualification-20261215T105947078049Z/apache-backend.log": "39ec5be4b2e706e5f71d012eb2875f8485db213cd99da33ebbefd29d2ae9db7f",
+    "evidence/phase2/apache/backend-20261215T105958541204Z/receipt.json": "0a4071b6b847be704eb08dbcd9ed83ff47bf78dd1e504be450f0f55c5fb9a0ec"
+  },
+  "preserved_assertions": [
+    "Exact argv -- /proc/self/fd/3",
+    "Both secret-sentinel exclusions",
+    "Eight response results and payload/metadata validation",
+    "Existing >=2 live-overlap threshold",
+    "Completed request workers absent",
+    "Existing deadlines and 350ms overlap fixture"
+  ]
+}

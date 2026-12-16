@@ -1,0 +1,35 @@
+{
+  "configuration": "FULL Parrot + adapter ASan/UBSan",
+  "exit": 0,
+  "stdout": "PASS: 86 native embedding checks\n",
+  "stderr": "",
+  "compiler_command": [
+    "cc",
+    "-std=c11",
+    "-g",
+    "-O1",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-fno-omit-frame-pointer",
+    "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/embedding-source",
+    "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/include",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/embedding-source/test_parrot_bridge.c",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/embedding-source/parrot_bridge.c",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/embedding-source/platform.c",
+    "-L/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib",
+    "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib",
+    "-lparrot",
+    "-lm",
+    "-o",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/test_parrot_bridge"
+  ],
+  "runtime_sha256": "81da0fdc818e592aa2e1a707d0600804150020fcde759a7b2048e14f210fb3ac",
+  "adapter_scope": "previous 0.4 adapter snapshot (current host-service integration is separate)",
+  "source_sha256": {
+    "platform.c": "e8faf3f5ae41919a828d0d53372efcfb87423c9cb2e89db1b513b573bd4a0c23",
+    "platform.h": "0a0bc6b536321f518eb195de04a9f5f3b0ceb70f371c43bfce2088c8d9b52a72",
+    "parrot_bridge.h": "9916fa70136be4edaeb7f17b3cd55a30f9b1537e71a277481cdea2c94357e5ed",
+    "parrot_bridge.c": "6e0fcc7a0b9e1cd2c5b834cd365cd8e5855f56fef39405753096f3b55e162ca2",
+    "test_parrot_bridge.c": "2ff2f976314e43cb60bfda1be4a2ee894ea15ec278ccfc846aff4e43716472a3"
+  }
+}

@@ -1,0 +1,4 @@
+/usr/bin/ld: /workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/tool_services.o: in function `cm_tool_task_execute':
+/workspace/scratch/91d2091f9332/cmotive-phase2/src/tool_services.c:127:(.text+0x902): undefined reference to `cm_driver_compile'
+/usr/bin/ld: /workspace/scratch/91d2091f9332/cmotive-phase2/src/tool_services.c:131:(.text+0x947): undefined reference to `cm_driver_run'
+collect2: error: ld returned 1 exit status

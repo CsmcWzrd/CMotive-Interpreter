@@ -1,0 +1,117 @@
+{
+  "reviewer": "/root/apache_diagnostics/final_review",
+  "created_utc": "2026-12-15T10:01:19.475350+00:00",
+  "mode": "read-only source review; no product or SDK mutations; no test executions",
+  "finding_count": 0,
+  "findings": [],
+  "conclusion": "No concrete correctness, ownership, or propagation regression found within the assigned focused scope.",
+  "scope": [
+    "Request process spawning, fd elevation/remapping, sealed body and fd 3 metadata, close-from boundary, polling, size caps, timeout and direct-child kill/reap.",
+    "Apache immutable configuration, request body bounds, metadata JSON/UTF-8 handling, completed-response parsing, HTTP error mapping, captured diagnostic escaping.",
+    "Compiler exception_forward/exception_text and all changed propagation sites: constructors, catches, bare Throw, return cleanup, function unwind, class disposal/arrays, global/TLS initialization and task helpers.",
+    "Pinned Parrot public result, keep-alive, exception cache, throw/rethrow, string export and full backtrace behavior; adapter export/root release and truncation."
+  ],
+  "reasoning": [
+    "Descriptor sources are elevated above standard descriptors before ordered child file actions; body/output/error are duplicated first, then metadata is installed as fd 3, then descriptors >=4 are closed. The generic variant closes descriptors >=3. Caller-visible mutable state is per invocation.",
+    "Sealed memfd input prevents request-thread writes into a child pipe; output and diagnostics use nonblocking reads with one-byte excess detection. The direct child is observed with WNOWAIT, its group is terminated before normal reaping, and observed ECHILD disables subsequent signaling through that PID.",
+    "Metadata UTF-8 validation short-circuits on a NUL before reading later continuation bytes. Valid UTF-8 is retained, invalid octets are explicitly flagged, and all appends enforce the envelope cap. Response parsing rejects framing headers and embedded controls and emits no application bytes before worker success and complete header validation.",
+    "Pinned Parrot cm_pmc_is_null uses an allocation-free null API. keep_alive registers while GC marking is blocked, and result retains the exception before message export. The original snapshot is stored once in the exception-owned bt_strings array, which the pinned Exception mark routine traces. Ordinary throw semantics are preserved instead of switching to rethrow handler iteration.",
+    "Text display extraction uses managed bounds checks and a 1024-byte display limit without overwriting typed payload or code. The bridge chooses the oldest saved trace segment, releases exported strings, removes the temporary root, and bounds the diagnostic copy with a truncation marker."
+  ],
+  "limits": [
+    "This is source review, not an independent test execution or production-readiness certification.",
+    "Existing test source was inspected; the parent-reported ordinary/instrumented and preliminary Apache results were not re-run here.",
+    "Provider-enabled final qualification and moved-runtime qualification remain the parent/root work and were pending at review time.",
+    "The reviewed contract is Linux/glibc >=2.34 subprocess-per-request hosting. It is not concurrent in-process Parrot embedding, a persistent interpreter pool, an OS sandbox, or validation of every third-party Apache module combination."
+  ],
+  "source_manifest": {
+    "apache/cmotive_process.c": {
+      "sha256": "624e6018616814c1d065bdcced22ea1531704c75ab624c24befdb2376a40487e",
+      "bytes": 12652
+    },
+    "apache/cmotive_process.h": {
+      "sha256": "92c58d966bb7b8d2464cfcfbac67d0ec4342b5931dbb9d55c58266e263431d1f",
+      "bytes": 2245
+    },
+    "apache/mod_cmotive.c": {
+      "sha256": "f9b70b62851c1b8b6f0e5782c43a9c9b35c84218880e720e1f15ef7917bbf5b6",
+      "bytes": 15570
+    },
+    "src/compiler.c": {
+      "sha256": "ce1e1eff671bfc405788182f97aada5882f8b1df5467370ee9d7dbe5eda89438",
+      "bytes": 230439
+    },
+    "src/parrot_bridge.c": {
+      "sha256": "f2fbf0693cdade427225b7a662938135af7cea8b55b250fa3d6d58e076407025",
+      "bytes": 13449
+    },
+    "src/host_bridge.c": {
+      "sha256": "42d1353e29b10ac2fc1a60a8afdf1e5bd5f0b1662785bdc32a6fcdcc4c51a921",
+      "bytes": 28349
+    },
+    "vendor/parrot-master/src/embed/api.c": {
+      "sha256": "c855599edabbf17f8bf1bf174bed9bcfda342517356e5360333a585c88912ed0",
+      "bytes": 20940
+    },
+    "vendor/parrot-master/src/embed/pmc.c": {
+      "sha256": "dd75aa44bc07ff691d465b2d52e587d50f58a6f0b71afd551eff3b46b8216c37",
+      "bytes": 18965
+    },
+    "vendor/parrot-master/src/embed/strings.c": {
+      "sha256": "6f401603a9b14f56e3f88458be343c3690c18b94d543dea7eabe5a337b60a42a",
+      "bytes": 7406
+    },
+    "vendor/parrot-master/src/embed/embed_private.h": {
+      "sha256": "c4ebad8531c2833d5858dd6c179c2bc5f8aacadd6b1abfc09018c016be58eb1c",
+      "bytes": 2202
+    },
+    "vendor/parrot-master/src/pmc.c": {
+      "sha256": "e9bb614badaa2750a92729fa70cdc1ff268411b4e0b7cedc8f2716aae04b06dd",
+      "bytes": 35843
+    },
+    "vendor/parrot-master/src/pmc/exception.pmc": {
+      "sha256": "9752416abaf55e82428b3616835a7bce06e9696a654c8c7f49a13320f746b897",
+      "bytes": 27350
+    },
+    "vendor/parrot-master/src/exceptions.c": {
+      "sha256": "6617ae5ed1ed53023381cd6d2e26934670d10878bb6c49ef37e3e82fde098bd4",
+      "bytes": 22725
+    },
+    "vendor/parrot-master/src/ops/core.ops": {
+      "sha256": "e256747ccdcefe42d9a6d99881cf875230e050f3afc6bb41148fe08a7c0b1573",
+      "bytes": 39472
+    },
+    "vendor/parrot-master/src/string/api.c": {
+      "sha256": "f454117df9378334246ad5b37c6d4b3044b126c90c0828b0b6978d6b1a9d9d36",
+      "bytes": 94648
+    },
+    "apache/README.md": {
+      "sha256": "c548cf66b9bf389ccec5e8dd8db27b427186842abd1f30ee07ad5b9615d0e8d5",
+      "bytes": 15994
+    },
+    "tests/test_apache_process.c": {
+      "sha256": "17b61d1e49d437cf0f2c99c10bc80a32022aefff9c0b6d64f64e2b818b5a6310",
+      "bytes": 9439
+    },
+    "tests/test_apache_backend.py": {
+      "sha256": "b8937b53b7c64f95a5923f01aa382d3a0b0ff80e3e0b8eb9b05233aef7742000",
+      "bytes": 26926
+    },
+    "tests/test_runtime_diagnostics.py": {
+      "sha256": "00db0e4db3f3984d59b062b13ebd4d5874fb357034aa703ba0724275f4f7ae77",
+      "bytes": 12542
+    },
+    "3rd_party/apache/sources/httpd-2.4.72/modules/http/http_filters.c": {
+      "sha256": "58bdea4dcb0c3b65af1874e11dc42fb4b33d8138d15c1bb9df4cdf9e62aa571e",
+      "bytes": 65800
+    },
+    "3rd_party/apache/sources/httpd-2.4.72/server/mpm/event/event.c": {
+      "sha256": "7c16b9d424e36d98d7ef998a52c0c60a0115908a8f835daf6cd43d42c400b3dd",
+      "bytes": 169414
+    },
+    "3rd_party/apache/sources/httpd-2.4.72/server/mpm/worker/worker.c": {
+      "sha256": "a8241bebe1fa1fcdf3b0b3d13d6b93846f5f58f0bd8d04f36769f1007b0416c3",
+      "bytes": 99754
+    }
+  }
+}

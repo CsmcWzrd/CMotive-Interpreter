@@ -9,9 +9,15 @@ bin/CMotiveBCC examples/sample-example.CMOT --link stdlib/CMotiveAndObjective.ex
 bin/CMotiveBCC examples/sys-library-demo.CMOT --link stdlib/Sys.exz -o examples/sys-library-demo.exz
 bin/CMotiveBCC examples/stl-library-demo.CMOT --link stdlib/SysSTL.exz -o examples/stl-library-demo.exz
 bin/CMotiveBCC examples/formatted-output.CMOT --link stdlib/Sys.exz -o examples/formatted-output.exz
+bin/CMotiveBCC examples/apache-echo.CMOT --link stdlib/Sys.exz -o examples/apache-echo.exz
 bin/CMotive examples/classes.exz
 bin/CMotive examples/linked.exz
 bin/CMotive examples/sample-example.exz
 bin/CMotive examples/sys-library-demo.exz
 bin/CMotive examples/stl-library-demo.exz
 bin/CMotive examples/formatted-output.exz
+bin/CMotive examples/apache-echo.exz < /dev/null
+if [ "${CMOTIVE_NETWORK:-1}" != 0 ]; then
+    bin/CMotiveBCC examples/phase2-backend-demo.CMOT --link stdlib/Sys.exz -o examples/phase2-backend-demo.exz
+    bin/CMotive examples/phase2-backend-demo.exz
+fi

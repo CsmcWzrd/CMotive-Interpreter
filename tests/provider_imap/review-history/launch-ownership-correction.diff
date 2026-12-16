@@ -1,0 +1,60 @@
+--- before-launch-review/run_capability_cases.py
++++ after-launch-review/run_capability_cases.py
+@@ -358,12 +358,31 @@
+     started = time.monotonic()
+     record = dict(command=[str(x) for x in command], cwd=str(cwd), started_utc=utc(),
+                   timeout_seconds=timeout)
++    process = None
++    previous_handlers = {}
++    deferred_signals = []
++    def defer_interruption(number, frame):
++        del frame
++        deferred_signals.append(number)
++    def restore_handlers():
++        for number, handler in previous_handlers.items():
++            signal.signal(number, handler)
+     with (directory / "stdout.log").open("xb") as stdout, \
+          (directory / "stderr.log").open("xb") as stderr:
+-        process = subprocess.Popen(record["command"], cwd=cwd, env=environment,
+-                                   stdout=stdout, stderr=stderr, start_new_session=True)
+-        record["pid"] = process.pid
+         try:
++            # A signal must not raise between successful spawn and owning the
++            # returned Popen/PID. Defer Python handlers briefly; do not block OS
++            # signals in the child or use preexec_fn with the active peer thread.
++            for number in (signal.SIGINT, signal.SIGTERM):
++                previous_handlers[number] = signal.getsignal(number)
++                signal.signal(number, defer_interruption)
++            process = subprocess.Popen(record["command"], cwd=cwd, env=environment,
++                                       stdout=stdout, stderr=stderr, start_new_session=True)
++            record["pid"] = process.pid
++            restore_handlers()
++            record["deferred_launch_signals"] = deferred_signals.copy()
++            if deferred_signals:
++                raise KeyboardInterrupt("Catchable interruption during child launch")
+             save(directory / "started.json", record)
+             code = process.wait(timeout=timeout)
+             record.update(exit=code, status="EXITED")
+@@ -373,12 +392,18 @@
+             code = process.wait()
+             record.update(exit=code, status="TIMEOUT")
+         except BaseException:
+-            with contextlib.suppress(ProcessLookupError):
+-                os.killpg(process.pid, signal.SIGKILL)
+-            code = process.wait()
+-            record.update(exit=code, status="INTERRUPTED")
++            if process is not None:
++                with contextlib.suppress(ProcessLookupError):
++                    os.killpg(process.pid, signal.SIGKILL)
++                code = process.wait()
++                record.update(exit=code, status="INTERRUPTED")
++            else:
++                record.update(exit=None, status="NOT_STARTED")
++            record["deferred_launch_signals"] = deferred_signals.copy()
+             save(directory / "interrupted.json", record)
+             raise
++        finally:
++            restore_handlers()
+     record.update(seconds=time.monotonic()-started, finished_utc=utc(),
+                   stdout_sha256=sha(directory/"stdout.log"),
+                   stderr_sha256=sha(directory/"stderr.log"))

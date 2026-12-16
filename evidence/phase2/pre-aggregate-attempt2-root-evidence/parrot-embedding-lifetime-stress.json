@@ -1,0 +1,42 @@
+{
+  "configuration": "FULL Parrot and current host-service adapter ASan/UBSan, destroy flag512",
+  "exit": 0,
+  "stdout": "PASS: 86 native embedding checks\nPASS: 172 native embedding checks\nPASS: 258 native embedding checks\nPASS: 344 native embedding checks\nPASS: 430 native embedding checks\nPASS: 516 native embedding checks\nPASS: 602 native embedding checks\nPASS: 688 native embedding checks\nPASS: 774 native embedding checks\nPASS: 860 native embedding checks\nPASS: 946 native embedding checks\nPASS: 1032 native embedding checks\nPASS: 1118 native embedding checks\nPASS: 1204 native embedding checks\nPASS: 1290 native embedding checks\nPASS: 1376 native embedding checks\nPASS: 1462 native embedding checks\nPASS: 1548 native embedding checks\nPASS: 1634 native embedding checks\nPASS: 1720 native embedding checks\nPASS: 1806 native embedding checks\nPASS: 1892 native embedding checks\nPASS: 1978 native embedding checks\nPASS: 2064 native embedding checks\nPASS: 2150 native embedding checks\nPASS: 2236 native embedding checks\nPASS: 2322 native embedding checks\nPASS: 2408 native embedding checks\nPASS: 2494 native embedding checks\nPASS: 2580 native embedding checks\nPASS: 2666 native embedding checks\nPASS: 2752 native embedding checks\nPASS: 2838 native embedding checks\nPASS: 2924 native embedding checks\nPASS: 3010 native embedding checks\nPASS: 3096 native embedding checks\nLIFETIME {\"iterations\":36,\"checks\":3096,\"live_after_4\":94497,\"live_after_20\":154769,\"live_after_36\":215041}\n",
+  "stderr": "",
+  "compiler_command": [
+    "cc",
+    "-std=c11",
+    "-g",
+    "-O1",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-fno-omit-frame-pointer",
+    "-DCM_SANITIZER_ALLOCATION_COUNTERS",
+    "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/current-embedding-source",
+    "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/include",
+    "tests/test_parrot_bridge_stress.c",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/current-embedding-source/parrot_bridge.c",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/current-embedding-source/platform.c",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/current-embedding-source/host_bridge.c",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/current-embedding-source/host_services.c",
+    "-L/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib",
+    "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib",
+    "-lparrot",
+    "-lm",
+    "-pthread",
+    "-o",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/test_parrot_bridge_stress"
+  ],
+  "sources": {
+    "host_intrinsics.def": "12e13cdb88371f34e4a50a9e66b3ef7a5eca6c3e02ce0cb398ad7c13567ada57",
+    "host_bridge.c": "0cf74c3baf8f5199d03967bfec34e361161ac5699457742361adc5f7673d5bad",
+    "platform.c": "919b5f69f41d858970e0d8c6d469da16516e8582c0011edc7ea30ddb08a2fdaf",
+    "platform.h": "145b65632cd1def0d8a2071cfd58be1a6fd4f540c9449f6b82435b1ef7713df3",
+    "host_services.c": "75f4593c01db8fae2824bb8ea227c62d68e7314e2c561d4a35f47867a13121c7",
+    "parrot_bridge.h": "542165a03d6861195761eb36e7ad04f6664b805169a493369778052a88c9ed65",
+    "parrot_bridge.c": "94bb15b8f79ef8a49e015874e39421efacaaa3c6f118de8cf2852b2d8356b41c",
+    "host_services.h": "9afbc544875adb84a9296dd0f7f305b13c380e992a5e22a5e0460f08f7944485",
+    "host_bridge.h": "b53f9fb926579093ab7ccf98184846909aef480d512a395774f05e9e521f0a12"
+  },
+  "runtime_sha256": "856af3e89969976e45f1fc1c25a84e2828289fa3d3e08d04d8d52da489779d68"
+}

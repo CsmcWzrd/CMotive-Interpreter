@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "attempt": 2,
+  "status": "PASS",
+  "production_ready": false,
+  "started_utc": "20261215T102642232985Z",
+  "source_fingerprint": "6801fd62007115c0c858f23281ba710f770dbca2a71277ac44b6e7279268fb49",
+  "test_fingerprint": "428d561740522f4a644083b09cf5917e22fef575de883180f80f28a47e089fb5",
+  "build_directory": "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native/phase2-linux-x86_64-attempt2",
+  "qualification_output": "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-Linux-x86_64-installation-attempt2.json",
+  "command": [
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/tools/cmake/cmake/data/bin/cmake",
+    "-S",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2",
+    "-B",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native/phase2-linux-x86_64-attempt2",
+    "-G",
+    "Unix Makefiles",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DCMOTIVE_ENABLE_TESTS=ON",
+    "-DCMOTIVE_ENABLE_NETWORK=ON",
+    "-DCMOTIVE_ENABLE_SANITIZERS=OFF",
+    "-DCMOTIVE_ALLOW_LZMA_ABI_SHIM=ON",
+    "-DCMOTIVE_NETWORK_PREFIX=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install",
+    "-DPARROT_SOURCE_DIR=/workspace/scratch/91d2091f9332/cmotive-phase2/vendor/parrot-master",
+    "-DPARROT_LIBRARY=/workspace/scratch/91d2091f9332/cmotive-phase2/vendor/parrot-master/blib/lib/libparrot.so.8.2.0",
+    "-DPARROT_RUNTIME=/workspace/scratch/91d2091f9332/cmotive-phase2/vendor/parrot-master/blib/lib/libparrot.so.8.2.0",
+    "-DCMAKE_C_COMPILER=/usr/bin/cc",
+    "-DPython3_EXECUTABLE=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+  ],
+  "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2",
+  "timeout_seconds": 300,
+  "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/tools/cmake/cmake/data/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+  "prior_failure": {
+    "path": "evidence/phase2/native-Linux-x86_64-installation.json",
+    "sha256": "a4e3efac00690b6fcc1b458daafafe9b5dc114dd648de0b285fa30f5b4ad1413"
+  },
+  "tool_repair": {
+    "path": "evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/receipt.json",
+    "sha256": "a7b1a6c3384144f0cfd9b5bcc9708354f0d030ccafd0120eaf3c2fb449d30c93"
+  },
+  "parrot_tool_sha256": "1048c8bde61dbf6a223f4a7b39296fbc1882c69caf9066c43d477285f0b93324",
+  "exit_code": 0,
+  "seconds": 2.508139735000441,
+  "log": "evidence/phase2/native-launch-attempt2-20261215T102642232985Z/initial-configure.log",
+  "log_sha256": "f2a525e1899f89e2ffaeae429463a8b34f227d59169dce1f088297c4bd7cdb5b",
+  "finished_utc": "2026-12-15T10:26:45.613282+00:00"
+}

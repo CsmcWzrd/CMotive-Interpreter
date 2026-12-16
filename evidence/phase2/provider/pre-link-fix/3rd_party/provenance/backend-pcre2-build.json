@@ -1,0 +1,421 @@
+{
+  "archive": {
+    "filename": "pcre2-10.49.tar.bz2",
+    "sha256": "53c156e1ba416a20da8e65395daa132da0d80e76910424caca3fcdae7831d384"
+  },
+  "build_directory": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-obm33v0r/build",
+  "build_tools": {
+    "cc": {
+      "invocation": [
+        "cc"
+      ],
+      "resolved_executable": "/usr/bin/x86_64-linux-gnu-gcc-14",
+      "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f"
+    },
+    "cmake": {
+      "resolved_executable": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/tools/cmake/cmake/data/bin/cmake",
+      "sha256": "17dcf15d92e03ba4f5f642997ee960319b09276e4c58578f49c1fbea67462005"
+    },
+    "ctest": {
+      "resolved_executable": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/tools/cmake/cmake/data/bin/ctest",
+      "sha256": "9e78a28738435e346af73b1884aee06bafbd87316be528f9b677929af0ac3e07"
+    },
+    "cxx": {
+      "invocation": [
+        "c++"
+      ],
+      "resolved_executable": "/usr/bin/x86_64-linux-gnu-g++-14",
+      "sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d"
+    },
+    "make": {
+      "invocation": [
+        "make"
+      ],
+      "resolved_executable": "/usr/bin/make",
+      "sha256": "8a229baf64671988cfb5af43ba3070c6ce7214cf32bcf96155115559d1466fa7"
+    },
+    "python": {
+      "invocation": [
+        "python3"
+      ],
+      "resolved_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    }
+  },
+  "commands": [
+    {
+      "label": "backend-pcre2-tool-cc",
+      "log_sha256": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc",
+      "receipt_sha256": "e4cda9a5d650ad958280e7f4f154d32446af2e6841c7449b756948ebffd6b91b",
+      "record": {
+        "command": [
+          "cc",
+          "--version"
+        ],
+        "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-obm33v0r/build",
+        "elapsed_seconds": 0.0,
+        "environment_overrides": {
+          "CFLAGS": "-O2 -g",
+          "CXXFLAGS": "-O2 -g",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+          "PKG_CONFIG_LIBDIR": "",
+          "PKG_CONFIG_PATH": "",
+          "TZ": "UTC"
+        },
+        "exit_status": 0,
+        "label": "backend-pcre2-tool-cc",
+        "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/backend-pcre2-tool-cc.log"
+      }
+    },
+    {
+      "label": "backend-pcre2-tool-cxx",
+      "log_sha256": "00f7e3c3e6a0308d7b60cc02429720ef6000d84c0add523f7dc030058d19961b",
+      "receipt_sha256": "01768e4fbcc4e79b38fe782a6d98ce502978e429afa6127f69db8cca68db4265",
+      "record": {
+        "command": [
+          "c++",
+          "--version"
+        ],
+        "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-obm33v0r/build",
+        "elapsed_seconds": 0.0,
+        "environment_overrides": {
+          "CFLAGS": "-O2 -g",
+          "CXXFLAGS": "-O2 -g",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+          "PKG_CONFIG_LIBDIR": "",
+          "PKG_CONFIG_PATH": "",
+          "TZ": "UTC"
+        },
+        "exit_status": 0,
+        "label": "backend-pcre2-tool-cxx",
+        "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/backend-pcre2-tool-cxx.log"
+      }
+    },
+    {
+      "label": "backend-pcre2-tool-make",
+      "log_sha256": "cb84250d994234272d0a465014ce2931be76e9e0cb114b9bffa078c3c211e8eb",
+      "receipt_sha256": "89ed4a6fc2a862844b515989815ea8b25842d6a5249aeee4b4e6afb0fa50c069",
+      "record": {
+        "command": [
+          "make",
+          "--version"
+        ],
+        "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-obm33v0r/build",
+        "elapsed_seconds": 0.0,
+        "environment_overrides": {
+          "CFLAGS": "-O2 -g",
+          "CXXFLAGS": "-O2 -g",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+          "PKG_CONFIG_LIBDIR": "",
+          "PKG_CONFIG_PATH": "",
+          "TZ": "UTC"
+        },
+        "exit_status": 0,
+        "label": "backend-pcre2-tool-make",
+        "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/backend-pcre2-tool-make.log"
+      }
+    },
+    {
+      "label": "backend-pcre2-tool-python",
+      "log_sha256": "9d0ae83e540febd225949f3df4aba97c7a9f79fcf745d6c835780f52a57b50cf",
+      "receipt_sha256": "69d4d387c02a6ae1cb4fd02147ca8f05bd054b69177260d8ede57e525e2d6d69",
+      "record": {
+        "command": [
+          "python3",
+          "--version"
+        ],
+        "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-obm33v0r/build",
+        "elapsed_seconds": 0.0,
+        "environment_overrides": {
+          "CFLAGS": "-O2 -g",
+          "CXXFLAGS": "-O2 -g",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+          "PKG_CONFIG_LIBDIR": "",
+          "PKG_CONFIG_PATH": "",
+          "TZ": "UTC"
+        },
+        "exit_status": 0,
+        "label": "backend-pcre2-tool-python",
+        "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/backend-pcre2-tool-python.log"
+      }
+    },
+    {
+      "label": "backend-pcre2-configure",
+      "log_sha256": "87e696914e9677d9190a94b165a0b66abca19cfda262c52d0a0068c6f7e7e336",
+      "receipt_sha256": "41b53938cecffbf29d2ef87ba21bbdf0a93ac35e6697ed6cc0bff5c8bec9d6e6",
+      "record": {
+        "command": [
+          "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/tools/cmake/cmake/data/bin/cmake",
+          "-S",
+          "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/sources/backend-pcre2-up7cw6jw/pcre2-10.49",
+          "-B",
+          "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-obm33v0r/build",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DCMAKE_C_FLAGS_RELEASE=-O2 -g -DNDEBUG",
+          "-DCMAKE_INSTALL_PREFIX=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-obm33v0r/install",
+          "-DCMAKE_INSTALL_LIBDIR=lib",
+          "-DCMAKE_INSTALL_RPATH=$ORIGIN",
+          "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+          "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF",
+          "-DBUILD_SHARED_LIBS=ON",
+          "-DBUILD_STATIC_LIBS=OFF",
+          "-DPCRE2_BUILD_PCRE2GREP=OFF",
+          "-DPCRE2_BUILD_PCRE2_16=OFF",
+          "-DPCRE2_BUILD_PCRE2_32=OFF",
+          "-DPCRE2_BUILD_PCRE2_8=ON",
+          "-DPCRE2_BUILD_TESTS=ON",
+          "-DPCRE2_NEVER_BACKSLASH_C=ON",
+          "-DPCRE2_NEWLINE=LF",
+          "-DPCRE2_SUPPORT_JIT=OFF",
+          "-DPCRE2_SUPPORT_LIBBZ2=OFF",
+          "-DPCRE2_SUPPORT_LIBEDIT=OFF",
+          "-DPCRE2_SUPPORT_LIBREADLINE=OFF",
+          "-DPCRE2_SUPPORT_LIBZ=OFF",
+          "-DPCRE2_SUPPORT_UNICODE=ON"
+        ],
+        "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-obm33v0r/build",
+        "elapsed_seconds": 2.52,
+        "environment_overrides": {
+          "CFLAGS": "-O2 -g",
+          "CXXFLAGS": "-O2 -g",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+          "PKG_CONFIG_LIBDIR": "",
+          "PKG_CONFIG_PATH": "",
+          "TZ": "UTC"
+        },
+        "exit_status": 0,
+        "label": "backend-pcre2-configure",
+        "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/backend-pcre2-configure.log"
+      }
+    },
+    {
+      "label": "backend-pcre2-build",
+      "log_sha256": "d666723b7b10f3895af6e7c37fc63b0525bf55b8c43a9825a83a0b2eac2f940c",
+      "receipt_sha256": "ab1795d5ce698438bd02699e7a3b10394c60cf7825b233ee7ff63d8ce979dbb5",
+      "record": {
+        "command": [
+          "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/tools/cmake/cmake/data/bin/cmake",
+          "--build",
+          "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-obm33v0r/build",
+          "--parallel",
+          "3"
+        ],
+        "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-obm33v0r/build",
+        "elapsed_seconds": 12.91,
+        "environment_overrides": {
+          "CFLAGS": "-O2 -g",
+          "CXXFLAGS": "-O2 -g",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+          "PKG_CONFIG_LIBDIR": "",
+          "PKG_CONFIG_PATH": "",
+          "TZ": "UTC"
+        },
+        "exit_status": 0,
+        "label": "backend-pcre2-build",
+        "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/backend-pcre2-build.log"
+      }
+    },
+    {
+      "label": "backend-pcre2-check",
+      "log_sha256": "f394dbb3e926b5dac12f113baacdbc374a5cf9359e17c9137e8a2e5413700286",
+      "receipt_sha256": "9b26843754f6ad0513fdcdbba60e494acd9a9176452bbd905c806b8185dfb94c",
+      "record": {
+        "command": [
+          "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/tools/cmake/cmake/data/bin/ctest",
+          "--test-dir",
+          "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-obm33v0r/build",
+          "--output-on-failure",
+          "--no-tests=error"
+        ],
+        "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-obm33v0r/build",
+        "elapsed_seconds": 0.4,
+        "environment_overrides": {
+          "CFLAGS": "-O2 -g",
+          "CXXFLAGS": "-O2 -g",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+          "PKG_CONFIG_LIBDIR": "",
+          "PKG_CONFIG_PATH": "",
+          "TZ": "UTC"
+        },
+        "exit_status": 0,
+        "label": "backend-pcre2-check",
+        "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/backend-pcre2-check.log"
+      }
+    },
+    {
+      "label": "backend-pcre2-install",
+      "log_sha256": "e26fc400d3c29aa3f5c222e7bcfe47b54cc6d28efab36500f84de3ae81e6b60f",
+      "receipt_sha256": "376414974307c5d3bfab275d7fd4b82a94dc295b080b344cf291d10a109c310d",
+      "record": {
+        "command": [
+          "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/tools/cmake/cmake/data/bin/cmake",
+          "--install",
+          "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-obm33v0r/build"
+        ],
+        "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-obm33v0r/build",
+        "elapsed_seconds": 0.03,
+        "environment_overrides": {
+          "CFLAGS": "-O2 -g",
+          "CXXFLAGS": "-O2 -g",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+          "PKG_CONFIG_LIBDIR": "",
+          "PKG_CONFIG_PATH": "",
+          "TZ": "UTC"
+        },
+        "exit_status": 0,
+        "label": "backend-pcre2-install",
+        "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/backend-pcre2-install.log"
+      }
+    }
+  ],
+  "configuration_sha256": "10ab7195f971d4b8bac5a7cbf7fa49862112e4d255a3a76444c4c06219216fc2",
+  "effective_environment": {
+    "CFLAGS": "-O2 -g",
+    "CXXFLAGS": "-O2 -g",
+    "HOME": "/home/agent",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "PKG_CONFIG_LIBDIR": "",
+    "PKG_CONFIG_PATH": "",
+    "TMPDIR": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/tmp",
+    "TZ": "UTC"
+  },
+  "environment_policy": "explicit whitelist; no inherited ICU data filters, plugin paths or provider customization",
+  "format": 1,
+  "full_install_directory": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-obm33v0r/install",
+  "inputs": {
+    "archives": {
+      "icu": {
+        "filename": "icu4c-79.1-sources.tgz",
+        "sha256": "06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99"
+      },
+      "libxml2": {
+        "filename": "libxml2-2.15.4.tar.xz",
+        "sha256": "98087fd181d9070724f3fbc65c7377db03038eb92bd882374daff44940138821"
+      },
+      "pcre2": {
+        "filename": "pcre2-10.49.tar.bz2",
+        "sha256": "53c156e1ba416a20da8e65395daa132da0d80e76910424caca3fcdae7831d384"
+      }
+    },
+    "files_sha256": {
+      "backend-feature-probe.c": "d1c12eec06bcd7913159703e2944eb40734e9a34ca0adde87206afe88c39be79",
+      "backend-profiles.json": "96f1552f4c524e49179dc7b7bd18d36704b7c8fa720c8c82b56d83af89ae99b6",
+      "backend_providers.py": "a3b84169884094c6d8804fbe64b33a668baa98738fd660f3c7bec67f8d86da7c",
+      "build.py": "236419a4dd5220fcd5b19a501c5b2f4613c3b67c88094416268d4fca075705ff",
+      "build_native.py": "41842108bb902213bc333d9af9564414a2d3dcc4a14efe20ca46998ad2d36d54",
+      "licenses/icu-LICENSE.txt": "e09827667e0bb3c808b2a463548ba814a5e6249b67353234d70c8dfc2bcc417d",
+      "licenses/libxml2-LICENSE.txt": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626",
+      "licenses/libxml2-RUNTIME-NOTICES.txt": "94ff44cc7acc4050aaccc97fa604e2ae7fea4ff9626664c852ce53922acd2834",
+      "licenses/libxml2-source-notices/additional-notices/RUNTIME-NOTICES.txt": "94ff44cc7acc4050aaccc97fa604e2ae7fea4ff9626664c852ce53922acd2834",
+      "licenses/libxml2-source-notices/additional-notices/aclocal.m4": "088fe2f6d1d4b2fc07d9bfdf6a1c08d13a85cfb06af932e8ff0db3316f766384",
+      "licenses/libxml2-source-notices/additional-notices/compile": "92ed7feeda61ad958dc3c4cc4efd724e1414482f1cad60b74b09e0633a93dfd6",
+      "licenses/libxml2-source-notices/additional-notices/config.guess": "e3d148130e9151735f8b9a8e69a70d06890ece51468a9762eb7ac0feddddcc2f",
+      "licenses/libxml2-source-notices/additional-notices/config.sub": "11c54f55c3ac99e5d2c3dc2bb0bcccbf69f8223cc68f6b2438daa806cf0d16d8",
+      "licenses/libxml2-source-notices/additional-notices/depcomp": "ac3ae010382a83144ff6ec1a4c368a3f16a14ea2b12751aa73ddfb548d931574",
+      "licenses/libxml2-source-notices/additional-notices/dict.c": "2663392f29dd45eb7ad802c471e146d4f6f509e317a4938b496920b4ea0228b4",
+      "licenses/libxml2-source-notices/additional-notices/dist-doc/html/clipboard.js": "024c7e82e3a42845dbba0abe71ebb1e32b1a2192bac9b87d5592eba9cad15147",
+      "licenses/libxml2-source-notices/additional-notices/dist-doc/html/cookie.js": "6f9da35eed772d69c37ff64eea68cf217e46afce266db7ca3b131a388f4c95fe",
+      "licenses/libxml2-source-notices/additional-notices/dist-doc/html/dynsections.js": "396aeab294189a8a236860ab037045e73bf4857954a36f41b20ddfa6563462d7",
+      "licenses/libxml2-source-notices/additional-notices/dist-doc/html/jquery.js": "3092fe64f7a14890a95e713d556a50d08f8fbf4d8872af7a0164770285776706",
+      "licenses/libxml2-source-notices/additional-notices/dist-doc/html/menu.js": "68babbc82164998adf40d53712224c6cc22276adbd01fa480f9734bfb7649e3f",
+      "licenses/libxml2-source-notices/additional-notices/dist-doc/html/menudata.js": "9db2c3379f3c1c419256aec0101ac1b672e8fc762d67114255a8b657df1f4fa4",
+      "licenses/libxml2-source-notices/additional-notices/dist-doc/html/search/search.js": "9a1451e22257a8d75b1d8eba8f312e7a2c843e32eaf3be13522762180f313f02",
+      "licenses/libxml2-source-notices/additional-notices/install-sh": "776876b3909b096439109a4c7642eb0f9100f6ba3fb42fa93d05351e50a0a7ef",
+      "licenses/libxml2-source-notices/additional-notices/list.c": "8a04740bfd8a37f3006bfc0404aa31429e56ef991cddcd47707ce2a9b1d98506",
+      "licenses/libxml2-source-notices/additional-notices/ltmain.sh": "d23c522afd0004add67aee383f0db997ec631a01bc847d85e54b9f62ee696ac8",
+      "licenses/libxml2-source-notices/additional-notices/m4/ax_recursive_eval.m4": "e03d2fcb4617102f534439279e152862ff1291f3d4d1b7244022d5950a09b565",
+      "licenses/libxml2-source-notices/additional-notices/m4/libtool.m4": "467f27ce41c9b69519ddade6c3f9ebe360633591c3402430db69c0e7a48e7206",
+      "licenses/libxml2-source-notices/additional-notices/m4/ltoptions.m4": "4cc29b667909fcde7a08c984367bce1a1902c860acf8774794484a2e1adeb07b",
+      "licenses/libxml2-source-notices/additional-notices/m4/ltsugar.m4": "4f022724d2703c0c318eed04e04e833b82761b0a0cc02c865d0b7c1e5b2c6aba",
+      "licenses/libxml2-source-notices/additional-notices/m4/ltversion.m4": "40207e691ec7d3f06cedd592e50e44d7bc187b21ad791aeabdd50871b6606799",
+      "licenses/libxml2-source-notices/additional-notices/m4/lt~obsolete.m4": "5a416905cc27c5d99ff81b61b9cf6a85c168b80178bb88f4c3eaf2e8f76c8cac",
+      "licenses/libxml2-source-notices/additional-notices/missing": "4f17c4a66ec5b8000d44573a576f6b5d9c0c84848e8fd1286f84a52f439db4e9",
+      "licenses/libxml2-source-notices/additional-notices/result/html-tokenizer/NOTICE": "d6a2cb265a0a249a234b89eeffa7f316ebe5bff546672a0a2b1a861dd2238460",
+      "licenses/libxml2-source-notices/additional-notices/test/html-tokenizer/NOTICE": "d6a2cb265a0a249a234b89eeffa7f316ebe5bff546672a0a2b1a861dd2238460",
+      "licenses/libxml2-source-notices/additional-notices/test/relaxng/ISO19005-1-XMP_Packet.rng": "3a98f3b374dcce504402e3608c2a66c14aa6ff54b9e59ff3afb9a83cb2362190",
+      "licenses/libxml2-source-notices/additional-notices/timsort.h": "e05f2fd14231bb96072e2b3d14d9a5773078963730e914eb245acdf34812e5c2",
+      "licenses/libxml2-source-notices/notices/Copyright": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626",
+      "licenses/pcre2-CMAKE-SCRIPTS-LICENSE.txt": "c666ec2313dba24523ccad88f4c04ea4b24fad6545263a35b1d4ab2b08efe50a",
+      "licenses/pcre2-COPYING.txt": "99272c55f3dcfa07a8a7e15a5c1a33096e4727de74241d65fa049fccfdd59507",
+      "licenses/pcre2-LICENSE.txt": "197d8a73ffee0d6b09adba2f9c677b5f5aede24edf89258a68e48248d010d811",
+      "licenses/pcre2-SLJIT-LICENSE.txt": "5f216505c0f6ea3273caec89e766eef93cdeb7bbb0c429f9360116d7c938feeb",
+      "lock.json": "6dd58dbb8686e8ff2020976aabfc12ecac7f07b7e03d1ab0725a2554cc8b49a8",
+      "relocate.py": "9300f0facdb25b48b15590c886f18777f9734bffd723aae19f242d203d1bd8c4",
+      "source-verification/backend-acquisition/MANIFEST.json": "ce44a1d0810fdbc7d1f8b37381f0b2c99ea701e9df839197cf68b6762b1a0372",
+      "source-verification/backend-acquisition/icu4c-79.1-SHASUM512.txt.asc.headers": "d8938badeeed84cfc4fe90c4d39bff88e11155bafa4d5107cd18b0d623b81007",
+      "source-verification/backend-acquisition/icu4c-79.1-SHASUM512.txt.asc.json": "589bdd952787aeb34f290aa3c4565d505490540fe39ef84ec4d423c27e65d7dd",
+      "source-verification/backend-acquisition/icu4c-79.1-SHASUM512.txt.asc.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source-verification/backend-acquisition/icu4c-79.1-SHASUM512.txt.asc.stdout": "edd20093965d574b6495eaa538e08ea1e912abbdaa756a80f5d1a1152a21d4a3",
+      "source-verification/backend-acquisition/icu4c-79.1-SHASUM512.txt.headers": "8d20f3db10a2b7481a411eb460c5bdfd5d6f7593496e0e088f26e0ab13baa711",
+      "source-verification/backend-acquisition/icu4c-79.1-SHASUM512.txt.json": "4c79472644ad9c462582fdb91093af156eebfdb5ec66893951c9331b295c6a85",
+      "source-verification/backend-acquisition/icu4c-79.1-SHASUM512.txt.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source-verification/backend-acquisition/icu4c-79.1-SHASUM512.txt.stdout": "671424579e3e53966d37e161a7bee2e32c72488016c971e51c475af3288e299b",
+      "source-verification/backend-acquisition/icu4c-79.1-inspection-review.json": "f40c51d05655b208cd296b8819d5cec0cdbec277ea310265bf6bd41ed9260f74",
+      "source-verification/backend-acquisition/icu4c-79.1-release-api.json.headers": "73d687b0734cfa3c21ddf56f349b4bbe6488f98bbbb2eb4c6c52fb5044b67cfb",
+      "source-verification/backend-acquisition/icu4c-79.1-release-api.json.json": "47b9d42fc0ea323d7c2fb973caea9343fa5701480e7521ddf68f5f91ab793548",
+      "source-verification/backend-acquisition/icu4c-79.1-release-api.json.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source-verification/backend-acquisition/icu4c-79.1-release-api.json.stdout": "6da9b7eb08a136f0ccb2087b60820e079558cec41bf6820bac241666b96aeac6",
+      "source-verification/backend-acquisition/icu4c-79.1-sources.tgz.archive-inspection.json": "ee4d625126c22faffe297bb75d223acf473c895f467177e53783cb515601d510",
+      "source-verification/backend-acquisition/icu4c-79.1-sources.tgz.asc.headers": "03faa82c7f1637552571b2ce5fea764a380116362ac8b2f4551f3894c8e57975",
+      "source-verification/backend-acquisition/icu4c-79.1-sources.tgz.asc.json": "196e419fe647c47d0a9c27e2093861bc0d31227f5a0aca5784d6265ba28d01eb",
+      "source-verification/backend-acquisition/icu4c-79.1-sources.tgz.asc.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source-verification/backend-acquisition/icu4c-79.1-sources.tgz.asc.stdout": "282c18691e8afd0ffc19f2f4d51b89b12b12fc4f7350c2cc8d442358d54942da",
+      "source-verification/backend-acquisition/icu4c-79.1-sources.tgz.headers": "a58aa8a78337a26ddb384cea71815bae86950d78cc7892929733e10de6ac32d7",
+      "source-verification/backend-acquisition/icu4c-79.1-sources.tgz.json": "ea3c24cb90e10972a4764050d2d816bd8f67a6fd6e7d8b4762f2f21485d442c3",
+      "source-verification/backend-acquisition/icu4c-79.1-sources.tgz.sha512-verification.json": "d413594650668ddb6a0477322a4a9604dc586c39edf8ea67e0a6ddda946b0444",
+      "source-verification/backend-acquisition/icu4c-79.1-sources.tgz.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source-verification/backend-acquisition/icu4c-79.1-sources.tgz.stdout": "8dafb9b5a9dc1f10df816133e17c9e4dfe3b182151f5d460fcefb9fdca2b0494",
+      "source-verification/backend-acquisition/libxml2-2.15.4.tar.xz.headers": "b83d223d2f83a1c4caf433f09252256ee5f448904bdffb09a3a001c0d70169f7",
+      "source-verification/backend-acquisition/libxml2-2.15.4.tar.xz.json": "873c5f4e77cad3473794a3ce4d2c10abb9cdb92f3133a7c02b15d44a98b26729",
+      "source-verification/backend-acquisition/libxml2-2.15.4.tar.xz.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source-verification/backend-acquisition/libxml2-2.15.4.tar.xz.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source-verification/backend-acquisition/pcre2-10.49-inspection-review.json": "eca4e51d8992b287b5fad75a0233c47192625d3b2771865616b7d41c3ce06e3e",
+      "source-verification/backend-acquisition/pcre2-10.49-release-api.json.headers": "70d13809949af308b7963d281ec65ffb35911dc4ecd1fb3212a778afa2db0c6d",
+      "source-verification/backend-acquisition/pcre2-10.49-release-api.json.json": "6e6a2005b2fc7a747c51c13991b5ce2ccdf185db53aace1963cbfcbb51c63e2c",
+      "source-verification/backend-acquisition/pcre2-10.49-release-api.json.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source-verification/backend-acquisition/pcre2-10.49-release-api.json.stdout": "a167c75d4295ebd0218c58939a9a5d974b605ca90bab74f3be3a93108c19d007",
+      "source-verification/backend-acquisition/pcre2-10.49.tar.bz2.archive-inspection.json": "e0ef61bdc3f7ee77f0017c1c46bb3e75fa0c869aa7b8adea14bd75cb8c5a6019",
+      "source-verification/backend-acquisition/pcre2-10.49.tar.bz2.headers": "9bd422125b543ca339e33407aad2a7b617c403d082af71d91af47be4a6e4a134",
+      "source-verification/backend-acquisition/pcre2-10.49.tar.bz2.json": "9ac0a624a871cf2ab98f192a342ab4cc1c86e2872ab6caf46fe4726e20567d5e",
+      "source-verification/backend-acquisition/pcre2-10.49.tar.bz2.sig.headers": "8e093ee860f1e7904790e1f038fec26cf15168e27fdf20caf7c31e4aaf12b292",
+      "source-verification/backend-acquisition/pcre2-10.49.tar.bz2.sig.json": "29066139358f9edd069c4b9ae39d66a07f2ab17693cb27006259ed2859f2f6c1",
+      "source-verification/backend-acquisition/pcre2-10.49.tar.bz2.sig.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source-verification/backend-acquisition/pcre2-10.49.tar.bz2.sig.stdout": "d710ad08564799931126b122ba0a8319f7606dfb35f01a81c4beceeb2b3ccab5",
+      "source-verification/backend-acquisition/pcre2-10.49.tar.bz2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source-verification/backend-acquisition/pcre2-10.49.tar.bz2.stdout": "b9156d4fbf4402a90ebb6e9b57f6e55328b7c3801d60a779316b5b7eb0cd20ba"
+    },
+    "format": 1,
+    "profile_id": "cmotive-xml-regex-unicode-v1"
+  },
+  "provider": "pcre2",
+  "scope": "Successful source commands and limited staging; not SDK READY, product qualification or universal upstream conformance",
+  "source_preparation_sha256": "5fe3f1dbbd92008e595898bb3cf1a1e5ccff028b3aedcd329a7dd692a8877cf9",
+  "source_root": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/sources/backend-pcre2-up7cw6jw/pcre2-10.49",
+  "staged_before_relocation_sha256": {
+    "include/pcre2.h": "19756397bb6c402d43f74ba827c55acd26c21d078eead9ed5d49f582e4c506d8",
+    "lib/libpcre2-8.so": "c4f5728cc6921bff387fb40b57364de6e97fa67df3d747732eff327e617af4a8",
+    "lib/libpcre2-8.so.0": "c4f5728cc6921bff387fb40b57364de6e97fa67df3d747732eff327e617af4a8",
+    "lib/libpcre2-8.so.0.16.1": "c4f5728cc6921bff387fb40b57364de6e97fa67df3d747732eff327e617af4a8",
+    "lib/pkgconfig/libpcre2-8.pc": "6a245a8c764b3cbf47bbc0963d58da4e17b60f2da99a7faa310ccb5e3e62d480"
+  },
+  "status": "PROVIDER_SOURCE_BUILD_COMPLETED",
+  "version": "10.49"
+}

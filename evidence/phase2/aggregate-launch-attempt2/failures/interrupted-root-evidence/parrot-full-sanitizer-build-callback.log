@@ -1,0 +1,775 @@
+echo "Need to make bootstrap-nci. src/nci/core_thunks.c is outdated"
+echo "Need to make bootstrap-nci. src/nci/extra_thunks.c is outdated"
+Need to make bootstrap-nci. src/nci/core_thunks.c is outdated
+Need to make bootstrap-nci. src/nci/extra_thunks.c is outdated
+gcc -I./include -I./include/pmc -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -g  -fPIC  -fpermissive -falign-functions=16 -funit-at-a-time -fexcess-precision=standard -maccumulate-outgoing-args -Wall -Wextra -Waggregate-return -Wcast-qual -Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wno-format -Wimplicit -Wimport -Winit-self -Winvalid-pch -Wjump-misses-init -Wlogical-op -Werror=missing-braces -Werror=missing-declarations -Wno-missing-format-attribute -Wmissing-include-dirs -Wmultichar -Wpacked -Wpointer-arith -Wreturn-type -Wsequence-point -Wsign-compare -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-default -Werror=undef -Wno-unused -Wvariadic-macros -Wwrite-strings -Wc++-compat -Werror=declaration-after-statement -Werror=implicit-function-declaration -Werror=missing-prototypes -Werror=nested-externs -Werror=old-style-definition -Werror=strict-prototypes -fvisibility=hidden -Isrc/embed/. -Isrc -o src/embed/api.o -c src/embed/api.c
+gcc -I./include -I./include/pmc -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -g  -fPIC  -fpermissive -falign-functions=16 -funit-at-a-time -fexcess-precision=standard -maccumulate-outgoing-args -Wall -Wextra -Waggregate-return -Wcast-qual -Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wno-format -Wimplicit -Wimport -Winit-self -Winvalid-pch -Wjump-misses-init -Wlogical-op -Werror=missing-braces -Werror=missing-declarations -Wno-missing-format-attribute -Wmissing-include-dirs -Wmultichar -Wpacked -Wpointer-arith -Wreturn-type -Wsequence-point -Wsign-compare -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-default -Werror=undef -Wno-unused -Wvariadic-macros -Wwrite-strings -Wc++-compat -Werror=declaration-after-statement -Werror=implicit-function-declaration -Werror=missing-prototypes -Werror=nested-externs -Werror=old-style-definition -Werror=strict-prototypes -fvisibility=hidden -Isrc/embed/. -Isrc -o src/embed/bytecode.o -c src/embed/bytecode.c
+gcc -I./include -I./include/pmc -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -g  -fPIC  -fpermissive -falign-functions=16 -funit-at-a-time -fexcess-precision=standard -maccumulate-outgoing-args -Wall -Wextra -Waggregate-return -Wcast-qual -Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wno-format -Wimplicit -Wimport -Winit-self -Winvalid-pch -Wjump-misses-init -Wlogical-op -Werror=missing-braces -Werror=missing-declarations -Wno-missing-format-attribute -Wmissing-include-dirs -Wmultichar -Wpacked -Wpointer-arith -Wreturn-type -Wsequence-point -Wsign-compare -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-default -Werror=undef -Wno-unused -Wvariadic-macros -Wwrite-strings -Wc++-compat -Werror=declaration-after-statement -Werror=implicit-function-declaration -Werror=missing-prototypes -Werror=nested-externs -Werror=old-style-definition -Werror=strict-prototypes -fvisibility=hidden -Isrc/embed/. -Isrc -o src/embed/strings.o -c src/embed/strings.c
+gcc -I./include -I./include/pmc -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -g  -fPIC  -fpermissive -falign-functions=16 -funit-at-a-time -fexcess-precision=standard -maccumulate-outgoing-args -Wall -Wextra -Waggregate-return -Wcast-qual -Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wno-format -Wimplicit -Wimport -Winit-self -Winvalid-pch -Wjump-misses-init -Wlogical-op -Werror=missing-braces -Werror=missing-declarations -Wno-missing-format-attribute -Wmissing-include-dirs -Wmultichar -Wpacked -Wpointer-arith -Wreturn-type -Wsequence-point -Wsign-compare -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-default -Werror=undef -Wno-unused -Wvariadic-macros -Wwrite-strings -Wc++-compat -Werror=declaration-after-statement -Werror=implicit-function-declaration -Werror=missing-prototypes -Werror=nested-externs -Werror=old-style-definition -Werror=strict-prototypes -fvisibility=hidden -Isrc/embed/. -Isrc -o src/embed/pmc.o -c src/embed/pmc.c
+In file included from src/embed/api.c:23:
+src/embed/api.c: In function ‘Parrot_api_get_result’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:60:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+   60 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/api.c: In function ‘Parrot_api_get_exception_backtrace’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:97:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+   97 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/api.c: In function ‘Parrot_api_set_runcore’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:183:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  183 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/api.c: In function ‘Parrot_api_debug_flag’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:241:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  241 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/api.c: In function ‘Parrot_api_flag’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:267:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  267 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/api.c: In function ‘Parrot_api_set_executable_name’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:295:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  295 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/api.c: In function ‘Parrot_api_set_warnings’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:357:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  357 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/api.c: In function ‘Parrot_api_add_library_search_path’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:381:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  381 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/api.c: In function ‘Parrot_api_add_include_search_path’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:408:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  408 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/api.c: In function ‘Parrot_api_add_dynext_search_path’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:431:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  431 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/api.c: In function ‘Parrot_api_set_stdhandle’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:459:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  459 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/api.c: In function ‘Parrot_api_get_runtime_path’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:493:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  493 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/api.c: In function ‘Parrot_api_set_configuration_hash’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:516:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  516 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/api.c: In function ‘Parrot_api_load_language’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:539:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  539 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/api.c: In function ‘Parrot_api_get_compiler’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:562:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  562 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/api.c: In function ‘Parrot_api_set_compiler’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:588:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  588 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/api.c: In function ‘Parrot_api_toggle_gc’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:608:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  608 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/api.c: In function ‘Parrot_api_reset_call_signature’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:636:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  636 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/api.c: In function ‘Parrot_api_wrap_pointer’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:682:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  682 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/api.c: In function ‘Parrot_api_unwrap_pointer’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/api.c:701:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  701 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+In file included from src/embed/bytecode.c:24:
+src/embed/bytecode.c: In function ‘Parrot_api_load_bytecode_file’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/bytecode.c:49:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+   49 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/bytecode.c: In function ‘Parrot_api_load_bytecode_bytes’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/bytecode.c:75:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+   75 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/bytecode.c: In function ‘Parrot_api_ready_bytecode’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/bytecode.c:114:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  114 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+In file included from src/embed/strings.c:21:
+src/embed/strings.c: In function ‘Parrot_api_string_export_ascii’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/strings.c:45:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+   45 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/strings.c: In function ‘Parrot_api_string_free_exported_ascii’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/strings.c:70:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+   70 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/bytecode.c: In function ‘Parrot_api_run_bytecode’:
+src/embed/strings.c: In function ‘Parrot_api_string_export_wchar’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/bytecode.c:153:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  153 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/strings.c:97:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+   97 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/bytecode.c: In function ‘Parrot_api_disassemble_bytecode’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/bytecode.c:184:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  184 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/bytecode.c: In function ‘Parrot_api_serialize_bytecode_pmc’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/bytecode.c:213:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  213 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/strings.c: In function ‘Parrot_api_string_free_exported_wchar’:
+src/embed/bytecode.c: In function ‘Parrot_api_write_bytecode_to_file’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/bytecode.c:239:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  239 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/strings.c:132:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  132 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/strings.c: In function ‘Parrot_api_string_import’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/strings.c:159:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  159 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/strings.c: In function ‘Parrot_api_string_import_ascii’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/strings.c:183:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  183 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/strings.c: In function ‘Parrot_api_string_import_wchar’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/strings.c:207:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  207 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/strings.c: In function ‘Parrot_api_string_import_binary’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/strings.c:246:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  246 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/strings.c: In function ‘Parrot_api_string_byte_length’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/strings.c:271:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  271 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+In file included from src/embed/pmc.c:22:
+src/embed/pmc.c: In function ‘Parrot_api_pmc_new_from_class’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:45:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+   45 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_deserialize’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:70:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+   70 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_deserialize_bytes’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:95:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+   95 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_null’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:119:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  119 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_get_string’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:143:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  143 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_get_integer’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:167:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  167 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_get_float’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:191:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  191 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_get_keyed’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:214:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  214 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_get_keyed_int’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:238:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  238 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_get_keyed_string’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:262:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  262 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_set_string’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:285:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  285 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_set_integer’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:308:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  308 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_set_float’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:331:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  331 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_set_keyed’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:354:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  354 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_set_keyed_int’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:378:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  378 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_set_keyed_string’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:402:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  402 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_box_string’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:426:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  426 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_box_integer’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:450:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  450 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_box_float’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:474:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  474 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_push’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:495:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  495 |     EMBED_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_invoke’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:541:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  541 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_wrap_string_array’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:568:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  568 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_get_class’:
+src/embed/embed_private.h:50:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   50 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:592:5: note: in expansion of macro ‘EMBED_API_CALLIN_NONNULL’
+  592 |     EMBED_API_CALLIN_NONNULL(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_find_method’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:614:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  614 |     EMBED_API_CALLIN(interp_pmc, interp);
+      |     ^~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_serialize’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:636:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  636 |     EMBED_API_CALLIN(interp_pmc, interp);
+      |     ^~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_keep_alive’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:661:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  661 |     EMBED_API_CALLIN(interp_pmc, interp);
+      |     ^~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_new_call_object’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:685:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  685 |     EMBED_API_CALLIN(interp_pmc, interp);
+      |     ^~~~~~~~~~~~~~~~
+src/embed/pmc.c: In function ‘Parrot_api_pmc_setup_signature’:
+src/embed/embed_private.h:33:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   33 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+src/embed/pmc.c:710:5: note: in expansion of macro ‘EMBED_API_CALLIN’
+  710 |     EMBED_API_CALLIN(interp_pmc, interp);
+      |     ^~~~~~~~~~~~~~~~
+/usr/bin/perl tools/build/namealias_c.pl
+Can't exec "gperf": No such file or directory at tools/build/namealias_c.pl line 40.
+gperf not available or failed. Using the prepared src/string/namealias.c
+gcc -I./include -I./include/pmc -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -g  -fPIC  -fpermissive -falign-functions=16 -funit-at-a-time -fexcess-precision=standard -maccumulate-outgoing-args -Wall -Wextra -Waggregate-return -Wcast-qual -Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wno-format -Wimplicit -Wimport -Winit-self -Winvalid-pch -Wjump-misses-init -Wlogical-op -Werror=missing-braces -Werror=missing-declarations -Wno-missing-format-attribute -Wmissing-include-dirs -Wmultichar -Wpacked -Wpointer-arith -Wreturn-type -Wsequence-point -Wsign-compare -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-default -Werror=undef -Wno-unused -Wvariadic-macros -Wwrite-strings -Wc++-compat -Werror=declaration-after-statement -Werror=implicit-function-declaration -Werror=missing-prototypes -Werror=nested-externs -Werror=old-style-definition -Werror=strict-prototypes -fvisibility=hidden -Icompilers/imcc/. -Isrc -o compilers/imcc/api.o -c compilers/imcc/api.c
+frontend/parrot2/prt0.pir out of date. Need to call: make parrot bootstrap-prt0
+compilers/imcc/api.c: In function ‘imcc_get_pir_compreg_api’:
+compilers/imcc/api.c:64:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   64 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+compilers/imcc/api.c:93:5: note: in expansion of macro ‘IMCC_API_CALLIN’
+   93 |     IMCC_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~
+compilers/imcc/api.c: In function ‘imcc_get_pasm_compreg_api’:
+compilers/imcc/api.c:64:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   64 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+compilers/imcc/api.c:119:5: note: in expansion of macro ‘IMCC_API_CALLIN’
+  119 |     IMCC_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~
+compilers/imcc/api.c: In function ‘imcc_compile_file_api’:
+compilers/imcc/api.c:64:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   64 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+compilers/imcc/api.c:171:5: note: in expansion of macro ‘IMCC_API_CALLIN’
+  171 |     IMCC_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~
+compilers/imcc/api.c: In function ‘imcc_preprocess_file_api’:
+compilers/imcc/api.c:64:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   64 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+compilers/imcc/api.c:201:5: note: in expansion of macro ‘IMCC_API_CALLIN’
+  201 |     IMCC_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~
+compilers/imcc/api.c: In function ‘imcc_set_flags_api’:
+compilers/imcc/api.c:64:29: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   64 |             (i)->lo_var_ptr = &_oldtop; \
+      |                             ^
+compilers/imcc/api.c:227:5: note: in expansion of macro ‘IMCC_API_CALLIN’
+  227 |     IMCC_API_CALLIN(interp_pmc, interp)
+      |     ^~~~~~~~~~~~~~~
+compilers/imcc/api.c: In function ‘imcc_get_pir_compreg_api’:
+compilers/imcc/api.c:93:33: warning: variable ‘interp’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+   93 |     IMCC_API_CALLIN(interp_pmc, interp)
+      |                                 ^~~~~~
+compilers/imcc/api.c:62:25: note: in definition of macro ‘IMCC_API_CALLIN’
+   62 |         Interp * const (i) = __api_interp; \
+      |                         ^
+compilers/imcc/api.c: In function ‘imcc_get_pasm_compreg_api’:
+compilers/imcc/api.c:119:33: warning: variable ‘interp’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+  119 |     IMCC_API_CALLIN(interp_pmc, interp)
+      |                                 ^~~~~~
+compilers/imcc/api.c:62:25: note: in definition of macro ‘IMCC_API_CALLIN’
+   62 |         Interp * const (i) = __api_interp; \
+      |                         ^
+compilers/imcc/api.c: In function ‘imcc_compile_file_api’:
+compilers/imcc/api.c:171:33: warning: variable ‘interp’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+  171 |     IMCC_API_CALLIN(interp_pmc, interp)
+      |                                 ^~~~~~
+compilers/imcc/api.c:62:25: note: in definition of macro ‘IMCC_API_CALLIN’
+   62 |         Interp * const (i) = __api_interp; \
+      |                         ^
+compilers/imcc/api.c: In function ‘imcc_preprocess_file_api’:
+compilers/imcc/api.c:201:33: warning: variable ‘interp’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+  201 |     IMCC_API_CALLIN(interp_pmc, interp)
+      |                                 ^~~~~~
+compilers/imcc/api.c:62:25: note: in definition of macro ‘IMCC_API_CALLIN’
+   62 |         Interp * const (i) = __api_interp; \
+      |                         ^
+compilers/imcc/api.c: In function ‘imcc_set_flags_api’:
+compilers/imcc/api.c:227:33: warning: variable ‘interp’ might be clobbered by ‘longjmp’ or ‘vfork’ [-Wclobbered]
+  227 |     IMCC_API_CALLIN(interp_pmc, interp)
+      |                                 ^~~~~~
+compilers/imcc/api.c:62:25: note: in definition of macro ‘IMCC_API_CALLIN’
+   62 |         Interp * const (i) = __api_interp; \
+      |                         ^
+mkdir -p blib/lib
+mkdir -p blib/lib
+ar cr blib/lib/libparrot.a  src/string/api.o src/ops/core_ops.o src/atomic/gcc_x86.o src/core_pmcs.o src/datatypes.o src/debug.o src/disassemble.o src/dynext.o src/embed/api.o src/embed/bytecode.o src/embed/strings.o src/embed/pmc.o src/string/encoding.o src/exceptions.o src/exit.o src/extend.o src/extend_vtable.o src/alarm.o src/gc/alloc_memory.o src/gc/alloc_resources.o src/gc/api.o src/gc/gc_ms.o src/gc/gc_inf.o src/gc/gc_ms2.o src/gc/gc_gms.o src/gc/mark_sweep.o src/gc/system.o src/gc/fixed_allocator.o src/gc/variable_size_pool.o src/gc/string_gc.o src/global_setup.o src/hash.o src/hll.o src/call/pcc.o src/call/args.o src/interp/inter_cb.o src/interp/api.o src/call/ops.o src/call/context.o src/call/context_accessors.o src/key.o src/library.o src/list.o src/pointer_array.o src/string/sprintf.o src/multidispatch.o src/namespace.o src/nci/api.o src/nci/signatures.o src/nci/core_thunks.o src/nci/extra_thunks.o src/oo.o src/packfile/object_serialization.o src/pmc.o src/runcore/main.o src/runcore/cores.o src/runcore/profiling.o src/runcore/subprof.o src/scheduler.o src/thread.o src/events.o src/string/spf_render.o src/string/spf_vtable.o src/string/namealias.o src/sub.o src/runcore/trace.o src/utils.o src/vtables.o src/warnings.o src/packfile/api.o src/packfile/output.o src/packfile/pf_items.o src/packfile/segments.o src/longopt.o src/platform/generic/io.o src/platform/generic/socket.o src/platform/generic/file.o src/platform/generic/time.o src/platform/generic/encoding.o src/platform/generic/env.o src/platform/generic/cpu_type.o src/platform/generic/num_cpus.o src/platform/generic/dl.o src/platform/generic/math.o src/platform/generic/itimer.o src/platform/generic/exec.o src/platform/generic/misc.o src/platform/generic/hires_timer.o src/platform/generic/sysmem.o src/platform/generic/uid.o src/platform/generic/error.o src/platform/generic/entropy.o  src/io/api.o src/io/buffer.o src/io/filehandle.o src/io/socket.o src/io/stringhandle.o src/io/pipe.o src/io/userhandle.o src/io/utilities.o  src/pmc/default.o src/pmc/null.o src/pmc/env.o src/pmc/key.o src/pmc/unmanagedstruct.o src/pmc/managedstruct.o src/pmc/exception.o src/pmc/parrotlibrary.o src/pmc/parrotinterpreter.o src/pmc/lexpad.o src/pmc/timer.o src/pmc/pointer.o src/pmc/sub.o src/pmc/continuation.o src/pmc/coroutine.o src/pmc/nci.o src/pmc/float.o src/pmc/integer.o src/pmc/bigint.o src/pmc/bignum.o src/pmc/complex.o src/pmc/string.o src/pmc/boolean.o src/pmc/fixedintegerarray.o src/pmc/iterator.o src/pmc/fixedstringarray.o src/pmc/hash.o src/pmc/orderedhash.o src/pmc/oplib.o src/pmc/opcode.o src/pmc/callcontext.o src/pmc/addrregistry.o src/pmc/alarm.o src/pmc/arrayiterator.o src/pmc/bytebuffer.o src/pmc/callback.o src/pmc/capture.o src/pmc/class.o src/pmc/eventhandler.o src/pmc/exceptionhandler.o src/pmc/exporter.o src/pmc/filehandle.o src/pmc/fixedbooleanarray.o src/pmc/fixedfloatarray.o src/pmc/fixedpmcarray.o src/pmc/handle.o src/pmc/hashiterator.o src/pmc/hashiteratorkey.o src/pmc/imageiofreeze.o src/pmc/imageiosize.o src/pmc/imageiostrings.o src/pmc/imageiothaw.o src/pmc/imccompiler.o src/pmc/lexinfo.o src/pmc/mappedbytearray.o src/pmc/multisub.o src/pmc/namespace.o src/pmc/nativepccmethod.o src/pmc/object.o src/pmc/orderedhashiterator.o src/pmc/os.o src/pmc/packfile.o src/pmc/packfileannotation.o src/pmc/packfileannotations.o src/pmc/packfilebytecodesegment.o src/pmc/packfileconstanttable.o src/pmc/packfiledebug.o src/pmc/packfiledirectory.o src/pmc/packfileopmap.o src/pmc/packfilerawsegment.o src/pmc/packfilesegment.o src/pmc/packfileview.o src/pmc/pmclist.o src/pmc/pmcproxy.o src/pmc/proxy.o src/pmc/ptr.o src/pmc/ptrbuf.o src/pmc/ptrobj.o src/pmc/resizablebooleanarray.o src/pmc/resizablefloatarray.o src/pmc/resizableintegerarray.o src/pmc/resizablepmcarray.o src/pmc/resizablestringarray.o src/pmc/role.o src/pmc/scalar.o src/pmc/scheduler.o src/pmc/schedulermessage.o src/pmc/sockaddr.o src/pmc/socket.o src/pmc/stringbuilder.o src/pmc/stringhandle.o src/pmc/stringiterator.o src/pmc/structview.o src/pmc/task.o src/pmc/undef.o src/string/encoding/shared.o src/string/encoding/tables.o src/string/encoding/null.o src/string/encoding/ascii.o src/string/encoding/latin1.o src/string/encoding/binary.o src/string/encoding/utf8.o src/string/encoding/utf16.o src/string/encoding/ucs2.o src/string/encoding/ucs4.o compilers/imcc/imcparser.o compilers/imcc/imclexer.o compilers/imcc/imc.o compilers/imcc/main.o compilers/imcc/symreg.o compilers/imcc/instructions.o compilers/imcc/cfg.o compilers/imcc/reg_alloc.o compilers/imcc/sets.o compilers/imcc/debug.o compilers/imcc/optimizer.o compilers/imcc/pbc.o compilers/imcc/parser_util.o compilers/imcc/pcc.o compilers/imcc/api.o
+gcc -shared -L/usr/local/lib -fstack-protector-strong -fPIC -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all  -o blib/lib/libparrot.so.8.2.0 -Wl,-soname=libparrot.so.8.2.0 \
+  src/string/api.o src/ops/core_ops.o src/atomic/gcc_x86.o src/core_pmcs.o src/datatypes.o src/debug.o src/disassemble.o src/dynext.o src/embed/api.o src/embed/bytecode.o src/embed/strings.o src/embed/pmc.o src/string/encoding.o src/exceptions.o src/exit.o src/extend.o src/extend_vtable.o src/alarm.o src/gc/alloc_memory.o src/gc/alloc_resources.o src/gc/api.o src/gc/gc_ms.o src/gc/gc_inf.o src/gc/gc_ms2.o src/gc/gc_gms.o src/gc/mark_sweep.o src/gc/system.o src/gc/fixed_allocator.o src/gc/variable_size_pool.o src/gc/string_gc.o src/global_setup.o src/hash.o src/hll.o src/call/pcc.o src/call/args.o src/interp/inter_cb.o src/interp/api.o src/call/ops.o src/call/context.o src/call/context_accessors.o src/key.o src/library.o src/list.o src/pointer_array.o src/string/sprintf.o src/multidispatch.o src/namespace.o src/nci/api.o src/nci/signatures.o src/nci/core_thunks.o src/nci/extra_thunks.o src/oo.o src/packfile/object_serialization.o src/pmc.o src/runcore/main.o src/runcore/cores.o src/runcore/profiling.o src/runcore/subprof.o src/scheduler.o src/thread.o src/events.o src/string/spf_render.o src/string/spf_vtable.o src/string/namealias.o src/sub.o src/runcore/trace.o src/utils.o src/vtables.o src/warnings.o src/packfile/api.o src/packfile/output.o src/packfile/pf_items.o src/packfile/segments.o src/longopt.o src/platform/generic/io.o src/platform/generic/socket.o src/platform/generic/file.o src/platform/generic/time.o src/platform/generic/encoding.o src/platform/generic/env.o src/platform/generic/cpu_type.o src/platform/generic/num_cpus.o src/platform/generic/dl.o src/platform/generic/math.o src/platform/generic/itimer.o src/platform/generic/exec.o src/platform/generic/misc.o src/platform/generic/hires_timer.o src/platform/generic/sysmem.o src/platform/generic/uid.o src/platform/generic/error.o src/platform/generic/entropy.o  src/io/api.o src/io/buffer.o src/io/filehandle.o src/io/socket.o src/io/stringhandle.o src/io/pipe.o src/io/userhandle.o src/io/utilities.o  src/pmc/default.o src/pmc/null.o src/pmc/env.o src/pmc/key.o src/pmc/unmanagedstruct.o src/pmc/managedstruct.o src/pmc/exception.o src/pmc/parrotlibrary.o src/pmc/parrotinterpreter.o src/pmc/lexpad.o src/pmc/timer.o src/pmc/pointer.o src/pmc/sub.o src/pmc/continuation.o src/pmc/coroutine.o src/pmc/nci.o src/pmc/float.o src/pmc/integer.o src/pmc/bigint.o src/pmc/bignum.o src/pmc/complex.o src/pmc/string.o src/pmc/boolean.o src/pmc/fixedintegerarray.o src/pmc/iterator.o src/pmc/fixedstringarray.o src/pmc/hash.o src/pmc/orderedhash.o src/pmc/oplib.o src/pmc/opcode.o src/pmc/callcontext.o src/pmc/addrregistry.o src/pmc/alarm.o src/pmc/arrayiterator.o src/pmc/bytebuffer.o src/pmc/callback.o src/pmc/capture.o src/pmc/class.o src/pmc/eventhandler.o src/pmc/exceptionhandler.o src/pmc/exporter.o src/pmc/filehandle.o src/pmc/fixedbooleanarray.o src/pmc/fixedfloatarray.o src/pmc/fixedpmcarray.o src/pmc/handle.o src/pmc/hashiterator.o src/pmc/hashiteratorkey.o src/pmc/imageiofreeze.o src/pmc/imageiosize.o src/pmc/imageiostrings.o src/pmc/imageiothaw.o src/pmc/imccompiler.o src/pmc/lexinfo.o src/pmc/mappedbytearray.o src/pmc/multisub.o src/pmc/namespace.o src/pmc/nativepccmethod.o src/pmc/object.o src/pmc/orderedhashiterator.o src/pmc/os.o src/pmc/packfile.o src/pmc/packfileannotation.o src/pmc/packfileannotations.o src/pmc/packfilebytecodesegment.o src/pmc/packfileconstanttable.o src/pmc/packfiledebug.o src/pmc/packfiledirectory.o src/pmc/packfileopmap.o src/pmc/packfilerawsegment.o src/pmc/packfilesegment.o src/pmc/packfileview.o src/pmc/pmclist.o src/pmc/pmcproxy.o src/pmc/proxy.o src/pmc/ptr.o src/pmc/ptrbuf.o src/pmc/ptrobj.o src/pmc/resizablebooleanarray.o src/pmc/resizablefloatarray.o src/pmc/resizableintegerarray.o src/pmc/resizablepmcarray.o src/pmc/resizablestringarray.o src/pmc/role.o src/pmc/scalar.o src/pmc/scheduler.o src/pmc/schedulermessage.o src/pmc/sockaddr.o src/pmc/socket.o src/pmc/stringbuilder.o src/pmc/stringhandle.o src/pmc/stringiterator.o src/pmc/structview.o src/pmc/task.o src/pmc/undef.o src/string/encoding/shared.o src/string/encoding/tables.o src/string/encoding/null.o src/string/encoding/ascii.o src/string/encoding/latin1.o src/string/encoding/binary.o src/string/encoding/utf8.o src/string/encoding/utf16.o src/string/encoding/ucs2.o src/string/encoding/ucs4.o compilers/imcc/imcparser.o compilers/imcc/imclexer.o compilers/imcc/imc.o compilers/imcc/main.o compilers/imcc/symreg.o compilers/imcc/instructions.o compilers/imcc/cfg.o compilers/imcc/reg_alloc.o compilers/imcc/sets.o compilers/imcc/debug.o compilers/imcc/optimizer.o compilers/imcc/pbc.o compilers/imcc/parser_util.o compilers/imcc/pcc.o compilers/imcc/api.o -ldl -lm -lpthread -lcrypt -lrt 
+: blib/lib/libparrot.a
+/usr/bin/perl tools/build/addgenerated.pl "blib/lib/libparrot.a" "[main]" lib
+( cd blib/lib ; ln -sf libparrot.so.8.2.0 libparrot.so )
+/usr/bin/perl tools/build/addgenerated.pl "blib/lib/libparrot.so" "[main]" lib
+/usr/bin/perl tools/build/addgenerated.pl "blib/lib/libparrot.so.8.2.0" "[main]" lib
+cp tools/dev/gdb-pp-load.py blib/lib/libparrot.so.8.2.0-gdb.py
+cp tools/dev/gdb-pp.py blib/lib/GDBPrettyPrint.py
+gcc -o miniparrot frontend/parrot/main.o src/null_config.o \
+  "-Wl,-rpath=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -L"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -lparrot  -ldl -lm -lpthread -lcrypt -lrt -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all  
+gcc -o pbc_dump \
+  frontend/pbc_dump/main.o \
+  frontend/pbc_dump/packdump.o "-Wl,-rpath=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -L"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -lparrot  -ldl -lm -lpthread -lcrypt -lrt -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all  
+gcc -o pbc_disassemble \
+  frontend/pbc_disassemble/main.o \
+  "-Wl,-rpath=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -L"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -lparrot  -ldl -lm -lpthread -lcrypt -lrt -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all  
+/usr/bin/perl tools/build/gen_version.pl >runtime/parrot/include/parrot_version.pir
+./miniparrot -Iruntime/parrot/include -o frontend/parrot2/prt0.pbc frontend/parrot2/prt0.pir
+./miniparrot -Iruntime/parrot/include config_lib.pir > runtime/parrot/include/config.fpmc
+./miniparrot frontend/parrot2/build.pir frontend/parrot2/prt0.pbc
+/usr/bin/perl tools/build/parrot_config_c.pl > src/parrot_config.c
+/usr/bin/perl tools/build/addgenerated.pl "src/parrot_config.c" "[]"
+gcc -I./include -I./include/pmc -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -g  -fPIC  -fpermissive -falign-functions=16 -funit-at-a-time -fexcess-precision=standard -maccumulate-outgoing-args -Wall -Wextra -Waggregate-return -Wcast-qual -Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wno-format -Wimplicit -Wimport -Winit-self -Winvalid-pch -Wjump-misses-init -Wlogical-op -Werror=missing-braces -Werror=missing-declarations -Wno-missing-format-attribute -Wmissing-include-dirs -Wmultichar -Wpacked -Wpointer-arith -Wreturn-type -Wsequence-point -Wsign-compare -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-default -Werror=undef -Wno-unused -Wvariadic-macros -Wwrite-strings -Wc++-compat -Werror=declaration-after-statement -Werror=implicit-function-declaration -Werror=missing-prototypes -Werror=nested-externs -Werror=old-style-definition -Werror=strict-prototypes -fvisibility=hidden -Isrc/. -Isrc -o src/parrot_config.o -c src/parrot_config.c
+gcc -I./include -I./include/pmc -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -g  -fPIC  -fpermissive -falign-functions=16 -funit-at-a-time -fexcess-precision=standard -maccumulate-outgoing-args -Wall -Wextra -Waggregate-return -Wcast-qual -Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wno-format -Wimplicit -Wimport -Winit-self -Winvalid-pch -Wjump-misses-init -Wlogical-op -Werror=missing-braces -Werror=missing-declarations -Wno-missing-format-attribute -Wmissing-include-dirs -Wmultichar -Wpacked -Wpointer-arith -Wreturn-type -Wsequence-point -Wsign-compare -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-default -Werror=undef -Wno-unused -Wvariadic-macros -Wwrite-strings -Wc++-compat -Werror=declaration-after-statement -Werror=implicit-function-declaration -Werror=missing-prototypes -Werror=nested-externs -Werror=old-style-definition -Werror=strict-prototypes -fvisibility=hidden -Ifrontend/parrot2/. -Isrc -o frontend/parrot2/prt0.pbc.o -c frontend/parrot2/prt0.pbc.c
+gcc -o parrot_old \
+  frontend/parrot/main.o src/parrot_config.o \
+  "-Wl,-rpath=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -L"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -lparrot  -ldl -lm -lpthread -lcrypt -lrt -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all   -Wl,-E
+gcc -o parrot_debugger \
+  frontend/parrot_debugger/main.o \
+  src/parrot_config.o \
+  "-Wl,-rpath=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -L"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -lparrot  -ldl -lm -lpthread -lcrypt -lrt -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all  
+gcc -o pbc_merge \
+  frontend/pbc_merge/main.o \
+  src/parrot_config.o \
+  "-Wl,-rpath=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -L"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -lparrot  -ldl -lm -lpthread -lcrypt -lrt -Wl,-E -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all  
+gcc -o parrot \
+  frontend/parrot2/main.o frontend/parrot2/prt0.pbc.o src/parrot_config.o \
+  "-Wl,-rpath=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -L"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -lparrot  -ldl -lm -lpthread -lcrypt -lrt -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all   -Wl,-E
+./parrot -o runtime/parrot/include/parrotlib.pbc runtime/parrot/library/parrotlib.pir
+./parrot -o runtime/parrot/library/Test/More.pbc runtime/parrot/library/Test/More.pir
+mkdir -p runtime/parrot/languages/winxed
+./parrot -o winxed.pbc ext/winxed/driver.pir
+./parrot -o runtime/parrot/languages/winxed/winxed.pbc ext/winxed/compiler.pir
+./parrot -o runtime/parrot/library/Regex.pbc ext/nqp-rx/src/stage0/Regex-s0.pir
+./parrot -o runtime/parrot/library/HLL.pbc ext/nqp-rx/src/stage0/HLL-s0.pir
+./parrot -o runtime/parrot/library/P6Regex.pbc ext/nqp-rx/src/stage0/P6Regex-s0.pir
+./parrot -o runtime/parrot/library/nqp-rx.pbc ext/nqp-rx/src/stage0/NQP-s0.pir
+./parrot -o runtime/parrot/library/P6object.pbc runtime/parrot/library/P6object.pir
+./parrot -o runtime/parrot/library/PGE/Dumper.pbc runtime/parrot/library/PGE/Dumper.pir
+./parrot -o runtime/parrot/library/Parrot/Exception.pbc runtime/parrot/library/Parrot/Exception.pir
+./parrot -o runtime/parrot/library/Getopt/Obj.pbc runtime/parrot/library/Getopt/Obj.pir
+./parrot -o runtime/parrot/library/dumper.pbc runtime/parrot/library/dumper.pir
+./parrot -o runtime/parrot/library/PCT/Dumper.pbc compilers/pct/src/PCT/Dumper.pir
+./parrot -o compilers/pct/src/PCT/Node.pbc compilers/pct/src/PCT/Node.pir
+./parrot -o compilers/pct/src/PAST/Node.pbc compilers/pct/src/PAST/Node.pir
+./parrot -o compilers/pct/src/PAST/Compiler.pbc compilers/pct/src/PAST/Compiler.pir
+./parrot -o compilers/pct/src/POST/Node.pbc compilers/pct/src/POST/Node.pir
+./parrot -o compilers/pct/src/POST/Compiler.pbc compilers/pct/src/POST/Compiler.pir
+./parrot -o runtime/parrot/library/PGE/Util.pbc runtime/parrot/library/PGE/Util.pir
+./parrot -o runtime/parrot/library/PGE/Text.pbc runtime/parrot/library/PGE/Text.pir
+./parrot -o runtime/parrot/library/config.pbc runtime/parrot/library/config.pir
+./parrot -o runtime/parrot/library/CGI/QueryHash.pbc runtime/parrot/library/CGI/QueryHash.pir
+./parrot -o runtime/parrot/library/Crow.pbc runtime/parrot/library/Crow.pir
+./parrot -o runtime/parrot/library/Data/Dumper/Base.pbc runtime/parrot/library/Data/Dumper/Base.pir
+./parrot -o runtime/parrot/library/Data/Dumper/Default.pbc runtime/parrot/library/Data/Dumper/Default.pir
+./parrot -o runtime/parrot/library/Data/Dumper.pbc runtime/parrot/library/Data/Dumper.pir
+./parrot -o runtime/parrot/library/Digest/sha256.pbc runtime/parrot/library/Digest/sha256.pir
+./parrot -o runtime/parrot/library/yaml_dumper.pbc runtime/parrot/library/yaml_dumper.pir
+./parrot -o runtime/parrot/library/Iter.pbc runtime/parrot/library/Iter.pir
+./parrot -o runtime/parrot/library/JSON.pbc runtime/parrot/library/JSON.pir
+./parrot -o runtime/parrot/library/Math/Rand.pbc runtime/parrot/library/Math/Rand.pir
+./parrot -o runtime/parrot/library/MIME/Base64.pbc runtime/parrot/library/MIME/Base64.pir
+./parrot -o runtime/parrot/library/NCI/Utils.pbc runtime/parrot/library/NCI/Utils.pir
+./parrot -o runtime/parrot/library/ncurses.pbc runtime/parrot/library/ncurses.pir
+./parrot -o runtime/parrot/library/parrotlib.pbc runtime/parrot/library/parrotlib.pir
+./parrot -o runtime/parrot/library/pcore.pbc runtime/parrot/library/pcore.pir
+./parrot -o runtime/parrot/library/Parrot/Coroutine.pbc runtime/parrot/library/Parrot/Coroutine.pir
+./parrot -o runtime/parrot/library/Range.pbc runtime/parrot/library/Range.pir
+./parrot -o runtime/parrot/library/Stream/Base.pbc runtime/parrot/library/Stream/Base.pir
+./parrot -o runtime/parrot/library/Stream/Combiner.pbc runtime/parrot/library/Stream/Combiner.pir
+./parrot -o runtime/parrot/library/Stream/Coroutine.pbc runtime/parrot/library/Stream/Coroutine.pir
+./parrot -o runtime/parrot/library/Stream/Filter.pbc runtime/parrot/library/Stream/Filter.pir
+./parrot -o runtime/parrot/library/Stream/Lines.pbc runtime/parrot/library/Stream/Lines.pir
+./parrot -o runtime/parrot/library/Stream/ParrotIO.pbc runtime/parrot/library/Stream/ParrotIO.pir
+./parrot -o runtime/parrot/library/Stream/Replay.pbc runtime/parrot/library/Stream/Replay.pir
+./parrot -o runtime/parrot/library/Stream/Sub.pbc runtime/parrot/library/Stream/Sub.pir
+./parrot -o runtime/parrot/library/Stream/Writer.pbc runtime/parrot/library/Stream/Writer.pir
+./parrot -o runtime/parrot/library/String/Utils.pbc runtime/parrot/library/String/Utils.pir
+./parrot -o runtime/parrot/library/TAP/Formatter.pbc runtime/parrot/library/TAP/Formatter.pir
+./parrot -o runtime/parrot/library/TAP/Harness.pbc runtime/parrot/library/TAP/Harness.pir
+./parrot -o runtime/parrot/library/TAP/Parser.pbc runtime/parrot/library/TAP/Parser.pir
+./parrot -o runtime/parrot/library/Test/Builder/Output.pbc runtime/parrot/library/Test/Builder/Output.pir
+./parrot -o runtime/parrot/library/Test/Builder/Test.pbc runtime/parrot/library/Test/Builder/Test.pir
+./parrot -o runtime/parrot/library/Test/Builder/Tester.pbc runtime/parrot/library/Test/Builder/Tester.pir
+./parrot -o runtime/parrot/library/Test/Builder/TestPlan.pbc runtime/parrot/library/Test/Builder/TestPlan.pir
+./parrot -o runtime/parrot/library/Test/Builder.pbc runtime/parrot/library/Test/Builder.pir
+./parrot -o runtime/parrot/library/Test/Class.pbc runtime/parrot/library/Test/Class.pir
+./parrot -o runtime/parrot/library/TclLibrary.pbc runtime/parrot/library/TclLibrary.pir
+./parrot -o runtime/parrot/library/URI.pbc runtime/parrot/library/URI.pir
+./parrot -o runtime/parrot/library/URI/Escape.pbc runtime/parrot/library/URI/Escape.pir
+./parrot -o runtime/parrot/library/YAML/Dumper/Base.pbc runtime/parrot/library/YAML/Dumper/Base.pir
+./parrot -o runtime/parrot/library/YAML/Dumper/Default.pbc runtime/parrot/library/YAML/Dumper/Default.pir
+./parrot -o runtime/parrot/library/YAML/Dumper.pbc runtime/parrot/library/YAML/Dumper.pir
+./parrot -o runtime/parrot/library/libpcre.pbc runtime/parrot/library/libpcre.pir
+./parrot -o runtime/parrot/library/postgres.pbc runtime/parrot/library/postgres.pir
+Invoking Parrot to generate install_config.fpmc
+./parrot config_lib.pir --install > install_config.fpmc
+./parrot winxed.pbc -c --noan tools/dev/pbc_to_exe.winxed
+./parrot -o runtime/parrot/library/PCT/HLLCompiler.pbc compilers/pct/src/PCT/HLLCompiler.pir
+/usr/bin/perl tools/build/addgenerated.pl "install_config.fpmc" "[main]" lib
+cp runtime/parrot/library/nqp-rx.pbc parrot-nqp.pbc
+/usr/bin/perl tools/build/parrot_config_c.pl --install > src/install_config.c
+/usr/bin/perl tools/build/addgenerated.pl "src/install_config.o" "[main]" lib
+gcc -I./include -I./include/pmc -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -g  -fPIC  -fpermissive -falign-functions=16 -funit-at-a-time -fexcess-precision=standard -maccumulate-outgoing-args -Wall -Wextra -Waggregate-return -Wcast-qual -Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wno-format -Wimplicit -Wimport -Winit-self -Winvalid-pch -Wjump-misses-init -Wlogical-op -Werror=missing-braces -Werror=missing-declarations -Wno-missing-format-attribute -Wmissing-include-dirs -Wmultichar -Wpacked -Wpointer-arith -Wreturn-type -Wsequence-point -Wsign-compare -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-default -Werror=undef -Wno-unused -Wvariadic-macros -Wwrite-strings -Wc++-compat -Werror=declaration-after-statement -Werror=implicit-function-declaration -Werror=missing-prototypes -Werror=nested-externs -Werror=old-style-definition -Werror=strict-prototypes -fvisibility=hidden -Isrc/. -Isrc -o src/install_config.o -c src/install_config.c
+./pbc_merge -o runtime/parrot/library/PCT/PAST.pbc \
+  compilers/pct/src/PCT/Node.pbc \
+  compilers/pct/src/PAST/Node.pbc \
+  compilers/pct/src/PAST/Compiler.pbc \
+  compilers/pct/src/POST/Node.pbc \
+  compilers/pct/src/POST/Compiler.pbc
+/usr/bin/perl -e "" > compilers/pge/PGE/builtins_gen.pir
+./parrot -o runtime/parrot/library/PGE.pbc compilers/pge/PGE.pir
+./parrot runtime/parrot/library/nqp-rx.pbc --target=pir -o ext/nqp-rx/src/stage0/nqp-setting.pir ext/nqp-rx/src/stage0/nqp-setting.nqp
+./parrot runtime/parrot/library/PGE/Perl6Grammar.pir --output=compilers/pge/PGE/builtins_gen.pir compilers/pge/PGE/builtins.pg
+./parrot -o runtime/parrot/library/PGE.pbc compilers/pge/PGE.pir
+/usr/bin/perl tools/build/addgenerated.pl "runtime/parrot/library/PGE.pbc" "[main]"
+./parrot -o runtime/parrot/library/PGE/Perl6Grammar.pbc runtime/parrot/library/PGE/Perl6Grammar.pir
+./parrot -o runtime/parrot/library/PCT/Grammar.pbc compilers/pct/src/PCT/Grammar.pir
+./parrot -o runtime/parrot/library/PGE/Hs.pbc runtime/parrot/library/PGE/Hs.pir
+./parrot -o runtime/parrot/library/PGE/Glob.pbc runtime/parrot/library/PGE/Glob.pir
+./parrot runtime/parrot/library/PGE/Perl6Grammar.pbc --output=compilers/tge/TGE/Parser.pir compilers/tge/TGE/Parser.pg
+./parrot -o runtime/parrot/library/PCT.pbc compilers/pct/PCT.pir
+./parrot runtime/parrot/library/PGE/Perl6Grammar.pbc --output=compilers/data_json/data_json/grammar.pir compilers/data_json/data_json/grammar.pg
+./parrot -o pbc_to_exe.pbc tools/dev/pbc_to_exe.pir
+./parrot pbc_to_exe.pbc pbc_to_exe.pbc
+/usr/bin/perl tools/build/addgenerated.pl "compilers/tge/TGE/Parser.pir" "[tge]"
+./parrot -o runtime/parrot/library/TGE.pbc compilers/tge/TGE.pir
+/usr/bin/perl tools/build/addgenerated.pl "runtime/parrot/library/TGE.pbc" "[main]"
+./parrot -o compilers/tge/tgc.pbc compilers/tge/tgc.pir
+/usr/bin/perl tools/build/addgenerated.pl "compilers/tge/tgc.pbc" "[main]"
+./parrot compilers/tge/tgc.pbc --output=compilers/data_json/data_json/pge2pir.pir compilers/data_json/data_json/pge2pir.tg
+./parrot -o compilers/data_json/data_json.pbc compilers/data_json/data_json.pir
+./parrot -o parrot_config.pbc tools/dev/parrot-config.pir
+./pbc_to_exe winxed.pbc
+./parrot -o runtime/parrot/library/nqp-setting.pbc ext/nqp-rx/src/stage0/nqp-setting.pir
+./pbc_to_exe parrot-nqp.pbc
+./parrot pbc_to_exe.pbc parrot_config.pbc
+mkdir -p runtime/parrot/languages/data_json
+cp compilers/data_json/data_json.pbc runtime/parrot/languages/data_json/data_json.pbc
+mkdir -p runtime/parrot/languages/JSON
+./parrot-nqp --target=pir --output=compilers/opsc/gen/Ops/Compiler.pir  compilers/opsc/src/Ops/Compiler.pm
+./parrot-nqp --target=pir --output=compilers/opsc/gen/Ops/Compiler/Actions.pir compilers/opsc/src/Ops/Compiler/Actions.pm
+./parrot-nqp --target=pir --output=compilers/opsc/gen/Ops/Compiler/Grammar.pir compilers/opsc/src/Ops/Compiler/Grammar.pm
+./parrot-nqp --target=pir compilers/data_json/JSON.nqp > runtime/parrot/languages/JSON/JSON.pir
+./parrot-nqp --target=pir --output=compilers/opsc/gen/Ops/Emitter.pir compilers/opsc/src/Ops/Emitter.pm
+./parrot-nqp --target=pir --output=compilers/opsc/gen/Ops/Trans.pir compilers/opsc/src/Ops/Trans.pm
+./parrot-nqp --target=pir --output=compilers/opsc/gen/Ops/Trans/C.pir compilers/opsc/src/Ops/Trans/C.pm
+./parrot-nqp --target=pir --output=compilers/opsc/gen/Ops/Op.pir compilers/opsc/src/Ops/Op.pm
+./parrot-nqp --target=pir --output=compilers/opsc/gen/Ops/OpLib.pir  compilers/opsc/src/Ops/OpLib.pm
+./parrot-nqp --target=pir --output=compilers/opsc/gen/Ops/File.pir compilers/opsc/src/Ops/File.pm
+./parrot-nqp --target=pir runtime/parrot/library/YAML/Tiny.pm > runtime/parrot/library/YAML/Tiny.pir
+./parrot-nqp --target=pir runtime/parrot/library/ProfTest/PIRProfile.nqp > runtime/parrot/library/ProfTest/PIRProfile.pir
+./parrot-nqp --target=pir runtime/parrot/library/ProfTest/NQPProfile.nqp > runtime/parrot/library/ProfTest/NQPProfile.pir
+/usr/bin/perl tools/build/addgenerated.pl "runtime/parrot/library/ProfTest/PIRProfile.pir" "[main]"
+./parrot-nqp --target=pir runtime/parrot/library/ProfTest/Matcher.nqp > runtime/parrot/library/ProfTest/Matcher.pir
+/usr/bin/perl tools/build/addgenerated.pl "runtime/parrot/library/ProfTest/NQPProfile.pir" "[main]"
+./parrot-nqp --target=pir runtime/parrot/library/ProfTest/Want.nqp > runtime/parrot/library/ProfTest/Want.pir
+/usr/bin/perl tools/build/addgenerated.pl "runtime/parrot/library/ProfTest/Matcher.pir" "[main]"
+./parrot -o runtime/parrot/library/ProfTest/PIRProfile.pbc runtime/parrot/library/ProfTest/PIRProfile.pir
+/usr/bin/perl tools/build/addgenerated.pl "runtime/parrot/library/ProfTest/PIRProfile.pbc" "[main]"
+./parrot -o runtime/parrot/library/ProfTest/NQPProfile.pbc runtime/parrot/library/ProfTest/NQPProfile.pir
+./parrot -o runtime/parrot/library/ProfTest/Matcher.pbc runtime/parrot/library/ProfTest/Matcher.pir
+/usr/bin/perl tools/build/addgenerated.pl "runtime/parrot/library/ProfTest/NQPProfile.pbc" "[main]"
+/usr/bin/perl tools/build/addgenerated.pl "runtime/parrot/library/ProfTest/Matcher.pbc" "[main]"
+./parrot -o runtime/parrot/library/opsc.pbc compilers/opsc/opsc.pir
+/usr/bin/perl tools/build/addgenerated.pl "runtime/parrot/library/ProfTest/Want.pir" "[main]"
+./parrot -o runtime/parrot/library/ProfTest/Want.pbc runtime/parrot/library/ProfTest/Want.pir
+/usr/bin/perl tools/build/addgenerated.pl "runtime/parrot/library/ProfTest/Want.pbc" "[main]"
+./pbc_merge -o runtime/parrot/library/ProfTest.pbc runtime/parrot/library/ProfTest/PIRProfile.pbc \
+  runtime/parrot/library/ProfTest/NQPProfile.pbc runtime/parrot/library/ProfTest/Matcher.pbc \
+  runtime/parrot/library/ProfTest/Want.pbc
+/usr/bin/perl tools/build/addgenerated.pl "runtime/parrot/library/ProfTest.pbc" "[main]"
+./parrot-nqp --target=pir compilers/opsc/ops2c.nqp >parrot-ops2c.pir
+./parrot -o runtime/parrot/library/YAML/Tiny.pbc runtime/parrot/library/YAML/Tiny.pir
+/usr/bin/perl tools/build/addgenerated.pl "runtime/parrot/library/YAML/Tiny.pbc" "[main]"
+./parrot -o parrot-ops2c.pbc parrot-ops2c.pir
+./pbc_to_exe parrot-ops2c.pbc
+./parrot-ops2c --dynamic src/dynoplibs/obscure.ops --quiet
+./parrot-ops2c --dynamic src/dynoplibs/math.ops --quiet
+./parrot-ops2c --dynamic src/dynoplibs/trans.ops --quiet
+./parrot-ops2c --dynamic src/dynoplibs/bit.ops --quiet
+./parrot-ops2c --dynamic src/dynoplibs/debug.ops --quiet
+./parrot-ops2c --dynamic src/dynoplibs/sys.ops --quiet
+./parrot-ops2c --dynamic src/dynoplibs/io.ops --quiet
+gcc -I./include -I./include/pmc -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -g  -fPIC  -fpermissive -falign-functions=16 -funit-at-a-time -fexcess-precision=standard -maccumulate-outgoing-args -Wall -Wextra -Waggregate-return -Wcast-qual -Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wno-format -Wimplicit -Wimport -Winit-self -Winvalid-pch -Wjump-misses-init -Wlogical-op -Werror=missing-braces -Werror=missing-declarations -Wno-missing-format-attribute -Wmissing-include-dirs -Wmultichar -Wpacked -Wpointer-arith -Wreturn-type -Wsequence-point -Wsign-compare -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-default -Werror=undef -Wno-unused -Wvariadic-macros -Wwrite-strings -Wc++-compat -Werror=declaration-after-statement -Werror=implicit-function-declaration -Werror=missing-prototypes -Werror=nested-externs -Werror=old-style-definition -Werror=strict-prototypes -fvisibility=hidden -Isrc/dynoplibs/. -Isrc -o src/dynoplibs/obscure_ops.o -c src/dynoplibs/obscure_ops.c
+gcc -I./include -I./include/pmc -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -g  -fPIC  \
+  -fpermissive -falign-functions=16 -funit-at-a-time -fexcess-precision=standard -maccumulate-outgoing-args -Wall -Wextra -Waggregate-return -Wcast-qual -Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wno-format -Wimplicit -Wimport -Winit-self -Winvalid-pch -Wjump-misses-init -Wlogical-op -Werror=missing-braces -Werror=missing-declarations -Wno-missing-format-attribute -Wmissing-include-dirs -Wmultichar -Wpacked -Wpointer-arith -Wreturn-type -Wsequence-point -Wsign-compare -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-default -Werror=undef -Wno-unused -Wvariadic-macros -Wwrite-strings -Wc++-compat -Werror=declaration-after-statement -Werror=implicit-function-declaration -Werror=missing-prototypes -Werror=nested-externs -Werror=old-style-definition -Werror=strict-prototypes -fvisibility=hidden -Wno-unused-parameter \
+  -Isrc/dynoplibs/. -o src/dynoplibs/math_ops.o -c src/dynoplibs/math_ops.c
+gcc -I./include -I./include/pmc -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -g  -fPIC  -fpermissive -falign-functions=16 -funit-at-a-time -fexcess-precision=standard -maccumulate-outgoing-args -Wall -Wextra -Waggregate-return -Wcast-qual -Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wno-format -Wimplicit -Wimport -Winit-self -Winvalid-pch -Wjump-misses-init -Wlogical-op -Werror=missing-braces -Werror=missing-declarations -Wno-missing-format-attribute -Wmissing-include-dirs -Wmultichar -Wpacked -Wpointer-arith -Wreturn-type -Wsequence-point -Wsign-compare -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-default -Werror=undef -Wno-unused -Wvariadic-macros -Wwrite-strings -Wc++-compat -Werror=declaration-after-statement -Werror=implicit-function-declaration -Werror=missing-prototypes -Werror=nested-externs -Werror=old-style-definition -Werror=strict-prototypes -fvisibility=hidden -Isrc/dynoplibs/. -Isrc -o src/dynoplibs/trans_ops.o -c src/dynoplibs/trans_ops.c
+gcc -I./include -I./include/pmc -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -g  -fPIC  -fpermissive -falign-functions=16 -funit-at-a-time -fexcess-precision=standard -maccumulate-outgoing-args -Wall -Wextra -Waggregate-return -Wcast-qual -Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wno-format -Wimplicit -Wimport -Winit-self -Winvalid-pch -Wjump-misses-init -Wlogical-op -Werror=missing-braces -Werror=missing-declarations -Wno-missing-format-attribute -Wmissing-include-dirs -Wmultichar -Wpacked -Wpointer-arith -Wreturn-type -Wsequence-point -Wsign-compare -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-default -Werror=undef -Wno-unused -Wvariadic-macros -Wwrite-strings -Wc++-compat -Werror=declaration-after-statement -Werror=implicit-function-declaration -Werror=missing-prototypes -Werror=nested-externs -Werror=old-style-definition -Werror=strict-prototypes -fvisibility=hidden -Isrc/dynoplibs/. -Isrc -o src/dynoplibs/debug_ops.o -c src/dynoplibs/debug_ops.c
+gcc -I./include -I./include/pmc -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -g  -fPIC  -fpermissive -falign-functions=16 -funit-at-a-time -fexcess-precision=standard -maccumulate-outgoing-args -Wall -Wextra -Waggregate-return -Wcast-qual -Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wno-format -Wimplicit -Wimport -Winit-self -Winvalid-pch -Wjump-misses-init -Wlogical-op -Werror=missing-braces -Werror=missing-declarations -Wno-missing-format-attribute -Wmissing-include-dirs -Wmultichar -Wpacked -Wpointer-arith -Wreturn-type -Wsequence-point -Wsign-compare -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-default -Werror=undef -Wno-unused -Wvariadic-macros -Wwrite-strings -Wc++-compat -Werror=declaration-after-statement -Werror=implicit-function-declaration -Werror=missing-prototypes -Werror=nested-externs -Werror=old-style-definition -Werror=strict-prototypes -fvisibility=hidden -Isrc/dynoplibs/. -Isrc -o src/dynoplibs/sys_ops.o -c src/dynoplibs/sys_ops.c
+gcc -o runtime/parrot/dynext/obscure_ops.so \
+  src/dynoplibs/obscure_ops.o -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all  -shared -L/usr/local/lib -fstack-protector-strong -fPIC   -ldl -lm -lpthread -lcrypt -lrt
+/usr/bin/perl tools/build/addgenerated.pl "runtime/parrot/dynext/obscure_ops.so" "[library]"
+gcc -o runtime/parrot/dynext/math_ops.so \
+  src/dynoplibs/math_ops.o -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all  -shared -L/usr/local/lib -fstack-protector-strong -fPIC   -ldl -lm -lpthread -lcrypt -lrt
+gcc -I./include -I./include/pmc -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -g  -fPIC  -fpermissive -falign-functions=16 -funit-at-a-time -fexcess-precision=standard -maccumulate-outgoing-args -Wall -Wextra -Waggregate-return -Wcast-qual -Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wno-format -Wimplicit -Wimport -Winit-self -Winvalid-pch -Wjump-misses-init -Wlogical-op -Werror=missing-braces -Werror=missing-declarations -Wno-missing-format-attribute -Wmissing-include-dirs -Wmultichar -Wpacked -Wpointer-arith -Wreturn-type -Wsequence-point -Wsign-compare -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-default -Werror=undef -Wno-unused -Wvariadic-macros -Wwrite-strings -Wc++-compat -Werror=declaration-after-statement -Werror=implicit-function-declaration -Werror=missing-prototypes -Werror=nested-externs -Werror=old-style-definition -Werror=strict-prototypes -fvisibility=hidden -Isrc/dynoplibs/. -Isrc -o src/dynoplibs/bit_ops.o -c src/dynoplibs/bit_ops.c
+/usr/bin/perl tools/build/addgenerated.pl "runtime/parrot/dynext/math_ops.so" "[library]"
+gcc -o runtime/parrot/dynext/debug_ops.so \
+  src/dynoplibs/debug_ops.o -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all  -shared -L/usr/local/lib -fstack-protector-strong -fPIC   -ldl -lm -lpthread -lcrypt -lrt
+/usr/bin/perl tools/build/addgenerated.pl "runtime/parrot/dynext/debug_ops.so" "[library]"
+gcc -I./include -I./include/pmc -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -g  -fPIC  -fpermissive -falign-functions=16 -funit-at-a-time -fexcess-precision=standard -maccumulate-outgoing-args -Wall -Wextra -Waggregate-return -Wcast-qual -Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wno-format -Wimplicit -Wimport -Winit-self -Winvalid-pch -Wjump-misses-init -Wlogical-op -Werror=missing-braces -Werror=missing-declarations -Wno-missing-format-attribute -Wmissing-include-dirs -Wmultichar -Wpacked -Wpointer-arith -Wreturn-type -Wsequence-point -Wsign-compare -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-default -Werror=undef -Wno-unused -Wvariadic-macros -Wwrite-strings -Wc++-compat -Werror=declaration-after-statement -Werror=implicit-function-declaration -Werror=missing-prototypes -Werror=nested-externs -Werror=old-style-definition -Werror=strict-prototypes -fvisibility=hidden -Isrc/dynoplibs/. -Isrc -o src/dynoplibs/io_ops.o -c src/dynoplibs/io_ops.c
+./parrot -o runtime/parrot/library/uuid.pbc runtime/parrot/library/uuid.pir
+gcc -o runtime/parrot/dynext/trans_ops.so \
+  src/dynoplibs/trans_ops.o -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all  -shared -L/usr/local/lib -fstack-protector-strong -fPIC   -ldl -lm -lpthread -lcrypt -lrt
+/usr/bin/perl tools/build/addgenerated.pl "runtime/parrot/dynext/trans_ops.so" "[library]"
+gcc -o runtime/parrot/dynext/sys_ops.so \
+  src/dynoplibs/sys_ops.o -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all  -shared -L/usr/local/lib -fstack-protector-strong -fPIC   -ldl -lm -lpthread -lcrypt -lrt
+/usr/bin/perl tools/build/addgenerated.pl "runtime/parrot/dynext/sys_ops.so" "[library]"
+./parrot -o runtime/parrot/library/Configure/genfile.pbc runtime/parrot/library/Configure/genfile.pir
+./parrot -o runtime/parrot/library/pcre.pbc runtime/parrot/library/pcre.pir
+gcc -o runtime/parrot/dynext/io_ops.so \
+  src/dynoplibs/io_ops.o -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all  -shared -L/usr/local/lib -fstack-protector-strong -fPIC   -ldl -lm -lpthread -lcrypt -lrt
+/usr/bin/perl tools/build/addgenerated.pl "runtime/parrot/dynext/io_ops.so" "[library]"
+./parrot -o runtime/parrot/library/Archive/Tar.pbc runtime/parrot/library/Archive/Tar.pir
+./parrot -o runtime/parrot/library/Archive/Zip.pbc runtime/parrot/library/Archive/Zip.pir
+./parrot -o runtime/parrot/library/Config/JSON.pbc runtime/parrot/library/Config/JSON.pir
+./parrot -o runtime/parrot/library/distutils.pbc runtime/parrot/library/distutils.pir
+./parrot -o runtime/parrot/library/HTTP/Message.pbc runtime/parrot/library/HTTP/Message.pir
+./parrot -o runtime/parrot/library/LWP/Protocol.pbc runtime/parrot/library/LWP/Protocol.pir
+./parrot -o runtime/parrot/library/LWP/UserAgent.pbc runtime/parrot/library/LWP/UserAgent.pir
+./parrot -o runtime/parrot/library/osutils.pbc runtime/parrot/library/osutils.pir
+gcc -o runtime/parrot/dynext/bit_ops.so \
+  src/dynoplibs/bit_ops.o -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all  -shared -L/usr/local/lib -fstack-protector-strong -fPIC   -ldl -lm -lpthread -lcrypt -lrt
+/usr/bin/perl tools/build/addgenerated.pl "runtime/parrot/dynext/bit_ops.so" "[library]"
+./parrot -o runtime/parrot/library/Digest/MD5.pbc runtime/parrot/library/Digest/MD5.pir

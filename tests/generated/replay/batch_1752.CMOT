@@ -1,0 +1,268 @@
+#####CMotive
+I32 Case1752 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeI64((I64)(-5031090928592364284),b1,(I64)(9));
+If (actual != (I32)(-1)) { Println("case 1752: VarInt.EncodeI64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1752: VarInt.EncodeI64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1753 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeI64((I64)(-7259887509309346811),b1,(I64)(12));
+If (actual != (I32)(10)) { Println("case 1753: VarInt.EncodeI64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {245,207,238,218,180,206,166,192,201,1,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1753: VarInt.EncodeI64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1754 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeI64((I64)(-6085669522575549359),b1,(I64)(12));
+If (actual != (I32)(10)) { Println("case 1754: VarInt.EncodeI64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {221,142,203,152,128,140,210,244,168,1,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1754: VarInt.EncodeI64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1755 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeI64((I64)(-3779798046479624940),b1,(I64)(8));
+If (actual != (I32)(-1)) { Println("case 1755: VarInt.EncodeI64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1755: VarInt.EncodeI64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1756 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeI64((I64)(-1697213519379964351),b1,(I64)(8));
+If (actual != (I32)(-1)) { Println("case 1756: VarInt.EncodeI64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1756: VarInt.EncodeI64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1757 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeI64((I64)(-8656651228777575441),b1,(I64)(12));
+If (actual != (I32)(10)) { Println("case 1757: VarInt.EncodeI64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {161,208,227,187,175,155,205,162,240,1,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1757: VarInt.EncodeI64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1758 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeI64((I64)(-6841473642368199274),b1,(I64)(12));
+If (actual != (I32)(10)) { Println("case 1758: VarInt.EncodeI64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {211,169,239,152,246,129,230,241,189,1,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1758: VarInt.EncodeI64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1759 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeI64((I64)(-2914646583513118956),b1,(I64)(12));
+If (actual != (I32)(9)) { Println("case 1759: VarInt.EncodeI64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {215,227,215,129,130,232,243,242,80,165,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1759: VarInt.EncodeI64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1760 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeU64((U64)(4411323284433225750),b1,(I64)(8));
+If (actual != (I32)(-1)) { Println("case 1760: VarInt.EncodeU64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1760: VarInt.EncodeU64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1761 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeU64((U64)(14021992222447138077),b1,(I64)(9));
+If (actual != (I32)(-1)) { Println("case 1761: VarInt.EncodeU64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1761: VarInt.EncodeU64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1762 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeU64((U64)(16901046059408095501),b1,(I64)(12));
+If (actual != (I32)(10)) { Println("case 1762: VarInt.EncodeU64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {141,242,163,252,134,251,164,198,234,1,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1762: VarInt.EncodeU64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1763 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeU64((U64)(1409108315861462742),b1,(I64)(12));
+If (actual != (I32)(9)) { Println("case 1763: VarInt.EncodeU64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {214,221,226,199,194,145,138,199,19,165,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1763: VarInt.EncodeU64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1764 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeU64((U64)(13362918403683034640),b1,(I64)(9));
+If (actual != (I32)(-1)) { Println("case 1764: VarInt.EncodeU64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1764: VarInt.EncodeU64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1765 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeU64((U64)(3545677712885382748),b1,(I64)(8));
+If (actual != (I32)(-1)) { Println("case 1765: VarInt.EncodeU64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1765: VarInt.EncodeU64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1766 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeU64((U64)(8696472196786512856),b1,(I64)(12));
+If (actual != (I32)(9)) { Println("case 1766: VarInt.EncodeU64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {216,199,149,196,177,236,132,216,120,165,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1766: VarInt.EncodeU64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1767 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeU64((U64)(17425159893241386429),b1,(I64)(12));
+If (actual != (I32)(10)) { Println("case 1767: VarInt.EncodeU64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {189,171,165,184,155,211,166,233,241,1,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1767: VarInt.EncodeU64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1768 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeU64((U64)(14260539284185859058),b1,(I64)(12));
+If (actual != (I32)(10)) { Println("case 1768: VarInt.EncodeU64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {242,135,155,155,198,157,231,243,197,1,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1768: VarInt.EncodeU64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1769 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeU64((U64)(16431626013204969227),b1,(I64)(12));
+If (actual != (I32)(10)) { Println("case 1769: VarInt.EncodeU64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {139,238,153,249,206,153,183,132,228,1,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1769: VarInt.EncodeU64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1770 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeU64((U64)(667059665685899151),b1,(I64)(12));
+If (actual != (I32)(9)) { Println("case 1770: VarInt.EncodeU64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {143,207,203,137,181,231,247,160,9,165,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1770: VarInt.EncodeU64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1771 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeU64((U64)(7916212853607547100),b1,(I64)(8));
+If (actual != (I32)(-1)) { Println("case 1771: VarInt.EncodeU64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1771: VarInt.EncodeU64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1772 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeU64((U64)(9975510324528559318),b1,(I64)(9));
+If (actual != (I32)(-1)) { Println("case 1772: VarInt.EncodeU64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1772: VarInt.EncodeU64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1773 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeU64((U64)(3393766502181474750),b1,(I64)(12));
+If (actual != (I32)(9)) { Println("case 1773: VarInt.EncodeU64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {190,163,150,233,241,148,197,140,47,165,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1773: VarInt.EncodeU64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1774 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeU64((U64)(18366759439981937625),b1,(I64)(9));
+If (actual != (I32)(-1)) { Println("case 1774: VarInt.EncodeU64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1774: VarInt.EncodeU64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case1775 () {
+obj : VarInt;
+b1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.EncodeU64((U64)(15042265967044556424),b1,(I64)(9));
+If (actual != (I32)(-1)) { Println("case 1775: VarInt.EncodeU64 result"); Println(actual); Return 1; }
+e1 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+k1 : I64 = 0; While (k1 < 12) {
+If (b1[k1] != e1[k1]) { Println("case 1775: VarInt.EncodeU64 buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 main () {
+If (Case1752() != 0) { Return 1; }
+If (Case1753() != 0) { Return 1; }
+If (Case1754() != 0) { Return 1; }
+If (Case1755() != 0) { Return 1; }
+If (Case1756() != 0) { Return 1; }
+If (Case1757() != 0) { Return 1; }
+If (Case1758() != 0) { Return 1; }
+If (Case1759() != 0) { Return 1; }
+If (Case1760() != 0) { Return 1; }
+If (Case1761() != 0) { Return 1; }
+If (Case1762() != 0) { Return 1; }
+If (Case1763() != 0) { Return 1; }
+If (Case1764() != 0) { Return 1; }
+If (Case1765() != 0) { Return 1; }
+If (Case1766() != 0) { Return 1; }
+If (Case1767() != 0) { Return 1; }
+If (Case1768() != 0) { Return 1; }
+If (Case1769() != 0) { Return 1; }
+If (Case1770() != 0) { Return 1; }
+If (Case1771() != 0) { Return 1; }
+If (Case1772() != 0) { Return 1; }
+If (Case1773() != 0) { Return 1; }
+If (Case1774() != 0) { Return 1; }
+If (Case1775() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

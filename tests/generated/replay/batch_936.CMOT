@@ -1,0 +1,268 @@
+#####CMotive
+I32 Case936 () {
+obj : CheckedInt;
+b1 : I64[1] = {1234};
+actual : I32 = obj.Negate((I64)(8859727059041810896),b1);
+If (actual != (I32)(0)) { Println("case 936: CheckedInt.Negate result"); Println(actual); Return 1; }
+e1 : I64[1] = {-8859727059041810896};
+k1 : I64 = 0; While (k1 < 1) {
+If (b1[k1] != e1[k1]) { Println("case 936: CheckedInt.Negate buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case937 () {
+obj : CheckedInt;
+b1 : I64[1] = {1234};
+actual : I32 = obj.Negate((I64)(6484018599515635876),b1);
+If (actual != (I32)(0)) { Println("case 937: CheckedInt.Negate result"); Println(actual); Return 1; }
+e1 : I64[1] = {-6484018599515635876};
+k1 : I64 = 0; While (k1 < 1) {
+If (b1[k1] != e1[k1]) { Println("case 937: CheckedInt.Negate buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case938 () {
+obj : CheckedInt;
+b1 : I64[1] = {1234};
+actual : I32 = obj.Negate((I64)(1583407705631352307),b1);
+If (actual != (I32)(0)) { Println("case 938: CheckedInt.Negate result"); Println(actual); Return 1; }
+e1 : I64[1] = {-1583407705631352307};
+k1 : I64 = 0; While (k1 < 1) {
+If (b1[k1] != e1[k1]) { Println("case 938: CheckedInt.Negate buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case939 () {
+obj : CheckedInt;
+b1 : I64[1] = {1234};
+actual : I32 = obj.Negate((I64)(1),b1);
+If (actual != (I32)(0)) { Println("case 939: CheckedInt.Negate result"); Println(actual); Return 1; }
+e1 : I64[1] = {-1};
+k1 : I64 = 0; While (k1 < 1) {
+If (b1[k1] != e1[k1]) { Println("case 939: CheckedInt.Negate buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case940 () {
+obj : CheckedInt;
+b1 : I64[1] = {1234};
+actual : I32 = obj.Negate((I64)(-2536203631883057523),b1);
+If (actual != (I32)(0)) { Println("case 940: CheckedInt.Negate result"); Println(actual); Return 1; }
+e1 : I64[1] = {2536203631883057523};
+k1 : I64 = 0; While (k1 < 1) {
+If (b1[k1] != e1[k1]) { Println("case 940: CheckedInt.Negate buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case941 () {
+obj : CheckedInt;
+b1 : I64[1] = {1234};
+actual : I32 = obj.Negate((I64)(-224547993939125663),b1);
+If (actual != (I32)(0)) { Println("case 941: CheckedInt.Negate result"); Println(actual); Return 1; }
+e1 : I64[1] = {224547993939125663};
+k1 : I64 = 0; While (k1 < 1) {
+If (b1[k1] != e1[k1]) { Println("case 941: CheckedInt.Negate buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case942 () {
+obj : CheckedInt;
+b1 : I64[1] = {1234};
+actual : I32 = obj.Negate((I64)(4328452278435567188),b1);
+If (actual != (I32)(0)) { Println("case 942: CheckedInt.Negate result"); Println(actual); Return 1; }
+e1 : I64[1] = {-4328452278435567188};
+k1 : I64 = 0; While (k1 < 1) {
+If (b1[k1] != e1[k1]) { Println("case 942: CheckedInt.Negate buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case943 () {
+obj : CheckedInt;
+b1 : I64[1] = {1234};
+actual : I32 = obj.Negate((I64)(5479427989654282318),b1);
+If (actual != (I32)(0)) { Println("case 943: CheckedInt.Negate result"); Println(actual); Return 1; }
+e1 : I64[1] = {-5479427989654282318};
+k1 : I64 = 0; While (k1 < 1) {
+If (b1[k1] != e1[k1]) { Println("case 943: CheckedInt.Negate buffer 1"); Println(k1); Return 1; }
+k1++; }
+Return 0; }
+I32 Case944 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Subtract((I64)(-783381689002492164),(I64)(-4523364118186562218),b2);
+If (actual != (I32)(0)) { Println("case 944: CheckedInt.Subtract result"); Println(actual); Return 1; }
+e2 : I64[1] = {3739982429184070054};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 944: CheckedInt.Subtract buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case945 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Subtract((I64)(-945051459592256369),(I64)(6299800147960738551),b2);
+If (actual != (I32)(0)) { Println("case 945: CheckedInt.Subtract result"); Println(actual); Return 1; }
+e2 : I64[1] = {-7244851607552994920};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 945: CheckedInt.Subtract buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case946 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Subtract((I64)(4328068260871697529),(I64)(8984810223176620975),b2);
+If (actual != (I32)(0)) { Println("case 946: CheckedInt.Subtract result"); Println(actual); Return 1; }
+e2 : I64[1] = {-4656741962304923446};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 946: CheckedInt.Subtract buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case947 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Subtract((I64)(-2190773661847440661),(I64)(-1715407350903041554),b2);
+If (actual != (I32)(0)) { Println("case 947: CheckedInt.Subtract result"); Println(actual); Return 1; }
+e2 : I64[1] = {-475366310944399107};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 947: CheckedInt.Subtract buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case948 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Subtract((I64)(8348827072249452826),(I64)(-4616188130327883028),b2);
+If (actual != (I32)(-2)) { Println("case 948: CheckedInt.Subtract result"); Println(actual); Return 1; }
+e2 : I64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 948: CheckedInt.Subtract buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case949 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Subtract((I64)(-7244757956358344511),(I64)(-4686367845797761126),b2);
+If (actual != (I32)(0)) { Println("case 949: CheckedInt.Subtract result"); Println(actual); Return 1; }
+e2 : I64[1] = {-2558390110560583385};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 949: CheckedInt.Subtract buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case950 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Subtract((I64)(-1200430037751578767),(I64)(387942105225728101),b2);
+If (actual != (I32)(0)) { Println("case 950: CheckedInt.Subtract result"); Println(actual); Return 1; }
+e2 : I64[1] = {-1588372142977306868};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 950: CheckedInt.Subtract buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case951 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Subtract((I64)(6695860407146713938),(I64)(7686660211033553810),b2);
+If (actual != (I32)(0)) { Println("case 951: CheckedInt.Subtract result"); Println(actual); Return 1; }
+e2 : I64[1] = {-990799803886839872};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 951: CheckedInt.Subtract buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case952 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Subtract((I64)(1383554566310659064),(I64)(-8309443869527116431),b2);
+If (actual != (I32)(-2)) { Println("case 952: CheckedInt.Subtract result"); Println(actual); Return 1; }
+e2 : I64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 952: CheckedInt.Subtract buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case953 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Subtract((I64)(-1252223504339263938),(I64)(-7802335525181196413),b2);
+If (actual != (I32)(0)) { Println("case 953: CheckedInt.Subtract result"); Println(actual); Return 1; }
+e2 : I64[1] = {6550112020841932475};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 953: CheckedInt.Subtract buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case954 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Subtract((I64)(-4506979127463304914),(I64)(-5140441068120490523),b2);
+If (actual != (I32)(0)) { Println("case 954: CheckedInt.Subtract result"); Println(actual); Return 1; }
+e2 : I64[1] = {633461940657185609};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 954: CheckedInt.Subtract buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case955 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Subtract((I64)(2771879066707934328),(I64)(-6710822811114990381),b2);
+If (actual != (I32)(-2)) { Println("case 955: CheckedInt.Subtract result"); Println(actual); Return 1; }
+e2 : I64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 955: CheckedInt.Subtract buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case956 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Subtract((I64)(7661859702101677901),(I64)(2863588698058936588),b2);
+If (actual != (I32)(0)) { Println("case 956: CheckedInt.Subtract result"); Println(actual); Return 1; }
+e2 : I64[1] = {4798271004042741313};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 956: CheckedInt.Subtract buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case957 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Subtract((I64)(6586524316081716609),(I64)(-282092657963661279),b2);
+If (actual != (I32)(0)) { Println("case 957: CheckedInt.Subtract result"); Println(actual); Return 1; }
+e2 : I64[1] = {6868616974045377888};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 957: CheckedInt.Subtract buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case958 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Subtract((I64)(-6485581644004972029),(I64)(8500493635792200410),b2);
+If (actual != (I32)(-2)) { Println("case 958: CheckedInt.Subtract result"); Println(actual); Return 1; }
+e2 : I64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 958: CheckedInt.Subtract buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case959 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Subtract((I64)(-4851027753095733696),(I64)(-7292629761878901797),b2);
+If (actual != (I32)(0)) { Println("case 959: CheckedInt.Subtract result"); Println(actual); Return 1; }
+e2 : I64[1] = {2441602008783168101};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 959: CheckedInt.Subtract buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 main () {
+If (Case936() != 0) { Return 1; }
+If (Case937() != 0) { Return 1; }
+If (Case938() != 0) { Return 1; }
+If (Case939() != 0) { Return 1; }
+If (Case940() != 0) { Return 1; }
+If (Case941() != 0) { Return 1; }
+If (Case942() != 0) { Return 1; }
+If (Case943() != 0) { Return 1; }
+If (Case944() != 0) { Return 1; }
+If (Case945() != 0) { Return 1; }
+If (Case946() != 0) { Return 1; }
+If (Case947() != 0) { Return 1; }
+If (Case948() != 0) { Return 1; }
+If (Case949() != 0) { Return 1; }
+If (Case950() != 0) { Return 1; }
+If (Case951() != 0) { Return 1; }
+If (Case952() != 0) { Return 1; }
+If (Case953() != 0) { Return 1; }
+If (Case954() != 0) { Return 1; }
+If (Case955() != 0) { Return 1; }
+If (Case956() != 0) { Return 1; }
+If (Case957() != 0) { Return 1; }
+If (Case958() != 0) { Return 1; }
+If (Case959() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

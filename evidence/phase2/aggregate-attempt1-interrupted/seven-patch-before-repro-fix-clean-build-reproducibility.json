@@ -1,0 +1,883 @@
+{
+  "format": 1,
+  "status": "FAIL",
+  "scope": "two fresh offline Linux builds; byte-identical interpreted EXZ outputs",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.64",
+    "libc": [
+      "glibc",
+      "2.41"
+    ]
+  },
+  "commands": [
+    {
+      "name": "compiler-version",
+      "command": [
+        "cc",
+        "--version"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 0.004,
+      "log": "evidence/clean-build-compiler-version.log",
+      "log_sha256": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc",
+      "bytes": 231
+    },
+    {
+      "name": "perl-version",
+      "command": [
+        "perl",
+        "-e",
+        "print qq($^V\\n)"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 0.005,
+      "log": "evidence/clean-build-perl-version.log",
+      "log_sha256": "3ef322064a9597ba36f9159d8bc6e6a88d115f0204fd9479f3b2ba59efd20ba0",
+      "bytes": 8
+    },
+    {
+      "name": "make-version",
+      "command": [
+        "make",
+        "--version"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 0.004,
+      "log": "evidence/clean-build-make-version.log",
+      "log_sha256": "cb84250d994234272d0a465014ce2931be76e9e0cb114b9bffa078c3c211e8eb",
+      "bytes": 300
+    },
+    {
+      "name": "loader-version",
+      "command": [
+        "ldd",
+        "--version"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 0.004,
+      "log": "evidence/clean-build-loader-version.log",
+      "log_sha256": "9227cdc8496ecefa3d7d0957a1a3ad7e95085a36e0e5b5193a1ca3dfce996792",
+      "bytes": 287
+    },
+    {
+      "name": "first-bootstrap",
+      "command": [
+        "sh",
+        "tools/bootstrap.sh"
+      ],
+      "cwd": "build/clean-build-zmp5ypm3/first",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 50.114,
+      "log": "evidence/clean-build-first-bootstrap.log",
+      "log_sha256": "cab2e77f62fa20c7a20d6c70e06e853c26641fbc2849a47f6f5f9696dac0f67f",
+      "bytes": 2763
+    },
+    {
+      "name": "first-verify-patches",
+      "command": [
+        "perl",
+        "tools/apply_parrot_patches.pl",
+        "--verify",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/clean-build-zmp5ypm3/first/vendor/parrot-master"
+      ],
+      "cwd": "build/clean-build-zmp5ypm3/first",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 0.116,
+      "log": "evidence/clean-build-first-verify-patches.log",
+      "log_sha256": "7c3b6692ce507c87e7a87fca020e9460ee0e19dda5c21b34dbf016eec521e82b",
+      "bytes": 431
+    },
+    {
+      "name": "first-loader-CMotive",
+      "command": [
+        "ldd",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/clean-build-zmp5ypm3/first/bin/CMotive"
+      ],
+      "cwd": "build/clean-build-zmp5ypm3/first",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 0.017,
+      "log": "evidence/clean-build-first-loader-CMotive.log",
+      "log_sha256": "f00bb9bc46c22ba251b55e36d90e2efec404798c4a1bb9df162b087e5bbf8383",
+      "bytes": 454
+    },
+    {
+      "name": "first-loader-CMotiveBCC",
+      "command": [
+        "ldd",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/clean-build-zmp5ypm3/first/bin/CMotiveBCC"
+      ],
+      "cwd": "build/clean-build-zmp5ypm3/first",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 0.008,
+      "log": "evidence/clean-build-first-loader-CMotiveBCC.log",
+      "log_sha256": "fd251bd547eef655f258bbfdf9f46aeb902d4863e64a705947d491e67a643767",
+      "bytes": 454
+    },
+    {
+      "name": "first-loader-build-tool-images",
+      "command": [
+        "ldd",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/clean-build-zmp5ypm3/first/bin/build-tool-images"
+      ],
+      "cwd": "build/clean-build-zmp5ypm3/first",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 0.017,
+      "log": "evidence/clean-build-first-loader-build-tool-images.log",
+      "log_sha256": "9425cee6742a4b6155fac97af0514e975e985b3dd0be31ca2493186304dbf99b",
+      "bytes": 454
+    },
+    {
+      "name": "first-loader-parrot",
+      "command": [
+        "ldd",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/clean-build-zmp5ypm3/first/vendor/parrot-master/parrot"
+      ],
+      "cwd": "build/clean-build-zmp5ypm3/first",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 0.008,
+      "log": "evidence/clean-build-first-loader-parrot.log",
+      "log_sha256": "afe53923d94efdf93f3e476ed6f24d310b5f6b0245ce36975337183967fe8946",
+      "bytes": 400
+    },
+    {
+      "name": "first-version-CMotive",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/clean-build-zmp5ypm3/first/bin/CMotive",
+        "--version"
+      ],
+      "cwd": "build/clean-build-zmp5ypm3/first",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 0.016,
+      "log": "evidence/clean-build-first-version-CMotive.log",
+      "log_sha256": "86cf20a02539b5459ed9c6594825c019a15e5babad0dcd9e4c62b877a3b381da",
+      "bytes": 100
+    },
+    {
+      "name": "first-version-CMotiveBCC",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/clean-build-zmp5ypm3/first/bin/CMotiveBCC",
+        "--version"
+      ],
+      "cwd": "build/clean-build-zmp5ypm3/first",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 0.009,
+      "log": "evidence/clean-build-first-version-CMotiveBCC.log",
+      "log_sha256": "7e2cbb4bc282e010fb733bd9bc7d2dc034789a4ad000151a991c35977193bf4c",
+      "bytes": 103
+    },
+    {
+      "name": "first-examples",
+      "command": [
+        "sh",
+        "tools/build_examples.sh"
+      ],
+      "cwd": "build/clean-build-zmp5ypm3/first",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 2.48,
+      "log": "evidence/clean-build-first-examples.log",
+      "log_sha256": "434b692204487eb0a0cfe3f4970ec4679933345a6bb6f7c0348fffbd08e83162",
+      "bytes": 128
+    },
+    {
+      "name": "second-bootstrap",
+      "command": [
+        "sh",
+        "tools/bootstrap.sh"
+      ],
+      "cwd": "build/clean-build-zmp5ypm3/second",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 58.901,
+      "log": "evidence/clean-build-second-bootstrap.log",
+      "log_sha256": "bca266681c85a998df5ca262294d102ed46cd10e65b75e5cf3cce090052fc4c5",
+      "bytes": 2768
+    },
+    {
+      "name": "second-verify-patches",
+      "command": [
+        "perl",
+        "tools/apply_parrot_patches.pl",
+        "--verify",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/clean-build-zmp5ypm3/second/vendor/parrot-master"
+      ],
+      "cwd": "build/clean-build-zmp5ypm3/second",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 0.115,
+      "log": "evidence/clean-build-second-verify-patches.log",
+      "log_sha256": "7c3b6692ce507c87e7a87fca020e9460ee0e19dda5c21b34dbf016eec521e82b",
+      "bytes": 431
+    },
+    {
+      "name": "second-loader-CMotive",
+      "command": [
+        "ldd",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/clean-build-zmp5ypm3/second/bin/CMotive"
+      ],
+      "cwd": "build/clean-build-zmp5ypm3/second",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 0.017,
+      "log": "evidence/clean-build-second-loader-CMotive.log",
+      "log_sha256": "4be87d74d4c3fdf6e93a94f1ea4b9451484cb036c4a5909c10f6332064666509",
+      "bytes": 455
+    },
+    {
+      "name": "second-loader-CMotiveBCC",
+      "command": [
+        "ldd",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/clean-build-zmp5ypm3/second/bin/CMotiveBCC"
+      ],
+      "cwd": "build/clean-build-zmp5ypm3/second",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 0.017,
+      "log": "evidence/clean-build-second-loader-CMotiveBCC.log",
+      "log_sha256": "730258c198f1766262440dc61da6e8fc177cc22cb4c623124ec7ebb3ca971164",
+      "bytes": 455
+    },
+    {
+      "name": "second-loader-build-tool-images",
+      "command": [
+        "ldd",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/clean-build-zmp5ypm3/second/bin/build-tool-images"
+      ],
+      "cwd": "build/clean-build-zmp5ypm3/second",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 0.017,
+      "log": "evidence/clean-build-second-loader-build-tool-images.log",
+      "log_sha256": "cb1f367b3e6f4a50c5b898c7fbbbcc9da6687e9b153f9947096fc3c71843ced0",
+      "bytes": 455
+    },
+    {
+      "name": "second-loader-parrot",
+      "command": [
+        "ldd",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/clean-build-zmp5ypm3/second/vendor/parrot-master/parrot"
+      ],
+      "cwd": "build/clean-build-zmp5ypm3/second",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 0.018,
+      "log": "evidence/clean-build-second-loader-parrot.log",
+      "log_sha256": "085b19d028148f8ceb0045c95c9d9f14ac621ab0deb0d10f5c483d577e0cb991",
+      "bytes": 401
+    },
+    {
+      "name": "second-version-CMotive",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/clean-build-zmp5ypm3/second/bin/CMotive",
+        "--version"
+      ],
+      "cwd": "build/clean-build-zmp5ypm3/second",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 0.016,
+      "log": "evidence/clean-build-second-version-CMotive.log",
+      "log_sha256": "86cf20a02539b5459ed9c6594825c019a15e5babad0dcd9e4c62b877a3b381da",
+      "bytes": 100
+    },
+    {
+      "name": "second-version-CMotiveBCC",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/clean-build-zmp5ypm3/second/bin/CMotiveBCC",
+        "--version"
+      ],
+      "cwd": "build/clean-build-zmp5ypm3/second",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 0.017,
+      "log": "evidence/clean-build-second-version-CMotiveBCC.log",
+      "log_sha256": "7e2cbb4bc282e010fb733bd9bc7d2dc034789a4ad000151a991c35977193bf4c",
+      "bytes": 103
+    },
+    {
+      "name": "second-examples",
+      "command": [
+        "sh",
+        "tools/build_examples.sh"
+      ],
+      "cwd": "build/clean-build-zmp5ypm3/second",
+      "exit": 0,
+      "status": "PASS",
+      "seconds": 2.726,
+      "log": "evidence/clean-build-second-examples.log",
+      "log_sha256": "434b692204487eb0a0cfe3f4970ec4679933345a6bb6f7c0348fffbd08e83162",
+      "bytes": 128
+    }
+  ],
+  "builds": [
+    {
+      "name": "first",
+      "directory": "build/clean-build-zmp5ypm3/first",
+      "status": "PASS",
+      "clean_start": true,
+      "loader_resolution": [
+        {
+          "binary": "bin/CMotive",
+          "resolved_library": "build/clean-build-zmp5ypm3/first/lib/libparrot.so.8.2.0",
+          "runtime_sha256": "4ef0b35ca0183f091ace02ccd395b55e471f95163927d87efccc0a2c285c9f14",
+          "own_rebuilt_runtime": true,
+          "log": "evidence/clean-build-first-loader-CMotive.log",
+          "log_sha256": "f00bb9bc46c22ba251b55e36d90e2efec404798c4a1bb9df162b087e5bbf8383"
+        },
+        {
+          "binary": "bin/CMotiveBCC",
+          "resolved_library": "build/clean-build-zmp5ypm3/first/lib/libparrot.so.8.2.0",
+          "runtime_sha256": "4ef0b35ca0183f091ace02ccd395b55e471f95163927d87efccc0a2c285c9f14",
+          "own_rebuilt_runtime": true,
+          "log": "evidence/clean-build-first-loader-CMotiveBCC.log",
+          "log_sha256": "fd251bd547eef655f258bbfdf9f46aeb902d4863e64a705947d491e67a643767"
+        },
+        {
+          "binary": "bin/build-tool-images",
+          "resolved_library": "build/clean-build-zmp5ypm3/first/lib/libparrot.so.8.2.0",
+          "runtime_sha256": "4ef0b35ca0183f091ace02ccd395b55e471f95163927d87efccc0a2c285c9f14",
+          "own_rebuilt_runtime": true,
+          "log": "evidence/clean-build-first-loader-build-tool-images.log",
+          "log_sha256": "9425cee6742a4b6155fac97af0514e975e985b3dd0be31ca2493186304dbf99b"
+        },
+        {
+          "binary": "vendor/parrot-master/parrot",
+          "resolved_library": "build/clean-build-zmp5ypm3/first/vendor/parrot-master/blib/lib/libparrot.so.8.2.0",
+          "runtime_sha256": "4ef0b35ca0183f091ace02ccd395b55e471f95163927d87efccc0a2c285c9f14",
+          "own_rebuilt_runtime": true,
+          "log": "evidence/clean-build-first-loader-parrot.log",
+          "log_sha256": "afe53923d94efdf93f3e476ed6f24d310b5f6b0245ce36975337183967fe8946"
+        }
+      ],
+      "source_inputs_unchanged": true,
+      "native_sha256": {
+        "bin/CMotive": "d3e116252c42986b5373ae5936a4880bd6543c883ace5f7078589288641dca65",
+        "bin/CMotiveBCC": "8dbc51f7335a990a4805d66069a621cab33ee6dd9922607657d95c59eb20ea55",
+        "bin/build-tool-images": "4876bcece5033c8f077f0efd799cd61f64337292811fd07e5145afbf88f94bca",
+        "lib/libparrot.so.8.2.0": "4ef0b35ca0183f091ace02ccd395b55e471f95163927d87efccc0a2c285c9f14"
+      },
+      "exz_sha256": {
+        "examples/classes.exz": "e9a2f4c4686c6ec2e73bc76de25e25072237dc69fcdfbdfc3c03f37f59888e13",
+        "examples/linked.exz": "d6b4f8e2d8e53e6273b067b7379fe017b63ba6328f7196f5c0b94fa540c25419",
+        "examples/math.exz": "b6f21d415c1964a8cb3c2edce1aaa8ef71f95e95e23a0e454d9bfcfb105c7413",
+        "examples/sample-example.exz": "e1b96bbd6c85d53d3fcc95b405025c0787642157e38abba8f19f019573450881",
+        "examples/stl-library-demo.exz": "272f7bb08aecaf5d8acb28cf74cf3824dad8ad20177abeed5aba0b8f88e07d79",
+        "examples/sys-library-demo.exz": "c6284ea3fac4ca2b0303d66b53295ccf287e8eaf97fc16ad217cee7a528b8d26",
+        "libexec/CMotive.exz": "b52c24472166735970e9331f211e43c7302fb48af48989fd6d74661ef97cbd33",
+        "libexec/CMotiveBCC.exz": "32db60bea131efa4c2f2fdd7dd9641da1a76adb3b91c099a7966c2d94aa2377e",
+        "stdlib/CMotiveAndObjective.exz": "7baf110e3b78ef755727be7458cc847a2477e976a77ec93ab84404030840be93",
+        "stdlib/Sys.exz": "85deb08042056445a1ae6bfe3511548e6bcdfd6d36d326de5776da747bc72b19",
+        "stdlib/SysSTL.exz": "5600ab89983554477679b42e773a710872ed9fddbc5064f78295f19a9597ed51"
+      },
+      "sdk_config_sha256": "a9fa6457084bacc1d7157bf9ef4a66c606be8714f6fc70c24b4103036db6677f"
+    },
+    {
+      "name": "second",
+      "directory": "build/clean-build-zmp5ypm3/second",
+      "status": "PASS",
+      "clean_start": true,
+      "loader_resolution": [
+        {
+          "binary": "bin/CMotive",
+          "resolved_library": "build/clean-build-zmp5ypm3/second/lib/libparrot.so.8.2.0",
+          "runtime_sha256": "d76a1d7205b14ac58654dd47a8e8f687852f875ffb0f585cef1aaed79fd6feed",
+          "own_rebuilt_runtime": true,
+          "log": "evidence/clean-build-second-loader-CMotive.log",
+          "log_sha256": "4be87d74d4c3fdf6e93a94f1ea4b9451484cb036c4a5909c10f6332064666509"
+        },
+        {
+          "binary": "bin/CMotiveBCC",
+          "resolved_library": "build/clean-build-zmp5ypm3/second/lib/libparrot.so.8.2.0",
+          "runtime_sha256": "d76a1d7205b14ac58654dd47a8e8f687852f875ffb0f585cef1aaed79fd6feed",
+          "own_rebuilt_runtime": true,
+          "log": "evidence/clean-build-second-loader-CMotiveBCC.log",
+          "log_sha256": "730258c198f1766262440dc61da6e8fc177cc22cb4c623124ec7ebb3ca971164"
+        },
+        {
+          "binary": "bin/build-tool-images",
+          "resolved_library": "build/clean-build-zmp5ypm3/second/lib/libparrot.so.8.2.0",
+          "runtime_sha256": "d76a1d7205b14ac58654dd47a8e8f687852f875ffb0f585cef1aaed79fd6feed",
+          "own_rebuilt_runtime": true,
+          "log": "evidence/clean-build-second-loader-build-tool-images.log",
+          "log_sha256": "cb1f367b3e6f4a50c5b898c7fbbbcc9da6687e9b153f9947096fc3c71843ced0"
+        },
+        {
+          "binary": "vendor/parrot-master/parrot",
+          "resolved_library": "build/clean-build-zmp5ypm3/second/vendor/parrot-master/blib/lib/libparrot.so.8.2.0",
+          "runtime_sha256": "d76a1d7205b14ac58654dd47a8e8f687852f875ffb0f585cef1aaed79fd6feed",
+          "own_rebuilt_runtime": true,
+          "log": "evidence/clean-build-second-loader-parrot.log",
+          "log_sha256": "085b19d028148f8ceb0045c95c9d9f14ac621ab0deb0d10f5c483d577e0cb991"
+        }
+      ],
+      "source_inputs_unchanged": true,
+      "native_sha256": {
+        "bin/CMotive": "dacd9204b02a8f5ab7223bb76b493681989741d5d76b80568890369253b348ee",
+        "bin/CMotiveBCC": "cd3207a9ac5e44d3946cbef871c20b7583597a2e7ca6bca84015b44d6d96328e",
+        "bin/build-tool-images": "1ba3eef04753e06c0f496128a3b1d612b5720b88ba46e15c917ca53e7eba1f4a",
+        "lib/libparrot.so.8.2.0": "d76a1d7205b14ac58654dd47a8e8f687852f875ffb0f585cef1aaed79fd6feed"
+      },
+      "exz_sha256": {
+        "examples/classes.exz": "e9a2f4c4686c6ec2e73bc76de25e25072237dc69fcdfbdfc3c03f37f59888e13",
+        "examples/linked.exz": "d6b4f8e2d8e53e6273b067b7379fe017b63ba6328f7196f5c0b94fa540c25419",
+        "examples/math.exz": "b6f21d415c1964a8cb3c2edce1aaa8ef71f95e95e23a0e454d9bfcfb105c7413",
+        "examples/sample-example.exz": "f144d897799b0f9388f8549f91195ed898ca5ef570c20badb694e8cd51c73931",
+        "examples/stl-library-demo.exz": "1e4b7254f008e8b77f6116aa54d8760b9fec2f455f03d644cc0ea8084e35784e",
+        "examples/sys-library-demo.exz": "3df2480659d5eaa381cf9906dab66c5a727a392f234b0f78f25a99927ed7c1f7",
+        "libexec/CMotive.exz": "b52c24472166735970e9331f211e43c7302fb48af48989fd6d74661ef97cbd33",
+        "libexec/CMotiveBCC.exz": "32db60bea131efa4c2f2fdd7dd9641da1a76adb3b91c099a7966c2d94aa2377e",
+        "stdlib/CMotiveAndObjective.exz": "4d3fe9a2298c2731b17dedbc4487535ae281128049bd6739b66642a83a5987ac",
+        "stdlib/Sys.exz": "7885e3eaf45fe0b1fb5da80cb4e6e44e6fb35bbbcda2b21013f7931b3d387085",
+        "stdlib/SysSTL.exz": "5600ab89983554477679b42e773a710872ed9fddbc5064f78295f19a9597ed51"
+      },
+      "sdk_config_sha256": "b136a408abc760bb42fa4de040ce86543012f211e2df6ad6e622ce330e0aa76f"
+    }
+  ],
+  "comparisons": [
+    {
+      "path": "examples/classes.exz",
+      "bytes": 8192,
+      "canonical_sha256": "e9a2f4c4686c6ec2e73bc76de25e25072237dc69fcdfbdfc3c03f37f59888e13",
+      "first_sha256": "e9a2f4c4686c6ec2e73bc76de25e25072237dc69fcdfbdfc3c03f37f59888e13",
+      "second_sha256": "e9a2f4c4686c6ec2e73bc76de25e25072237dc69fcdfbdfc3c03f37f59888e13",
+      "builds_byte_identical": true,
+      "first_matches_canonical": true,
+      "second_matches_canonical": true
+    },
+    {
+      "path": "examples/linked.exz",
+      "bytes": 8192,
+      "canonical_sha256": "d6b4f8e2d8e53e6273b067b7379fe017b63ba6328f7196f5c0b94fa540c25419",
+      "first_sha256": "d6b4f8e2d8e53e6273b067b7379fe017b63ba6328f7196f5c0b94fa540c25419",
+      "second_sha256": "d6b4f8e2d8e53e6273b067b7379fe017b63ba6328f7196f5c0b94fa540c25419",
+      "builds_byte_identical": true,
+      "first_matches_canonical": true,
+      "second_matches_canonical": true
+    },
+    {
+      "path": "examples/math.exz",
+      "bytes": 8192,
+      "canonical_sha256": "b6f21d415c1964a8cb3c2edce1aaa8ef71f95e95e23a0e454d9bfcfb105c7413",
+      "first_sha256": "b6f21d415c1964a8cb3c2edce1aaa8ef71f95e95e23a0e454d9bfcfb105c7413",
+      "second_sha256": "b6f21d415c1964a8cb3c2edce1aaa8ef71f95e95e23a0e454d9bfcfb105c7413",
+      "builds_byte_identical": true,
+      "first_matches_canonical": true,
+      "second_matches_canonical": true
+    },
+    {
+      "path": "examples/sample-example.exz",
+      "bytes": 126976,
+      "canonical_sha256": "1a37d7119382323a098981801410c8260cc3ff286ddb55ecee315f7435114adc",
+      "first_sha256": "e1b96bbd6c85d53d3fcc95b405025c0787642157e38abba8f19f019573450881",
+      "second_sha256": "f144d897799b0f9388f8549f91195ed898ca5ef570c20badb694e8cd51c73931",
+      "builds_byte_identical": false,
+      "first_matches_canonical": false,
+      "second_matches_canonical": false
+    },
+    {
+      "path": "examples/stl-library-demo.exz",
+      "bytes": 36864,
+      "canonical_sha256": "272f7bb08aecaf5d8acb28cf74cf3824dad8ad20177abeed5aba0b8f88e07d79",
+      "first_sha256": "272f7bb08aecaf5d8acb28cf74cf3824dad8ad20177abeed5aba0b8f88e07d79",
+      "second_sha256": "1e4b7254f008e8b77f6116aa54d8760b9fec2f455f03d644cc0ea8084e35784e",
+      "builds_byte_identical": false,
+      "first_matches_canonical": true,
+      "second_matches_canonical": false
+    },
+    {
+      "path": "examples/sys-library-demo.exz",
+      "bytes": 77824,
+      "canonical_sha256": "f229ffec27d05e6ac2e45ffdb63521d0089eb762977a473bd73e520bbbee328b",
+      "first_sha256": "c6284ea3fac4ca2b0303d66b53295ccf287e8eaf97fc16ad217cee7a528b8d26",
+      "second_sha256": "3df2480659d5eaa381cf9906dab66c5a727a392f234b0f78f25a99927ed7c1f7",
+      "builds_byte_identical": false,
+      "first_matches_canonical": false,
+      "second_matches_canonical": false
+    },
+    {
+      "path": "libexec/CMotive.exz",
+      "bytes": 4096,
+      "canonical_sha256": "b52c24472166735970e9331f211e43c7302fb48af48989fd6d74661ef97cbd33",
+      "first_sha256": "b52c24472166735970e9331f211e43c7302fb48af48989fd6d74661ef97cbd33",
+      "second_sha256": "b52c24472166735970e9331f211e43c7302fb48af48989fd6d74661ef97cbd33",
+      "builds_byte_identical": true,
+      "first_matches_canonical": true,
+      "second_matches_canonical": true
+    },
+    {
+      "path": "libexec/CMotiveBCC.exz",
+      "bytes": 4096,
+      "canonical_sha256": "32db60bea131efa4c2f2fdd7dd9641da1a76adb3b91c099a7966c2d94aa2377e",
+      "first_sha256": "32db60bea131efa4c2f2fdd7dd9641da1a76adb3b91c099a7966c2d94aa2377e",
+      "second_sha256": "32db60bea131efa4c2f2fdd7dd9641da1a76adb3b91c099a7966c2d94aa2377e",
+      "builds_byte_identical": true,
+      "first_matches_canonical": true,
+      "second_matches_canonical": true
+    },
+    {
+      "path": "stdlib/CMotiveAndObjective.exz",
+      "bytes": 126976,
+      "canonical_sha256": "49bd01ad1ab99ba041d3549ca4eb889ca2e6610ca26b023d0e172846a30db93a",
+      "first_sha256": "7baf110e3b78ef755727be7458cc847a2477e976a77ec93ab84404030840be93",
+      "second_sha256": "4d3fe9a2298c2731b17dedbc4487535ae281128049bd6739b66642a83a5987ac",
+      "builds_byte_identical": false,
+      "first_matches_canonical": false,
+      "second_matches_canonical": false
+    },
+    {
+      "path": "stdlib/Sys.exz",
+      "bytes": 77824,
+      "canonical_sha256": "998bfeceb8640d777453f4d9d1ff0b48134b3241ea0c83ef10f39aabafd54134",
+      "first_sha256": "85deb08042056445a1ae6bfe3511548e6bcdfd6d36d326de5776da747bc72b19",
+      "second_sha256": "7885e3eaf45fe0b1fb5da80cb4e6e44e6fb35bbbcda2b21013f7931b3d387085",
+      "builds_byte_identical": false,
+      "first_matches_canonical": false,
+      "second_matches_canonical": false
+    },
+    {
+      "path": "stdlib/SysSTL.exz",
+      "bytes": 28672,
+      "canonical_sha256": "5600ab89983554477679b42e773a710872ed9fddbc5064f78295f19a9597ed51",
+      "first_sha256": "5600ab89983554477679b42e773a710872ed9fddbc5064f78295f19a9597ed51",
+      "second_sha256": "5600ab89983554477679b42e773a710872ed9fddbc5064f78295f19a9597ed51",
+      "builds_byte_identical": true,
+      "first_matches_canonical": true,
+      "second_matches_canonical": true
+    }
+  ],
+  "logs": [
+    {
+      "log": "evidence/clean-build-first-parrot-configure.log",
+      "log_sha256": "f2ee2cf3637c25803abc147147e179a166401cf3bdeb7aa32a5967025a67a663",
+      "bytes": 5597
+    },
+    {
+      "log": "evidence/clean-build-first-parrot-build.log",
+      "log_sha256": "7ef8bd2f38b4d19553bb0233ddbe088ceee248c22a65e6e4da28fd8fd92641ce",
+      "bytes": 312382
+    },
+    {
+      "log": "evidence/clean-build-first-parrot-version.txt",
+      "log_sha256": "fbfa1ed683d8c627522533e78ca55a1dba965e69ffc29db0e5e2c59e91f3ab0d",
+      "bytes": 281
+    },
+    {
+      "log": "evidence/clean-build-second-parrot-configure.log",
+      "log_sha256": "47e61bd06a2874210d02e9900efc842df41c88325ec00eceb1a2809936305fd2",
+      "bytes": 5597
+    },
+    {
+      "log": "evidence/clean-build-second-parrot-build.log",
+      "log_sha256": "d939da449b3700255e54d865f2a4858d85f6f5110f4efa609f3956eb8fb2bedc",
+      "bytes": 312396
+    },
+    {
+      "log": "evidence/clean-build-second-parrot-version.txt",
+      "log_sha256": "fbfa1ed683d8c627522533e78ca55a1dba965e69ffc29db0e5e2c59e91f3ab0d",
+      "bytes": 281
+    }
+  ],
+  "build_identity_unchanged": true,
+  "test_identity_unchanged": true,
+  "input_identity_unchanged": true,
+  "snapshot_identity_unchanged": true,
+  "offline_scope": "Local pinned archives and system build tools; the reviewed bootstrap has no fetch/package-manager step. No network-isolation claim.",
+  "limitations": [
+    "Native ELF/debug files are recorded but not asserted byte-identical across build directories.",
+    "This receipt covers the executing Linux x86_64 host only.",
+    "A source, test, canonical binary or compared EXZ change invalidates this result."
+  ],
+  "source_fingerprint": "07ad60edceaea74ca5ca150d53290f7fa3f227c09aaa443780eb1a2d75b4c727",
+  "test_fingerprint": "a0b68b18924239b9ddb16f94ed18e87d06d8e50467521f5dea80e7d5a037d181",
+  "binary_sha256": {
+    "bin/CMotive": "409b148c29421aa1a03d1dfe4f8f2765ca33f08fc89ab73b63910f0a13053d65",
+    "bin/CMotiveBCC": "f4eb0e4cfef74cee070a338ec1b95e096590976a4be30719f09d7479d5384d7f",
+    "lib/libparrot.so.8.2.0": "1a6bdebd46b0b33b9b7b2f0bdd2595cbd92db1312a2c47c85a113eb5c7018f00",
+    "stdlib/CMotiveAndObjective.exz": "49bd01ad1ab99ba041d3549ca4eb889ca2e6610ca26b023d0e172846a30db93a",
+    "stdlib/Sys.exz": "998bfeceb8640d777453f4d9d1ff0b48134b3241ea0c83ef10f39aabafd54134",
+    "stdlib/SysSTL.exz": "5600ab89983554477679b42e773a710872ed9fddbc5064f78295f19a9597ed51",
+    "libexec/CMotive.exz": "b52c24472166735970e9331f211e43c7302fb48af48989fd6d74661ef97cbd33",
+    "libexec/CMotiveBCC.exz": "32db60bea131efa4c2f2fdd7dd9641da1a76adb3b91c099a7966c2d94aa2377e"
+  },
+  "snapshot_input_sha256": {
+    "Makefile": "cc3fedeb46d63886ee63dd01a599f9fcffe2b0dc99f1025121c7e52b62db8a69",
+    "examples/classes.CMOT": "fd424f21eab660393eaf6decc9590aebb5c5705cb35b48bf28dc73e5fd21a65d",
+    "examples/linked.CMTV": "268c21caad87c4a201e5b87d96b50e056d38e81f6781dd8b92c0edc8817144b7",
+    "examples/math.HMTV": "618bd5ad2401be65d5723c55604d9c2862c29649cb1ef8d023e9ce0dc2e42d20",
+    "examples/sample-example.CMOT": "fa46dd2aca5020afc5157710cfd51a66624b5a821a9ae57905a225ec7746c7ab",
+    "examples/stl-library-demo.CMOT": "decca36df7377c640178a6c300eee6eeef3260d2fc602021e85c7f7b3607e35e",
+    "examples/sys-library-demo.CMOT": "6e899ebbf8cadee05dc99ddf588a205f027b551c61231458d6668482844929a2",
+    "src/compiler.c": "038b0259380aa017dc03456f2de4d403ce2716dc4ba9e944923971856fb0abc2",
+    "src/compiler.h": "3347014b4c9de58049459513e74131f5135f219809dbe799b4b754c4943c10fe",
+    "src/driver.c": "e38292f983cfaeed676d5d35fd3d923370a34f7b670aa1699e3f9814c308e405",
+    "src/driver.h": "5ac0672cb96df0bdfaa31dab59e0aa43dbb1b23b485d4b517a7bbabb734ccdef",
+    "src/exz.c": "a98e04d71c94f69d897785bd40deb73a35249b697309ac1d70d6d62e352e3972",
+    "src/exz.h": "32ce2e391e6cf09bbd3a9ac0462afb1e791f2cb006825f0634e3f821407b9d51",
+    "src/host_bridge.c": "3dc75693d2b9afdfc08b026438e418172ba822ed815a2e7b648da5550a4e741f",
+    "src/host_bridge.h": "a033a780637682a6a86432e202ba42ff51f4f56c9d2c4cfb22b5784efeacc9d4",
+    "src/host_intrinsics.def": "a8e0146fc19a19ebb3d6d387206145ba95666e9551e0630ba6d36fcbacde1eb0",
+    "src/host_services.c": "6af92b1640f5c864a1b59ce96404e7296e8512eb9120d762e8374d9ce99f60d4",
+    "src/host_services.h": "15a3058e26547a21a25cb07612b4a18dea387ddd7f78c5c5d6e7ae12b9ac907f",
+    "src/parrot_bridge.c": "f284f1ffee3819e3afa11f98007ec3600bccef52fec50c94ecff0adfbb343820",
+    "src/parrot_bridge.h": "542165a03d6861195761eb36e7ad04f6664b805169a493369778052a88c9ed65",
+    "src/platform.c": "919b5f69f41d858970e0d8c6d469da16516e8582c0011edc7ea30ddb08a2fdaf",
+    "src/platform.h": "145b65632cd1def0d8a2071cfd58be1a6fd4f540c9449f6b82435b1ef7713df3",
+    "src/preprocess.c": "95398716c6dbc45c29559f672806892cbe95397c90726d078c8a5141a172eb04",
+    "src/preprocess.h": "fa9821f68debab46d725a02d1a93cd4becdb80135a74c6bc2fdce69c27118785",
+    "src/source.c": "76bb6a119a16d9f5a0e6c00a357ea9025586e6ef14c398eae9b9d293f708ac12",
+    "src/source.h": "db5d7af4aab55dedf5600560cd2b9f6c0bffac7f008a78edeecb69580e5078be",
+    "src/tool_images.c": "070e26388e7ab002ee4cea4512143a743213ca50fb7ab97c2c4fd1c345165e69",
+    "src/tool_images.h": "61899311b1d04255b52df3450d874361527efda6556bef63d3a3b68d93c1345e",
+    "src/tool_services.c": "49572b202387c8a301077ec027f9d0ca2d683c56a12567132b78b952e4c30e58",
+    "src/tool_services.h": "b9b3ddda87c08e9427868e3dd2edc7f8e589d9def58266a73be66a897974a6c7",
+    "src/version.h": "6f37b880175d131874312353200f28acd0b531583e1b05d78b584b69e9c84b47",
+    "stdlib/CMotiveAndObjective.CMOT": "4a6c35f44223b4a27f16f038e873183feba2198e4e764c45995f27103d768895",
+    "stdlib/Sys.CMOT": "b862b33cc872cb7b2f0200e98638eb8d45472968290bfe931259561de7479a07",
+    "stdlib/SysSTL.CMOT": "732230d023c1eca24102f344e9bf480965fc7c6113e438b6648778fa07370ae2",
+    "stdlib/baseline-smoke.CMOT": "a1ca3ac985b16b92d215e76fbaed27007c8874c02a8118f7258fe7a894e34931",
+    "stdlib/include/CMotiveAndObjective/AlgorithmsI64.HMOT": "99de28056d70d87a166aa34dd6c5b187e9364cabec36f14f484ccb89778b7986",
+    "stdlib/include/CMotiveAndObjective/ArrayVectorI64.HMOT": "48c425a75ceb59c84c6fb1b524a3b9f5f4a91d71b33ea81961699bd8a1f97494",
+    "stdlib/include/CMotiveAndObjective/Ascii.HMOT": "7ea45009c9e84ba83937d9dd1762b244e7fe987c4431b2cdfdf812deaefaa9c6",
+    "stdlib/include/CMotiveAndObjective/Base64.HMOT": "ef595b3626abf94513979de3a70de0011fbaf50e5e636de347137cf9f3620fa6",
+    "stdlib/include/CMotiveAndObjective/Base64Url.HMOT": "41f390de5d35496472fad9c29e46c3597dd1a4e9c8093af1595a3ae2164e7c74",
+    "stdlib/include/CMotiveAndObjective/BinaryHeapI64.HMOT": "7396e4ca66716fbbad02df6d1f1431e191e146c53202e7acd0b07bcea1e0ef5e",
+    "stdlib/include/CMotiveAndObjective/BitManip.HMOT": "a17900472e37338d59d83e2b4a4bd489a69b404751f145ed6186ff34c648d7b6",
+    "stdlib/include/CMotiveAndObjective/ByteStrings.HMOT": "0e0b355f4c80c1315535daf16528eea540af8e2617cba2a41e412cec44336959",
+    "stdlib/include/CMotiveAndObjective/Bytes.HMOT": "fe9bf8d3fa9b8e85d23c9b895e27f3bd0e6bea787ef6d3496f4323b6fa476306",
+    "stdlib/include/CMotiveAndObjective/CheckedInt.HMOT": "7d2314bdf37c1419550e6b74373478971dd4ad85bcc7fad09f36e549721169cf",
+    "stdlib/include/CMotiveAndObjective/Checksums.HMOT": "dfc0a328ead87b952b73882a688ea6d198778c7374a2289c2ec5b3d2daee93a0",
+    "stdlib/include/CMotiveAndObjective/Csv.HMOT": "fc6715be73e23a158a7710c19971d02384cb9e9b1e3a71eddc1772cb37aab576",
+    "stdlib/include/CMotiveAndObjective/DListI64.HMOT": "32619821587ceb13e26d4bbc9f4002c796275ccbd163761c2a7677b80a2f1fba",
+    "stdlib/include/CMotiveAndObjective/Date.HMOT": "b72a32b7823b3f9f9a93bb5a57e670d7cbc2c33e50b0d3ff7c88d22fda271c35",
+    "stdlib/include/CMotiveAndObjective/Endian.HMOT": "05de23274a98e34d1811b23b063f18df7bfee582ac773fe84b3d220ace9e2f89",
+    "stdlib/include/CMotiveAndObjective/HashMapI64.HMOT": "e0017c140e6478c0ffbc399353c22d8b0d32018248330e2f80b4db155079a323",
+    "stdlib/include/CMotiveAndObjective/HashSetI64.HMOT": "326a79f189d0412ed78e5714a197982c2a0785e138e55de49401dc157eb823fa",
+    "stdlib/include/CMotiveAndObjective/Hex.HMOT": "0a5391acbc596048926f2c98fb7e8d405efd2b1b2ea726abc55a1c6fb1f366d6",
+    "stdlib/include/CMotiveAndObjective/IntegerMath.HMOT": "e6fa3c10e113354ea558663bbf40ccb6b5a0f17d8abd278c51ff4df3a3a3f308",
+    "stdlib/include/CMotiveAndObjective/IntegerText.HMOT": "09bace29f58d091c22b5fd10e77ec66a59f4f8d374a73e472fc67c6aa7a90456",
+    "stdlib/include/CMotiveAndObjective/Internal/DLNode.HMOT": "5b7c15112d342772034c58617e515cd6974801c6a406f3bd7807d727fd8e06da",
+    "stdlib/include/CMotiveAndObjective/Internal/HashOps.HMOT": "e08bf8d84588cb6dd8d81bb45bfa51d6955b713d9e988b381fbb99c94a3799dc",
+    "stdlib/include/CMotiveAndObjective/Internal/JsonLex.HMOT": "2f2d56df980fbcec9ca9784168664e67e8d6418ce9fb804906c42ed859413f8f",
+    "stdlib/include/CMotiveAndObjective/Internal/JsonOps.HMOT": "82dc25680da63e875727a36ef4473aba5f9335c158b4b41bee647c612c83ec40",
+    "stdlib/include/CMotiveAndObjective/Internal/RBNode.HMOT": "175e2a2bd15cae967ac03874342f7bec7499fae14781c677be1e7f9e0c0fdc6c",
+    "stdlib/include/CMotiveAndObjective/Internal/RBTreeOps.HMOT": "c878c32ced563ed28ffa7770fdf077869bacee530203ebc1dac9078c645a0633",
+    "stdlib/include/CMotiveAndObjective/Internal/SLNode.HMOT": "0414ef63a32b3db438add86e415fd6dfd540c3eeeb0cab585a772f4f86f22b09",
+    "stdlib/include/CMotiveAndObjective/JsonString.HMOT": "812c3fe18bfbcd0a49e09bdeb36940d6d2d7a076fc49e32972367ba4fa858ea9",
+    "stdlib/include/CMotiveAndObjective/JsonTokens.HMOT": "160a89874eda37678d752eb5712d128c29d0135ff2a756a79397eb1a4e60bf90",
+    "stdlib/include/CMotiveAndObjective/MultiMapI64.HMOT": "aba54383dcce86681ab115cf5c5d43cc8024d53dd82a2047f5277b1061041042",
+    "stdlib/include/CMotiveAndObjective/Pcg32.HMOT": "9222c70726885ef19fe7be33e492789efbe466592104ea093660c04e0b0af0fe",
+    "stdlib/include/CMotiveAndObjective/QueueI64.HMOT": "389144d4ecfd7a353f48fa6bf037fcc87571d9b6215a265b3e1e1dda4ebcc3ee",
+    "stdlib/include/CMotiveAndObjective/RedBlackTreeI64.HMOT": "b0844e08b588088c33f45d21ed5ca2e104d7f73bf4410299c0100e3354d295fb",
+    "stdlib/include/CMotiveAndObjective/SListI64.HMOT": "b58d5c687061aaf3ecec81463ecf51ed0104f12423521cb82ad574f159bcb1d9",
+    "stdlib/include/CMotiveAndObjective/Sha256.HMOT": "5be631a06e460601a719e601a51f93ecb859219e6440cfee1ec1edabe055fab1",
+    "stdlib/include/CMotiveAndObjective/SortedMapI64.HMOT": "3d247c1985fdf037506dbf8abe18688a841b5705585effcdaed4cc2ae3791eb8",
+    "stdlib/include/CMotiveAndObjective/StackI64.HMOT": "e4fb1ed2f730e83c9cca1234eba8f6cf97744c1881813f7c512fde5fd6a5104d",
+    "stdlib/include/CMotiveAndObjective/Uri.HMOT": "742f3648db3a914f3646e780daeec9576e3d28eab239c536f84bf6bb6638ecfb",
+    "stdlib/include/CMotiveAndObjective/Utf16.HMOT": "509fa14dba3a7c46246d93e7364bd9694405fbf5283516935b1ead07d08a483d",
+    "stdlib/include/CMotiveAndObjective/Utf32.HMOT": "b08e46554a3fe222cd567f9db8285db7ad2c3ffa9f5b1a863078ce907e0b71ea",
+    "stdlib/include/CMotiveAndObjective/Utf8.HMOT": "867c6eaf95acbfbaec51e3a9935ee879e18d130fd40f64d72ccc58463a799201",
+    "stdlib/include/CMotiveAndObjective/Uuid.HMOT": "1bb7d5aa034ae42f3f6a925e64a7507ca7ad6106d5201470240548c97d166ae0",
+    "stdlib/include/CMotiveAndObjective/VarInt.HMOT": "87932302bce4ba7667c1b2659041864087c1e4ff30fe2b219994ca877d33756e",
+    "stdlib/include/Sys/Algorithms.HMOT": "9cb5ee4ea79f0ef24032140ca67ed597d62e1e9bb8de8ef886c230722932446a",
+    "stdlib/include/Sys/Exception.HMOT": "cb08d47129b7cb86920db210b886b3466caa7213ebcfcc7d9f30f103dbd2e0d6",
+    "stdlib/include/Sys/File.HMOT": "749b065c7e80cca4ce0339b6cb4f054828465fe23d99baa30c1b1936fc876989",
+    "stdlib/include/Sys/Filesystem.HMOT": "6e988e1dce69028ed1bd3e9600507ac958e77f80fd8a6dcc96285bf28b02f580",
+    "stdlib/include/Sys/IO.HMOT": "3e43940dc3c061c8bf6ff50ea88f5bbe657d033e47f465eea63060c6317de983",
+    "stdlib/include/Sys/Locks.HMOT": "73ae47106fb10642edade3363d291fba0ecf7ca848760bbab23bde4356fb2a76",
+    "stdlib/include/Sys/Logging.HMOT": "94af960c12d72cff34d35f875705f80bdfd19ba65f36f6a137f8359501210dfe",
+    "stdlib/include/Sys/Math.HMOT": "e8fd52f1a4843ca0a234e0e0580e72bcd114eb53c857ebbfc546bcb08d9dccea",
+    "stdlib/include/Sys/MathExtended.HMOT": "fc5b02e50db26e15ac45f1843b9133c1451936dc7f547223c0778f8663d35c96",
+    "stdlib/include/Sys/Net.HMOT": "580ff432d9312551d350cf4c81615c53ff35fe81f341a69c009d111c06a49a5d",
+    "stdlib/include/Sys/STL.HMOT": "d9f9a83fe06de7f7075ffa6a70821b335f66e8a5a7b04abc33fc81ac66ef16df",
+    "stdlib/include/Sys/Stdio.HMOT": "bc30bce3fe122631015ea755d584b044c5fcc50c834fd9505c52a2eb93c19d37",
+    "stdlib/include/Sys/String.HMOT": "65b98da37f7d85de204b8cefdfcb5c0703e86eaa341d84deae55b914a1387a42",
+    "stdlib/include/Sys/Thread.HMOT": "e5a1df15678d07fcc5d9697c834448ea3dc12007be24b08babdd86635857779c",
+    "stdlib/include/Sys/Wide.HMOT": "a42599cc50d660fe3473a476bfcf4f96085d8e1c3a12d20f36484131629611f6",
+    "tools/apply_parrot_patches.pl": "88056cf74b4ebcab3f7e16778e87d2b6919e2c1abe214847fb9f137f65e6a2c7",
+    "tools/bootstrap.sh": "d951e7e62820363eadb102a6f6a82762e4f08ca1af9ec3cc33fc5281103ad459",
+    "tools/build_examples.sh": "779aa68a9fe490e012a8228246608301e7acf7fbd4460ade400c248a602e0618",
+    "tools/build_parrot.sh": "90bb1d62f734d858270bd8f125b14eb8a8012337e4694f37399478c3a932febf",
+    "vendor/cmotive-parrot-alarm-synchronization.patch": "b06b2b33f47a2ac5c287a59f1a6af08239041fd5d64d0f22ccf433ea13543ee4",
+    "vendor/cmotive-parrot-api-state.patch": "43be0ad51e4aa347280b97a9cefc860cdc2456bb6d4357691d256cf035f0a176",
+    "vendor/cmotive-parrot-empty-string-export.patch": "937f92403616289ff5b0cdefd8efa6cf384e06663ad26a5c0bf04436cf42a61b",
+    "vendor/cmotive-parrot-imcc-performance.patch": "99c7c650358941c74985d3ef711078e6ba6372e612964c235fd0ed0143b2e158",
+    "vendor/cmotive-parrot-integer-arithmetic.patch": "2682754730126b86e788989aeb6c01dc1cdb5b92aa60d63e017f978bb0bd4ea2",
+    "vendor/cmotive-parrot-line-init.patch": "130b5ec309d4607f6b371156ecbbd8f34d8e7fe86da38f15a024de26e0dd9bdb",
+    "vendor/cmotive-parrot-runtime-correctness.patch": "264d73aa7a876196b0ea5a3a4131ea1dfb46bf5c83510d330484f891db7e81d4",
+    "vendor/parrot-runtime-patches.json": "48ac863674c9c2bffaeb9206c4ff84afca53c8eb85d991ef6aa9f012af0c9c51",
+    "vendor/parrot-source-8.2.0.zip": "ed78ba952fcb80611c46eb83974ac4a37c7be415818344dd6dac2a43761aaa8f"
+  },
+  "input_sha256": {
+    "Makefile": "cc3fedeb46d63886ee63dd01a599f9fcffe2b0dc99f1025121c7e52b62db8a69",
+    "examples/classes.CMOT": "fd424f21eab660393eaf6decc9590aebb5c5705cb35b48bf28dc73e5fd21a65d",
+    "examples/linked.CMTV": "268c21caad87c4a201e5b87d96b50e056d38e81f6781dd8b92c0edc8817144b7",
+    "examples/math.HMTV": "618bd5ad2401be65d5723c55604d9c2862c29649cb1ef8d023e9ce0dc2e42d20",
+    "examples/sample-example.CMOT": "fa46dd2aca5020afc5157710cfd51a66624b5a821a9ae57905a225ec7746c7ab",
+    "examples/stl-library-demo.CMOT": "decca36df7377c640178a6c300eee6eeef3260d2fc602021e85c7f7b3607e35e",
+    "examples/sys-library-demo.CMOT": "6e899ebbf8cadee05dc99ddf588a205f027b551c61231458d6668482844929a2",
+    "src/compiler.c": "038b0259380aa017dc03456f2de4d403ce2716dc4ba9e944923971856fb0abc2",
+    "src/compiler.h": "3347014b4c9de58049459513e74131f5135f219809dbe799b4b754c4943c10fe",
+    "src/driver.c": "e38292f983cfaeed676d5d35fd3d923370a34f7b670aa1699e3f9814c308e405",
+    "src/driver.h": "5ac0672cb96df0bdfaa31dab59e0aa43dbb1b23b485d4b517a7bbabb734ccdef",
+    "src/exz.c": "a98e04d71c94f69d897785bd40deb73a35249b697309ac1d70d6d62e352e3972",
+    "src/exz.h": "32ce2e391e6cf09bbd3a9ac0462afb1e791f2cb006825f0634e3f821407b9d51",
+    "src/host_bridge.c": "3dc75693d2b9afdfc08b026438e418172ba822ed815a2e7b648da5550a4e741f",
+    "src/host_bridge.h": "a033a780637682a6a86432e202ba42ff51f4f56c9d2c4cfb22b5784efeacc9d4",
+    "src/host_intrinsics.def": "a8e0146fc19a19ebb3d6d387206145ba95666e9551e0630ba6d36fcbacde1eb0",
+    "src/host_services.c": "6af92b1640f5c864a1b59ce96404e7296e8512eb9120d762e8374d9ce99f60d4",
+    "src/host_services.h": "15a3058e26547a21a25cb07612b4a18dea387ddd7f78c5c5d6e7ae12b9ac907f",
+    "src/parrot_bridge.c": "f284f1ffee3819e3afa11f98007ec3600bccef52fec50c94ecff0adfbb343820",
+    "src/parrot_bridge.h": "542165a03d6861195761eb36e7ad04f6664b805169a493369778052a88c9ed65",
+    "src/platform.c": "919b5f69f41d858970e0d8c6d469da16516e8582c0011edc7ea30ddb08a2fdaf",
+    "src/platform.h": "145b65632cd1def0d8a2071cfd58be1a6fd4f540c9449f6b82435b1ef7713df3",
+    "src/preprocess.c": "95398716c6dbc45c29559f672806892cbe95397c90726d078c8a5141a172eb04",
+    "src/preprocess.h": "fa9821f68debab46d725a02d1a93cd4becdb80135a74c6bc2fdce69c27118785",
+    "src/source.c": "76bb6a119a16d9f5a0e6c00a357ea9025586e6ef14c398eae9b9d293f708ac12",
+    "src/source.h": "db5d7af4aab55dedf5600560cd2b9f6c0bffac7f008a78edeecb69580e5078be",
+    "src/tool_images.c": "070e26388e7ab002ee4cea4512143a743213ca50fb7ab97c2c4fd1c345165e69",
+    "src/tool_images.h": "61899311b1d04255b52df3450d874361527efda6556bef63d3a3b68d93c1345e",
+    "src/tool_services.c": "49572b202387c8a301077ec027f9d0ca2d683c56a12567132b78b952e4c30e58",
+    "src/tool_services.h": "b9b3ddda87c08e9427868e3dd2edc7f8e589d9def58266a73be66a897974a6c7",
+    "src/version.h": "6f37b880175d131874312353200f28acd0b531583e1b05d78b584b69e9c84b47",
+    "stdlib/CMotiveAndObjective.CMOT": "4a6c35f44223b4a27f16f038e873183feba2198e4e764c45995f27103d768895",
+    "stdlib/Sys.CMOT": "b862b33cc872cb7b2f0200e98638eb8d45472968290bfe931259561de7479a07",
+    "stdlib/SysSTL.CMOT": "732230d023c1eca24102f344e9bf480965fc7c6113e438b6648778fa07370ae2",
+    "stdlib/baseline-smoke.CMOT": "a1ca3ac985b16b92d215e76fbaed27007c8874c02a8118f7258fe7a894e34931",
+    "stdlib/include/CMotiveAndObjective/AlgorithmsI64.HMOT": "99de28056d70d87a166aa34dd6c5b187e9364cabec36f14f484ccb89778b7986",
+    "stdlib/include/CMotiveAndObjective/ArrayVectorI64.HMOT": "48c425a75ceb59c84c6fb1b524a3b9f5f4a91d71b33ea81961699bd8a1f97494",
+    "stdlib/include/CMotiveAndObjective/Ascii.HMOT": "7ea45009c9e84ba83937d9dd1762b244e7fe987c4431b2cdfdf812deaefaa9c6",
+    "stdlib/include/CMotiveAndObjective/Base64.HMOT": "ef595b3626abf94513979de3a70de0011fbaf50e5e636de347137cf9f3620fa6",
+    "stdlib/include/CMotiveAndObjective/Base64Url.HMOT": "41f390de5d35496472fad9c29e46c3597dd1a4e9c8093af1595a3ae2164e7c74",
+    "stdlib/include/CMotiveAndObjective/BinaryHeapI64.HMOT": "7396e4ca66716fbbad02df6d1f1431e191e146c53202e7acd0b07bcea1e0ef5e",
+    "stdlib/include/CMotiveAndObjective/BitManip.HMOT": "a17900472e37338d59d83e2b4a4bd489a69b404751f145ed6186ff34c648d7b6",
+    "stdlib/include/CMotiveAndObjective/ByteStrings.HMOT": "0e0b355f4c80c1315535daf16528eea540af8e2617cba2a41e412cec44336959",
+    "stdlib/include/CMotiveAndObjective/Bytes.HMOT": "fe9bf8d3fa9b8e85d23c9b895e27f3bd0e6bea787ef6d3496f4323b6fa476306",
+    "stdlib/include/CMotiveAndObjective/CheckedInt.HMOT": "7d2314bdf37c1419550e6b74373478971dd4ad85bcc7fad09f36e549721169cf",
+    "stdlib/include/CMotiveAndObjective/Checksums.HMOT": "dfc0a328ead87b952b73882a688ea6d198778c7374a2289c2ec5b3d2daee93a0",
+    "stdlib/include/CMotiveAndObjective/Csv.HMOT": "fc6715be73e23a158a7710c19971d02384cb9e9b1e3a71eddc1772cb37aab576",
+    "stdlib/include/CMotiveAndObjective/DListI64.HMOT": "32619821587ceb13e26d4bbc9f4002c796275ccbd163761c2a7677b80a2f1fba",
+    "stdlib/include/CMotiveAndObjective/Date.HMOT": "b72a32b7823b3f9f9a93bb5a57e670d7cbc2c33e50b0d3ff7c88d22fda271c35",
+    "stdlib/include/CMotiveAndObjective/Endian.HMOT": "05de23274a98e34d1811b23b063f18df7bfee582ac773fe84b3d220ace9e2f89",
+    "stdlib/include/CMotiveAndObjective/HashMapI64.HMOT": "e0017c140e6478c0ffbc399353c22d8b0d32018248330e2f80b4db155079a323",
+    "stdlib/include/CMotiveAndObjective/HashSetI64.HMOT": "326a79f189d0412ed78e5714a197982c2a0785e138e55de49401dc157eb823fa",
+    "stdlib/include/CMotiveAndObjective/Hex.HMOT": "0a5391acbc596048926f2c98fb7e8d405efd2b1b2ea726abc55a1c6fb1f366d6",
+    "stdlib/include/CMotiveAndObjective/IntegerMath.HMOT": "e6fa3c10e113354ea558663bbf40ccb6b5a0f17d8abd278c51ff4df3a3a3f308",
+    "stdlib/include/CMotiveAndObjective/IntegerText.HMOT": "09bace29f58d091c22b5fd10e77ec66a59f4f8d374a73e472fc67c6aa7a90456",
+    "stdlib/include/CMotiveAndObjective/Internal/DLNode.HMOT": "5b7c15112d342772034c58617e515cd6974801c6a406f3bd7807d727fd8e06da",
+    "stdlib/include/CMotiveAndObjective/Internal/HashOps.HMOT": "e08bf8d84588cb6dd8d81bb45bfa51d6955b713d9e988b381fbb99c94a3799dc",
+    "stdlib/include/CMotiveAndObjective/Internal/JsonLex.HMOT": "2f2d56df980fbcec9ca9784168664e67e8d6418ce9fb804906c42ed859413f8f",
+    "stdlib/include/CMotiveAndObjective/Internal/JsonOps.HMOT": "82dc25680da63e875727a36ef4473aba5f9335c158b4b41bee647c612c83ec40",
+    "stdlib/include/CMotiveAndObjective/Internal/RBNode.HMOT": "175e2a2bd15cae967ac03874342f7bec7499fae14781c677be1e7f9e0c0fdc6c",
+    "stdlib/include/CMotiveAndObjective/Internal/RBTreeOps.HMOT": "c878c32ced563ed28ffa7770fdf077869bacee530203ebc1dac9078c645a0633",
+    "stdlib/include/CMotiveAndObjective/Internal/SLNode.HMOT": "0414ef63a32b3db438add86e415fd6dfd540c3eeeb0cab585a772f4f86f22b09",
+    "stdlib/include/CMotiveAndObjective/JsonString.HMOT": "812c3fe18bfbcd0a49e09bdeb36940d6d2d7a076fc49e32972367ba4fa858ea9",
+    "stdlib/include/CMotiveAndObjective/JsonTokens.HMOT": "160a89874eda37678d752eb5712d128c29d0135ff2a756a79397eb1a4e60bf90",
+    "stdlib/include/CMotiveAndObjective/MultiMapI64.HMOT": "aba54383dcce86681ab115cf5c5d43cc8024d53dd82a2047f5277b1061041042",
+    "stdlib/include/CMotiveAndObjective/Pcg32.HMOT": "9222c70726885ef19fe7be33e492789efbe466592104ea093660c04e0b0af0fe",
+    "stdlib/include/CMotiveAndObjective/QueueI64.HMOT": "389144d4ecfd7a353f48fa6bf037fcc87571d9b6215a265b3e1e1dda4ebcc3ee",
+    "stdlib/include/CMotiveAndObjective/RedBlackTreeI64.HMOT": "b0844e08b588088c33f45d21ed5ca2e104d7f73bf4410299c0100e3354d295fb",
+    "stdlib/include/CMotiveAndObjective/SListI64.HMOT": "b58d5c687061aaf3ecec81463ecf51ed0104f12423521cb82ad574f159bcb1d9",
+    "stdlib/include/CMotiveAndObjective/Sha256.HMOT": "5be631a06e460601a719e601a51f93ecb859219e6440cfee1ec1edabe055fab1",
+    "stdlib/include/CMotiveAndObjective/SortedMapI64.HMOT": "3d247c1985fdf037506dbf8abe18688a841b5705585effcdaed4cc2ae3791eb8",
+    "stdlib/include/CMotiveAndObjective/StackI64.HMOT": "e4fb1ed2f730e83c9cca1234eba8f6cf97744c1881813f7c512fde5fd6a5104d",
+    "stdlib/include/CMotiveAndObjective/Uri.HMOT": "742f3648db3a914f3646e780daeec9576e3d28eab239c536f84bf6bb6638ecfb",
+    "stdlib/include/CMotiveAndObjective/Utf16.HMOT": "509fa14dba3a7c46246d93e7364bd9694405fbf5283516935b1ead07d08a483d",
+    "stdlib/include/CMotiveAndObjective/Utf32.HMOT": "b08e46554a3fe222cd567f9db8285db7ad2c3ffa9f5b1a863078ce907e0b71ea",
+    "stdlib/include/CMotiveAndObjective/Utf8.HMOT": "867c6eaf95acbfbaec51e3a9935ee879e18d130fd40f64d72ccc58463a799201",
+    "stdlib/include/CMotiveAndObjective/Uuid.HMOT": "1bb7d5aa034ae42f3f6a925e64a7507ca7ad6106d5201470240548c97d166ae0",
+    "stdlib/include/CMotiveAndObjective/VarInt.HMOT": "87932302bce4ba7667c1b2659041864087c1e4ff30fe2b219994ca877d33756e",
+    "stdlib/include/Sys/Algorithms.HMOT": "9cb5ee4ea79f0ef24032140ca67ed597d62e1e9bb8de8ef886c230722932446a",
+    "stdlib/include/Sys/Exception.HMOT": "cb08d47129b7cb86920db210b886b3466caa7213ebcfcc7d9f30f103dbd2e0d6",
+    "stdlib/include/Sys/File.HMOT": "749b065c7e80cca4ce0339b6cb4f054828465fe23d99baa30c1b1936fc876989",
+    "stdlib/include/Sys/Filesystem.HMOT": "6e988e1dce69028ed1bd3e9600507ac958e77f80fd8a6dcc96285bf28b02f580",
+    "stdlib/include/Sys/IO.HMOT": "3e43940dc3c061c8bf6ff50ea88f5bbe657d033e47f465eea63060c6317de983",
+    "stdlib/include/Sys/Locks.HMOT": "73ae47106fb10642edade3363d291fba0ecf7ca848760bbab23bde4356fb2a76",
+    "stdlib/include/Sys/Logging.HMOT": "94af960c12d72cff34d35f875705f80bdfd19ba65f36f6a137f8359501210dfe",
+    "stdlib/include/Sys/Math.HMOT": "e8fd52f1a4843ca0a234e0e0580e72bcd114eb53c857ebbfc546bcb08d9dccea",
+    "stdlib/include/Sys/MathExtended.HMOT": "fc5b02e50db26e15ac45f1843b9133c1451936dc7f547223c0778f8663d35c96",
+    "stdlib/include/Sys/Net.HMOT": "580ff432d9312551d350cf4c81615c53ff35fe81f341a69c009d111c06a49a5d",
+    "stdlib/include/Sys/STL.HMOT": "d9f9a83fe06de7f7075ffa6a70821b335f66e8a5a7b04abc33fc81ac66ef16df",
+    "stdlib/include/Sys/Stdio.HMOT": "bc30bce3fe122631015ea755d584b044c5fcc50c834fd9505c52a2eb93c19d37",
+    "stdlib/include/Sys/String.HMOT": "65b98da37f7d85de204b8cefdfcb5c0703e86eaa341d84deae55b914a1387a42",
+    "stdlib/include/Sys/Thread.HMOT": "e5a1df15678d07fcc5d9697c834448ea3dc12007be24b08babdd86635857779c",
+    "stdlib/include/Sys/Wide.HMOT": "a42599cc50d660fe3473a476bfcf4f96085d8e1c3a12d20f36484131629611f6",
+    "tools/apply_parrot_patches.pl": "88056cf74b4ebcab3f7e16778e87d2b6919e2c1abe214847fb9f137f65e6a2c7",
+    "tools/bootstrap.sh": "d951e7e62820363eadb102a6f6a82762e4f08ca1af9ec3cc33fc5281103ad459",
+    "tools/build_examples.sh": "779aa68a9fe490e012a8228246608301e7acf7fbd4460ade400c248a602e0618",
+    "tools/build_parrot.sh": "90bb1d62f734d858270bd8f125b14eb8a8012337e4694f37399478c3a932febf",
+    "vendor/cmotive-parrot-alarm-synchronization.patch": "b06b2b33f47a2ac5c287a59f1a6af08239041fd5d64d0f22ccf433ea13543ee4",
+    "vendor/cmotive-parrot-api-state.patch": "43be0ad51e4aa347280b97a9cefc860cdc2456bb6d4357691d256cf035f0a176",
+    "vendor/cmotive-parrot-empty-string-export.patch": "937f92403616289ff5b0cdefd8efa6cf384e06663ad26a5c0bf04436cf42a61b",
+    "vendor/cmotive-parrot-imcc-performance.patch": "99c7c650358941c74985d3ef711078e6ba6372e612964c235fd0ed0143b2e158",
+    "vendor/cmotive-parrot-integer-arithmetic.patch": "2682754730126b86e788989aeb6c01dc1cdb5b92aa60d63e017f978bb0bd4ea2",
+    "vendor/cmotive-parrot-line-init.patch": "130b5ec309d4607f6b371156ecbbd8f34d8e7fe86da38f15a024de26e0dd9bdb",
+    "vendor/cmotive-parrot-runtime-correctness.patch": "264d73aa7a876196b0ea5a3a4131ea1dfb46bf5c83510d330484f891db7e81d4",
+    "vendor/parrot-runtime-patches.json": "48ac863674c9c2bffaeb9206c4ff84afca53c8eb85d991ef6aa9f012af0c9c51",
+    "vendor/parrot-source-8.2.0.zip": "ed78ba952fcb80611c46eb83974ac4a37c7be415818344dd6dac2a43761aaa8f",
+    "tools/check_clean_build.py": "22050ddbfa989ab3c8efce60357727aab1eba51e5b8a0b92ac65511e3e5da03a",
+    "tools/release_gate.py": "bbdbd5e6428169a5846cbe37039f784fe37ebaef7714382e19c46ca2a058e433"
+  },
+  "snapshot_file_count": 106,
+  "snapshot_excludes": [
+    "existing SDK/configuration",
+    "native binaries",
+    "generated EXZ/PBC",
+    "prior test evidence"
+  ],
+  "build_jobs": 4,
+  "canonical_exz_sha256": {
+    "examples/classes.exz": "e9a2f4c4686c6ec2e73bc76de25e25072237dc69fcdfbdfc3c03f37f59888e13",
+    "examples/linked.exz": "d6b4f8e2d8e53e6273b067b7379fe017b63ba6328f7196f5c0b94fa540c25419",
+    "examples/math.exz": "b6f21d415c1964a8cb3c2edce1aaa8ef71f95e95e23a0e454d9bfcfb105c7413",
+    "examples/sample-example.exz": "1a37d7119382323a098981801410c8260cc3ff286ddb55ecee315f7435114adc",
+    "examples/stl-library-demo.exz": "272f7bb08aecaf5d8acb28cf74cf3824dad8ad20177abeed5aba0b8f88e07d79",
+    "examples/sys-library-demo.exz": "f229ffec27d05e6ac2e45ffdb63521d0089eb762977a473bd73e520bbbee328b",
+    "libexec/CMotive.exz": "b52c24472166735970e9331f211e43c7302fb48af48989fd6d74661ef97cbd33",
+    "libexec/CMotiveBCC.exz": "32db60bea131efa4c2f2fdd7dd9641da1a76adb3b91c099a7966c2d94aa2377e",
+    "stdlib/CMotiveAndObjective.exz": "49bd01ad1ab99ba041d3549ca4eb889ca2e6610ca26b023d0e172846a30db93a",
+    "stdlib/Sys.exz": "998bfeceb8640d777453f4d9d1ff0b48134b3241ea0c83ef10f39aabafd54134",
+    "stdlib/SysSTL.exz": "5600ab89983554477679b42e773a710872ed9fddbc5064f78295f19a9597ed51"
+  },
+  "expected_exz_paths": [
+    "examples/classes.exz",
+    "examples/linked.exz",
+    "examples/math.exz",
+    "examples/sample-example.exz",
+    "examples/stl-library-demo.exz",
+    "examples/sys-library-demo.exz",
+    "libexec/CMotive.exz",
+    "libexec/CMotiveBCC.exz",
+    "stdlib/CMotiveAndObjective.exz",
+    "stdlib/Sys.exz",
+    "stdlib/SysSTL.exz"
+  ],
+  "expected_exz_count": 11,
+  "work_directory": "build/clean-build-zmp5ypm3",
+  "build_environment": {
+    "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "LC_ALL": "C",
+    "TZ": "UTC",
+    "CMOTIVE_BUILD_JOBS": "4"
+  },
+  "byte_identical_exz_count": 6,
+  "all_exz_byte_identical": false,
+  "error": "rebuilt interpreted archives differ; inspect per-artifact comparisons",
+  "seconds": 115.1
+}

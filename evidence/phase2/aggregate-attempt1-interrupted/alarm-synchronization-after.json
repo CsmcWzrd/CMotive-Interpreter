@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "candidate": {
+    "work": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/alarm-qualification-zh_ofcwo",
+    "tree": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/alarm-qualification-zh_ofcwo/parrot-master",
+    "patch_sha256": "b06b2b33f47a2ac5c287a59f1a6af08239041fd5d64d0f22ccf433ea13543ee4",
+    "original_sha256": "c363bd541df93c9db2294197bfa93c0bb8a6ebee12d4739f2ad07066cf892832",
+    "patched_sha256": "dd869049f82fc90884075cf7a7afd2335fb9a7c1119ead9abf68133be64e3e05"
+  },
+  "runtime_sha256": "a9f09e91f088af4b118e4324a636e315ebe881c138a2edb22c56da5f41a989e2",
+  "test_sha256": "aab1be2e87b72778b3046c413941649c071dc1c37e14c08cc1b96961df0dc478",
+  "commands": [
+    {
+      "name": "harness-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=thread",
+        "-Wall",
+        "-Wextra",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/alarm-qualification-zh_ofcwo/parrot-master/include",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_parrot_alarm.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/alarm-qualification-zh_ofcwo/parrot-master/blib/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/alarm-qualification-zh_ofcwo/parrot-master/blib/lib",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/alarm-qualification-zh_ofcwo/alarm-after"
+      ],
+      "exit": 0,
+      "seconds": 0.165,
+      "log": "evidence/alarm-synchronization-harness-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "race_warning": false
+    },
+    {
+      "name": "harness",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/alarm-qualification-zh_ofcwo/alarm-after"
+      ],
+      "exit": 0,
+      "seconds": 0.415,
+      "log": "evidence/alarm-synchronization-harness.log",
+      "log_sha256": "cf23537bac278e5b9f1423faa8013ef77e506290edfc66b5f462a0bb0c707558",
+      "race_warning": false
+    },
+    {
+      "name": "upstream-alarm",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/alarm-qualification-zh_ofcwo/parrot-master/parrot",
+        "--runcore=bounds",
+        "t/pmc/alarm.t"
+      ],
+      "exit": 0,
+      "seconds": 0.565,
+      "log": "evidence/alarm-synchronization-upstream-alarm.log",
+      "log_sha256": "07216a0749dd8183bce73a0d4ab9e4d01d189e75b59b981f66d1915081d02a1b",
+      "race_warning": false
+    },
+    {
+      "name": "sys-stdlib",
+      "command": [
+        "python3",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/alarm-qualification-zh_ofcwo/project/tests/test_sys_stdlib.py"
+      ],
+      "exit": 0,
+      "seconds": 64.821,
+      "log": "evidence/alarm-synchronization-sys-stdlib.log",
+      "log_sha256": "d88b98e2aab54134b573f0ef902a215b2068dbd00af0bebea01d25a53ebda4fe",
+      "race_warning": false
+    }
+  ],
+  "environment": {
+    "TSAN_OPTIONS": "halt_on_error=1:exitcode=66:history_size=4"
+  },
+  "command_sha256": {
+    "CMotive": "8148e6f9487490f3c2fae3b3fa0bcc3dd0072948e1d2032ca83876edeebdb98d",
+    "CMotiveBCC": "6de538ba966fba68f5ccef59f0f257035c984173723c68a0f3afaf94ef06772a"
+  },
+  "copied_failing_snapshot": "build/race-qualification-o63c2k1h/project"
+}

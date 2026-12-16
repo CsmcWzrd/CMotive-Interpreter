@@ -1,0 +1,2697 @@
+{
+  "archive": {
+    "bytes": 273129046,
+    "format": "zip",
+    "manifest_sha256": "5e671425de276a9f6e5b249a7fdd206e6d8b088f4ea7a704fb1f65587bf41392",
+    "members": 3547,
+    "path": "/workspace/scratch/91d2091f9332/deliverables/CMotive-Interpreter-0.9.0-dev-Linux-x86_64-development-runtime.zip",
+    "sha256": "2f785a37b71ecb089e8e98299439b95c4c9bbca0ba77d8378c20b7dea7d3fffc"
+  },
+  "archive_identity_unchanged": true,
+  "checks": [
+    {
+      "detail": "Actual relocated command reports the development version, container and module ABI",
+      "name": "vm-version",
+      "status": "PASS"
+    },
+    {
+      "detail": "Actual relocated command reports the development version, container and module ABI",
+      "name": "compiler-version",
+      "status": "PASS"
+    },
+    {
+      "detail": "Copied linked Sys image has exact packaged bytes and library kind",
+      "name": "copied-sys-library",
+      "status": "PASS"
+    },
+    {
+      "detail": "Backend demo is an executable EXZ container",
+      "name": "prebuilt-backend-image-kind",
+      "status": "PASS"
+    },
+    {
+      "detail": "Exact XML/regex/NFC output and selected log stream",
+      "name": "prebuilt-backend-console-output",
+      "status": "PASS"
+    },
+    {
+      "detail": "Exact XML/regex/NFC output and selected log stream",
+      "name": "prebuilt-backend-file-output",
+      "status": "PASS"
+    },
+    {
+      "detail": "Exact two application log records in the requested file",
+      "name": "prebuilt-backend-file-log",
+      "status": "PASS"
+    },
+    {
+      "detail": "Echo handler is an executable EXZ container",
+      "name": "prebuilt-apache-echo-image-kind",
+      "status": "PASS"
+    },
+    {
+      "detail": "Exact header plus counted binary stdin bytes; no request-server claim",
+      "name": "prebuilt-apache-echo-empty-response",
+      "status": "PASS"
+    },
+    {
+      "detail": "Exact header plus counted binary stdin bytes; no request-server claim",
+      "name": "prebuilt-apache-echo-binary-response",
+      "status": "PASS"
+    },
+    {
+      "detail": "Actual relocated compiler created an EXZ using the copied Sys library and no include flags",
+      "name": "compile-phase2-backend-demo",
+      "status": "PASS"
+    },
+    {
+      "detail": "Backend demo is an executable EXZ container",
+      "name": "fresh-phase2-backend-demo-image-kind",
+      "status": "PASS"
+    },
+    {
+      "detail": "Exact XML/regex/NFC output and selected log stream",
+      "name": "fresh-phase2-backend-demo-console-output",
+      "status": "PASS"
+    },
+    {
+      "detail": "Exact XML/regex/NFC output and selected log stream",
+      "name": "fresh-phase2-backend-demo-file-output",
+      "status": "PASS"
+    },
+    {
+      "detail": "Exact two application log records in the requested file",
+      "name": "fresh-phase2-backend-demo-file-log",
+      "status": "PASS"
+    },
+    {
+      "detail": "Actual relocated compiler created an EXZ using the copied Sys library and no include flags",
+      "name": "compile-apache-echo",
+      "status": "PASS"
+    },
+    {
+      "detail": "Echo handler is an executable EXZ container",
+      "name": "fresh-apache-echo-image-kind",
+      "status": "PASS"
+    },
+    {
+      "detail": "Exact header plus counted binary stdin bytes; no request-server claim",
+      "name": "fresh-apache-echo-empty-response",
+      "status": "PASS"
+    },
+    {
+      "detail": "Exact header plus counted binary stdin bytes; no request-server claim",
+      "name": "fresh-apache-echo-binary-response",
+      "status": "PASS"
+    },
+    {
+      "detail": "Every extracted member still matches original bytes, type, mode and target",
+      "name": "packaged-files-unchanged",
+      "status": "PASS"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/bin/CMotive",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/isolated working directory",
+      "elapsed_seconds": 0.03230264600006194,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {},
+      "name": "relocated-vm-version",
+      "program_sha256_after": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+      "program_sha256_before": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+      "status": "COMPLETED",
+      "stderr": "command logs/relocated-vm-version.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/relocated-vm-version.stdout",
+      "stdout_bytes": 100,
+      "stdout_sha256": "69f1a7622f310b2595ab84cea3ff55413d2ce8330872e6cc387321ef1c5d65cf",
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/bin/CMotiveBCC",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/isolated working directory",
+      "elapsed_seconds": 0.01595662500039907,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {},
+      "name": "relocated-compiler-version",
+      "program_sha256_after": "72108b13cca945b6fe249fe1ea2b33d13a0ae36b5ade3f3fa4ae1f61448d3ed0",
+      "program_sha256_before": "72108b13cca945b6fe249fe1ea2b33d13a0ae36b5ade3f3fa4ae1f61448d3ed0",
+      "status": "COMPLETED",
+      "stderr": "command logs/relocated-compiler-version.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/relocated-compiler-version.stdout",
+      "stdout_bytes": 103,
+      "stdout_sha256": "2819671fcef64b487d0d7e4e9fe4d63d2ea002a78244bd4cdd2ea09df165b1c7",
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/engines-3/afalg.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0016279789997497573,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/engines-3/afalg.so": {
+          "bytes": 33785,
+          "sha256": "47778f8c2f2cb44abbfc8bfd78a4d5aa8b1d3346d63f5a92203b69ad13d75f21"
+        }
+      },
+      "name": "loader-1",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-1.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-1.stdout",
+      "stdout_bytes": 385,
+      "stdout_sha256": "7b8cc328b41c46a7b36ce8d391a72cae391f5a2050e2a45ae4269f28bbf8f582",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/engines-3/loader_attic.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0015637050000805175,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/engines-3/loader_attic.so": {
+          "bytes": 83905,
+          "sha256": "23ed37ce53a4c03ff15cadfbf4c01860e07ff615cf38e5c5380625bbdaaf74cf"
+        }
+      },
+      "name": "loader-2",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-2.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-2.stdout",
+      "stdout_bytes": 385,
+      "stdout_sha256": "0a824172cc7029418824bc2001708a8948c25b690924a96188d5ae8852d85c38",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/engines-3/padlock.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0014651450001110788,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/engines-3/padlock.so": {
+          "bytes": 37081,
+          "sha256": "4556d79f09eb0a27bf55f8bcc4af0e6494d9d24b12a41e5e51c922f3de9803d8"
+        }
+      },
+      "name": "loader-3",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-3.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-3.stdout",
+      "stdout_bytes": 385,
+      "stdout_sha256": "db65234bbf77e2349bbf5e9dbeeaaa341a4d49363e892d641286b315d4dffd8d",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libcrypto.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0014950499999031308,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libcrypto.so": {
+          "bytes": 7393465,
+          "sha256": "70b17dc9a8aa5277163430cb4752fff5957a7272b1f3f85a040f11971431f70e"
+        }
+      },
+      "name": "loader-4",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-4.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-4.stdout",
+      "stdout_bytes": 155,
+      "stdout_sha256": "fbfde5584aa8d353477cf58bab5aa195eb5b826e11fdbc8dd4d044fa64a52f8a",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libcrypto.so.3"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0021507379997274256,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libcrypto.so.3": {
+          "bytes": 7393465,
+          "sha256": "70b17dc9a8aa5277163430cb4752fff5957a7272b1f3f85a040f11971431f70e"
+        }
+      },
+      "name": "loader-5",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-5.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-5.stdout",
+      "stdout_bytes": 155,
+      "stdout_sha256": "c2b99c756bc57f292cd2ddc6db131fe35f4b214b1f9020766986b5f2811d8bb4",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libcurl.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0014437219997489592,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libcurl.so": {
+          "bytes": 1208161,
+          "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+        }
+      },
+      "name": "loader-6",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-6.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-6.stdout",
+      "stdout_bytes": 1901,
+      "stdout_sha256": "2d738c496a08b042ee63f49f557c26248da2713b4a155be331b1b2e10c5bdb19",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libcurl.so.4"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0014277239997682045,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libcurl.so.4": {
+          "bytes": 1208161,
+          "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+        }
+      },
+      "name": "loader-7",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-7.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-7.stdout",
+      "stdout_bytes": 1901,
+      "stdout_sha256": "b411a932a7542a41b24dc5986f36b93cdb9f2b66b167ac380dea45225638d7a8",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libcurl.so.4.8.0"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0014862640000501415,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libcurl.so.4.8.0": {
+          "bytes": 1208161,
+          "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+        }
+      },
+      "name": "loader-8",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-8.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-8.stdout",
+      "stdout_bytes": 1901,
+      "stdout_sha256": "3b679232584fb1b317a385ddf29f4be93f4f2fb7c26ad56dd2ce82ab96a00883",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libicuuc.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0016771450000305776,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libicuuc.so": {
+          "bytes": 13362561,
+          "sha256": "9c8b76ab08f6dcf8d12c6a047e426163161256702c13085190d19a697ff445f8"
+        }
+      },
+      "name": "loader-9",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-9.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-9.stdout",
+      "stdout_bytes": 595,
+      "stdout_sha256": "33afe3aaff747957e4e8f76b568543d270d38504a5b4583f94bcfd63aefb593a",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libicuuc.so.79"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.001663901000029,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libicuuc.so.79": {
+          "bytes": 13362561,
+          "sha256": "9c8b76ab08f6dcf8d12c6a047e426163161256702c13085190d19a697ff445f8"
+        }
+      },
+      "name": "loader-10",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-10.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-10.stdout",
+      "stdout_bytes": 595,
+      "stdout_sha256": "b988afdf151ca2124e9e0075d16f338333d385a599414c5c6ddd8cd2958e438e",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libicuuc.so.79.1"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.001575067999510793,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libicuuc.so.79.1": {
+          "bytes": 13362561,
+          "sha256": "9c8b76ab08f6dcf8d12c6a047e426163161256702c13085190d19a697ff445f8"
+        }
+      },
+      "name": "loader-11",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-11.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-11.stdout",
+      "stdout_bytes": 595,
+      "stdout_sha256": "195f3d3e9d58720764cbd9894bd6eafae8e360213a2613e8d3c24b99b1a7391f",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmp.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0018578250001155538,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmp.so": {
+          "bytes": 2518633,
+          "sha256": "304fb0278d0dfb2cae5ba09abb8f3938cc15d8890051ad2cbddc80be0dcf94d7"
+        }
+      },
+      "name": "loader-12",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-12.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-12.stdout",
+      "stdout_bytes": 372,
+      "stdout_sha256": "d474c45b58e0cb29bbf035c440a9a294036380f1214aea65509f07e9d512fd81",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmp.so.45"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0015006769999672542,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmp.so.45": {
+          "bytes": 2518633,
+          "sha256": "304fb0278d0dfb2cae5ba09abb8f3938cc15d8890051ad2cbddc80be0dcf94d7"
+        }
+      },
+      "name": "loader-13",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-13.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-13.stdout",
+      "stdout_bytes": 372,
+      "stdout_sha256": "9788498bb9da204c8244aec389981a5cea81c7008f203bd8c9efc05f7ea92e43",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmp.so.45.0.0"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0014459579997492256,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmp.so.45.0.0": {
+          "bytes": 2518633,
+          "sha256": "304fb0278d0dfb2cae5ba09abb8f3938cc15d8890051ad2cbddc80be0dcf94d7"
+        }
+      },
+      "name": "loader-14",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-14.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-14.stdout",
+      "stdout_bytes": 372,
+      "stdout_sha256": "f5bf251b606300522ea6cd5b790f03acd92418224220374d9d867dce6f5a45a1",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmpagent.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0014510720002363087,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmpagent.so": {
+          "bytes": 1509688,
+          "sha256": "51339187d5923b1c07d100091ec490483e9030412a2d62460006e5b887204fa9"
+        }
+      },
+      "name": "loader-15",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-15.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-15.stdout",
+      "stdout_bytes": 593,
+      "stdout_sha256": "faaa4cdf33d3ebef209c1140ede8323f87719cf4d07e42f1424d6229562b2d8c",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmpagent.so.45"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0015538610005023656,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmpagent.so.45": {
+          "bytes": 1509688,
+          "sha256": "51339187d5923b1c07d100091ec490483e9030412a2d62460006e5b887204fa9"
+        }
+      },
+      "name": "loader-16",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-16.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-16.stdout",
+      "stdout_bytes": 593,
+      "stdout_sha256": "f4fe201e7d4169d32e5d89b0956493c1a10ba2f9a299f6b43e901f280c6830d5",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmpagent.so.45.0.0"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0014244720005081035,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmpagent.so.45.0.0": {
+          "bytes": 1509688,
+          "sha256": "51339187d5923b1c07d100091ec490483e9030412a2d62460006e5b887204fa9"
+        }
+      },
+      "name": "loader-17",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-17.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-17.stdout",
+      "stdout_bytes": 593,
+      "stdout_sha256": "1c5883d3a8e184eb9276a578929b73353e4401243993bfd99e53f7ffb1802846",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmpmibs.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0014895289996275096,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmpmibs.so": {
+          "bytes": 4597168,
+          "sha256": "f9bfe5eb8331b1ca65e6567bb6af355519da9aefa7536871416bbbede96b4909"
+        }
+      },
+      "name": "loader-18",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-18.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-18.stdout",
+      "stdout_bytes": 824,
+      "stdout_sha256": "2149facd67db524a3f7ec7df00455d30723ed01b9ef069c6712426a90e622f76",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmpmibs.so.45"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0014251279999371036,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmpmibs.so.45": {
+          "bytes": 4597168,
+          "sha256": "f9bfe5eb8331b1ca65e6567bb6af355519da9aefa7536871416bbbede96b4909"
+        }
+      },
+      "name": "loader-19",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-19.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-19.stdout",
+      "stdout_bytes": 824,
+      "stdout_sha256": "ddc42995fc2496cf26329bdf8e790efd04d2a993a9fd1416b4050025bde52dfa",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmpmibs.so.45.0.0"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0014931619998606038,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmpmibs.so.45.0.0": {
+          "bytes": 4597168,
+          "sha256": "f9bfe5eb8331b1ca65e6567bb6af355519da9aefa7536871416bbbede96b4909"
+        }
+      },
+      "name": "loader-20",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-20.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-20.stdout",
+      "stdout_bytes": 824,
+      "stdout_sha256": "608b1d0500b3e4f22611625f4623d7cc86f754947e616249b02928960caa3c19",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmptrapd.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.001973688000362017,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmptrapd.so": {
+          "bytes": 133176,
+          "sha256": "1d062851bec7d0e6f8d6e2e8523dad0903681111712656271db9e9b35316995e"
+        }
+      },
+      "name": "loader-21",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-21.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-21.stdout",
+      "stdout_bytes": 1053,
+      "stdout_sha256": "f86b76fa3538af16593b01e4a6e46ee04a70ec1533ca99debd5988df2ac916bb",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmptrapd.so.45"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0015663659996789647,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmptrapd.so.45": {
+          "bytes": 133176,
+          "sha256": "1d062851bec7d0e6f8d6e2e8523dad0903681111712656271db9e9b35316995e"
+        }
+      },
+      "name": "loader-22",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-22.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-22.stdout",
+      "stdout_bytes": 1053,
+      "stdout_sha256": "773a482c44c68d6686881d5a9cd47469db981a91b86959474e6087aeb4d5ae31",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmptrapd.so.45.0.0"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.00349081100011972,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnetsnmptrapd.so.45.0.0": {
+          "bytes": 133176,
+          "sha256": "1d062851bec7d0e6f8d6e2e8523dad0903681111712656271db9e9b35316995e"
+        }
+      },
+      "name": "loader-23",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-23.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-23.stdout",
+      "stdout_bytes": 1053,
+      "stdout_sha256": "7722ca7758701e4decde20ac40c14b741eea3028fe047808e60955218eee4385",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnghttp2.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0015053799997986061,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnghttp2.so": {
+          "bytes": 744161,
+          "sha256": "0b330ee6a991ead2db6c95a232e042cc8a8977501d0b98d4b7db6aa744715501"
+        }
+      },
+      "name": "loader-24",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-24.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-24.stdout",
+      "stdout_bytes": 155,
+      "stdout_sha256": "054db967081b90e96986e731971a09a1f111f400579f9dc029e64b307d74400a",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnghttp2.so.14"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0015064919998621917,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnghttp2.so.14": {
+          "bytes": 744161,
+          "sha256": "0b330ee6a991ead2db6c95a232e042cc8a8977501d0b98d4b7db6aa744715501"
+        }
+      },
+      "name": "loader-25",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-25.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-25.stdout",
+      "stdout_bytes": 155,
+      "stdout_sha256": "d5305246813ef629ccbbf4d5548e926455ba32d64e99c040028f1a4ad10e0bac",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnghttp2.so.14.30.0"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0014557819995388854,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnghttp2.so.14.30.0": {
+          "bytes": 744161,
+          "sha256": "0b330ee6a991ead2db6c95a232e042cc8a8977501d0b98d4b7db6aa744715501"
+        }
+      },
+      "name": "loader-26",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-26.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-26.stdout",
+      "stdout_bytes": 155,
+      "stdout_sha256": "e151d2bb00fc3a7cd648402a4c73e95aeb2c5f2fc21848d0eff3bbd9127a225e",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnghttp3.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.003580181999495835,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnghttp3.so": {
+          "bytes": 690697,
+          "sha256": "8f4cbbfb43b7bb7cd5cd9613f37425e69f6df733a6ea900b1583ed084ea718fb"
+        }
+      },
+      "name": "loader-27",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-27.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-27.stdout",
+      "stdout_bytes": 155,
+      "stdout_sha256": "6006905fe8d51ab9d2cccd3e7a0af696ae62583039bdc23450ebd7e14963b7d3",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnghttp3.so.9"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0016136419999384088,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnghttp3.so.9": {
+          "bytes": 690697,
+          "sha256": "8f4cbbfb43b7bb7cd5cd9613f37425e69f6df733a6ea900b1583ed084ea718fb"
+        }
+      },
+      "name": "loader-28",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-28.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-28.stdout",
+      "stdout_bytes": 155,
+      "stdout_sha256": "e3d54ecff032d49e00d8f7e2792a45ba69be6936c2a708d004259cfe211e1abd",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnghttp3.so.9.9.0"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.001513236000391771,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libnghttp3.so.9.9.0": {
+          "bytes": 690697,
+          "sha256": "8f4cbbfb43b7bb7cd5cd9613f37425e69f6df733a6ea900b1583ed084ea718fb"
+        }
+      },
+      "name": "loader-29",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-29.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-29.stdout",
+      "stdout_bytes": 155,
+      "stdout_sha256": "a2878a9900ba9cbdee9827c9bc9188491c6d0aefc1c034c2cd5685d8f36bae01",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libngtcp2.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.001526587000626023,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libngtcp2.so": {
+          "bytes": 1701457,
+          "sha256": "e6b37d8d4f0f7d5e1ce139b4fd4a96f19b325fc36b2b24b9eb15e4026d5a5536"
+        }
+      },
+      "name": "loader-30",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-30.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-30.stdout",
+      "stdout_bytes": 155,
+      "stdout_sha256": "8e51c5a344a28fec9ad5fc87d732f5c0159edaa56f76631808e1aeeb3fadc87f",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libngtcp2.so.16"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.001506149999841,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libngtcp2.so.16": {
+          "bytes": 1701457,
+          "sha256": "e6b37d8d4f0f7d5e1ce139b4fd4a96f19b325fc36b2b24b9eb15e4026d5a5536"
+        }
+      },
+      "name": "loader-31",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-31.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-31.stdout",
+      "stdout_bytes": 155,
+      "stdout_sha256": "7bcc154f3650fede0bfd2494766f7279bed1b3ff35d880d041d4d26631c7e09a",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libngtcp2.so.16.12.0"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0029549810005846666,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libngtcp2.so.16.12.0": {
+          "bytes": 1701457,
+          "sha256": "e6b37d8d4f0f7d5e1ce139b4fd4a96f19b325fc36b2b24b9eb15e4026d5a5536"
+        }
+      },
+      "name": "loader-32",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-32.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-32.stdout",
+      "stdout_bytes": 155,
+      "stdout_sha256": "25825bd2a592e968253f38d927e4f550f69c378638eb90c7773e888928d5487a",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libngtcp2_crypto_ossl.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.004525536000073771,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libngtcp2_crypto_ossl.so": {
+          "bytes": 168488,
+          "sha256": "ab089cfa5f6f6271d669778e7d7de3e089344f95408689aabe1ecbaaae80663d"
+        }
+      },
+      "name": "loader-33",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-33.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-33.stdout",
+      "stdout_bytes": 802,
+      "stdout_sha256": "872a44476935bc26aa859c8bdbc26696f9345ce2237f70944e524b36d7530c7a",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libngtcp2_crypto_ossl.so.0"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0020325300001786673,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libngtcp2_crypto_ossl.so.0": {
+          "bytes": 168488,
+          "sha256": "ab089cfa5f6f6271d669778e7d7de3e089344f95408689aabe1ecbaaae80663d"
+        }
+      },
+      "name": "loader-34",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-34.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-34.stdout",
+      "stdout_bytes": 802,
+      "stdout_sha256": "807cd1aed605fc5f08930c14e6bb972818e89928026c68cf8f13887bc8865ef7",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libngtcp2_crypto_ossl.so.0.3.2"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0018450799998390721,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libngtcp2_crypto_ossl.so.0.3.2": {
+          "bytes": 168488,
+          "sha256": "ab089cfa5f6f6271d669778e7d7de3e089344f95408689aabe1ecbaaae80663d"
+        }
+      },
+      "name": "loader-35",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-35.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-35.stdout",
+      "stdout_bytes": 802,
+      "stdout_sha256": "b0be60ee5905f995f72311dbea94454b1f3a89c6de55fb3616ccc3cd42473a8d",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libpcre2-8.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.001727187000142294,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libpcre2-8.so": {
+          "bytes": 1169088,
+          "sha256": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3"
+        }
+      },
+      "name": "loader-36",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-36.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-36.stdout",
+      "stdout_bytes": 155,
+      "stdout_sha256": "babbb1341aba70305da6eb5f8ddcecf3c5a636e3e93c1bf4ff73a91468801f94",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libpcre2-8.so.0"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0023143199996411568,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libpcre2-8.so.0": {
+          "bytes": 1169088,
+          "sha256": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3"
+        }
+      },
+      "name": "loader-37",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-37.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-37.stdout",
+      "stdout_bytes": 155,
+      "stdout_sha256": "ab65509495946a74673bb298cda973440e173436f7125694b515e11c4f9b3222",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libpcre2-8.so.0.16.1"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0042549070003587985,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libpcre2-8.so.0.16.1": {
+          "bytes": 1169088,
+          "sha256": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3"
+        }
+      },
+      "name": "loader-38",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-38.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-38.stdout",
+      "stdout_bytes": 155,
+      "stdout_sha256": "21c8b60a1e5eef0e177e6cb3ce96c756bfd9421f0e27257707c4068ddef6a979",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libsqlite3.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0016108019999592216,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libsqlite3.so": {
+          "bytes": 1225872,
+          "sha256": "826c41cbfda6d9299bd3264e7c5be30605cd9880e61572b59d8d97c229ade076"
+        }
+      },
+      "name": "loader-39",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-39.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-39.stdout",
+      "stdout_bytes": 222,
+      "stdout_sha256": "a9032a927819866157ac97651515d144a4e9ec255330e09d92b9c747d2505cf8",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libsqlite3.so.0"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0015027359995656298,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libsqlite3.so.0": {
+          "bytes": 1225872,
+          "sha256": "826c41cbfda6d9299bd3264e7c5be30605cd9880e61572b59d8d97c229ade076"
+        }
+      },
+      "name": "loader-40",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-40.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-40.stdout",
+      "stdout_bytes": 222,
+      "stdout_sha256": "6dc34b832e054bcfeb9eaa90a28412b9a1a74e21972ec95426bb14072183f1d7",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libsqlite3.so.3.55.0"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0014623199995185132,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libsqlite3.so.3.55.0": {
+          "bytes": 1225872,
+          "sha256": "826c41cbfda6d9299bd3264e7c5be30605cd9880e61572b59d8d97c229ade076"
+        }
+      },
+      "name": "loader-41",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-41.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-41.stdout",
+      "stdout_bytes": 222,
+      "stdout_sha256": "c77073276d248607cb5b0b2b2234432a2a7884c96b67838611131ce25c736e39",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libssh.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0015285320005204994,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libssh.so": {
+          "bytes": 686920,
+          "sha256": "7f1758af6b095ed1266eaee76a2a39ae594cbcfea6369e86b7e9699d1ef361f6"
+        }
+      },
+      "name": "loader-42",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-42.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-42.stdout",
+      "stdout_bytes": 579,
+      "stdout_sha256": "c4aa8852e4498335796a553145555a5522869324d20bc77a91bd80154c8178f9",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libssh.so.4"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0017300030003752909,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libssh.so.4": {
+          "bytes": 686920,
+          "sha256": "7f1758af6b095ed1266eaee76a2a39ae594cbcfea6369e86b7e9699d1ef361f6"
+        }
+      },
+      "name": "loader-43",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-43.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-43.stdout",
+      "stdout_bytes": 579,
+      "stdout_sha256": "b8412b74327c2c3b4768e8e3dbb4d92092be17eb5af89d7f8bcb3dd3b3549144",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libssh.so.4.12.0"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.001430068000445317,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libssh.so.4.12.0": {
+          "bytes": 686920,
+          "sha256": "7f1758af6b095ed1266eaee76a2a39ae594cbcfea6369e86b7e9699d1ef361f6"
+        }
+      },
+      "name": "loader-44",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-44.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-44.stdout",
+      "stdout_bytes": 579,
+      "stdout_sha256": "af51eb38ecf8c373437dd2bd8d7853f2df492f1f34b758597937acf0d59598e0",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libssl.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0015049579997139517,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libssl.so": {
+          "bytes": 1302169,
+          "sha256": "21787efc4fb467b078de49105db2d88a6b99f8e7f501f50c121e38ab471b92a1"
+        }
+      },
+      "name": "loader-45",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-45.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-45.stdout",
+      "stdout_bytes": 372,
+      "stdout_sha256": "eda9e76fdc0e83ae45b3f44c89ec1638bcf8814b4c84aefa9c0fe9c779002aa6",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libssl.so.3"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0014269610001065303,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libssl.so.3": {
+          "bytes": 1302169,
+          "sha256": "21787efc4fb467b078de49105db2d88a6b99f8e7f501f50c121e38ab471b92a1"
+        }
+      },
+      "name": "loader-46",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-46.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-46.stdout",
+      "stdout_bytes": 372,
+      "stdout_sha256": "3dd68fcdc673267d042502e922e184094cd071d81dc69c02cb9e769adccfba6a",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libxml2.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.002016118999563332,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libxml2.so": {
+          "bytes": 1783176,
+          "sha256": "bae744116c8d3f3e1ab475c55406c9ea88f9e467f27f4fbdd58f085e32d4670e"
+        }
+      },
+      "name": "loader-47",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-47.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-47.stdout",
+      "stdout_bytes": 222,
+      "stdout_sha256": "42a4ac0f4cdb27ad97d736c029d1f456576b9e9a59534e877568cb9c37e167c9",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libxml2.so.16"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0016207010003199684,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libxml2.so.16": {
+          "bytes": 1783176,
+          "sha256": "bae744116c8d3f3e1ab475c55406c9ea88f9e467f27f4fbdd58f085e32d4670e"
+        }
+      },
+      "name": "loader-48",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-48.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-48.stdout",
+      "stdout_bytes": 222,
+      "stdout_sha256": "93b12b46c3bdc84f4cc3a606ce6de028983b97f6497c807e307b41127aef2e45",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libxml2.so.16.1.4"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0015267389999280567,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libxml2.so.16.1.4": {
+          "bytes": 1783176,
+          "sha256": "bae744116c8d3f3e1ab475c55406c9ea88f9e467f27f4fbdd58f085e32d4670e"
+        }
+      },
+      "name": "loader-49",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-49.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-49.stdout",
+      "stdout_bytes": 222,
+      "stdout_sha256": "e94480bb1c15037cdfa76656831b82f9f905d5bb802419b194c0bc0953f47b6a",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libz.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.001575495999531995,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libz.so": {
+          "bytes": 140153,
+          "sha256": "55f35a15f4ce0d6ba585ad18fd84b8b634e286c1f72a034647665bfd2f3cefe5"
+        }
+      },
+      "name": "loader-50",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-50.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-50.stdout",
+      "stdout_bytes": 155,
+      "stdout_sha256": "fb80cae297384b1370f226c1f6b9c33d18c14fdf7632486dfd260fcedfd39610",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libz.so.1"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0015919540001050336,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libz.so.1": {
+          "bytes": 140153,
+          "sha256": "55f35a15f4ce0d6ba585ad18fd84b8b634e286c1f72a034647665bfd2f3cefe5"
+        }
+      },
+      "name": "loader-51",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-51.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-51.stdout",
+      "stdout_bytes": 155,
+      "stdout_sha256": "2228a36bd1d699504caa95b470afeba4078cf14ab1864641eea4bdcf361745d7",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libz.so.1.4"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0015100889995665057,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/libz.so.1.4": {
+          "bytes": 140153,
+          "sha256": "55f35a15f4ce0d6ba585ad18fd84b8b634e286c1f72a034647665bfd2f3cefe5"
+        }
+      },
+      "name": "loader-52",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-52.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-52.stdout",
+      "stdout_bytes": 155,
+      "stdout_sha256": "96283fb6edbdc319157e0b51b71abc01fd7c6b61eeb715b327b79b2a27c5e5d6",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/ossl-modules/legacy.so"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0015283070006262278,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/3rd_party/install/lib/ossl-modules/legacy.so": {
+          "bytes": 179129,
+          "sha256": "8bf81ef9227746a07ffadfb93062ef17ade2862860deac29c987fddcc899c796"
+        }
+      },
+      "name": "loader-53",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-53.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-53.stdout",
+      "stdout_bytes": 388,
+      "stdout_sha256": "bbae3791e6adedb166b48e4e1b91f1c1965fe485403ccf9a6fcb6f3cf90f190c",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/bin/CMotive"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.003593911000280059,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/bin/CMotive": {
+          "bytes": 2166312,
+          "sha256": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6"
+        }
+      },
+      "name": "loader-54",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-54.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-54.stdout",
+      "stdout_bytes": 4037,
+      "stdout_sha256": "9593144f202a9b3ffb8711a77ee51c38bccad647a4242c87d7afd0037c5f7b54",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/bin/CMotiveBCC"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.0038386809992516646,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/bin/CMotiveBCC": {
+          "bytes": 2166312,
+          "sha256": "72108b13cca945b6fe249fe1ea2b33d13a0ae36b5ade3f3fa4ae1f61448d3ed0"
+        }
+      },
+      "name": "loader-55",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-55.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-55.stdout",
+      "stdout_bytes": 4037,
+      "stdout_sha256": "d98dc1d0ab65809b36d6e7563dff18ecc0dfb1ca7630b82cc66574c37c7c6f7e",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/lib/libparrot.so.8.2.0"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+      "elapsed_seconds": 0.003707012999257131,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/lib/libparrot.so.8.2.0": {
+          "bytes": 11163648,
+          "sha256": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a"
+        }
+      },
+      "name": "loader-56",
+      "program_sha256_after": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "program_sha256_before": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "status": "COMPLETED",
+      "stderr": "command logs/loader-56.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/loader-56.stdout",
+      "stdout_bytes": 222,
+      "stdout_sha256": "bad542e52e4e81bf207da17a8cc71970caea1307a0e2cc7484cf2a4bb4564b63",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/bin/CMotive",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/examples/phase2-backend-demo.exz"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/isolated working directory",
+      "elapsed_seconds": 0.13226038300035725,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/examples/phase2-backend-demo.exz": {
+          "bytes": 122880,
+          "sha256": "d98fb66453c3529e5ca1b05ef88218dfa9e6d670a22fd28f208168df5381b637"
+        }
+      },
+      "name": "prebuilt-backend-console",
+      "program_sha256_after": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+      "program_sha256_before": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+      "status": "COMPLETED",
+      "stderr": "command logs/prebuilt-backend-console.stderr",
+      "stderr_bytes": 64,
+      "stderr_sha256": "b1ee1314d5a9b2878879247474395e4d2c0254a7ea100f6ef33eea2de095738e",
+      "stdin": null,
+      "stdout": "command logs/prebuilt-backend-console.stdout",
+      "stdout_bytes": 40,
+      "stdout_sha256": "c8d12aa1ad296b201e2a3bb56415025d094574a34525e5326c36191ce678c4ca",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/bin/CMotive",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/examples/phase2-backend-demo.exz",
+        "--",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/isolated working directory/prebuilt-backend application.log"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/isolated working directory",
+      "elapsed_seconds": 0.10074012799941556,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/examples/phase2-backend-demo.exz": {
+          "bytes": 122880,
+          "sha256": "d98fb66453c3529e5ca1b05ef88218dfa9e6d670a22fd28f208168df5381b637"
+        }
+      },
+      "name": "prebuilt-backend-file",
+      "program_sha256_after": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+      "program_sha256_before": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+      "status": "COMPLETED",
+      "stderr": "command logs/prebuilt-backend-file.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/prebuilt-backend-file.stdout",
+      "stdout_bytes": 40,
+      "stdout_sha256": "c8d12aa1ad296b201e2a3bb56415025d094574a34525e5326c36191ce678c4ca",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/bin/CMotive",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/examples/apache-echo.exz"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/isolated working directory",
+      "elapsed_seconds": 0.11613000899978942,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/binary fixtures/empty body.bin": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/examples/apache-echo.exz": {
+          "bytes": 122880,
+          "sha256": "5ff801d3270477eff5f62a4131933e7c9de96fb07313ba16117fdbae58d67d2e"
+        }
+      },
+      "name": "prebuilt-apache-echo-empty",
+      "program_sha256_after": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+      "program_sha256_before": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+      "status": "COMPLETED",
+      "stderr": "command logs/prebuilt-apache-echo-empty.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": {
+        "bytes": 0,
+        "path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/binary fixtures/empty body.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": "command logs/prebuilt-apache-echo-empty.stdout",
+      "stdout_bytes": 40,
+      "stdout_sha256": "b19136b318f526aecadf023908fe1d6734c60227c5f9df8d17de8f7dd28f4b49",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/bin/CMotive",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/examples/apache-echo.exz"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/isolated working directory",
+      "elapsed_seconds": 0.08214709000003495,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/binary fixtures/all byte values across chunk boundary.bin": {
+          "bytes": 8464,
+          "sha256": "d1fd8ac7aa2ae0d4e096201915d5ed58982a0ccfca5681e3511bc7f50266be2c"
+        },
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/examples/apache-echo.exz": {
+          "bytes": 122880,
+          "sha256": "5ff801d3270477eff5f62a4131933e7c9de96fb07313ba16117fdbae58d67d2e"
+        }
+      },
+      "name": "prebuilt-apache-echo-binary",
+      "program_sha256_after": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+      "program_sha256_before": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+      "status": "COMPLETED",
+      "stderr": "command logs/prebuilt-apache-echo-binary.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": {
+        "bytes": 8464,
+        "path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/binary fixtures/all byte values across chunk boundary.bin",
+        "sha256": "d1fd8ac7aa2ae0d4e096201915d5ed58982a0ccfca5681e3511bc7f50266be2c"
+      },
+      "stdout": "command logs/prebuilt-apache-echo-binary.stdout",
+      "stdout_bytes": 8504,
+      "stdout_sha256": "a8546e37eba58c601122ad2cf2d12d7aa90e27d9905e466806caaaa47be6f730",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/bin/CMotiveBCC",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/header free inputs/phase2-backend-demo.CMOT",
+        "--link",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/header free inputs/Sys.exz",
+        "-o",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/freshly compiled images/phase2-backend-demo.exz"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/isolated working directory",
+      "elapsed_seconds": 1.409979248000127,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/header free inputs/Sys.exz": {
+          "bytes": 118784,
+          "sha256": "5211a27f50ca03db4bf36f2d89f3e5b7890e0ec17bbb6e30c2ce2710690d85cf"
+        },
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/header free inputs/phase2-backend-demo.CMOT": {
+          "bytes": 1131,
+          "sha256": "97b3280cd6e7552e9694a3424bbbade8603544ee95f5815a9172d5e519a4816c"
+        }
+      },
+      "name": "compile-phase2-backend-demo",
+      "program_sha256_after": "72108b13cca945b6fe249fe1ea2b33d13a0ae36b5ade3f3fa4ae1f61448d3ed0",
+      "program_sha256_before": "72108b13cca945b6fe249fe1ea2b33d13a0ae36b5ade3f3fa4ae1f61448d3ed0",
+      "status": "COMPLETED",
+      "stderr": "command logs/compile-phase2-backend-demo.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/compile-phase2-backend-demo.stdout",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/bin/CMotive",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/freshly compiled images/phase2-backend-demo.exz"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/isolated working directory",
+      "elapsed_seconds": 0.10102796599949215,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/freshly compiled images/phase2-backend-demo.exz": {
+          "bytes": 122880,
+          "sha256": "d98fb66453c3529e5ca1b05ef88218dfa9e6d670a22fd28f208168df5381b637"
+        }
+      },
+      "name": "fresh-phase2-backend-demo-console",
+      "program_sha256_after": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+      "program_sha256_before": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+      "status": "COMPLETED",
+      "stderr": "command logs/fresh-phase2-backend-demo-console.stderr",
+      "stderr_bytes": 64,
+      "stderr_sha256": "b1ee1314d5a9b2878879247474395e4d2c0254a7ea100f6ef33eea2de095738e",
+      "stdin": null,
+      "stdout": "command logs/fresh-phase2-backend-demo-console.stdout",
+      "stdout_bytes": 40,
+      "stdout_sha256": "c8d12aa1ad296b201e2a3bb56415025d094574a34525e5326c36191ce678c4ca",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/bin/CMotive",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/freshly compiled images/phase2-backend-demo.exz",
+        "--",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/isolated working directory/fresh-phase2-backend-demo application.log"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/isolated working directory",
+      "elapsed_seconds": 0.10809264500039717,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/freshly compiled images/phase2-backend-demo.exz": {
+          "bytes": 122880,
+          "sha256": "d98fb66453c3529e5ca1b05ef88218dfa9e6d670a22fd28f208168df5381b637"
+        }
+      },
+      "name": "fresh-phase2-backend-demo-file",
+      "program_sha256_after": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+      "program_sha256_before": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+      "status": "COMPLETED",
+      "stderr": "command logs/fresh-phase2-backend-demo-file.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/fresh-phase2-backend-demo-file.stdout",
+      "stdout_bytes": 40,
+      "stdout_sha256": "c8d12aa1ad296b201e2a3bb56415025d094574a34525e5326c36191ce678c4ca",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/bin/CMotiveBCC",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/header free inputs/apache-echo.CMOT",
+        "--link",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/header free inputs/Sys.exz",
+        "-o",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/freshly compiled images/apache-echo.exz"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/isolated working directory",
+      "elapsed_seconds": 1.2094459720001396,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/header free inputs/Sys.exz": {
+          "bytes": 118784,
+          "sha256": "5211a27f50ca03db4bf36f2d89f3e5b7890e0ec17bbb6e30c2ce2710690d85cf"
+        },
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/header free inputs/apache-echo.CMOT": {
+          "bytes": 722,
+          "sha256": "d4fbbc3f7188553cf8132490f9e99abec44cf0176b065c07b1c41849fdf19a91"
+        }
+      },
+      "name": "compile-apache-echo",
+      "program_sha256_after": "72108b13cca945b6fe249fe1ea2b33d13a0ae36b5ade3f3fa4ae1f61448d3ed0",
+      "program_sha256_before": "72108b13cca945b6fe249fe1ea2b33d13a0ae36b5ade3f3fa4ae1f61448d3ed0",
+      "status": "COMPLETED",
+      "stderr": "command logs/compile-apache-echo.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": null,
+      "stdout": "command logs/compile-apache-echo.stdout",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/bin/CMotive",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/freshly compiled images/apache-echo.exz"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/isolated working directory",
+      "elapsed_seconds": 0.0829435410005317,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/binary fixtures/empty body.bin": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/freshly compiled images/apache-echo.exz": {
+          "bytes": 122880,
+          "sha256": "5ff801d3270477eff5f62a4131933e7c9de96fb07313ba16117fdbae58d67d2e"
+        }
+      },
+      "name": "fresh-apache-echo-empty",
+      "program_sha256_after": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+      "program_sha256_before": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+      "status": "COMPLETED",
+      "stderr": "command logs/fresh-apache-echo-empty.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": {
+        "bytes": 0,
+        "path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/binary fixtures/empty body.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": "command logs/fresh-apache-echo-empty.stdout",
+      "stdout_bytes": 40,
+      "stdout_sha256": "b19136b318f526aecadf023908fe1d6734c60227c5f9df8d17de8f7dd28f4b49",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev/bin/CMotive",
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/freshly compiled images/apache-echo.exz"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/isolated working directory",
+      "elapsed_seconds": 0.1009374300001582,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "inputs": {
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/binary fixtures/all byte values across chunk boundary.bin": {
+          "bytes": 8464,
+          "sha256": "d1fd8ac7aa2ae0d4e096201915d5ed58982a0ccfca5681e3511bc7f50266be2c"
+        },
+        "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/freshly compiled images/apache-echo.exz": {
+          "bytes": 122880,
+          "sha256": "5ff801d3270477eff5f62a4131933e7c9de96fb07313ba16117fdbae58d67d2e"
+        }
+      },
+      "name": "fresh-apache-echo-binary",
+      "program_sha256_after": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+      "program_sha256_before": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+      "status": "COMPLETED",
+      "stderr": "command logs/fresh-apache-echo-binary.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin": {
+        "bytes": 8464,
+        "path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/binary fixtures/all byte values across chunk boundary.bin",
+        "sha256": "d1fd8ac7aa2ae0d4e096201915d5ed58982a0ccfca5681e3511bc7f50266be2c"
+      },
+      "stdout": "command logs/fresh-apache-echo-binary.stdout",
+      "stdout_bytes": 8504,
+      "stdout_sha256": "a8546e37eba58c601122ad2cf2d12d7aa90e27d9905e466806caaaa47be6f730",
+      "timeout_seconds": 30
+    }
+  ],
+  "created_utc": "2026-12-15T11:08:57.902681+00:00",
+  "elapsed_seconds": 13.254189203999886,
+  "extracted_identity_unchanged": true,
+  "extraction": {
+    "directory_mode_policy": "Implicit directories created as 0755; file/link modes must equal manifest",
+    "root": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces café/CMotive-Interpreter-0.9.0-dev",
+    "status": "PASS",
+    "verified_members": 3547
+  },
+  "format": 1,
+  "generated_files": {
+    "binary fixtures/all byte values across chunk boundary.bin": {
+      "bytes": 8464,
+      "mode": 420,
+      "sha256": "d1fd8ac7aa2ae0d4e096201915d5ed58982a0ccfca5681e3511bc7f50266be2c"
+    },
+    "binary fixtures/empty body.bin": {
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "freshly compiled images/apache-echo.exz": {
+      "bytes": 122880,
+      "mode": 384,
+      "sha256": "5ff801d3270477eff5f62a4131933e7c9de96fb07313ba16117fdbae58d67d2e"
+    },
+    "freshly compiled images/phase2-backend-demo.exz": {
+      "bytes": 122880,
+      "mode": 384,
+      "sha256": "d98fb66453c3529e5ca1b05ef88218dfa9e6d670a22fd28f208168df5381b637"
+    },
+    "header free inputs/Sys.exz": {
+      "bytes": 118784,
+      "mode": 384,
+      "sha256": "5211a27f50ca03db4bf36f2d89f3e5b7890e0ec17bbb6e30c2ce2710690d85cf"
+    },
+    "header free inputs/apache-echo.CMOT": {
+      "bytes": 722,
+      "mode": 420,
+      "sha256": "d4fbbc3f7188553cf8132490f9e99abec44cf0176b065c07b1c41849fdf19a91"
+    },
+    "header free inputs/phase2-backend-demo.CMOT": {
+      "bytes": 1131,
+      "mode": 420,
+      "sha256": "97b3280cd6e7552e9694a3424bbbade8603544ee95f5815a9172d5e519a4816c"
+    },
+    "isolated working directory/fresh-phase2-backend-demo application.log": {
+      "bytes": 64,
+      "mode": 420,
+      "sha256": "b1ee1314d5a9b2878879247474395e4d2c0254a7ea100f6ef33eea2de095738e"
+    },
+    "isolated working directory/prebuilt-backend application.log": {
+      "bytes": 64,
+      "mode": 420,
+      "sha256": "b1ee1314d5a9b2878879247474395e4d2c0254a7ea100f6ef33eea2de095738e"
+    }
+  },
+  "helper": {
+    "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/tools/native_evidence.py",
+    "sha256": "029f63101fc588c97df49b137f5cefda1bb4dca70aab290757848caaad3f3a0b"
+  },
+  "helper_identity_unchanged": true,
+  "host": {
+    "architecture": "x86_64",
+    "machine": "x86_64",
+    "pointer_bytes": 8,
+    "system": "Linux"
+  },
+  "limitations": [
+    "No formal release SHA256SUMS or release-gate promotion",
+    "No fresh provider build, sanitizer, race or whole-product qualification",
+    "Apache echo means interpreter handler stdin/stdout behavior, not an Apache server/MPM run"
+  ],
+  "limits": {
+    "archive_bytes": 2147483648,
+    "command_output_bytes": 16777216,
+    "compile_seconds": 60,
+    "expanded_bytes": 4294967296,
+    "link_target_bytes": 4096,
+    "loader_commands": 256,
+    "loader_seconds": 30,
+    "manifest_bytes": 16777216,
+    "member_bytes": 536870912,
+    "members": 50000,
+    "version_seconds": 10,
+    "vm_seconds": 30
+  },
+  "private_runtime": {
+    "objects": 63,
+    "recorded_loader_commands": 56,
+    "report": "private-loader-resolution.json",
+    "scope": "Relocated interpreter commands and private runtime libraries; no Apache server/MPM claim",
+    "sha256": "746342937ddb1d973aff1443668a8e741355606585e192567abbefc149ae36de"
+  },
+  "production_ready": false,
+  "qualification_credit": false,
+  "release_gate_promoted": false,
+  "schema": "cmotive-development-runtime-validation",
+  "scope": "Bounded DEVELOPMENT runtime archive integrity, relocation and example execution",
+  "status": "DEVELOPMENT_RUNTIME_VALIDATION_PASS_NOT_PRODUCTION",
+  "validator": {
+    "path": "/workspace/scratch/91d2091f9332/recovery/validate_phase2_runtime.py",
+    "sha256": "69493b77bcd4c8124243a0691c95808370e230edfc859c8d4f8130f6c7d7ebbb"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "runtime_sha256": "9f7c8bc3c7aa8f72a3a43ec610d57644a1e88a5c6fbf54f9cd43cff137c23b8c",
+  "tests": [
+    {
+      "name": "integer-opcodes",
+      "exit": 0,
+      "seconds": 0.369,
+      "log": "evidence/parrot-integer-integer-opcodes.log",
+      "log_sha256": "66e4bf00669a952d74157a8b986c99e4fa140f6908814cfaac3abcaa7aa08b36"
+    },
+    {
+      "name": "pinned-patches",
+      "exit": 0,
+      "seconds": 1.641,
+      "log": "evidence/parrot-integer-pinned-patches.log",
+      "log_sha256": "e8abcf5af30ff062307e86cbf6f41293bb5c4fc8d2d49a38db3c740b0641985a"
+    }
+  ]
+}

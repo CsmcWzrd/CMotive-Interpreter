@@ -1,0 +1,83 @@
+{
+  "status": "FROZEN_UNEXECUTED_SOURCE_CANDIDATE",
+  "declared_cases": 29,
+  "case_names": [
+    "plain-continuation-after-upgrade",
+    "plain-with-current-login-disabled",
+    "login-fallback-current-list",
+    "login-current-denial",
+    "login-new-current-denial",
+    "explicit-plain-policy-no-mechanism",
+    "sasl-ir-retained",
+    "sasl-ir-newly-advertised",
+    "sasl-ir-withdrawn",
+    "explicit-sasl-ir-option",
+    "two-identical-report-writes",
+    "two-identical-coalesced-reports",
+    "latest-report-withdraws-login-denial",
+    "latest-report-adds-login-denial",
+    "latest-report-withdraws-ir",
+    "latest-report-adds-ir",
+    "latest-report-withdraws-plain-mechanism",
+    "latest-report-adds-plain-mechanism",
+    "case-insensitive-and-extension-atoms",
+    "human-completion-text-is-opaque",
+    "refresh-no-without-report",
+    "refresh-bad-without-report",
+    "refresh-no-after-report",
+    "refresh-bad-after-report",
+    "refresh-no-without-old-denial",
+    "required-starttls-not-offered",
+    "required-starttls-declined",
+    "verified-implicit-tls-baseline",
+    "hostname-verification-rejection"
+  ],
+  "python_ast_parse": "PASS_SYNTAX_ONLY_NO_IMPORT_OR_EXECUTION",
+  "candidate_executions": 0,
+  "product_or_test_executions": 0,
+  "canonical_edits": 0,
+  "copied_contexts": {
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/LICENSE": {
+      "bytes": 1338,
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+      "copied_to": "LICENSE_1_0.txt"
+    },
+    "/workspace/scratch/59e80f5ccddf/recovery/imap-capability-reset-candidate-v2/REGRESSION-SCENARIOS.md": {
+      "bytes": 8373,
+      "sha256": "cfc18cd4af917c5e75dd3d35527e5acbb5a785be6ae31ab9f97e06a076ed9652",
+      "copied_to": "context/ORIGINAL-SCENARIOS.md"
+    },
+    "/workspace/scratch/59e80f5ccddf/recovery/curl-capability-build-candidate/after/3rd_party/curl-patches.json": {
+      "bytes": 1229,
+      "sha256": "9d5c6f4905de5f0b4f869e584ee07d463c286ba8a4124aa3fbba7996caadae18",
+      "copied_to": "context/curl-patches.json"
+    },
+    "/workspace/scratch/59e80f5ccddf/recovery/curl-capability-build-candidate/after/3rd_party/curl_patch.py": {
+      "bytes": 12876,
+      "sha256": "5ade1d09d37c7413c8923e7a7835a045b072300f8d2efd975a6f1a3978c5670c",
+      "copied_to": "context/curl_patch.py"
+    }
+  },
+  "pending_independent_source_review": false,
+  "source_bytes_at_review_handoff": {
+    "tests/imap_capability_probe.c": {
+      "bytes": 5965,
+      "sha256": "f43cb9ae5870ca31f1f72ca42e9f415a458bfbb42c03f2fd97f16ccd6ec2a7ec"
+    },
+    "tests/run_capability_cases.py": {
+      "bytes": 26439,
+      "sha256": "fac1caf36a1dcd22949c0f36b98b5bba10766df0ac55842eccf2152d67a50a81"
+    },
+    "README.md": {
+      "bytes": 7190,
+      "sha256": "37d840bf3bdb2eb229737cc74de44c23dbb82ede5477ebd9afb88e5cfedec0cb"
+    }
+  },
+  "review": "SOURCE-REVIEW.json",
+  "final_source_sha256": {
+    "tests/imap_capability_probe.c": "f43cb9ae5870ca31f1f72ca42e9f415a458bfbb42c03f2fd97f16ccd6ec2a7ec",
+    "tests/run_capability_cases.py": "e066821db72dfb7ea49b71b757b1c23dc6b5fb832e30fb5bd91b3734a34be879",
+    "README.md": "d187b5232ed4d5b0a8feaa22af3aa3b988f27272397d129edde74b0499de4560"
+  },
+  "canonical_or_sdk_changed": false
+}

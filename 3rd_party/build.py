@@ -11,10 +11,13 @@ import json
 import os
 from pathlib import Path
 import platform
+import shlex
 import subprocess
 import sys
 import time
 import zipfile
+import curl_patch
+import backend_providers
 
 BASE = Path(__file__).resolve().parent
 
@@ -87,6 +90,8 @@ def main():
         (BASE / name).mkdir(exist_ok=True)
     lock = json.loads((BASE / "lock.json").read_text())
     if args.audit_sdk:
+        curl_patch.verify_sdk(BASE, args.audit_sdk)
+        backend_providers.verify_sdk(BASE, args.audit_sdk)
         report = {"mode": "prebuilt-sdk", "sdk": str(args.audit_sdk.resolve()),
                   "fresh_source_build_performed": False, "qualification_limit": "Audit confirms this SDK's observed loader and capability state only"}
         (BASE / "provenance/prebuilt-sdk-mode.json").write_text(json.dumps(report, indent=2) + "\n")
@@ -105,13 +110,17 @@ def main():
     if args.fetch_only:
         print("All locked archives and build tools are present and SHA256-verified")
         return 0
+    curl_patch.invalidate_sdk(BASE, BASE / "install")
+    backend_providers.invalidate_sdk(BASE, BASE / "install")
     for name in lock["build_order"]:
         result = subprocess.run([sys.executable, str(BASE / "build_native.py"), name])
         if result.returncode:
             return result.returncode
     probe_command = ["cc", "-std=c11", "-D_DEFAULT_SOURCE", "-Wall", "-Wextra", "-Werror",
                      "-I"+str(BASE / "install/include"), str(BASE / "runtime-feature-probe.c"),
-                     "-L"+str(BASE / "install/lib"), "-lnetsnmp", "-lssh", "-lngtcp2", "-lnghttp3",
+                     "-L"+str(BASE / "install/lib"),
+                     "-Wl,-rpath-link,"+str(BASE / "install/lib"),
+                     "-lnetsnmp", "-lssh", "-lngtcp2", "-lnghttp3",
                      "-lnghttp2", "-lcurl", "-lssl", "-lcrypto", "-lz", "-lsqlite3", "-lm", "-pthread",
                      "-o", str(BASE / "install/bin/cmotive-network-probe")]
     with (BASE / "logs/runtime-feature-probe-build.log").open("wb") as log:
@@ -120,11 +129,36 @@ def main():
         json.dumps({"command": probe_command, "exit_status": probe_result.returncode}, indent=2) + "\n")
     if probe_result.returncode:
         return probe_result.returncode
+    backend_probe_command = shlex.split(os.environ.get("CC", "cc")) + [
+        "-std=c11", "-O2", "-Wall", "-Wextra", "-Wpedantic", "-Werror",
+        "-I" + str(BASE / "install/include"), "-I" + str(BASE / "install/include/libxml2"),
+        str(BASE / "backend-feature-probe.c"), "-L" + str(BASE / "install/lib"),
+        "-Wl,-rpath,$ORIGIN/../lib", "-lxml2", "-lpcre2-8", "-licuuc", "-licudata",
+        "-lm", "-pthread", "-o", str(BASE / "install/bin/cmotive-backend-probe")]
+    probe_env = {key: os.environ[key] for key in ("PATH", "HOME") if key in os.environ}
+    probe_env.update(LANG="C", LC_ALL="C")
+    with (BASE / "logs/backend-feature-probe-build.log").open("wb") as log:
+        backend_probe_result = subprocess.run(backend_probe_command, env=probe_env,
+                                              stdout=log, stderr=subprocess.STDOUT)
+    (BASE / "provenance/backend-feature-probe-build.json").write_text(json.dumps({
+        "command": backend_probe_command, "exit_status": backend_probe_result.returncode,
+        "environment_policy": "PATH/HOME plus LANG=C and LC_ALL=C; no loader overrides"}, indent=2) + "\n")
+    if backend_probe_result.returncode:
+        return backend_probe_result.returncode
     result = subprocess.run([sys.executable, str(BASE / "relocate.py")])
+    if result.returncode:
+        return result.returncode
+    completed_backend = backend_providers.publish_sdk(BASE, BASE / "install")
+    modified_curl = curl_patch.publish_sdk(BASE, BASE / "install")
     receipt = {"mode": "source-build", "fresh_source_build_commands_executed": True,
                "target": platform.platform(), "elapsed_seconds": round(time.time() - started, 2),
                "recipe_sha256": sha256(BASE / "build_native.py"), "lock_sha256": sha256(BASE / "lock.json"),
                "exit_status": result.returncode, "libraries": lock["libraries"],
+               "curl_modification_state_sha256": sha256(BASE / "install" / curl_patch.STATE),
+               "curl_modification_inputs": modified_curl["inputs"],
+               "backend_provider_state_sha256": sha256(BASE / "install" / backend_providers.STATE),
+               "backend_provider_inputs": completed_backend["inputs"],
+               "backend_observed_features": completed_backend["observed_features"],
                "qualification_limit": "A native dependency build does not by itself qualify CMotive or another OS/architecture"}
     (BASE / "provenance/source-build.json").write_text(json.dumps(receipt, indent=2) + "\n")
     return result.returncode

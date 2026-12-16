@@ -1,0 +1,148 @@
+#####CMotive
+I32 Case528 () {
+obj : Base64;
+actual : I64 = obj.EncodedLength((I64)(645));
+If (actual != (I64)(860)) { Println("case 528: Base64.EncodedLength result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case529 () {
+obj : Base64;
+actual : I64 = obj.EncodedLength((I64)(182));
+If (actual != (I64)(244)) { Println("case 529: Base64.EncodedLength result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case530 () {
+obj : Base64;
+actual : I64 = obj.EncodedLength((I64)(1003));
+If (actual != (I64)(1340)) { Println("case 530: Base64.EncodedLength result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case531 () {
+obj : Base64;
+actual : I64 = obj.EncodedLength((I64)(983));
+If (actual != (I64)(1312)) { Println("case 531: Base64.EncodedLength result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case532 () {
+obj : Base64;
+actual : I64 = obj.EncodedLength((I64)(91));
+If (actual != (I64)(124)) { Println("case 532: Base64.EncodedLength result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case533 () {
+obj : Base64;
+actual : I64 = obj.EncodedLength((I64)(447));
+If (actual != (I64)(596)) { Println("case 533: Base64.EncodedLength result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case534 () {
+obj : Base64;
+actual : I64 = obj.EncodedLength((I64)(281));
+If (actual != (I64)(376)) { Println("case 534: Base64.EncodedLength result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case535 () {
+obj : Base64;
+actual : I64 = obj.EncodedLength((I64)(756));
+If (actual != (I64)(1008)) { Println("case 535: Base64.EncodedLength result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case536 () {
+obj : Base64;
+actual : I64 = obj.EncodedLength((I64)(688));
+If (actual != (I64)(920)) { Println("case 536: Base64.EncodedLength result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case537 () {
+obj : Base64;
+actual : I64 = obj.EncodedLength((I64)(135));
+If (actual != (I64)(180)) { Println("case 537: Base64.EncodedLength result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case538 () {
+obj : Base64;
+actual : I64 = obj.EncodedLength((I64)(67));
+If (actual != (I64)(92)) { Println("case 538: Base64.EncodedLength result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case539 () {
+obj : Base64;
+actual : I64 = obj.EncodedLength((I64)(593));
+If (actual != (I64)(792)) { Println("case 539: Base64.EncodedLength result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case540 () {
+obj : Base64;
+actual : I64 = obj.EncodedLength((I64)(9223372036854775807));
+If (actual != (I64)(-1)) { Println("case 540: Base64.EncodedLength result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case541 () {
+obj : Base64;
+actual : I64 = obj.EncodedLength((I64)(860));
+If (actual != (I64)(1148)) { Println("case 541: Base64.EncodedLength result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case542 () {
+obj : Base64;
+actual : I64 = obj.EncodedLength((I64)(574));
+If (actual != (I64)(768)) { Println("case 542: Base64.EncodedLength result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case543 () {
+obj : Base64;
+actual : I64 = obj.EncodedLength((I64)(457));
+If (actual != (I64)(612)) { Println("case 543: Base64.EncodedLength result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case544 () {
+obj : Base64;
+actual : I32 = obj.Value((I32)(90));
+If (actual != (I32)(25)) { Println("case 544: Base64.Value result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case545 () {
+obj : Base64;
+actual : I32 = obj.Value((I32)(79));
+If (actual != (I32)(14)) { Println("case 545: Base64.Value result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case546 () {
+obj : Base64;
+actual : I32 = obj.Value((I32)(-8));
+If (actual != (I32)(-1)) { Println("case 546: Base64.Value result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case547 () {
+obj : Base64;
+actual : I32 = obj.Value((I32)(144));
+If (actual != (I32)(-1)) { Println("case 547: Base64.Value result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case548 () {
+obj : Base64;
+actual : I32 = obj.Value((I32)(165));
+If (actual != (I32)(-1)) { Println("case 548: Base64.Value result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case549 () {
+obj : Base64;
+actual : I32 = obj.Value((I32)(84));
+If (actual != (I32)(19)) { Println("case 549: Base64.Value result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case550 () {
+obj : Base64;
+actual : I32 = obj.Value((I32)(160));
+If (actual != (I32)(-1)) { Println("case 550: Base64.Value result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case551 () {
+obj : Base64;
+actual : I32 = obj.Value((I32)(167));
+If (actual != (I32)(-1)) { Println("case 551: Base64.Value result"); Println(actual); Return 1; }
+Return 0; }
+I32 main () {
+If (Case528() != 0) { Return 1; }
+If (Case529() != 0) { Return 1; }
+If (Case530() != 0) { Return 1; }
+If (Case531() != 0) { Return 1; }
+If (Case532() != 0) { Return 1; }
+If (Case533() != 0) { Return 1; }
+If (Case534() != 0) { Return 1; }
+If (Case535() != 0) { Return 1; }
+If (Case536() != 0) { Return 1; }
+If (Case537() != 0) { Return 1; }
+If (Case538() != 0) { Return 1; }
+If (Case539() != 0) { Return 1; }
+If (Case540() != 0) { Return 1; }
+If (Case541() != 0) { Return 1; }
+If (Case542() != 0) { Return 1; }
+If (Case543() != 0) { Return 1; }
+If (Case544() != 0) { Return 1; }
+If (Case545() != 0) { Return 1; }
+If (Case546() != 0) { Return 1; }
+If (Case547() != 0) { Return 1; }
+If (Case548() != 0) { Return 1; }
+If (Case549() != 0) { Return 1; }
+If (Case550() != 0) { Return 1; }
+If (Case551() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

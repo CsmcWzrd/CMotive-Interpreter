@@ -1,0 +1,273 @@
+{
+  "status": "PASS",
+  "scope": "Static source preservation and audited interpreter transformations; execution reported separately",
+  "baseline_iteration": 43,
+  "baseline_archive_sha256": "ccd813f52374efb561589572ff059dc229dd9e7b2673499dd3c7a460c445fada",
+  "headers_verified": 43,
+  "unchanged_original_method_implementations": true,
+  "corrected_provenance_fields": [
+    "CMotiveAndObjective/DListI64.HMOT",
+    "CMotiveAndObjective/RedBlackTreeI64.HMOT",
+    "CMotiveAndObjective/SListI64.HMOT"
+  ],
+  "headers": [
+    {
+      "path": "CMotiveAndObjective/AlgorithmsI64.HMOT",
+      "baseline_sha256": "85663c2ccaeae7b7e48be8f0c4094d358da12b7398f3a0aa0cb6cccab8a5dc65",
+      "interpreted_sha256": "99de28056d70d87a166aa34dd6c5b187e9364cabec36f14f484ccb89778b7986",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/ArrayVectorI64.HMOT",
+      "baseline_sha256": "cc882fe591f6cf0745023056b1f6efc5af61c01d337d825bd3e18329702af5fd",
+      "interpreted_sha256": "48c425a75ceb59c84c6fb1b524a3b9f5f4a91d71b33ea81961699bd8a1f97494",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Ascii.HMOT",
+      "baseline_sha256": "3b59402fa7c4568ab5ddf2c473ea2315049973f640f3626803b6530cbce7748e",
+      "interpreted_sha256": "7ea45009c9e84ba83937d9dd1762b244e7fe987c4431b2cdfdf812deaefaa9c6",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Base64.HMOT",
+      "baseline_sha256": "f1455ed40604d4aa36fa887a13b3662bcc72545cd312fbeb3c3e53ff1579eaa6",
+      "interpreted_sha256": "ef595b3626abf94513979de3a70de0011fbaf50e5e636de347137cf9f3620fa6",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Base64Url.HMOT",
+      "baseline_sha256": "6862d0fa167355267bab4dc5d04eccb67ce9dd8770b7e7d83492cc397382f6fc",
+      "interpreted_sha256": "41f390de5d35496472fad9c29e46c3597dd1a4e9c8093af1595a3ae2164e7c74",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/BinaryHeapI64.HMOT",
+      "baseline_sha256": "bfb51857f9b3f60a27015f5319a24364809a14fe51e74e9b948a155105244a2d",
+      "interpreted_sha256": "7396e4ca66716fbbad02df6d1f1431e191e146c53202e7acd0b07bcea1e0ef5e",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/BitManip.HMOT",
+      "baseline_sha256": "66e5ccaa599b9ca09b0bf18821ca4e03f272811b71d66bd9594941dcc1e1f5f0",
+      "interpreted_sha256": "a17900472e37338d59d83e2b4a4bd489a69b404751f145ed6186ff34c648d7b6",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/ByteStrings.HMOT",
+      "baseline_sha256": "70c6a0053af75f73b7fc3ebdd86bc2e57e486ef2c16c4e55380887ee0c5e1ac9",
+      "interpreted_sha256": "0e0b355f4c80c1315535daf16528eea540af8e2617cba2a41e412cec44336959",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Bytes.HMOT",
+      "baseline_sha256": "b621184420071cc6b12ae276122eb1fa7de3a5de8c00934f8fe608b2444aecfc",
+      "interpreted_sha256": "fe9bf8d3fa9b8e85d23c9b895e27f3bd0e6bea787ef6d3496f4323b6fa476306",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/CheckedInt.HMOT",
+      "baseline_sha256": "dd66c42e66b047fbe1d8fbca31d4026823862b907334c8b11769aaa2ad566980",
+      "interpreted_sha256": "7d2314bdf37c1419550e6b74373478971dd4ad85bcc7fad09f36e549721169cf",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Checksums.HMOT",
+      "baseline_sha256": "6b1e32306dc69344d31cbbb8e890b2d5e6baf3c23ab9d5b2f7c86879d3557009",
+      "interpreted_sha256": "dfc0a328ead87b952b73882a688ea6d198778c7374a2289c2ec5b3d2daee93a0",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Csv.HMOT",
+      "baseline_sha256": "671e074002252dec4d17fb3b95d7033d1fb32b955a8409f29919716112b50826",
+      "interpreted_sha256": "fc6715be73e23a158a7710c19971d02384cb9e9b1e3a71eddc1772cb37aab576",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/DListI64.HMOT",
+      "baseline_sha256": "be02830f76f8d4ea91e006d8e76006ed1b1f89b125e2f58065ec55bbb3d664d0",
+      "interpreted_sha256": "c74df581f6f2e6a281c8c515f9e38ccd9e9253c62fc686fcda2050b37e874e20",
+      "transformation": "mandatory source envelope and ABI7 NonCopyable ownership annotation; original methods and algorithms retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Date.HMOT",
+      "baseline_sha256": "48eb6ae8d679f297166c754ba48267cf4685030b11ad82b2bc0b814f8ef5b806",
+      "interpreted_sha256": "b72a32b7823b3f9f9a93bb5a57e670d7cbc2c33e50b0d3ff7c88d22fda271c35",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Endian.HMOT",
+      "baseline_sha256": "1ee407f5de8c7a9bb3f5ea2da075de0f0b303c5618f69394a72cf6e6bb0784a7",
+      "interpreted_sha256": "05de23274a98e34d1811b23b063f18df7bfee582ac773fe84b3d220ace9e2f89",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/HashMapI64.HMOT",
+      "baseline_sha256": "b80aba015ae0cd9d07c1707d00f484ad4aaac377568c770f2a104d57febff60c",
+      "interpreted_sha256": "e0017c140e6478c0ffbc399353c22d8b0d32018248330e2f80b4db155079a323",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/HashSetI64.HMOT",
+      "baseline_sha256": "2a50c877e7099aef3d7d1a23c8278e461b4967d99c690030462555b7ce3957ce",
+      "interpreted_sha256": "326a79f189d0412ed78e5714a197982c2a0785e138e55de49401dc157eb823fa",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Hex.HMOT",
+      "baseline_sha256": "1cf94997958b8f8f7bdd0623a1efb5ba2aecc5abf65f8fb456261da835f84ae9",
+      "interpreted_sha256": "0a5391acbc596048926f2c98fb7e8d405efd2b1b2ea726abc55a1c6fb1f366d6",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/IntegerMath.HMOT",
+      "baseline_sha256": "c569c4dce02adc3287182dc3ead8a8557872e860d017f0838c0c28fb859161d1",
+      "interpreted_sha256": "e6fa3c10e113354ea558663bbf40ccb6b5a0f17d8abd278c51ff4df3a3a3f308",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/IntegerText.HMOT",
+      "baseline_sha256": "923c604593d2f75d4cb3d2947432644d1f69b73f2d8c2160d7e82dd1b5009cc8",
+      "interpreted_sha256": "09bace29f58d091c22b5fd10e77ec66a59f4f8d374a73e472fc67c6aa7a90456",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Internal/DLNode.HMOT",
+      "baseline_sha256": "fa4f67321f23cd60ed9391c7c1b54fcce13dfd4562c94a4eed03a4e3561f4fa8",
+      "interpreted_sha256": "5b7c15112d342772034c58617e515cd6974801c6a406f3bd7807d727fd8e06da",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Internal/HashOps.HMOT",
+      "baseline_sha256": "194f61ceb17d1374a6dfdc9f563c30bd399655f0576902d0449452612b60fa56",
+      "interpreted_sha256": "e08bf8d84588cb6dd8d81bb45bfa51d6955b713d9e988b381fbb99c94a3799dc",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Internal/JsonLex.HMOT",
+      "baseline_sha256": "3461b4244710f841a47e0f305160afba7c666e9752c03b6aacd8c5336a02d8dd",
+      "interpreted_sha256": "2f2d56df980fbcec9ca9784168664e67e8d6418ce9fb804906c42ed859413f8f",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Internal/JsonOps.HMOT",
+      "baseline_sha256": "618e73be3e176235e98c1433f645f8fbc4e79adcf0cb06b6ef6fa1ba1f1559e2",
+      "interpreted_sha256": "82dc25680da63e875727a36ef4473aba5f9335c158b4b41bee647c612c83ec40",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Internal/RBNode.HMOT",
+      "baseline_sha256": "21eb483de06ca6a254371018d3d4a882271926a288ea7b721c1045e31f30c42a",
+      "interpreted_sha256": "175e2a2bd15cae967ac03874342f7bec7499fae14781c677be1e7f9e0c0fdc6c",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Internal/RBTreeOps.HMOT",
+      "baseline_sha256": "7ea67bfea6d396d8505cdbcdb709e6984b3d6fc2b0cd692e05af7e1b08702946",
+      "interpreted_sha256": "c878c32ced563ed28ffa7770fdf077869bacee530203ebc1dac9078c645a0633",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Internal/SLNode.HMOT",
+      "baseline_sha256": "eb307305f029b998e5204585ee2b16a23baf067ce05035f01319a5afa05e3ec3",
+      "interpreted_sha256": "0414ef63a32b3db438add86e415fd6dfd540c3eeeb0cab585a772f4f86f22b09",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/JsonString.HMOT",
+      "baseline_sha256": "73a901661317b7368be537c5d56af2b149a2d9b66772cd7517c20091f872bc56",
+      "interpreted_sha256": "812c3fe18bfbcd0a49e09bdeb36940d6d2d7a076fc49e32972367ba4fa858ea9",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/JsonTokens.HMOT",
+      "baseline_sha256": "c241e640c23b877a597496e2d075b8bf4cb5f5a97b1ea518995a90e83d86641c",
+      "interpreted_sha256": "160a89874eda37678d752eb5712d128c29d0135ff2a756a79397eb1a4e60bf90",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/MultiMapI64.HMOT",
+      "baseline_sha256": "4b476ea4c236eb3915b91a76d5e58ad9bce88f02b17b8ca7f68cedfb72439b41",
+      "interpreted_sha256": "aba54383dcce86681ab115cf5c5d43cc8024d53dd82a2047f5277b1061041042",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Pcg32.HMOT",
+      "baseline_sha256": "65c7eb762f45e21137b4bc00b92073b51de0b72e4419f4c766317758bb586d13",
+      "interpreted_sha256": "9222c70726885ef19fe7be33e492789efbe466592104ea093660c04e0b0af0fe",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/QueueI64.HMOT",
+      "baseline_sha256": "98da733607cc7926646f5df72d0886cc4aa7111a7dc258d585f60ac84bc8b0ac",
+      "interpreted_sha256": "389144d4ecfd7a353f48fa6bf037fcc87571d9b6215a265b3e1e1dda4ebcc3ee",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/RedBlackTreeI64.HMOT",
+      "baseline_sha256": "b5335de9ca439bf5bcddaeafa574ca834fec51f1f988ecbb6b6ff6d07b76dc5d",
+      "interpreted_sha256": "9fa00fdf75525ed1d711ca8d6431f2d197f92acf5aada511e53bdf5c90231c9e",
+      "transformation": "mandatory source envelope and ABI7 NonCopyable ownership annotation; original methods and algorithms retained"
+    },
+    {
+      "path": "CMotiveAndObjective/SListI64.HMOT",
+      "baseline_sha256": "465588cf2d2875e4be6ee952fc09b2d9e900aabce9809e0fd5fe98e53cfc0067",
+      "interpreted_sha256": "d87a66f15bd4f6f6a2fea380b8f9425df4601e9d2dfaddfbbc58014eb572ca34",
+      "transformation": "mandatory source envelope and ABI7 NonCopyable ownership annotation; original methods and algorithms retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Sha256.HMOT",
+      "baseline_sha256": "585a62c2dda699492087936d9888bf5f4a7f4bb59b5c6cc55bbb06bf2c981465",
+      "interpreted_sha256": "5be631a06e460601a719e601a51f93ecb859219e6440cfee1ec1edabe055fab1",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/SortedMapI64.HMOT",
+      "baseline_sha256": "07c73a17d9f2d999e735a370ef52143ddc81e635cef2f729b8904b1f4ae3aaae",
+      "interpreted_sha256": "3d247c1985fdf037506dbf8abe18688a841b5705585effcdaed4cc2ae3791eb8",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/StackI64.HMOT",
+      "baseline_sha256": "aa3b51b36c5a2b6e20a7121300042ad118fea64f4768e09513fd372c8cf235f9",
+      "interpreted_sha256": "e4fb1ed2f730e83c9cca1234eba8f6cf97744c1881813f7c512fde5fd6a5104d",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Uri.HMOT",
+      "baseline_sha256": "de01b5365a9e3b835d9288880bb78a24fe5ea76bef6f7253bf441a8952939276",
+      "interpreted_sha256": "742f3648db3a914f3646e780daeec9576e3d28eab239c536f84bf6bb6638ecfb",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Utf16.HMOT",
+      "baseline_sha256": "d48d10ff516ae9f5cae0cf14ef939cb310d90ea304209725a2b62dc90c59eb2c",
+      "interpreted_sha256": "509fa14dba3a7c46246d93e7364bd9694405fbf5283516935b1ead07d08a483d",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Utf32.HMOT",
+      "baseline_sha256": "2cbd8c13a24d3a8499cbff9e3783938aa2ab289c25b543b6301fbbe4c8191a42",
+      "interpreted_sha256": "b08e46554a3fe222cd567f9db8285db7ad2c3ffa9f5b1a863078ce907e0b71ea",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Utf8.HMOT",
+      "baseline_sha256": "c1518fbef94e31593f12b6ae932304f9b7a7446566dbf8148e7bd725c194a3f7",
+      "interpreted_sha256": "867c6eaf95acbfbaec51e3a9935ee879e18d130fd40f64d72ccc58463a799201",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/Uuid.HMOT",
+      "baseline_sha256": "d0b0118a95a649f9d81c8e406a8de4cae76434b4cb24b24695a2a1d7a94dde99",
+      "interpreted_sha256": "1bb7d5aa034ae42f3f6a925e64a7507ca7ad6106d5201470240548c97d166ae0",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    },
+    {
+      "path": "CMotiveAndObjective/VarInt.HMOT",
+      "baseline_sha256": "eab9dcd123da3ea060c04483e3ec46dacbddb387d1e1599eb4f11299bf63add6",
+      "interpreted_sha256": "87932302bce4ba7667c1b2659041864087c1e4ff30fe2b219994ca877d33756e",
+      "transformation": "mandatory source envelope only; original implementation retained"
+    }
+  ]
+}

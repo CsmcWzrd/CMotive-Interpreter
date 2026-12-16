@@ -1,0 +1,55 @@
+{
+  "profile": "preliminary external-provider-disabled commands; isolated relocated copies only",
+  "production_ready": false,
+  "canonical_outputs_changed": false,
+  "inputs": {
+    "build/apache-probe/bin/CMotive": "5d3d3ceccd08d5bb074d10b066a53057664ea9c0ebaf5a0476cbdbc4349a9aae",
+    "build/apache-probe/bin/CMotiveBCC": "34083a126e87ab1c22ca8ccb937a97277586d5053808152f7cde21119f9f4ed9",
+    "build/apache-probe/libexec/CMotive.exz": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e",
+    "build/apache-probe/libexec/CMotiveBCC.exz": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47",
+    "lib/libparrot.so.8.2.0": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a"
+  },
+  "outputs": {
+    "build/apache-relocation-probe/lib/libparrot.so.8.2.0": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+    "build/apache-relocation-probe/libexec/CMotiveBCC.exz": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47",
+    "build/apache-relocation-probe/libexec/CMotive.exz": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e",
+    "build/apache-relocation-probe/bin/CMotive": "1cc08787699cd8d9fe465aab8fb4932df23d368345aa7fef13c7e44a5ff5bb98",
+    "build/apache-relocation-probe/bin/CMotiveBCC": "536ced097602482be1516621942bcef6a0089ef40363aa766f28c851eb4c30eb"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/build/patchelf",
+        "--set-rpath",
+        "$ORIGIN/../lib",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-relocation-probe/bin/CMotive"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/build/patchelf",
+        "--set-rpath",
+        "$ORIGIN/../lib",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-relocation-probe/bin/CMotiveBCC"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "test": {
+    "argv": [
+      "python3",
+      "tests/test_apache_backend.py",
+      "ApacheHTTP.test_relocated_apache_module_and_interpreter"
+    ],
+    "exit_code": 0,
+    "seconds": 3.0266571239999394,
+    "log": "evidence/phase2/apache/disabled-probe/preliminary-relocation.log",
+    "log_sha256": "21e09cbb14138afa4eba0319b52c9627f35e4c9afcc1a614b0e22e905de53aa4"
+  },
+  "status": "PASS"
+}

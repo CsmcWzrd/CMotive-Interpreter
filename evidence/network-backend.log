@@ -1,3 +1,4 @@
+imap-capability-provider: PASS
 resource-ordinary-build: PASS
 resource-ordinary: PASS
 resource-asan-ubsan-build: PASS
@@ -15,11 +16,31 @@ backend-asan-ubsan: PASS
 backend-disabled-build: PASS
 backend-disabled: PASS
 ssh-snmp-asan-ubsan: PASS
-test_web_backend: PASS
+test_web_backend: FAIL
 test_backend_services: PASS
 test_ssh_snmp: PASS
-test_network_transfer: PASS
 test_tls_quic: PASS
+test_network_transfer: PASS
 test_noncopyable: PASS
 test_database: PASS
-{"status": "PASS", "test_methods": 113, "skipped_methods": 1, "passed_methods": 112, "failures": [], "elapsed_seconds": 230.564}
+test_xml: PASS
+test_unicode: FAIL
+test_regex: FAIL
+Traceback (most recent call last):
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tools/qualify_network.py", line 177, in <module>
+    if __name__=='__main__':sys.exit(main())
+                                     ^^^^^^
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tools/qualify_network.py", line 151, in main
+    for row,text in pool.map(suite,SUITES):
+                    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 451, in result
+    self._condition.wait(timeout)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py", line 355, in wait
+    waiter.acquire()
+KeyboardInterrupt

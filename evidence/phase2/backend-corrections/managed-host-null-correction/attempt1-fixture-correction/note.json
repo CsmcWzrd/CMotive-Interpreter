@@ -1,0 +1,8 @@
+{
+  "reason": "The null-arithmetic control used a literal zero, which the existing compiler classifies as a null pointer constant and rejects as unsupported pointer addition before runtime. Use an Int zero variable to exercise unchanged offset-helper runtime null handling. Product/compiler candidate remains unchanged.",
+  "original_xml_test": "PASS",
+  "null_host_arguments": "PASS",
+  "nonnull_lifetime_and_bounds_except_malformed_control": "PASS",
+  "valid_ranges_references_null_free": "PASS",
+  "failed_control": "null-arithmetic fixture compile, not candidate runtime"
+}

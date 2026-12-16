@@ -3,6 +3,14 @@
 #define CMOTIVE_SYS_LOGGING_HMOT
 Package Sys::Logging {
 
+// All Logger objects in one interpreter share its private destination.
+// Console 1 selects stdout; 2 selects stderr (the initial destination).
+// File/console selection and Flush return 0 or -1; LastError retains errno.
+Int32 SetFile path : Char* append : Boolean () { Return cmotive_sys_logging_set_file(path,append); }
+Int32 SetConsole destination : Int32 () { Return cmotive_sys_logging_set_console(destination); }
+Int32 Flush () { Return cmotive_sys_logging_flush(); }
+Int32 LastError () { Return cmotive_sys_error_last(); }
+
 I32
 setLevel
 level : I32
@@ -60,6 +68,10 @@ message : Char*
 }
 
 Class Logger { Public {
+Int32 SetFile path : Char* append : Boolean () { Return cmotive_sys_logging_set_file(path,append); }
+Int32 SetConsole destination : Int32 () { Return cmotive_sys_logging_set_console(destination); }
+Int32 Flush () { Return cmotive_sys_logging_flush(); }
+Int32 LastError () { Return cmotive_sys_error_last(); }
 I32
 setLevel
 level : I32

@@ -2819,10 +2819,11 @@ static Expr host_call(Emit*e,const HostIntrinsic*h,Expr*args,int n) {
             else valid=valid&&t.bits==8&&!t.num;
             if(!valid)fail(e->c,et(e,0),"host intrinsic '%s' argument %d has incompatible managed pointer type",h->name,i+1);
             if((code=='B'||code=='I'||code=='N')&&(t.quals&1u))fail(e->c,et(e,0),"host intrinsic '%s' cannot write through Const pointer",h->name);
-            if(eq(h->name,"cmotive_sys_string_free")) {
+            /* The gateway owns null-argument policy (including free(NULL)).
+             * Keep offset/lifetime checks for every non-null managed pointer. */
+            {
                 int valid=label(e);out(e,"    if_null %s, L%d\n    '%s'(%s,0)\nL%d:\n",args[i].r,valid,helper(e,"offset"),args[i].r,valid);
             }
-            else out(e,"    '%s'(%s, 0)\n",helper(e,"offset"),args[i].r);
         }
         out(e,"    %s[%d] = %s\n",array,i,boxed(e,args[i]));
         out(e,"    %s[%d] = %s\n",types,i,quote(e->c,
@@ -3107,8 +3108,8 @@ static Expr construct(Emit*e, Type t, int explicit_args) {
             out(e,")\n    pop_eh\n    goto L%d\nL%d:\n    .get_results (%s)\n    pop_eh\n",
                 done,failed,exception);
             catch_ordinary(e,fatal);
-            out(e,"    '%s__abort'(%s)\n    pop_eh\n    throw %s\nL%d:\n    pop_eh\n    $P0 = getstderr\n    print $P0, \"destructor threw during exception unwinding\\n\"\n    exit 70\nL%d:\n",
-                k->sym,r,exception,fatal,done);
+            out(e,"    '%s__abort'(%s)\n    pop_eh\n    '%s'(%s)\nL%d:\n    pop_eh\n    $P0 = getstderr\n    print $P0, \"destructor threw during exception unwinding\\n\"\n    exit 70\nL%d:\n",
+                k->sym,r,helper(e,"exception_forward"),exception,fatal,done);
             if(k->external)symbol(e->c,1,fmt(e->c,"%s__abort",k->sym));
         }
     }
@@ -3698,8 +3699,8 @@ static void initialize_tls_cell(Emit*e,Expr target,int hasinit) {
         int empty=label(e);char*value=reg(e,ptrtype());
         out(e,"    %s = elements %s\n    unless %s goto L%d\n    %s = %s[0]\n    '%s'(%s)\nL%d:\n",count,target.cell,count,empty,value,target.cell,helper(e,"dispose_failed_init"),value,empty);
     }
-    out(e,"    %s = 0\n    %s = box 0\n    %s = setprop '__cm_initializing', %s\n    throw %s\nL%d:\n",
-        target.cell,busy,target.cell,busy,exception,ready);
+    out(e,"    %s = 0\n    %s = box 0\n    %s = setprop '__cm_initializing', %s\n    '%s'(%s)\nL%d:\n",
+        target.cell,busy,target.cell,busy,helper(e,"exception_forward"),exception,ready);
 }
 
 static void local_decl(Emit*e, int semicolon) {
@@ -3878,7 +3879,7 @@ static void try_statement(Emit*e) {
         out(e,"    goto L%d\nL%d:\n",done,next);
     }
     if(!matched)fail(e->c,et(e,0),"Try requires Catch or Catchall");
-    if(!catchall)out(e,"    throw %s\n",exception);
+    if(!catchall)out(e,"    '%s'(%s)\n",helper(e,"exception_forward"),exception);
     out(e,"L%d:\n",done);e->caught=old_caught;
 }
 
@@ -3939,13 +3940,18 @@ static void statement(Emit*e) {
     else if(eat(e,"Throw")) {
         if(eat(e,";")) {
             if(!e->caught)fail(e->c,t,"Throw without a value requires an active Catch");
-            out(e,"    throw %s\n",e->caught);
+            out(e,"    '%s'(%s)\n",helper(e,"exception_forward"),e->caught);
         }
         else {
             Expr value=readval(e,expr(e,1));char*exception=reg(e,ptrtype()),*tag=reg(e,ptrtype());
             eneed(e,";");
             if(owned_value(value.t))fail(e->c,t,"Throw class values and class arrays by reference");
             out(e,"    %s = new ['Exception']\n    %s['message'] = 'CMotive user exception'\n",exception,exception);
+            if(value.t.bits==8&&value.t.ptr==1&&!value.t.function_id) {
+                char *message=fmt(e->c,"$S%d",e->reg[3]++);
+                out(e,"    %s = '%s'(%s)\n    %s['message'] = %s\n",message,
+                    helper(e,"exception_text"),value.r,exception,message);
+            }
             out(e,"    %s = new ['String']\n    %s = %s\n    %s = setprop '__cm_type', %s\n",
                 tag,tag,quote(e->c,type_key(e->c,value.t,e->f?e->f->pkg:"")),exception,tag);
             out(e,"    %s = setprop '__cm_value', %s\n    throw %s\n",exception,boxed(e,value),exception);
@@ -4071,8 +4077,8 @@ static void statement(Emit*e) {
                 /* A caught destructor error can cancel Return. The task-start
                  * restriction is temporary until local cleanup succeeds. */
                 out(e,"    pop_eh\n    goto L%d\nL%d:\n    .get_results (%s)\n    pop_eh\n"
-                    "    set_global '__cmotive_global_closing_v1', %s\n    throw %s\nL%d:\n",
-                    ready,failed,exception,previous,exception,ready);
+                    "    set_global '__cmotive_global_closing_v1', %s\n    '%s'(%s)\nL%d:\n",
+                    ready,failed,exception,previous,helper(e,"exception_forward"),exception,ready);
                 out(e,"    '%s'()\n",helper(e,"main_finish"));
             }else cleanup(e,0);
             if (eq(e->f->sym, "cmotive_entry"))out(e,"    exit %s\n",x.r);
@@ -4195,7 +4201,7 @@ static void emit_function(Ctx*c, Func*f) {
         if(eq(f->sym,"cmotive_entry"))out(&e,"    '%s'()\n",helper(&e,"shutdown_begin"));
         cleanup_exception(&e,0);
         if(eq(f->sym,"cmotive_entry"))out(&e,"    '%s'(%s)\n",helper(&e,"main_finish"),exception);
-        out(&e,"    throw %s\n",exception);
+        out(&e,"    '%s'(%s)\n",helper(&e,"exception_forward"),exception);
     }
     out(&e, ".end\n\n");
     append(c, &c->out, e.code.s);
@@ -4341,7 +4347,7 @@ static void emit_class(Ctx*c, Cls*k) {
     {
         int empty=label(&e);out(&e,"    if_null %s, L%d\n    %s['__deleted'] = 1\nL%d:\n",r,empty,r,empty);
     }
-    out(&e,"    pop_eh\n    throw %s\nL%d:\n    pop_eh\n    $P0 = getstderr\n    print $P0, \"destructor threw during exception unwinding\\n\"\n    exit 70\n.end\n\n",exception,fatal);
+    out(&e,"    pop_eh\n    '%s'(%s)\nL%d:\n    pop_eh\n    $P0 = getstderr\n    print $P0, \"destructor threw during exception unwinding\\n\"\n    exit 70\n.end\n\n",helper(&e,"exception_forward"),exception,fatal);
     append(c, &c->out, e.code.s);
     symbol(c, 0, k->sym);
     emit_setup(c,&e,&f,k);
@@ -4379,7 +4385,7 @@ static void emit_class(Ctx*c, Cls*k) {
         out(&e,"    pop_eh\n    self['__deleted'] = 1\n    .return ()\nL%d:\n    .get_results (%s)\n    pop_eh\n",handler,exception);
         catch_ordinary(&e,terminal);
         emit_abort_fields(&e,k,"self",remaining);
-        out(&e,"    pop_eh\n    self['__deleted'] = 1\n    throw %s\nL%d:\n    pop_eh\n    $P0 = getstderr\n    print $P0, \"destructor threw during exception unwinding\\n\"\n    exit 70\nL%d:\n    die 'recursive destruction of the same object'\nL%d:\n    .return ()\n.end\n\n",exception,terminal,recursive,disposed);
+        out(&e,"    pop_eh\n    self['__deleted'] = 1\n    '%s'(%s)\nL%d:\n    pop_eh\n    $P0 = getstderr\n    print $P0, \"destructor threw during exception unwinding\\n\"\n    exit 70\nL%d:\n    die 'recursive destruction of the same object'\nL%d:\n    .return ()\n.end\n\n",helper(&e,"exception_forward"),exception,terminal,recursive,disposed);
     }
     append(c,&c->out,e.code.s);
     symbol(c,0,fmt(c,"%s__dispose",k->sym));
@@ -4408,9 +4414,9 @@ static void emit_class(Ctx*c, Cls*k) {
         "    '%s__assign'($P0,source)\n    pop_eh\n    .return ($P0)\n"
         "failed:\n    .get_results ($P1)\n    pop_eh\n"
         CM_PIR_ORDINARY_HANDLER("fatal")
-        "    '%s__abort'($P0)\n    pop_eh\n    throw $P1\n"
+        "    '%s__abort'($P0)\n    pop_eh\n    '%s'($P1)\n"
         "fatal:\n    pop_eh\n    $P2 = getstderr\n    print $P2, \"destructor threw during exception unwinding\\n\"\n    exit 70\n.end\n\n",
-        k->sym,k->sym,k->sym,k->sym);
+        k->sym,k->sym,k->sym,k->sym,helper(&e,"exception_forward"));
     append(c,&c->out,e.code.s);symbol(c,0,fmt(c,"%s__clone",k->sym));
 }
 
@@ -4452,7 +4458,7 @@ static void emit_globals(Ctx*c) {
         char*exception=reg(&e,ptrtype());
         out(&e,"    pop_eh\n    .return ()\nL%d:\n    .get_results (%s)\n    pop_eh\n",failed,exception);
         cleanup_temporaries(&e,1);
-        out(&e,"    '%s'(1)\n    throw %s\n.end\n\n",helper(&e,"global_finish"),exception);
+        out(&e,"    '%s'(1)\n    '%s'(%s)\n.end\n\n",helper(&e,"global_finish"),helper(&e,"exception_forward"),exception);
     }
     if (any)append(c, &c->out, e.code.s);
     for(i=0;i<c->ng;i++) {
@@ -4501,7 +4507,7 @@ static const char *const task_helpers_template[]={
     "    pop_eh\n    $P0['__active'] = 0\n    $P0['__done'] = 1\n"
     "done:\n    .return ()\n"
     "failed:\n"
-    "    .get_results ($P1)\n    pop_eh\n    $P0['__active'] = 0\n    throw $P1\n"
+    "    .get_results ($P1)\n    pop_eh\n    $P0['__active'] = 0\n    '@PREFIX@_exception_forward'($P1)\n"
     "recursive:\n    die 'recursive lifetime shutdown'\n.end\n\n"
 ,
     ".sub '@PREFIX@_global_own'\n"
@@ -4757,7 +4763,7 @@ static const char *const task_helpers_template[]={
     "    unless_null $P0, failed\n"
     "    .return (0)\n"
     "failed:\n"
-    "    throw $P0\n"
+    "    '@PREFIX@_exception_forward'($P0)\n"
     "self_join:\n"
     "    die 'a task cannot Join itself'\n"
     "main_join:\n"
@@ -4824,7 +4830,7 @@ static const char *const task_helpers_template[]={
     "    inc $I0\n"
     "    goto again\n"
     "failed:\n"
-    "    throw $P2\n"
+    "    '@PREFIX@_exception_forward'($P2)\n"
     "done:\n"
     "    .return ()\n"
     ".end\n"
@@ -4879,7 +4885,7 @@ static void emit_class_array_helpers(Ctx*c,Emit*e) {
         "    '@PREFIX@_unwind'($P0,0)\n    pop_eh\n"
         "    '@PREFIX@_class_array_dead'(owner)\n    .return ()\n"
         "failed:\n    .get_results ($P1)\n    pop_eh\n"
-        "    '@PREFIX@_class_array_dead'(owner)\n    throw $P1\n"
+        "    '@PREFIX@_class_array_dead'(owner)\n    '@PREFIX@_exception_forward'($P1)\n"
         "recursive:\n    die 'recursive destruction of the same class array'\n"
         "done:\n    .return ()\n.end\n\n");
     emit_template(c,e,
@@ -4892,7 +4898,7 @@ static void emit_class_array_helpers(Ctx*c,Emit*e) {
         "    '@PREFIX@_class_publish'($P0,$I0,$P2)\n    inc $I0\n    goto again\n"
         "done:\n    pop_eh\n    .return ($P0)\n"
         "failed:\n    .get_results ($P3)\n    pop_eh\n"
-        "    '@PREFIX@_dispose_failed_init'($P0)\n    throw $P3\n.end\n\n"
+        "    '@PREFIX@_dispose_failed_init'($P0)\n    '@PREFIX@_exception_forward'($P3)\n.end\n\n"
         ".sub '@PREFIX@_class_array_assign'\n    .param pmc destination\n"
         "    .param pmc source\n    .param int count\n    .param pmc assigner\n    $I0 = 0\n"
         "again:\n    if $I0 >= count goto done\n"
@@ -4941,6 +4947,27 @@ static void emit_class_array_helpers(Ctx*c,Emit*e) {
 static void emit_helpers(Ctx*c) {
     Emit e;
     emit_setup(c, &e, NULL, NULL);
+    /* Retain one original stack before the ordinary throw opcode replaces its
+     * resume continuation. Parrot rethrow also changes handler selection, which
+     * would change nested Catch/Throw and cross-task propagation semantics. */
+    out(&e,".sub '%s_exception_forward'\n    .param pmc exception\n"
+        "    $P0 = getattribute exception, 'bt_strings'\n    unless_null $P0, forward\n"
+        "    $P0 = exception.'backtrace_strings'()\n    setattribute exception, 'bt_strings', $P0\n"
+        "forward:\n    throw exception\n.end\n\n",c->helper);
+    /* Only the display message is copied. Typed exception payloads and codes
+     * retain their original values, including null/invalid text pointers. */
+    out(&e,".sub '%s_exception_text'\n    .param pmc text\n"
+        "    if_null text, unavailable\n"
+        CM_PIR_ORDINARY_HANDLER("failed")
+        "    $P0 = new ['ByteBuffer']\n    $I0 = 0\n"
+        "again:\n    $P1 = '%s_get'(text,$I0)\n    $I1 = $P1\n    band $I1, $I1, 255\n"
+        "    unless $I1 goto decode\n    if $I0 >= 1024 goto excessive\n"
+        "    $P0[$I0] = $I1\n    inc $I0\n    goto again\n"
+        "decode:\n    $S0 = $P0.'get_string'('utf8')\n    pop_eh\n    .return ($S0)\n"
+        "excessive:\n    pop_eh\n    .return ('CMotive user exception (text exceeds 1024 bytes)')\n"
+        "failed:\n    .get_results ($P1)\n    pop_eh\n"
+        "unavailable:\n    .return ('CMotive user exception (text unavailable)')\n.end\n\n",
+        c->helper,c->helper);
     emit_class_array_helpers(c,&e);
     {size_t part;for(part=0;part<sizeof(task_helpers_template)/sizeof(task_helpers_template[0]);part++)emit_template(c,&e,task_helpers_template[part]);}
     out(&e, ".sub '%s_ptr'\n    .param pmc data\n    .param int offset\n    $P0 = new ['Hash']\n    $P0['__data'] = data\n    $P0['__offset'] = offset\n    .return ($P0)\n.end\n\n", c->helper);
@@ -4995,9 +5022,9 @@ static void emit_helpers(Ctx*c) {
         "    $P2 = $P1['__dispose']\n"
         CM_PIR_ORDINARY_HANDLER("destructor_failed")
         "    $P2($P1)\n    pop_eh\n    $P1['__deleted'] = 1\n    goto again\n"
-        "destructor_failed:\n    .get_results ($P3)\n    pop_eh\n    $P1['__deleted'] = 1\n    if unwinding goto terminal\n    '%s'(stack,minimum,1,mark)\n    throw $P3\n"
+        "destructor_failed:\n    .get_results ($P3)\n    pop_eh\n    $P1['__deleted'] = 1\n    if unwinding goto terminal\n    '%s'(stack,minimum,1,mark)\n    '%s'($P3)\n"
         "terminal:\n    $P0 = getstderr\n    print $P0, \"destructor threw during exception unwinding\\n\"\n    exit 70\n"
-        "done:\n    .return ()\n.end\n\n",c->helper,helper(&e,"unwind"));
+        "done:\n    .return ()\n.end\n\n",c->helper,helper(&e,"unwind"),helper(&e,"exception_forward"));
     out(&e,".sub '%s_host'\n    .param string operation\n    .param pmc arguments\n    .param pmc argument_types\n"
         "    $P0 = compreg '__cmotive_host_v1'\n    if_null $P0, unavailable\n"
         "    $P1 = new ['Hash']\n    $P1['operation'] = operation\n    $P1['arguments'] = arguments\n"

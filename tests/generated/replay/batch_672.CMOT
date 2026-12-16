@@ -1,0 +1,148 @@
+#####CMotive
+I32 Case672 () {
+obj : BitManip;
+actual : I32 = obj.IsPowerOfTwo((U64)(5557578519003882240));
+If (actual != (I32)(0)) { Println("case 672: BitManip.IsPowerOfTwo result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case673 () {
+obj : BitManip;
+actual : I32 = obj.IsPowerOfTwo((U64)(12122991415124480097));
+If (actual != (I32)(0)) { Println("case 673: BitManip.IsPowerOfTwo result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case674 () {
+obj : BitManip;
+actual : I32 = obj.IsPowerOfTwo((U64)(9926299711002627562));
+If (actual != (I32)(0)) { Println("case 674: BitManip.IsPowerOfTwo result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case675 () {
+obj : BitManip;
+actual : I32 = obj.IsPowerOfTwo((U64)(9146893942663228179));
+If (actual != (I32)(0)) { Println("case 675: BitManip.IsPowerOfTwo result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case676 () {
+obj : BitManip;
+actual : I32 = obj.IsPowerOfTwo((U64)(12385601681261922199));
+If (actual != (I32)(0)) { Println("case 676: BitManip.IsPowerOfTwo result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case677 () {
+obj : BitManip;
+actual : I32 = obj.IsPowerOfTwo((U64)(15977260654187502530));
+If (actual != (I32)(0)) { Println("case 677: BitManip.IsPowerOfTwo result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case678 () {
+obj : BitManip;
+actual : I32 = obj.IsPowerOfTwo((U64)(13468702031775708655));
+If (actual != (I32)(0)) { Println("case 678: BitManip.IsPowerOfTwo result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case679 () {
+obj : BitManip;
+actual : I32 = obj.IsPowerOfTwo((U64)(2371525425483818599));
+If (actual != (I32)(0)) { Println("case 679: BitManip.IsPowerOfTwo result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case680 () {
+obj : BitManip;
+actual : I32 = obj.IsPowerOfTwo((U64)(16982149613261253694));
+If (actual != (I32)(0)) { Println("case 680: BitManip.IsPowerOfTwo result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case681 () {
+obj : BitManip;
+actual : I32 = obj.IsPowerOfTwo((U64)(1087148844955307741));
+If (actual != (I32)(0)) { Println("case 681: BitManip.IsPowerOfTwo result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case682 () {
+obj : BitManip;
+actual : I32 = obj.IsPowerOfTwo((U64)(11594580107533802101));
+If (actual != (I32)(0)) { Println("case 682: BitManip.IsPowerOfTwo result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case683 () {
+obj : BitManip;
+actual : I32 = obj.IsPowerOfTwo((U64)(607089660445599386));
+If (actual != (I32)(0)) { Println("case 683: BitManip.IsPowerOfTwo result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case684 () {
+obj : BitManip;
+actual : I32 = obj.IsPowerOfTwo((U64)(15523444303568377713));
+If (actual != (I32)(0)) { Println("case 684: BitManip.IsPowerOfTwo result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case685 () {
+obj : BitManip;
+actual : I32 = obj.IsPowerOfTwo((U64)(13642543033156835736));
+If (actual != (I32)(0)) { Println("case 685: BitManip.IsPowerOfTwo result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case686 () {
+obj : BitManip;
+actual : I32 = obj.IsPowerOfTwo((U64)(12869121422229961141));
+If (actual != (I32)(0)) { Println("case 686: BitManip.IsPowerOfTwo result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case687 () {
+obj : BitManip;
+actual : I32 = obj.IsPowerOfTwo((U64)(5082958139401296816));
+If (actual != (I32)(0)) { Println("case 687: BitManip.IsPowerOfTwo result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case688 () {
+obj : BitManip;
+actual : I32 = obj.PopCount((U64)(17659126447085426088));
+If (actual != (I32)(31)) { Println("case 688: BitManip.PopCount result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case689 () {
+obj : BitManip;
+actual : I32 = obj.PopCount((U64)(10117595610054205338));
+If (actual != (I32)(33)) { Println("case 689: BitManip.PopCount result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case690 () {
+obj : BitManip;
+actual : I32 = obj.PopCount((U64)(2749796439138924605));
+If (actual != (I32)(31)) { Println("case 690: BitManip.PopCount result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case691 () {
+obj : BitManip;
+actual : I32 = obj.PopCount((U64)(6898630888307185476));
+If (actual != (I32)(34)) { Println("case 691: BitManip.PopCount result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case692 () {
+obj : BitManip;
+actual : I32 = obj.PopCount((U64)(11694874882337059181));
+If (actual != (I32)(32)) { Println("case 692: BitManip.PopCount result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case693 () {
+obj : BitManip;
+actual : I32 = obj.PopCount((U64)(10656709146077075891));
+If (actual != (I32)(31)) { Println("case 693: BitManip.PopCount result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case694 () {
+obj : BitManip;
+actual : I32 = obj.PopCount((U64)(4516569850731523709));
+If (actual != (I32)(35)) { Println("case 694: BitManip.PopCount result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case695 () {
+obj : BitManip;
+actual : I32 = obj.PopCount((U64)(4740130922427365841));
+If (actual != (I32)(29)) { Println("case 695: BitManip.PopCount result"); Println(actual); Return 1; }
+Return 0; }
+I32 main () {
+If (Case672() != 0) { Return 1; }
+If (Case673() != 0) { Return 1; }
+If (Case674() != 0) { Return 1; }
+If (Case675() != 0) { Return 1; }
+If (Case676() != 0) { Return 1; }
+If (Case677() != 0) { Return 1; }
+If (Case678() != 0) { Return 1; }
+If (Case679() != 0) { Return 1; }
+If (Case680() != 0) { Return 1; }
+If (Case681() != 0) { Return 1; }
+If (Case682() != 0) { Return 1; }
+If (Case683() != 0) { Return 1; }
+If (Case684() != 0) { Return 1; }
+If (Case685() != 0) { Return 1; }
+If (Case686() != 0) { Return 1; }
+If (Case687() != 0) { Return 1; }
+If (Case688() != 0) { Return 1; }
+If (Case689() != 0) { Return 1; }
+If (Case690() != 0) { Return 1; }
+If (Case691() != 0) { Return 1; }
+If (Case692() != 0) { Return 1; }
+If (Case693() != 0) { Return 1; }
+If (Case694() != 0) { Return 1; }
+If (Case695() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

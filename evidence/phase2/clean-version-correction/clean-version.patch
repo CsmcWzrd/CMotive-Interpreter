@@ -1,0 +1,68 @@
+--- a/tools/check_clean_build.py
++++ b/tools/check_clean_build.py
+@@ -44,6 +44,42 @@
+ 
+ def digest(path):
+     return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def expected_source_version(header):
++    """Read one literal version from the captured, simple C version header."""
++    try:
++        text = header.decode("ascii")
++    except UnicodeDecodeError as error:
++        raise RuntimeError("src/version.h is not ASCII") from error
++    require("\\" not in text, "src/version.h contains an escaped or continued definition")
++    # Ignore C comments while preserving quoted strings and line boundaries.
++    text = re.sub(r'"[^"\r\n]*"|/\*.*?\*/|//[^\r\n]*',
++                  lambda match: match[0] if match[0].startswith('"') else
++                  re.sub(r"[^\r\n]", " ", match[0]), text, flags=re.DOTALL)
++    require("/*" not in text and "*/" not in text,
++            "src/version.h contains a malformed comment")
++    definitions = re.findall(r"^[ \t]*#[ \t]*define[ \t]+CMOTIVE_VERSION\b[^\r\n]*",
++                             text, re.MULTILINE)
++    require(len(definitions) == 1, "src/version.h must define CMOTIVE_VERSION exactly once")
++    require(not re.search(r"^[ \t]*#[ \t]*undef[ \t]+CMOTIVE_VERSION\b", text, re.MULTILINE),
++            "src/version.h must not undefine CMOTIVE_VERSION")
++    match = re.fullmatch(
++        r'[ \t]*#[ \t]*define[ \t]+CMOTIVE_VERSION[ \t]+"'
++        r'([0-9]+\.[0-9]+\.[0-9]+(?:[-+][A-Za-z0-9]+(?:[.+-][A-Za-z0-9]+)*)?)"[ \t]*',
++        definitions[0])
++    require(match is not None, "src/version.h must provide one literal dotted version")
++    return match[1]
++
++
++def require_command_version(output, name, expected_version):
++    """Accept one complete command/version/runtime line, never a prefix match."""
++    require(name in ("CMotive", "CMotiveBCC"), "unsupported version command: " + name)
++    pattern = (re.escape(name + " " + expected_version) +
++               r"; Parrot [0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*)?"
++               r" / PBC [0-9]+\.[0-9]+ \(Artistic License 2\.0\); EXZ format 2; module ABI [1-9][0-9]*\n")
++    require(re.fullmatch(pattern, output) is not None,
++            name + ": unexpected command/runtime version; expected " + expected_version)
+ 
+ 
+ def save_receipt(path, report):
+@@ -191,11 +227,13 @@
+             require(shutil.which(tool, path=env.get("PATH")), "missing build tool: " + tool)
+         paths = snapshot_paths()
+         copied = {str(path.relative_to(ROOT)): path.read_bytes() for path in paths}
++        expected_version = expected_source_version(copied["src/version.h"])
+         snapshot_hashes = {name: hashlib.sha256(data).hexdigest() for name, data in copied.items()}
+         inputs = {**snapshot_hashes, **{name: digest(ROOT / name) for name in QUALIFICATION_FILES}}
+         report.update(source_fingerprint=source_fingerprint(), test_fingerprint=test_fingerprint(),
+                       binary_sha256=current_binary_hashes(), snapshot_input_sha256=snapshot_hashes,
+                       input_sha256=inputs, snapshot_file_count=len(copied),
++                      expected_command_version=expected_version,
+                       snapshot_excludes=["existing SDK/configuration", "native binaries", "generated EXZ/PBC", "prior test evidence"],
+                       build_jobs=args.jobs)
+         require(all(value is not None for value in report["binary_sha256"].values()),
+@@ -305,7 +343,7 @@
+                                                     "own_rebuilt_runtime": True, "log": row["log"], "log_sha256": row["log_sha256"]})
+             for name in ("CMotive", "CMotiveBCC"):
+                 _, version = command(label + "-version-" + name, [directory / "bin" / name, "--version"], directory, timeout=30)
+-                require("0.8.0" in version and "Parrot" in version, label + ": unexpected command/runtime version")
++                require_command_version(version, name, expected_version)
+             print(label + ": compiling and executing every source example", flush=True)
+             command(label + "-examples", ["sh", "tools/build_examples.sh"], directory)
+             require(archived_outputs(directory) == expected, label + ": generated EXZ inventory differs from required artifacts")

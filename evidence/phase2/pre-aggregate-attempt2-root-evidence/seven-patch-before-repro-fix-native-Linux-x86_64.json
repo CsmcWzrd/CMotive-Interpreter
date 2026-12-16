@@ -1,0 +1,337 @@
+{
+  "status": "FAIL",
+  "scope": "implemented interpreter profile",
+  "source_fingerprint": "07ad60edceaea74ca5ca150d53290f7fa3f227c09aaa443780eb1a2d75b4c727",
+  "build_identity_unchanged": true,
+  "test_fingerprint": "a0b68b18924239b9ddb16f94ed18e87d06d8e50467521f5dea80e7d5a037d181",
+  "test_identity_unchanged": true,
+  "binary_sha256": {
+    "bin/CMotive": "409b148c29421aa1a03d1dfe4f8f2765ca33f08fc89ab73b63910f0a13053d65",
+    "bin/CMotiveBCC": "f4eb0e4cfef74cee070a338ec1b95e096590976a4be30719f09d7479d5384d7f",
+    "lib/libparrot.so.8.2.0": "1a6bdebd46b0b33b9b7b2f0bdd2595cbd92db1312a2c47c85a113eb5c7018f00",
+    "stdlib/CMotiveAndObjective.exz": "49bd01ad1ab99ba041d3549ca4eb889ca2e6610ca26b023d0e172846a30db93a",
+    "stdlib/Sys.exz": "998bfeceb8640d777453f4d9d1ff0b48134b3241ea0c83ef10f39aabafd54134",
+    "stdlib/SysSTL.exz": "5600ab89983554477679b42e773a710872ed9fddbc5064f78295f19a9597ed51",
+    "libexec/CMotive.exz": "b52c24472166735970e9331f211e43c7302fb48af48989fd6d74661ef97cbd33",
+    "libexec/CMotiveBCC.exz": "32db60bea131efa4c2f2fdd7dd9641da1a76adb3b91c099a7966c2d94aa2377e"
+  },
+  "host": {
+    "system": "Linux",
+    "release": "6.18.64",
+    "machine": "x86_64",
+    "libc": [
+      "glibc",
+      "2.41"
+    ]
+  },
+  "test_python": "3.12.16",
+  "elapsed_seconds": 551.261,
+  "suites": [
+    {
+      "name": "clean-build",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/check_clean_build.py"
+      ],
+      "exit": 1,
+      "status": "FAIL",
+      "elapsed_seconds": 115.229,
+      "log": "evidence/clean-build.log",
+      "log_sha256": "e184d1c57735231a36c0ef54fab02778c8d1a00461e5b777f425923b350fa540"
+    },
+    {
+      "name": "compiler-semantics",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_compiler_semantics.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 1.888,
+      "log": "evidence/compiler-semantics.log",
+      "log_sha256": "4ce003844c3091156801d18a0e4048a2bf7f4dd086c89a3540a58a98f2144313"
+    },
+    {
+      "name": "distribution-tools",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_distribution_tools.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 0.524,
+      "log": "evidence/distribution-tools.log",
+      "log_sha256": "a091c518f54fc773257a647d48357beb78be0cc0c68c4d2e0220cd4b44ce558e"
+    },
+    {
+      "name": "driver-hardening",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_driver_hardening.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 6.478,
+      "log": "evidence/driver-hardening.log",
+      "log_sha256": "ab7d4ef43a1c5646f2d63069dbaa48996709521c4d4b038a91d620baaa7d3895"
+    },
+    {
+      "name": "exz-independent",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_exz.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 0.519,
+      "log": "evidence/exz-independent.log",
+      "log_sha256": "e21381af035d311f140e354ca0098d4cd3e438f215d887a65a310000484f1167"
+    },
+    {
+      "name": "integration",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_integration.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 3.43,
+      "log": "evidence/integration.log",
+      "log_sha256": "faf5475d4c19437f5b78d6b08c1e37c6444503aaa5c204f86d05d686e3779356"
+    },
+    {
+      "name": "language-completion",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_language_completion.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 9.386,
+      "log": "evidence/language-completion.log",
+      "log_sha256": "81c684f8d65aa8ce55dd8beea58e05fbae1cd90802b9b7df14848dca482f98e8"
+    },
+    {
+      "name": "main-arguments",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_main_arguments.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 0.973,
+      "log": "evidence/main-arguments.log",
+      "log_sha256": "87cea8945eb2f84c70f660edc7c51f2e768e3070f107ef50cacd6a1c79d6c085"
+    },
+    {
+      "name": "native-components",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/qualify_native_components.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 146.864,
+      "log": "evidence/native-components.log",
+      "log_sha256": "c087d01dd48d3898fc22e236812498657da6358509f676e47bf2573577ab6467"
+    },
+    {
+      "name": "numeric-edges",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_numeric_edges.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 5.873,
+      "log": "evidence/numeric-edges.log",
+      "log_sha256": "d74b9f4093044334e974656e53f1dba93f675f3cf874f1c573e8693b35518412"
+    },
+    {
+      "name": "original-examples-inventory",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/inventory_original_examples.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 0.824,
+      "log": "evidence/original-examples-inventory.log",
+      "log_sha256": "51e38ff382860ee3ef5be95436c49735a395c7926eb756496a61b45ff627ed20"
+    },
+    {
+      "name": "original-language-replay",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/replay_original_language.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 8.287,
+      "log": "evidence/original-language-replay.log",
+      "log_sha256": "38112cb100ef77c76e6a4ac87bc3ade199d44de9fda006cde595edcb6aad9e4f"
+    },
+    {
+      "name": "original-preprocessor-replay",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/replay_original_preprocessor.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 1.529,
+      "log": "evidence/original-preprocessor-replay.log",
+      "log_sha256": "c196fce079bbb007624721729f2c647f642794e980320fd49e7f4533a95d4487"
+    },
+    {
+      "name": "original-semantic-probes",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_original_conformance.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 1.327,
+      "log": "evidence/original-semantic-probes.log",
+      "log_sha256": "67cb2fd6c8f2160f818ce389b1adf4d67c4f82fb8a29082e7676259c8fe54b96"
+    },
+    {
+      "name": "parrot-patches",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_parrot_patches.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 2.691,
+      "log": "evidence/parrot-patches.log",
+      "log_sha256": "6113e0a43384e66d6652811114b4b8c782a8c7c594660b44e2565abf9109fc45"
+    },
+    {
+      "name": "preprocessor",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_preprocessor.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 0.366,
+      "log": "evidence/preprocessor.log",
+      "log_sha256": "eddd0f701f9e54dc3f3f3ed2410e6852e3f04c37194d2c24c4166b32b65e6a31"
+    },
+    {
+      "name": "release-evidence",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_release_evidence.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 1.176,
+      "log": "evidence/release-evidence.log",
+      "log_sha256": "87947940b8907ba03221cbff8f9f12670ff1652ca5d012d6758958c6083ce168"
+    },
+    {
+      "name": "sanitized-commands",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/qualify_sanitized_commands.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 130.502,
+      "log": "evidence/sanitized-commands.log",
+      "log_sha256": "09a0430c8ea11e97dc76a107b56e5f602b399b676977820eca0bb8eb9860cbcb"
+    },
+    {
+      "name": "stdlib-models",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_stdlib_models.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 123.534,
+      "log": "evidence/stdlib-models.log",
+      "log_sha256": "ef4bb7ccfbf89e21d5d7f9453db3f0d49656c0a9751fdfd64a1d2a831ce2b2d1"
+    },
+    {
+      "name": "stdlib-replay",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_stdlib_replay.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 141.499,
+      "log": "evidence/stdlib-replay.log",
+      "log_sha256": "6224152eb3ba5d9ea260fc6da70354d3d651b69a7d739166f0bfa987ba913946"
+    },
+    {
+      "name": "sys-compatibility",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_sys_compatibility.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 4.38,
+      "log": "evidence/sys-compatibility.log",
+      "log_sha256": "4ae77f6b690b33b4a3c31fa72173d6ebcebbbafc2f59eaf672049936eece3d52"
+    },
+    {
+      "name": "sys-extended",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_sys_extended.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 1.845,
+      "log": "evidence/sys-extended.log",
+      "log_sha256": "07c6f6cec93a82365d1fcdc8fd3c4fe11d3e57ee97833548aaa4655009052e77"
+    },
+    {
+      "name": "sys-stdlib",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_sys_stdlib.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 14.967,
+      "log": "evidence/sys-stdlib.log",
+      "log_sha256": "333bbbdce2b94117cdc39a755248595b000197bddf178a6d0cebb3c0cec53b3e"
+    },
+    {
+      "name": "sys-stl",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_sys_stl.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 10.4,
+      "log": "evidence/sys-stl.log",
+      "log_sha256": "0cd8d57922769bea0c65756c4cf439b46b8a1a9302d96191061bd3d77aa77184"
+    },
+    {
+      "name": "tool-images",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_tool_images.py"
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "elapsed_seconds": 1.495,
+      "log": "evidence/tool-images.log",
+      "log_sha256": "2b1742ccaec0f3d435db49597fb25135f2a2bb68752737d7c9fe280a05b4dcaa"
+    }
+  ],
+  "limitations": [
+    "Supplied original-source replay is covered; it is not a proof of every possible language program.",
+    "No Windows, macOS or ARM execution is implied.",
+    "Does not replace upstream VM lifetime/race qualification.",
+    "Distribution relocation is reported separately."
+  ]
+}

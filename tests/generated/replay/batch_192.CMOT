@@ -1,0 +1,348 @@
+#####CMotive
+I32 Case192 () {
+obj : AlgorithmsI64;
+b0 : I64[5] = {-6471816621934465296,4206047396731859314,-7936311323720493687,-1784083629948836773,-4116379773216805877};
+b3 : I64[1] = {918};
+actual : I32 = obj.SumChecked(b0,(I64)(5),(I64)(3965729991615668102),b3);
+If (actual != (I32)(-2)) { Println("case 192: AlgorithmsI64.SumChecked result"); Println(actual); Return 1; }
+e0 : I64[5] = {-6471816621934465296,4206047396731859314,-7936311323720493687,-1784083629948836773,-4116379773216805877};
+k0 : I64 = 0; While (k0 < 5) {
+If (b0[k0] != e0[k0]) { Println("case 192: AlgorithmsI64.SumChecked buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {918};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 192: AlgorithmsI64.SumChecked buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case193 () {
+obj : AlgorithmsI64;
+b0 : I64[4] = {-6718188282483001679,572484907206879290,-8322666775167489849,-3155721741458660745};
+b3 : I64[1] = {918};
+actual : I32 = obj.SumChecked(b0,(I64)(4),(I64)(6522211896280825909),b3);
+If (actual != (I32)(-2)) { Println("case 193: AlgorithmsI64.SumChecked result"); Println(actual); Return 1; }
+e0 : I64[4] = {-6718188282483001679,572484907206879290,-8322666775167489849,-3155721741458660745};
+k0 : I64 = 0; While (k0 < 4) {
+If (b0[k0] != e0[k0]) { Println("case 193: AlgorithmsI64.SumChecked buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {918};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 193: AlgorithmsI64.SumChecked buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case194 () {
+obj : AlgorithmsI64;
+b0 : I64[14] = {-5210173390607589793,-3795008504624476474,-8354110277896797243,3156786016218519332,2300293240910907271,3078972029171684143,-4932826460924781161,1019164092408180364,3007347228283730481,-6048052554104714702,-2179849097319576672,-6304919735493608578,-5438986382116245900,-1780482096987810867};
+b3 : I64[1] = {918};
+actual : I32 = obj.SumChecked(b0,(I64)(14),(I64)(-6447822892317093902),b3);
+If (actual != (I32)(-2)) { Println("case 194: AlgorithmsI64.SumChecked result"); Println(actual); Return 1; }
+e0 : I64[14] = {-5210173390607589793,-3795008504624476474,-8354110277896797243,3156786016218519332,2300293240910907271,3078972029171684143,-4932826460924781161,1019164092408180364,3007347228283730481,-6048052554104714702,-2179849097319576672,-6304919735493608578,-5438986382116245900,-1780482096987810867};
+k0 : I64 = 0; While (k0 < 14) {
+If (b0[k0] != e0[k0]) { Println("case 194: AlgorithmsI64.SumChecked buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {918};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 194: AlgorithmsI64.SumChecked buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case195 () {
+obj : AlgorithmsI64;
+b0 : I64[6] = {-5408279384015209733,-3656960713549801306,81089847981757544,5380849015780632545,-9162227118099226916,1458463348046696361};
+b3 : I64[1] = {918};
+actual : I32 = obj.SumChecked(b0,(I64)(6),(I64)(4186831091006751504),b3);
+If (actual != (I32)(0)) { Println("case 195: AlgorithmsI64.SumChecked result"); Println(actual); Return 1; }
+e0 : I64[6] = {-5408279384015209733,-3656960713549801306,81089847981757544,5380849015780632545,-9162227118099226916,1458463348046696361};
+k0 : I64 = 0; While (k0 < 6) {
+If (b0[k0] != e0[k0]) { Println("case 195: AlgorithmsI64.SumChecked buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-7120233912848400001};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 195: AlgorithmsI64.SumChecked buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case196 () {
+obj : AlgorithmsI64;
+b0 : I64[1] = {0};
+b3 : I64[1] = {918};
+actual : I32 = obj.SumChecked(b0,(I64)(0),(I64)(5295291525667503827),b3);
+If (actual != (I32)(0)) { Println("case 196: AlgorithmsI64.SumChecked result"); Println(actual); Return 1; }
+e0 : I64[1] = {0};
+k0 : I64 = 0; While (k0 < 1) {
+If (b0[k0] != e0[k0]) { Println("case 196: AlgorithmsI64.SumChecked buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {5295291525667503827};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 196: AlgorithmsI64.SumChecked buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case197 () {
+obj : AlgorithmsI64;
+b0 : I64[1] = {-3139741904131238273};
+b3 : I64[1] = {918};
+actual : I32 = obj.SumChecked(b0,(I64)(1),(I64)(-7572519784651894985),b3);
+If (actual != (I32)(-2)) { Println("case 197: AlgorithmsI64.SumChecked result"); Println(actual); Return 1; }
+e0 : I64[1] = {-3139741904131238273};
+k0 : I64 = 0; While (k0 < 1) {
+If (b0[k0] != e0[k0]) { Println("case 197: AlgorithmsI64.SumChecked buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {918};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 197: AlgorithmsI64.SumChecked buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case198 () {
+obj : AlgorithmsI64;
+b0 : I64[6] = {6598689081968410553,-7972451540276117982,3569213439997170205,-2447009500289663921,766044997020237979,-762219396354507822};
+b3 : I64[1] = {918};
+actual : I32 = obj.SumChecked(b0,(I64)(6),(I64)(-3456063039803373798),b3);
+If (actual != (I32)(0)) { Println("case 198: AlgorithmsI64.SumChecked result"); Println(actual); Return 1; }
+e0 : I64[6] = {6598689081968410553,-7972451540276117982,3569213439997170205,-2447009500289663921,766044997020237979,-762219396354507822};
+k0 : I64 = 0; While (k0 < 6) {
+If (b0[k0] != e0[k0]) { Println("case 198: AlgorithmsI64.SumChecked buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-3703795957737844786};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 198: AlgorithmsI64.SumChecked buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case199 () {
+obj : AlgorithmsI64;
+b0 : I64[8] = {-1541221168650433632,4395711710343124604,-4515975605473450943,-2906815403637062193,-8100812645252823759,1495532053429441048,-982691000282204338,1501894732858836260};
+b3 : I64[1] = {918};
+actual : I32 = obj.SumChecked(b0,(I64)(8),(I64)(-937585881897971832),b3);
+If (actual != (I32)(-2)) { Println("case 199: AlgorithmsI64.SumChecked result"); Println(actual); Return 1; }
+e0 : I64[8] = {-1541221168650433632,4395711710343124604,-4515975605473450943,-2906815403637062193,-8100812645252823759,1495532053429441048,-982691000282204338,1501894732858836260};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 199: AlgorithmsI64.SumChecked buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {918};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 199: AlgorithmsI64.SumChecked buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case200 () {
+obj : AlgorithmsI64;
+b0 : I64[2] = {3889555270185648973,7839600595825398325};
+b3 : I64[1] = {918};
+actual : I32 = obj.SumChecked(b0,(I64)(2),(I64)(-3694796075634866681),b3);
+If (actual != (I32)(0)) { Println("case 200: AlgorithmsI64.SumChecked result"); Println(actual); Return 1; }
+e0 : I64[2] = {3889555270185648973,7839600595825398325};
+k0 : I64 = 0; While (k0 < 2) {
+If (b0[k0] != e0[k0]) { Println("case 200: AlgorithmsI64.SumChecked buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {8034359790376180617};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 200: AlgorithmsI64.SumChecked buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case201 () {
+obj : AlgorithmsI64;
+b0 : I64[12] = {-1845800290049649776,-6646522551173888986,-2022099053521389246,-4689672675684886189,2640989372185014998,6789192054383450724,5107646146501429588,8995079828804706488,-3573264668822618446,1484933097821448556,-1776734637386677788,-1689431295926880599};
+b3 : I64[1] = {918};
+actual : I32 = obj.SumChecked(b0,(I64)(12),(I64)(6018776684165178412),b3);
+If (actual != (I32)(-2)) { Println("case 201: AlgorithmsI64.SumChecked result"); Println(actual); Return 1; }
+e0 : I64[12] = {-1845800290049649776,-6646522551173888986,-2022099053521389246,-4689672675684886189,2640989372185014998,6789192054383450724,5107646146501429588,8995079828804706488,-3573264668822618446,1484933097821448556,-1776734637386677788,-1689431295926880599};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 201: AlgorithmsI64.SumChecked buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {918};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 201: AlgorithmsI64.SumChecked buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case202 () {
+obj : AlgorithmsI64;
+b0 : I64[9] = {-2068066843243305807,-2658286756802392688,1679737681678504426,-7328554733569166339,3866040186351163206,3254114578528828454,-3537296750274688344,-257930707760121183,3707291206058144426};
+b3 : I64[1] = {918};
+actual : I32 = obj.SumChecked(b0,(I64)(9),(I64)(-7220102750698949208),b3);
+If (actual != (I32)(-2)) { Println("case 202: AlgorithmsI64.SumChecked result"); Println(actual); Return 1; }
+e0 : I64[9] = {-2068066843243305807,-2658286756802392688,1679737681678504426,-7328554733569166339,3866040186351163206,3254114578528828454,-3537296750274688344,-257930707760121183,3707291206058144426};
+k0 : I64 = 0; While (k0 < 9) {
+If (b0[k0] != e0[k0]) { Println("case 202: AlgorithmsI64.SumChecked buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {918};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 202: AlgorithmsI64.SumChecked buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case203 () {
+obj : AlgorithmsI64;
+b0 : I64[14] = {-4370239762795344713,3023868611941552463,-7176259558350692511,6389681027257807394,4381161473349377512,5855670108403447520,-6845192189791332159,2352291092016920582,6764882641407092358,3924745180005740637,6957665594170101121,-543175886538268128,7734777699745868169,6310363810981617296};
+b3 : I64[1] = {918};
+actual : I32 = obj.SumChecked(b0,(I64)(14),(I64)(-744972113490361817),b3);
+If (actual != (I32)(-2)) { Println("case 203: AlgorithmsI64.SumChecked result"); Println(actual); Return 1; }
+e0 : I64[14] = {-4370239762795344713,3023868611941552463,-7176259558350692511,6389681027257807394,4381161473349377512,5855670108403447520,-6845192189791332159,2352291092016920582,6764882641407092358,3924745180005740637,6957665594170101121,-543175886538268128,7734777699745868169,6310363810981617296};
+k0 : I64 = 0; While (k0 < 14) {
+If (b0[k0] != e0[k0]) { Println("case 203: AlgorithmsI64.SumChecked buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {918};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 203: AlgorithmsI64.SumChecked buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case204 () {
+obj : AlgorithmsI64;
+b0 : I64[12] = {-6958764579139424720,-1177331853694043317,585579486841677730,5704175546146124708,7284106619774815902,-7760399057170314530,-6821543493783033524,-6870847666261044951,-7672900024847250753,-2849023749643874086,-1034100309964845213,451429535164561008};
+b3 : I64[1] = {918};
+actual : I32 = obj.SumChecked(b0,(I64)(12),(I64)(-7141856079699785257),b3);
+If (actual != (I32)(-2)) { Println("case 204: AlgorithmsI64.SumChecked result"); Println(actual); Return 1; }
+e0 : I64[12] = {-6958764579139424720,-1177331853694043317,585579486841677730,5704175546146124708,7284106619774815902,-7760399057170314530,-6821543493783033524,-6870847666261044951,-7672900024847250753,-2849023749643874086,-1034100309964845213,451429535164561008};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 204: AlgorithmsI64.SumChecked buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {918};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 204: AlgorithmsI64.SumChecked buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case205 () {
+obj : AlgorithmsI64;
+b0 : I64[8] = {3942012353101442770,1947350251196458309,-1173329730637116088,2022089658733052243,8236170872441394612,2285214524305722248,8040812835175096122,-7965413381953965720};
+b3 : I64[1] = {918};
+actual : I32 = obj.SumChecked(b0,(I64)(8),(I64)(3760835777115116226),b3);
+If (actual != (I32)(-2)) { Println("case 205: AlgorithmsI64.SumChecked result"); Println(actual); Return 1; }
+e0 : I64[8] = {3942012353101442770,1947350251196458309,-1173329730637116088,2022089658733052243,8236170872441394612,2285214524305722248,8040812835175096122,-7965413381953965720};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 205: AlgorithmsI64.SumChecked buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {918};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 205: AlgorithmsI64.SumChecked buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case206 () {
+obj : AlgorithmsI64;
+b0 : I64[5] = {-8429599921205865635,-5930059232918582264,-8268188709307055529,333419124349018772,-5771679073086346267};
+b3 : I64[1] = {918};
+actual : I32 = obj.SumChecked(b0,(I64)(5),(I64)(-7743215441357076377),b3);
+If (actual != (I32)(-2)) { Println("case 206: AlgorithmsI64.SumChecked result"); Println(actual); Return 1; }
+e0 : I64[5] = {-8429599921205865635,-5930059232918582264,-8268188709307055529,333419124349018772,-5771679073086346267};
+k0 : I64 = 0; While (k0 < 5) {
+If (b0[k0] != e0[k0]) { Println("case 206: AlgorithmsI64.SumChecked buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {918};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 206: AlgorithmsI64.SumChecked buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case207 () {
+obj : AlgorithmsI64;
+b0 : I64[7] = {-562586973641491221,-8877847986779650802,7817538768579932309,6212664138161777511,2027884950812692042,-8265922073896617519,3176415563392755328};
+b3 : I64[1] = {918};
+actual : I32 = obj.SumChecked(b0,(I64)(7),(I64)(4025488378224756730),b3);
+If (actual != (I32)(-2)) { Println("case 207: AlgorithmsI64.SumChecked result"); Println(actual); Return 1; }
+e0 : I64[7] = {-562586973641491221,-8877847986779650802,7817538768579932309,6212664138161777511,2027884950812692042,-8265922073896617519,3176415563392755328};
+k0 : I64 = 0; While (k0 < 7) {
+If (b0[k0] != e0[k0]) { Println("case 207: AlgorithmsI64.SumChecked buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {918};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 207: AlgorithmsI64.SumChecked buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case208 () {
+obj : AlgorithmsI64;
+b0 : I64[93] = {-10,-10,-10,-10,-10,-10,-9,-9,-9,-9,-9,-9,-8,-7,-7,-7,-6,-6,-6,-6,-6,-6,-5,-5,-5,-5,-5,-5,-5,-4,-4,-4,-4,-4,-4,-3,-3,-3,-3,-3,-3,-3,-2,-2,-2,-2,-2,-1,-1,-1,-1,0,0,0,1,1,1,2,2,2,2,3,3,3,3,4,4,5,5,5,5,5,5,5,6,6,6,6,6,7,7,7,8,8,8,8,9,10,10,10,10,10,10};
+actual : I64 = obj.UniqueAdjacent(b0,(I64)(93));
+If (actual != (I64)(21)) { Println("case 208: AlgorithmsI64.UniqueAdjacent result"); Println(actual); Return 1; }
+e0 : I64[93] = {-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10,-6,-5,-5,-5,-5,-5,-5,-5,-4,-4,-4,-4,-4,-4,-3,-3,-3,-3,-3,-3,-3,-2,-2,-2,-2,-2,-1,-1,-1,-1,0,0,0,1,1,1,2,2,2,2,3,3,3,3,4,4,5,5,5,5,5,5,5,6,6,6,6,6,7,7,7,8,8,8,8,9,10,10,10,10,10,10};
+k0 : I64 = 0; While (k0 < 93) {
+If (b0[k0] != e0[k0]) { Println("case 208: AlgorithmsI64.UniqueAdjacent buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case209 () {
+obj : AlgorithmsI64;
+b0 : I64[49] = {-10,-10,-9,-9,-9,-9,-7,-7,-6,-6,-6,-6,-6,-6,-6,-6,-5,-4,-4,-3,-2,-2,-2,-2,-1,0,1,1,2,2,3,3,3,3,4,4,4,5,5,6,6,6,6,8,8,9,10,10,10};
+actual : I64 = obj.UniqueAdjacent(b0,(I64)(49));
+If (actual != (I64)(19)) { Println("case 209: AlgorithmsI64.UniqueAdjacent result"); Println(actual); Return 1; }
+e0 : I64[49] = {-10,-9,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,8,9,10,-3,-2,-2,-2,-2,-1,0,1,1,2,2,3,3,3,3,4,4,4,5,5,6,6,6,6,8,8,9,10,10,10};
+k0 : I64 = 0; While (k0 < 49) {
+If (b0[k0] != e0[k0]) { Println("case 209: AlgorithmsI64.UniqueAdjacent buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case210 () {
+obj : AlgorithmsI64;
+b0 : I64[12] = {-9,-6,-5,-5,-2,-2,-1,0,2,6,6,8};
+actual : I64 = obj.UniqueAdjacent(b0,(I64)(12));
+If (actual != (I64)(9)) { Println("case 210: AlgorithmsI64.UniqueAdjacent result"); Println(actual); Return 1; }
+e0 : I64[12] = {-9,-6,-5,-2,-1,0,2,6,8,6,6,8};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 210: AlgorithmsI64.UniqueAdjacent buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case211 () {
+obj : AlgorithmsI64;
+b0 : I64[102] = {-10,-10,-10,-10,-10,-9,-8,-8,-8,-8,-8,-8,-7,-7,-7,-6,-6,-6,-6,-6,-5,-5,-5,-5,-5,-4,-4,-3,-3,-3,-3,-3,-2,-2,-2,-2,-2,-2,-2,-2,-2,-1,-1,-1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,3,3,3,3,3,3,4,4,4,4,4,4,5,5,5,5,6,6,7,7,7,7,7,7,8,8,8,9,9,9,9,10,10,10,10,10,10,10};
+actual : I64 = obj.UniqueAdjacent(b0,(I64)(102));
+If (actual != (I64)(21)) { Println("case 211: AlgorithmsI64.UniqueAdjacent result"); Println(actual); Return 1; }
+e0 : I64[102] = {-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10,-5,-5,-5,-5,-4,-4,-3,-3,-3,-3,-3,-2,-2,-2,-2,-2,-2,-2,-2,-2,-1,-1,-1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,3,3,3,3,3,3,4,4,4,4,4,4,5,5,5,5,6,6,7,7,7,7,7,7,8,8,8,9,9,9,9,10,10,10,10,10,10,10};
+k0 : I64 = 0; While (k0 < 102) {
+If (b0[k0] != e0[k0]) { Println("case 211: AlgorithmsI64.UniqueAdjacent buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case212 () {
+obj : AlgorithmsI64;
+b0 : I64[64] = {-10,-10,-9,-9,-9,-8,-8,-8,-7,-7,-7,-7,-6,-6,-6,-6,-5,-5,-4,-4,-4,-3,-3,-3,-2,-1,-1,-1,0,1,1,2,2,2,2,2,2,2,3,4,5,5,5,6,6,6,6,6,7,7,7,7,7,8,8,8,8,8,8,9,9,9,9,10};
+actual : I64 = obj.UniqueAdjacent(b0,(I64)(64));
+If (actual != (I64)(21)) { Println("case 212: AlgorithmsI64.UniqueAdjacent result"); Println(actual); Return 1; }
+e0 : I64[64] = {-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10,-3,-3,-3,-2,-1,-1,-1,0,1,1,2,2,2,2,2,2,2,3,4,5,5,5,6,6,6,6,6,7,7,7,7,7,8,8,8,8,8,8,9,9,9,9,10};
+k0 : I64 = 0; While (k0 < 64) {
+If (b0[k0] != e0[k0]) { Println("case 212: AlgorithmsI64.UniqueAdjacent buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case213 () {
+obj : AlgorithmsI64;
+b0 : I64[79] = {-10,-9,-9,-9,-8,-8,-8,-8,-8,-7,-7,-6,-6,-5,-5,-5,-5,-5,-4,-4,-4,-4,-3,-3,-3,-3,-3,-3,-3,-3,-2,-2,-2,-1,-1,-1,0,0,0,1,1,1,1,1,1,1,1,1,1,2,3,3,3,3,3,4,4,4,4,5,5,5,5,5,5,5,6,6,6,7,7,8,8,8,9,9,10,10,10};
+actual : I64 = obj.UniqueAdjacent(b0,(I64)(79));
+If (actual != (I64)(21)) { Println("case 213: AlgorithmsI64.UniqueAdjacent result"); Println(actual); Return 1; }
+e0 : I64[79] = {-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10,-4,-3,-3,-3,-3,-3,-3,-3,-3,-2,-2,-2,-1,-1,-1,0,0,0,1,1,1,1,1,1,1,1,1,1,2,3,3,3,3,3,4,4,4,4,5,5,5,5,5,5,5,6,6,6,7,7,8,8,8,9,9,10,10,10};
+k0 : I64 = 0; While (k0 < 79) {
+If (b0[k0] != e0[k0]) { Println("case 213: AlgorithmsI64.UniqueAdjacent buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case214 () {
+obj : AlgorithmsI64;
+b0 : I64[91] = {-10,-10,-10,-10,-9,-9,-9,-8,-8,-7,-7,-7,-7,-7,-6,-6,-6,-6,-6,-5,-5,-5,-5,-5,-4,-3,-3,-3,-3,-3,-3,-3,-3,-2,-2,-2,-2,-2,-1,-1,-1,0,0,0,1,1,1,2,2,2,2,2,3,4,4,4,4,5,5,5,5,5,6,6,6,6,6,6,7,7,7,7,7,7,7,7,8,8,8,8,8,8,9,9,9,9,10,10,10,10,10};
+actual : I64 = obj.UniqueAdjacent(b0,(I64)(91));
+If (actual != (I64)(21)) { Println("case 214: AlgorithmsI64.UniqueAdjacent result"); Println(actual); Return 1; }
+e0 : I64[91] = {-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10,-5,-5,-5,-4,-3,-3,-3,-3,-3,-3,-3,-3,-2,-2,-2,-2,-2,-1,-1,-1,0,0,0,1,1,1,2,2,2,2,2,3,4,4,4,4,5,5,5,5,5,6,6,6,6,6,6,7,7,7,7,7,7,7,7,8,8,8,8,8,8,9,9,9,9,10,10,10,10,10};
+k0 : I64 = 0; While (k0 < 91) {
+If (b0[k0] != e0[k0]) { Println("case 214: AlgorithmsI64.UniqueAdjacent buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case215 () {
+obj : AlgorithmsI64;
+b0 : I64[77] = {-10,-10,-10,-10,-10,-9,-9,-9,-8,-8,-8,-8,-8,-7,-7,-7,-7,-6,-6,-5,-4,-4,-4,-3,-3,-3,-3,-2,-1,-1,-1,0,0,0,0,0,0,1,1,1,1,2,2,2,2,2,3,3,3,3,3,4,4,4,4,5,5,5,5,6,6,7,7,7,7,8,8,8,9,9,9,10,10,10,10,10,10};
+actual : I64 = obj.UniqueAdjacent(b0,(I64)(77));
+If (actual != (I64)(21)) { Println("case 215: AlgorithmsI64.UniqueAdjacent result"); Println(actual); Return 1; }
+e0 : I64[77] = {-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10,-4,-4,-3,-3,-3,-3,-2,-1,-1,-1,0,0,0,0,0,0,1,1,1,1,2,2,2,2,2,3,3,3,3,3,4,4,4,4,5,5,5,5,6,6,7,7,7,7,8,8,8,9,9,9,10,10,10,10,10,10};
+k0 : I64 = 0; While (k0 < 77) {
+If (b0[k0] != e0[k0]) { Println("case 215: AlgorithmsI64.UniqueAdjacent buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 main () {
+If (Case192() != 0) { Return 1; }
+If (Case193() != 0) { Return 1; }
+If (Case194() != 0) { Return 1; }
+If (Case195() != 0) { Return 1; }
+If (Case196() != 0) { Return 1; }
+If (Case197() != 0) { Return 1; }
+If (Case198() != 0) { Return 1; }
+If (Case199() != 0) { Return 1; }
+If (Case200() != 0) { Return 1; }
+If (Case201() != 0) { Return 1; }
+If (Case202() != 0) { Return 1; }
+If (Case203() != 0) { Return 1; }
+If (Case204() != 0) { Return 1; }
+If (Case205() != 0) { Return 1; }
+If (Case206() != 0) { Return 1; }
+If (Case207() != 0) { Return 1; }
+If (Case208() != 0) { Return 1; }
+If (Case209() != 0) { Return 1; }
+If (Case210() != 0) { Return 1; }
+If (Case211() != 0) { Return 1; }
+If (Case212() != 0) { Return 1; }
+If (Case213() != 0) { Return 1; }
+If (Case214() != 0) { Return 1; }
+If (Case215() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -20,7 +21,7 @@ import time
 import zipfile
 
 from qualify_native import save_receipt
-from release_gate import source_fingerprint, test_fingerprint, NATIVE_COMPONENTS
+from release_gate import source_fingerprint, test_fingerprint, NATIVE_COMPONENTS, BACKEND_NATIVE_MARKERS
 import network_build
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -172,6 +173,12 @@ def main():
             ("compiler-fuzz", ["tests/test_compiler_fuzz.c", "src/compiler.c"], [], ["-lm"], False),
             ("preprocessor", ["tests/test_preprocessor_native.c", "src/preprocess.c"], [], [], False),
             ("host-services", ["tests/test_host_services.c", "src/host_services.c", *network_build.extension_sources(ROOT)], [], ["-lm", "-pthread"], False),
+            # Each contract includes its own adapter for internal fault/limit
+            # assertions. Link every other registered dispatcher exactly once.
+            *((name, ["tests/test_" + name + ".c", "src/host_services.c", "src/platform.c",
+                       *[p for p in network_build.extension_sources(ROOT)
+                         if Path(p).name != "host_" + name + ".c"]], [], ["-lm", "-pthread"], False)
+              for name in ("xml", "regex", "unicode")),
             ("extended-bridge", ["tests/test_extended_bridge.c", *VM_SOURCES], [], ["-lm", "-pthread"], True),
             ("format-bridge", ["tests/test_format_bridge.c", *VM_SOURCES], [], ["-lm", "-pthread"], True),
             ("embedding", ["tests/test_parrot_bridge.c", *VM_SOURCES], [], ["-lm", "-pthread"], True),
@@ -228,6 +235,10 @@ def main():
                         arguments = [callback_dir]
                     run_row, output = command(label, [binary, *arguments], env=env)
                     require(output.strip(), label + " produced no observable check result")
+                    if name in BACKEND_NATIVE_MARKERS:
+                        completed = re.search(BACKEND_NATIVE_MARKERS[name], output, re.MULTILINE)
+                        require(completed, label + " produced no final completed-check marker")
+                        result["checks"] = int(completed.group(1))
                     result.update(status="PASS", build_log=build_row["log"], run_log=run_row["log"],
                                   run_log_sha256=run_row["log_sha256"], output=output,
                                   binary_sha256=digest(binary))

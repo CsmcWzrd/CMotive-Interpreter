@@ -1,0 +1,1567 @@
+{
+  "architecture": "one interpreter process per Apache request",
+  "binary_manifest": {
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/bin/httpd": "70ec5300f5c2ba86d6fc5ea02c02c498fe637a2e38d431ffb4621c6035c8528b",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libapr-1.so": "36afa23271246ee4ce3a950dc9da8ae20bed8945712b3c7330d2b8bdbebba0b4",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libapr-1.so.0": "36afa23271246ee4ce3a950dc9da8ae20bed8945712b3c7330d2b8bdbebba0b4",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libapr-1.so.0.7.6": "36afa23271246ee4ce3a950dc9da8ae20bed8945712b3c7330d2b8bdbebba0b4",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libaprutil-1.so": "fd1db408bbbd26ffe12b1dff52a1f93768d944f7103525e3c51fbe61589c5ec7",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libaprutil-1.so.0": "fd1db408bbbd26ffe12b1dff52a1f93768d944f7103525e3c51fbe61589c5ec7",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libaprutil-1.so.0.6.6": "fd1db408bbbd26ffe12b1dff52a1f93768d944f7103525e3c51fbe61589c5ec7",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libexpat.so": "0500b8858fe3c3d2df715b923f47bac5947fec20e22ae447b5cf1957d3912d39",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libexpat.so.1": "0500b8858fe3c3d2df715b923f47bac5947fec20e22ae447b5cf1957d3912d39",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libexpat.so.1.14.0": "0500b8858fe3c3d2df715b923f47bac5947fec20e22ae447b5cf1957d3912d39",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libpcre2-8.so": "c4f5728cc6921bff387fb40b57364de6e97fa67df3d747732eff327e617af4a8",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libpcre2-8.so.0": "c4f5728cc6921bff387fb40b57364de6e97fa67df3d747732eff327e617af4a8",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libpcre2-8.so.0.16.1": "c4f5728cc6921bff387fb40b57364de6e97fa67df3d747732eff327e617af4a8",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_authz_core.so": "e4399a62c3d0da42a3af27ab18067b642fd1f21739cea5c91ba58828eb391d46",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_cmotive.so": "024e95c71e180496f59e8c919ed68a2ee9d27966554a4663eb11c7f5dd6452c7",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_dir.so": "f15caf3220ae2c74ad3894982f2496f3e44eb55d7266ff0c11ef69aaad5a30ae",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_mime.so": "a4321c7c83b89dae919975685451b3383ffdb93a0b456b96033ac4a95b714fa3",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_mpm_event.so": "fbac41e7f5b87fb3362676d670903f177754524326dfeb6f13116e14692667fb",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_mpm_worker.so": "a0dd4cb7582d7d15cdca7a1131f415b333608d44cdb3038c19acd309c2613e9a",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_unixd.so": "81a0287e41a2c1949427b40c8bcf1b74f955dddc68df2414d4e12892ec330aaa",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/apache/mod_cmotive.so": "024e95c71e180496f59e8c919ed68a2ee9d27966554a4663eb11c7f5dd6452c7",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotive": "5d3d3ceccd08d5bb074d10b066a53057664ea9c0ebaf5a0476cbdbc4349a9aae",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC": "34083a126e87ab1c22ca8ccb937a97277586d5053808152f7cde21119f9f4ed9"
+  },
+  "concurrency": [
+    {
+      "mpm": "event",
+      "observed_worker_pids": [
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
+      ],
+      "peak_observed_interpreter_processes": 8,
+      "requests": 8
+    },
+    {
+      "mpm": "worker",
+      "observed_worker_pids": [
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134
+      ],
+      "peak_observed_interpreter_processes": 8,
+      "requests": 8
+    }
+  ],
+  "errors": 0,
+  "failures": 0,
+  "fixtures": {
+    "bad-framing": {
+      "exz_sha256": "93f5747a831c947988c554047f0c2111740ad27e40df2a7796d1d963d02afb40",
+      "source_sha256": "fb9ac352816bf8ef08cfb87b8f6dc84b12e96b58210cf140ab2c3b474f062f06"
+    },
+    "concurrent": {
+      "exz_sha256": "ff74ddae90931ad1bfd220277cd296dc80d966018f7f4f47f38756fee21c3fa8",
+      "source_sha256": "91788cd6d6cb3f9d0665ed5af504c1a9e87a607868322d838f3cdb350819ccf2"
+    },
+    "created": {
+      "exz_sha256": "4a277f17094512824a640077a3c3333f9c1a58ddbed7712259b96af81c2396b8",
+      "source_sha256": "c02af77b0f29634c31b8b380c0442b5e1717da7a01432bc87c298f393eaeee3c"
+    },
+    "duplicate-status": {
+      "exz_sha256": "a671e512b6c6cdbc43ab2cb974ea134432f91bb4f6ba5fb83635c77ec4056fd5",
+      "source_sha256": "53ed6ce141a48fbfcd6ad4de5caa934ab4d8595dd0525794f25e4545d2452e74"
+    },
+    "echo": {
+      "exz_sha256": "f426c0bed8cd517d93a4a034412fa30d86ce5992402c9afa034914422e13ac22",
+      "source_sha256": "ee3c72dc813b0990c471cd349aa2ec4e2b97d4160f107939d116d741097e0c76"
+    },
+    "empty": {
+      "exz_sha256": "f8bddc4b91880e939ac96a746bca378178cd6abc6c7e57692c930aa62b38f2b3",
+      "source_sha256": "72702f537b8fd5045cef0d01f39542fbf32457722fed04f6df9395e875a1a8f5"
+    },
+    "exception": {
+      "exz_sha256": "9eec1d7211a97d0a70d29bcc65454983591b0077df524861b64e492225bb724d",
+      "source_sha256": "dead4148fe05751497ddf190e1975586ae1354ec6f96893b355bfd657752b881"
+    },
+    "exit": {
+      "exz_sha256": "e2154ec80645fd4670cca1da49ddbadcaf4557fa5b7f0c3767bfb0c5bc6bcfef",
+      "source_sha256": "033fd2d6457e3bc4273f50b33011d98af56f1e2cd227a03172495cd5a667a341"
+    },
+    "logging": {
+      "exz_sha256": "53c2db1ec2525a2aea91adb21188f154de7a0ca9d15c5e7a6e59b721b6d82083",
+      "source_sha256": "42ddad07bc74acdff2e442d2d209e6aedf3b2b2eb94934f2bc234960c6fe23fc"
+    },
+    "no-headers": {
+      "exz_sha256": "76f215f122e380bd5e24574dd94a637dd282e95a13d044f13a3604dec82ff0b7",
+      "source_sha256": "a00a59f8837b2f96b967fbc39f64710b50057765590294478712e6522f28b6c5"
+    },
+    "stderr-limit": {
+      "exz_sha256": "b82e7ac587c3da22527cd74ac3ea50d075d2820498ff607f5a1dd948af364257",
+      "source_sha256": "e63967ae2f25779b0b73da74dd11034558121f03f852f3dfa41fc413cb0352c0"
+    },
+    "stdout-limit": {
+      "exz_sha256": "6817cb96a09f80e2608771a68f9d71d92be803535e296bf1b8427a9ba10a5dbc",
+      "source_sha256": "970ab97e6c68f7eb86f9d5e9106eaeb97d0a9e3ebdeee164b092818497d9cfbc"
+    },
+    "timeout": {
+      "exz_sha256": "b494b3fef7b71ccc806139f5586f67fadce0781e064da2cc1f59043ea93fd52b",
+      "source_sha256": "f6cda3138d5a1962c59ab9db074bee29fe509774ecdfb1e543befb4e4e73ddc7"
+    }
+  },
+  "format": 1,
+  "host": {
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "native_checks": [],
+  "production_ready": false,
+  "requests": [
+    {
+      "body_sha256": "7ba5efa93e6d61b1ee42e1fa98181529b001fac4252b18cb537cce5678282501",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:03 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "1398"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 1027,
+      "response_bytes": 1398,
+      "seconds": 0.030676371000026847,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/echo.exz?identity=one%20two&n=7"
+    },
+    {
+      "body_sha256": "c0576fea01e4600825a612717c552426489010da903e4cc024d9194efced9b05",
+      "chunked": true,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "1118"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 768,
+      "response_bytes": 1118,
+      "seconds": 0.05054534500004593,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/echo.exz?chunked=1"
+    },
+    {
+      "body_sha256": "6cc5155d05e79ec9752621e510fba8311c3d888545076ae7c3ae0bc9d88e804f",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "247"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 247,
+      "seconds": 0.032757498000137275,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/echo.exz"
+    },
+    {
+      "body_sha256": "9e0aa1603f9336e1edc42fef5bb9c9ca08458820be724c25194bae9606d48e2d",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "246"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 246,
+      "seconds": 0.032353025000247726,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/echo.exz"
+    },
+    {
+      "body_sha256": "fe300b3ff6afb41b2f6a0acde5c89302d572740b0319916579ac61662d7f4c75",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "4443"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 4096,
+      "response_bytes": 4443,
+      "seconds": 0.03956817200014484,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/echo.exz?exact=4096"
+    },
+    {
+      "body_sha256": "f8929804b1c4cff0cbd807a85080d23aa00f60b3eb971c83d804a7387638f52e",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "356"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 4097,
+      "response_bytes": 356,
+      "seconds": 0.0006379209999067825,
+      "server": "server-1-event",
+      "status": 413,
+      "target": "/echo.exz"
+    },
+    {
+      "body_sha256": "f8929804b1c4cff0cbd807a85080d23aa00f60b3eb971c83d804a7387638f52e",
+      "chunked": true,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "356"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 4097,
+      "response_bytes": 356,
+      "seconds": 0.0009422150001228147,
+      "server": "server-1-event",
+      "status": 413,
+      "target": "/echo.exz"
+    },
+    {
+      "body_sha256": "c4c486ac5077b60e242d2b0544507088e548c554e4bfe6b85d4a1c9c67ee83e3",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "398"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 45,
+      "response_bytes": 398,
+      "seconds": 0.38674742400007744,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/concurrent.exz?request=4"
+    },
+    {
+      "body_sha256": "00c29375b73b28e5525371252ef9c15966f3c61e5c8fd46909f35e44bbe4ac9f",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "389"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 36,
+      "response_bytes": 389,
+      "seconds": 0.3971746450001774,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/concurrent.exz?request=1"
+    },
+    {
+      "body_sha256": "1ee0091ae8085ae90b2c8178a31caf8ae8fa2ebe4e8965d534b5488d0c5256b6",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "386"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 33,
+      "response_bytes": 386,
+      "seconds": 0.4001894309999443,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/concurrent.exz?request=0"
+    },
+    {
+      "body_sha256": "933b0a07f6fcb14ecf8de2b75175c64960add2e78385be73de2aea13d2e55902",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "395"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 42,
+      "response_bytes": 395,
+      "seconds": 0.4030856429999403,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/concurrent.exz?request=3"
+    },
+    {
+      "body_sha256": "ea536cad25ad1c3ea90718ba3d0219d5bece89bcc9593ee73993431bdb77af3e",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "392"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 39,
+      "response_bytes": 392,
+      "seconds": 0.4060648009999568,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/concurrent.exz?request=2"
+    },
+    {
+      "body_sha256": "d257ad53fbbe2eaba1641b43881f8ef312e987e0bb3bc18d3d8153ccffbbb23e",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "407"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 54,
+      "response_bytes": 407,
+      "seconds": 0.4114469259998259,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/concurrent.exz?request=7"
+    },
+    {
+      "body_sha256": "a5fb71eed5bb37d7f5e5a0e49bb378c95d7f2a9fc8395b66c5d26ebc4a291790",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "404"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 51,
+      "response_bytes": 404,
+      "seconds": 0.411703702000068,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/concurrent.exz?request=6"
+    },
+    {
+      "body_sha256": "bc16c2f6ac45eee24d21857853fb06180976295e9e539a5b5693b7e8548c549c",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "401"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 48,
+      "response_bytes": 401,
+      "seconds": 0.41375744600009057,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/concurrent.exz?request=5"
+    },
+    {
+      "body_sha256": "87762f582b748787743e40c2d6bbe6f180ff1a96563d47b2572acbc852fb9a92",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "404"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 51,
+      "response_bytes": 404,
+      "seconds": 0.4006383759997334,
+      "server": "server-2-worker",
+      "status": 200,
+      "target": "/concurrent.exz?request=6"
+    },
+    {
+      "body_sha256": "bf01bf977cf22ae16bf12ade6360f92f93d8bea3069e076a4bd3fcb940d14648",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "401"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 48,
+      "response_bytes": 401,
+      "seconds": 0.40306152899984227,
+      "server": "server-2-worker",
+      "status": 200,
+      "target": "/concurrent.exz?request=5"
+    },
+    {
+      "body_sha256": "e04c6b9f617f4106122013f7fc8b46e2befbe6ecea6a8198984e9660e21a3bc3",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "395"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 42,
+      "response_bytes": 395,
+      "seconds": 0.4033961119998821,
+      "server": "server-2-worker",
+      "status": 200,
+      "target": "/concurrent.exz?request=3"
+    },
+    {
+      "body_sha256": "ff8dfcbb0cc131b89195e6d9d482bca5516967aa0b4890517e0f10e75dcd27ea",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "389"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 36,
+      "response_bytes": 389,
+      "seconds": 0.40483898399998,
+      "server": "server-2-worker",
+      "status": 200,
+      "target": "/concurrent.exz?request=1"
+    },
+    {
+      "body_sha256": "592c6d7f79327bbf3e1c8a4580b1e2a253882fa9c15460077db2a4f3928db47c",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "392"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 39,
+      "response_bytes": 392,
+      "seconds": 0.40816804199994294,
+      "server": "server-2-worker",
+      "status": 200,
+      "target": "/concurrent.exz?request=2"
+    },
+    {
+      "body_sha256": "672de440aebb3e2aad50bfff200c93abc4475086871a49fa9ab2cbeb87c88f69",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "398"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 45,
+      "response_bytes": 398,
+      "seconds": 0.40785935699977927,
+      "server": "server-2-worker",
+      "status": 200,
+      "target": "/concurrent.exz?request=4"
+    },
+    {
+      "body_sha256": "23410329ae750bc221c7cfdc9bd758a839754f19fa2f1a5cfa6808d7d127cc56",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "386"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 33,
+      "response_bytes": 386,
+      "seconds": 0.4355024789997515,
+      "server": "server-2-worker",
+      "status": 200,
+      "target": "/concurrent.exz?request=0"
+    },
+    {
+      "body_sha256": "e6de6cde32ff9f1e0f1228a379f5e3b1beae212fecfe7017815af03a275e03df",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:04 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "407"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 54,
+      "response_bytes": 407,
+      "seconds": 0.4527352179998161,
+      "server": "server-2-worker",
+      "status": 200,
+      "target": "/concurrent.exz?request=7"
+    },
+    {
+      "body_sha256": "984e9d85c69de197d8f72f011c4131f9ce67e19ce34ded03bf17decffa300fbd",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:05 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "287"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 287,
+      "seconds": 1.5106009149999409,
+      "server": "server-1-event",
+      "status": 504,
+      "target": "/timeout.exz"
+    },
+    {
+      "body_sha256": "b013472bb2f670b202e2f1b47623868fc86492e892a6787491fcb826b2afbd16",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:06 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "365"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 16,
+      "response_bytes": 365,
+      "seconds": 0.05200172400009251,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/echo.exz?after=timeout"
+    },
+    {
+      "body_sha256": "e8d62af144267cd52a34c10b3d58629946494f3f1888e2a65e6c5ba8693838cd",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:06 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "272"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 272,
+      "seconds": 0.01674883999976373,
+      "server": "server-1-event",
+      "status": 502,
+      "target": "/exception.exz"
+    },
+    {
+      "body_sha256": "c930f05933e72d8fc7b5565581bd1372189b731355121fb952bc19d9edd41e92",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:06 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "7"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/plain"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 7,
+      "seconds": 0.015502920000017184,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/logging.exz"
+    },
+    {
+      "body_sha256": "59134a4054b27a3fc30e1ac81d9b9168dc0561f65982151324a021fe8ce88d06",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:06 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Set-Cookie",
+          "first=1"
+        ],
+        [
+          "Set-Cookie",
+          "second=2"
+        ],
+        [
+          "Content-Length",
+          "8"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/plain"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 8,
+      "seconds": 0.015453417000117042,
+      "server": "server-1-event",
+      "status": 201,
+      "target": "/created.exz"
+    },
+    {
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:06 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Set-Cookie",
+          "first=1"
+        ],
+        [
+          "Set-Cookie",
+          "second=2"
+        ],
+        [
+          "Content-Length",
+          "8"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/plain"
+        ]
+      ],
+      "method": "HEAD",
+      "request_bytes": 0,
+      "response_bytes": 0,
+      "seconds": 0.012856026000008569,
+      "server": "server-1-event",
+      "status": 201,
+      "target": "/created.exz"
+    },
+    {
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:06 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Connection",
+          "close"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 0,
+      "seconds": 0.016573518999848602,
+      "server": "server-1-event",
+      "status": 204,
+      "target": "/empty.exz"
+    },
+    {
+      "body_sha256": "e8d62af144267cd52a34c10b3d58629946494f3f1888e2a65e6c5ba8693838cd",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:06 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "272"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 272,
+      "seconds": 0.011224800000036339,
+      "server": "server-1-event",
+      "status": 502,
+      "target": "/no-headers.exz"
+    },
+    {
+      "body_sha256": "e8d62af144267cd52a34c10b3d58629946494f3f1888e2a65e6c5ba8693838cd",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:06 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "272"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 272,
+      "seconds": 0.010858893000204262,
+      "server": "server-1-event",
+      "status": 502,
+      "target": "/bad-framing.exz"
+    },
+    {
+      "body_sha256": "e8d62af144267cd52a34c10b3d58629946494f3f1888e2a65e6c5ba8693838cd",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:06 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "272"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 272,
+      "seconds": 0.014729092999914428,
+      "server": "server-1-event",
+      "status": 502,
+      "target": "/duplicate-status.exz"
+    },
+    {
+      "body_sha256": "e8d62af144267cd52a34c10b3d58629946494f3f1888e2a65e6c5ba8693838cd",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:06 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "272"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 272,
+      "seconds": 0.012734714999623975,
+      "server": "server-1-event",
+      "status": 502,
+      "target": "/exit.exz"
+    },
+    {
+      "body_sha256": "e8d62af144267cd52a34c10b3d58629946494f3f1888e2a65e6c5ba8693838cd",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:06 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "272"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 272,
+      "seconds": 0.15504427600035342,
+      "server": "server-1-event",
+      "status": 502,
+      "target": "/stdout-limit.exz"
+    },
+    {
+      "body_sha256": "e8d62af144267cd52a34c10b3d58629946494f3f1888e2a65e6c5ba8693838cd",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:07 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "272"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 272,
+      "seconds": 0.032169332999728795,
+      "server": "server-1-event",
+      "status": 502,
+      "target": "/stderr-limit.exz"
+    },
+    {
+      "body_sha256": "9448f8a1159c9b14e3e1b9d8eab1a6ddf88d26e1f888a34cef430c756e4e6e1e",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:07 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "236"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 236,
+      "seconds": 0.0005482259998643713,
+      "server": "server-1-event",
+      "status": 404,
+      "target": "/missing.exz"
+    },
+    {
+      "body_sha256": "9448f8a1159c9b14e3e1b9d8eab1a6ddf88d26e1f888a34cef430c756e4e6e1e",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:07 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "236"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=iso-8859-1"
+        ]
+      ],
+      "method": "GET",
+      "request_bytes": 0,
+      "response_bytes": 236,
+      "seconds": 0.0006825089999438205,
+      "server": "server-1-event",
+      "status": 404,
+      "target": "/ordinary.txt"
+    },
+    {
+      "body_sha256": "cd50e86e77718d90ab5ba7ed0196e07a1ad292fc447ed6dd2cb65d0f98b5d122",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:07 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "378"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 15,
+      "response_bytes": 378,
+      "seconds": 0.39440526699991096,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/concurrent.exz?during=restart"
+    },
+    {
+      "body_sha256": "71681ab4be1abaf5b7a3bf3587361097a63a0fdb7a7314b29756e39b1e4a4f35",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 09:48:09 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "363"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 14,
+      "response_bytes": 363,
+      "seconds": 1.6704411149999032,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/echo.exz?after=restart"
+    }
+  ],
+  "selected_tests": [
+    "ApacheHTTP.test_binary_request_metadata_and_chunked_body",
+    "ApacheHTTP.test_valid_utf8_metadata_and_explicit_invalid_octet_policy",
+    "ApacheHTTP.test_body_limit_boundary_and_oversized_body",
+    "ApacheHTTP.test_event_mpm_concurrent_request_isolation",
+    "ApacheHTTP.test_worker_mpm_concurrent_request_isolation",
+    "ApacheHTTP.test_deadline_reaps_worker_and_next_request_succeeds",
+    "ApacheHTTP.test_unhandled_exception_has_private_stack_in_error_log",
+    "ApacheHTTP.test_logging_is_separate_from_response_and_escaped",
+    "ApacheHTTP.test_response_headers_status_cookies_head_and_no_content",
+    "ApacheHTTP.test_invalid_response_failure_and_output_limits",
+    "ApacheHTTP.test_missing_file_and_non_exz_are_not_executed",
+    "ApacheHTTP.test_graceful_restart_retains_ongoing_request"
+  ],
+  "servers": [
+    {
+      "configuration_sha256": "fa83e17bcf4c2adc27728aa038c8fe67b1127fbcd12d793729e8dd314e773157",
+      "exit_code": 0,
+      "logs_sha256": {
+        "error.log": "ac1333326eaa2150caf21c87e22281101e0e3ef5f79bf9c82c46a28a9b5ee7be",
+        "httpd.conf": "fa83e17bcf4c2adc27728aa038c8fe67b1127fbcd12d793729e8dd314e773157",
+        "launcher.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mapped_objects": [
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/bin/httpd",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libapr-1.so.0.7.6",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libaprutil-1.so.0.6.6",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libexpat.so.1.14.0",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libpcre2-8.so.0",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_authz_core.so",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_cmotive.so",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_mpm_event.so",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_unixd.so"
+      ],
+      "module_check": "Loaded Modules:\n core_module (static)\n so_module (static)\n http_module (static)\n mpm_event_module (shared)\n unixd_module (shared)\n authz_core_module (shared)\n cmotive_module (shared)\n",
+      "module_check_exit": 0,
+      "mpm": "event",
+      "name": "server-1-event",
+      "parent_pid": 47,
+      "port": 51347,
+      "sdk": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install",
+      "vm": "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotive"
+    },
+    {
+      "configuration_sha256": "707120ed58477aa111f26027ee78a92c5b36424c754c4f5612bbe4844d791de6",
+      "exit_code": 0,
+      "logs_sha256": {
+        "error.log": "f94bc2c2f61ebe2fe5c5186c6c3836f07c5bd1fc4c7a0a4ed2ccd65bf3470768",
+        "httpd.conf": "707120ed58477aa111f26027ee78a92c5b36424c754c4f5612bbe4844d791de6",
+        "launcher.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mapped_objects": [
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/bin/httpd",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libapr-1.so.0.7.6",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libaprutil-1.so.0.6.6",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libexpat.so.1.14.0",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libpcre2-8.so.0",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_authz_core.so",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_cmotive.so",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_mpm_worker.so",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_unixd.so"
+      ],
+      "module_check": "Loaded Modules:\n core_module (static)\n so_module (static)\n http_module (static)\n mpm_worker_module (shared)\n unixd_module (shared)\n authz_core_module (shared)\n cmotive_module (shared)\n",
+      "module_check_exit": 0,
+      "mpm": "worker",
+      "name": "server-2-worker",
+      "parent_pid": 107,
+      "port": 60313,
+      "sdk": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install",
+      "vm": "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotive"
+    }
+  ],
+  "skipped": 0,
+  "source_manifest": {
+    "3rd_party/apache/downloads/apr-1.7.6.tar.bz2": "49030d92d2575da735791b496dc322f3ce5cff9494779ba8cc28c7f46c5deb32",
+    "3rd_party/apache/downloads/apr-1.7.6.tar.bz2.asc": "24c2f1ab9c7b9cc9410f44ddd7a659316993685fd9c4f8c4b7bc67eb3e83e331",
+    "3rd_party/apache/downloads/apr-1.7.6.tar.bz2.sha256": "0be3e0446dea446b7717dd24f636452e8322995afe1c93ff5c21c1cdea3d69fb",
+    "3rd_party/apache/downloads/apr-util-1.6.6.tar.bz2": "aa77dd25f036731b7246abbfbebe6cc813b42799b62c874bc82bd4e1f90f2918",
+    "3rd_party/apache/downloads/apr-util-1.6.6.tar.bz2.asc": "8c2241aa4b967835a427d590d57ff5086f1db435faf6b4ee76cbed36e7714db8",
+    "3rd_party/apache/downloads/apr-util-1.6.6.tar.bz2.sha256": "9a13c07b7e46a6898e4f9965591e716df2d4fea3e640d172ef4a05636100b1bb",
+    "3rd_party/apache/downloads/expat-2.11.0.tar.xz": "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa",
+    "3rd_party/apache/downloads/expat-2.9.0-release.json": "f6ca84c767b319e9eb0b12622cf237c157af3548e4c891f657263e048b1a5c8c",
+    "3rd_party/apache/downloads/httpd-2.4.72.tar.bz2": "da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051",
+    "3rd_party/apache/downloads/httpd-2.4.72.tar.bz2.asc": "9021d36dbb757cb69d29cb02395ed36592e943b6078de211aaea3eee61c4bfab",
+    "3rd_party/apache/downloads/httpd-2.4.72.tar.bz2.sha256": "811cde2fbead82c1abe5fa1386780a8f77c28e5787c135cc4d39cdcbd76ef442",
+    "3rd_party/apache/licenses/apr-LICENSE": "f854aeef66ecd55a126226e82b3f26793fc3b1c584647f6a0edc5639974c38ad",
+    "3rd_party/apache/licenses/apr-NOTICE": "252c3a65e94f29e17e3e21a850aee2419990fe269ea7bde8329906a3fdf4f5a1",
+    "3rd_party/apache/licenses/apr-util-LICENSE": "ef5609d18601645ad6fe22c6c122094be40e976725c1d0490778abacc836e7a2",
+    "3rd_party/apache/licenses/apr-util-NOTICE": "ae9ea247e33f1b4fcb49b697241e3f95df9ea0e770eedb189a0ab5fd10ced4c1",
+    "3rd_party/apache/licenses/expat-COPYING": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+    "3rd_party/apache/licenses/httpd-LICENSE": "47b8c2b6c3309282a99d4a3001575c790fead690cc14734628c4667d2bbffc43",
+    "3rd_party/apache/licenses/httpd-NOTICE": "e13ed577b7fb9084118758837ff30d14824ff7efab958000295067428712149c",
+    "apache/Makefile": "3d839ecd7723821a14249d08bd6cc702cad2bd6547d89fe5e1c69540b5a1dd87",
+    "apache/build_server.py": "dc90cdc91b5ce8af4145d7d8dfde808d318b686eebe73d0b4f954fb6e866af6f",
+    "apache/cmotive_process.c": "c57e7582baff73b8cb8edbf6c87c1b26aba97f00dd77c1ad1eabf4180ca73741",
+    "apache/cmotive_process.h": "322160aed7ca575b0620a19995bed3b4073e4063cb697dc193e2ea77d23a9851",
+    "apache/dependencies.lock.json": "9fd60e31071f7932ac6e438d66c31b7a782b2ba4181d09f5912782e646da898c",
+    "apache/mod_cmotive.c": "e8968fdfe42c1b75e9b66d77c7b74f995519b3124bcc97c7a1d3c85a1988c6f4",
+    "tests/test_apache_backend.py": "7bd2636a102d2e9e04ac08dd131f21efdd689de11fa2264d3282e4f34900bfcc",
+    "tests/test_apache_process.c": "253d6f40ef97b117e4b71937b6f94e9778cd7ec9316b6207f3fa2bb73b1c3181"
+  },
+  "started_utc": "20261215T094802229403Z",
+  "status": "PASS",
+  "tests_run": 12
+}

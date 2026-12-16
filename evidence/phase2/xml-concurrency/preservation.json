@@ -1,0 +1,15 @@
+{
+  "scope": "Source-structural preservation check; no functional execution.",
+  "baseline_sha256": "ec175ed4dc28cacdb0a7af0270fef39eae328579efb9b3f5df8a094a1a2a020a",
+  "current_sha256": "78a2a1dd32c7be99b8d928d00939badc5a086241d34388f8a97695d6441fcf16",
+  "existing_non_whitespace_content_unchanged_after_removing_added_include_case_and_main_call": true,
+  "existing_output_marker": "xml: %lu checks passed\\n",
+  "gate_changes_required": false,
+  "new_workload": {
+    "threads": 4,
+    "iterations_per_thread": 16,
+    "explicitly_closed_reader_document_pairs": 64,
+    "live_owner_context_teardowns": 4
+  },
+  "qualification_credit": false
+}

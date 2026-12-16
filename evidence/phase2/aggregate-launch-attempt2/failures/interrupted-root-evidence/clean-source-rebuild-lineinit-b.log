@@ -1,0 +1,30 @@
+Independent clean-source bootstrap from copied source inputs only.
+Input manifest SHA256: d3d98694e6b77212dbfda8c30f02656cab508851972b51feebea980ccfe074ed
+No prebuilt bin/lib, extracted Parrot tree, or EXZ archives were copied.
+Environment PATH=/usr/bin:/bin; LD_LIBRARY_PATH and PARROT_LIBRARY unset.
+
+COMMAND ["sh", "tools/bootstrap.sh"]
+CWD /workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-b
+patching file compilers/imcc/imcc.l
+patching file compilers/imcc/imclexer.c
+Parrot source: /workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-b/vendor/parrot-master
+Runtime library: /workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-b/lib/libparrot.so.8.2.0
+mkdir -p bin
+cc -std=c11 -O2 -g -Isrc -DCM_EXZ_LZMA_ABI_SHIM=1 -I/workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-b/vendor/parrot-master/include -Wall -Wextra -Wpedantic src/source.c src/preprocess.c src/compiler.c src/exz.c src/parrot_bridge.c src/platform.c src/driver.c -Llib -Wl,-rpath,'$ORIGIN/../lib' -l:libparrot.so.8.2.0 -l:liblzma.so.5 -lm -o bin/CMotive
+cc -std=c11 -DCMOTIVE_BCC -O2 -g -Isrc -DCM_EXZ_LZMA_ABI_SHIM=1 -I/workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-b/vendor/parrot-master/include -Wall -Wextra -Wpedantic src/source.c src/preprocess.c src/compiler.c src/exz.c src/parrot_bridge.c src/platform.c src/driver.c -Llib -Wl,-rpath,'$ORIGIN/../lib' -l:libparrot.so.8.2.0 -l:liblzma.so.5 -lm -o bin/CMotiveBCC
+bin/CMotiveBCC stdlib/CMotiveAndObjective.CMOT -I stdlib/include --library --module CMotiveAndObjective -o stdlib/CMotiveAndObjective.exz
+Built native CMotive, CMotiveBCC, and interpreted standard library.
+
+RESULT {"argv": ["sh", "tools/bootstrap.sh"], "cwd": "/workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-b", "exit": 0, "elapsed_seconds": 41.823}
+
+COMMAND ["sh", "tools/build_examples.sh"]
+CWD /workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-b
+42
+55
+Sorted values from interpreted CMotiveAndObjective:
+10
+20
+30
+Interpreted SHA-256 check passed.
+
+RESULT {"argv": ["sh", "tools/build_examples.sh"], "cwd": "/workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-b", "exit": 0, "elapsed_seconds": 1.17}

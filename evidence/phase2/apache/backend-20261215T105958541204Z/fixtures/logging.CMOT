@@ -1,0 +1,5 @@
+#####CMotive
+Plugin Sys::Logging;
+I32 main () { log:Logger; log.info("server-log-a\nserver-log-b");
+Println("Content-Type: text/plain"); Println(""); Println("logged"); Return 0; }
+#####CMotive-End

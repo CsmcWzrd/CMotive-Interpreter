@@ -1,0 +1,194 @@
+{
+  "format": 1,
+  "status": "PASS",
+  "scope": "Recovered upstream SDK frontend RUNPATH repair only",
+  "production_ready": false,
+  "started_utc": "20261215T102621224246Z",
+  "original": {
+    "path": "evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/parrot.original",
+    "sha256": "7357ebda05c3c4ef69a1d08c468e11f91cf384f24038ae342e122e2b4b4c3bc0",
+    "dynamic": {
+      "needed": [
+        "libparrot.so.8.2.0",
+        "libc.so.6"
+      ],
+      "rpath": [],
+      "runpath": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/blib/lib"
+      ],
+      "soname": null,
+      "interpreter": "/lib64/ld-linux-x86-64.so.2"
+    }
+  },
+  "tool_path": "vendor/parrot-master/parrot",
+  "patcher": {
+    "path": "3rd_party/apache/build/patchelf",
+    "sha256": "bc38d10bf747fb2e14c48e1d28e789035cd5b44f4eb04706b8c2078e54522c6d",
+    "wheel": "3rd_party/downloads/patchelf-0.19.3.0-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.musllinux_1_1_x86_64.whl",
+    "wheel_sha256": "1668a30fcc414debbb1604cd0a361b2f28a33a0ff6e74a74bc71766ee746e21f",
+    "wheel_member": "patchelf-0.19.3.0.data/scripts/patchelf",
+    "lock_sha256": "6dd58dbb8686e8ff2020976aabfc12ecac7f07b7e03d1ab0725a2554cc8b49a8"
+  },
+  "protected_before": {
+    "vendor/parrot-master/blib/lib/libparrot.so.8.2.0": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+    "vendor/parrot-master/include/parrot/config.h": "fd79f2d546d7e62e2ba827de03144f5eddc1a732e74947da6ee6d55a29525cd3",
+    "lib/libparrot.so.8.2.0": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+    "build/native/phase2-linux-x86_64/lib/libparrot.so.8.2.0": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+    "bin/CMotive": "9b4aed24638770b23cfaa06c8a10c697f1efb6adb81066699a817b01fc6da04e",
+    "bin/CMotiveBCC": "e0b480f12ed2529f60e30c02071f96edeb4801821471b42310177917239e5894",
+    "libexec/CMotive.exz": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e",
+    "libexec/CMotiveBCC.exz": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47",
+    "apache/mod_cmotive.so": "2833dfca0ed5894cc5f5f7b543b0a29255d87bf14df140a2f4f00d40309df664"
+  },
+  "source_fingerprint_before": "6801fd62007115c0c858f23281ba710f770dbca2a71277ac44b6e7279268fb49",
+  "test_fingerprint_before": "428d561740522f4a644083b09cf5917e22fef575de883180f80f28a47e089fb5",
+  "commands": [
+    {
+      "name": "set-runpath",
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/build/patchelf",
+        "--set-rpath",
+        "$ORIGIN/blib/lib",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/vendor/parrot-master/parrot"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0038629159998890827,
+      "stdout": "evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/set-runpath.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/set-runpath.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "parrot-version",
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/vendor/parrot-master/parrot",
+        "--version"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0156136969999352,
+      "stdout": "evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/parrot-version.stdout",
+      "stdout_sha256": "fbfa1ed683d8c627522533e78ca55a1dba965e69ffc29db0e5e2c59e91f3ab0d",
+      "stderr": "evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/parrot-version.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "callback-0",
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/vendor/parrot-master/parrot",
+        "-o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/callback-0.pbc",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/fixtures/parrot_callback/callback-0.pir"
+      ],
+      "exit_code": 0,
+      "seconds": 0.01302176899935148,
+      "stdout": "evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/callback-0.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/callback-0.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "callback-1",
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/vendor/parrot-master/parrot",
+        "-o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/callback-1.pbc",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/fixtures/parrot_callback/callback-1.pir"
+      ],
+      "exit_code": 0,
+      "seconds": 0.015567258999908518,
+      "stdout": "evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/callback-1.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/callback-1.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "callback-2",
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/vendor/parrot-master/parrot",
+        "-o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/callback-2.pbc",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/fixtures/parrot_callback/callback-2.pir"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0068994249995739665,
+      "stdout": "evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/callback-2.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/callback-2.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "callback-3",
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/vendor/parrot-master/parrot",
+        "-o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/callback-3.pbc",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/fixtures/parrot_callback/callback-3.pir"
+      ],
+      "exit_code": 0,
+      "seconds": 0.006677291000414698,
+      "stdout": "evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/callback-3.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/callback-3.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "repaired": {
+    "sha256": "1048c8bde61dbf6a223f4a7b39296fbc1882c69caf9066c43d477285f0b93324",
+    "dynamic": {
+      "needed": [
+        "libparrot.so.8.2.0",
+        "libc.so.6"
+      ],
+      "rpath": [],
+      "runpath": [
+        "$ORIGIN/blib/lib"
+      ],
+      "soname": null,
+      "interpreter": "/lib64/ld-linux-x86-64.so.2"
+    }
+  },
+  "callback_fixtures": {
+    "0": {
+      "source": "tests/fixtures/parrot_callback/callback-0.pir",
+      "source_sha256": "5d53f29b55e6143a6f38b081df0d50bcfb6055ba6a1dafd16d1eaa69f3fd589e",
+      "archive": "evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/callback-0.pbc",
+      "archive_sha256": "9a28e1ca12e4b6cb0018c1967300ab74fe75202723d772b965d094f0047e210f",
+      "bytes": 1872
+    },
+    "1": {
+      "source": "tests/fixtures/parrot_callback/callback-1.pir",
+      "source_sha256": "a28dee4780c45406b6b16d88a92fcfd345794b0d54826972ebe70b2e3b5672fd",
+      "archive": "evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/callback-1.pbc",
+      "archive_sha256": "4798264eca276a7da2af96e6d7011ecdc84329133b08bd1d7d1c744f47ad5595",
+      "bytes": 1872
+    },
+    "2": {
+      "source": "tests/fixtures/parrot_callback/callback-2.pir",
+      "source_sha256": "8872211a89ea5ebbfca95368408fce5ef1c7ef376d52cc2db90a0c1c51814b62",
+      "archive": "evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/callback-2.pbc",
+      "archive_sha256": "577098bb3f2a84e57a24b58ddd782fae5e713f20c58a8937edb37661aa5d5310",
+      "bytes": 1984
+    },
+    "3": {
+      "source": "tests/fixtures/parrot_callback/callback-3.pir",
+      "source_sha256": "3fc12e1227e93e57798aed8a707df79160ebf1a56593141147769379d95f371b",
+      "archive": "evidence/phase2/native-sdk-tool-repair-20261215T102621224246Z/callback-3.pbc",
+      "archive_sha256": "cd79a50d22e0c89821c9a6acf44d94f48fb707193d06bfa5442344fa6cdfd494",
+      "bytes": 1904
+    }
+  },
+  "protected_after": {
+    "vendor/parrot-master/blib/lib/libparrot.so.8.2.0": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+    "vendor/parrot-master/include/parrot/config.h": "fd79f2d546d7e62e2ba827de03144f5eddc1a732e74947da6ee6d55a29525cd3",
+    "lib/libparrot.so.8.2.0": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+    "build/native/phase2-linux-x86_64/lib/libparrot.so.8.2.0": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+    "bin/CMotive": "9b4aed24638770b23cfaa06c8a10c697f1efb6adb81066699a817b01fc6da04e",
+    "bin/CMotiveBCC": "e0b480f12ed2529f60e30c02071f96edeb4801821471b42310177917239e5894",
+    "libexec/CMotive.exz": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e",
+    "libexec/CMotiveBCC.exz": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47",
+    "apache/mod_cmotive.so": "2833dfca0ed5894cc5f5f7b543b0a29255d87bf14df140a2f4f00d40309df664"
+  },
+  "source_fingerprint_after": "6801fd62007115c0c858f23281ba710f770dbca2a71277ac44b6e7279268fb49",
+  "test_fingerprint_after": "428d561740522f4a644083b09cf5917e22fef575de883180f80f28a47e089fb5",
+  "finished_utc": "2026-12-15T10:26:22.606238+00:00"
+}

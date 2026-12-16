@@ -1,0 +1,1669 @@
+{
+  "status": "PASS",
+  "scope": "Linux native components; full Parrot ASan/UBSan",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.64"
+  },
+  "commands": [
+    {
+      "name": "compiler-version",
+      "command": [
+        "cc",
+        "--version"
+      ],
+      "exit": 0,
+      "seconds": 0.002,
+      "log": "evidence/native-components-compiler-version.log",
+      "log_sha256": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc"
+    },
+    {
+      "name": "lsan-probe-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O0",
+        "-g",
+        "-fsanitize=address,undefined",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitizer_probe.c",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitizer_probe"
+      ],
+      "exit": 0,
+      "seconds": 0.114,
+      "log": "evidence/native-components-lsan-probe-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "lsan-clean",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitizer_probe"
+      ],
+      "exit": 1,
+      "seconds": 0.016,
+      "log": "evidence/native-components-lsan-clean.log",
+      "log_sha256": "d24ab1ed829433312d52c07800ccc77594f7ec522ade87a60fd8475aa8134933"
+    },
+    {
+      "name": "lsan-intentional-leak",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitizer_probe",
+        "leak"
+      ],
+      "exit": 1,
+      "seconds": 0.016,
+      "log": "evidence/native-components-lsan-intentional-leak.log",
+      "log_sha256": "a49b31527f0d7e6f523b68084438174dcfb8ec989ca42298495b9b3e606cf024"
+    },
+    {
+      "name": "parrot-patches",
+      "command": [
+        "perl",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tools/apply_parrot_patches.pl",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master"
+      ],
+      "exit": 0,
+      "seconds": 0.165,
+      "log": "evidence/native-components-parrot-patches.log",
+      "log_sha256": "7f26c42fbded024308196638505988d957b4fd1e1ba534c4629c7072ba4f9ac4"
+    },
+    {
+      "name": "parrot-sanitizer-configure",
+      "command": [
+        "perl",
+        "Configure.pl",
+        "--nomanicheck",
+        "--without-gmp",
+        "--without-libffi",
+        "--without-icu",
+        "--without-gettext",
+        "--without-opengl",
+        "--without-readline",
+        "--without-pcre",
+        "--without-zlib",
+        "--cc=cc",
+        "--link=cc",
+        "--ld=cc",
+        "--ccflags=-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all",
+        "--linkflags=-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all",
+        "--ldflags=-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all",
+        "--prefix=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented-install"
+      ],
+      "exit": 0,
+      "seconds": 7.741,
+      "log": "evidence/native-components-parrot-sanitizer-configure.log",
+      "log_sha256": "9c8d736f4e9e2cb34758eb5820633c759b76b0d0dd994a7fefb1334fa4f2d882"
+    },
+    {
+      "name": "parrot-sanitizer-build",
+      "command": [
+        "make",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 75.202,
+      "log": "evidence/native-components-parrot-sanitizer-build.log",
+      "log_sha256": "fdb33187af0090977f7582f22f05bfccd0d084ab1a71987079430dd9e606b901"
+    },
+    {
+      "name": "parrot-sanitizer-symbols",
+      "command": [
+        "nm",
+        "-D",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/blib/lib/libparrot.so.8.2.0"
+      ],
+      "exit": 0,
+      "seconds": 0.009,
+      "log": "evidence/native-components-parrot-sanitizer-symbols.log",
+      "log_sha256": "4ec21a4782722c37f28f049d3ca9670592bcbb2b7942730affc75de47ffccb6a"
+    },
+    {
+      "name": "ordinary-callback-fixture-0",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/parrot",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/callback fixtures/callback-0.pbc",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/fixtures/parrot_callback/callback-0.pir"
+      ],
+      "exit": 0,
+      "seconds": 0.016,
+      "log": "evidence/native-components-ordinary-callback-fixture-0.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-callback-fixture-1",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/parrot",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/callback fixtures/callback-1.pbc",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/fixtures/parrot_callback/callback-1.pir"
+      ],
+      "exit": 0,
+      "seconds": 0.008,
+      "log": "evidence/native-components-ordinary-callback-fixture-1.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-callback-fixture-2",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/parrot",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/callback fixtures/callback-2.pbc",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/fixtures/parrot_callback/callback-2.pir"
+      ],
+      "exit": 0,
+      "seconds": 0.008,
+      "log": "evidence/native-components-ordinary-callback-fixture-2.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-callback-fixture-3",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/parrot",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/callback fixtures/callback-3.pbc",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/fixtures/parrot_callback/callback-3.pir"
+      ],
+      "exit": 0,
+      "seconds": 0.008,
+      "log": "evidence/native-components-ordinary-callback-fixture-3.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-exz-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O2",
+        "-g",
+        "-DCM_EXZ_LZMA_ABI_SHIM=1",
+        "tests/test_exz.c",
+        "src/exz.c",
+        "-l:liblzma.so.5",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/exz"
+      ],
+      "exit": 0,
+      "seconds": 0.516,
+      "log": "evidence/native-components-ordinary-exz-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-exz",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/exz"
+      ],
+      "exit": 0,
+      "seconds": 0.315,
+      "log": "evidence/native-components-ordinary-exz.log",
+      "log_sha256": "96efcf5fb00a7242d718022db90670b09e10def555fe3b16c999c514edd37ed5"
+    },
+    {
+      "name": "ordinary-platform-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O2",
+        "-g",
+        "tests/test_platform.c",
+        "src/platform.c",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/platform"
+      ],
+      "exit": 0,
+      "seconds": 0.267,
+      "log": "evidence/native-components-ordinary-platform-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-platform",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/platform"
+      ],
+      "exit": 0,
+      "seconds": 0.002,
+      "log": "evidence/native-components-ordinary-platform.log",
+      "log_sha256": "4fb3cfb407344189faee4a62b24c32064e092de66ff5adb44052a2c9778e46db"
+    },
+    {
+      "name": "ordinary-platform-process",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_native_launch.py",
+        "--platform-binary",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/platform"
+      ],
+      "exit": 0,
+      "seconds": 0.065,
+      "log": "evidence/native-components-ordinary-platform-process.log",
+      "log_sha256": "459d548f5659ea7cbedeb5d2e9678fb4174ff67363c660e19a636183f10120d8"
+    },
+    {
+      "name": "ordinary-compiler-fuzz-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O2",
+        "-g",
+        "tests/test_compiler_fuzz.c",
+        "src/compiler.c",
+        "-lm",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/compiler-fuzz"
+      ],
+      "exit": 0,
+      "seconds": 6.221,
+      "log": "evidence/native-components-ordinary-compiler-fuzz-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-compiler-fuzz",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/compiler-fuzz"
+      ],
+      "exit": 0,
+      "seconds": 2.447,
+      "log": "evidence/native-components-ordinary-compiler-fuzz.log",
+      "log_sha256": "369be0a56c92054810e0b2f3093a6e44fb1627d1abec7ce5a8908b43b9d2e5a0"
+    },
+    {
+      "name": "ordinary-preprocessor-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O2",
+        "-g",
+        "tests/test_preprocessor_native.c",
+        "src/preprocess.c",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/preprocessor"
+      ],
+      "exit": 0,
+      "seconds": 0.867,
+      "log": "evidence/native-components-ordinary-preprocessor-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-preprocessor",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/preprocessor"
+      ],
+      "exit": 0,
+      "seconds": 0.114,
+      "log": "evidence/native-components-ordinary-preprocessor.log",
+      "log_sha256": "a747bc63ac4b857f1aa53f620889ad183f07845f179dde4148717413131edca0"
+    },
+    {
+      "name": "ordinary-host-services-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O2",
+        "-g",
+        "tests/test_host_services.c",
+        "src/host_services.c",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/host-services"
+      ],
+      "exit": 0,
+      "seconds": 1.627,
+      "log": "evidence/native-components-ordinary-host-services-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-host-services",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/host-services"
+      ],
+      "exit": 0,
+      "seconds": 0.008,
+      "log": "evidence/native-components-ordinary-host-services.log",
+      "log_sha256": "151e07707562bf5c9f74d27c9ab0b7f96ed42362cd447eca463e6f93f2b1616a"
+    },
+    {
+      "name": "ordinary-extended-bridge-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O2",
+        "-g",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/include",
+        "tests/test_extended_bridge.c",
+        "src/parrot_bridge.c",
+        "src/platform.c",
+        "src/host_bridge.c",
+        "src/host_services.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/extended-bridge"
+      ],
+      "exit": 0,
+      "seconds": 1.68,
+      "log": "evidence/native-components-ordinary-extended-bridge-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-extended-bridge",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/extended-bridge",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/extended-bridge fixtures"
+      ],
+      "exit": 0,
+      "seconds": 0.115,
+      "log": "evidence/native-components-ordinary-extended-bridge.log",
+      "log_sha256": "014c4768c9ae92672babe85cf44a79f7b646c1af005c273cdac0b6fd0c5d18eb"
+    },
+    {
+      "name": "ordinary-embedding-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O2",
+        "-g",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/include",
+        "tests/test_parrot_bridge.c",
+        "src/parrot_bridge.c",
+        "src/platform.c",
+        "src/host_bridge.c",
+        "src/host_services.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/embedding"
+      ],
+      "exit": 0,
+      "seconds": 1.979,
+      "log": "evidence/native-components-ordinary-embedding-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-embedding",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/embedding",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/embedding fixtures"
+      ],
+      "exit": 0,
+      "seconds": 0.065,
+      "log": "evidence/native-components-ordinary-embedding.log",
+      "log_sha256": "a41c070f6374965b95de40a26c862c29d052a6d068f660d9b6f93908fb359424"
+    },
+    {
+      "name": "ordinary-embedding-lifetime-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O2",
+        "-g",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/include",
+        "tests/test_parrot_bridge_stress.c",
+        "src/parrot_bridge.c",
+        "src/platform.c",
+        "src/host_bridge.c",
+        "src/host_services.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/embedding-lifetime"
+      ],
+      "exit": 0,
+      "seconds": 1.478,
+      "log": "evidence/native-components-ordinary-embedding-lifetime-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-embedding-lifetime",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/embedding-lifetime",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/embedding-lifetime fixtures"
+      ],
+      "exit": 0,
+      "seconds": 1.43,
+      "log": "evidence/native-components-ordinary-embedding-lifetime.log",
+      "log_sha256": "fa04f0eba3de2a57e4d2de91bb5278a73c9ede3fdcc2fc9fa3e79b790a239c2d"
+    },
+    {
+      "name": "ordinary-lifetime-paths-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O2",
+        "-g",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/include",
+        "tests/test_parrot_lifetime_paths.c",
+        "src/parrot_bridge.c",
+        "src/platform.c",
+        "src/host_bridge.c",
+        "src/host_services.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/lifetime-paths"
+      ],
+      "exit": 0,
+      "seconds": 2.097,
+      "log": "evidence/native-components-ordinary-lifetime-paths-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-lifetime-paths",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/lifetime-paths",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/lifetime-paths fixtures"
+      ],
+      "exit": 0,
+      "seconds": 0.996,
+      "log": "evidence/native-components-ordinary-lifetime-paths.log",
+      "log_sha256": "77628ebf18ce4dc016eb09542f2dc125031ceffb8058e7596817a5561bf0a830"
+    },
+    {
+      "name": "ordinary-master-lifetime-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O2",
+        "-g",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/include",
+        "tests/test_parrot_lifetime.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/master-lifetime"
+      ],
+      "exit": 0,
+      "seconds": 0.065,
+      "log": "evidence/native-components-ordinary-master-lifetime-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-master-lifetime",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/master-lifetime",
+        "512"
+      ],
+      "exit": 0,
+      "seconds": 0.115,
+      "log": "evidence/native-components-ordinary-master-lifetime.log",
+      "log_sha256": "0384fe3896dfc3b5afaa77abd800123f9607cbeae54f301bfb0f6ec77c9aedf7"
+    },
+    {
+      "name": "ordinary-callback-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O2",
+        "-g",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/include",
+        "tests/test_parrot_callback.c",
+        "src/platform.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/callback"
+      ],
+      "exit": 0,
+      "seconds": 0.475,
+      "log": "evidence/native-components-ordinary-callback-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-callback",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/callback",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/callback fixtures"
+      ],
+      "exit": 0,
+      "seconds": 0.071,
+      "log": "evidence/native-components-ordinary-callback.log",
+      "log_sha256": "0f2080dad7a263e059a77f5b204fcfbfd85f76d9a81d7cc23ec29aaef8542231"
+    },
+    {
+      "name": "ordinary-alarm-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O2",
+        "-g",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/include",
+        "tests/test_parrot_alarm.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/alarm"
+      ],
+      "exit": 0,
+      "seconds": 0.169,
+      "log": "evidence/native-components-ordinary-alarm-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-alarm",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/alarm"
+      ],
+      "exit": 0,
+      "seconds": 0.244,
+      "log": "evidence/native-components-ordinary-alarm.log",
+      "log_sha256": "a380874ba57cd94d7ee41e1ceb9d7a1e122b3bb6a3cff900a11259e51094af19"
+    },
+    {
+      "name": "ordinary-offsets-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O2",
+        "-g",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/include",
+        "tests/test_parrot_offsets.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/offsets"
+      ],
+      "exit": 0,
+      "seconds": 0.17,
+      "log": "evidence/native-components-ordinary-offsets-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-offsets",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/offsets"
+      ],
+      "exit": 0,
+      "seconds": 0.004,
+      "log": "evidence/native-components-ordinary-offsets.log",
+      "log_sha256": "f3c3cfe74b9751b208492a8967d3421b2f1d466b4749ec15a7e6bcd9caf7378b"
+    },
+    {
+      "name": "ordinary-random-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O2",
+        "-g",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/include",
+        "tests/test_parrot_random.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/random"
+      ],
+      "exit": 0,
+      "seconds": 0.166,
+      "log": "evidence/native-components-ordinary-random-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-random",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/ordinary/random"
+      ],
+      "exit": 0,
+      "seconds": 0.004,
+      "log": "evidence/native-components-ordinary-random.log",
+      "log_sha256": "7526d64f29eadbb6520763de6b05f6fe6766256318e1fc0268a0b64c76e19983"
+    },
+    {
+      "name": "ordinary-integer-opcodes",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_parrot_integer_ops.py",
+        "--parrot",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/parrot"
+      ],
+      "exit": 0,
+      "seconds": 0.215,
+      "log": "evidence/native-components-ordinary-integer-opcodes.log",
+      "log_sha256": "66e4bf00669a952d74157a8b986c99e4fa140f6908814cfaac3abcaa7aa08b36"
+    },
+    {
+      "name": "sanitized-callback-fixture-0",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/parrot",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/callback fixtures/callback-0.pbc",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/fixtures/parrot_callback/callback-0.pir"
+      ],
+      "exit": 0,
+      "seconds": 0.074,
+      "log": "evidence/native-components-sanitized-callback-fixture-0.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitized-callback-fixture-1",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/parrot",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/callback fixtures/callback-1.pbc",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/fixtures/parrot_callback/callback-1.pir"
+      ],
+      "exit": 0,
+      "seconds": 0.234,
+      "log": "evidence/native-components-sanitized-callback-fixture-1.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitized-callback-fixture-2",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/parrot",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/callback fixtures/callback-2.pbc",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/fixtures/parrot_callback/callback-2.pir"
+      ],
+      "exit": 0,
+      "seconds": 0.065,
+      "log": "evidence/native-components-sanitized-callback-fixture-2.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitized-callback-fixture-3",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/parrot",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/callback fixtures/callback-3.pbc",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/fixtures/parrot_callback/callback-3.pir"
+      ],
+      "exit": 0,
+      "seconds": 0.066,
+      "log": "evidence/native-components-sanitized-callback-fixture-3.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitized-exz-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-DCM_EXZ_LZMA_ABI_SHIM=1",
+        "tests/test_exz.c",
+        "src/exz.c",
+        "-l:liblzma.so.5",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/exz"
+      ],
+      "exit": 0,
+      "seconds": 0.821,
+      "log": "evidence/native-components-sanitized-exz-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitized-exz",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/exz"
+      ],
+      "exit": 0,
+      "seconds": 2.584,
+      "log": "evidence/native-components-sanitized-exz.log",
+      "log_sha256": "96efcf5fb00a7242d718022db90670b09e10def555fe3b16c999c514edd37ed5"
+    },
+    {
+      "name": "sanitized-platform-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "tests/test_platform.c",
+        "src/platform.c",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/platform"
+      ],
+      "exit": 0,
+      "seconds": 0.366,
+      "log": "evidence/native-components-sanitized-platform-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitized-platform",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/platform"
+      ],
+      "exit": 0,
+      "seconds": 0.008,
+      "log": "evidence/native-components-sanitized-platform.log",
+      "log_sha256": "4fb3cfb407344189faee4a62b24c32064e092de66ff5adb44052a2c9778e46db"
+    },
+    {
+      "name": "sanitized-platform-process",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_native_launch.py",
+        "--platform-binary",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/platform"
+      ],
+      "exit": 0,
+      "seconds": 0.115,
+      "log": "evidence/native-components-sanitized-platform-process.log",
+      "log_sha256": "459d548f5659ea7cbedeb5d2e9678fb4174ff67363c660e19a636183f10120d8"
+    },
+    {
+      "name": "sanitized-compiler-fuzz-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "tests/test_compiler_fuzz.c",
+        "src/compiler.c",
+        "-lm",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/compiler-fuzz"
+      ],
+      "exit": 0,
+      "seconds": 7.326,
+      "log": "evidence/native-components-sanitized-compiler-fuzz-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitized-compiler-fuzz",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/compiler-fuzz"
+      ],
+      "exit": 0,
+      "seconds": 3.293,
+      "log": "evidence/native-components-sanitized-compiler-fuzz.log",
+      "log_sha256": "369be0a56c92054810e0b2f3093a6e44fb1627d1abec7ce5a8908b43b9d2e5a0"
+    },
+    {
+      "name": "sanitized-preprocessor-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "tests/test_preprocessor_native.c",
+        "src/preprocess.c",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/preprocessor"
+      ],
+      "exit": 0,
+      "seconds": 1.418,
+      "log": "evidence/native-components-sanitized-preprocessor-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitized-preprocessor",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/preprocessor"
+      ],
+      "exit": 0,
+      "seconds": 0.516,
+      "log": "evidence/native-components-sanitized-preprocessor.log",
+      "log_sha256": "a747bc63ac4b857f1aa53f620889ad183f07845f179dde4148717413131edca0"
+    },
+    {
+      "name": "sanitized-host-services-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "tests/test_host_services.c",
+        "src/host_services.c",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/host-services"
+      ],
+      "exit": 0,
+      "seconds": 4.157,
+      "log": "evidence/native-components-sanitized-host-services-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitized-host-services",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/host-services"
+      ],
+      "exit": 0,
+      "seconds": 0.066,
+      "log": "evidence/native-components-sanitized-host-services.log",
+      "log_sha256": "151e07707562bf5c9f74d27c9ab0b7f96ed42362cd447eca463e6f93f2b1616a"
+    },
+    {
+      "name": "sanitized-extended-bridge-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/include",
+        "tests/test_extended_bridge.c",
+        "src/parrot_bridge.c",
+        "src/platform.c",
+        "src/host_bridge.c",
+        "src/host_services.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/blib/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/blib/lib",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/extended-bridge"
+      ],
+      "exit": 0,
+      "seconds": 2.626,
+      "log": "evidence/native-components-sanitized-extended-bridge-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitized-extended-bridge",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/extended-bridge",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/extended-bridge fixtures"
+      ],
+      "exit": 0,
+      "seconds": 0.266,
+      "log": "evidence/native-components-sanitized-extended-bridge.log",
+      "log_sha256": "014c4768c9ae92672babe85cf44a79f7b646c1af005c273cdac0b6fd0c5d18eb"
+    },
+    {
+      "name": "sanitized-embedding-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/include",
+        "tests/test_parrot_bridge.c",
+        "src/parrot_bridge.c",
+        "src/platform.c",
+        "src/host_bridge.c",
+        "src/host_services.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/blib/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/blib/lib",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/embedding"
+      ],
+      "exit": 0,
+      "seconds": 3.172,
+      "log": "evidence/native-components-sanitized-embedding-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitized-embedding",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/embedding",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/embedding fixtures"
+      ],
+      "exit": 0,
+      "seconds": 0.165,
+      "log": "evidence/native-components-sanitized-embedding.log",
+      "log_sha256": "a41c070f6374965b95de40a26c862c29d052a6d068f660d9b6f93908fb359424"
+    },
+    {
+      "name": "sanitized-embedding-lifetime-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-DCM_SANITIZER_ALLOCATION_COUNTERS=1",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/include",
+        "tests/test_parrot_bridge_stress.c",
+        "src/parrot_bridge.c",
+        "src/platform.c",
+        "src/host_bridge.c",
+        "src/host_services.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/blib/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/blib/lib",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/embedding-lifetime"
+      ],
+      "exit": 0,
+      "seconds": 2.505,
+      "log": "evidence/native-components-sanitized-embedding-lifetime-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitized-embedding-lifetime",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/embedding-lifetime",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/embedding-lifetime fixtures"
+      ],
+      "exit": 0,
+      "seconds": 3.138,
+      "log": "evidence/native-components-sanitized-embedding-lifetime.log",
+      "log_sha256": "1871e99a51160e76274967245b723e77590ff06b25c845f67155cf5d6b7790d9"
+    },
+    {
+      "name": "sanitized-lifetime-paths-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-DCM_SANITIZER_ALLOCATION_COUNTERS=1",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/include",
+        "tests/test_parrot_lifetime_paths.c",
+        "src/parrot_bridge.c",
+        "src/platform.c",
+        "src/host_bridge.c",
+        "src/host_services.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/blib/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/blib/lib",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/lifetime-paths"
+      ],
+      "exit": 0,
+      "seconds": 2.323,
+      "log": "evidence/native-components-sanitized-lifetime-paths-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitized-lifetime-paths",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/lifetime-paths",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/lifetime-paths fixtures"
+      ],
+      "exit": 0,
+      "seconds": 1.511,
+      "log": "evidence/native-components-sanitized-lifetime-paths.log",
+      "log_sha256": "a041d76c57a469b984f28e9d3c9948e8ccad12d7e9e7c164cc6f8cc846146834"
+    },
+    {
+      "name": "sanitized-master-lifetime-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-DCM_SANITIZER_ALLOCATION_COUNTERS=1",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/include",
+        "tests/test_parrot_lifetime.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/blib/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/blib/lib",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/master-lifetime"
+      ],
+      "exit": 0,
+      "seconds": 0.165,
+      "log": "evidence/native-components-sanitized-master-lifetime-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitized-master-lifetime",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/master-lifetime",
+        "512"
+      ],
+      "exit": 0,
+      "seconds": 0.165,
+      "log": "evidence/native-components-sanitized-master-lifetime.log",
+      "log_sha256": "df1fb3ecd0c0fca0b8a7f4f537a791990f11ddf62a9549f225a0ccead4de2d26"
+    },
+    {
+      "name": "sanitized-callback-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/include",
+        "tests/test_parrot_callback.c",
+        "src/platform.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/blib/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/blib/lib",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/callback"
+      ],
+      "exit": 0,
+      "seconds": 0.315,
+      "log": "evidence/native-components-sanitized-callback-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitized-callback",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/callback",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/callback fixtures"
+      ],
+      "exit": 0,
+      "seconds": 0.064,
+      "log": "evidence/native-components-sanitized-callback.log",
+      "log_sha256": "0f2080dad7a263e059a77f5b204fcfbfd85f76d9a81d7cc23ec29aaef8542231"
+    },
+    {
+      "name": "sanitized-alarm-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/include",
+        "tests/test_parrot_alarm.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/blib/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/blib/lib",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/alarm"
+      ],
+      "exit": 0,
+      "seconds": 0.165,
+      "log": "evidence/native-components-sanitized-alarm-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitized-alarm",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/alarm"
+      ],
+      "exit": 0,
+      "seconds": 0.315,
+      "log": "evidence/native-components-sanitized-alarm.log",
+      "log_sha256": "5747c4d04c96c0b09a06750f90a3e8ba9c8bf847fc5bf253014bc76b66989bae"
+    },
+    {
+      "name": "sanitized-offsets-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/include",
+        "tests/test_parrot_offsets.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/blib/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/blib/lib",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/offsets"
+      ],
+      "exit": 0,
+      "seconds": 0.267,
+      "log": "evidence/native-components-sanitized-offsets-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitized-offsets",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/offsets"
+      ],
+      "exit": 0,
+      "seconds": 0.033,
+      "log": "evidence/native-components-sanitized-offsets.log",
+      "log_sha256": "f3c3cfe74b9751b208492a8967d3421b2f1d466b4749ec15a7e6bcd9caf7378b"
+    },
+    {
+      "name": "sanitized-random-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/include",
+        "tests/test_parrot_random.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/blib/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/blib/lib",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/random"
+      ],
+      "exit": 0,
+      "seconds": 0.215,
+      "log": "evidence/native-components-sanitized-random-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitized-random",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/sanitized/random"
+      ],
+      "exit": 0,
+      "seconds": 0.065,
+      "log": "evidence/native-components-sanitized-random.log",
+      "log_sha256": "7526d64f29eadbb6520763de6b05f6fe6766256318e1fc0268a0b64c76e19983"
+    },
+    {
+      "name": "sanitized-integer-opcodes",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_parrot_integer_ops.py",
+        "--parrot",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master/parrot"
+      ],
+      "exit": 0,
+      "seconds": 0.317,
+      "log": "evidence/native-components-sanitized-integer-opcodes.log",
+      "log_sha256": "66e4bf00669a952d74157a8b986c99e4fa140f6908814cfaac3abcaa7aa08b36"
+    }
+  ],
+  "components": [
+    {
+      "name": "exz",
+      "mode": "ordinary",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "build_log": "evidence/native-components-ordinary-exz-build.log",
+      "run_log": "evidence/native-components-ordinary-exz.log",
+      "run_log_sha256": "96efcf5fb00a7242d718022db90670b09e10def555fe3b16c999c514edd37ed5",
+      "output": "EXZ native tests: 8896 checks passed\n",
+      "binary_sha256": "c96b277fc7cefae800a36dd85b20cdd6554ffa42a6862eab2311abefc5d46afb"
+    },
+    {
+      "name": "platform",
+      "mode": "ordinary",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "build_log": "evidence/native-components-ordinary-platform-build.log",
+      "run_log": "evidence/native-components-ordinary-platform.log",
+      "run_log_sha256": "4fb3cfb407344189faee4a62b24c32064e092de66ff5adb44052a2c9778e46db",
+      "output": "PASS: 43 native platform checks\n",
+      "binary_sha256": "ef4ead8333bc506b82e7fcc4701fbdd2281eb0799ca0aa607f8eb67059441036",
+      "process_launch": {
+        "status": "PASS",
+        "log": "evidence/native-components-ordinary-platform-process.log",
+        "log_sha256": "459d548f5659ea7cbedeb5d2e9678fb4174ff67363c660e19a636183f10120d8",
+        "output": "{\"arguments_per_case\": 7, \"cases\": [\"relocated unicode path\", \"source path and different cwd\", \"forged argv zero\", \"symlink launcher\"], \"status\": \"PASS\"}\n"
+      }
+    },
+    {
+      "name": "compiler-fuzz",
+      "mode": "ordinary",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "build_log": "evidence/native-components-ordinary-compiler-fuzz-build.log",
+      "run_log": "evidence/native-components-ordinary-compiler-fuzz.log",
+      "run_log_sha256": "369be0a56c92054810e0b2f3093a6e44fb1627d1abec7ce5a8908b43b9d2e5a0",
+      "output": "PASS: 1513 compiler mutation/boundary cases, 71 accepted, 1442 rejected, 6318 checks\n",
+      "binary_sha256": "fd667be2b68289ded017a9f915d703d6d6d623ed547f5f98887c4d1eb5a039cc"
+    },
+    {
+      "name": "preprocessor",
+      "mode": "ordinary",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "build_log": "evidence/native-components-ordinary-preprocessor-build.log",
+      "run_log": "evidence/native-components-ordinary-preprocessor.log",
+      "run_log_sha256": "a747bc63ac4b857f1aa53f620889ad183f07845f179dde4148717413131edca0",
+      "output": "preprocessor native boundary stress: 4105 cases passed\n",
+      "binary_sha256": "ef471638fb0b719f4f519e3e7fc51c935f7ea175746ef18338d544ca8314f64b"
+    },
+    {
+      "name": "host-services",
+      "mode": "ordinary",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "build_log": "evidence/native-components-ordinary-host-services-build.log",
+      "run_log": "evidence/native-components-ordinary-host-services.log",
+      "run_log_sha256": "151e07707562bf5c9f74d27c9ab0b7f96ed42362cd447eca463e6f93f2b1616a",
+      "output": "managed host services: 33262 checks passed\n",
+      "binary_sha256": "58a5192f2f5e0e3a100ed3b73c54c35ac4c51d5fd679f33196bbf9c3beb9e407"
+    },
+    {
+      "name": "extended-bridge",
+      "mode": "ordinary",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "build_log": "evidence/native-components-ordinary-extended-bridge-build.log",
+      "run_log": "evidence/native-components-ordinary-extended-bridge.log",
+      "run_log_sha256": "014c4768c9ae92672babe85cf44a79f7b646c1af005c273cdac0b6fd0c5d18eb",
+      "output": "PASS: 142 checks across 14 extended gateway scenarios\n",
+      "binary_sha256": "dc769e08793d0fd4fddf1cca4297632025b9ca430207648c428e35c151a0b227"
+    },
+    {
+      "name": "embedding",
+      "mode": "ordinary",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "build_log": "evidence/native-components-ordinary-embedding-build.log",
+      "run_log": "evidence/native-components-ordinary-embedding.log",
+      "run_log_sha256": "a41c070f6374965b95de40a26c862c29d052a6d068f660d9b6f93908fb359424",
+      "output": "PASS: 86 native embedding checks\n",
+      "binary_sha256": "1c0baec326891be65c48f0268054ef922c01347dfe22f026799949f6cf34d9d2"
+    },
+    {
+      "name": "embedding-lifetime",
+      "mode": "ordinary",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "build_log": "evidence/native-components-ordinary-embedding-lifetime-build.log",
+      "run_log": "evidence/native-components-ordinary-embedding-lifetime.log",
+      "run_log_sha256": "fa04f0eba3de2a57e4d2de91bb5278a73c9ede3fdcc2fc9fa3e79b790a239c2d",
+      "output": "PASS: 86 native embedding checks\nPASS: 172 native embedding checks\nPASS: 258 native embedding checks\nPASS: 344 native embedding checks\nPASS: 430 native embedding checks\nPASS: 516 native embedding checks\nPASS: 602 native embedding checks\nPASS: 688 native embedding checks\nPASS: 774 native embedding checks\nPASS: 860 native embedding checks\nPASS: 946 native embedding checks\nPASS: 1032 native embedding checks\nPASS: 1118 native embedding checks\nPASS: 1204 native embedding checks\nPASS: 1290 native embedding checks\nPASS: 1376 native embedding checks\nPASS: 1462 native embedding checks\nPASS: 1548 native embedding checks\nPASS: 1634 native embedding checks\nPASS: 1720 native embedding checks\nPASS: 1806 native embedding checks\nPASS: 1892 native embedding checks\nPASS: 1978 native embedding checks\nPASS: 2064 native embedding checks\nPASS: 2150 native embedding checks\nPASS: 2236 native embedding checks\nPASS: 2322 native embedding checks\nPASS: 2408 native embedding checks\nPASS: 2494 native embedding checks\nPASS: 2580 native embedding checks\nPASS: 2666 native embedding checks\nPASS: 2752 native embedding checks\nPASS: 2838 native embedding checks\nPASS: 2924 native embedding checks\nPASS: 3010 native embedding checks\nPASS: 3096 native embedding checks\nLIFETIME {\"iterations\":36,\"checks\":3096,\"live_after_4\":0,\"live_after_20\":0,\"live_after_36\":0}\n",
+      "binary_sha256": "e01931459bb9154c15a7ccf024e6b8ce0c09c4995289c00ea84e0d1e73cc35a3"
+    },
+    {
+      "name": "lifetime-paths",
+      "mode": "ordinary",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "build_log": "evidence/native-components-ordinary-lifetime-paths-build.log",
+      "run_log": "evidence/native-components-ordinary-lifetime-paths.log",
+      "run_log_sha256": "77628ebf18ce4dc016eb09542f2dc125031ceffb8058e7596817a5561bf0a830",
+      "output": "PASS: seven compile/run/error paths, 36 complete lifetimes each\nPASS: seven compile/run/error paths, 36 complete lifetimes each\ncompile-valid before=0 after=0 delta=0\nPASS: seven compile/run/error paths, 36 complete lifetimes each\nPASS: seven compile/run/error paths, 36 complete lifetimes each\ncompile-invalid before=0 after=0 delta=0\nPASS: seven compile/run/error paths, 36 complete lifetimes each\nPASS: seven compile/run/error paths, 36 complete lifetimes each\ncompile-existing before=0 after=0 delta=0\nPASS: seven compile/run/error paths, 36 complete lifetimes each\nPASS: seven compile/run/error paths, 36 complete lifetimes each\nrun-exit0 before=0 after=0 delta=0\nPASS: seven compile/run/error paths, 36 complete lifetimes each\nPASS: seven compile/run/error paths, 36 complete lifetimes each\nrun-exit7 before=0 after=0 delta=0\nPASS: seven compile/run/error paths, 36 complete lifetimes each\nPASS: seven compile/run/error paths, 36 complete lifetimes each\nrun-return before=0 after=0 delta=0\nPASS: seven compile/run/error paths, 36 complete lifetimes each\nPASS: seven compile/run/error paths, 36 complete lifetimes each\nrun-error before=0 after=0 delta=0\nPASS: seven compile/run/error paths, 36 complete lifetimes each\n",
+      "binary_sha256": "d7065548275b723d16ae496ad76fa8fa3c0ca76c5dce397db2b058349d4f46bc"
+    },
+    {
+      "name": "master-lifetime",
+      "mode": "ordinary",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "build_log": "evidence/native-components-ordinary-master-lifetime-build.log",
+      "run_log": "evidence/native-components-ordinary-master-lifetime.log",
+      "run_log_sha256": "0384fe3896dfc3b5afaa77abd800123f9607cbeae54f301bfb0f6ec77c9aedf7",
+      "output": "{\"cycles\":36,\"flags\":512,\"live_bytes_after_4\":0,\"live_bytes_after_20\":0,\"live_bytes_after_36\":0}\n",
+      "binary_sha256": "ed4edf2c3894735cfdd193f7bf076316e9d3c2249ba83026b8d9e70325a98223"
+    },
+    {
+      "name": "callback",
+      "mode": "ordinary",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "build_log": "evidence/native-components-ordinary-callback-build.log",
+      "run_log": "evidence/native-components-ordinary-callback.log",
+      "run_log_sha256": "0f2080dad7a263e059a77f5b204fcfbfd85f76d9a81d7cc23ec29aaef8542231",
+      "output": "PASS: 187 public API callback checks across exit0, exit7, exception, return, and recovered API errors\n",
+      "binary_sha256": "f80aa4703dd99e6301b549a53022548b295937d263cd4c3ff9928f7a6099a71b"
+    },
+    {
+      "name": "alarm",
+      "mode": "ordinary",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "build_log": "evidence/native-components-ordinary-alarm-build.log",
+      "run_log": "evidence/native-components-ordinary-alarm.log",
+      "run_log_sha256": "a380874ba57cd94d7ee41e1ceb9d7a1e122b3bb6a3cff900a11259e51094af19",
+      "output": "ALARM: 36 complete interpreter lifetimes and 72 observed alarms\nPASS: 996 alarm checks\n",
+      "binary_sha256": "eda507682183e9f5c02f592e160e127ee3d6af4928d13ea63e8c808acee4d0c9"
+    },
+    {
+      "name": "offsets",
+      "mode": "ordinary",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "build_log": "evidence/native-components-ordinary-offsets-build.log",
+      "run_log": "evidence/native-components-ordinary-offsets.log",
+      "run_log_sha256": "f3c3cfe74b9751b208492a8967d3421b2f1d466b4749ec15a7e6bcd9caf7378b",
+      "output": "PASS: 49 two-word file offset checks\n",
+      "binary_sha256": "e3ac59dd4e9330813456f1aa3b505d86814ca1939f8c4f88c27d38a06f797504"
+    },
+    {
+      "name": "random",
+      "mode": "ordinary",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "build_log": "evidence/native-components-ordinary-random-build.log",
+      "run_log": "evidence/native-components-ordinary-random.log",
+      "run_log_sha256": "7526d64f29eadbb6520763de6b05f6fe6766256318e1fc0268a0b64c76e19983",
+      "output": "PASS: 10000 deterministic rand48 oracle checks\n",
+      "binary_sha256": "84a5d4f23e07cf63cc029ce02b2e92f1510f97d2eeb2711da2689805c346a5da"
+    },
+    {
+      "name": "integer-opcodes",
+      "mode": "ordinary",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "run_log": "evidence/native-components-ordinary-integer-opcodes.log",
+      "run_log_sha256": "66e4bf00669a952d74157a8b986c99e4fa140f6908814cfaac3abcaa7aa08b36",
+      "output": "PASS: 1269 integer word-arithmetic opcode checks\n"
+    },
+    {
+      "name": "exz",
+      "mode": "sanitized",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "build_log": "evidence/native-components-sanitized-exz-build.log",
+      "run_log": "evidence/native-components-sanitized-exz.log",
+      "run_log_sha256": "96efcf5fb00a7242d718022db90670b09e10def555fe3b16c999c514edd37ed5",
+      "output": "EXZ native tests: 8896 checks passed\n",
+      "binary_sha256": "843debf5d694fd49bee8ed5991d24349dcb758943d83ed8e1ca0017385dc370d"
+    },
+    {
+      "name": "platform",
+      "mode": "sanitized",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "build_log": "evidence/native-components-sanitized-platform-build.log",
+      "run_log": "evidence/native-components-sanitized-platform.log",
+      "run_log_sha256": "4fb3cfb407344189faee4a62b24c32064e092de66ff5adb44052a2c9778e46db",
+      "output": "PASS: 43 native platform checks\n",
+      "binary_sha256": "52a4e067044b443deacbc4e978d33990847e67d8b3340bc63e124435ea50171c",
+      "process_launch": {
+        "status": "PASS",
+        "log": "evidence/native-components-sanitized-platform-process.log",
+        "log_sha256": "459d548f5659ea7cbedeb5d2e9678fb4174ff67363c660e19a636183f10120d8",
+        "output": "{\"arguments_per_case\": 7, \"cases\": [\"relocated unicode path\", \"source path and different cwd\", \"forged argv zero\", \"symlink launcher\"], \"status\": \"PASS\"}\n"
+      }
+    },
+    {
+      "name": "compiler-fuzz",
+      "mode": "sanitized",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "build_log": "evidence/native-components-sanitized-compiler-fuzz-build.log",
+      "run_log": "evidence/native-components-sanitized-compiler-fuzz.log",
+      "run_log_sha256": "369be0a56c92054810e0b2f3093a6e44fb1627d1abec7ce5a8908b43b9d2e5a0",
+      "output": "PASS: 1513 compiler mutation/boundary cases, 71 accepted, 1442 rejected, 6318 checks\n",
+      "binary_sha256": "6a7ad3bb6006d861a7d7d36490632f55e21e1cbf395e4d5cd8dfb6a2e7e97f5e"
+    },
+    {
+      "name": "preprocessor",
+      "mode": "sanitized",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "build_log": "evidence/native-components-sanitized-preprocessor-build.log",
+      "run_log": "evidence/native-components-sanitized-preprocessor.log",
+      "run_log_sha256": "a747bc63ac4b857f1aa53f620889ad183f07845f179dde4148717413131edca0",
+      "output": "preprocessor native boundary stress: 4105 cases passed\n",
+      "binary_sha256": "c85c5b81061251e70f580340ee46465ca4c536439b190297443e9f360096467f"
+    },
+    {
+      "name": "host-services",
+      "mode": "sanitized",
+      "status": "PASS",
+      "whole_vm_instrumented": false,
+      "build_log": "evidence/native-components-sanitized-host-services-build.log",
+      "run_log": "evidence/native-components-sanitized-host-services.log",
+      "run_log_sha256": "151e07707562bf5c9f74d27c9ab0b7f96ed42362cd447eca463e6f93f2b1616a",
+      "output": "managed host services: 33262 checks passed\n",
+      "binary_sha256": "a1f5f4e7de084de8719bc8d54883feef837c5cfb9c517007f3657df3405fd385"
+    },
+    {
+      "name": "extended-bridge",
+      "mode": "sanitized",
+      "status": "PASS",
+      "whole_vm_instrumented": true,
+      "build_log": "evidence/native-components-sanitized-extended-bridge-build.log",
+      "run_log": "evidence/native-components-sanitized-extended-bridge.log",
+      "run_log_sha256": "014c4768c9ae92672babe85cf44a79f7b646c1af005c273cdac0b6fd0c5d18eb",
+      "output": "PASS: 142 checks across 14 extended gateway scenarios\n",
+      "binary_sha256": "19fd4de6e3db0f9cdd1ac7601ab734057da73c6bca5767d9e1b6c25345d4da14"
+    },
+    {
+      "name": "embedding",
+      "mode": "sanitized",
+      "status": "PASS",
+      "whole_vm_instrumented": true,
+      "build_log": "evidence/native-components-sanitized-embedding-build.log",
+      "run_log": "evidence/native-components-sanitized-embedding.log",
+      "run_log_sha256": "a41c070f6374965b95de40a26c862c29d052a6d068f660d9b6f93908fb359424",
+      "output": "PASS: 86 native embedding checks\n",
+      "binary_sha256": "645223a9cc5ca268880157ae05516155618db36f420a889aa11cc803a5bd2c2d"
+    },
+    {
+      "name": "embedding-lifetime",
+      "mode": "sanitized",
+      "status": "PASS",
+      "whole_vm_instrumented": true,
+      "build_log": "evidence/native-components-sanitized-embedding-lifetime-build.log",
+      "run_log": "evidence/native-components-sanitized-embedding-lifetime.log",
+      "run_log_sha256": "1871e99a51160e76274967245b723e77590ff06b25c845f67155cf5d6b7790d9",
+      "output": "PASS: 86 native embedding checks\nPASS: 172 native embedding checks\nPASS: 258 native embedding checks\nPASS: 344 native embedding checks\nPASS: 430 native embedding checks\nPASS: 516 native embedding checks\nPASS: 602 native embedding checks\nPASS: 688 native embedding checks\nPASS: 774 native embedding checks\nPASS: 860 native embedding checks\nPASS: 946 native embedding checks\nPASS: 1032 native embedding checks\nPASS: 1118 native embedding checks\nPASS: 1204 native embedding checks\nPASS: 1290 native embedding checks\nPASS: 1376 native embedding checks\nPASS: 1462 native embedding checks\nPASS: 1548 native embedding checks\nPASS: 1634 native embedding checks\nPASS: 1720 native embedding checks\nPASS: 1806 native embedding checks\nPASS: 1892 native embedding checks\nPASS: 1978 native embedding checks\nPASS: 2064 native embedding checks\nPASS: 2150 native embedding checks\nPASS: 2236 native embedding checks\nPASS: 2322 native embedding checks\nPASS: 2408 native embedding checks\nPASS: 2494 native embedding checks\nPASS: 2580 native embedding checks\nPASS: 2666 native embedding checks\nPASS: 2752 native embedding checks\nPASS: 2838 native embedding checks\nPASS: 2924 native embedding checks\nPASS: 3010 native embedding checks\nPASS: 3096 native embedding checks\nLIFETIME {\"iterations\":36,\"checks\":3096,\"live_after_4\":79429,\"live_after_20\":79429,\"live_after_36\":79429}\n",
+      "binary_sha256": "41e1b512d808fdd001232dc439bf81ffb357431a0854645d5a0606449ba729df"
+    },
+    {
+      "name": "lifetime-paths",
+      "mode": "sanitized",
+      "status": "PASS",
+      "whole_vm_instrumented": true,
+      "build_log": "evidence/native-components-sanitized-lifetime-paths-build.log",
+      "run_log": "evidence/native-components-sanitized-lifetime-paths.log",
+      "run_log_sha256": "a041d76c57a469b984f28e9d3c9948e8ccad12d7e9e7c164cc6f8cc846146834",
+      "output": "compile-valid before=75333 after=75333 delta=0\ncompile-invalid before=79429 after=79429 delta=0\ncompile-existing before=79429 after=79429 delta=0\nrun-exit0 before=83526 after=83526 delta=0\nrun-exit7 before=83526 after=83526 delta=0\nrun-return before=83526 after=83526 delta=0\nrun-error before=83526 after=83526 delta=0\nPASS: seven compile/run/error paths, 36 complete lifetimes each\n",
+      "binary_sha256": "73a61fa95ad350a494ff9855975cc170ecc0c69f7b3065f12efbfc05117624c4"
+    },
+    {
+      "name": "master-lifetime",
+      "mode": "sanitized",
+      "status": "PASS",
+      "whole_vm_instrumented": true,
+      "build_log": "evidence/native-components-sanitized-master-lifetime-build.log",
+      "run_log": "evidence/native-components-sanitized-master-lifetime.log",
+      "run_log_sha256": "df1fb3ecd0c0fca0b8a7f4f537a791990f11ddf62a9549f225a0ccead4de2d26",
+      "output": "{\"cycles\":36,\"flags\":512,\"live_bytes_after_4\":75317,\"live_bytes_after_20\":75317,\"live_bytes_after_36\":75317}\n",
+      "binary_sha256": "385878e10cdae81d25eada3d6701c06a4c3673b53ac65bad785dc096feefe9fd"
+    },
+    {
+      "name": "callback",
+      "mode": "sanitized",
+      "status": "PASS",
+      "whole_vm_instrumented": true,
+      "build_log": "evidence/native-components-sanitized-callback-build.log",
+      "run_log": "evidence/native-components-sanitized-callback.log",
+      "run_log_sha256": "0f2080dad7a263e059a77f5b204fcfbfd85f76d9a81d7cc23ec29aaef8542231",
+      "output": "PASS: 187 public API callback checks across exit0, exit7, exception, return, and recovered API errors\n",
+      "binary_sha256": "92c879cb9f7159fa3928115fa0e8e4e9fbe14c889301e5a72a4593df886219b0"
+    },
+    {
+      "name": "alarm",
+      "mode": "sanitized",
+      "status": "PASS",
+      "whole_vm_instrumented": true,
+      "build_log": "evidence/native-components-sanitized-alarm-build.log",
+      "run_log": "evidence/native-components-sanitized-alarm.log",
+      "run_log_sha256": "5747c4d04c96c0b09a06750f90a3e8ba9c8bf847fc5bf253014bc76b66989bae",
+      "output": "ALARM: 36 complete interpreter lifetimes and 72 observed alarms\nPASS: 1002 alarm checks\n",
+      "binary_sha256": "6a374369e3f756495f2c58fb485e702e210551e36faa09603e07ecb5b5f7f7b0"
+    },
+    {
+      "name": "offsets",
+      "mode": "sanitized",
+      "status": "PASS",
+      "whole_vm_instrumented": true,
+      "build_log": "evidence/native-components-sanitized-offsets-build.log",
+      "run_log": "evidence/native-components-sanitized-offsets.log",
+      "run_log_sha256": "f3c3cfe74b9751b208492a8967d3421b2f1d466b4749ec15a7e6bcd9caf7378b",
+      "output": "PASS: 49 two-word file offset checks\n",
+      "binary_sha256": "07622db0e94179491a2d264825f1d94b0d35a035b9d2a7beb00771c67bfac2e4"
+    },
+    {
+      "name": "random",
+      "mode": "sanitized",
+      "status": "PASS",
+      "whole_vm_instrumented": true,
+      "build_log": "evidence/native-components-sanitized-random-build.log",
+      "run_log": "evidence/native-components-sanitized-random.log",
+      "run_log_sha256": "7526d64f29eadbb6520763de6b05f6fe6766256318e1fc0268a0b64c76e19983",
+      "output": "PASS: 10000 deterministic rand48 oracle checks\n",
+      "binary_sha256": "2ec578dc2c5882c22fb35ca5aabfbfc1fbdbeeb39a3195b974735ef4e9f41ea2"
+    },
+    {
+      "name": "integer-opcodes",
+      "mode": "sanitized",
+      "status": "PASS",
+      "whole_vm_instrumented": true,
+      "run_log": "evidence/native-components-sanitized-integer-opcodes.log",
+      "run_log_sha256": "66e4bf00669a952d74157a8b986c99e4fa140f6908814cfaac3abcaa7aa08b36",
+      "output": "PASS: 1269 integer word-arithmetic opcode checks\n"
+    }
+  ],
+  "blocked_checks": [
+    "LeakSanitizer: host thread-suspension restriction"
+  ],
+  "limitations": [
+    "Retained-allocation counters do not replace LeakSanitizer.",
+    "This suite does not establish race freedom or native support on other hosts.",
+    "The separate broad upstream suite includes its own skips, TODOs and host blocks."
+  ],
+  "source_fingerprint": "07ad60edceaea74ca5ca150d53290f7fa3f227c09aaa443780eb1a2d75b4c727",
+  "test_fingerprint": "a0b68b18924239b9ddb16f94ed18e87d06d8e50467521f5dea80e7d5a037d181",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "work_directory": "build/native-components-97i6ensd",
+  "patch_manifest_sha256": "48ac863674c9c2bffaeb9206c4ff84afca53c8eb85d991ef6aa9f012af0c9c51",
+  "ordinary_runtime_sha256": "1a6bdebd46b0b33b9b7b2f0bdd2595cbd92db1312a2c47c85a113eb5c7018f00",
+  "leak_sanitizer": {
+    "status": "BLOCKED",
+    "reason": "Independent clean and intentional-leak probes both fail thread suspension/ptrace permissions.",
+    "claimed_leak_checks": 0
+  },
+  "instrumented_runtime_build": "fresh original ZIP plus pinned patches; every runtime object built with ASan/UBSan",
+  "instrumented_runtime_sha256": "f0c07ea9ea0a996b5cbdd65339bc2c6268ca0917bbd9453d7bfe00474e59df35",
+  "instrumented_runtime_tree": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-97i6ensd/instrumented/parrot-master",
+  "instrumented_sdk_config_sha256": "9396f3b894491a5e1e6aed96eeb9962843493563e71d35d6c027847f3f78c047",
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:detect_stack_use_after_return=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "build_identity_unchanged": true,
+  "test_identity_unchanged": true,
+  "elapsed_seconds": 146.762
+}

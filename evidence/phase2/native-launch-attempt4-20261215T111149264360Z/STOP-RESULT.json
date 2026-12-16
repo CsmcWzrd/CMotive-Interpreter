@@ -1,0 +1,56 @@
+{
+  "completed_command_failures": [],
+  "completed_commands": 67,
+  "completed_suites": 18,
+  "execution_session_closed": 15103,
+  "format": 1,
+  "native_elapsed_seconds": 282.048,
+  "native_error": "Native qualification ended before completing all required work",
+  "native_receipt_sha256": "ca922b15103b294054ad92e02e8c47c2f0017f491c87419fe18f2a855992f996",
+  "native_status": "FAIL",
+  "owned_group_after_exit": [],
+  "owned_group_at_stop": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "tools/qualify_native.py",
+        "--build-dir",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native/phase2-linux-x86_64-attempt4",
+        "--configuration",
+        "Release",
+        "--output",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-Linux-x86_64-installation-attempt4.json"
+      ],
+      "pid": 81,
+      "state": "S"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "tests/test_stdlib_replay.py"
+      ],
+      "pid": 6197,
+      "state": "S"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native-Linux-x86_64-94ut7fp2/project/bin/CMotive",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native-Linux-x86_64-94ut7fp2/project/tests/generated/replay/batch_1368.exz"
+      ],
+      "pid": 6543,
+      "state": "R"
+    }
+  ],
+  "receipt_rebound": false,
+  "signals": [
+    {
+      "group": 81,
+      "signal": "SIGINT"
+    }
+  ],
+  "source_test_sdk_edits_by_supervisor": false,
+  "status": "INTERRUPTED_AND_OWNED_GROUP_REAPED",
+  "supervisor_exit_code": -2,
+  "supervisor_receipt_sha256": "88a427cf9e1a3e0ab51c13bcbd0a13f47bd9fedb961c0fa202851c9a972bde95",
+  "supervisor_status": "INTERRUPTED"
+}

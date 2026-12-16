@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "observed_commands": 67,
+  "observed_native_status": "RUNNING",
+  "observed_suites": 18,
+  "pre_stop_snapshots": {
+    "evidence/phase2/native-Linux-x86_64-installation-attempt4.json": {
+      "sha256": "218843ae42621016f724c6a61ba804969c9370b0cb90033af5b27a946a447a94",
+      "snapshot": "evidence/phase2/native-launch-attempt4-20261215T111149264360Z/pre-stop-native-receipt.json"
+    },
+    "evidence/phase2/native-launch-attempt4-20261215T111149264360Z/qualification-launch.json": {
+      "sha256": "76e88ce677304eaf75e832e5b3d893c4b5ddcaa439e994b720af70576f1b1d8a",
+      "snapshot": "evidence/phase2/native-launch-attempt4-20261215T111149264360Z/pre-stop-launcher-receipt.json"
+    }
+  },
+  "reason": "Coordinator requested stop for diagnostic compatibility correction after aggregate web null-argument assertion failure; native frozen snapshot must not be rebound or relabelled.",
+  "requested_utc": "2026-12-15T11:16:33.188067+00:00",
+  "requester": "/root via /root/apache_diagnostics",
+  "source_failure_log": "evidence/network-test_web_backend.log"
+}

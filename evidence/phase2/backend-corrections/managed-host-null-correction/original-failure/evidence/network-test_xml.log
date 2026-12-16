@@ -1,0 +1,21 @@
+..........XML native asan-ubsan: xml: 246495 checks passed
+.XML native disabled: xml: 1104 checks passed
+.XML native ordinary: xml: 246495 checks passed
+..F.........
+======================================================================
+FAIL: test_null_zero_negative_oversized_counts_and_valid_utf8_bom (__main__.XMLServices.test_null_zero_negative_oversized_counts_and_valid_utf8_bom)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_xml.py", line 477, in test_null_zero_negative_oversized_counts_and_valid_utf8_bom
+    self.run_source("I32 main () { document:Document; document.ParseBytes(Null,1); Return 0; }",
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_xml.py", line 80, in run_source
+    return self.execute(self.compile(body), **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_xml.py", line 76, in execute
+    self.assertIn(diagnostic, errors)
+AssertionError: 'bounded managed array' not found in "CMotive: pointer outside managed allocation\nCall stack:\ncurrent instr.: '__cm_2ab13475215440b5_offset' pc 2096 ((file unknown):692)\ncalled from Sub 'CM_Sys__XML__Document__ParseBytes__2_v_p1_a0_q0_i64_p0_a0_q0' pc 10832 ((file unknown):3163)\ncalled from Sub 'cmotive_entry' pc 37216 ((file unknown):9674)\n\n"
+
+----------------------------------------------------------------------
+Ran 24 tests in 29.080s
+
+FAILED (failures=1)

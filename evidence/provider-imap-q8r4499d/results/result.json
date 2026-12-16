@@ -1,0 +1,1511 @@
+{
+  "cases": [
+    {
+      "definition": {
+        "auth": "PLAIN",
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "plain-continuation-after-upgrade",
+        "policy": "default",
+        "reports": [
+          "IMAP4rev1 AUTH=PLAIN"
+        ],
+        "result": 0,
+        "starttls_status": "OK"
+      },
+      "event_count": 16,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "726566726573682d626f64790d0a",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 0,
+        "event": "result",
+        "header_bytes": 370,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 50,
+        "transfer_ms": 50,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": "PLAIN",
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "plain-with-current-login-disabled",
+        "policy": "default",
+        "reports": [
+          "IMAP4rev1 AUTH=PLAIN LOGINDISABLED"
+        ],
+        "result": 0,
+        "starttls_status": "OK"
+      },
+      "event_count": 16,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "726566726573682d626f64790d0a",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 0,
+        "event": "result",
+        "header_bytes": 384,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 49,
+        "transfer_ms": 49,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": "LOGIN",
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "login-fallback-current-list",
+        "policy": "default",
+        "reports": [
+          "IMAP4rev1"
+        ],
+        "result": 0,
+        "starttls_status": "OK"
+      },
+      "event_count": 15,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "726566726573682d626f64790d0a",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 0,
+        "event": "result",
+        "header_bytes": 355,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 48,
+        "transfer_ms": 48,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": null,
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "login-current-denial",
+        "policy": "default",
+        "reports": [
+          "IMAP4rev1 LOGINDISABLED"
+        ],
+        "result": 67,
+        "starttls_status": "OK"
+      },
+      "event_count": 9,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 67,
+        "event": "result",
+        "header_bytes": 207,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 49,
+        "transfer_ms": 49,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": null,
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS",
+        "ir": false,
+        "name": "login-new-current-denial",
+        "policy": "default",
+        "reports": [
+          "IMAP4rev1 LOGINDISABLED"
+        ],
+        "result": 67,
+        "starttls_status": "OK"
+      },
+      "event_count": 9,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 67,
+        "event": "result",
+        "header_bytes": 193,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 47,
+        "transfer_ms": 47,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": null,
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "explicit-plain-policy-no-mechanism",
+        "policy": "plain",
+        "reports": [
+          "IMAP4rev1"
+        ],
+        "result": 67,
+        "starttls_status": "OK"
+      },
+      "event_count": 9,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 67,
+        "event": "result",
+        "header_bytes": 193,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 47,
+        "transfer_ms": 47,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": "PLAIN",
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED SASL-IR",
+        "ir": true,
+        "name": "sasl-ir-retained",
+        "policy": "default",
+        "reports": [
+          "IMAP4rev1 AUTH=PLAIN SASL-IR"
+        ],
+        "result": 0,
+        "starttls_status": "OK"
+      },
+      "event_count": 16,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "726566726573682d626f64790d0a",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 0,
+        "event": "result",
+        "header_bytes": 382,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 46,
+        "transfer_ms": 46,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": "PLAIN",
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": true,
+        "name": "sasl-ir-newly-advertised",
+        "policy": "default",
+        "reports": [
+          "IMAP4rev1 AUTH=PLAIN SASL-IR"
+        ],
+        "result": 0,
+        "starttls_status": "OK"
+      },
+      "event_count": 16,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "726566726573682d626f64790d0a",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 0,
+        "event": "result",
+        "header_bytes": 374,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 49,
+        "transfer_ms": 49,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": "PLAIN",
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED SASL-IR",
+        "ir": false,
+        "name": "sasl-ir-withdrawn",
+        "policy": "default",
+        "reports": [
+          "IMAP4rev1 AUTH=PLAIN"
+        ],
+        "result": 0,
+        "starttls_status": "OK"
+      },
+      "event_count": 16,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "726566726573682d626f64790d0a",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 0,
+        "event": "result",
+        "header_bytes": 378,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 56,
+        "transfer_ms": 56,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": "PLAIN",
+        "caller_ir": true,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": true,
+        "name": "explicit-sasl-ir-option",
+        "policy": "default",
+        "reports": [
+          "IMAP4rev1 AUTH=PLAIN"
+        ],
+        "result": 0,
+        "starttls_status": "OK"
+      },
+      "event_count": 16,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "726566726573682d626f64790d0a",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 0,
+        "event": "result",
+        "header_bytes": 366,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 50,
+        "transfer_ms": 50,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": "PLAIN",
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "two-identical-report-writes",
+        "policy": "default",
+        "reports": [
+          "IMAP4rev1 AUTH=PLAIN",
+          "IMAP4rev1 AUTH=PLAIN"
+        ],
+        "result": 0,
+        "starttls_status": "OK"
+      },
+      "event_count": 16,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "726566726573682d626f64790d0a",
+        "cleanup_ms": 1,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 0,
+        "event": "result",
+        "header_bytes": 405,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 48,
+        "transfer_ms": 47,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": "PLAIN",
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": true,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "two-identical-coalesced-reports",
+        "policy": "default",
+        "reports": [
+          "IMAP4rev1 AUTH=PLAIN",
+          "IMAP4rev1 AUTH=PLAIN"
+        ],
+        "result": 0,
+        "starttls_status": "OK"
+      },
+      "event_count": 16,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "726566726573682d626f64790d0a",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 0,
+        "event": "result",
+        "header_bytes": 405,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 49,
+        "transfer_ms": 49,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": "LOGIN",
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "latest-report-withdraws-login-denial",
+        "policy": "default",
+        "reports": [
+          "IMAP4rev1 LOGINDISABLED AUTH=PLAIN SASL-IR",
+          "IMAP4rev1"
+        ],
+        "result": 0,
+        "starttls_status": "OK"
+      },
+      "event_count": 15,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "726566726573682d626f64790d0a",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 0,
+        "event": "result",
+        "header_bytes": 412,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 51,
+        "transfer_ms": 51,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": null,
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "latest-report-adds-login-denial",
+        "policy": "default",
+        "reports": [
+          "IMAP4rev1",
+          "IMAP4rev1 LOGINDISABLED"
+        ],
+        "result": 67,
+        "starttls_status": "OK"
+      },
+      "event_count": 9,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 67,
+        "event": "result",
+        "header_bytes": 231,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 48,
+        "transfer_ms": 48,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": "PLAIN",
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "latest-report-withdraws-ir",
+        "policy": "default",
+        "reports": [
+          "IMAP4rev1 AUTH=PLAIN SASL-IR",
+          "IMAP4rev1 AUTH=PLAIN"
+        ],
+        "result": 0,
+        "starttls_status": "OK"
+      },
+      "event_count": 16,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "726566726573682d626f64790d0a",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 0,
+        "event": "result",
+        "header_bytes": 413,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 47,
+        "transfer_ms": 47,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": "PLAIN",
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": true,
+        "name": "latest-report-adds-ir",
+        "policy": "default",
+        "reports": [
+          "IMAP4rev1 AUTH=PLAIN",
+          "IMAP4rev1 AUTH=PLAIN SASL-IR"
+        ],
+        "result": 0,
+        "starttls_status": "OK"
+      },
+      "event_count": 16,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "726566726573682d626f64790d0a",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 0,
+        "event": "result",
+        "header_bytes": 409,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 48,
+        "transfer_ms": 48,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": null,
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "latest-report-withdraws-plain-mechanism",
+        "policy": "plain",
+        "reports": [
+          "IMAP4rev1 AUTH=PLAIN",
+          "IMAP4rev1"
+        ],
+        "result": 67,
+        "starttls_status": "OK"
+      },
+      "event_count": 9,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 67,
+        "event": "result",
+        "header_bytes": 228,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 46,
+        "transfer_ms": 46,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": "PLAIN",
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "latest-report-adds-plain-mechanism",
+        "policy": "plain",
+        "reports": [
+          "IMAP4rev1 LOGINDISABLED",
+          "IMAP4rev1 LOGINDISABLED AUTH=PLAIN"
+        ],
+        "result": 0,
+        "starttls_status": "OK"
+      },
+      "event_count": 16,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "726566726573682d626f64790d0a",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 0,
+        "event": "result",
+        "header_bytes": 422,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 46,
+        "transfer_ms": 46,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": "PLAIN",
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "oK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "case-insensitive-and-extension-atoms",
+        "policy": "default",
+        "reports": [
+          "iMaP4rEv1 aUtH=pLaIn X-CMOTIVE-EXTENSION"
+        ],
+        "result": 0,
+        "starttls_status": "OK"
+      },
+      "event_count": 16,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "726566726573682d626f64790d0a",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 0,
+        "event": "result",
+        "header_bytes": 390,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 53,
+        "transfer_ms": 53,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": "PLAIN",
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "LOGINDISABLED SASL-IR AUTH=LOGIN {123}",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "human-completion-text-is-opaque",
+        "policy": "default",
+        "reports": [
+          "IMAP4rev1 AUTH=PLAIN"
+        ],
+        "result": 0,
+        "starttls_status": "OK"
+      },
+      "event_count": 16,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "726566726573682d626f64790d0a",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 0,
+        "event": "result",
+        "header_bytes": 387,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 52,
+        "transfer_ms": 52,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": null,
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "NO",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "refresh-no-without-report",
+        "policy": "default",
+        "reports": [],
+        "result": 8,
+        "starttls_status": "OK"
+      },
+      "event_count": 9,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 8,
+        "event": "result",
+        "header_bytes": 169,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 47,
+        "transfer_ms": 47,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": null,
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "BAD",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "refresh-bad-without-report",
+        "policy": "default",
+        "reports": [],
+        "result": 8,
+        "starttls_status": "OK"
+      },
+      "event_count": 9,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 8,
+        "event": "result",
+        "header_bytes": 170,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 46,
+        "transfer_ms": 46,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": null,
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "NO",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "refresh-no-after-report",
+        "policy": "default",
+        "reports": [
+          "IMAP4rev1 AUTH=PLAIN"
+        ],
+        "result": 8,
+        "starttls_status": "OK"
+      },
+      "event_count": 9,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 8,
+        "event": "result",
+        "header_bytes": 204,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 48,
+        "transfer_ms": 48,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": null,
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "BAD",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "refresh-bad-after-report",
+        "policy": "default",
+        "reports": [
+          "IMAP4rev1 AUTH=PLAIN"
+        ],
+        "result": 8,
+        "starttls_status": "OK"
+      },
+      "event_count": 9,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 8,
+        "event": "result",
+        "header_bytes": 205,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 52,
+        "transfer_ms": 52,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": null,
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "NO",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS",
+        "ir": false,
+        "name": "refresh-no-without-old-denial",
+        "policy": "default",
+        "reports": [],
+        "result": 8,
+        "starttls_status": "OK"
+      },
+      "event_count": 9,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 8,
+        "event": "result",
+        "header_bytes": 155,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 48,
+        "transfer_ms": 48,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": null,
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "initial-capability",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1",
+        "ir": false,
+        "name": "required-starttls-not-offered",
+        "policy": "default",
+        "reports": [],
+        "result": 64,
+        "starttls_status": "OK"
+      },
+      "event_count": 4,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 64,
+        "event": "result",
+        "header_bytes": 93,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 2,
+        "transfer_ms": 2,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": null,
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "starttls-declined",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "required-starttls-declined",
+        "policy": "default",
+        "reports": [],
+        "result": 64,
+        "starttls_status": "NO"
+      },
+      "event_count": 6,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 64,
+        "event": "result",
+        "header_bytes": 138,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 2,
+        "transfer_ms": 2,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": "PLAIN",
+        "caller_ir": false,
+        "certificate": "server",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "refresh",
+        "implicit_tls": true,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "verified-implicit-tls-baseline",
+        "policy": "default",
+        "reports": [
+          "IMAP4rev1 AUTH=PLAIN"
+        ],
+        "result": 0,
+        "starttls_status": "OK"
+      },
+      "event_count": 13,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "726566726573682d626f64790d0a",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 0,
+        "event": "result",
+        "header_bytes": 271,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 0,
+        "total_ms": 100,
+        "transfer_ms": 100,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "definition": {
+        "auth": null,
+        "caller_ir": false,
+        "certificate": "wrong",
+        "coalesce": false,
+        "completion": "OK",
+        "completion_text": "capabilities complete",
+        "expected_phase": "certificate",
+        "implicit_tls": false,
+        "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+        "ir": false,
+        "name": "hostname-verification-rejection",
+        "policy": "default",
+        "reports": [],
+        "result": 60,
+        "starttls_status": "OK"
+      },
+      "event_count": 7,
+      "loaded_provider": {
+        "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4",
+        "sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+      },
+      "result": {
+        "body_hex": "",
+        "cleanup_ms": 0,
+        "connection_id": 0,
+        "connection_query": 0,
+        "curl_code": 60,
+        "event": "result",
+        "header_bytes": 138,
+        "overflow": 0,
+        "setup_code": 0,
+        "ssl_verify_result": 1,
+        "total_ms": 5,
+        "transfer_ms": 5,
+        "verify_query": 0
+      },
+      "status": "PASS"
+    }
+  ],
+  "compilation": {
+    "command": [
+      "/usr/bin/cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/include",
+      "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/provider_imap/tests/imap_capability_probe.c",
+      "-L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+      "-Wl,-rpath,/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+      "-lcurl",
+      "-ldl",
+      "-o",
+      "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/provider-imap-q8r4499d/results/imap-capability-probe"
+    ],
+    "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2",
+    "deferred_launch_signals": [],
+    "exit": 0,
+    "finished_utc": "2026-12-15T11:14:17.881251+00:00",
+    "pid": 5550,
+    "seconds": 0.16571416999977373,
+    "started_utc": "2026-12-15T11:14:17.715549+00:00",
+    "status": "EXITED",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timeout_seconds": 60
+  },
+  "expected_cases": 29,
+  "finished_utc": "2026-12-15T11:14:20.220303+00:00",
+  "format": 1,
+  "input_identity_unchanged": true,
+  "input_sha256": {
+    "/usr/bin/x86_64-linux-gnu-gcc-14": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/curl-patches.json": "9d5c6f4905de5f0b4f869e584ee07d463c286ba8a4124aa3fbba7996caadae18",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/curl_patch.py": "a65110f0dfb2ede48df13a13b79be4831003429e42d1892eb9bbafdf6ecd195f",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so.4": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/share/cmotive/curl-modification.json": "75e16eef6ea81c9f56571b58881f5e8807a08c6b54343bdd9cd31f49ddf3fb5f",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/lock.json": "6dd58dbb8686e8ff2020976aabfc12ecac7f07b7e03d1ab0725a2554cc8b49a8",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/network_fixtures.py": "112530981600667045de25cc7f8d196941643d20b1ad1c3e9fa0e2bd0c016414",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/provider_imap/tests/imap_capability_probe.c": "f43cb9ae5870ca31f1f72ca42e9f415a458bfbb42c03f2fd97f16ccd6ec2a7ec",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/provider_imap/tests/run_capability_cases.py": "fcfd941a83b7cacff46daf8e8ffe385a1ce9a8992f9d6153139e638c13810ee3"
+  },
+  "limitations": [
+    "No internal parser-span/unit-state coverage is implied.",
+    "Socket send boundaries do not establish receive-buffer boundaries.",
+    "No full IMAP4rev2 or CMotive API qualification is implied.",
+    "Ordinary providers, no provider sanitizer/leak qualification.",
+    "Parent supervision bounds this fixture; universal cleanup timing is unproved."
+  ],
+  "probe_sha256": "c15c70f956548dc7acf9f6d903fd407594d4c2dd1d8c3abfc4ece62d0c5d0c42",
+  "production_ready": false,
+  "retry_performed": false,
+  "scope": "Local public-libcurl conformance only",
+  "sdk_state": {
+    "curl_artifacts_sha256": {
+      "bin/curl": "4a9ec11dfc84748a87bc9c5301b01fd6818e87b8a1a6b35ba25e2ab2ad957096",
+      "lib/libcurl.so": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467",
+      "lib/libcurl.so.4": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467",
+      "lib/libcurl.so.4.8.0": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467"
+    },
+    "format": 1,
+    "inputs": {
+      "files_sha256": {
+        "build.py": "4ae4b7407b3c71a8340b9f233358a17cfa251168ca9ab6ccb4158fe47d3eec5b",
+        "build_native.py": "41842108bb902213bc333d9af9564414a2d3dcc4a14efe20ca46998ad2d36d54",
+        "curl-8.24.0-imap-capability-v2.patch": "512f30dc18ae8a67ad57f2fd65ece0446f91a06b1040a2845de0858f931da41d",
+        "curl-patches.json": "9d5c6f4905de5f0b4f869e584ee07d463c286ba8a4124aa3fbba7996caadae18",
+        "curl_patch.py": "a65110f0dfb2ede48df13a13b79be4831003429e42d1892eb9bbafdf6ecd195f",
+        "licenses/curl-IMAP-MODIFICATION.txt": "2d4c380780f5da1c574d4261637bc6cda9abff44e0bcea8ba684729f95809836",
+        "lock.json": "6dd58dbb8686e8ff2020976aabfc12ecac7f07b7e03d1ab0725a2554cc8b49a8",
+        "relocate.py": "9300f0facdb25b48b15590c886f18777f9734bffd723aae19f242d203d1bd8c4"
+      },
+      "format": 1,
+      "modification_id": "cmotive-imap-capability-v2",
+      "original_archive": {
+        "filename": "curl-8.24.0.tar.xz",
+        "sha256": "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174"
+      },
+      "provider": "curl",
+      "version": "8.24.0"
+    },
+    "loader_audit_sha256": "3e5eb15a6e2c9114a2f7f7736a7dbe1d43e63234695679664783a898c75d6a1e",
+    "modified_provider_build": {
+      "application": {
+        "format": 1,
+        "fresh_extraction": true,
+        "inputs": {
+          "files_sha256": {
+            "build.py": "4ae4b7407b3c71a8340b9f233358a17cfa251168ca9ab6ccb4158fe47d3eec5b",
+            "build_native.py": "41842108bb902213bc333d9af9564414a2d3dcc4a14efe20ca46998ad2d36d54",
+            "curl-8.24.0-imap-capability-v2.patch": "512f30dc18ae8a67ad57f2fd65ece0446f91a06b1040a2845de0858f931da41d",
+            "curl-patches.json": "9d5c6f4905de5f0b4f869e584ee07d463c286ba8a4124aa3fbba7996caadae18",
+            "curl_patch.py": "a65110f0dfb2ede48df13a13b79be4831003429e42d1892eb9bbafdf6ecd195f",
+            "licenses/curl-IMAP-MODIFICATION.txt": "2d4c380780f5da1c574d4261637bc6cda9abff44e0bcea8ba684729f95809836",
+            "lock.json": "6dd58dbb8686e8ff2020976aabfc12ecac7f07b7e03d1ab0725a2554cc8b49a8",
+            "relocate.py": "9300f0facdb25b48b15590c886f18777f9734bffd723aae19f242d203d1bd8c4"
+          },
+          "format": 1,
+          "modification_id": "cmotive-imap-capability-v2",
+          "original_archive": {
+            "filename": "curl-8.24.0.tar.xz",
+            "sha256": "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174"
+          },
+          "provider": "curl",
+          "version": "8.24.0"
+        },
+        "source": "build/curl-modified-la7o05gm/curl-8.24.0",
+        "source_archive_sha256": "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174",
+        "status": "APPLIED_NOT_BUILT",
+        "steps": [
+          {
+            "command_receipt": "provenance/curl-patch-curl-modified-la7o05gm.json",
+            "command_receipt_sha256": "9224e3d02b12b3fad3969171b1de8c322cd54ca4aa89fdf75353af411a683763",
+            "command_record": {
+              "command": [
+                "patch",
+                "--batch",
+                "--forward",
+                "--fuzz=0",
+                "--no-backup-if-mismatch",
+                "-p1",
+                "-i",
+                "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/curl-8.24.0-imap-capability-v2.patch"
+              ],
+              "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/curl-modified-la7o05gm/curl-8.24.0",
+              "elapsed_seconds": 0.0,
+              "environment_overrides": {
+                "LANG": "C",
+                "LC_ALL": "C",
+                "LD_LIBRARY_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+                "PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+                "PKG_CONFIG_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig"
+              },
+              "exit_status": 0,
+              "label": "curl-patch-curl-modified-la7o05gm",
+              "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/curl-patch-curl-modified-la7o05gm.log"
+            },
+            "log": "logs/curl-patch-curl-modified-la7o05gm.log",
+            "log_sha256": "5a1c6353575bc5fd1e9899a61bd489c9b87d30c4b5a80448cd5b669e13542962",
+            "patch": "curl-8.24.0-imap-capability-v2.patch",
+            "patch_sha256": "512f30dc18ae8a67ad57f2fd65ece0446f91a06b1040a2845de0858f931da41d",
+            "postimage_sha256": "d39aef5c4c09043aa5ba281ad31e4c66e6fcc51be732b5b7f92759f48543abd0",
+            "preimage_sha256": "724f1ffe4f4b047fddcd39acd2e0016cd117bca82190236171f3601506337b68",
+            "target": "lib/imap.c"
+          }
+        ]
+      },
+      "application_receipt": "curl-patch-curl-modified-la7o05gm-application.json",
+      "application_receipt_sha256": "d4ebe0c2036715bb211e722f8d638676503a6641ca065ac41a2314604ae28949",
+      "format": 1,
+      "inputs": {
+        "files_sha256": {
+          "build.py": "4ae4b7407b3c71a8340b9f233358a17cfa251168ca9ab6ccb4158fe47d3eec5b",
+          "build_native.py": "41842108bb902213bc333d9af9564414a2d3dcc4a14efe20ca46998ad2d36d54",
+          "curl-8.24.0-imap-capability-v2.patch": "512f30dc18ae8a67ad57f2fd65ece0446f91a06b1040a2845de0858f931da41d",
+          "curl-patches.json": "9d5c6f4905de5f0b4f869e584ee07d463c286ba8a4124aa3fbba7996caadae18",
+          "curl_patch.py": "a65110f0dfb2ede48df13a13b79be4831003429e42d1892eb9bbafdf6ecd195f",
+          "licenses/curl-IMAP-MODIFICATION.txt": "2d4c380780f5da1c574d4261637bc6cda9abff44e0bcea8ba684729f95809836",
+          "lock.json": "6dd58dbb8686e8ff2020976aabfc12ecac7f07b7e03d1ab0725a2554cc8b49a8",
+          "relocate.py": "9300f0facdb25b48b15590c886f18777f9734bffd723aae19f242d203d1bd8c4"
+        },
+        "format": 1,
+        "modification_id": "cmotive-imap-capability-v2",
+        "original_archive": {
+          "filename": "curl-8.24.0.tar.xz",
+          "sha256": "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174"
+        },
+        "provider": "curl",
+        "version": "8.24.0"
+      },
+      "scope": "Only curl application/configure/build/install/version; not protocol or product qualification",
+      "status": "CURL_SOURCE_BUILD_COMPLETED",
+      "steps": {
+        "curl-configure": {
+          "raw_log_sha256": "1eda1b7e6c28e00f9e986a614185c081659b9146884f9d00fe199bfa62208afa",
+          "receipt": {
+            "command": [
+              "./configure",
+              "--prefix=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install",
+              "--libdir=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+              "--enable-shared",
+              "--disable-static",
+              "--disable-manual",
+              "--with-openssl=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install",
+              "--with-nghttp2=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install",
+              "--with-nghttp3=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install",
+              "--with-ngtcp2=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install",
+              "--with-libssh=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install",
+              "--without-libssh2",
+              "--with-zlib=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install",
+              "--without-brotli",
+              "--without-zstd",
+              "--without-libpsl",
+              "--without-libidn2",
+              "--disable-ldap",
+              "--disable-ldaps",
+              "--without-librtmp",
+              "--without-gssapi",
+              "--enable-threaded-resolver",
+              "--with-ca-bundle=/etc/ssl/certs/ca-certificates.crt",
+              "--with-ca-path=/etc/ssl/certs"
+            ],
+            "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/curl-modified-la7o05gm/curl-8.24.0",
+            "elapsed_seconds": 19.25,
+            "environment_overrides": {
+              "LANG": "C",
+              "LC_ALL": "C",
+              "LD_LIBRARY_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+              "PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+              "PKG_CONFIG_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig"
+            },
+            "exit_status": 0,
+            "label": "curl-configure",
+            "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/curl-configure.log"
+          },
+          "receipt_sha256": "e1e811f037ba530396cc1500fcee0389158666bc84ae58512f30ce463a953803"
+        },
+        "curl-install": {
+          "raw_log_sha256": "1520057cc8e017288f0c10e43a5614928d3415d79a297833a908203b8278795e",
+          "receipt": {
+            "command": [
+              "make",
+              "install"
+            ],
+            "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/curl-modified-la7o05gm/curl-8.24.0",
+            "elapsed_seconds": 1.22,
+            "environment_overrides": {
+              "LANG": "C",
+              "LC_ALL": "C",
+              "LD_LIBRARY_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+              "PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+              "PKG_CONFIG_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig"
+            },
+            "exit_status": 0,
+            "label": "curl-install",
+            "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/curl-install.log"
+          },
+          "receipt_sha256": "50459a0d799a83c49bb91e2cbba0a827212330cfa66d7517c7ec16de61043fa0"
+        },
+        "curl-make": {
+          "raw_log_sha256": "e2cc62dbc2ea2bec5f1f9c78e2f0913f137fa8ead859f2e7e2962300c3b28ff7",
+          "receipt": {
+            "command": [
+              "make",
+              "-j4"
+            ],
+            "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/curl-modified-la7o05gm/curl-8.24.0",
+            "elapsed_seconds": 35.6,
+            "environment_overrides": {
+              "LANG": "C",
+              "LC_ALL": "C",
+              "LD_LIBRARY_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+              "PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+              "PKG_CONFIG_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig"
+            },
+            "exit_status": 0,
+            "label": "curl-make",
+            "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/curl-make.log"
+          },
+          "receipt_sha256": "6c5e2b507cff793dc13fa471b74306c7f86802b5dd21a14d9db5b548cedbc712"
+        },
+        "curl-version": {
+          "raw_log_sha256": "03aae77dec96c01ccee1dc808530247b95a4e7d793cf20fe0d0e915ad7537e02",
+          "receipt": {
+            "command": [
+              "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin/curl",
+              "--version"
+            ],
+            "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/curl-modified-la7o05gm/curl-8.24.0",
+            "elapsed_seconds": 0.01,
+            "environment_overrides": {
+              "LANG": "C",
+              "LC_ALL": "C",
+              "LD_LIBRARY_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+              "PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+              "PKG_CONFIG_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig"
+            },
+            "exit_status": 0,
+            "label": "curl-version",
+            "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/curl-version.log"
+          },
+          "receipt_sha256": "34c9abd53b95e75c3e625a4e41f4d5a1008cd4d410d7a85f23ea5e8b3f47fded"
+        }
+      }
+    },
+    "published_unix_ns": 1797329885585610468,
+    "scope": "Modified curl source-build/output identity and relocation; complete CMotive qualification remains separate",
+    "status": "READY"
+  },
+  "started_utc": "2026-12-15T11:14:17.713468+00:00",
+  "status": "PASS"
+}

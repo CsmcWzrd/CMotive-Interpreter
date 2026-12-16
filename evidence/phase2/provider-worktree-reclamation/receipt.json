@@ -1,0 +1,502 @@
+{
+  "allowlist_report_sha256": "fd6ec594858343fe0ad6105e8bba7a7c93906716c9da91a32710e76a723cfded",
+  "checkpoint_verification": {
+    "bytes": 358585418,
+    "diagnostic_files_verified": 48,
+    "library_file_id": "libfile_23b95350ba288191a63975d2f3e920bc",
+    "library_receipt_sha256": "addf635580822712660688cc9519c8490cc19dd9fb31970596e78bce1e8fca84",
+    "library_version": 1,
+    "path": "/workspace/scratch/91d2091f9332/deliverables/CMotive-Interpreter-0.9.0-dev-development-checkpoint.zip",
+    "preservation_packet_members_verified": 55,
+    "protected_members_verified": 7983,
+    "protected_payload_inventory_sha256": "b3f7e3872691a4f6702906dc14ffd28f2e173e5f51ae4db70600e0c6a7c9c96b",
+    "sha256": "5365b1323564f971439a1a610cf147f3ab76ee6375bab6795a9dad2894c61d92"
+  },
+  "directories": [
+    {
+      "before": {
+        "allocated_bytes": 689590272,
+        "device": 65040,
+        "inode": 557236,
+        "regular_file_bytes": 671204545,
+        "regular_files": 6319,
+        "symlinks": 25
+      },
+      "finished_utc": "2026-12-15T11:10:48.303008+00:00",
+      "path": "3rd_party/build/backend-icu-_c1v3knd",
+      "started_utc": "2026-12-15T11:10:48.196296+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 689598464,
+        "device": 65040,
+        "inode": 406849,
+        "regular_file_bytes": 671204545,
+        "regular_files": 6319,
+        "symlinks": 25
+      },
+      "finished_utc": "2026-12-15T11:10:48.430952+00:00",
+      "path": "3rd_party/build/backend-icu-jy8yt31e",
+      "started_utc": "2026-12-15T11:10:48.306407+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 689598464,
+        "device": 65040,
+        "inode": 436749,
+        "regular_file_bytes": 671204545,
+        "regular_files": 6319,
+        "symlinks": 25
+      },
+      "finished_utc": "2026-12-15T11:10:48.549315+00:00",
+      "path": "3rd_party/build/backend-icu-kreysjca",
+      "started_utc": "2026-12-15T11:10:48.435745+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 10551296,
+        "device": 65040,
+        "inode": 427668,
+        "regular_file_bytes": 9672035,
+        "regular_files": 287,
+        "symlinks": 4
+      },
+      "finished_utc": "2026-12-15T11:10:48.561349+00:00",
+      "path": "3rd_party/build/backend-libxml2-7sya8cvt",
+      "started_utc": "2026-12-15T11:10:48.553665+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 10551296,
+        "device": 65040,
+        "inode": 395983,
+        "regular_file_bytes": 9672037,
+        "regular_files": 287,
+        "symlinks": 4
+      },
+      "finished_utc": "2026-12-15T11:10:48.577907+00:00",
+      "path": "3rd_party/build/backend-libxml2-d5r7u1bg",
+      "started_utc": "2026-12-15T11:10:48.564961+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 10551296,
+        "device": 65040,
+        "inode": 553323,
+        "regular_file_bytes": 9672035,
+        "regular_files": 287,
+        "symlinks": 4
+      },
+      "finished_utc": "2026-12-15T11:10:48.589409+00:00",
+      "path": "3rd_party/build/backend-libxml2-usd1zsmz",
+      "started_utc": "2026-12-15T11:10:48.580699+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 10936320,
+        "device": 65040,
+        "inode": 554156,
+        "regular_file_bytes": 9696109,
+        "regular_files": 405,
+        "symlinks": 8
+      },
+      "finished_utc": "2026-12-15T11:10:48.602523+00:00",
+      "path": "3rd_party/build/backend-pcre2-8o2wcugm",
+      "started_utc": "2026-12-15T11:10:48.591516+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 10936320,
+        "device": 65040,
+        "inode": 433119,
+        "regular_file_bytes": 9696109,
+        "regular_files": 405,
+        "symlinks": 8
+      },
+      "finished_utc": "2026-12-15T11:10:48.614327+00:00",
+      "path": "3rd_party/build/backend-pcre2-eq2tq0m2",
+      "started_utc": "2026-12-15T11:10:48.604316+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 10936320,
+        "device": 65040,
+        "inode": 396895,
+        "regular_file_bytes": 9696109,
+        "regular_files": 405,
+        "symlinks": 8
+      },
+      "finished_utc": "2026-12-15T11:10:48.626926+00:00",
+      "path": "3rd_party/build/backend-pcre2-obm33v0r",
+      "started_utc": "2026-12-15T11:10:48.616226+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 39231488,
+        "device": 65040,
+        "inode": 427994,
+        "regular_file_bytes": 24642923,
+        "regular_files": 5119,
+        "symlinks": 0
+      },
+      "finished_utc": "2026-12-15T11:10:48.703579+00:00",
+      "path": "3rd_party/build/curl-modified-fz_w3wzu",
+      "started_utc": "2026-12-15T11:10:48.629619+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 62750720,
+        "device": 65040,
+        "inode": 397354,
+        "regular_file_bytes": 44413560,
+        "regular_files": 6759,
+        "symlinks": 5
+      },
+      "finished_utc": "2026-12-15T11:10:48.804734+00:00",
+      "path": "3rd_party/build/curl-modified-ic4ysx92",
+      "started_utc": "2026-12-15T11:10:48.706924+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 62754816,
+        "device": 65040,
+        "inode": 541971,
+        "regular_file_bytes": 44413560,
+        "regular_files": 6759,
+        "symlinks": 5
+      },
+      "finished_utc": "2026-12-15T11:10:48.911164+00:00",
+      "path": "3rd_party/build/curl-modified-la7o05gm",
+      "started_utc": "2026-12-15T11:10:48.807633+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 55730176,
+        "device": 65040,
+        "inode": 289972,
+        "regular_file_bytes": 38860659,
+        "regular_files": 6042,
+        "symlinks": 3
+      },
+      "finished_utc": "2026-12-15T11:10:49.047772+00:00",
+      "path": "3rd_party/build/curl-modified-m7ab_54z",
+      "started_utc": "2026-12-15T11:10:48.914378+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 62754816,
+        "device": 65040,
+        "inode": 531397,
+        "regular_file_bytes": 44413560,
+        "regular_files": 6759,
+        "symlinks": 5
+      },
+      "finished_utc": "2026-12-15T11:10:49.160549+00:00",
+      "path": "3rd_party/build/curl-modified-ozc1dwwu",
+      "started_utc": "2026-12-15T11:10:49.057555+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 249085952,
+        "device": 65040,
+        "inode": 538575,
+        "regular_file_bytes": 245536611,
+        "regular_files": 1450,
+        "symlinks": 0
+      },
+      "finished_utc": "2026-12-15T11:10:49.187968+00:00",
+      "path": "3rd_party/build/relocated-sdk",
+      "started_utc": "2026-12-15T11:10:49.163937+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 4096,
+        "device": 65040,
+        "inode": 289969,
+        "regular_file_bytes": 0,
+        "regular_files": 0,
+        "symlinks": 0
+      },
+      "finished_utc": "2026-12-15T11:10:49.200994+00:00",
+      "path": "3rd_party/build/tmp",
+      "started_utc": "2026-12-15T11:10:49.190717+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 128483328,
+        "device": 65040,
+        "inode": 432608,
+        "regular_file_bytes": 122590192,
+        "regular_files": 2487,
+        "symlinks": 0
+      },
+      "finished_utc": "2026-12-15T11:10:49.256561+00:00",
+      "path": "3rd_party/sources/backend-icu-658z5sr_",
+      "started_utc": "2026-12-15T11:10:49.203444+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 128483328,
+        "device": 65040,
+        "inode": 404225,
+        "regular_file_bytes": 122590192,
+        "regular_files": 2487,
+        "symlinks": 0
+      },
+      "finished_utc": "2026-12-15T11:10:49.303763+00:00",
+      "path": "3rd_party/sources/backend-icu-t0fxiel4",
+      "started_utc": "2026-12-15T11:10:49.260632+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 128483328,
+        "device": 65040,
+        "inode": 554612,
+        "regular_file_bytes": 122590192,
+        "regular_files": 2487,
+        "symlinks": 0
+      },
+      "finished_utc": "2026-12-15T11:10:49.356235+00:00",
+      "path": "3rd_party/sources/backend-icu-w852xufb",
+      "started_utc": "2026-12-15T11:10:49.307879+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 57753600,
+        "device": 65040,
+        "inode": 296193,
+        "regular_file_bytes": 42464381,
+        "regular_files": 4426,
+        "symlinks": 0
+      },
+      "finished_utc": "2026-12-15T11:10:49.428522+00:00",
+      "path": "3rd_party/sources/backend-libxml2-ctoeg0ex",
+      "started_utc": "2026-12-15T11:10:49.358628+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 57753600,
+        "device": 65040,
+        "inode": 548798,
+        "regular_file_bytes": 42464381,
+        "regular_files": 4426,
+        "symlinks": 0
+      },
+      "finished_utc": "2026-12-15T11:10:49.495532+00:00",
+      "path": "3rd_party/sources/backend-libxml2-fa5h6cpd",
+      "started_utc": "2026-12-15T11:10:49.430793+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 57753600,
+        "device": 65040,
+        "inode": 423143,
+        "regular_file_bytes": 42464381,
+        "regular_files": 4426,
+        "symlinks": 0
+      },
+      "finished_utc": "2026-12-15T11:10:49.565152+00:00",
+      "path": "3rd_party/sources/backend-libxml2-twu237n5",
+      "started_utc": "2026-12-15T11:10:49.498824+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 15048704,
+        "device": 65040,
+        "inode": 553649,
+        "regular_file_bytes": 13813672,
+        "regular_files": 493,
+        "symlinks": 0
+      },
+      "finished_utc": "2026-12-15T11:10:49.583174+00:00",
+      "path": "3rd_party/sources/backend-pcre2-5wx_kz6_",
+      "started_utc": "2026-12-15T11:10:49.568017+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 15048704,
+        "device": 65040,
+        "inode": 396388,
+        "regular_file_bytes": 13813672,
+        "regular_files": 493,
+        "symlinks": 0
+      },
+      "finished_utc": "2026-12-15T11:10:49.593770+00:00",
+      "path": "3rd_party/sources/backend-pcre2-up7cw6jw",
+      "started_utc": "2026-12-15T11:10:49.584948+00:00",
+      "status": "REMOVED"
+    },
+    {
+      "before": {
+        "allocated_bytes": 15048704,
+        "device": 65040,
+        "inode": 432612,
+        "regular_file_bytes": 13813672,
+        "regular_files": 493,
+        "symlinks": 0
+      },
+      "finished_utc": "2026-12-15T11:10:49.607896+00:00",
+      "path": "3rd_party/sources/backend-pcre2-xp2i23xq",
+      "started_utc": "2026-12-15T11:10:49.599228+00:00",
+      "status": "REMOVED"
+    }
+  ],
+  "directories_removed": 25,
+  "disk_after_removal": {
+    "free": 10317225984,
+    "total": 20957446144,
+    "used": 9549701120
+  },
+  "disk_after_verification": {
+    "free": 10313199616,
+    "total": 20957446144,
+    "used": 9553727488
+  },
+  "disk_before": {
+    "free": 7047827456,
+    "total": 20957446144,
+    "used": 12819099648
+  },
+  "exact_candidate_paths": [
+    "3rd_party/build/backend-icu-_c1v3knd",
+    "3rd_party/build/backend-icu-jy8yt31e",
+    "3rd_party/build/backend-icu-kreysjca",
+    "3rd_party/build/backend-libxml2-7sya8cvt",
+    "3rd_party/build/backend-libxml2-d5r7u1bg",
+    "3rd_party/build/backend-libxml2-usd1zsmz",
+    "3rd_party/build/backend-pcre2-8o2wcugm",
+    "3rd_party/build/backend-pcre2-eq2tq0m2",
+    "3rd_party/build/backend-pcre2-obm33v0r",
+    "3rd_party/build/curl-modified-fz_w3wzu",
+    "3rd_party/build/curl-modified-ic4ysx92",
+    "3rd_party/build/curl-modified-la7o05gm",
+    "3rd_party/build/curl-modified-m7ab_54z",
+    "3rd_party/build/curl-modified-ozc1dwwu",
+    "3rd_party/build/relocated-sdk",
+    "3rd_party/build/tmp",
+    "3rd_party/sources/backend-icu-658z5sr_",
+    "3rd_party/sources/backend-icu-t0fxiel4",
+    "3rd_party/sources/backend-icu-w852xufb",
+    "3rd_party/sources/backend-libxml2-ctoeg0ex",
+    "3rd_party/sources/backend-libxml2-fa5h6cpd",
+    "3rd_party/sources/backend-libxml2-twu237n5",
+    "3rd_party/sources/backend-pcre2-5wx_kz6_",
+    "3rd_party/sources/backend-pcre2-up7cw6jw",
+    "3rd_party/sources/backend-pcre2-xp2i23xq"
+  ],
+  "exclusions": [
+    "3rd_party/install",
+    "3rd_party/downloads",
+    "3rd_party/licenses",
+    "3rd_party/source-verification",
+    "3rd_party/provenance",
+    "3rd_party/logs",
+    "3rd_party/test-downloads",
+    "3rd_party/test-tools",
+    "3rd_party/tools",
+    "evidence/phase2/provider",
+    "vendor/parrot-master",
+    "vendor/parrot-source-8.2.0.zip",
+    "lib/libparrot.so.8.2.0",
+    "closed native/instrumentation/race evidence and their bound trees"
+  ],
+  "execution_credit": false,
+  "finished_utc": "2026-12-15T11:10:54.745573+00:00",
+  "format": 1,
+  "measured_candidate_allocated_bytes": 3269419008,
+  "observed_free_bytes_increase": 3269398528,
+  "protected_after_sha256": "83c6d9c0a2313113bffd76bee185e80ad037109172068e57e6ec024e4269cd72",
+  "protected_before_sha256": "83c6d9c0a2313113bffd76bee185e80ad037109172068e57e6ec024e4269cd72",
+  "protected_file_records_unchanged": 18502,
+  "recompilation_performed": false,
+  "relocation_audit_executed": false,
+  "removal_method": "shutil.rmtree(name, dir_fd=O_NOFOLLOW parent descriptor); symlinks are unlinked, never traversed",
+  "scope": "Authorized generated-provider-worktree reclamation after saved checkpoint; no build/test/gate credit",
+  "sdk_after": {
+    "auxiliary_files_verified": 4,
+    "broad_tests_executed": false,
+    "compared_original_files": false,
+    "diagnostic_files_verified": 48,
+    "diagnostic_logical_bytes": 4310348,
+    "files_deleted_or_moved": false,
+    "format": 1,
+    "manifest": {
+      "bytes": 23158,
+      "mode": "0644",
+      "sha256": "94717cb55754007ef7b4dc2a337f4b0b6e0fc1ecc6e3eb5faf70095042d02e4c"
+    },
+    "scope": "Archival hash/mode/readback and optional read-only inventory checks; no execution or qualification credit.",
+    "sdk_read_only_inventory": {
+      "backend_state": "READY",
+      "broad_tests_executed": false,
+      "clean_build_source_inputs": 293,
+      "curl_state": "READY",
+      "dependency_sources_validated": true,
+      "forbidden_access_attempts": [],
+      "locked_libraries": 12,
+      "method": "Audit hook denied open/scandir/listdir under generated build/source prefixes",
+      "sdk_files": 1510,
+      "sdk_manifest_sha256": "271dc6321c0de3758aad0e02d37e54da73bf0d1d5a408b018b8d0e1f0231b3bc",
+      "shared_source_inputs": 164,
+      "status": "PASS"
+    },
+    "status": "PASS"
+  },
+  "sdk_before": {
+    "auxiliary_files_verified": 4,
+    "broad_tests_executed": false,
+    "compared_original_files": true,
+    "diagnostic_files_verified": 48,
+    "diagnostic_logical_bytes": 4310348,
+    "files_deleted_or_moved": false,
+    "format": 1,
+    "manifest": {
+      "bytes": 23158,
+      "mode": "0644",
+      "sha256": "94717cb55754007ef7b4dc2a337f4b0b6e0fc1ecc6e3eb5faf70095042d02e4c"
+    },
+    "scope": "Archival hash/mode/readback and optional read-only inventory checks; no execution or qualification credit.",
+    "sdk_read_only_inventory": {
+      "backend_state": "READY",
+      "broad_tests_executed": false,
+      "clean_build_source_inputs": 293,
+      "curl_state": "READY",
+      "dependency_sources_validated": true,
+      "forbidden_access_attempts": [],
+      "locked_libraries": 12,
+      "method": "Audit hook denied open/scandir/listdir under generated build/source prefixes",
+      "sdk_files": 1510,
+      "sdk_manifest_sha256": "271dc6321c0de3758aad0e02d37e54da73bf0d1d5a408b018b8d0e1f0231b3bc",
+      "shared_source_inputs": 164,
+      "status": "PASS"
+    },
+    "status": "PASS"
+  },
+  "source_report": "/workspace/scratch/91d2091f9332/recovery/provider-disk-preflight.json",
+  "source_test_binary_identities_unchanged": true,
+  "started_utc": "2026-12-15T11:10:34.565465+00:00",
+  "status": "PASS_RECLAIMED_NO_QUALIFICATION_CREDIT"
+}

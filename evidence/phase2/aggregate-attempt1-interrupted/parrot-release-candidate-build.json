@@ -1,0 +1,60 @@
+{
+  "steps": [
+    {
+      "command": [
+        "perl",
+        "Configure.pl",
+        "--nomanicheck",
+        "--without-gmp",
+        "--without-libffi",
+        "--without-icu",
+        "--without-gettext",
+        "--without-opengl",
+        "--without-readline",
+        "--without-pcre",
+        "--without-zlib",
+        "--prefix=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/release/install"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "make",
+        "-j4"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "seconds": 31.958,
+  "changed_source_files": [
+    "compilers/imcc/api.c",
+    "compilers/imcc/imc.c",
+    "compilers/imcc/imcc.l",
+    "compilers/imcc/imclexer.c",
+    "compilers/imcc/main.c",
+    "compilers/imcc/pbc.c",
+    "compilers/imcc/reg_alloc.c",
+    "compilers/imcc/symreg.c",
+    "compilers/imcc/symreg.h",
+    "include/parrot/context.h",
+    "include/parrot/namespace.h",
+    "include/parrot/packfile.h",
+    "include/parrot/scheduler.h",
+    "src/call/context_accessors.c",
+    "src/embed/embed_private.h",
+    "src/embed/strings.c",
+    "src/hash.c",
+    "src/io/api.c",
+    "src/namespace.c",
+    "src/ops/bit.ops",
+    "src/ops/core_ops.c",
+    "src/packfile/api.c",
+    "src/pmc/bytebuffer.pmc",
+    "src/pmc/stringbuilder.pmc",
+    "src/scheduler.c",
+    "src/string/api.c",
+    "src/string/spf_vtable.c",
+    "src/utils.c"
+  ],
+  "log_sha256": "1fd741ea296d302f23f77eba1241323d5c93101335504762549a1518240e7316"
+}

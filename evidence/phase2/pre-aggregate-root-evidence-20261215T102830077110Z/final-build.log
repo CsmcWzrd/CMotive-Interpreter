@@ -1,0 +1,3 @@
+mkdir -p bin
+cc -std=c11 -O2 -g -Werror -Isrc -DCM_EXZ_LZMA_ABI_SHIM=1 -Ivendor/parrot-master/include -Wall -Wextra -Wpedantic src/source.c src/preprocess.c src/compiler.c src/exz.c src/parrot_bridge.c src/platform.c src/driver.c -Llib -Wl,-rpath,'$ORIGIN/../lib' -l:libparrot.so.8.2.0 -l:liblzma.so.5 -lm -o bin/CMotive
+cc -std=c11 -DCMOTIVE_BCC -O2 -g -Werror -Isrc -DCM_EXZ_LZMA_ABI_SHIM=1 -Ivendor/parrot-master/include -Wall -Wextra -Wpedantic src/source.c src/preprocess.c src/compiler.c src/exz.c src/parrot_bridge.c src/platform.c src/driver.c -Llib -Wl,-rpath,'$ORIGIN/../lib' -l:libparrot.so.8.2.0 -l:liblzma.so.5 -lm -o bin/CMotiveBCC

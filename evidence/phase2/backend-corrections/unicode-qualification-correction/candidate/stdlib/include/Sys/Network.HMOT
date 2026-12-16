@@ -1,0 +1,124 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_NETWORK_HMOT
+#define CMOTIVE_SYS_NETWORK_HMOT
+Package Sys::Network {
+Class Network { Public { Char* Capabilities () { Return cmotive_sys_transfer_capabilities(); } } };
+Class HTTPClient NonCopyable {
+    Public {
+        handle : Void* = Null; Block
+        HTTPClient () { handle = cmotive_sys_transfer_new(1); }
+        ~HTTPClient () { This.Close(); }
+        Int32 Close () { If (handle == Null) { Return 0; } r : Int32 = cmotive_sys_transfer_close(handle); handle = Null; Return r; }
+        Boolean IsOpen () { Return handle != Null; }
+        Int32 Limits connectMs : Int32 totalMs : Int32 bodyBytes : Int32 headerBytes : Int32 () { Return cmotive_sys_transfer_limits(handle, connectMs, totalMs, bodyBytes, headerBytes); }
+        Int32 Credentials user : Char* password : Char* () { Return cmotive_sys_transfer_credentials(handle, user, password); }
+        Int32 CAFile path : Char* () { Return cmotive_sys_transfer_ca_file(handle, path); }
+        Int32 Status () { Return cmotive_sys_transfer_status(handle); }
+        Int32 ErrorCode () { Return cmotive_sys_transfer_error_code(handle); }
+        Char* ErrorText () { Return cmotive_sys_transfer_error_text(handle); }
+        Char* EffectiveURL () { Return cmotive_sys_transfer_effective_url(handle); }
+        Int32 BodySize () { Return cmotive_sys_transfer_body_size(handle); }
+        Int32 ReadBody buffer : Char* offset : Int32 count : Int32 () { Return cmotive_sys_transfer_body_read(handle, buffer, offset, count); }
+        Char* ResponseHeaders () { Return cmotive_sys_transfer_response_headers(handle); }
+        Int32 HTTPVersion version : Int32 () { Return cmotive_sys_transfer_http_version(handle, version); }
+        Int32 NegotiatedHTTP () { Return cmotive_sys_transfer_negotiated_http(handle); }
+        Int32 Redirects maximum : Int32 () { Return cmotive_sys_transfer_redirects(handle, maximum); }
+        Int32 AddHeader name : Char* value : Char* () { Return cmotive_sys_transfer_header(handle, name, value); }
+        Int32 ClearHeaders () { Return cmotive_sys_transfer_headers_clear(handle); }
+        Int32 Request method : Char* url : Char* body : Char* count : Int32 () { Return cmotive_sys_transfer_perform(handle, method, url, body, count); }
+        Int32 Get url : Char* () { Return cmotive_sys_transfer_perform(handle, "GET", url, "", 0); }
+        Int32 Head url : Char* () { Return cmotive_sys_transfer_perform(handle, "HEAD", url, "", 0); }
+    }
+};
+Class SMTPClient NonCopyable {
+    Public {
+        handle : Void* = Null; Block
+        SMTPClient () { handle = cmotive_sys_transfer_new(2); }
+        ~SMTPClient () { This.Close(); }
+        Int32 Close () { If (handle == Null) { Return 0; } r : Int32 = cmotive_sys_transfer_close(handle); handle = Null; Return r; }
+        Boolean IsOpen () { Return handle != Null; }
+        Int32 Limits connectMs : Int32 totalMs : Int32 bodyBytes : Int32 headerBytes : Int32 () { Return cmotive_sys_transfer_limits(handle, connectMs, totalMs, bodyBytes, headerBytes); }
+        Int32 Credentials user : Char* password : Char* () { Return cmotive_sys_transfer_credentials(handle, user, password); }
+        Int32 CAFile path : Char* () { Return cmotive_sys_transfer_ca_file(handle, path); }
+        Int32 Status () { Return cmotive_sys_transfer_status(handle); }
+        Int32 ErrorCode () { Return cmotive_sys_transfer_error_code(handle); }
+        Char* ErrorText () { Return cmotive_sys_transfer_error_text(handle); }
+        Char* EffectiveURL () { Return cmotive_sys_transfer_effective_url(handle); }
+        Int32 BodySize () { Return cmotive_sys_transfer_body_size(handle); }
+        Int32 ReadBody buffer : Char* offset : Int32 count : Int32 () { Return cmotive_sys_transfer_body_read(handle, buffer, offset, count); }
+        Char* ResponseHeaders () { Return cmotive_sys_transfer_response_headers(handle); }
+        Int32 AllowPlaintext enabled : Boolean () { Return cmotive_sys_transfer_plaintext(handle, enabled); }
+        Int32 Sender address : Char* () { Return cmotive_sys_transfer_sender(handle, address); }
+        Int32 Recipient address : Char* () { Return cmotive_sys_transfer_recipient(handle, address); }
+        Int32 ClearRecipients () { Return cmotive_sys_transfer_recipients_clear(handle); }
+        Int32 Send url : Char* message : Char* count : Int32 () { Return cmotive_sys_transfer_perform(handle, "SEND", url, message, count); }
+    }
+};
+Class POP3Client NonCopyable {
+    Public {
+        handle : Void* = Null; Block
+        POP3Client () { handle = cmotive_sys_transfer_new(3); }
+        ~POP3Client () { This.Close(); }
+        Int32 Close () { If (handle == Null) { Return 0; } r : Int32 = cmotive_sys_transfer_close(handle); handle = Null; Return r; }
+        Boolean IsOpen () { Return handle != Null; }
+        Int32 Limits connectMs : Int32 totalMs : Int32 bodyBytes : Int32 headerBytes : Int32 () { Return cmotive_sys_transfer_limits(handle, connectMs, totalMs, bodyBytes, headerBytes); }
+        Int32 Credentials user : Char* password : Char* () { Return cmotive_sys_transfer_credentials(handle, user, password); }
+        Int32 CAFile path : Char* () { Return cmotive_sys_transfer_ca_file(handle, path); }
+        Int32 Status () { Return cmotive_sys_transfer_status(handle); }
+        Int32 ErrorCode () { Return cmotive_sys_transfer_error_code(handle); }
+        Char* ErrorText () { Return cmotive_sys_transfer_error_text(handle); }
+        Char* EffectiveURL () { Return cmotive_sys_transfer_effective_url(handle); }
+        Int32 BodySize () { Return cmotive_sys_transfer_body_size(handle); }
+        Int32 ReadBody buffer : Char* offset : Int32 count : Int32 () { Return cmotive_sys_transfer_body_read(handle, buffer, offset, count); }
+        Char* ResponseHeaders () { Return cmotive_sys_transfer_response_headers(handle); }
+        Int32 AllowPlaintext enabled : Boolean () { Return cmotive_sys_transfer_plaintext(handle, enabled); }
+        Int32 Fetch url : Char* () { Return cmotive_sys_transfer_perform(handle, "DEFAULT", url, "", 0); }
+        Int32 Command url : Char* command : Char* () { Return cmotive_sys_transfer_perform(handle, command, url, "", 0); }
+    }
+};
+Class IMAPClient NonCopyable {
+    Public {
+        handle : Void* = Null; Block
+        IMAPClient () { handle = cmotive_sys_transfer_new(4); }
+        ~IMAPClient () { This.Close(); }
+        Int32 Close () { If (handle == Null) { Return 0; } r : Int32 = cmotive_sys_transfer_close(handle); handle = Null; Return r; }
+        Boolean IsOpen () { Return handle != Null; }
+        Int32 Limits connectMs : Int32 totalMs : Int32 bodyBytes : Int32 headerBytes : Int32 () { Return cmotive_sys_transfer_limits(handle, connectMs, totalMs, bodyBytes, headerBytes); }
+        Int32 Credentials user : Char* password : Char* () { Return cmotive_sys_transfer_credentials(handle, user, password); }
+        Int32 CAFile path : Char* () { Return cmotive_sys_transfer_ca_file(handle, path); }
+        Int32 Status () { Return cmotive_sys_transfer_status(handle); }
+        Int32 ErrorCode () { Return cmotive_sys_transfer_error_code(handle); }
+        Char* ErrorText () { Return cmotive_sys_transfer_error_text(handle); }
+        Char* EffectiveURL () { Return cmotive_sys_transfer_effective_url(handle); }
+        Int32 BodySize () { Return cmotive_sys_transfer_body_size(handle); }
+        Int32 ReadBody buffer : Char* offset : Int32 count : Int32 () { Return cmotive_sys_transfer_body_read(handle, buffer, offset, count); }
+        Char* ResponseHeaders () { Return cmotive_sys_transfer_response_headers(handle); }
+        Int32 AllowPlaintext enabled : Boolean () { Return cmotive_sys_transfer_plaintext(handle, enabled); }
+        Int32 RequireRev2 enabled : Boolean () { Return cmotive_sys_transfer_imap_rev2(handle, enabled); }
+        Int32 Fetch url : Char* () { Return cmotive_sys_transfer_perform(handle, "DEFAULT", url, "", 0); }
+        Int32 Command url : Char* command : Char* () { Return cmotive_sys_transfer_perform(handle, command, url, "", 0); }
+    }
+};
+Class TelnetClient NonCopyable {
+    Public {
+        handle : Void* = Null; Block
+        TelnetClient () { handle = cmotive_sys_transfer_new(5); }
+        ~TelnetClient () { This.Close(); }
+        Int32 Close () { If (handle == Null) { Return 0; } r : Int32 = cmotive_sys_transfer_close(handle); handle = Null; Return r; }
+        Boolean IsOpen () { Return handle != Null; }
+        Int32 Limits connectMs : Int32 totalMs : Int32 bodyBytes : Int32 headerBytes : Int32 () { Return cmotive_sys_transfer_limits(handle, connectMs, totalMs, bodyBytes, headerBytes); }
+        Int32 Credentials user : Char* password : Char* () { Return cmotive_sys_transfer_credentials(handle, user, password); }
+        Int32 CAFile path : Char* () { Return cmotive_sys_transfer_ca_file(handle, path); }
+        Int32 Status () { Return cmotive_sys_transfer_status(handle); }
+        Int32 ErrorCode () { Return cmotive_sys_transfer_error_code(handle); }
+        Char* ErrorText () { Return cmotive_sys_transfer_error_text(handle); }
+        Char* EffectiveURL () { Return cmotive_sys_transfer_effective_url(handle); }
+        Int32 BodySize () { Return cmotive_sys_transfer_body_size(handle); }
+        Int32 ReadBody buffer : Char* offset : Int32 count : Int32 () { Return cmotive_sys_transfer_body_read(handle, buffer, offset, count); }
+        Char* ResponseHeaders () { Return cmotive_sys_transfer_response_headers(handle); }
+        Int32 Exchange url : Char* input : Char* count : Int32 () { Return cmotive_sys_transfer_perform(handle, "EXCHANGE", url, input, count); }
+    }
+};
+}
+#endif
+#####CMotive-End

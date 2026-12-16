@@ -1,0 +1,22 @@
+{
+  "evidence_kind": "Transcription of the observed controller tool invocation/result; product commands/logs were captured automatically by the validator",
+  "cwd": "/workspace/scratch/91d2091f9332",
+  "argv": [
+    "python3",
+    "-B",
+    "recovery/validate_phase2_runtime.py",
+    "--archive",
+    "deliverables/CMotive-Interpreter-0.9.0-dev-Linux-x86_64-development-runtime.zip",
+    "--archive-sha256",
+    "e3eae72dd2bd66247db12212e2fac9a2dfb2cf3dc5b565c38b70efedaccbdada",
+    "--output-dir",
+    "recovery/development-runtime-validation-1",
+    "--native-helper",
+    "cmotive-phase2/tools/native_evidence.py",
+    "--native-helper-sha256",
+    "029f63101fc588c97df49b137f5cefda1bb4dca70aab290757848caaad3f3a0b"
+  ],
+  "observed_exit_status": 0,
+  "report_sha256": "8696487cd65a532e8d62e996e805431b70cd316b3a06b4926e8f2bd896a23a63",
+  "qualification_credit": false
+}

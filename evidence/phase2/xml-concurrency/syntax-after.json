@@ -1,0 +1,27 @@
+{
+  "scope": "Syntax validation after three pre-existing layout corrections; no enabled product execution.",
+  "argv": [
+    "cc",
+    "-std=c11",
+    "-O1",
+    "-g",
+    "-Isrc",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-DCMOTIVE_HAVE_XML=1",
+    "-I3rd_party/install/include/libxml2",
+    "-fsyntax-only",
+    "tests/test_xml.c"
+  ],
+  "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2",
+  "timeout_seconds": 30,
+  "source_sha256": "78a2a1dd32c7be99b8d928d00939badc5a086241d34388f8a97695d6441fcf16",
+  "source_identity_unchanged": true,
+  "exit_code": 0,
+  "elapsed_seconds": 0.113278,
+  "stdout_file": "enabled-syntax-after.stdout",
+  "stderr_file": "enabled-syntax-after.stderr",
+  "qualification_credit": false
+}

@@ -8,6 +8,11 @@
   "verification": "OpenPGP signature verified, pinned upstream fingerprint",
   "linkage": "shared",
   "source_build_required": true,
+  "source_modifications": {
+    "manifest": "curl-patches.json",
+    "sha256": "9d5c6f4905de5f0b4f869e584ee07d463c286ba8a4124aa3fbba7996caadae18",
+    "id": "cmotive-imap-capability-v2"
+  },
   "bytes": 3043492,
   "exit_status": 0,
   "digest_verified": true,

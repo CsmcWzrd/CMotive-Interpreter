@@ -291,5 +291,52 @@ Return s32==-2147483648?0:6;}
 ''')
 
 
+    def test_null_host_arguments_reach_managed_gateway(self):
+        cases = (
+            ('string', 'cmotive_sys_io_print((Char*)Null);'),
+            ('read-buffer', 'cmotive_sys_memory_compare((Char*)Null,"x",1);'),
+            ('write-buffer', 'cmotive_sys_memory_set((Char*)Null,0,1);'),
+            ('integer-reference', 'cmotive_sys_math_frexp_value(8.0,(I32*)Null);'),
+            ('number-reference', 'cmotive_sys_math_modf(1.5,(Double*)Null);'),
+            ('typed-variable', 'data:Char*=Null; cmotive_sys_memory_compare(data,"x",1);'),
+        )
+        for name, operation in cases:
+            with self.subTest(argument=name):
+                result = self.run_source("I32 main(){" + operation + " Return 0;}", code=1)
+                self.assertIn("host service requires a bounded managed array", result.stderr)
+                self.assertNotIn("pointer outside managed allocation", result.stderr)
+
+    def test_host_preflight_preserves_nonnull_lifetime_and_pointer_bounds(self):
+        cases = (
+            ('deleted-buffer', 'data:Char*=New Char[2]; Delete data; cmotive_sys_memory_set(data,0,1);',
+             'use after Delete'),
+            ('deleted-reference', 'value:I32*=New I32[1]; Delete value; cmotive_sys_math_frexp_value(8.0,value);',
+             'use after Delete'),
+            ('out-of-range', 'data:Char[1]; cmotive_sys_memory_set(data+2,0,0);',
+             'pointer outside managed allocation'),
+            ('null-arithmetic', 'data:Char*=Null; delta:Int=0; shifted:Char*=data+delta;',
+             'pointer outside managed allocation'),
+            ('null-dereference', 'data:Char*=Null; value:Char=data[0];',
+             'pointer outside managed allocation'),
+        )
+        for name, operation, diagnostic in cases:
+            with self.subTest(pointer=name):
+                result = self.run_source("I32 main(){" + operation + " Return 0;}", code=1)
+                self.assertIn(diagnostic, result.stderr)
+
+    def test_valid_host_ranges_references_and_null_free_are_preserved(self):
+        self.run_source('''I32 main(){
+data:Char[4]={'A','x','y','D'};
+If(cmotive_sys_memory_set(data+1,'B',2)!=2){Return 1;}
+If(cmotive_sys_memory_compare(data,"ABBD",4)!=0){Return 2;}
+If(cmotive_sys_memory_set(data+4,0,0)!=0){Return 3;}
+exponent:I32=0; integral:Double=0;
+If(cmotive_sys_math_frexp_value(8.0,&exponent)!=0.5 || exponent!=4){Return 4;}
+If(cmotive_sys_math_modf(3.5,&integral)!=0.5 || integral!=3.0){Return 5;}
+cmotive_sys_string_free((Char*)Null);
+cmotive_sys_io_println("valid host ranges"); Return 0;
+}''', stdout="valid host ranges\n")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

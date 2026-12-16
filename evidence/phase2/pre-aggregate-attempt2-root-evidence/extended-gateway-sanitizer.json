@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "scope": "Focused real-PBC extended gateway ordinary and full-runtime ASan/UBSan",
+  "sources": {
+    "tests/test_extended_bridge.c": "be45fe24fdf8536af9801ae0a1d1e706d20b0397f83b4f4fc2af2314c7f2fa20",
+    "src/parrot_bridge.c": "f284f1ffee3819e3afa11f98007ec3600bccef52fec50c94ecff0adfbb343820",
+    "src/platform.c": "919b5f69f41d858970e0d8c6d469da16516e8582c0011edc7ea30ddb08a2fdaf",
+    "src/host_bridge.c": "3dc75693d2b9afdfc08b026438e418172ba822ed815a2e7b648da5550a4e741f",
+    "src/host_services.c": "699d0155b6de644de992f4a23b191522f38926d7e3997b397b3fdc3c9547e8cc"
+  },
+  "results": [
+    {
+      "mode": "ordinary",
+      "status": "PASS",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O2",
+        "-g",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/include",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_extended_bridge.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/parrot_bridge.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/platform.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/host_bridge.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/host_services.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/extended-gateway-6we77s1s/ordinary/extended-bridge"
+      ],
+      "build_exit": 0,
+      "run_exit": 0,
+      "seconds": 1.458,
+      "runtime_sha256": "44fcc8244cd7da9cbc8b0bf9b5ceef66b40ca145fe132b671fc9c44d0d8b7d88",
+      "binary_sha256": "3619bff1b2fa13c7da1e747476628391dcec2104120ce0f0f086020e62f963a9",
+      "log": "evidence/extended-gateway-ordinary.log",
+      "log_sha256": "014c4768c9ae92672babe85cf44a79f7b646c1af005c273cdac0b6fd0c5d18eb",
+      "output": "PASS: 142 checks across 14 extended gateway scenarios\n"
+    },
+    {
+      "mode": "sanitized",
+      "status": "PASS",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/include",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_extended_bridge.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/parrot_bridge.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/platform.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/host_bridge.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/host_services.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/extended-gateway-6we77s1s/sanitized/extended-bridge"
+      ],
+      "build_exit": 0,
+      "run_exit": 0,
+      "seconds": 2.7,
+      "runtime_sha256": "9f7c8bc3c7aa8f72a3a43ec610d57644a1e88a5c6fbf54f9cd43cff137c23b8c",
+      "binary_sha256": "fce399b3bdff3f521b905d3520279f6335be451c2ebaf27af96591df22a58a3a",
+      "log": "evidence/extended-gateway-sanitized.log",
+      "log_sha256": "014c4768c9ae92672babe85cf44a79f7b646c1af005c273cdac0b6fd0c5d18eb",
+      "output": "PASS: 142 checks across 14 extended gateway scenarios\n"
+    }
+  ],
+  "limitations": [
+    "LSan cannot suspend threads in this host; no leak-check pass is claimed."
+  ],
+  "inputs_unchanged": true
+}

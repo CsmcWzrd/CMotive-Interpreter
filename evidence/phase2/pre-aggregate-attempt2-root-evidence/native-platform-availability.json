@@ -1,0 +1,34 @@
+{
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.64",
+    "python": "3.12.16"
+  },
+  "tools": {
+    "gcc": "/usr/bin/gcc",
+    "clang": null,
+    "make": "/usr/bin/make",
+    "perl": "/usr/bin/perl",
+    "cmake": null,
+    "ctest": null,
+    "cl": null,
+    "x86_64-w64-mingw32-gcc": null,
+    "wine": null,
+    "qemu-aarch64": null,
+    "valgrind": null,
+    "gdb": null,
+    "perf": null
+  },
+  "targets": {
+    "Linux-x86_64": "native GCC/Make runtime and component execution available",
+    "Windows-x64-VS2022": "BLOCKED: native Windows host, cl, and native SDK unavailable",
+    "macOS-x86_64": "BLOCKED: native macOS host and SDK unavailable",
+    "macOS-arm64": "BLOCKED: native Apple Silicon host and SDK unavailable",
+    "Linux-aarch64": "BLOCKED: native ARM host unavailable"
+  },
+  "limitations": [
+    "Build configuration files and a cross compiler would not constitute native execution evidence.",
+    "Remote Actions execution capability was not available in the exposed connector tools. No remote workflow was submitted."
+  ]
+}

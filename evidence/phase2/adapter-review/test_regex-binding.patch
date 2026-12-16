@@ -1,0 +1,68 @@
+--- a/tests/test_regex.py
++++ b/tests/test_regex.py
+@@ -5,7 +5,6 @@
+ explicit shared syntax/Unicode subset below; it does not execute CMotive or
+ establish Python/PHP compatibility. PCRE2-specific expectations are separate.
+ """
+-import os
+ from pathlib import Path
+ import re
+ import subprocess
+@@ -13,11 +12,12 @@
+ import tempfile
+ import unittest
+ 
++from native_tools import command_path
++
+ ROOT = Path(__file__).resolve().parents[1]
+-BCC = Path(os.environ.get("CMOTIVE_TEST_COMPILER", os.environ.get("CMOTIVE_BCC", str(ROOT / "bin/CMotiveBCC"))))
+-VM = Path(os.environ.get("CMOTIVE_TEST_VM", os.environ.get("CMOTIVE_VM", str(ROOT / "bin/CMotive"))))
+ sys.path.insert(0, str(ROOT / "tools"))
+ import network_build
++from native_evidence import clean_loader_environment
+ 
+ NATIVE_GROUPS = (
+     "registry_contract", "descriptor_contract", "provider_profile", "compile_policy",
+@@ -40,12 +40,13 @@
+         archive = source.with_suffix(".exz")
+         imports = "Plugin Sys::Regex;\nPlugin Sys::File;\n" if headers else ""
+         source.write_text("#####CMotive\n" + imports + body + "\n#####CMotive-End\n", encoding="utf-8")
+-        command = [str(BCC), str(source), "-o", str(archive)]
++        command = [str(command_path("compiler")), str(source), "-o", str(archive)]
+         if headers:
+             command += ["-I", str(ROOT / "stdlib/include")]
+         else:
+             command += ["--link", str(ROOT / "stdlib/Sys.exz")]
+-        built = subprocess.run(command, cwd=self.directory, capture_output=True, timeout=90)
++        built = subprocess.run(command, cwd=self.directory, capture_output=True, timeout=90,
++                               env=clean_loader_environment())
+         message = (built.stdout + built.stderr).decode("utf-8", "replace")
+         if accepted:
+             self.assertEqual(built.returncode, 0, message)
+@@ -56,8 +57,9 @@
+         return message
+ 
+     def execute(self, archive, *arguments, accepted=True, diagnostic=None):
+-        result = subprocess.run([str(VM), str(archive), "--", *map(str, arguments)],
+-                                cwd=self.directory, capture_output=True, timeout=45)
++        result = subprocess.run([str(command_path("vm")), str(archive), "--", *map(str, arguments)],
++                                cwd=self.directory, capture_output=True, timeout=45,
++                                env=clean_loader_environment())
+         output = result.stdout.decode("utf-8", "strict")
+         errors = result.stderr.decode("utf-8", "replace")
+         if accepted:
+@@ -306,10 +308,11 @@
+         if profile!="disabled":
+             command += ["-L"+str(prefix / "lib"),"-Wl,-rpath,"+str(prefix / "lib"),"-lpcre2-8"]
+         command += ["-lm","-pthread","-o",str(binary)]
+-        built=subprocess.run(command,cwd=ROOT,capture_output=True,timeout=180)
++        environment=clean_loader_environment()
++        built=subprocess.run(command,cwd=ROOT,env=environment,capture_output=True,timeout=180)
+         self.assertEqual(built.returncode,0,(built.stdout+built.stderr).decode("utf-8","replace"))
+-        environment=dict(os.environ,ASAN_OPTIONS="detect_leaks=0:halt_on_error=1",
+-                         UBSAN_OPTIONS="halt_on_error=1:print_stacktrace=1")
++        environment.update(ASAN_OPTIONS="detect_leaks=0:halt_on_error=1",
++                           UBSAN_OPTIONS="halt_on_error=1:print_stacktrace=1")
+         checked=subprocess.run([str(binary)],cwd=ROOT,env=environment,capture_output=True,timeout=90)
+         output=checked.stdout.decode("utf-8","strict")
+         errors=checked.stderr.decode("utf-8","replace")

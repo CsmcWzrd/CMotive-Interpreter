@@ -1,0 +1,63 @@
+{
+  "architecture": "one interpreter process per Apache request",
+  "concurrency": [],
+  "errors": 0,
+  "failures": 1,
+  "format": 1,
+  "native_checks": [
+    {
+      "binary_sha256": "be995f5494781ba4e7f133bc15ff3bafd2a0d4918aa6e78c9b540c0f87b566ad",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-pthread",
+        "-Iapache",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "tests/test_apache_process.c",
+        "apache/cmotive_process.c",
+        "-o",
+        "/tmp/cmotive-process-test-w2s5_8su/process-test"
+      ],
+      "exit_code": 1,
+      "instrumented": true,
+      "output": "got output-limit: interpreter output or diagnostics exceeded the configured limit (0)\nFAIL tests/test_apache_process.c:79: result.status==expected\n"
+    },
+    {
+      "binary_sha256": "9bad89957fd6c08024d9bb47176f2873a1d56f1ba9183368972319f5033b6f12",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-pthread",
+        "-Iapache",
+        "tests/test_apache_process.c",
+        "apache/cmotive_process.c",
+        "-o",
+        "/tmp/cmotive-process-test-mpgbwfhp/process-test"
+      ],
+      "exit_code": 0,
+      "instrumented": false,
+      "output": "PASS: 135 isolated request-process checks, eight concurrent invocations\n"
+    }
+  ],
+  "production_ready": false,
+  "requests": [],
+  "servers": [],
+  "skipped": 0,
+  "started_utc": "20261215T093447520011Z",
+  "status": "FAIL",
+  "tests_run": 2
+}

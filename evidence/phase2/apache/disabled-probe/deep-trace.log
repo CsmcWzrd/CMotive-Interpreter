@@ -1,0 +1,14 @@
+test_deep_trace_is_bounded_and_marks_truncation (__main__.RuntimeDiagnostics.test_deep_trace_is_bounded_and_marks_truncation) ... FAIL
+
+======================================================================
+FAIL: test_deep_trace_is_bounded_and_marks_truncation (__main__.RuntimeDiagnostics.test_deep_trace_is_bounded_and_marks_truncation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_runtime_diagnostics.py", line 127, in test_deep_trace_is_bounded_and_marks_truncation
+    self.assertIn(b"[call stack truncated]", result.stderr)
+AssertionError: b'[call stack truncated]' not found in b"CMotive: CMotive user exception\nCall stack:\ncurrent instr.: 'CM_CMotiveDefault__DiagnosticDepth__1_i32_p0_a0_q0' pc 3517 ((file unknown):1185)\ncalled from Sub 'CM_CMotiveDefault__DiagnosticDepth__1_i32_p0_a0_q0' pc 3476 ((file unknown):1177)\n... call repeated 79 times\ncalled from Sub 'cmotive_entry' pc 3571 ((file unknown):1201)\n\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.087s
+
+FAILED (failures=1)

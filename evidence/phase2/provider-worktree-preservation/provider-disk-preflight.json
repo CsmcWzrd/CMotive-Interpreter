@@ -1,0 +1,922 @@
+{
+  "format": 1,
+  "scope": "read-only provider worktree disk/provenance inspection; no reclamation performed",
+  "files_deleted_or_moved": false,
+  "generated_worktree_candidates": [
+    {
+      "path": "3rd_party/build/backend-icu-_c1v3knd",
+      "allocated_bytes": 689590272,
+      "regular_file_bytes": 671204545,
+      "regular_files": 6319,
+      "symlinks": 25
+    },
+    {
+      "path": "3rd_party/build/backend-icu-jy8yt31e",
+      "allocated_bytes": 689598464,
+      "regular_file_bytes": 671204545,
+      "regular_files": 6319,
+      "symlinks": 25
+    },
+    {
+      "path": "3rd_party/build/backend-icu-kreysjca",
+      "allocated_bytes": 689598464,
+      "regular_file_bytes": 671204545,
+      "regular_files": 6319,
+      "symlinks": 25
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-7sya8cvt",
+      "allocated_bytes": 10551296,
+      "regular_file_bytes": 9672035,
+      "regular_files": 287,
+      "symlinks": 4
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-d5r7u1bg",
+      "allocated_bytes": 10551296,
+      "regular_file_bytes": 9672037,
+      "regular_files": 287,
+      "symlinks": 4
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-usd1zsmz",
+      "allocated_bytes": 10551296,
+      "regular_file_bytes": 9672035,
+      "regular_files": 287,
+      "symlinks": 4
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-8o2wcugm",
+      "allocated_bytes": 10936320,
+      "regular_file_bytes": 9696109,
+      "regular_files": 405,
+      "symlinks": 8
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-eq2tq0m2",
+      "allocated_bytes": 10936320,
+      "regular_file_bytes": 9696109,
+      "regular_files": 405,
+      "symlinks": 8
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-obm33v0r",
+      "allocated_bytes": 10936320,
+      "regular_file_bytes": 9696109,
+      "regular_files": 405,
+      "symlinks": 8
+    },
+    {
+      "path": "3rd_party/build/curl-modified-fz_w3wzu",
+      "allocated_bytes": 39231488,
+      "regular_file_bytes": 24642923,
+      "regular_files": 5119,
+      "symlinks": 0
+    },
+    {
+      "path": "3rd_party/build/curl-modified-ic4ysx92",
+      "allocated_bytes": 62750720,
+      "regular_file_bytes": 44413560,
+      "regular_files": 6759,
+      "symlinks": 5
+    },
+    {
+      "path": "3rd_party/build/curl-modified-la7o05gm",
+      "allocated_bytes": 62754816,
+      "regular_file_bytes": 44413560,
+      "regular_files": 6759,
+      "symlinks": 5
+    },
+    {
+      "path": "3rd_party/build/curl-modified-m7ab_54z",
+      "allocated_bytes": 55730176,
+      "regular_file_bytes": 38860659,
+      "regular_files": 6042,
+      "symlinks": 3
+    },
+    {
+      "path": "3rd_party/build/curl-modified-ozc1dwwu",
+      "allocated_bytes": 62754816,
+      "regular_file_bytes": 44413560,
+      "regular_files": 6759,
+      "symlinks": 5
+    },
+    {
+      "path": "3rd_party/build/relocated-sdk",
+      "allocated_bytes": 249085952,
+      "regular_file_bytes": 245536611,
+      "regular_files": 1450,
+      "symlinks": 0
+    },
+    {
+      "path": "3rd_party/build/tmp",
+      "allocated_bytes": 4096,
+      "regular_file_bytes": 0,
+      "regular_files": 0,
+      "symlinks": 0
+    },
+    {
+      "path": "3rd_party/sources/backend-icu-658z5sr_",
+      "allocated_bytes": 128483328,
+      "regular_file_bytes": 122590192,
+      "regular_files": 2487,
+      "symlinks": 0
+    },
+    {
+      "path": "3rd_party/sources/backend-icu-t0fxiel4",
+      "allocated_bytes": 128483328,
+      "regular_file_bytes": 122590192,
+      "regular_files": 2487,
+      "symlinks": 0
+    },
+    {
+      "path": "3rd_party/sources/backend-icu-w852xufb",
+      "allocated_bytes": 128483328,
+      "regular_file_bytes": 122590192,
+      "regular_files": 2487,
+      "symlinks": 0
+    },
+    {
+      "path": "3rd_party/sources/backend-libxml2-ctoeg0ex",
+      "allocated_bytes": 57753600,
+      "regular_file_bytes": 42464381,
+      "regular_files": 4426,
+      "symlinks": 0
+    },
+    {
+      "path": "3rd_party/sources/backend-libxml2-fa5h6cpd",
+      "allocated_bytes": 57753600,
+      "regular_file_bytes": 42464381,
+      "regular_files": 4426,
+      "symlinks": 0
+    },
+    {
+      "path": "3rd_party/sources/backend-libxml2-twu237n5",
+      "allocated_bytes": 57753600,
+      "regular_file_bytes": 42464381,
+      "regular_files": 4426,
+      "symlinks": 0
+    },
+    {
+      "path": "3rd_party/sources/backend-pcre2-5wx_kz6_",
+      "allocated_bytes": 15048704,
+      "regular_file_bytes": 13813672,
+      "regular_files": 493,
+      "symlinks": 0
+    },
+    {
+      "path": "3rd_party/sources/backend-pcre2-up7cw6jw",
+      "allocated_bytes": 15048704,
+      "regular_file_bytes": 13813672,
+      "regular_files": 493,
+      "symlinks": 0
+    },
+    {
+      "path": "3rd_party/sources/backend-pcre2-xp2i23xq",
+      "allocated_bytes": 15048704,
+      "regular_file_bytes": 13813672,
+      "regular_files": 493,
+      "symlinks": 0
+    }
+  ],
+  "estimated_reclaimable_allocated_bytes": 3269419008,
+  "external_hardlink_groups": [],
+  "latest_completed_build_paths": {
+    "icu": {
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/sources/backend-icu-w852xufb/icu",
+      "build": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-icu-_c1v3knd/build"
+    },
+    "libxml2": {
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/sources/backend-libxml2-fa5h6cpd/libxml2-2.15.4",
+      "build": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-libxml2-usd1zsmz/build"
+    },
+    "pcre2": {
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/sources/backend-pcre2-5wx_kz6_/pcre2-10.49",
+      "build": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-8o2wcugm/build"
+    },
+    "curl": {
+      "source": "build/curl-modified-la7o05gm/curl-8.24.0"
+    }
+  },
+  "retained_backend_sdk_proof_files": 60,
+  "sdk_read_only_probe": {
+    "status": "PASS",
+    "method": "Python audit denied open/scandir/listdir under the two generated worktree prefixes; current SDK verification and manifests completed with zero forbidden accesses",
+    "curl_state": "READY",
+    "backend_state": "READY",
+    "sdk_files": 1510,
+    "locked_libraries": 12,
+    "shared_source_inputs": 164,
+    "clean_build_source_inputs": 293,
+    "forbidden_access_attempts": 0,
+    "broad_tests_executed": false
+  },
+  "supplemental_diagnostics": [
+    {
+      "path": "3rd_party/build/backend-icu-_c1v3knd/build/config.status",
+      "sha256": "8a571bffe91f25012e8a0b830107daa22909dc855773d31ab707c02c2a5dfe4b",
+      "bytes": 35709,
+      "mode": "0755",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-icu-_c1v3knd/build/config.log",
+      "sha256": "575442bdc54af21401a68abb3b79168e899d0586c43f8f658c206ac78e5af591",
+      "bytes": 43439,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-icu-jy8yt31e/build/config.status",
+      "sha256": "6ae05cd897977727ea4379e64449c39b2f413f27081ecada8559eb681bc66af5",
+      "bytes": 35709,
+      "mode": "0755",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-icu-jy8yt31e/build/config.log",
+      "sha256": "323beab2a16df02fab21ebbb3054afaa141314a578666442e7299c3167c92872",
+      "bytes": 43439,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-icu-kreysjca/build/config.status",
+      "sha256": "18866b23e44ac476e429f4cf5986936503928c5fff81780746f47656979da78c",
+      "bytes": 35709,
+      "mode": "0755",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-icu-kreysjca/build/config.log",
+      "sha256": "f21b8a37660538ebbba1414f5ea6ae6dad51eab6b4070107814314d982499558",
+      "bytes": 43439,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-7sya8cvt/build/Testing/Temporary/CTestCostData.txt",
+      "sha256": "eff5637f726aac466ec4381ba75802603a30c3a6e5c22b7906c985f275da82dd",
+      "bytes": 176,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-7sya8cvt/build/Testing/Temporary/LastTest.log",
+      "sha256": "8a809ca23049d772bb865c2a43715b27e38dd427c54712ca6c81370578f3be92",
+      "bytes": 5934,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-7sya8cvt/build/CMakeFiles/CMakeConfigureLog.yaml",
+      "sha256": "edebe86279e54ae4aee89b27e18d11453d158068a8af91a54fb319f004ca0bef",
+      "bytes": 97751,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-7sya8cvt/build/CMakeCache.txt",
+      "sha256": "470c9de3c6caf38927dc2c9a97d3e8d379f140c1549cf2e19b90f33fb7f91bcc",
+      "bytes": 23247,
+      "mode": "0644",
+      "identical_retained_copies": [
+        "evidence/phase2/provider/pre-receipt-fix/3rd_party/provenance/backend-libxml2-configuration.txt"
+      ]
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-d5r7u1bg/build/Testing/Temporary/CTestCostData.txt",
+      "sha256": "f4d91fcdd611c987a723199d27eaf604fac0e34874b25cbe50e2430a546a072d",
+      "bytes": 178,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-d5r7u1bg/build/Testing/Temporary/LastTest.log",
+      "sha256": "c1c28047594894445ca371b5d7010154770088c53806973b5c5a4b9c4a6ddd81",
+      "bytes": 5934,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-d5r7u1bg/build/CMakeFiles/CMakeConfigureLog.yaml",
+      "sha256": "1049fd2e4f223237d9e6e3372166ff7c6f9a2f85c49856c4cfde2fa889b23063",
+      "bytes": 97751,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-d5r7u1bg/build/CMakeCache.txt",
+      "sha256": "6d4af8d515e113a8c7d1a424ba4ac6660f36c4f27e2bf3b008b5b5204f18d4bd",
+      "bytes": 23247,
+      "mode": "0644",
+      "identical_retained_copies": [
+        "evidence/phase2/provider/pre-link-fix/3rd_party/provenance/backend-libxml2-configuration.txt"
+      ]
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-usd1zsmz/build/Testing/Temporary/CTestCostData.txt",
+      "sha256": "df3fa19e913672ac2765f2372dd7d631b86f81e539d1b58112bf5d183ec416e6",
+      "bytes": 176,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-usd1zsmz/build/Testing/Temporary/LastTest.log",
+      "sha256": "8b9b0ffa77b56345435f09975efd8f41d7310d3625e18ec2abe59e4cf6da4af8",
+      "bytes": 5934,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-usd1zsmz/build/CMakeFiles/CMakeConfigureLog.yaml",
+      "sha256": "c56706242e11eb2e48f49628db9c74da69b411e98b2152100aa926f787cb1f77",
+      "bytes": 97751,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-usd1zsmz/build/CMakeCache.txt",
+      "sha256": "9eef0f345c3bb7cdbe62e0c9d350b48c6a65c9f5205a41a1d43b22a8245928a0",
+      "bytes": 23247,
+      "mode": "0644",
+      "identical_retained_copies": [
+        "3rd_party/provenance/backend-libxml2-configuration.txt",
+        "3rd_party/install/share/cmotive/backend-provenance/provenance/backend-libxml2-configuration.txt"
+      ]
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-8o2wcugm/build/Testing/Temporary/CTestCostData.txt",
+      "sha256": "145e5bfa784d67806c81a025a78545fe8f9769db3f7abaf651c03bf9c4241d96",
+      "bytes": 55,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-8o2wcugm/build/Testing/Temporary/LastTest.log",
+      "sha256": "f6929075d412714f4ee3d61ae419cb47b42c60438ee7b939a7f552fb0d14886e",
+      "bytes": 3712,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-8o2wcugm/build/CMakeFiles/CMakeConfigureLog.yaml",
+      "sha256": "3a23891a8db2243428d6a5e852968031ff51ef530287bb76d5c09b629a399038",
+      "bytes": 303524,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-8o2wcugm/build/CMakeFiles/CMakeScratch/CheckVscript/build/CMakeCache.txt",
+      "sha256": "574213558b442e3d28854bd079376c6f6afdae0075e128cf90898d92ca1bd839",
+      "bytes": 11689,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-8o2wcugm/build/CMakeCache.txt",
+      "sha256": "a6e3b95156447e11754f95a9b1e64cf09afdd45d011c1dde928214e62bad7768",
+      "bytes": 24530,
+      "mode": "0644",
+      "identical_retained_copies": [
+        "3rd_party/provenance/backend-pcre2-configuration.txt",
+        "3rd_party/install/share/cmotive/backend-provenance/provenance/backend-pcre2-configuration.txt"
+      ]
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-eq2tq0m2/build/Testing/Temporary/CTestCostData.txt",
+      "sha256": "edb52a4aec1f31c8d967807eb2e9f568bcba5350be1122af841c989643e58420",
+      "bytes": 55,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-eq2tq0m2/build/Testing/Temporary/LastTest.log",
+      "sha256": "585f1f8e2664a1a737abef1b69fb773ce946526c7f615340760b62f7f0ed8ae0",
+      "bytes": 3712,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-eq2tq0m2/build/CMakeFiles/CMakeConfigureLog.yaml",
+      "sha256": "35623abf4717fc901f509781ecfd26696df39307d3faebce7df252d16c982fa7",
+      "bytes": 303524,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-eq2tq0m2/build/CMakeFiles/CMakeScratch/CheckVscript/build/CMakeCache.txt",
+      "sha256": "4f060e5c88a5c5c92d66bb4bb4fad0673b58442b414efb87ae4b25ff952e7313",
+      "bytes": 11689,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-eq2tq0m2/build/CMakeCache.txt",
+      "sha256": "6f114fbedce382a425a1e68a76d6946521cce32a72245a480106d2ac3e2a3c04",
+      "bytes": 24530,
+      "mode": "0644",
+      "identical_retained_copies": [
+        "evidence/phase2/provider/pre-receipt-fix/3rd_party/provenance/backend-pcre2-configuration.txt"
+      ]
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-obm33v0r/build/Testing/Temporary/CTestCostData.txt",
+      "sha256": "59c854631c6c81ee3b39149dcbc971e89ad1d922b54e03941930646e369f3c12",
+      "bytes": 55,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-obm33v0r/build/Testing/Temporary/LastTest.log",
+      "sha256": "d48d2f95bf4add5d1f1bf17e2d5fe6f164bc7a0e08d1d7d6166095b5ce35bb1b",
+      "bytes": 3712,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-obm33v0r/build/CMakeFiles/CMakeConfigureLog.yaml",
+      "sha256": "ddb1be864eec8676348628d9388d00e997ad42c2d0e33dd00239c28d8f95c6b9",
+      "bytes": 303524,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-obm33v0r/build/CMakeFiles/CMakeScratch/CheckVscript/build/CMakeCache.txt",
+      "sha256": "b849138a28966119b83484fc9ee3d3abc612219b57cbcdc7b1e4aebb57f3402f",
+      "bytes": 11689,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-obm33v0r/build/CMakeCache.txt",
+      "sha256": "10ab7195f971d4b8bac5a7cbf7fa49862112e4d255a3a76444c4c06219216fc2",
+      "bytes": 24530,
+      "mode": "0644",
+      "identical_retained_copies": [
+        "evidence/phase2/provider/pre-link-fix/3rd_party/provenance/backend-pcre2-configuration.txt"
+      ]
+    },
+    {
+      "path": "3rd_party/build/curl-modified-fz_w3wzu/curl-8.24.0/config.status",
+      "sha256": "4083dbfebe0a57e30f8f151f12bc32c20ea6e9e3881bb86742656319905f3a35",
+      "bytes": 80597,
+      "mode": "0755",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-fz_w3wzu/curl-8.24.0/lib/curl_config.h",
+      "sha256": "7b43cba572e3480f120231b2c0f1a23c5eb6d4a05b1add6c4ca0a947689f9bc8",
+      "bytes": 24349,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-fz_w3wzu/curl-8.24.0/config.log",
+      "sha256": "de5bf6b9d80d91279882552f63293f4d74000f7e4a77465edfe8d99e58be13d0",
+      "bytes": 424718,
+      "mode": "0644",
+      "identical_retained_copies": [
+        "evidence/phase2/provider/curl-attempt3/3rd_party/build/curl-modified-fz_w3wzu/curl-8.24.0/config.log"
+      ]
+    },
+    {
+      "path": "3rd_party/build/curl-modified-ic4ysx92/curl-8.24.0/config.status",
+      "sha256": "729fd4ebc65e4b604352a5459b8d77a73dbcf1fb6dc08be6d8444de1ed376285",
+      "bytes": 80597,
+      "mode": "0755",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-ic4ysx92/curl-8.24.0/lib/curl_config.h",
+      "sha256": "7b43cba572e3480f120231b2c0f1a23c5eb6d4a05b1add6c4ca0a947689f9bc8",
+      "bytes": 24349,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-ic4ysx92/curl-8.24.0/config.log",
+      "sha256": "a0fe298dcb6798b6746cb7b551338fe8b17767223f8a64a783ed99a971a67057",
+      "bytes": 427900,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-la7o05gm/curl-8.24.0/config.status",
+      "sha256": "ab4294c7bb061cb211f6ea1149548ff85d1f6b196160b93d444d23580f1c9a28",
+      "bytes": 80597,
+      "mode": "0755",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-la7o05gm/curl-8.24.0/lib/curl_config.h",
+      "sha256": "7b43cba572e3480f120231b2c0f1a23c5eb6d4a05b1add6c4ca0a947689f9bc8",
+      "bytes": 24349,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-la7o05gm/curl-8.24.0/config.log",
+      "sha256": "5ef27b3f4f87fd2e0bd7f1b27635a07212606bfea5c499d7c77ff6a8d18b7824",
+      "bytes": 427900,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-m7ab_54z/curl-8.24.0/config.status",
+      "sha256": "6788e0afc64d755502d3d8848b98700d64dd01210728762cc4517c6a44903d55",
+      "bytes": 80597,
+      "mode": "0755",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-m7ab_54z/curl-8.24.0/lib/curl_config.h",
+      "sha256": "7b43cba572e3480f120231b2c0f1a23c5eb6d4a05b1add6c4ca0a947689f9bc8",
+      "bytes": 24349,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-m7ab_54z/curl-8.24.0/config.log",
+      "sha256": "ad0b91b07713ad2cd23a1595ab4da084b41184caea6e3e44614060812d569301",
+      "bytes": 427900,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-ozc1dwwu/curl-8.24.0/config.status",
+      "sha256": "a1164c77840aa2f5a1e74c7d59a4dd18f16e8027a750b3a7b081bc71a1d4aaf4",
+      "bytes": 80597,
+      "mode": "0755",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-ozc1dwwu/curl-8.24.0/lib/curl_config.h",
+      "sha256": "7b43cba572e3480f120231b2c0f1a23c5eb6d4a05b1add6c4ca0a947689f9bc8",
+      "bytes": 24349,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-ozc1dwwu/curl-8.24.0/config.log",
+      "sha256": "ff1ffd93121233aff38f8c04c27c0a780e66c03bbb45a147b8b32fddebbf6017",
+      "bytes": 427900,
+      "mode": "0644",
+      "identical_retained_copies": []
+    }
+  ],
+  "supplemental_not_yet_retained": [
+    {
+      "path": "3rd_party/build/backend-icu-_c1v3knd/build/config.status",
+      "sha256": "8a571bffe91f25012e8a0b830107daa22909dc855773d31ab707c02c2a5dfe4b",
+      "bytes": 35709,
+      "mode": "0755",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-icu-_c1v3knd/build/config.log",
+      "sha256": "575442bdc54af21401a68abb3b79168e899d0586c43f8f658c206ac78e5af591",
+      "bytes": 43439,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-icu-jy8yt31e/build/config.status",
+      "sha256": "6ae05cd897977727ea4379e64449c39b2f413f27081ecada8559eb681bc66af5",
+      "bytes": 35709,
+      "mode": "0755",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-icu-jy8yt31e/build/config.log",
+      "sha256": "323beab2a16df02fab21ebbb3054afaa141314a578666442e7299c3167c92872",
+      "bytes": 43439,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-icu-kreysjca/build/config.status",
+      "sha256": "18866b23e44ac476e429f4cf5986936503928c5fff81780746f47656979da78c",
+      "bytes": 35709,
+      "mode": "0755",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-icu-kreysjca/build/config.log",
+      "sha256": "f21b8a37660538ebbba1414f5ea6ae6dad51eab6b4070107814314d982499558",
+      "bytes": 43439,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-7sya8cvt/build/Testing/Temporary/CTestCostData.txt",
+      "sha256": "eff5637f726aac466ec4381ba75802603a30c3a6e5c22b7906c985f275da82dd",
+      "bytes": 176,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-7sya8cvt/build/Testing/Temporary/LastTest.log",
+      "sha256": "8a809ca23049d772bb865c2a43715b27e38dd427c54712ca6c81370578f3be92",
+      "bytes": 5934,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-7sya8cvt/build/CMakeFiles/CMakeConfigureLog.yaml",
+      "sha256": "edebe86279e54ae4aee89b27e18d11453d158068a8af91a54fb319f004ca0bef",
+      "bytes": 97751,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-d5r7u1bg/build/Testing/Temporary/CTestCostData.txt",
+      "sha256": "f4d91fcdd611c987a723199d27eaf604fac0e34874b25cbe50e2430a546a072d",
+      "bytes": 178,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-d5r7u1bg/build/Testing/Temporary/LastTest.log",
+      "sha256": "c1c28047594894445ca371b5d7010154770088c53806973b5c5a4b9c4a6ddd81",
+      "bytes": 5934,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-d5r7u1bg/build/CMakeFiles/CMakeConfigureLog.yaml",
+      "sha256": "1049fd2e4f223237d9e6e3372166ff7c6f9a2f85c49856c4cfde2fa889b23063",
+      "bytes": 97751,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-usd1zsmz/build/Testing/Temporary/CTestCostData.txt",
+      "sha256": "df3fa19e913672ac2765f2372dd7d631b86f81e539d1b58112bf5d183ec416e6",
+      "bytes": 176,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-usd1zsmz/build/Testing/Temporary/LastTest.log",
+      "sha256": "8b9b0ffa77b56345435f09975efd8f41d7310d3625e18ec2abe59e4cf6da4af8",
+      "bytes": 5934,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-libxml2-usd1zsmz/build/CMakeFiles/CMakeConfigureLog.yaml",
+      "sha256": "c56706242e11eb2e48f49628db9c74da69b411e98b2152100aa926f787cb1f77",
+      "bytes": 97751,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-8o2wcugm/build/Testing/Temporary/CTestCostData.txt",
+      "sha256": "145e5bfa784d67806c81a025a78545fe8f9769db3f7abaf651c03bf9c4241d96",
+      "bytes": 55,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-8o2wcugm/build/Testing/Temporary/LastTest.log",
+      "sha256": "f6929075d412714f4ee3d61ae419cb47b42c60438ee7b939a7f552fb0d14886e",
+      "bytes": 3712,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-8o2wcugm/build/CMakeFiles/CMakeConfigureLog.yaml",
+      "sha256": "3a23891a8db2243428d6a5e852968031ff51ef530287bb76d5c09b629a399038",
+      "bytes": 303524,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-8o2wcugm/build/CMakeFiles/CMakeScratch/CheckVscript/build/CMakeCache.txt",
+      "sha256": "574213558b442e3d28854bd079376c6f6afdae0075e128cf90898d92ca1bd839",
+      "bytes": 11689,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-eq2tq0m2/build/Testing/Temporary/CTestCostData.txt",
+      "sha256": "edb52a4aec1f31c8d967807eb2e9f568bcba5350be1122af841c989643e58420",
+      "bytes": 55,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-eq2tq0m2/build/Testing/Temporary/LastTest.log",
+      "sha256": "585f1f8e2664a1a737abef1b69fb773ce946526c7f615340760b62f7f0ed8ae0",
+      "bytes": 3712,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-eq2tq0m2/build/CMakeFiles/CMakeConfigureLog.yaml",
+      "sha256": "35623abf4717fc901f509781ecfd26696df39307d3faebce7df252d16c982fa7",
+      "bytes": 303524,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-eq2tq0m2/build/CMakeFiles/CMakeScratch/CheckVscript/build/CMakeCache.txt",
+      "sha256": "4f060e5c88a5c5c92d66bb4bb4fad0673b58442b414efb87ae4b25ff952e7313",
+      "bytes": 11689,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-obm33v0r/build/Testing/Temporary/CTestCostData.txt",
+      "sha256": "59c854631c6c81ee3b39149dcbc971e89ad1d922b54e03941930646e369f3c12",
+      "bytes": 55,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-obm33v0r/build/Testing/Temporary/LastTest.log",
+      "sha256": "d48d2f95bf4add5d1f1bf17e2d5fe6f164bc7a0e08d1d7d6166095b5ce35bb1b",
+      "bytes": 3712,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-obm33v0r/build/CMakeFiles/CMakeConfigureLog.yaml",
+      "sha256": "ddb1be864eec8676348628d9388d00e997ad42c2d0e33dd00239c28d8f95c6b9",
+      "bytes": 303524,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/backend-pcre2-obm33v0r/build/CMakeFiles/CMakeScratch/CheckVscript/build/CMakeCache.txt",
+      "sha256": "b849138a28966119b83484fc9ee3d3abc612219b57cbcdc7b1e4aebb57f3402f",
+      "bytes": 11689,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-fz_w3wzu/curl-8.24.0/config.status",
+      "sha256": "4083dbfebe0a57e30f8f151f12bc32c20ea6e9e3881bb86742656319905f3a35",
+      "bytes": 80597,
+      "mode": "0755",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-fz_w3wzu/curl-8.24.0/lib/curl_config.h",
+      "sha256": "7b43cba572e3480f120231b2c0f1a23c5eb6d4a05b1add6c4ca0a947689f9bc8",
+      "bytes": 24349,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-ic4ysx92/curl-8.24.0/config.status",
+      "sha256": "729fd4ebc65e4b604352a5459b8d77a73dbcf1fb6dc08be6d8444de1ed376285",
+      "bytes": 80597,
+      "mode": "0755",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-ic4ysx92/curl-8.24.0/lib/curl_config.h",
+      "sha256": "7b43cba572e3480f120231b2c0f1a23c5eb6d4a05b1add6c4ca0a947689f9bc8",
+      "bytes": 24349,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-ic4ysx92/curl-8.24.0/config.log",
+      "sha256": "a0fe298dcb6798b6746cb7b551338fe8b17767223f8a64a783ed99a971a67057",
+      "bytes": 427900,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-la7o05gm/curl-8.24.0/config.status",
+      "sha256": "ab4294c7bb061cb211f6ea1149548ff85d1f6b196160b93d444d23580f1c9a28",
+      "bytes": 80597,
+      "mode": "0755",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-la7o05gm/curl-8.24.0/lib/curl_config.h",
+      "sha256": "7b43cba572e3480f120231b2c0f1a23c5eb6d4a05b1add6c4ca0a947689f9bc8",
+      "bytes": 24349,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-la7o05gm/curl-8.24.0/config.log",
+      "sha256": "5ef27b3f4f87fd2e0bd7f1b27635a07212606bfea5c499d7c77ff6a8d18b7824",
+      "bytes": 427900,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-m7ab_54z/curl-8.24.0/config.status",
+      "sha256": "6788e0afc64d755502d3d8848b98700d64dd01210728762cc4517c6a44903d55",
+      "bytes": 80597,
+      "mode": "0755",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-m7ab_54z/curl-8.24.0/lib/curl_config.h",
+      "sha256": "7b43cba572e3480f120231b2c0f1a23c5eb6d4a05b1add6c4ca0a947689f9bc8",
+      "bytes": 24349,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-m7ab_54z/curl-8.24.0/config.log",
+      "sha256": "ad0b91b07713ad2cd23a1595ab4da084b41184caea6e3e44614060812d569301",
+      "bytes": 427900,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-ozc1dwwu/curl-8.24.0/config.status",
+      "sha256": "a1164c77840aa2f5a1e74c7d59a4dd18f16e8027a750b3a7b081bc71a1d4aaf4",
+      "bytes": 80597,
+      "mode": "0755",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-ozc1dwwu/curl-8.24.0/lib/curl_config.h",
+      "sha256": "7b43cba572e3480f120231b2c0f1a23c5eb6d4a05b1add6c4ca0a947689f9bc8",
+      "bytes": 24349,
+      "mode": "0644",
+      "identical_retained_copies": []
+    },
+    {
+      "path": "3rd_party/build/curl-modified-ozc1dwwu/curl-8.24.0/config.log",
+      "sha256": "ff1ffd93121233aff38f8c04c27c0a780e66c03bbb45a147b8b32fddebbf6017",
+      "bytes": 427900,
+      "mode": "0644",
+      "identical_retained_copies": []
+    }
+  ],
+  "supplemental_not_yet_retained_bytes": 3742299,
+  "retain_unchanged": [
+    "3rd_party/install",
+    "3rd_party/downloads",
+    "3rd_party/licenses",
+    "3rd_party/source-verification",
+    "3rd_party/provenance",
+    "3rd_party/logs",
+    "3rd_party/test-downloads",
+    "3rd_party/test-tools",
+    "3rd_party/tools",
+    "evidence/phase2/provider",
+    "vendor/parrot-master",
+    "vendor/parrot-source-8.2.0.zip",
+    "lib/libparrot.so.8.2.0",
+    "closed native/instrumentation/race evidence and their bound trees"
+  ],
+  "check_warning": "Do not run relocate.py --audit-only as a read-only check: it recreates build/relocated-sdk and overwrites provenance/loader-audit.json. Use curl_patch/backend_providers verify-sdk helpers and network_build.sdk_manifest instead.",
+  "limitations": [
+    "Deletion would discard intermediate objects, full upstream staging installs and generated test binaries; pinned archives and recipes allow fresh rebuild, not byte-identical recreation of old build directories.",
+    "Current command logs/configuration summaries and published proof already remain outside candidates. Preserve the small supplemental diagnostics before cleanup to retain deeper configure/CTest details.",
+    "An existing READY SDK can be replayed without these trees; a future recipe-changing provider build still requires new execution and publication."
+  ],
+  "retained_failure_packet_checks": [
+    {
+      "path": "evidence/phase2/provider/pre-link-fix",
+      "verified_manifest_files": 70,
+      "issues": []
+    },
+    {
+      "path": "evidence/phase2/provider/pre-receipt-fix",
+      "verified_manifest_files": 92,
+      "issues": []
+    },
+    {
+      "path": "evidence/phase2/provider/curl-attempt3",
+      "verified_manifest_files": 5,
+      "issues": []
+    }
+  ],
+  "current_curl_raw_proof_checked": {
+    "four_build_steps": true,
+    "patch_command_and_log": true,
+    "application_aggregate": true,
+    "loader_audit": true,
+    "issues": []
+  },
+  "suggested_supplemental_retention": {
+    "choice": "Copy all48 diagnostic metadata files with hashes before checkpoint/cleanup; deduplication is optional",
+    "files": 48,
+    "logical_bytes": 4310348
+  },
+  "group_allocated_bytes": {
+    "ICU_builds_3": 2068787200,
+    "all_provider_sources_9": 603856896,
+    "curl_worktrees_5": 283222016,
+    "relocated_SDK_copy": 249085952,
+    "XML_builds_3": 31653888,
+    "PCRE2_builds_3": 32808960,
+    "empty_tmp": 4096
+  },
+  "if_retaining_latest_provider_worktrees": {
+    "reclaimable_older_attempts_plus_relocation_copy_and_tmp_bytes": 2294300672,
+    "remaining_latest_four_provider_builds_and_three_source_trees_bytes": 975118336
+  }
+}

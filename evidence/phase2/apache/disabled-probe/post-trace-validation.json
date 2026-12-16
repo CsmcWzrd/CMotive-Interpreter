@@ -1,0 +1,128 @@
+{
+  "profile": "provider-disabled diagnostic commands",
+  "records": [
+    {
+      "name": "post-trace-stdlib-CMotiveAndObjective",
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/CMotiveAndObjective.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "--library",
+        "--module",
+        "CMotiveAndObjective",
+        "-o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/stdlib/CMotiveAndObjective.exz"
+      ],
+      "exit_code": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "post-trace-stdlib-Sys",
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/Sys.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "--library",
+        "--module",
+        "Sys",
+        "-o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/stdlib/Sys.exz"
+      ],
+      "exit_code": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "post-trace-stdlib-SysSTL",
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/SysSTL.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "--library",
+        "--module",
+        "SysSTL",
+        "-o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/stdlib/SysSTL.exz"
+      ],
+      "exit_code": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "post-trace-demo-compile",
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC",
+        "examples/phase2-backend-demo.CMOT",
+        "--link",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/stdlib/Sys.exz",
+        "-o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/backend-demo.exz"
+      ],
+      "exit_code": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "deep-trace-distinct-frames",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_runtime_diagnostics.py",
+        "RuntimeDiagnostics.test_deep_trace_is_bounded_and_marks_truncation"
+      ],
+      "exit_code": 0,
+      "output_sha256": "1331e5e1e20dc09765a105436a460a986583122b447811e9a68039db4a1fa7c2"
+    },
+    {
+      "name": "trace-lifetime-build",
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-Isrc",
+        "-Ivendor/parrot-master/include",
+        "tests/test_parrot_lifetime_paths.c",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/platform.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_unicode.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_services.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/tool_images.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_bridge.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_xml.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_web.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_backend.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_quic.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_transfer.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/compiler.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/tool_services.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/exz.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/source.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_database.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/preprocess.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/parrot_bridge.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_tls.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_ssh.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_regex.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_snmp.o",
+        "-L/workspace/scratch/91d2091f9332/cmotive-phase2/lib",
+        "-Wl,-rpath,/workspace/scratch/91d2091f9332/cmotive-phase2/lib",
+        "-l:libparrot.so.8.2.0",
+        "-l:liblzma.so.5",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/lifetime-paths"
+      ],
+      "exit_code": 1,
+      "output_sha256": "83f73f1f473dda6fc24b625b97b00b9b5d6cd094642fe0119c2d930840d6598c"
+    }
+  ],
+  "artifacts": {
+    "bin/build-tool-images": "1fa4d923639b32b3090a02563ef911f3a1f8875095838040f5868067765f8c6c",
+    "bin/CMotive": "5d3d3ceccd08d5bb074d10b066a53057664ea9c0ebaf5a0476cbdbc4349a9aae",
+    "bin/CMotiveBCC": "34083a126e87ab1c22ca8ccb937a97277586d5053808152f7cde21119f9f4ed9",
+    "libexec/CMotiveBCC.exz": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47",
+    "libexec/CMotive.exz": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e",
+    "stdlib/CMotiveAndObjective.exz": "f95b8c46badcb1c17b4774156d520fa87e9992a6e7f343e90eeabfcff32eb3c9",
+    "stdlib/SysSTL.exz": "341c3d9c65f9d6153f3bd2d450c898c83409737e0dabbd72276512ad6940700e",
+    "stdlib/Sys.exz": "86b674bfebbfd6d45233f434c812261e0d46922265a7d4a08b0d3702eec39f04"
+  }
+}

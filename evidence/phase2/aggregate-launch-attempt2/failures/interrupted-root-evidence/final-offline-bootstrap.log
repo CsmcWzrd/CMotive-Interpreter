@@ -1,0 +1,7 @@
+patching file compilers/imcc/imcc.l
+patching file compilers/imcc/imclexer.c
+Parrot source: /workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master
+Runtime library: /workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0
+make: Nothing to be done for 'all'.
+bin/CMotiveBCC stdlib/CMotiveAndObjective.CMOT -I stdlib/include --library --module CMotiveAndObjective -o stdlib/CMotiveAndObjective.exz
+Built native CMotive, CMotiveBCC, and interpreted standard library.

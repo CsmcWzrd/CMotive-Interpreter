@@ -1,0 +1,583 @@
+{
+  "canonical_inputs": [
+    {
+      "bytes": 15301,
+      "retained": "original/tests/test_unicode.py",
+      "sha256": "1cc137495529f292a6da1d4e25cbb0f743a467cb7e6563b1eff5dc9100e397a2",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_unicode.py"
+    },
+    {
+      "bytes": 23091,
+      "retained": "original/tests/test_unicode.c",
+      "sha256": "f0ece4f7f593239eeea807c62761bce44bc026e14c564a9a7d85ad45c21528c9",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_unicode.c"
+    },
+    {
+      "bytes": 3486,
+      "retained": "original/stdlib/include/Sys/Unicode.HMOT",
+      "sha256": "b3daed358d7e4d0dc86f8a33b6bfa115863b22eae5347ca7a1903f8a1bd5989e",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include/Sys/Unicode.HMOT"
+    },
+    {
+      "bytes": 21456,
+      "retained": "original/src/host_unicode.c",
+      "sha256": "745e81c8074756ac5a31ae739beaf986bf5429d529d3a0d31749cb10ab8f32c6",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/src/host_unicode.c"
+    },
+    {
+      "bytes": 902,
+      "retained": "original/src/unicode_intrinsics.def",
+      "sha256": "0e789b1c07a670daafedfffb6264a5c0355ed6f0bbc377a6a5c0578cc13e2dba",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/src/unicode_intrinsics.def"
+    },
+    {
+      "bytes": 230439,
+      "retained": "original/src/compiler.c",
+      "sha256": "ce1e1eff671bfc405788182f97aada5882f8b1df5467370ee9d7dbe5eda89438",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/src/compiler.c"
+    },
+    {
+      "bytes": 28349,
+      "retained": "original/src/host_bridge.c",
+      "sha256": "42d1353e29b10ac2fc1a60a8afdf1e5bd5f0b1662785bdc32a6fcdcc4c51a921",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/src/host_bridge.c"
+    },
+    {
+      "bytes": 75681,
+      "retained": "original/src/host_services.c",
+      "sha256": "caed1f5388caca987a393f6f2b8324a7ed0eaf9a4b9e3bc870e3b8cfe79d0a79",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/src/host_services.c"
+    },
+    {
+      "bytes": 14894,
+      "retained": "original/docs/UNICODE.md",
+      "sha256": "5cafa17346aa6a4e2da8a5de9ac28c57bcf641d111cdb3fb67b7fa50bb19ce88",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/docs/UNICODE.md"
+    },
+    {
+      "bytes": 6609,
+      "retained": "original/evidence/network-test_unicode.log",
+      "sha256": "fe52ca53c3070d52185080dd64be02f71469e039649388a11eb4d5406fcba2e2",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/network-test_unicode.log"
+    },
+    {
+      "bytes": 633,
+      "retained": "original/evidence/native-components-ordinary-unicode.log",
+      "sha256": "1121da25794e4161863aec9632ea80ac32b99961acb7a039cb30428cb0d4c93f",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/native-components-ordinary-unicode.log"
+    },
+    {
+      "bytes": 633,
+      "retained": "original/evidence/native-components-sanitized-unicode.log",
+      "sha256": "1121da25794e4161863aec9632ea80ac32b99961acb7a039cb30428cb0d4c93f",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/native-components-sanitized-unicode.log"
+    },
+    {
+      "bytes": 2166728,
+      "sha256": "9b4aed24638770b23cfaa06c8a10c697f1efb6adb81066699a817b01fc6da04e",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotive"
+    },
+    {
+      "bytes": 2166728,
+      "sha256": "e0b480f12ed2529f60e30c02071f96edeb4801821471b42310177917239e5894",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC"
+    },
+    {
+      "bytes": 118784,
+      "sha256": "86b674bfebbfd6d45233f434c812261e0d46922265a7d4a08b0d3702eec39f04",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/Sys.exz"
+    },
+    {
+      "bytes": 91733,
+      "sha256": "029f63101fc588c97df49b137f5cefda1bb4dca70aab290757848caaad3f3a0b",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/tools/native_evidence.py"
+    },
+    {
+      "sha256": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/libexec/CMotive.exz"
+    },
+    {
+      "sha256": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/libexec/CMotiveBCC.exz"
+    }
+  ],
+  "canonical_inputs_unchanged": true,
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/candidate/stdlib/Sys.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/candidate/stdlib/include",
+        "--library",
+        "--module",
+        "Sys",
+        "-o",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/candidate/stdlib/Sys.exz"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/candidate",
+      "elapsed_seconds": 2.033002703999955,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "id": "command-001",
+      "input_files": [
+        {
+          "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/candidate/stdlib/Sys.CMOT",
+          "sha256": "2d26ad48fbe4fe858e588311cc1c14057d1846b149027b055a60bd5f45e560ec"
+        }
+      ],
+      "output_artifact": {
+        "bytes": 118784,
+        "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/candidate/stdlib/Sys.exz",
+        "sha256": "7c3c31b0876ba10d32bf48034c7e8b0e7ae991dcfb4873ce63a2914b1530b23f"
+      },
+      "status": "COMPLETED",
+      "stderr": "focused-logs/command-001.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "focused-logs/command-001.stdout",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 90,
+      "tool_sha256": "e0b480f12ed2529f60e30c02071f96edeb4801821471b42310177917239e5894",
+      "tool_sha256_after": "e0b480f12ed2529f60e30c02071f96edeb4801821471b42310177917239e5894"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-1.CMOT",
+        "-o",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-1.exz",
+        "-I",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/candidate/stdlib/include"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject",
+      "elapsed_seconds": 0.1352891919996182,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "id": "command-002",
+      "input_files": [
+        {
+          "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-1.CMOT",
+          "sha256": "4179db83817d8baeb04a7e4f19afb5a4402c1421039b6c34746b1e77b66a947e"
+        }
+      ],
+      "output_artifact": {
+        "bytes": 16384,
+        "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-1.exz",
+        "sha256": "59de4df1d20710859038bd032fdac22b0d06555071a40cc4e724afbddcf2e7fd"
+      },
+      "status": "COMPLETED",
+      "stderr": "focused-logs/command-002.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "focused-logs/command-002.stdout",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 90,
+      "tool_sha256": "e0b480f12ed2529f60e30c02071f96edeb4801821471b42310177917239e5894",
+      "tool_sha256_after": "e0b480f12ed2529f60e30c02071f96edeb4801821471b42310177917239e5894"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotive",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-1.exz",
+        "--",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/input.bin",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/output.bin",
+        ""
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject",
+      "elapsed_seconds": 0.950809683999978,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "id": "command-003",
+      "input_files": [
+        {
+          "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-1.exz",
+          "sha256": "59de4df1d20710859038bd032fdac22b0d06555071a40cc4e724afbddcf2e7fd"
+        },
+        {
+          "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/input.bin",
+          "sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+        }
+      ],
+      "status": "COMPLETED",
+      "stderr": "focused-logs/command-003.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "focused-logs/command-003.stdout",
+      "stdout_bytes": 16,
+      "stdout_sha256": "0a61165f84e3f9f7237a08d8ac6a91a302730098ec382692a10c801bf6727ed3",
+      "timeout_seconds": 60,
+      "tool_sha256": "9b4aed24638770b23cfaa06c8a10c697f1efb6adb81066699a817b01fc6da04e",
+      "tool_sha256_after": "9b4aed24638770b23cfaa06c8a10c697f1efb6adb81066699a817b01fc6da04e"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-2.CMOT",
+        "-o",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-2.exz",
+        "-I",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/candidate/stdlib/include"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject",
+      "elapsed_seconds": 0.10777652399974613,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "id": "command-004",
+      "input_files": [
+        {
+          "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-2.CMOT",
+          "sha256": "c64c851d64b9978a53999e4bcc5b9a1709b67996b6c26e5728273bacbf70e939"
+        }
+      ],
+      "output_artifact": {
+        "bytes": 16384,
+        "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-2.exz",
+        "sha256": "bbbce50929ef598e4e0dd15e423b9004129f33dec24b6449d3846d0e13afb0a5"
+      },
+      "status": "COMPLETED",
+      "stderr": "focused-logs/command-004.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "focused-logs/command-004.stdout",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 90,
+      "tool_sha256": "e0b480f12ed2529f60e30c02071f96edeb4801821471b42310177917239e5894",
+      "tool_sha256_after": "e0b480f12ed2529f60e30c02071f96edeb4801821471b42310177917239e5894"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotive",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-2.exz",
+        "--",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/input.bin",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/output.bin",
+        ""
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject",
+      "elapsed_seconds": 0.911255342000004,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "id": "command-005",
+      "input_files": [
+        {
+          "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-2.exz",
+          "sha256": "bbbce50929ef598e4e0dd15e423b9004129f33dec24b6449d3846d0e13afb0a5"
+        },
+        {
+          "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/input.bin",
+          "sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+        },
+        {
+          "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/output.bin",
+          "sha256": "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8"
+        }
+      ],
+      "status": "COMPLETED",
+      "stderr": "focused-logs/command-005.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "focused-logs/command-005.stdout",
+      "stdout_bytes": 16,
+      "stdout_sha256": "0a61165f84e3f9f7237a08d8ac6a91a302730098ec382692a10c801bf6727ed3",
+      "timeout_seconds": 60,
+      "tool_sha256": "9b4aed24638770b23cfaa06c8a10c697f1efb6adb81066699a817b01fc6da04e",
+      "tool_sha256_after": "9b4aed24638770b23cfaa06c8a10c697f1efb6adb81066699a817b01fc6da04e"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-3.CMOT",
+        "-o",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-3.exz",
+        "-I",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/candidate/stdlib/include"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject",
+      "elapsed_seconds": 0.10800841000036598,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "id": "command-006",
+      "input_files": [
+        {
+          "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-3.CMOT",
+          "sha256": "dd389bec6157487fd16dc55b3ac54a5480c4f3912f33f86c9e1eecb3f371702b"
+        }
+      ],
+      "output_artifact": {
+        "bytes": 12288,
+        "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-3.exz",
+        "sha256": "c9ec852d124ea10d906a3778a55a828bb2c8bdfbf9d2c7b3aeb080e22ec9b9cf"
+      },
+      "status": "COMPLETED",
+      "stderr": "focused-logs/command-006.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "focused-logs/command-006.stdout",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 90,
+      "tool_sha256": "e0b480f12ed2529f60e30c02071f96edeb4801821471b42310177917239e5894",
+      "tool_sha256_after": "e0b480f12ed2529f60e30c02071f96edeb4801821471b42310177917239e5894"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotive",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-3.exz",
+        "--"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject",
+      "elapsed_seconds": 0.024435239999547775,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "id": "command-007",
+      "input_files": [
+        {
+          "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_mode_flags_and_null_locale_reject/unicode-3.exz",
+          "sha256": "c9ec852d124ea10d906a3778a55a828bb2c8bdfbf9d2c7b3aeb080e22ec9b9cf"
+        }
+      ],
+      "status": "COMPLETED",
+      "stderr": "focused-logs/command-007.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "focused-logs/command-007.stdout",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 60,
+      "tool_sha256": "9b4aed24638770b23cfaa06c8a10c697f1efb6adb81066699a817b01fc6da04e",
+      "tool_sha256_after": "9b4aed24638770b23cfaa06c8a10c697f1efb6adb81066699a817b01fc6da04e"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library/unicode-1.CMOT",
+        "-o",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library/unicode-1.exz",
+        "-I",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/candidate/stdlib/include"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library",
+      "elapsed_seconds": 0.3939633360005246,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "id": "command-008",
+      "input_files": [
+        {
+          "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library/unicode-1.CMOT",
+          "sha256": "9ad8c47e2a9d11ad3ba8a60fc4158bb61a2e68703656a2c47df74830a8084644"
+        }
+      ],
+      "output_artifact": {
+        "bytes": 28672,
+        "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library/unicode-1.exz",
+        "sha256": "0ff85ae2c8a209b2f1dc320f2c7ceb631289650e3a12a31b580dc670a51cb5c5"
+      },
+      "status": "COMPLETED",
+      "stderr": "focused-logs/command-008.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "focused-logs/command-008.stdout",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 90,
+      "tool_sha256": "e0b480f12ed2529f60e30c02071f96edeb4801821471b42310177917239e5894",
+      "tool_sha256_after": "e0b480f12ed2529f60e30c02071f96edeb4801821471b42310177917239e5894"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotive",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library/unicode-1.exz",
+        "--"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library",
+      "elapsed_seconds": 0.07354596200002561,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "id": "command-009",
+      "input_files": [
+        {
+          "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library/unicode-1.exz",
+          "sha256": "0ff85ae2c8a209b2f1dc320f2c7ceb631289650e3a12a31b580dc670a51cb5c5"
+        }
+      ],
+      "status": "COMPLETED",
+      "stderr": "focused-logs/command-009.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "focused-logs/command-009.stdout",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 60,
+      "tool_sha256": "9b4aed24638770b23cfaa06c8a10c697f1efb6adb81066699a817b01fc6da04e",
+      "tool_sha256_after": "9b4aed24638770b23cfaa06c8a10c697f1efb6adb81066699a817b01fc6da04e"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library/unicode-2.CMOT",
+        "-o",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library/unicode-2.exz",
+        "--link",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/candidate/stdlib/Sys.exz"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library",
+      "elapsed_seconds": 1.5583301200003916,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "id": "command-010",
+      "input_files": [
+        {
+          "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library/unicode-2.CMOT",
+          "sha256": "1b0a493bf6cd4237239b1b30868ae1268f660d68ae64f857fe2c95534649f374"
+        },
+        {
+          "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/candidate/stdlib/Sys.exz",
+          "sha256": "7c3c31b0876ba10d32bf48034c7e8b0e7ae991dcfb4873ce63a2914b1530b23f"
+        }
+      ],
+      "output_artifact": {
+        "bytes": 135168,
+        "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library/unicode-2.exz",
+        "sha256": "4d6ce100eff06feb37400f4180f24b34248324b5f6f3c221abdde93f67d9f86a"
+      },
+      "status": "COMPLETED",
+      "stderr": "focused-logs/command-010.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "focused-logs/command-010.stdout",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 90,
+      "tool_sha256": "e0b480f12ed2529f60e30c02071f96edeb4801821471b42310177917239e5894",
+      "tool_sha256_after": "e0b480f12ed2529f60e30c02071f96edeb4801821471b42310177917239e5894"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotive",
+        "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library/unicode-2.exz",
+        "--"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library",
+      "elapsed_seconds": 0.0883300870000312,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "UTC"
+      },
+      "exit_status": 0,
+      "id": "command-011",
+      "input_files": [
+        {
+          "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/retained-fixtures/test_null_locale_preserves_host_error_in_header_and_library/unicode-2.exz",
+          "sha256": "4d6ce100eff06feb37400f4180f24b34248324b5f6f3c221abdde93f67d9f86a"
+        }
+      ],
+      "status": "COMPLETED",
+      "stderr": "focused-logs/command-011.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "focused-logs/command-011.stdout",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 60,
+      "tool_sha256": "9b4aed24638770b23cfaa06c8a10c697f1efb6adb81066699a817b01fc6da04e",
+      "tool_sha256_after": "9b4aed24638770b23cfaa06c8a10c697f1efb6adb81066699a817b01fc6da04e"
+    }
+  ],
+  "controller_argv": [
+    "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/run_focused.py"
+  ],
+  "controller_cwd": "/workspace/scratch/91d2091f9332",
+  "created_utc": "2026-12-15T10:46:24.198502+00:00",
+  "elapsed_seconds": 6.484252076000303,
+  "environment": {
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin",
+    "TZ": "UTC"
+  },
+  "format": 1,
+  "helper_sha256": "e888c539b5260b1cc4dae232afd79be7b8ee46cd38aa358eb54f54081ba3a2a4",
+  "qualification_credit": false,
+  "scope": "External staged Unicode wrapper and log-parser correction",
+  "staged_inputs": {
+    "stdlib/Sys.CMOT": "2d26ad48fbe4fe858e588311cc1c14057d1846b149027b055a60bd5f45e560ec",
+    "stdlib/include/Sys/Unicode.HMOT": "20f63a1da5cf3abd8c678603e3c2f805b70b46b54db212c6f7542d3a2dbe286a",
+    "tests/test_unicode.py": "7893e1c7c11f8fd60b1ad2bad155e7ec44b21be22e7661025785152a70d2502c"
+  },
+  "staged_inputs_unchanged": true,
+  "staged_library": {
+    "bytes": 118784,
+    "path": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/candidate/stdlib/Sys.exz",
+    "sha256": "7c3c31b0876ba10d32bf48034c7e8b0e7ae991dcfb4873ce63a2914b1530b23f"
+  },
+  "status": "FOCUSED_STAGED_UNICODE_PASS",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "log": "focused-unittest.log",
+    "log_sha256": "65117b6111c6a8b976ec911d2c431ceebb6d03d4f3ba461dd9d9dc735a1f138b",
+    "names": [
+      "test_mode_flags_and_null_locale_reject",
+      "test_null_locale_preserves_host_error_in_header_and_library"
+    ],
+    "run": 2,
+    "successful": true
+  }
+}

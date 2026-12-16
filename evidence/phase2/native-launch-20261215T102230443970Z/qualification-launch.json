@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "status": "FAIL",
+  "production_ready": false,
+  "started_utc": "2026-12-15T10:22:41.705729+00:00",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "tools/qualify_native.py",
+    "--build-dir",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native/phase2-linux-x86_64",
+    "--configuration",
+    "Release",
+    "--output",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-Linux-x86_64-installation.json"
+  ],
+  "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2",
+  "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/tools/cmake/cmake/data/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+  "timeout_seconds": 7200,
+  "qualification_output": "evidence/phase2/native-Linux-x86_64-installation.json",
+  "exit_code": 1,
+  "seconds": 8.594671121999454,
+  "finished_utc": "2026-12-15T10:22:50.300986+00:00",
+  "log": "evidence/phase2/native-launch-20261215T102230443970Z/qualification-launch.log",
+  "log_sha256": "588aef6c2bc5d56019349c30d88faf0f951105c8257fe419d40ec3c1648cd586",
+  "qualification_output_sha256": "a4e3efac00690b6fcc1b458daafafe9b5dc114dd648de0b285fa30f5b4ad1413"
+}

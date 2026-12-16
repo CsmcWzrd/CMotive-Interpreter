@@ -1,0 +1,100 @@
+[
+  {
+    "openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "prefix": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install"
+  },
+  {
+    "fixture": "native",
+    "build_command": [
+      "cc",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-DCMOTIVE_HAVE_NETWORK=1",
+      "-I/workspace/scratch/91d2091f9332/cmotive-phase2/src",
+      "-I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/include",
+      "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_tls_quic.c",
+      "/workspace/scratch/91d2091f9332/cmotive-phase2/src/host_tls.c",
+      "/workspace/scratch/91d2091f9332/cmotive-phase2/src/host_quic.c",
+      "/workspace/scratch/91d2091f9332/cmotive-phase2/src/host_services.c",
+      "/workspace/scratch/91d2091f9332/cmotive-phase2/src/platform.c",
+      "-L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+      "-Wl,--gc-sections",
+      "-Wl,-rpath,/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+      "-lssl",
+      "-lcrypto",
+      "-lm",
+      "-pthread",
+      "-o",
+      "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/generated/tls-quic-ykt0zzb5/test-tls-quic-native"
+    ],
+    "loader": "\tlinux-vdso.so.1 (0x00007efc083d3000)\n\tlibssl.so.3 => /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libssl.so.3 (0x00007efc082a6000)\n\tlibcrypto.so.3 => /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcrypto.so.3 (0x00007efc07c00000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007efc07b10000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007efc0791c000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007efc083d5000)\n"
+  },
+  {
+    "test": "interpreted-quic",
+    "exit": 0,
+    "stdout": "",
+    "server_stdout": "SERVER_OK\n"
+  },
+  {
+    "test": "interpreted-tls",
+    "exit": 0,
+    "stdout": "",
+    "server_stdout": "SERVER_OK\n"
+  },
+  {
+    "fixture": "sanitized",
+    "build_command": [
+      "cc",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-DCMOTIVE_HAVE_NETWORK=1",
+      "-I/workspace/scratch/91d2091f9332/cmotive-phase2/src",
+      "-I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/include",
+      "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_tls_quic.c",
+      "/workspace/scratch/91d2091f9332/cmotive-phase2/src/host_tls.c",
+      "/workspace/scratch/91d2091f9332/cmotive-phase2/src/host_quic.c",
+      "/workspace/scratch/91d2091f9332/cmotive-phase2/src/host_services.c",
+      "/workspace/scratch/91d2091f9332/cmotive-phase2/src/platform.c",
+      "-L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+      "-Wl,--gc-sections",
+      "-Wl,-rpath,/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+      "-lssl",
+      "-lcrypto",
+      "-lm",
+      "-pthread",
+      "-o",
+      "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/generated/tls-quic-ykt0zzb5/test-tls-quic-sanitized",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-sanitize-recover=all"
+    ],
+    "loader": "\tlinux-vdso.so.1 (0x00007f3b8dd34000)\n\tlibasan.so.8 => /lib/x86_64-linux-gnu/libasan.so.8 (0x00007f3b8d561000)\n\tlibssl.so.3 => /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libssl.so.3 (0x00007f3b8d44f000)\n\tlibcrypto.so.3 => /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcrypto.so.3 (0x00007f3b8ce00000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f3b8cd10000)\n\tlibubsan.so.1 => /lib/x86_64-linux-gnu/libubsan.so.1 (0x00007f3b8c6fd000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f3b8c509000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f3b8c4dc000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f3b8dd36000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f3b8c276000)\n"
+  },
+  {
+    "test": "address-undefined-sanitized",
+    "exit": 0,
+    "leak_detection": false,
+    "stdout": "loaded OpenSSL 3.5.10 1 Dec 2026\nTLS roundtrip address=127.0.0.1 identity=localhost streams=1 parent-close=0 passed\nTLS rejected identity/ALPN case passed\nTLS rejected identity/ALPN case passed\nTLS rejected identity/ALPN case passed\nQUIC roundtrip address=127.0.0.1 identity=localhost streams=3 parent-close=0 passed\nQUIC roundtrip address=127.0.0.1 identity=localhost streams=1 parent-close=1 passed\nQUIC rejected identity/ALPN case passed\nQUIC rejected identity/ALPN case passed\nQUIC rejected identity/ALPN case passed\nTLS roundtrip address=::1 identity=::1 streams=1 parent-close=0 passed\nQUIC roundtrip address=::1 identity=::1 streams=1 parent-close=0 passed\nTLS/QUIC native checks passed: 382; descriptors before=4 after=4\n",
+    "stderr": "",
+    "qualification_limit": "This pass is not a LeakSanitizer qualification"
+  },
+  {
+    "test": "native",
+    "exit": 0,
+    "stdout": "loaded OpenSSL 3.5.10 1 Dec 2026\nTLS roundtrip address=127.0.0.1 identity=localhost streams=1 parent-close=0 passed\nTLS rejected identity/ALPN case passed\nTLS rejected identity/ALPN case passed\nTLS rejected identity/ALPN case passed\nQUIC roundtrip address=127.0.0.1 identity=localhost streams=3 parent-close=0 passed\nQUIC roundtrip address=127.0.0.1 identity=localhost streams=1 parent-close=1 passed\nQUIC rejected identity/ALPN case passed\nQUIC rejected identity/ALPN case passed\nQUIC rejected identity/ALPN case passed\nTLS roundtrip address=::1 identity=::1 streams=1 parent-close=0 passed\nQUIC roundtrip address=::1 identity=::1 streams=1 parent-close=0 passed\nTLS/QUIC native checks passed: 382; descriptors before=4 after=4\n"
+  }
+]

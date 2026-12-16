@@ -1,16 +1,18 @@
 {
   "label": "curl-version",
   "command": [
-    "/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/bin/curl",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin/curl",
     "--version"
   ],
-  "cwd": "/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/curl-8.24.0",
+  "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/curl-modified-la7o05gm/curl-8.24.0",
   "environment_overrides": {
-    "PATH": "/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
-    "PKG_CONFIG_PATH": "/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib/pkgconfig",
-    "LD_LIBRARY_PATH": "/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib"
+    "PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "PKG_CONFIG_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig",
+    "LD_LIBRARY_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+    "LANG": "C",
+    "LC_ALL": "C"
   },
   "exit_status": 0,
-  "elapsed_seconds": 0.06,
-  "log": "/workspace/scratch/59e80f5ccddf/network-dependency-work/logs/curl-version.log"
+  "elapsed_seconds": 0.01,
+  "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/curl-version.log"
 }

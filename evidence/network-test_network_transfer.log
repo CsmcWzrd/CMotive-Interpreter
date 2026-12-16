@@ -1,3 +1,13 @@
+test_native_disabled_profile (__main__.NativeIMAPRev2.test_native_disabled_profile) ... IMAP rev2 native disabled: 7 checks passed
+ok
+test_native_expired_budget_starts_no_further_phase (__main__.NativeIMAPRev2.test_native_expired_budget_starts_no_further_phase) ... ok
+test_native_parser_asan_ubsan (__main__.NativeIMAPRev2.test_native_parser_asan_ubsan) ... IMAP rev2 native asan-ubsan: 402 checks passed
+ok
+test_native_parser_ordinary (__main__.NativeIMAPRev2.test_native_parser_ordinary) ... IMAP rev2 native ordinary: 402 checks passed
+ok
+test_native_reconnect_is_rejected_between_phases (__main__.NativeIMAPRev2.test_native_reconnect_is_rejected_between_phases) ... ok
+test_native_same_phase_reentry_preserves_first_failure (__main__.NativeIMAPRev2.test_native_same_phase_reentry_preserves_first_failure) ... ok
+test_native_stable_phase_engine_and_pin (__main__.NativeIMAPRev2.test_native_stable_phase_engine_and_pin) ... ok
 test_binary_post_upload (__main__.NetworkTransfer.test_binary_post_upload) ... ok
 test_close_is_idempotent (__main__.NetworkTransfer.test_close_is_idempotent) ... ok
 test_closed_resource_halts (__main__.NetworkTransfer.test_closed_resource_halts) ... ok
@@ -15,7 +25,27 @@ test_http_get_binary_and_duplicate_headers (__main__.NetworkTransfer.test_http_g
 test_imap_custom_search_command (__main__.NetworkTransfer.test_imap_custom_search_command) ... ok
 test_imap_implicit_tls (__main__.NetworkTransfer.test_imap_implicit_tls) ... ok
 test_imap_mandatory_starttls (__main__.NetworkTransfer.test_imap_mandatory_starttls) ... ok
+test_imap_rev2_absent_or_replaced_capability_snapshot (__main__.NetworkTransfer.test_imap_rev2_absent_or_replaced_capability_snapshot) ... ok
 test_imap_rev2_advertised_uid_operation (__main__.NetworkTransfer.test_imap_rev2_advertised_uid_operation) ... ok
+test_imap_rev2_body_bound_discards_output (__main__.NetworkTransfer.test_imap_rev2_body_bound_discards_output) ... ok
+test_imap_rev2_control_buffer_bound_discards_output (__main__.NetworkTransfer.test_imap_rev2_control_buffer_bound_discards_output) ... ok
+test_imap_rev2_default_query_rejected_before_connect (__main__.NetworkTransfer.test_imap_rev2_default_query_rejected_before_connect) ... ok
+test_imap_rev2_dual_revision_and_raw_output_separation (__main__.NetworkTransfer.test_imap_rev2_dual_revision_and_raw_output_separation) ... ok
+test_imap_rev2_encoded_question_mark_is_mailbox_data (__main__.NetworkTransfer.test_imap_rev2_encoded_question_mark_is_mailbox_data) ... ok
+test_imap_rev2_failure_then_legacy_result_clears_local_error (__main__.NetworkTransfer.test_imap_rev2_failure_then_legacy_result_clears_local_error) ... ok
+test_imap_rev2_false_retains_legacy_rev1_path (__main__.NetworkTransfer.test_imap_rev2_false_retains_legacy_rev1_path) ... ok
+test_imap_rev2_header_free_export (__main__.NetworkTransfer.test_imap_rev2_header_free_export) ... ok
+test_imap_rev2_malformed_control_completion_and_literals (__main__.NetworkTransfer.test_imap_rev2_malformed_control_completion_and_literals) ... ok
+test_imap_rev2_missing_or_wrong_enabling_confirmation (__main__.NetworkTransfer.test_imap_rev2_missing_or_wrong_enabling_confirmation) ... ok
+test_imap_rev2_only_does_not_send_enable (__main__.NetworkTransfer.test_imap_rev2_only_does_not_send_enable) ... ok
+test_imap_rev2_previous_success_does_not_authorize_next_call (__main__.NetworkTransfer.test_imap_rev2_previous_success_does_not_authorize_next_call) ... ok
+test_imap_rev2_provider_rejection_preserves_failure (__main__.NetworkTransfer.test_imap_rev2_provider_rejection_preserves_failure) ... ok
+test_imap_rev2_raw_esearch_results (__main__.NetworkTransfer.test_imap_rev2_raw_esearch_results) ... ok
+test_imap_rev2_required_starttls_failure_has_no_authentication (__main__.NetworkTransfer.test_imap_rev2_required_starttls_failure_has_no_authentication) ... ok
+test_imap_rev2_untrusted_implicit_tls_has_no_commands (__main__.NetworkTransfer.test_imap_rev2_untrusted_implicit_tls_has_no_commands) ... ok
+test_imap_rev2_verified_implicit_tls_with_sasl_plain (__main__.NetworkTransfer.test_imap_rev2_verified_implicit_tls_with_sasl_plain) ... ok
+test_imap_rev2_verified_starttls_and_postauth_order (__main__.NetworkTransfer.test_imap_rev2_verified_starttls_and_postauth_order) ... ok
+test_imap_rev2_wrong_protocol_configuration_halts (__main__.NetworkTransfer.test_imap_rev2_wrong_protocol_configuration_halts) ... ok
 test_imap_uid_retrieval (__main__.NetworkTransfer.test_imap_uid_retrieval) ... ok
 test_invalid_limits_rejected (__main__.NetworkTransfer.test_invalid_limits_rejected) ... ok
 test_mail_command_newline_rejected (__main__.NetworkTransfer.test_mail_command_newline_rejected) ... ok
@@ -48,6 +78,6 @@ test_wrong_resource_type_halts (__main__.NetworkTransfer.test_wrong_resource_typ
 test_wrong_scheme_halts_before_transfer (__main__.NetworkTransfer.test_wrong_scheme_halts_before_transfer) ... ok
 
 ----------------------------------------------------------------------
-Ran 48 tests in 27.577s
+Ran 75 tests in 38.815s
 
 OK

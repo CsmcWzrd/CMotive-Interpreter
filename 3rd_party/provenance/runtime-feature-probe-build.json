@@ -1,5 +1,4 @@
 {
-  "label": "runtime-feature-probe-build",
   "command": [
     "cc",
     "-std=c11",
@@ -7,9 +6,10 @@
     "-Wall",
     "-Wextra",
     "-Werror",
-    "-I/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/include",
-    "/workspace/scratch/59e80f5ccddf/network-dependency-work/runtime-feature-probe.c",
-    "-L/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib",
+    "-I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/include",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/runtime-feature-probe.c",
+    "-L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+    "-Wl,-rpath-link,/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
     "-lnetsnmp",
     "-lssh",
     "-lngtcp2",
@@ -19,18 +19,16 @@
     "-lssl",
     "-lcrypto",
     "-lz",
+    "-lsqlite3",
     "-lm",
     "-pthread",
     "-o",
-    "/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/bin/cmotive-network-probe"
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin/cmotive-network-probe"
   ],
-  "cwd": "/workspace/scratch/59e80f5ccddf/network-dependency-work",
-  "environment_overrides": {
-    "PATH": "/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
-    "PKG_CONFIG_PATH": "/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib/pkgconfig",
-    "LD_LIBRARY_PATH": "/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib"
-  },
   "exit_status": 0,
-  "elapsed_seconds": 0.59,
-  "log": "/workspace/scratch/59e80f5ccddf/network-dependency-work/logs/runtime-feature-probe-build.log"
+  "timeout_seconds": 120,
+  "elapsed_seconds": 0.45680435600024794,
+  "environment_policy": "PATH/HOME plus LANG=C and LC_ALL=C; no loader overrides",
+  "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/runtime-feature-probe-build.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }

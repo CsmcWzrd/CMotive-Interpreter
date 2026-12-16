@@ -1,0 +1,17 @@
+{
+  "patch": "vendor/cmotive-parrot-line-init.patch",
+  "patch_sha256": "130b5ec309d4607f6b371156ecbbd8f34d8e7fe86da38f15a024de26e0dd9bdb",
+  "files": {
+    "compilers/imcc/imcc.l": {
+      "original_sha256": "7db7985c0f0848eaac3b1d3814dc4d4f38ef7e72c195823ff634d72762ea7c27",
+      "patched_sha256": "aedc2b5a270c3cbea205133c476b6a3276369911482f4f14548e0dcabe4b7933"
+    },
+    "compilers/imcc/imclexer.c": {
+      "original_sha256": "05fb23c311af121e33f05628f98a5439175848d1ff1db00d4e6f976f469a086b",
+      "patched_sha256": "ea8dce16054a9d79758aece8be9af88779cfda5a1096b80e55eb7ca84477faea"
+    }
+  },
+  "date": "2026-12-07",
+  "license": "Artistic License 2.0",
+  "original_source_archive_sha256": "ed78ba952fcb80611c46eb83974ac4a37c7be415818344dd6dac2a43761aaa8f"
+}

@@ -1,0 +1,68 @@
+{
+  "status": "PRESERVED_AND_REMOVED_INHERITED_LIBTOOL_METADATA",
+  "reason": "Curl link failed resolving absolute .la paths from recovered prior workspace; existing relocate.py policy removes unnecessary .la files. All removed bytes matched immutable baseline and are retained.",
+  "failed_curl_exit_status": 2,
+  "files": [
+    {
+      "path": "lib/libcurl.la",
+      "sha256": "5a69951a68316297f09f50e599e71c3d31a5f87b8015cfcd9610bbdc34970fcf",
+      "bytes": 1411,
+      "old_prefix_reference": true
+    },
+    {
+      "path": "lib/libnetsnmp.la",
+      "sha256": "7b321ff3170001dea7ab1cb5cc48ffb904131e113b2a7db31f3bf36165d5f245",
+      "bytes": 1069,
+      "old_prefix_reference": true
+    },
+    {
+      "path": "lib/libnetsnmpagent.la",
+      "sha256": "d1975ab1892ce8dbaa2d521e65758fe6d6ee1df9fa8d193694a93b2e483b7058",
+      "bytes": 1180,
+      "old_prefix_reference": true
+    },
+    {
+      "path": "lib/libnetsnmphelpers.la",
+      "sha256": "ee0dfde97478eaeb1ac67913d059aaee1bad34628cc68f5f5bc7f88aa4afea82",
+      "bytes": 1092,
+      "old_prefix_reference": true
+    },
+    {
+      "path": "lib/libnetsnmpmibs.la",
+      "sha256": "f6ac73cc18207ac545a24f92b986f9290bd266a47e78e7b9fea792d042ab401b",
+      "bytes": 1260,
+      "old_prefix_reference": true
+    },
+    {
+      "path": "lib/libnetsnmptrapd.la",
+      "sha256": "74006a61beb927ffe6695c0aed5a79ea32ccb85a2b820422d2a38a63485f88aa",
+      "bytes": 1351,
+      "old_prefix_reference": true
+    },
+    {
+      "path": "lib/libnghttp2.la",
+      "sha256": "34b0d8fcf939c5db9976e0e0c0a9f0b27b282ab163405baf5b44101fba8398c4",
+      "bytes": 998,
+      "old_prefix_reference": true
+    },
+    {
+      "path": "lib/libnghttp3.la",
+      "sha256": "7b9fa0097e273e732532e9329a16a305ddafb6061e148768ef7489c970027961",
+      "bytes": 999,
+      "old_prefix_reference": true
+    },
+    {
+      "path": "lib/libngtcp2.la",
+      "sha256": "6bcf5b4b2a46e84500d3317d5115a3db517b98d38950fcf0b0736f33069481b0",
+      "bytes": 992,
+      "old_prefix_reference": true
+    },
+    {
+      "path": "lib/libngtcp2_crypto_ossl.la",
+      "sha256": "fcce70f278658b08e7840baa7a77d1943e2a05fd366da2f37de994e771a88746",
+      "bytes": 1222,
+      "old_prefix_reference": true
+    }
+  ],
+  "created_utc": "2026-12-15T09:21:34.751780+00:00"
+}

@@ -1,0 +1,148 @@
+#####CMotive
+I32 Case336 () {
+obj : Ascii;
+actual : I32 = obj.IsDigit((I32)(-238));
+If (actual != (I32)(0)) { Println("case 336: Ascii.IsDigit result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case337 () {
+obj : Ascii;
+actual : I32 = obj.IsDigit((I32)(-146));
+If (actual != (I32)(0)) { Println("case 337: Ascii.IsDigit result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case338 () {
+obj : Ascii;
+actual : I32 = obj.IsDigit((I32)(38));
+If (actual != (I32)(0)) { Println("case 338: Ascii.IsDigit result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case339 () {
+obj : Ascii;
+actual : I32 = obj.IsDigit((I32)(463));
+If (actual != (I32)(0)) { Println("case 339: Ascii.IsDigit result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case340 () {
+obj : Ascii;
+actual : I32 = obj.IsDigit((I32)(91));
+If (actual != (I32)(0)) { Println("case 340: Ascii.IsDigit result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case341 () {
+obj : Ascii;
+actual : I32 = obj.IsDigit((I32)(-45));
+If (actual != (I32)(0)) { Println("case 341: Ascii.IsDigit result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case342 () {
+obj : Ascii;
+actual : I32 = obj.IsDigit((I32)(0));
+If (actual != (I32)(0)) { Println("case 342: Ascii.IsDigit result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case343 () {
+obj : Ascii;
+actual : I32 = obj.IsDigit((I32)(215));
+If (actual != (I32)(0)) { Println("case 343: Ascii.IsDigit result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case344 () {
+obj : Ascii;
+actual : I32 = obj.IsDigit((I32)(99));
+If (actual != (I32)(0)) { Println("case 344: Ascii.IsDigit result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case345 () {
+obj : Ascii;
+actual : I32 = obj.IsDigit((I32)(503));
+If (actual != (I32)(0)) { Println("case 345: Ascii.IsDigit result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case346 () {
+obj : Ascii;
+actual : I32 = obj.IsDigit((I32)(-208));
+If (actual != (I32)(0)) { Println("case 346: Ascii.IsDigit result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case347 () {
+obj : Ascii;
+actual : I32 = obj.IsDigit((I32)(-230));
+If (actual != (I32)(0)) { Println("case 347: Ascii.IsDigit result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case348 () {
+obj : Ascii;
+actual : I32 = obj.IsDigit((I32)(309));
+If (actual != (I32)(0)) { Println("case 348: Ascii.IsDigit result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case349 () {
+obj : Ascii;
+actual : I32 = obj.IsDigit((I32)(132));
+If (actual != (I32)(0)) { Println("case 349: Ascii.IsDigit result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case350 () {
+obj : Ascii;
+actual : I32 = obj.IsDigit((I32)(-140));
+If (actual != (I32)(0)) { Println("case 350: Ascii.IsDigit result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case351 () {
+obj : Ascii;
+actual : I32 = obj.IsDigit((I32)(36));
+If (actual != (I32)(0)) { Println("case 351: Ascii.IsDigit result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case352 () {
+obj : Ascii;
+actual : I32 = obj.IsGraph((I32)(307));
+If (actual != (I32)(0)) { Println("case 352: Ascii.IsGraph result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case353 () {
+obj : Ascii;
+actual : I32 = obj.IsGraph((I32)(-99));
+If (actual != (I32)(0)) { Println("case 353: Ascii.IsGraph result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case354 () {
+obj : Ascii;
+actual : I32 = obj.IsGraph((I32)(454));
+If (actual != (I32)(0)) { Println("case 354: Ascii.IsGraph result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case355 () {
+obj : Ascii;
+actual : I32 = obj.IsGraph((I32)(105));
+If (actual != (I32)(1)) { Println("case 355: Ascii.IsGraph result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case356 () {
+obj : Ascii;
+actual : I32 = obj.IsGraph((I32)(158));
+If (actual != (I32)(0)) { Println("case 356: Ascii.IsGraph result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case357 () {
+obj : Ascii;
+actual : I32 = obj.IsGraph((I32)(13));
+If (actual != (I32)(0)) { Println("case 357: Ascii.IsGraph result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case358 () {
+obj : Ascii;
+actual : I32 = obj.IsGraph((I32)(-210));
+If (actual != (I32)(0)) { Println("case 358: Ascii.IsGraph result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case359 () {
+obj : Ascii;
+actual : I32 = obj.IsGraph((I32)(263));
+If (actual != (I32)(0)) { Println("case 359: Ascii.IsGraph result"); Println(actual); Return 1; }
+Return 0; }
+I32 main () {
+If (Case336() != 0) { Return 1; }
+If (Case337() != 0) { Return 1; }
+If (Case338() != 0) { Return 1; }
+If (Case339() != 0) { Return 1; }
+If (Case340() != 0) { Return 1; }
+If (Case341() != 0) { Return 1; }
+If (Case342() != 0) { Return 1; }
+If (Case343() != 0) { Return 1; }
+If (Case344() != 0) { Return 1; }
+If (Case345() != 0) { Return 1; }
+If (Case346() != 0) { Return 1; }
+If (Case347() != 0) { Return 1; }
+If (Case348() != 0) { Return 1; }
+If (Case349() != 0) { Return 1; }
+If (Case350() != 0) { Return 1; }
+If (Case351() != 0) { Return 1; }
+If (Case352() != 0) { Return 1; }
+If (Case353() != 0) { Return 1; }
+If (Case354() != 0) { Return 1; }
+If (Case355() != 0) { Return 1; }
+If (Case356() != 0) { Return 1; }
+If (Case357() != 0) { Return 1; }
+If (Case358() != 0) { Return 1; }
+If (Case359() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

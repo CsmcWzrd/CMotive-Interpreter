@@ -1,0 +1,148 @@
+#####CMotive
+I32 Case1032 () {
+obj : Date;
+actual : I32 = obj.DaysInMonth((I32)(4785),(I32)(12));
+If (actual != (I32)(31)) { Println("case 1032: Date.DaysInMonth result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1033 () {
+obj : Date;
+actual : I32 = obj.DaysInMonth((I32)(2252),(I32)(11));
+If (actual != (I32)(30)) { Println("case 1033: Date.DaysInMonth result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1034 () {
+obj : Date;
+actual : I32 = obj.DaysInMonth((I32)(9112),(I32)(7));
+If (actual != (I32)(31)) { Println("case 1034: Date.DaysInMonth result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1035 () {
+obj : Date;
+actual : I32 = obj.DaysInMonth((I32)(1663),(I32)(2));
+If (actual != (I32)(28)) { Println("case 1035: Date.DaysInMonth result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1036 () {
+obj : Date;
+actual : I32 = obj.DaysInMonth((I32)(8957),(I32)(2));
+If (actual != (I32)(28)) { Println("case 1036: Date.DaysInMonth result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1037 () {
+obj : Date;
+actual : I32 = obj.DaysInMonth((I32)(8782),(I32)(6));
+If (actual != (I32)(30)) { Println("case 1037: Date.DaysInMonth result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1038 () {
+obj : Date;
+actual : I32 = obj.DaysInMonth((I32)(1656),(I32)(10));
+If (actual != (I32)(31)) { Println("case 1038: Date.DaysInMonth result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1039 () {
+obj : Date;
+actual : I32 = obj.DaysInMonth((I32)(9924),(I32)(11));
+If (actual != (I32)(30)) { Println("case 1039: Date.DaysInMonth result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1040 () {
+obj : Date;
+actual : I64 = obj.DaysSinceEpoch((I32)(1644),(I32)(2),(I32)(21));
+If (actual != (I64)(-119018)) { Println("case 1040: Date.DaysSinceEpoch result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1041 () {
+obj : Date;
+actual : I64 = obj.DaysSinceEpoch((I32)(1785),(I32)(12),(I32)(10));
+If (actual != (I64)(-67226)) { Println("case 1041: Date.DaysSinceEpoch result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1042 () {
+obj : Date;
+actual : I64 = obj.DaysSinceEpoch((I32)(7068),(I32)(10),(I32)(31));
+If (actual != (I64)(1862310)) { Println("case 1042: Date.DaysSinceEpoch result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1043 () {
+obj : Date;
+actual : I64 = obj.DaysSinceEpoch((I32)(1858),(I32)(6),(I32)(3));
+If (actual != (I64)(-40754)) { Println("case 1043: Date.DaysSinceEpoch result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1044 () {
+obj : Date;
+actual : I64 = obj.DaysSinceEpoch((I32)(1971),(I32)(8),(I32)(19));
+If (actual != (I64)(595)) { Println("case 1044: Date.DaysSinceEpoch result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1045 () {
+obj : Date;
+actual : I64 = obj.DaysSinceEpoch((I32)(1811),(I32)(5),(I32)(5));
+If (actual != (I64)(-57950)) { Println("case 1045: Date.DaysSinceEpoch result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1046 () {
+obj : Date;
+actual : I64 = obj.DaysSinceEpoch((I32)(1747),(I32)(1),(I32)(23));
+If (actual != (I64)(-81427)) { Println("case 1046: Date.DaysSinceEpoch result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1047 () {
+obj : Date;
+actual : I64 = obj.DaysSinceEpoch((I32)(1771),(I32)(6),(I32)(17));
+If (actual != (I64)(-72516)) { Println("case 1047: Date.DaysSinceEpoch result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1048 () {
+obj : Date;
+actual : I64 = obj.DaysSinceEpoch((I32)(2595),(I32)(6),(I32)(30));
+If (actual != (I64)(228457)) { Println("case 1048: Date.DaysSinceEpoch result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1049 () {
+obj : Date;
+actual : I64 = obj.DaysSinceEpoch((I32)(1970),(I32)(4),(I32)(13));
+If (actual != (I64)(102)) { Println("case 1049: Date.DaysSinceEpoch result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1050 () {
+obj : Date;
+actual : I64 = obj.DaysSinceEpoch((I32)(1983),(I32)(4),(I32)(11));
+If (actual != (I64)(4848)) { Println("case 1050: Date.DaysSinceEpoch result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1051 () {
+obj : Date;
+actual : I64 = obj.DaysSinceEpoch((I32)(1994),(I32)(7),(I32)(11));
+If (actual != (I64)(8957)) { Println("case 1051: Date.DaysSinceEpoch result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1052 () {
+obj : Date;
+actual : I64 = obj.DaysSinceEpoch((I32)(1788),(I32)(5),(I32)(29));
+If (actual != (I64)(-66325)) { Println("case 1052: Date.DaysSinceEpoch result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1053 () {
+obj : Date;
+actual : I64 = obj.DaysSinceEpoch((I32)(1969),(I32)(1),(I32)(24));
+If (actual != (I64)(-342)) { Println("case 1053: Date.DaysSinceEpoch result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1054 () {
+obj : Date;
+actual : I64 = obj.DaysSinceEpoch((I32)(1887),(I32)(8),(I32)(24));
+If (actual != (I64)(-30080)) { Println("case 1054: Date.DaysSinceEpoch result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1055 () {
+obj : Date;
+actual : I64 = obj.DaysSinceEpoch((I32)(740),(I32)(4),(I32)(1));
+If (actual != (I64)(-449158)) { Println("case 1055: Date.DaysSinceEpoch result"); Println(actual); Return 1; }
+Return 0; }
+I32 main () {
+If (Case1032() != 0) { Return 1; }
+If (Case1033() != 0) { Return 1; }
+If (Case1034() != 0) { Return 1; }
+If (Case1035() != 0) { Return 1; }
+If (Case1036() != 0) { Return 1; }
+If (Case1037() != 0) { Return 1; }
+If (Case1038() != 0) { Return 1; }
+If (Case1039() != 0) { Return 1; }
+If (Case1040() != 0) { Return 1; }
+If (Case1041() != 0) { Return 1; }
+If (Case1042() != 0) { Return 1; }
+If (Case1043() != 0) { Return 1; }
+If (Case1044() != 0) { Return 1; }
+If (Case1045() != 0) { Return 1; }
+If (Case1046() != 0) { Return 1; }
+If (Case1047() != 0) { Return 1; }
+If (Case1048() != 0) { Return 1; }
+If (Case1049() != 0) { Return 1; }
+If (Case1050() != 0) { Return 1; }
+If (Case1051() != 0) { Return 1; }
+If (Case1052() != 0) { Return 1; }
+If (Case1053() != 0) { Return 1; }
+If (Case1054() != 0) { Return 1; }
+If (Case1055() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

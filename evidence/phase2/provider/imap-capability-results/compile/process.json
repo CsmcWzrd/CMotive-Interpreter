@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/usr/bin/cc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/include",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/provider_imap/tests/imap_capability_probe.c",
+    "-L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+    "-Wl,-rpath,/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+    "-lcurl",
+    "-ldl",
+    "-o",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/provider/imap-capability-results/imap-capability-probe"
+  ],
+  "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2",
+  "deferred_launch_signals": [],
+  "exit": 0,
+  "finished_utc": "2026-12-15T10:18:29.616244+00:00",
+  "pid": 7,
+  "seconds": 0.26710686899969005,
+  "started_utc": "2026-12-15T10:18:29.349154+00:00",
+  "status": "EXITED",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "timeout_seconds": 60
+}

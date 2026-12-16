@@ -1,0 +1,268 @@
+#####CMotive
+I32 Case96 () {
+obj : AlgorithmsI64;
+b0 : I64[10] = {-10,-5,-5,-3,-1,0,1,8,8,10};
+actual : I64 = obj.LowerBound(b0,(I64)(10),(I64)(15));
+If (actual != (I64)(10)) { Println("case 96: AlgorithmsI64.LowerBound result"); Println(actual); Return 1; }
+e0 : I64[10] = {-10,-5,-5,-3,-1,0,1,8,8,10};
+k0 : I64 = 0; While (k0 < 10) {
+If (b0[k0] != e0[k0]) { Println("case 96: AlgorithmsI64.LowerBound buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case97 () {
+obj : AlgorithmsI64;
+b0 : I64[46] = {-10,-10,-10,-10,-10,-9,-9,-8,-8,-8,-8,-8,-7,-5,-4,-4,-3,-3,-3,-3,-2,-1,-1,-1,0,0,0,1,2,2,2,3,3,3,5,5,6,6,6,7,7,7,7,7,7,8};
+actual : I64 = obj.LowerBound(b0,(I64)(46),(I64)(-15));
+If (actual != (I64)(0)) { Println("case 97: AlgorithmsI64.LowerBound result"); Println(actual); Return 1; }
+e0 : I64[46] = {-10,-10,-10,-10,-10,-9,-9,-8,-8,-8,-8,-8,-7,-5,-4,-4,-3,-3,-3,-3,-2,-1,-1,-1,0,0,0,1,2,2,2,3,3,3,5,5,6,6,6,7,7,7,7,7,7,8};
+k0 : I64 = 0; While (k0 < 46) {
+If (b0[k0] != e0[k0]) { Println("case 97: AlgorithmsI64.LowerBound buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case98 () {
+obj : AlgorithmsI64;
+b0 : I64[2] = {-5,9};
+actual : I64 = obj.LowerBound(b0,(I64)(2),(I64)(3));
+If (actual != (I64)(1)) { Println("case 98: AlgorithmsI64.LowerBound result"); Println(actual); Return 1; }
+e0 : I64[2] = {-5,9};
+k0 : I64 = 0; While (k0 < 2) {
+If (b0[k0] != e0[k0]) { Println("case 98: AlgorithmsI64.LowerBound buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case99 () {
+obj : AlgorithmsI64;
+b0 : I64[76] = {-10,-10,-10,-10,-9,-9,-9,-9,-9,-9,-8,-8,-8,-8,-7,-7,-7,-7,-6,-6,-6,-6,-6,-6,-6,-6,-5,-5,-5,-4,-4,-4,-3,-3,-3,-2,-2,-2,-2,-1,-1,-1,0,0,1,1,2,2,3,3,4,4,4,4,4,4,4,5,5,6,6,7,7,7,7,7,7,8,8,9,9,10,10,10,10,10};
+actual : I64 = obj.LowerBound(b0,(I64)(76),(I64)(0));
+If (actual != (I64)(42)) { Println("case 99: AlgorithmsI64.LowerBound result"); Println(actual); Return 1; }
+e0 : I64[76] = {-10,-10,-10,-10,-9,-9,-9,-9,-9,-9,-8,-8,-8,-8,-7,-7,-7,-7,-6,-6,-6,-6,-6,-6,-6,-6,-5,-5,-5,-4,-4,-4,-3,-3,-3,-2,-2,-2,-2,-1,-1,-1,0,0,1,1,2,2,3,3,4,4,4,4,4,4,4,5,5,6,6,7,7,7,7,7,7,8,8,9,9,10,10,10,10,10};
+k0 : I64 = 0; While (k0 < 76) {
+If (b0[k0] != e0[k0]) { Println("case 99: AlgorithmsI64.LowerBound buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case100 () {
+obj : AlgorithmsI64;
+b0 : I64[38] = {-10,-10,-10,-10,-9,-9,-8,-8,-8,-8,-7,-7,-7,-4,-3,-3,-3,-2,-1,-1,-1,-1,-1,-1,0,0,0,1,2,4,5,6,6,7,8,8,8,10};
+actual : I64 = obj.LowerBound(b0,(I64)(38),(I64)(-15));
+If (actual != (I64)(0)) { Println("case 100: AlgorithmsI64.LowerBound result"); Println(actual); Return 1; }
+e0 : I64[38] = {-10,-10,-10,-10,-9,-9,-8,-8,-8,-8,-7,-7,-7,-4,-3,-3,-3,-2,-1,-1,-1,-1,-1,-1,0,0,0,1,2,4,5,6,6,7,8,8,8,10};
+k0 : I64 = 0; While (k0 < 38) {
+If (b0[k0] != e0[k0]) { Println("case 100: AlgorithmsI64.LowerBound buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case101 () {
+obj : AlgorithmsI64;
+b0 : I64[44] = {-10,-10,-9,-8,-8,-7,-7,-7,-6,-5,-5,-4,-4,-4,-3,-3,-3,-3,-2,-1,0,0,0,0,1,1,2,3,3,3,3,3,4,6,6,7,7,8,8,8,9,9,10,10};
+actual : I64 = obj.LowerBound(b0,(I64)(44),(I64)(3));
+If (actual != (I64)(27)) { Println("case 101: AlgorithmsI64.LowerBound result"); Println(actual); Return 1; }
+e0 : I64[44] = {-10,-10,-9,-8,-8,-7,-7,-7,-6,-5,-5,-4,-4,-4,-3,-3,-3,-3,-2,-1,0,0,0,0,1,1,2,3,3,3,3,3,4,6,6,7,7,8,8,8,9,9,10,10};
+k0 : I64 = 0; While (k0 < 44) {
+If (b0[k0] != e0[k0]) { Println("case 101: AlgorithmsI64.LowerBound buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case102 () {
+obj : AlgorithmsI64;
+b0 : I64[23] = {-9,-9,-9,-8,-8,-8,-6,-6,-6,-1,1,3,5,5,6,6,6,6,7,8,9,10,10};
+actual : I64 = obj.LowerBound(b0,(I64)(23),(I64)(15));
+If (actual != (I64)(23)) { Println("case 102: AlgorithmsI64.LowerBound result"); Println(actual); Return 1; }
+e0 : I64[23] = {-9,-9,-9,-8,-8,-8,-6,-6,-6,-1,1,3,5,5,6,6,6,6,7,8,9,10,10};
+k0 : I64 = 0; While (k0 < 23) {
+If (b0[k0] != e0[k0]) { Println("case 102: AlgorithmsI64.LowerBound buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case103 () {
+obj : AlgorithmsI64;
+b0 : I64[28] = {-10,-10,-9,-9,-7,-6,-4,-4,-4,-4,-3,-1,1,2,2,3,3,4,4,4,6,6,8,8,9,9,9,9};
+actual : I64 = obj.LowerBound(b0,(I64)(28),(I64)(0));
+If (actual != (I64)(12)) { Println("case 103: AlgorithmsI64.LowerBound result"); Println(actual); Return 1; }
+e0 : I64[28] = {-10,-10,-9,-9,-7,-6,-4,-4,-4,-4,-3,-1,1,2,2,3,3,4,4,4,6,6,8,8,9,9,9,9};
+k0 : I64 = 0; While (k0 < 28) {
+If (b0[k0] != e0[k0]) { Println("case 103: AlgorithmsI64.LowerBound buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case104 () {
+obj : AlgorithmsI64;
+b0 : I64[70] = {-10,-10,-10,-10,-10,-10,-9,-9,-8,-8,-8,-8,-7,-7,-7,-7,-6,-5,-4,-3,-3,-3,-3,-2,-2,-1,-1,-1,-1,-1,-1,0,0,0,1,1,1,1,1,2,2,3,3,4,4,4,4,5,5,5,6,6,6,6,6,7,7,7,7,7,7,8,8,8,8,8,9,9,10,10};
+actual : I64 = obj.LowerBound(b0,(I64)(70),(I64)(-15));
+If (actual != (I64)(0)) { Println("case 104: AlgorithmsI64.LowerBound result"); Println(actual); Return 1; }
+e0 : I64[70] = {-10,-10,-10,-10,-10,-10,-9,-9,-8,-8,-8,-8,-7,-7,-7,-7,-6,-5,-4,-3,-3,-3,-3,-2,-2,-1,-1,-1,-1,-1,-1,0,0,0,1,1,1,1,1,2,2,3,3,4,4,4,4,5,5,5,6,6,6,6,6,7,7,7,7,7,7,8,8,8,8,8,9,9,10,10};
+k0 : I64 = 0; While (k0 < 70) {
+If (b0[k0] != e0[k0]) { Println("case 104: AlgorithmsI64.LowerBound buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case105 () {
+obj : AlgorithmsI64;
+b0 : I64[45] = {-10,-10,-10,-9,-9,-9,-9,-8,-8,-7,-7,-7,-7,-7,-7,-7,-6,-6,-5,-3,-3,-3,-3,0,1,1,1,2,2,2,2,3,3,3,3,4,6,6,6,7,7,8,9,9,9};
+actual : I64 = obj.LowerBound(b0,(I64)(45),(I64)(-15));
+If (actual != (I64)(0)) { Println("case 105: AlgorithmsI64.LowerBound result"); Println(actual); Return 1; }
+e0 : I64[45] = {-10,-10,-10,-9,-9,-9,-9,-8,-8,-7,-7,-7,-7,-7,-7,-7,-6,-6,-5,-3,-3,-3,-3,0,1,1,1,2,2,2,2,3,3,3,3,4,6,6,6,7,7,8,9,9,9};
+k0 : I64 = 0; While (k0 < 45) {
+If (b0[k0] != e0[k0]) { Println("case 105: AlgorithmsI64.LowerBound buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case106 () {
+obj : AlgorithmsI64;
+b0 : I64[94] = {-10,-10,-10,-10,-10,-9,-9,-9,-9,-9,-9,-9,-8,-8,-8,-7,-7,-7,-7,-7,-7,-6,-5,-5,-5,-5,-5,-4,-4,-3,-3,-3,-3,-3,-2,-2,-2,-2,-2,-2,-1,-1,-1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,4,4,5,5,5,5,6,6,6,6,6,7,8,8,8,8,8,9,9,10,10,10,10,10,10};
+actual : I64 = obj.LowerBound(b0,(I64)(94),(I64)(15));
+If (actual != (I64)(94)) { Println("case 106: AlgorithmsI64.LowerBound result"); Println(actual); Return 1; }
+e0 : I64[94] = {-10,-10,-10,-10,-10,-9,-9,-9,-9,-9,-9,-9,-8,-8,-8,-7,-7,-7,-7,-7,-7,-6,-5,-5,-5,-5,-5,-4,-4,-3,-3,-3,-3,-3,-2,-2,-2,-2,-2,-2,-1,-1,-1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,4,4,5,5,5,5,6,6,6,6,6,7,8,8,8,8,8,9,9,10,10,10,10,10,10};
+k0 : I64 = 0; While (k0 < 94) {
+If (b0[k0] != e0[k0]) { Println("case 106: AlgorithmsI64.LowerBound buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case107 () {
+obj : AlgorithmsI64;
+b0 : I64[79] = {-10,-10,-10,-10,-10,-9,-9,-9,-9,-9,-9,-9,-9,-8,-8,-8,-8,-8,-8,-8,-8,-7,-7,-7,-7,-7,-7,-6,-6,-6,-5,-5,-4,-3,-3,-3,-2,-2,-2,-2,-2,-2,-2,-1,-1,-1,0,0,1,1,1,1,1,2,2,2,2,2,3,3,3,4,5,5,5,6,6,6,6,7,8,8,8,8,9,9,10,10,10};
+actual : I64 = obj.LowerBound(b0,(I64)(79),(I64)(-15));
+If (actual != (I64)(0)) { Println("case 107: AlgorithmsI64.LowerBound result"); Println(actual); Return 1; }
+e0 : I64[79] = {-10,-10,-10,-10,-10,-9,-9,-9,-9,-9,-9,-9,-9,-8,-8,-8,-8,-8,-8,-8,-8,-7,-7,-7,-7,-7,-7,-6,-6,-6,-5,-5,-4,-3,-3,-3,-2,-2,-2,-2,-2,-2,-2,-1,-1,-1,0,0,1,1,1,1,1,2,2,2,2,2,3,3,3,4,5,5,5,6,6,6,6,7,8,8,8,8,9,9,10,10,10};
+k0 : I64 = 0; While (k0 < 79) {
+If (b0[k0] != e0[k0]) { Println("case 107: AlgorithmsI64.LowerBound buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case108 () {
+obj : AlgorithmsI64;
+b0 : I64[88] = {-10,-10,-10,-9,-9,-9,-8,-8,-8,-8,-7,-7,-7,-7,-6,-6,-5,-5,-5,-5,-5,-5,-4,-3,-3,-3,-3,-3,-3,-3,-3,-3,-2,-2,-2,-2,-2,-1,-1,-1,-1,-1,-1,0,0,1,2,2,2,2,2,3,3,3,3,3,4,4,4,4,5,5,5,5,5,5,6,6,6,6,6,7,7,7,7,7,8,8,8,8,8,9,9,9,9,9,10,10};
+actual : I64 = obj.LowerBound(b0,(I64)(88),(I64)(0));
+If (actual != (I64)(43)) { Println("case 108: AlgorithmsI64.LowerBound result"); Println(actual); Return 1; }
+e0 : I64[88] = {-10,-10,-10,-9,-9,-9,-8,-8,-8,-8,-7,-7,-7,-7,-6,-6,-5,-5,-5,-5,-5,-5,-4,-3,-3,-3,-3,-3,-3,-3,-3,-3,-2,-2,-2,-2,-2,-1,-1,-1,-1,-1,-1,0,0,1,2,2,2,2,2,3,3,3,3,3,4,4,4,4,5,5,5,5,5,5,6,6,6,6,6,7,7,7,7,7,8,8,8,8,8,9,9,9,9,9,10,10};
+k0 : I64 = 0; While (k0 < 88) {
+If (b0[k0] != e0[k0]) { Println("case 108: AlgorithmsI64.LowerBound buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case109 () {
+obj : AlgorithmsI64;
+b0 : I64[81] = {-10,-10,-10,-9,-8,-8,-8,-8,-7,-7,-7,-6,-6,-6,-6,-6,-6,-5,-5,-5,-5,-4,-4,-4,-3,-3,-3,-3,-2,-2,-2,-2,-1,-1,-1,-1,-1,0,0,0,1,1,1,1,2,2,2,2,2,2,2,2,3,3,4,4,4,4,4,5,5,5,6,6,6,6,6,7,7,7,8,9,9,9,9,10,10,10,10,10,10};
+actual : I64 = obj.LowerBound(b0,(I64)(81),(I64)(15));
+If (actual != (I64)(81)) { Println("case 109: AlgorithmsI64.LowerBound result"); Println(actual); Return 1; }
+e0 : I64[81] = {-10,-10,-10,-9,-8,-8,-8,-8,-7,-7,-7,-6,-6,-6,-6,-6,-6,-5,-5,-5,-5,-4,-4,-4,-3,-3,-3,-3,-2,-2,-2,-2,-1,-1,-1,-1,-1,0,0,0,1,1,1,1,2,2,2,2,2,2,2,2,3,3,4,4,4,4,4,5,5,5,6,6,6,6,6,7,7,7,8,9,9,9,9,10,10,10,10,10,10};
+k0 : I64 = 0; While (k0 < 81) {
+If (b0[k0] != e0[k0]) { Println("case 109: AlgorithmsI64.LowerBound buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case110 () {
+obj : AlgorithmsI64;
+b0 : I64[7] = {-7,-7,-3,-3,1,6,6};
+actual : I64 = obj.LowerBound(b0,(I64)(7),(I64)(3));
+If (actual != (I64)(5)) { Println("case 110: AlgorithmsI64.LowerBound result"); Println(actual); Return 1; }
+e0 : I64[7] = {-7,-7,-3,-3,1,6,6};
+k0 : I64 = 0; While (k0 < 7) {
+If (b0[k0] != e0[k0]) { Println("case 110: AlgorithmsI64.LowerBound buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case111 () {
+obj : AlgorithmsI64;
+b0 : I64[91] = {-10,-9,-9,-9,-9,-9,-8,-8,-8,-8,-7,-7,-7,-7,-7,-7,-6,-6,-5,-5,-5,-5,-4,-4,-4,-4,-3,-3,-3,-3,-2,-2,-2,-1,-1,-1,-1,-1,-1,0,0,0,0,2,2,2,2,2,2,2,2,2,3,3,3,3,4,4,4,5,5,5,5,5,6,6,6,6,7,7,7,7,7,7,7,8,8,8,8,8,9,9,9,9,10,10,10,10,10,10,10};
+actual : I64 = obj.LowerBound(b0,(I64)(91),(I64)(15));
+If (actual != (I64)(91)) { Println("case 111: AlgorithmsI64.LowerBound result"); Println(actual); Return 1; }
+e0 : I64[91] = {-10,-9,-9,-9,-9,-9,-8,-8,-8,-8,-7,-7,-7,-7,-7,-7,-6,-6,-5,-5,-5,-5,-4,-4,-4,-4,-3,-3,-3,-3,-2,-2,-2,-1,-1,-1,-1,-1,-1,0,0,0,0,2,2,2,2,2,2,2,2,2,3,3,3,3,4,4,4,5,5,5,5,5,6,6,6,6,7,7,7,7,7,7,7,8,8,8,8,8,9,9,9,9,10,10,10,10,10,10,10};
+k0 : I64 = 0; While (k0 < 91) {
+If (b0[k0] != e0[k0]) { Println("case 111: AlgorithmsI64.LowerBound buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case112 () {
+obj : AlgorithmsI64;
+b0 : I64[72] = {-8,8,-9,-2,-2,2,-5,1,-10,1,0,0,9,6,-7,-1,-9,-3,-6,-3,-9,6,-1,2,9,-5,8,7,-2,-2,1,-8,0,-10,4,-1,-1,-4,6,6,-5,-6,-1,5,3,-6,-4,-5,5,5,-5,-10,1,8,7,9,10,-7,-5,2,-3,-9,-1,-6,7,-1,5,6,0,4,7,-1};
+actual : I64 = obj.MaxIndex(b0,(I64)(72));
+If (actual != (I64)(56)) { Println("case 112: AlgorithmsI64.MaxIndex result"); Println(actual); Return 1; }
+e0 : I64[72] = {-8,8,-9,-2,-2,2,-5,1,-10,1,0,0,9,6,-7,-1,-9,-3,-6,-3,-9,6,-1,2,9,-5,8,7,-2,-2,1,-8,0,-10,4,-1,-1,-4,6,6,-5,-6,-1,5,3,-6,-4,-5,5,5,-5,-10,1,8,7,9,10,-7,-5,2,-3,-9,-1,-6,7,-1,5,6,0,4,7,-1};
+k0 : I64 = 0; While (k0 < 72) {
+If (b0[k0] != e0[k0]) { Println("case 112: AlgorithmsI64.MaxIndex buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case113 () {
+obj : AlgorithmsI64;
+b0 : I64[16] = {-7,3,7,-1,9,6,-1,-5,-2,5,7,10,10,8,1,-1};
+actual : I64 = obj.MaxIndex(b0,(I64)(16));
+If (actual != (I64)(11)) { Println("case 113: AlgorithmsI64.MaxIndex result"); Println(actual); Return 1; }
+e0 : I64[16] = {-7,3,7,-1,9,6,-1,-5,-2,5,7,10,10,8,1,-1};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 113: AlgorithmsI64.MaxIndex buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case114 () {
+obj : AlgorithmsI64;
+b0 : I64[24] = {-1,1,-3,-7,-4,6,5,1,9,-6,2,5,2,-2,-6,-4,8,-4,0,-3,-9,-7,0,10};
+actual : I64 = obj.MaxIndex(b0,(I64)(24));
+If (actual != (I64)(23)) { Println("case 114: AlgorithmsI64.MaxIndex result"); Println(actual); Return 1; }
+e0 : I64[24] = {-1,1,-3,-7,-4,6,5,1,9,-6,2,5,2,-2,-6,-4,8,-4,0,-3,-9,-7,0,10};
+k0 : I64 = 0; While (k0 < 24) {
+If (b0[k0] != e0[k0]) { Println("case 114: AlgorithmsI64.MaxIndex buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case115 () {
+obj : AlgorithmsI64;
+b0 : I64[102] = {0,-7,-9,0,-9,-3,-6,8,-7,-5,-10,-1,-2,-5,8,3,10,-7,-2,-5,-8,-9,2,-9,-7,6,-6,8,1,3,4,1,9,10,-7,4,5,-6,-10,6,7,-6,-7,8,2,-1,10,6,3,-4,-1,10,-4,5,6,6,-5,5,-6,-2,8,10,0,3,6,10,4,-2,8,-9,9,-5,-4,-10,4,-6,-6,3,7,-7,7,8,9,-2,5,-10,-1,-9,-7,6,0,8,5,0,4,0,8,-3,-1,1,0,3};
+actual : I64 = obj.MaxIndex(b0,(I64)(102));
+If (actual != (I64)(16)) { Println("case 115: AlgorithmsI64.MaxIndex result"); Println(actual); Return 1; }
+e0 : I64[102] = {0,-7,-9,0,-9,-3,-6,8,-7,-5,-10,-1,-2,-5,8,3,10,-7,-2,-5,-8,-9,2,-9,-7,6,-6,8,1,3,4,1,9,10,-7,4,5,-6,-10,6,7,-6,-7,8,2,-1,10,6,3,-4,-1,10,-4,5,6,6,-5,5,-6,-2,8,10,0,3,6,10,4,-2,8,-9,9,-5,-4,-10,4,-6,-6,3,7,-7,7,8,9,-2,5,-10,-1,-9,-7,6,0,8,5,0,4,0,8,-3,-1,1,0,3};
+k0 : I64 = 0; While (k0 < 102) {
+If (b0[k0] != e0[k0]) { Println("case 115: AlgorithmsI64.MaxIndex buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case116 () {
+obj : AlgorithmsI64;
+b0 : I64[12] = {8,-2,6,-1,-5,-2,6,0,-9,-5,2,-6};
+actual : I64 = obj.MaxIndex(b0,(I64)(12));
+If (actual != (I64)(0)) { Println("case 116: AlgorithmsI64.MaxIndex result"); Println(actual); Return 1; }
+e0 : I64[12] = {8,-2,6,-1,-5,-2,6,0,-9,-5,2,-6};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 116: AlgorithmsI64.MaxIndex buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case117 () {
+obj : AlgorithmsI64;
+b0 : I64[110] = {10,-6,10,10,5,-4,1,6,6,-2,5,-4,-7,2,1,8,-4,-3,10,6,0,5,-5,-4,0,6,-4,-4,-1,-10,-2,6,0,-9,-3,5,2,-5,3,9,-6,3,6,-7,-8,2,-1,-5,6,3,0,-3,9,9,-2,9,-9,7,5,3,3,-3,0,8,1,6,4,4,8,-9,-4,3,0,7,8,-4,5,10,10,-5,-3,1,10,-2,7,-10,4,-9,-2,2,4,8,0,5,0,-2,4,-4,5,5,4,0,0,1,9,5,-1,-1,2,3};
+actual : I64 = obj.MaxIndex(b0,(I64)(110));
+If (actual != (I64)(0)) { Println("case 117: AlgorithmsI64.MaxIndex result"); Println(actual); Return 1; }
+e0 : I64[110] = {10,-6,10,10,5,-4,1,6,6,-2,5,-4,-7,2,1,8,-4,-3,10,6,0,5,-5,-4,0,6,-4,-4,-1,-10,-2,6,0,-9,-3,5,2,-5,3,9,-6,3,6,-7,-8,2,-1,-5,6,3,0,-3,9,9,-2,9,-9,7,5,3,3,-3,0,8,1,6,4,4,8,-9,-4,3,0,7,8,-4,5,10,10,-5,-3,1,10,-2,7,-10,4,-9,-2,2,4,8,0,5,0,-2,4,-4,5,5,4,0,0,1,9,5,-1,-1,2,3};
+k0 : I64 = 0; While (k0 < 110) {
+If (b0[k0] != e0[k0]) { Println("case 117: AlgorithmsI64.MaxIndex buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case118 () {
+obj : AlgorithmsI64;
+b0 : I64[31] = {2,6,2,-3,-6,-1,-7,4,7,8,-4,-1,1,1,0,4,9,-1,-9,6,-4,9,5,-10,-5,9,6,-9,10,-8,-7};
+actual : I64 = obj.MaxIndex(b0,(I64)(31));
+If (actual != (I64)(28)) { Println("case 118: AlgorithmsI64.MaxIndex result"); Println(actual); Return 1; }
+e0 : I64[31] = {2,6,2,-3,-6,-1,-7,4,7,8,-4,-1,1,1,0,4,9,-1,-9,6,-4,9,5,-10,-5,9,6,-9,10,-8,-7};
+k0 : I64 = 0; While (k0 < 31) {
+If (b0[k0] != e0[k0]) { Println("case 118: AlgorithmsI64.MaxIndex buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case119 () {
+obj : AlgorithmsI64;
+b0 : I64[28] = {-4,-5,-4,-6,10,9,-9,-3,-10,8,4,-6,-1,-1,3,7,5,7,-7,9,-6,-8,0,1,-6,-1,0,10};
+actual : I64 = obj.MaxIndex(b0,(I64)(28));
+If (actual != (I64)(4)) { Println("case 119: AlgorithmsI64.MaxIndex result"); Println(actual); Return 1; }
+e0 : I64[28] = {-4,-5,-4,-6,10,9,-9,-3,-10,8,4,-6,-1,-1,3,7,5,7,-7,9,-6,-8,0,1,-6,-1,0,10};
+k0 : I64 = 0; While (k0 < 28) {
+If (b0[k0] != e0[k0]) { Println("case 119: AlgorithmsI64.MaxIndex buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 main () {
+If (Case96() != 0) { Return 1; }
+If (Case97() != 0) { Return 1; }
+If (Case98() != 0) { Return 1; }
+If (Case99() != 0) { Return 1; }
+If (Case100() != 0) { Return 1; }
+If (Case101() != 0) { Return 1; }
+If (Case102() != 0) { Return 1; }
+If (Case103() != 0) { Return 1; }
+If (Case104() != 0) { Return 1; }
+If (Case105() != 0) { Return 1; }
+If (Case106() != 0) { Return 1; }
+If (Case107() != 0) { Return 1; }
+If (Case108() != 0) { Return 1; }
+If (Case109() != 0) { Return 1; }
+If (Case110() != 0) { Return 1; }
+If (Case111() != 0) { Return 1; }
+If (Case112() != 0) { Return 1; }
+If (Case113() != 0) { Return 1; }
+If (Case114() != 0) { Return 1; }
+If (Case115() != 0) { Return 1; }
+If (Case116() != 0) { Return 1; }
+If (Case117() != 0) { Return 1; }
+If (Case118() != 0) { Return 1; }
+If (Case119() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

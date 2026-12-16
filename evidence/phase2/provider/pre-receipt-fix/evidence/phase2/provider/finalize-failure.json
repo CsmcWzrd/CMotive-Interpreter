@@ -1,0 +1,6 @@
+{
+  "status": "FAILED",
+  "error_type": "RuntimeError",
+  "message": "Completed provider command evidence changed",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/provider/finalize_incremental_sdk.py\", line 102, in <module>\n    main()\n  File \"/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/provider/finalize_incremental_sdk.py\", line 79, in main\n    backend_state = backend_providers.publish_sdk(BASE, PREFIX)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/backend_providers.py\", line 449, in publish_sdk\n    require(row['record'].get('exit_status') == 0 and sha(regular(base, receipt)) == row['receipt_sha256']\n  File \"/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/backend_providers.py\", line 33, in require\n    raise RuntimeError(message)\nRuntimeError: Completed provider command evidence changed\n"
+}

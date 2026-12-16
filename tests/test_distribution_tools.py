@@ -104,8 +104,22 @@ class DistributionToolsTests(unittest.TestCase):
         (notices / 'libssh-extra').mkdir()
         (notices / 'libssh-extra/OpenSSL-exception.txt').write_text('Retained additional linking exception\n')
         (base / 'lock.json').write_text(json.dumps({'schema_version': 1, 'libraries': entries}))
-        for name in ('build.py', 'build_native.py', 'relocate.py', 'runtime-feature-probe.c', 'sqlite-feature-test.c', 'README.md'):
+        for name in ('build.py', 'build_native.py', 'relocate.py', 'runtime-feature-probe.c', 'sqlite-feature-test.c', 'README.md',
+                     'backend_providers.py', 'backend-feature-probe.c'):
             (base / name).write_text('retained build input: ' + name)
+        providers = []
+        (base/'licenses').mkdir(exist_ok=True)
+        for name in ('libxml2', 'pcre2', 'icu'):
+            entry = next(row for row in entries if row['name'] == name)
+            notice = name + '-LICENSE.txt'
+            (base/'licenses'/notice).write_bytes((notices/notice).read_bytes())
+            providers.append({'name': name, 'version': entry['version'],
+                              'archive': {key: entry[key] for key in ('filename', 'sha256')},
+                              'notice_files': ['licenses/' + notice]})
+        (base/'backend-profiles.json').write_text(json.dumps({
+            'format': 1, 'target': 'linux-x86_64', 'providers': providers}))
+        (base/'source-verification').mkdir()
+        (base/'source-verification/acquisition.json').write_text('{"synthetic_fixture":true}\n')
         return root, base, notices
 
     def archive(self, entries):
@@ -350,9 +364,9 @@ for check in calls:
         a = distribution.native.dependency_sources(make)
         b = distribution.native.dependency_sources(cmake)
         self.assertEqual(distribution.native.dependency_identity(a), distribution.native.dependency_identity(b))
-        self.assertEqual(len(a['libraries']), 9)
-        self.assertEqual(len(a['archives']), 9)
-        self.assertEqual(len(a['notices']), 10)
+        self.assertEqual(len(a['libraries']), 12)
+        self.assertEqual(len(a['archives']), 12)
+        self.assertEqual(len(a['notices']), 13)
         self.assertTrue(any(name.endswith('OpenSSL-exception.txt') for name in a['notices']))
         self.assertFalse(any(str(make) in name for name in (*a['archives'], *a['notices'], *a['recipes'])))
 
@@ -390,7 +404,8 @@ for check in calls:
         root, _, _ = self.private_sources()
         sources = distribution.native.dependency_sources(root)
         lines = [hashlib.sha256(b'abc').hexdigest(), '1.0/openssl/zlib', '1.0', 'OpenSSL 1.0 fixture', '1.0',
-                 'libcurl/1.0 OpenSSL/1.0 libssh/1.0/openssl/zlib nghttp2/1.0 ngtcp2/1.0 nghttp3/1.0', '1.0']
+                 'libcurl/1.0 OpenSSL/1.0 libssh/1.0/openssl/zlib nghttp2/1.0 ngtcp2/1.0 nghttp3/1.0', '1.0',
+                 '1.0', '1.0', '17.0.0', '1.0', '18.0', '79.1']
         self.assertTrue(distribution.native.verify_private_runtime_output('\n'.join(lines) + '\n', sources))
         for index in range(len(lines)):
             with self.subTest(line=index):

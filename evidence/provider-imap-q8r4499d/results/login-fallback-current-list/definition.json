@@ -1,0 +1,19 @@
+{
+  "auth": "LOGIN",
+  "caller_ir": false,
+  "certificate": "server",
+  "coalesce": false,
+  "completion": "OK",
+  "completion_text": "capabilities complete",
+  "expected_phase": "refresh",
+  "implicit_tls": false,
+  "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+  "ir": false,
+  "name": "login-fallback-current-list",
+  "policy": "default",
+  "reports": [
+    "IMAP4rev1"
+  ],
+  "result": 0,
+  "starttls_status": "OK"
+}

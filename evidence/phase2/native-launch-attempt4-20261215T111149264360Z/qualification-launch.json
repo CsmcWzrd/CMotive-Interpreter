@@ -1,0 +1,100 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "tools/qualify_native.py",
+    "--build-dir",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native/phase2-linux-x86_64-attempt4",
+    "--configuration",
+    "Release",
+    "--output",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-Linux-x86_64-installation-attempt4.json"
+  ],
+  "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2",
+  "exit_code": -2,
+  "finished_utc": "2026-12-15T11:16:33.723139+00:00",
+  "format": 1,
+  "helper": {
+    "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-launch-attempt4-20261215T111149264360Z/qualification-launch.json.supervisor.py",
+    "sha256": "95a398ef829fafbda48ee66ec82607d80c08c122ed0073aaf24753621497a43d"
+  },
+  "label": "native-attempt4",
+  "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-launch-attempt4-20261215T111149264360Z/qualification-launch.log",
+  "log_sha256": "9aad06bb759d8a79d71744029b733e6d2b1e9269da7bc59e4956c133cc1f1598",
+  "owned_group_after_exit": [],
+  "owned_group_at_stop": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "tools/qualify_native.py",
+        "--build-dir",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native/phase2-linux-x86_64-attempt4",
+        "--configuration",
+        "Release",
+        "--output",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-Linux-x86_64-installation-attempt4.json"
+      ],
+      "pid": 81,
+      "state": "S"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "tests/test_stdlib_replay.py"
+      ],
+      "pid": 6197,
+      "state": "S"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native-Linux-x86_64-94ut7fp2/project/bin/CMotive",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native-Linux-x86_64-94ut7fp2/project/tests/generated/replay/batch_1368.exz"
+      ],
+      "pid": 6543,
+      "state": "R"
+    }
+  ],
+  "owned_pid": 81,
+  "owned_process_group": 81,
+  "ownership_scope": "Only the process group created by start_new_session=True; no global process search or unrelated signals",
+  "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/tools/cmake/cmake/data/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+  "pid_namespace": "pid:[4026532390]",
+  "pre_stop_snapshots": [
+    {
+      "bytes": 2240,
+      "sha256": "76e88ce677304eaf75e832e5b3d893c4b5ddcaa439e994b720af70576f1b1d8a",
+      "snapshot": "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-launch-attempt4-20261215T111149264360Z/qualification-launch.pre-stop-01-00-qualification-launch.json",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-launch-attempt4-20261215T111149264360Z/qualification-launch.json"
+    },
+    {
+      "bytes": 687750,
+      "sha256": "218843ae42621016f724c6a61ba804969c9370b0cb90033af5b27a946a447a94",
+      "snapshot": "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-launch-attempt4-20261215T111149264360Z/qualification-launch.pre-stop-01-01-native-Linux-x86_64-installation-attempt4.json",
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-Linux-x86_64-installation-attempt4.json"
+    }
+  ],
+  "production_ready": false,
+  "provenance": "Reusable reconstruction of the native-attempt-3 inline supervisor; not a recovered historical script",
+  "seconds": 282.2053886979993,
+  "signals": [
+    {
+      "group": 81,
+      "signal": "SIGINT"
+    }
+  ],
+  "started_utc": "2026-12-15T11:11:51.517493+00:00",
+  "status": "INTERRUPTED",
+  "stop_attempt_count": 1,
+  "stop_marker": {
+    "bytes": 1080,
+    "sha256": "7bd70056a489d3c3a26c08d845e6abadaa8946c35a32764c1ee3b43dcb23f3b9"
+  },
+  "stop_reason": "cooperative stop request",
+  "stop_request_path": "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-launch-attempt4-20261215T111149264360Z/STOP_REQUESTED.json",
+  "timeout_seconds": 7200.0,
+  "tracked_output_sha256": {
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-Linux-x86_64-installation-attempt4.json": "ca922b15103b294054ad92e02e8c47c2f0017f491c87419fe18f2a855992f996"
+  },
+  "tracked_outputs": [
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-Linux-x86_64-installation-attempt4.json"
+  ]
+}

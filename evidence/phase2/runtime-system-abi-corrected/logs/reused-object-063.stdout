@@ -1,0 +1,83 @@
+
+Dynamic section at offset 0xbd90 contains 29 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libngtcp2.so.16]
+ 0x0000000000000001 (NEEDED)             Shared library: [libssl.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcrypto.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000000e (SONAME)             Library soname: [libngtcp2_crypto_ossl.so.0]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
+ 0x000000000000000c (INIT)               0x3000
+ 0x000000000000000d (FINI)               0x8328
+ 0x0000000000000019 (INIT_ARRAY)         0xbd10
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0xbd18
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x260
+ 0x0000000000000005 (STRTAB)             0x11b8
+ 0x0000000000000006 (SYMTAB)             0x420
+ 0x000000000000000a (STRSZ)              4005 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0xbfe8
+ 0x0000000000000002 (PLTRELSZ)           2544 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x2468
+ 0x0000000000000007 (RELA)               0x2300
+ 0x0000000000000008 (RELASZ)             360 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffe (VERNEED)            0x2280
+ 0x000000006fffffff (VERNEEDNUM)         3
+ 0x000000006ffffff0 (VERSYM)             0x215e
+ 0x000000006ffffff9 (RELACOUNT)          9
+ 0x0000000000000000 (NULL)               0x0
+
+Version symbols section '.gnu.version' contains 145 entries:
+ Addr: 0x000000000000215e  Offset: 0x0000215e  Link: 3 (.dynsym)
+  000:   0 (*local*)       2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   1 (*global*)   
+  004:   1 (*global*)      1 (*global*)      3 (OPENSSL_3.0.0)   1 (*global*)   
+  008:   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   1 (*global*)      1 (*global*)   
+  00c:   1 (*global*)      1 (*global*)      2 (OPENSSL_3.0.0)   1 (*global*)   
+  010:   2 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   1 (*global*)      1 (*global*)   
+  014:   3 (OPENSSL_3.0.0)   1 (*global*)      4 (OPENSSL_3.5.0)   3 (OPENSSL_3.0.0)
+  018:   1 (*global*)      5 (GLIBC_2.2.5)   5 (GLIBC_2.2.5)   3 (OPENSSL_3.0.0)
+  01c:   3 (OPENSSL_3.0.0)   1 (*global*)      1 (*global*)      1 (*global*)   
+  020:   2 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   1 (*global*)      3 (OPENSSL_3.0.0)
+  024:   1 (*global*)      3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   5 (GLIBC_2.2.5)
+  028:   3 (OPENSSL_3.0.0)   1 (*global*)      3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)
+  02c:   6 (GLIBC_2.14)    3 (OPENSSL_3.0.0)   1 (*global*)      1 (*global*)   
+  030:   1 (*global*)      3 (OPENSSL_3.0.0)   1 (*global*)      1 (*global*)   
+  034:   1 (*global*)      1 (*global*)      5 (GLIBC_2.2.5)   1 (*global*)   
+  038:   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   1 (*global*)      1 (*global*)   
+  03c:   3 (OPENSSL_3.0.0)   5 (GLIBC_2.2.5)   3 (OPENSSL_3.0.0)   1 (*global*)   
+  040:   4 (OPENSSL_3.5.0)   3 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)
+  044:   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)
+  048:   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   1 (*global*)      1 (*global*)   
+  04c:   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   1 (*global*)   
+  050:   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)
+  054:   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   1 (*global*)      1 (*global*)   
+  058:   3 (OPENSSL_3.0.0)   1 (*global*)      3 (OPENSSL_3.0.0)   1 (*global*)   
+  05c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  060:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  064:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  068:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  06c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  070:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  074:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  078:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  07c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  080:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  084:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  088:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  08c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  090:   1 (*global*)   
+
+Version needs section '.gnu.version_r' contains 3 entries:
+ Addr: 0x0000000000002280  Offset: 0x00002280  Link: 4 (.dynstr)
+  000000: Version: 1  File: libc.so.6  Cnt: 2
+  0x0010:   Name: GLIBC_2.14  Flags: none  Version: 6
+  0x0020:   Name: GLIBC_2.2.5  Flags: none  Version: 5
+  0x0030: Version: 1  File: libcrypto.so.3  Cnt: 1
+  0x0040:   Name: OPENSSL_3.0.0  Flags: none  Version: 3
+  0x0050: Version: 1  File: libssl.so.3  Cnt: 2
+  0x0060:   Name: OPENSSL_3.5.0  Flags: none  Version: 4
+  0x0070:   Name: OPENSSL_3.0.0  Flags: none  Version: 2

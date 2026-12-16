@@ -1,0 +1,130 @@
+{
+  "runtime_sha256": "20abe700867721ef568b951f470901231e9fc60e5ee06213ab52a705b24acee4",
+  "status": "PASS",
+  "harnesses": [
+    {
+      "name": "parrot-bridge",
+      "compile_command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Isrc",
+        "-Ivendor/parrot-master/include",
+        "tests/test_parrot_bridge.c",
+        "src/parrot_bridge.c",
+        "src/platform.c",
+        "-Llib",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib",
+        "-l:libparrot.so.8.2.0",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/parrot-bridge"
+      ],
+      "compile_exit": 0,
+      "run_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/parrot-bridge",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/parrot-bridge-fixtures"
+      ],
+      "log": "evidence/parrot-bridge-test.log",
+      "run_exit": 0,
+      "summary": "PASS: 86 native embedding checks",
+      "executable_sha256": "b0eeb1515895aec997c9e75f2a09e90fec269c70dae58499dbd388387151101d",
+      "elapsed_seconds": 0.505,
+      "status": "PASS"
+    },
+    {
+      "name": "parrot-bridge-sanitized",
+      "compile_command": [
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Isrc",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-Ivendor/parrot-master/include",
+        "tests/test_parrot_bridge.c",
+        "src/parrot_bridge.c",
+        "src/platform.c",
+        "-Llib",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib",
+        "-l:libparrot.so.8.2.0",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/parrot-bridge-sanitized"
+      ],
+      "compile_exit": 0,
+      "run_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/parrot-bridge-sanitized",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/parrot-bridge-sanitized-fixtures"
+      ],
+      "log": "evidence/parrot-bridge-sanitized-test.log",
+      "run_exit": 0,
+      "summary": "PASS: 86 native embedding checks",
+      "executable_sha256": "4f84d4d05934966d4c97635dcff35a0d2aa32b17d7cf42df1d761b573152bec4",
+      "elapsed_seconds": 0.627,
+      "status": "PASS"
+    },
+    {
+      "name": "platform",
+      "compile_command": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Isrc",
+        "tests/test_platform.c",
+        "src/platform.c",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/platform"
+      ],
+      "compile_exit": 0,
+      "run_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/platform"
+      ],
+      "log": "evidence/platform-test.log",
+      "run_exit": 0,
+      "summary": "PASS: 27 native platform checks",
+      "executable_sha256": "77a324c1d10196a2e595ba8fc620183366424d9d37d2f51c58aad57f5cbb9990",
+      "elapsed_seconds": 0.27,
+      "status": "PASS"
+    },
+    {
+      "name": "platform-sanitized",
+      "compile_command": [
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Isrc",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "tests/test_platform.c",
+        "src/platform.c",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/platform-sanitized"
+      ],
+      "compile_exit": 0,
+      "run_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/platform-sanitized"
+      ],
+      "log": "evidence/platform-sanitized-test.log",
+      "run_exit": 0,
+      "summary": "PASS: 27 native platform checks",
+      "executable_sha256": "a0c88e96d95a55f6273217bd053dbfed908100d1e01677caa4ebf1b7765f540b",
+      "elapsed_seconds": 0.332,
+      "status": "PASS"
+    }
+  ]
+}

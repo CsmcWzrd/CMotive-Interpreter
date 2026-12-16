@@ -1,0 +1,13 @@
+==18==Registered root region at 0x7f75ce600f40 of size 64
+==18==Registered root region at 0x7f75cf2007a0 of size 32
+==18==Unregistered root region at 0x7f75ce600f40 of size 64
+==18==Unregistered root region at 0x7f75cf2007a0 of size 32
+==18==Installed the sigaction for signal 11
+==18==Installed the sigaction for signal 7
+==18==Installed the sigaction for signal 8
+probe executed: released, 123 bytes
+==18==LeakSanitizer: checking for leaks==19==Could not attach to thread 18 (errno 1).
+==19==Failed suspending threads.
+==18==LeakSanitizer has encountered a fatal error.
+==18==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==18==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)

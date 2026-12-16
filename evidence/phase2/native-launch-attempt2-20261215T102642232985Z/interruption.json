@@ -1,0 +1,12 @@
+{
+  "status": "INTERRUPTED_FOR_REQUIRED_TEST_FIX",
+  "command_session_exit": 130,
+  "method": "Ctrl-C delivered through exec command session",
+  "reason": "Parent identified stale0.8.0 assertion in tools/check_clean_build.py; stop before correction to retain the original test fingerprint and avoid rebinding.",
+  "native_receipt": "evidence/phase2/native-Linux-x86_64-installation-attempt2.json",
+  "native_receipt_sha256": "67b2d8e925453b09d9dd95f489a74ae2f972a65f592da3844d8e3a968bef0336",
+  "completed_commands": 67,
+  "completed_suites": 18,
+  "ctest_passed": true,
+  "product_source_changed": false
+}

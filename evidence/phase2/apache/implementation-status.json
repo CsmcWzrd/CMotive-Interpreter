@@ -1,0 +1,157 @@
+{
+  "status": "FINAL_CANONICAL_LINUX_APACHE_AND_DIAGNOSTICS_PASSED",
+  "production_ready": false,
+  "source_sha256": {
+    "src/compiler.c": "ce1e1eff671bfc405788182f97aada5882f8b1df5467370ee9d7dbe5eda89438",
+    "src/parrot_bridge.c": "f2fbf0693cdade427225b7a662938135af7cea8b55b250fa3d6d58e076407025",
+    "src/host_services.c": "caed1f5388caca987a393f6f2b8324a7ed0eaf9a4b9e3bc870e3b8cfe79d0a79",
+    "src/host_intrinsics.def": "a6822b5edc420c7bcbb78ffffbb76f9a1a77038886f338b66357c4562d340f63",
+    "stdlib/include/Sys/Logging.HMOT": "e86091f1a2e8ec4750e1da296322150948b7af5c1695a27c983ae557a44acb7f",
+    "stdlib/include/Sys/IO.HMOT": "3c15550b30ddb782dc67c654705f810db4e6106f4723091a147f0301a30a6e65",
+    "apache/Makefile": "3d839ecd7723821a14249d08bd6cc702cad2bd6547d89fe5e1c69540b5a1dd87",
+    "apache/README.md": "c548cf66b9bf389ccec5e8dd8db27b427186842abd1f30ee07ad5b9615d0e8d5",
+    "apache/dependencies.lock.json": "9fd60e31071f7932ac6e438d66c31b7a782b2ba4181d09f5912782e646da898c",
+    "apache/build_server.py": "dc90cdc91b5ce8af4145d7d8dfde808d318b686eebe73d0b4f954fb6e866af6f",
+    "apache/cmotive_process.c": "624e6018616814c1d065bdcced22ea1531704c75ab624c24befdb2376a40487e",
+    "apache/cmotive_process.h": "92c58d966bb7b8d2464cfcfbac67d0ec4342b5931dbb9d55c58266e263431d1f",
+    "apache/mod_cmotive.c": "f9b70b62851c1b8b6f0e5782c43a9c9b35c84218880e720e1f15ef7917bbf5b6",
+    "tests/test_apache_process.c": "17b61d1e49d437cf0f2c99c10bc80a32022aefff9c0b6d64f64e2b818b5a6310",
+    "tests/test_apache_backend.py": "8c349f7ca679a7c4fecb9416c8925a021b4ee1694c01ec175793f40e421642ee",
+    "tests/test_runtime_diagnostics.c": "89f3904af6379dec0bac167dead58369744dead762e418c767760a83ae846cd1",
+    "tests/test_runtime_diagnostics.py": "00db0e4db3f3984d59b062b13ebd4d5874fb357034aa703ba0724275f4f7ae77",
+    "tests/test_parrot_lifetime_paths.c": "570e8489dcb8d0a362afcbaf4d119e0ebd01ca5bcd89f15a509cb03369a83bb7"
+  },
+  "host_descriptor_count": 503,
+  "architecture": "Linux/glibc >=2.34; one interpreter subprocess per Apache event/worker MPM request",
+  "metadata_transport": "sealed anonymous file fd 3; argv only /proc/self/fd/3, body stdin; all other inherited descriptors closed",
+  "completed_preliminary_checks": {
+    "runtime_diagnostics_tests": 13,
+    "native_runtime_checks_per_mode": 151,
+    "apache_native_checks_per_mode": 144,
+    "apache_http_tests": 13,
+    "observed_http_requests": 41,
+    "apache_peak_workers": {
+      "event": 8,
+      "worker": 8
+    },
+    "class_value_array_tests": 52,
+    "language_completion_tests": 58,
+    "sys_stdlib_tests": 22,
+    "lifetime_paths": 7,
+    "lifetimes_per_path": 36,
+    "three_stdlibs_compiled": true,
+    "backend_demo_compiled": true,
+    "relocated_apache_and_disabled_provider_runtime": true,
+    "header_free_apache_example": {
+      "compiled": true,
+      "empty_input": true,
+      "binary_input_bytes": 8962,
+      "exact_header_and_body": true
+    }
+  },
+  "preliminary_profile": "isolated commands with external provider macros absent; real patched Parrot, real compiled source-built Apache; no canonical command replacement",
+  "evidence": [
+    "evidence/phase2/apache/disabled-probe",
+    "evidence/phase2/apache/backend-20261215T095311182172Z/receipt.json",
+    "evidence/phase2/apache/backend-20261215T095247487584Z/receipt.json",
+    "evidence/phase2/apache/alias-materialization.json",
+    "evidence/phase2/apache/backend-20261215T100303111450Z/receipt.json",
+    "evidence/phase2/apache/disabled-probe/preliminary-relocation.json",
+    "evidence/phase2/apache/disabled-probe/preliminary-apache-example.json",
+    "evidence/phase2/apache/backend-20261215T101102810899Z/receipt.json",
+    "evidence/phase2/apache/disabled-probe/fixture-evidence-retention.json",
+    "evidence/phase2/apache/backend-20261215T101944703459Z/receipt.json",
+    "evidence/phase2/apache/qualification-20261215T101934100905Z/receipt.json",
+    "evidence/phase2/apache/qualification-20261215T101934100905Z/verified-summary.json"
+  ],
+  "pending": [],
+  "limits": [
+    "No concurrent in-process Parrot safety claim",
+    "No persistent interpreter pool",
+    "No original CMotive source-line stack mapping",
+    "No non-Linux backend qualification",
+    "No sustained production-load qualification",
+    "ASan/UBSan adapter tests are not full-provider instrumentation or LeakSanitizer qualification"
+  ],
+  "focused_source_review": {
+    "result": "No concrete actionable defect found in assigned review scope",
+    "execution_evidence": false,
+    "inspected_files": 22,
+    "report": "evidence/phase2/apache/review/focused-review.md",
+    "manifest": "evidence/phase2/apache/review/focused-review.json"
+  },
+  "final_apache_build": {
+    "status": "PASS",
+    "receipt": "evidence/phase2/apache/build-20261215T101828807918Z/receipt.json",
+    "verified_summary": "evidence/phase2/apache/build-20261215T101828807918Z/verified-summary.json",
+    "remaining_install_symlinks": 0
+  },
+  "final_qualification": {
+    "status": "PASS",
+    "runtime_diagnostics_methods": 13,
+    "native_runtime_checks_per_mode": 151,
+    "apache_methods": 15,
+    "apache_http_methods": 13,
+    "native_process_checks_per_mode": 144,
+    "observed_http_requests": 41,
+    "concurrency": [
+      {
+        "mpm": "event",
+        "observed_worker_pids": [
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247
+        ],
+        "peak_observed_interpreter_processes": 8,
+        "requests": 8
+      },
+      {
+        "mpm": "worker",
+        "observed_worker_pids": [
+          414,
+          415,
+          416,
+          417,
+          418,
+          419,
+          420,
+          421
+        ],
+        "peak_observed_interpreter_processes": 8,
+        "requests": 8
+      }
+    ],
+    "servers": [
+      {
+        "name": "server-1-event",
+        "mpm": "event",
+        "exit_code": 0,
+        "forced_stop": false
+      },
+      {
+        "name": "server-2-event",
+        "mpm": "event",
+        "exit_code": 0,
+        "forced_stop": false
+      },
+      {
+        "name": "server-3-worker",
+        "mpm": "worker",
+        "exit_code": 0,
+        "forced_stop": false
+      }
+    ],
+    "relocation_passed": true,
+    "retained_fixtures": 13,
+    "source_inputs_unchanged": true,
+    "binary_inputs_unchanged": true,
+    "qualification_receipt": "evidence/phase2/apache/qualification-20261215T101934100905Z/receipt.json",
+    "apache_receipt": "evidence/phase2/apache/backend-20261215T101944703459Z/receipt.json",
+    "production_ready": false
+  }
+}

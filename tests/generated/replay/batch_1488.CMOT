@@ -1,0 +1,308 @@
+#####CMotive
+I32 Case1488 () {
+obj : Utf32;
+b0 : Uchar[8] = {0,13,227,126,165,165,165,165};
+actual : I64 = obj.Count(b0,(I64)(4),(I32)(1));
+If (actual != (I64)(1)) { Println("case 1488: Utf32.Count result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {0,13,227,126,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1488: Utf32.Count buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1489 () {
+obj : Utf32;
+b0 : Uchar[8] = {0,8,96,35,165,165,165,165};
+actual : I64 = obj.Count(b0,(I64)(4),(I32)(1));
+If (actual != (I64)(1)) { Println("case 1489: Utf32.Count result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {0,8,96,35,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1489: Utf32.Count buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1490 () {
+obj : Utf32;
+b0 : Uchar[8] = {32,143,8,0,165,165,165,165};
+actual : I64 = obj.Count(b0,(I64)(4),(I32)(0));
+If (actual != (I64)(1)) { Println("case 1490: Utf32.Count result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {32,143,8,0,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1490: Utf32.Count buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1491 () {
+obj : Utf32;
+b0 : Uchar[8] = {0,6,167,203,165,165,165,165};
+actual : I64 = obj.Count(b0,(I64)(4),(I32)(1));
+If (actual != (I64)(1)) { Println("case 1491: Utf32.Count result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {0,6,167,203,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1491: Utf32.Count buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1492 () {
+obj : Utf32;
+b0 : Uchar[8] = {80,224,4,0,165,165,165,165};
+actual : I64 = obj.Count(b0,(I64)(4),(I32)(0));
+If (actual != (I64)(1)) { Println("case 1492: Utf32.Count result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {80,224,4,0,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1492: Utf32.Count buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1493 () {
+obj : Utf32;
+b0 : Uchar[8] = {0,3,234,31,165,165,165,165};
+actual : I64 = obj.Count(b0,(I64)(4),(I32)(1));
+If (actual != (I64)(1)) { Println("case 1493: Utf32.Count result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {0,3,234,31,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1493: Utf32.Count buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1494 () {
+obj : Utf32;
+b0 : Uchar[8] = {0,10,120,64,165,165,165,165};
+actual : I64 = obj.Count(b0,(I64)(4),(I32)(1));
+If (actual != (I64)(1)) { Println("case 1494: Utf32.Count result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {0,10,120,64,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1494: Utf32.Count buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1495 () {
+obj : Utf32;
+b0 : Uchar[8] = {0,16,12,117,165,165,165,165};
+actual : I64 = obj.Count(b0,(I64)(4),(I32)(1));
+If (actual != (I64)(1)) { Println("case 1495: Utf32.Count result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {0,16,12,117,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1495: Utf32.Count buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1496 () {
+obj : Utf32;
+b0 : Uchar[8] = {0,11,71,71,165,165,165,165};
+actual : I64 = obj.Count(b0,(I64)(4),(I32)(1));
+If (actual != (I64)(1)) { Println("case 1496: Utf32.Count result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {0,11,71,71,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1496: Utf32.Count buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1497 () {
+obj : Utf32;
+b0 : Uchar[8] = {0,10,183,232,165,165,165,165};
+actual : I64 = obj.Count(b0,(I64)(4),(I32)(1));
+If (actual != (I64)(1)) { Println("case 1497: Utf32.Count result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {0,10,183,232,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1497: Utf32.Count buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1498 () {
+obj : Utf32;
+b0 : Uchar[8] = {181,113,14,0,165,165,165,165};
+actual : I64 = obj.Count(b0,(I64)(4),(I32)(0));
+If (actual != (I64)(1)) { Println("case 1498: Utf32.Count result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {181,113,14,0,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1498: Utf32.Count buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1499 () {
+obj : Utf32;
+b0 : Uchar[8] = {0,12,63,112,165,165,165,165};
+actual : I64 = obj.Count(b0,(I64)(4),(I32)(1));
+If (actual != (I64)(1)) { Println("case 1499: Utf32.Count result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {0,12,63,112,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1499: Utf32.Count buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1500 () {
+obj : Utf32;
+b0 : Uchar[8] = {0,4,75,85,165,165,165,165};
+actual : I64 = obj.Count(b0,(I64)(4),(I32)(1));
+If (actual != (I64)(1)) { Println("case 1500: Utf32.Count result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {0,4,75,85,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1500: Utf32.Count buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1501 () {
+obj : Utf32;
+b0 : Uchar[8] = {0,13,187,99,165,165,165,165};
+actual : I64 = obj.Count(b0,(I64)(4),(I32)(1));
+If (actual != (I64)(1)) { Println("case 1501: Utf32.Count result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {0,13,187,99,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1501: Utf32.Count buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1502 () {
+obj : Utf32;
+b0 : Uchar[8] = {252,152,1,0,165,165,165,165};
+actual : I64 = obj.Count(b0,(I64)(4),(I32)(0));
+If (actual != (I64)(1)) { Println("case 1502: Utf32.Count result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {252,152,1,0,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1502: Utf32.Count buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1503 () {
+obj : Utf32;
+b0 : Uchar[8] = {0,14,16,157,165,165,165,165};
+actual : I64 = obj.Count(b0,(I64)(4),(I32)(1));
+If (actual != (I64)(1)) { Println("case 1503: Utf32.Count result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {0,14,16,157,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1503: Utf32.Count buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1504 () {
+obj : Utf32;
+b0 : Uchar[8] = {166,18,9,0,165,165,165,165};
+b3 : I32[1] = {99};
+actual : I32 = obj.DecodeFirst(b0,(I64)(4),(I32)(0),b3);
+If (actual != (I32)(594598)) { Println("case 1504: Utf32.DecodeFirst result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {166,18,9,0,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1504: Utf32.DecodeFirst buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I32[1] = {4};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1504: Utf32.DecodeFirst buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1505 () {
+obj : Utf32;
+b0 : Uchar[8] = {0,5,82,17,165,165,165,165};
+b3 : I32[1] = {99};
+actual : I32 = obj.DecodeFirst(b0,(I64)(4),(I32)(1),b3);
+If (actual != (I32)(348689)) { Println("case 1505: Utf32.DecodeFirst result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {0,5,82,17,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1505: Utf32.DecodeFirst buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I32[1] = {4};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1505: Utf32.DecodeFirst buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1506 () {
+obj : Utf32;
+b0 : Uchar[8] = {0,8,245,48,165,165,165,165};
+b3 : I32[1] = {99};
+actual : I32 = obj.DecodeFirst(b0,(I64)(4),(I32)(1),b3);
+If (actual != (I32)(587056)) { Println("case 1506: Utf32.DecodeFirst result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {0,8,245,48,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1506: Utf32.DecodeFirst buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I32[1] = {4};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1506: Utf32.DecodeFirst buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1507 () {
+obj : Utf32;
+b0 : Uchar[8] = {172,73,5,0,165,165,165,165};
+b3 : I32[1] = {99};
+actual : I32 = obj.DecodeFirst(b0,(I64)(4),(I32)(0),b3);
+If (actual != (I32)(346540)) { Println("case 1507: Utf32.DecodeFirst result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {172,73,5,0,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1507: Utf32.DecodeFirst buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I32[1] = {4};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1507: Utf32.DecodeFirst buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1508 () {
+obj : Utf32;
+b0 : Uchar[8] = {0,16,111,194,165,165,165,165};
+b3 : I32[1] = {99};
+actual : I32 = obj.DecodeFirst(b0,(I64)(4),(I32)(1),b3);
+If (actual != (I32)(1077186)) { Println("case 1508: Utf32.DecodeFirst result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {0,16,111,194,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1508: Utf32.DecodeFirst buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I32[1] = {4};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1508: Utf32.DecodeFirst buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1509 () {
+obj : Utf32;
+b0 : Uchar[8] = {131,2,1,0,165,165,165,165};
+b3 : I32[1] = {99};
+actual : I32 = obj.DecodeFirst(b0,(I64)(4),(I32)(0),b3);
+If (actual != (I32)(66179)) { Println("case 1509: Utf32.DecodeFirst result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {131,2,1,0,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1509: Utf32.DecodeFirst buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I32[1] = {4};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1509: Utf32.DecodeFirst buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1510 () {
+obj : Utf32;
+b0 : Uchar[8] = {0,6,32,140,165,165,165,165};
+b3 : I32[1] = {99};
+actual : I32 = obj.DecodeFirst(b0,(I64)(4),(I32)(1),b3);
+If (actual != (I32)(401548)) { Println("case 1510: Utf32.DecodeFirst result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {0,6,32,140,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1510: Utf32.DecodeFirst buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I32[1] = {4};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1510: Utf32.DecodeFirst buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1511 () {
+obj : Utf32;
+b0 : Uchar[8] = {128,180,12,0,165,165,165,165};
+b3 : I32[1] = {99};
+actual : I32 = obj.DecodeFirst(b0,(I64)(4),(I32)(0),b3);
+If (actual != (I32)(832640)) { Println("case 1511: Utf32.DecodeFirst result"); Println(actual); Return 1; }
+e0 : Uchar[8] = {128,180,12,0,165,165,165,165};
+k0 : I64 = 0; While (k0 < 8) {
+If (b0[k0] != e0[k0]) { Println("case 1511: Utf32.DecodeFirst buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I32[1] = {4};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1511: Utf32.DecodeFirst buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 main () {
+If (Case1488() != 0) { Return 1; }
+If (Case1489() != 0) { Return 1; }
+If (Case1490() != 0) { Return 1; }
+If (Case1491() != 0) { Return 1; }
+If (Case1492() != 0) { Return 1; }
+If (Case1493() != 0) { Return 1; }
+If (Case1494() != 0) { Return 1; }
+If (Case1495() != 0) { Return 1; }
+If (Case1496() != 0) { Return 1; }
+If (Case1497() != 0) { Return 1; }
+If (Case1498() != 0) { Return 1; }
+If (Case1499() != 0) { Return 1; }
+If (Case1500() != 0) { Return 1; }
+If (Case1501() != 0) { Return 1; }
+If (Case1502() != 0) { Return 1; }
+If (Case1503() != 0) { Return 1; }
+If (Case1504() != 0) { Return 1; }
+If (Case1505() != 0) { Return 1; }
+If (Case1506() != 0) { Return 1; }
+If (Case1507() != 0) { Return 1; }
+If (Case1508() != 0) { Return 1; }
+If (Case1509() != 0) { Return 1; }
+If (Case1510() != 0) { Return 1; }
+If (Case1511() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

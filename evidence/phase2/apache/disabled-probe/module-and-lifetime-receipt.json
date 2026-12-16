@@ -1,0 +1,72 @@
+{
+  "profile": "preliminary source-built Apache module; provider-disabled CMotive probe",
+  "commands": [
+    {
+      "name": "trace-lifetime-build-correct-inputs",
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-Isrc",
+        "-Ivendor/parrot-master/include",
+        "tests/test_parrot_lifetime_paths.c",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/parrot_bridge.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/platform.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_bridge.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_services.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_web.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_transfer.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_ssh.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_snmp.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_tls.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_quic.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_backend.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_database.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_xml.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_regex.o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/objects/host_unicode.o",
+        "-L/workspace/scratch/91d2091f9332/cmotive-phase2/lib",
+        "-Wl,-rpath,/workspace/scratch/91d2091f9332/cmotive-phase2/lib",
+        "-l:libparrot.so.8.2.0",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/lifetime-paths"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "trace-lifetime-run",
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/lifetime-paths",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe"
+      ],
+      "exit_code": 0,
+      "log_sha256": "77628ebf18ce4dc016eb09542f2dc125031ceffb8058e7596817a5561bf0a830"
+    },
+    {
+      "name": "preliminary-apache-module",
+      "argv": [
+        "make",
+        "-B",
+        "-C",
+        "apache",
+        "APXS=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/bin/apxs"
+      ],
+      "exit_code": 0,
+      "log_sha256": "0a87756fb0b0e3062c5946d73b2487443be60c139a0ce293278c3d8f0d8b8146"
+    },
+    {
+      "name": "preliminary-module-rpath",
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/build/patchelf",
+        "--set-rpath",
+        "$ORIGIN/../lib",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/apache/mod_cmotive.so"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

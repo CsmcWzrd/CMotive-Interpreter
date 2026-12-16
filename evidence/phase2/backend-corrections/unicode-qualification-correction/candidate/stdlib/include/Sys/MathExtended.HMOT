@@ -1,0 +1,122 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_MATH_EXTENDED_HMOT
+#define CMOTIVE_SYS_MATH_EXTENDED_HMOT
+// True extended precision; every operation uses the typed Ldouble gateway.
+Package Sys::Math {
+
+Ldouble sinl x : Ldouble () { Return cmotive_sys_ldouble_sin(x); }
+Ldouble cosl x : Ldouble () { Return cmotive_sys_ldouble_cos(x); }
+Ldouble tanl x : Ldouble () { Return cmotive_sys_ldouble_tan(x); }
+Ldouble asinl x : Ldouble () { Return cmotive_sys_ldouble_asin(x); }
+Ldouble acosl x : Ldouble () { Return cmotive_sys_ldouble_acos(x); }
+Ldouble atanl x : Ldouble () { Return cmotive_sys_ldouble_atan(x); }
+Ldouble sinhl x : Ldouble () { Return cmotive_sys_ldouble_sinh(x); }
+Ldouble coshl x : Ldouble () { Return cmotive_sys_ldouble_cosh(x); }
+Ldouble tanhl x : Ldouble () { Return cmotive_sys_ldouble_tanh(x); }
+Ldouble expl x : Ldouble () { Return cmotive_sys_ldouble_exp(x); }
+Ldouble exp2l x : Ldouble () { Return cmotive_sys_ldouble_exp2(x); }
+Ldouble expm1l x : Ldouble () { Return cmotive_sys_ldouble_expm1(x); }
+Ldouble logl x : Ldouble () { Return cmotive_sys_ldouble_log(x); }
+Ldouble log10l x : Ldouble () { Return cmotive_sys_ldouble_log10(x); }
+Ldouble log2l x : Ldouble () { Return cmotive_sys_ldouble_log2(x); }
+Ldouble log1pl x : Ldouble () { Return cmotive_sys_ldouble_log1p(x); }
+Ldouble sqrtl x : Ldouble () { Return cmotive_sys_ldouble_sqrt(x); }
+Ldouble cbrtl x : Ldouble () { Return cmotive_sys_ldouble_cbrt(x); }
+Ldouble ceill x : Ldouble () { Return cmotive_sys_ldouble_ceil(x); }
+Ldouble floorl x : Ldouble () { Return cmotive_sys_ldouble_floor(x); }
+Ldouble truncl x : Ldouble () { Return cmotive_sys_ldouble_trunc(x); }
+Ldouble roundl x : Ldouble () { Return cmotive_sys_ldouble_round(x); }
+Ldouble nearbyintl x : Ldouble () { Return cmotive_sys_ldouble_nearbyint(x); }
+Ldouble rintl x : Ldouble () { Return cmotive_sys_ldouble_rint(x); }
+Ldouble fabsl x : Ldouble () { Return cmotive_sys_ldouble_fabs(x); }
+Ldouble erfl x : Ldouble () { Return cmotive_sys_ldouble_erf(x); }
+Ldouble erfcl x : Ldouble () { Return cmotive_sys_ldouble_erfc(x); }
+Ldouble tgammal x : Ldouble () { Return cmotive_sys_ldouble_tgamma(x); }
+Ldouble lgammal x : Ldouble () { Return cmotive_sys_ldouble_lgamma(x); }
+Ldouble logbl x : Ldouble () { Return cmotive_sys_ldouble_logb(x); }
+Ldouble atan2l x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_atan2(x,y); }
+Ldouble powl x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_pow(x,y); }
+Ldouble hypotl x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_hypot(x,y); }
+Ldouble fmodl x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_fmod(x,y); }
+Ldouble remainderl x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_remainder(x,y); }
+Ldouble copysignl x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_copysign(x,y); }
+Ldouble fmaxl x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_fmax(x,y); }
+Ldouble fminl x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_fmin(x,y); }
+Ldouble fdiml x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_fdim(x,y); }
+Ldouble nextafterl x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_nextafter(x,y); }
+Ldouble fmal x : Ldouble y : Ldouble z : Ldouble () { Return cmotive_sys_ldouble_fma(x,y,z); }
+Ldouble ldexpl x : Ldouble exponent : Int32 () { Return cmotive_sys_ldouble_ldexp(x,exponent); }
+Ldouble scalbnl x : Ldouble exponent : Int32 () { Return cmotive_sys_ldouble_ldexp(x,exponent); }
+Boolean isnanl x : Ldouble () { Return cmotive_sys_ldouble_isnan(x); }
+Boolean isinfl x : Ldouble () { Return cmotive_sys_ldouble_isinf(x); }
+Boolean isfinitel x : Ldouble () { Return cmotive_sys_ldouble_isfinite(x); }
+Boolean signbitl x : Ldouble () { Return cmotive_sys_ldouble_signbit(x); }
+Int32 fpclassifyl x : Ldouble () { Return cmotive_sys_ldouble_fpclassify(x); }
+Boolean isnormall x : Ldouble () { Return cmotive_sys_ldouble_fpclassify(x) == 4; }
+Ldouble pil () { Return cmotive_sys_ldouble_pi(); }
+Ldouble el () { Return cmotive_sys_ldouble_e(); }
+Ldouble epsilonl () { Return cmotive_sys_ldouble_epsilon(); }
+Ldouble minl () { Return cmotive_sys_ldouble_min(); }
+Ldouble maxl () { Return cmotive_sys_ldouble_max(); }
+Ldouble ParseLdouble text : Char* () { Return cmotive_sys_ldouble_parse(text); }
+
+Class MathExtended { Public {
+    Ldouble sin x : Ldouble () { Return cmotive_sys_ldouble_sin(x); }
+    Ldouble cos x : Ldouble () { Return cmotive_sys_ldouble_cos(x); }
+    Ldouble tan x : Ldouble () { Return cmotive_sys_ldouble_tan(x); }
+    Ldouble asin x : Ldouble () { Return cmotive_sys_ldouble_asin(x); }
+    Ldouble acos x : Ldouble () { Return cmotive_sys_ldouble_acos(x); }
+    Ldouble atan x : Ldouble () { Return cmotive_sys_ldouble_atan(x); }
+    Ldouble sinh x : Ldouble () { Return cmotive_sys_ldouble_sinh(x); }
+    Ldouble cosh x : Ldouble () { Return cmotive_sys_ldouble_cosh(x); }
+    Ldouble tanh x : Ldouble () { Return cmotive_sys_ldouble_tanh(x); }
+    Ldouble exp x : Ldouble () { Return cmotive_sys_ldouble_exp(x); }
+    Ldouble exp2 x : Ldouble () { Return cmotive_sys_ldouble_exp2(x); }
+    Ldouble expm1 x : Ldouble () { Return cmotive_sys_ldouble_expm1(x); }
+    Ldouble log x : Ldouble () { Return cmotive_sys_ldouble_log(x); }
+    Ldouble log10 x : Ldouble () { Return cmotive_sys_ldouble_log10(x); }
+    Ldouble log2 x : Ldouble () { Return cmotive_sys_ldouble_log2(x); }
+    Ldouble log1p x : Ldouble () { Return cmotive_sys_ldouble_log1p(x); }
+    Ldouble sqrt x : Ldouble () { Return cmotive_sys_ldouble_sqrt(x); }
+    Ldouble cbrt x : Ldouble () { Return cmotive_sys_ldouble_cbrt(x); }
+    Ldouble ceil x : Ldouble () { Return cmotive_sys_ldouble_ceil(x); }
+    Ldouble floor x : Ldouble () { Return cmotive_sys_ldouble_floor(x); }
+    Ldouble trunc x : Ldouble () { Return cmotive_sys_ldouble_trunc(x); }
+    Ldouble round x : Ldouble () { Return cmotive_sys_ldouble_round(x); }
+    Ldouble nearbyint x : Ldouble () { Return cmotive_sys_ldouble_nearbyint(x); }
+    Ldouble rint x : Ldouble () { Return cmotive_sys_ldouble_rint(x); }
+    Ldouble fabs x : Ldouble () { Return cmotive_sys_ldouble_fabs(x); }
+    Ldouble erf x : Ldouble () { Return cmotive_sys_ldouble_erf(x); }
+    Ldouble erfc x : Ldouble () { Return cmotive_sys_ldouble_erfc(x); }
+    Ldouble tgamma x : Ldouble () { Return cmotive_sys_ldouble_tgamma(x); }
+    Ldouble lgamma x : Ldouble () { Return cmotive_sys_ldouble_lgamma(x); }
+    Ldouble logb x : Ldouble () { Return cmotive_sys_ldouble_logb(x); }
+    Ldouble atan2 x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_atan2(x,y); }
+    Ldouble pow x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_pow(x,y); }
+    Ldouble hypot x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_hypot(x,y); }
+    Ldouble fmod x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_fmod(x,y); }
+    Ldouble remainder x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_remainder(x,y); }
+    Ldouble copysign x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_copysign(x,y); }
+    Ldouble fmax x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_fmax(x,y); }
+    Ldouble fmin x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_fmin(x,y); }
+    Ldouble fdim x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_fdim(x,y); }
+    Ldouble nextafter x : Ldouble y : Ldouble () { Return cmotive_sys_ldouble_nextafter(x,y); }
+    Ldouble fma x : Ldouble y : Ldouble z : Ldouble () { Return cmotive_sys_ldouble_fma(x,y,z); }
+    Ldouble ldexp x : Ldouble exponent : Int32 () { Return cmotive_sys_ldouble_ldexp(x,exponent); }
+    Ldouble scalbn x : Ldouble exponent : Int32 () { Return cmotive_sys_ldouble_ldexp(x,exponent); }
+    Boolean isnan x : Ldouble () { Return cmotive_sys_ldouble_isnan(x); }
+    Boolean isinf x : Ldouble () { Return cmotive_sys_ldouble_isinf(x); }
+    Boolean isfinite x : Ldouble () { Return cmotive_sys_ldouble_isfinite(x); }
+    Boolean signbit x : Ldouble () { Return cmotive_sys_ldouble_signbit(x); }
+    Int32 fpclassify x : Ldouble () { Return cmotive_sys_ldouble_fpclassify(x); }
+    Boolean isnormal x : Ldouble () { Return cmotive_sys_ldouble_fpclassify(x) == 4; }
+    Ldouble pi () { Return cmotive_sys_ldouble_pi(); }
+    Ldouble e () { Return cmotive_sys_ldouble_e(); }
+    Ldouble epsilon () { Return cmotive_sys_ldouble_epsilon(); }
+    Ldouble min () { Return cmotive_sys_ldouble_min(); }
+    Ldouble max () { Return cmotive_sys_ldouble_max(); }
+    Ldouble Parse text : Char* () { Return cmotive_sys_ldouble_parse(text); }
+} };
+}
+#endif
+#####CMotive-End

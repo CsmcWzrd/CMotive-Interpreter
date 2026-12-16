@@ -1,0 +1,60 @@
+{
+  "status": "FAIL",
+  "candidate": {
+    "work": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/empty-export-qualification-un0a2ric",
+    "tree": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/empty-export-qualification-un0a2ric/parrot-master",
+    "patch_file": "cmotive-parrot-empty-string-export.patch",
+    "patch_sha256": "937f92403616289ff5b0cdefd8efa6cf384e06663ad26a5c0bf04436cf42a61b",
+    "original_sha256": "db45a1ee88b7d233881c7ddc83365da3b7dd8deb2b35a62c881ae1750064c162",
+    "patched_sha256": "f454117df9378334246ad5b37c6d4b3044b126c90c0828b0b6978d6b1a9d9d36"
+  },
+  "runtime_sha256": "20b5de1bd1849f15279aecf29ffc77fa79c1b96b581c059c525f32853fc0b20a",
+  "test_sha256": "670b567260dcfc50ad3088f2ff5f01c44a83e91ab5a19e6bbaaf3140676c0c62",
+  "commands": [
+    {
+      "name": "callback-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-Wall",
+        "-Wextra",
+        "-Isrc",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/empty-export-qualification-un0a2ric/parrot-master/include",
+        "tests/test_parrot_callback.c",
+        "src/platform.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/empty-export-qualification-un0a2ric/parrot-master/blib/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/empty-export-qualification-un0a2ric/parrot-master/blib/lib",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/empty-export-qualification-un0a2ric/exports-after"
+      ],
+      "exit": 0,
+      "seconds": 0.417,
+      "log": "evidence/empty-export-callback-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sanitizer_finding": false
+    },
+    {
+      "name": "callback",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/empty-export-qualification-un0a2ric/exports-after",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-6ebnxvkn/sanitized/callback fixtures"
+      ],
+      "exit": 1,
+      "seconds": 0.115,
+      "log": "evidence/empty-export-callback.log",
+      "log_sha256": "d883f4bdd145c05b55cb7eea401dcb159c493ba6abdc11194913871148d1d1aa",
+      "sanitizer_finding": false
+    }
+  ],
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:detect_stack_use_after_return=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  }
+}

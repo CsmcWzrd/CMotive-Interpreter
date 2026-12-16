@@ -1,0 +1,83 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "/workspace/scratch/91d2091f9332/recovery/qualification-supervisor/controls-20261215T110309368793Z/owned_group.py",
+    "/workspace/scratch/91d2091f9332/recovery/qualification-supervisor/controls-20261215T110309368793Z/cooperative_stop/tracked.json"
+  ],
+  "cwd": "/workspace/scratch/91d2091f9332/recovery/qualification-supervisor",
+  "exit_code": 130,
+  "finished_utc": "2026-12-15T11:03:10.108325+00:00",
+  "format": 1,
+  "helper": {
+    "path": "/workspace/scratch/91d2091f9332/recovery/qualification-supervisor/controls-20261215T110309368793Z/cooperative_stop/launch.json.supervisor.py",
+    "sha256": "95a398ef829fafbda48ee66ec82607d80c08c122ed0073aaf24753621497a43d"
+  },
+  "label": "qualification",
+  "log": "/workspace/scratch/91d2091f9332/recovery/qualification-supervisor/controls-20261215T110309368793Z/cooperative_stop/launch.log",
+  "log_sha256": "c95acab00f0d43978f5c3d9325283e950579b5aa99c3b37520675d0c38d5f9f4",
+  "owned_group_after_exit": [],
+  "owned_group_at_stop": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "/workspace/scratch/91d2091f9332/recovery/qualification-supervisor/controls-20261215T110309368793Z/owned_group.py",
+        "/workspace/scratch/91d2091f9332/recovery/qualification-supervisor/controls-20261215T110309368793Z/cooperative_stop/tracked.json"
+      ],
+      "pid": 10,
+      "state": "S"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-c",
+        "import time; time.sleep(60)"
+      ],
+      "pid": 11,
+      "state": "S"
+    }
+  ],
+  "owned_pid": 10,
+  "owned_process_group": 10,
+  "ownership_scope": "Only the process group created by start_new_session=True; no global process search or unrelated signals",
+  "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+  "pid_namespace": "pid:[4026532390]",
+  "pre_stop_snapshots": [
+    {
+      "bytes": 2117,
+      "sha256": "1bed206149c10a944439e2fa078a9d58efcc20fa39c138c9b9c490b23c205a09",
+      "snapshot": "/workspace/scratch/91d2091f9332/recovery/qualification-supervisor/controls-20261215T110309368793Z/cooperative_stop/launch.pre-stop-01-00-launch.json",
+      "source": "/workspace/scratch/91d2091f9332/recovery/qualification-supervisor/controls-20261215T110309368793Z/cooperative_stop/launch.json"
+    },
+    {
+      "bytes": 34,
+      "sha256": "840e123a2fe5ed71d0371b7a3681576b7095ef6b1a04c9b808e46158201866dd",
+      "snapshot": "/workspace/scratch/91d2091f9332/recovery/qualification-supervisor/controls-20261215T110309368793Z/cooperative_stop/launch.pre-stop-01-01-tracked.json",
+      "source": "/workspace/scratch/91d2091f9332/recovery/qualification-supervisor/controls-20261215T110309368793Z/cooperative_stop/tracked.json"
+    }
+  ],
+  "production_ready": false,
+  "provenance": "Reusable reconstruction of the native-attempt-3 inline supervisor; not a recovered historical script",
+  "seconds": 0.554146080999999,
+  "signals": [
+    {
+      "group": 10,
+      "signal": "SIGINT"
+    }
+  ],
+  "started_utc": "2026-12-15T11:03:09.553797+00:00",
+  "status": "INTERRUPTED",
+  "stop_attempt_count": 1,
+  "stop_marker": {
+    "bytes": 47,
+    "sha256": "ae90a75462f0f0d67ae6c635a1d0981a28570a7400d32978af9d0fe4f1311001"
+  },
+  "stop_reason": "cooperative stop request",
+  "stop_request_path": "/workspace/scratch/91d2091f9332/recovery/qualification-supervisor/controls-20261215T110309368793Z/cooperative_stop/STOP_REQUESTED.json",
+  "timeout_seconds": 30.0,
+  "tracked_output_sha256": {
+    "/workspace/scratch/91d2091f9332/recovery/qualification-supervisor/controls-20261215T110309368793Z/cooperative_stop/tracked.json": "9c09650dd48006702dbc90f5672997da27b50bcea0892c0dfeb1a355d0cc7083"
+  },
+  "tracked_outputs": [
+    "/workspace/scratch/91d2091f9332/recovery/qualification-supervisor/controls-20261215T110309368793Z/cooperative_stop/tracked.json"
+  ]
+}

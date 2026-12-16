@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "status": "PASS",
+  "scope": "Archival hash/mode/readback and optional read-only inventory checks; no execution or qualification credit.",
+  "manifest": {
+    "sha256": "94717cb55754007ef7b4dc2a337f4b0b6e0fc1ecc6e3eb5faf70095042d02e4c",
+    "bytes": 23158,
+    "mode": "0644"
+  },
+  "diagnostic_files_verified": 48,
+  "diagnostic_logical_bytes": 4310348,
+  "auxiliary_files_verified": 4,
+  "compared_original_files": false,
+  "files_deleted_or_moved": false,
+  "broad_tests_executed": false,
+  "sdk_read_only_inventory": {
+    "status": "PASS",
+    "method": "Audit hook denied open/scandir/listdir under generated build/source prefixes",
+    "curl_state": "READY",
+    "backend_state": "READY",
+    "sdk_files": 1510,
+    "sdk_manifest_sha256": "271dc6321c0de3758aad0e02d37e54da73bf0d1d5a408b018b8d0e1f0231b3bc",
+    "locked_libraries": 12,
+    "dependency_sources_validated": true,
+    "shared_source_inputs": 164,
+    "clean_build_source_inputs": 293,
+    "forbidden_access_attempts": [],
+    "broad_tests_executed": false
+  }
+}

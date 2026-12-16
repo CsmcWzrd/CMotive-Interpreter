@@ -1,0 +1,21 @@
+test_null_host_arguments_reach_managed_gateway (__main__.CompilerSemantics.test_null_host_arguments_reach_managed_gateway) ... ok
+test_host_preflight_preserves_nonnull_lifetime_and_pointer_bounds (__main__.CompilerSemantics.test_host_preflight_preserves_nonnull_lifetime_and_pointer_bounds) ... 
+  test_host_preflight_preserves_nonnull_lifetime_and_pointer_bounds (__main__.CompilerSemantics.test_host_preflight_preserves_nonnull_lifetime_and_pointer_bounds) (pointer='null-arithmetic') ... FAIL
+test_valid_host_ranges_references_and_null_free_are_preserved (__main__.CompilerSemantics.test_valid_host_ranges_references_and_null_free_are_preserved) ... ok
+
+======================================================================
+FAIL: test_host_preflight_preserves_nonnull_lifetime_and_pointer_bounds (__main__.CompilerSemantics.test_host_preflight_preserves_nonnull_lifetime_and_pointer_bounds) (pointer='null-arithmetic')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/91d2091f9332/recovery/managed-host-null-correction/after/tests/test_compiler_semantics.py", line 324, in test_host_preflight_preserves_nonnull_lifetime_and_pointer_bounds
+    result = self.run_source("I32 main(){" + operation + " Return 0;}", code=1)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/91d2091f9332/recovery/managed-host-null-correction/after/tests/test_compiler_semantics.py", line 40, in run_source
+    self.assertEqual(built.returncode, 0, built.stderr)
+AssertionError: 1 != 0 : CMotiveBCC: /tmp/cmotive-semantics-19zzw9ut/program.CMOT:2:49: unsupported pointer operation '+'
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.816s
+
+FAILED (failures=1)

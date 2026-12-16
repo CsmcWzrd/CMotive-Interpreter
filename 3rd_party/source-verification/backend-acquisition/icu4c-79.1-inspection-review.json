@@ -1,0 +1,98 @@
+{
+  "status": "SOURCE_ACQUIRED_STATICALLY_INSPECTED_NOT_INTEGRATED",
+  "provider": "icu4c-79.1",
+  "official_references": [
+    "https://github.com/unicode-org/icu/releases/tag/release-79.1",
+    "https://api.github.com/repos/unicode-org/icu/releases/tags/release-79.1",
+    "https://unicode-org.github.io/icu/download/79.html"
+  ],
+  "release": {
+    "tag_name": "release-79.1",
+    "name": "ICU 79.1",
+    "published_at": "2026-10-22T15:46:21Z",
+    "draft": false,
+    "prerelease": false
+  },
+  "release_api_path": "downloads/icu4c-79.1-release-api.json",
+  "release_api_sha256": "9f58d7285b2c0a897bcab2fd24746fb2b7e22c96263d79ef83d33ce376ce0866",
+  "assets": [
+    {
+      "upstream_name": "icu4c-79.1-sources.tgz",
+      "asset_id": 666190652,
+      "official_url": "https://github.com/unicode-org/icu/releases/download/release-79.1/icu4c-79.1-sources.tgz",
+      "relative_path": "downloads/icu4c-79.1-sources.tgz",
+      "size": 28162455,
+      "sha256": "06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99",
+      "published_digest": "sha256:06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99",
+      "published_digest_match": true
+    },
+    {
+      "upstream_name": "icu4c-79.1-sources.tgz.asc",
+      "asset_id": 666213611,
+      "official_url": "https://github.com/unicode-org/icu/releases/download/release-79.1/icu4c-79.1-sources.tgz.asc",
+      "relative_path": "downloads/icu4c-79.1-sources.tgz.asc",
+      "size": 228,
+      "sha256": "f0377e8def38c8b717ba54a072b4e64fe18a7f9cbf15171a98f5d01b778524b6",
+      "published_digest": "sha256:f0377e8def38c8b717ba54a072b4e64fe18a7f9cbf15171a98f5d01b778524b6",
+      "published_digest_match": true
+    },
+    {
+      "upstream_name": "SHASUM512.txt",
+      "asset_id": 666213758,
+      "official_url": "https://github.com/unicode-org/icu/releases/download/release-79.1/SHASUM512.txt",
+      "relative_path": "downloads/icu4c-79.1-SHASUM512.txt",
+      "size": 1726,
+      "sha256": "8c7a56f1d0a77c2c18bd877d4f32acb33bcffdde9154b63156a80e9841eab565",
+      "published_digest": "sha256:8c7a56f1d0a77c2c18bd877d4f32acb33bcffdde9154b63156a80e9841eab565",
+      "published_digest_match": true
+    },
+    {
+      "upstream_name": "SHASUM512.txt.asc",
+      "asset_id": 666213502,
+      "official_url": "https://github.com/unicode-org/icu/releases/download/release-79.1/SHASUM512.txt.asc",
+      "relative_path": "downloads/icu4c-79.1-SHASUM512.txt.asc",
+      "size": 228,
+      "sha256": "1baae16e1aa435a9a6d591da196ae6d076d93818c1da0e7138e97d6d67b47756",
+      "published_digest": "sha256:1baae16e1aa435a9a6d591da196ae6d076d93818c1da0e7138e97d6d67b47756",
+      "published_digest_match": true
+    }
+  ],
+  "signature_assets_retained": true,
+  "independent_signature_verification": false,
+  "archive_review": {
+    "status": "STATIC_ARCHIVE_PATH_REVIEW_PASS",
+    "archive": "icu4c-79.1-sources.tgz",
+    "archive_sha256": "06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99",
+    "member_count": 2623,
+    "declared_uncompressed_bytes": 122590192,
+    "root_paths": [
+      "icu"
+    ],
+    "types": {
+      "directory": 136,
+      "file": 2487
+    },
+    "issues": []
+  },
+  "whole_source_tree_extracted": false,
+  "downloaded_provider_source_executed": false,
+  "configure_or_compile_performed": false,
+  "tests_or_product_processes_run": false,
+  "canonical_checkout_modified": false,
+  "shared_manifest_modified": false,
+  "design_assessment": "API-DESIGN.md",
+  "source_notices_and_context": "context-manifest.json",
+  "caveats": [
+    "Publisher digest matching does not establish independent release signer trust.",
+    "No integration, runtime dependency closure, relocation, feature or production-readiness claim.",
+    "Proposed build switches and API contracts require future implementation and qualification."
+  ],
+  "published_sha512_verification": {
+    "archive": "icu4c-79.1-sources.tgz",
+    "published_source": "downloads/icu4c-79.1-SHASUM512.txt",
+    "published_sha512": "9098adf9ba7fbe11d92963415cc80bf09de39ce1372414dbc2561e5f8ef57479a9fe4b6f7abc61911e4659e5953be987c459297d29e61b064d1931a16195a973",
+    "actual_sha512": "9098adf9ba7fbe11d92963415cc80bf09de39ce1372414dbc2561e5f8ef57479a9fe4b6f7abc61911e4659e5953be987c459297d29e61b064d1931a16195a973",
+    "match": true,
+    "signature_independently_verified": false
+  }
+}

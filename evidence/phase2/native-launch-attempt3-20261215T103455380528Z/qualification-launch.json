@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "attempt": 3,
+  "status": "INTERRUPTED",
+  "production_ready": false,
+  "started_utc": "2026-12-15T10:35:33.677000+00:00",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "tools/qualify_native.py",
+    "--build-dir",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native/phase2-linux-x86_64-attempt3",
+    "--configuration",
+    "Release",
+    "--output",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-Linux-x86_64-installation-attempt3.json"
+  ],
+  "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2",
+  "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/tools/cmake/cmake/data/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+  "timeout_seconds": 7200,
+  "qualification_output": "evidence/phase2/native-Linux-x86_64-installation-attempt3.json",
+  "stop_request_path": "evidence/phase2/native-launch-attempt3-20261215T103455380528Z/STOP_REQUESTED.json",
+  "pid_namespace": "pid:[4026532461]",
+  "signals": [
+    {
+      "group": 6,
+      "signal": "SIGINT"
+    }
+  ],
+  "owned_pid": 6,
+  "owned_process_group": 6,
+  "stop_reason": "cooperative stop request",
+  "owned_group_at_stop": [
+    {
+      "pid": 6,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "tools/qualify_native.py",
+        "--build-dir",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native/phase2-linux-x86_64-attempt3",
+        "--configuration",
+        "Release",
+        "--output",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-Linux-x86_64-installation-attempt3.json"
+      ]
+    },
+    {
+      "pid": 6495,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "tests/test_stdlib_models.py"
+      ]
+    },
+    {
+      "pid": 6538,
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native-Linux-x86_64-3k8s18pe/project/bin/CMotiveBCC",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native-Linux-x86_64-3k8s18pe/project/tests/generated/models/StackI64.CMOT",
+        "--link",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native-Linux-x86_64-3k8s18pe/project/stdlib/CMotiveAndObjective.exz",
+        "-o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native-Linux-x86_64-3k8s18pe/project/tests/generated/models/StackI64.exz"
+      ]
+    }
+  ],
+  "exit_code": -2,
+  "owned_group_after_exit": [],
+  "seconds": 495.92626849299995,
+  "finished_utc": "2026-12-15T10:43:49.603841+00:00",
+  "log": "evidence/phase2/native-launch-attempt3-20261215T103455380528Z/qualification-launch.log",
+  "log_sha256": "9aad06bb759d8a79d71744029b733e6d2b1e9269da7bc59e4956c133cc1f1598",
+  "qualification_output_sha256": "ab22bfefcb064f37bc637c228bcd34adde70da61596cf9f7334c758198752b9f"
+}

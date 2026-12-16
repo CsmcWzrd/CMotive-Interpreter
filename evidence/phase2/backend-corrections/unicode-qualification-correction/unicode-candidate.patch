@@ -1,0 +1,74 @@
+--- a/stdlib/include/Sys/Unicode.HMOT
++++ b/stdlib/include/Sys/Unicode.HMOT
+@@ -46,16 +46,22 @@
+         // Locale must be supplied. Empty string is explicit root; NULL never
+         // requests the ambient process default. Nonempty input is an ICU
+         // fully consumed language tag, not an arbitrary ICU locale ID.
++        // Map Null to a bounded invalid tag so the host reports -11005 and
++        // LastError normally, including provider availability and input checks.
+         Int LowerSize input : Void* count : Int locale : Char* () {
++            If (locale == Null) { locale = "_"; }
+             Return cmotive_sys_unicode_lower_size((Char*)input,count,locale);
+         }
+         Int Lower input : Void* count : Int locale : Char* output : Void* capacity : Int () {
++            If (locale == Null) { locale = "_"; }
+             Return cmotive_sys_unicode_lower((Char*)input,count,locale,(Char*)output,capacity);
+         }
+         Int UpperSize input : Void* count : Int locale : Char* () {
++            If (locale == Null) { locale = "_"; }
+             Return cmotive_sys_unicode_upper_size((Char*)input,count,locale);
+         }
+         Int Upper input : Void* count : Int locale : Char* output : Void* capacity : Int () {
++            If (locale == Null) { locale = "_"; }
+             Return cmotive_sys_unicode_upper((Char*)input,count,locale,(Char*)output,capacity);
+         }
+     }
+--- a/tests/test_unicode.py
++++ b/tests/test_unicode.py
+@@ -190,6 +190,37 @@
+             If(u.Lower(input,1,Null,output,1)!=-11005 || output[0]!=165) {Return 1;} Return 0;}""")
+         self.assertEqual(self.execute(archive),"")
+ 
++    def test_null_locale_preserves_host_error_in_header_and_library(self):
++        # Compare with an ordinary rejected locale to avoid hard-coding errno.
++        # Every Null locale must retain the output and update the host error;
++        # the explicit empty root locale still succeeds and clears that error.
++        body = """I32 main () {u:Sys::Unicode; input:Uchar[1]={73};
++            output:Uchar[4]={165,165,165,165}; locale:Char* = Null;
++            If(u.LowerSize(input,1,"en_us")!=-11005) {Return 1;}
++            localeError:Int=cmotive_sys_error_last(); If(localeError==0) {Return 2;}
++        """
++        for operation in ("LowerSize", "Lower", "UpperSize", "Upper"):
++            for locale in ("Null", "locale"):
++                for count in (0, 1):
++                    suffix = "" if operation.endswith("Size") else ",output,4"
++                    body += f"""
++                        If(u.ValidateUTF8(input,1)!=0 || cmotive_sys_error_last()!=0) {{Return 3;}}
++                        If(u.{operation}(input,{count},{locale}{suffix})!=-11005) {{Return 4;}}
++                        If(cmotive_sys_error_last()!=localeError) {{Return 5;}}
++                        If(output[0]!=165 || output[1]!=165 || output[2]!=165 || output[3]!=165) {{Return 6;}}
++                    """
++        body += """
++            If(locale!=Null) {Return 7;}
++            If(u.LowerSize(input,-1,Null)!=-11000 || u.Upper(input,-1,locale,output,4)!=-11000) {Return 8;}
++            If(output[0]!=165 || output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 9;}
++            If(u.Lower(input,1,"",output,4)!=1 || output[0]!=105 || cmotive_sys_error_last()!=0) {Return 10;}
++            If(output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 11;}
++            Return 0;}
++        """
++        for headers in (True, False):
++            with self.subTest(headers=headers):
++                self.assertEqual(self.execute(self.compile(body, headers=headers)), "")
++
+     def test_aliasing_and_header_free_interpreted_library(self):
+         archive=self.compile("""I32 main () {u:Sys::Unicode; data:Uchar[8]={101,204,129,165,165,165,165,165};
+             If(u.NFC(data,3,data,8)!=2 || data[0]!=195 || data[1]!=169 || data[2]!=129 || data[3]!=165) {Return 1;}
+@@ -244,7 +275,7 @@
+                 output=result.stdout.decode("utf-8","strict")
+                 self.assertEqual(result.returncode,0,output+result.stderr.decode("utf-8","replace"))
+                 self.assertEqual(result.stderr,b"")
+-                rows=re.findall(r"^Unicode group ([a-z_]+): ([1-9][0-9]*) checks passed$",output,re.M)
++                rows=re.findall(r"^Unicode group ([a-z0-9_]+): ([1-9][0-9]*) checks passed$",output,re.M)
+                 self.assertEqual(tuple(name for name,count in rows),groups)
+                 count=sum(int(n) for name,n in rows)
+                 self.assertTrue(output.endswith(f"Unicode native: {count} checks passed\n"))

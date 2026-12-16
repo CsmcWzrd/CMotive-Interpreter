@@ -77,8 +77,9 @@
     {
       "source": "CMotiveAndObjective/DListI64.HMOT",
       "baseline_sha256": "be02830f76f8d4ea91e006d8e76006ed1b1f89b125e2f58065ec55bbb3d664d0",
-      "interpreted_sha256": "32619821587ceb13e26d4bbc9f4002c796275ccbd163761c2a7677b80a2f1fba",
-      "transformation": "mandatory source envelope only; original implementation retained"
+      "interpreted_sha256": "c74df581f6f2e6a281c8c515f9e38ccd9e9253c62fc686fcda2050b37e874e20",
+      "transformation": "mandatory source envelope and ABI7 NonCopyable ownership annotation; original methods and algorithms retained",
+      "pre_ownership_interpreted_sha256": "32619821587ceb13e26d4bbc9f4002c796275ccbd163761c2a7677b80a2f1fba"
     },
     {
       "source": "CMotiveAndObjective/Date.HMOT",
@@ -197,14 +198,16 @@
     {
       "source": "CMotiveAndObjective/RedBlackTreeI64.HMOT",
       "baseline_sha256": "b5335de9ca439bf5bcddaeafa574ca834fec51f1f988ecbb6b6ff6d07b76dc5d",
-      "interpreted_sha256": "b0844e08b588088c33f45d21ed5ca2e104d7f73bf4410299c0100e3354d295fb",
-      "transformation": "mandatory source envelope only; original implementation retained"
+      "interpreted_sha256": "9fa00fdf75525ed1d711ca8d6431f2d197f92acf5aada511e53bdf5c90231c9e",
+      "transformation": "mandatory source envelope and ABI7 NonCopyable ownership annotation; original methods and algorithms retained",
+      "pre_ownership_interpreted_sha256": "b0844e08b588088c33f45d21ed5ca2e104d7f73bf4410299c0100e3354d295fb"
     },
     {
       "source": "CMotiveAndObjective/SListI64.HMOT",
       "baseline_sha256": "465588cf2d2875e4be6ee952fc09b2d9e900aabce9809e0fd5fe98e53cfc0067",
-      "interpreted_sha256": "b58d5c687061aaf3ecec81463ecf51ed0104f12423521cb82ad574f159bcb1d9",
-      "transformation": "mandatory source envelope only; original implementation retained"
+      "interpreted_sha256": "d87a66f15bd4f6f6a2fea380b8f9425df4601e9d2dfaddfbbc58014eb572ca34",
+      "transformation": "mandatory source envelope and ABI7 NonCopyable ownership annotation; original methods and algorithms retained",
+      "pre_ownership_interpreted_sha256": "b58d5c687061aaf3ecec81463ecf51ed0104f12423521cb82ad574f159bcb1d9"
     },
     {
       "source": "CMotiveAndObjective/Sha256.HMOT",
@@ -260,5 +263,15 @@
       "interpreted_sha256": "87932302bce4ba7667c1b2659041864087c1e4ff30fe2b219994ca877d33756e",
       "transformation": "mandatory source envelope only; original implementation retained"
     }
-  ]
+  ],
+  "baseline_archive_path": "vendor/cmotive-standard-library-iteration43-source.zip",
+  "phase2_provenance_correction": {
+    "previous_record_preserved": "evidence/phase2/stdlib-source-preservation-initial.json",
+    "corrected_headers": [
+      "CMotiveAndObjective/DListI64.HMOT",
+      "CMotiveAndObjective/RedBlackTreeI64.HMOT",
+      "CMotiveAndObjective/SListI64.HMOT"
+    ],
+    "reason": "Inherited ABI7 owning-class annotations were not reflected in the interpreted hash fields; no header implementation changed in this correction."
+  }
 }

@@ -1,0 +1,220 @@
+--- a/tests/test_xml.c
++++ b/tests/test_xml.c
+@@ -4,6 +4,7 @@
+  * The future integration build must not also compile host_xml.c separately. */
+ #include "host_extensions.h"
+ #include <errno.h>
++#include <pthread.h>
+ #include <stdint.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -245,14 +246,16 @@
+     for(size_t name=CMX_NAME_LIMIT;name<=CMX_NAME_LIMIT+1;++name){
+         n=name+3;input=malloc(n+1);CHECK(input);input[0]='<';memset(input+1,'a',name);memcpy(input+name+1,"/>",3);
+         int64_t id=new_owner(c,1);CHECK(open_owner(c,1,id,input,n,(int64_t)n)==(name==CMX_NAME_LIMIT));
+-        if(name>CMX_NAME_LIMIT)CHECK(one(c,"document_error_code",id)==CMX_LIMIT);close_owner(c,1,id);free(input);
++        if(name>CMX_NAME_LIMIT)CHECK(one(c,"document_error_code",id)==CMX_LIMIT);
++        close_owner(c,1,id);free(input);
+     }
+     for(unsigned attributes=CMX_ATTRIBUTE_LIMIT;attributes<=CMX_ATTRIBUTE_LIMIT+1;++attributes){
+         input=malloc(16384);CHECK(input);size_t offset=2;memcpy(input,"<r",2);
+         for(unsigned i=0;i<attributes;++i){int written=snprintf(input+offset,16384-offset," a%u='x'",i);CHECK(written>0&&(size_t)written<16384-offset);offset+=(size_t)written;}
+         memcpy(input+offset,"/>",3);n=offset+2;int64_t id=new_owner(c,1);
+         CHECK(open_owner(c,1,id,input,n,(int64_t)n)==(attributes==CMX_ATTRIBUTE_LIMIT));
+-        if(attributes>CMX_ATTRIBUTE_LIMIT)CHECK(one(c,"document_error_code",id)==CMX_LIMIT);close_owner(c,1,id);free(input);
++        if(attributes>CMX_ATTRIBUTE_LIMIT)CHECK(one(c,"document_error_code",id)==CMX_LIMIT);
++        close_owner(c,1,id);free(input);
+     }
+     for(unsigned elements=CMX_ELEMENT_LIMIT;elements<=CMX_ELEMENT_LIMIT+1;++elements){
+         n=7+(size_t)(elements-1)*4;input=malloc(n+1);CHECK(input);memcpy(input,"<r>",3);
+@@ -260,7 +263,8 @@
+         memcpy(input+n-4,"</r>",5);int64_t id=new_owner(c,1);
+         CHECK(open_owner(c,1,id,input,n,(int64_t)n)==(elements==CMX_ELEMENT_LIMIT));
+         if(elements==CMX_ELEMENT_LIMIT)CHECK(one(c,"document_element_count",id)==CMX_ELEMENT_LIMIT);
+-        else CHECK(one(c,"document_error_code",id)==CMX_LIMIT);close_owner(c,1,id);free(input);
++        else CHECK(one(c,"document_error_code",id)==CMX_LIMIT);
++        close_owner(c,1,id);free(input);
+     }
+     for(unsigned total=CMX_TOTAL_ATTRIBUTE_LIMIT;total<=CMX_TOTAL_ATTRIBUTE_LIMIT+1;++total){
+         input=malloc(CMX_INPUT_LIMIT);CHECK(input);memcpy(input,"<r>",3);size_t offset=3;unsigned remaining=total;
+@@ -355,6 +359,171 @@
+ #if defined(__GNUC__) || defined(__clang__)
+ #pragma GCC diagnostic pop
+ #endif
++
++enum {CMX_PARALLEL_WORKERS=4,CMX_PARALLEL_ITERATIONS=16};
++typedef struct cmx_thread_gate {
++    pthread_mutex_t mutex;
++    pthread_cond_t condition;
++    unsigned ready;
++    int released;
++} cmx_thread_gate;
++typedef struct cmx_thread_case {
++    cmx_thread_gate *gate;
++    unsigned index,completed;
++    unsigned long checks;
++    int success;
++    int64_t first_reader,first_document;
++    char failure[256];
++} cmx_thread_case;
++
++/* Workers never use CHECK, invoke, call or the shared diagnostic buffer. Each
++ * owns a context, arguments, input, result snapshots and failure/check state. */
++static int parallel_call(cmx_thread_case *task,cm_host_context *context,const char *operation,
++                         cm_host_value *arguments,size_t count,cm_host_value *result){
++    char name[128],message[256]={0};int accepted;
++    snprintf(name,sizeof(name),"cmotive_sys_xml_%s",operation);cm_host_value_clear(result);
++    accepted=cm_host_call(context,name,arguments,count,result,message,sizeof(message));
++    if(!accepted&&!task->failure[0])
++        snprintf(task->failure,sizeof(task->failure),"XML thread %u %.48s: %.160s",task->index,operation,message);
++    return accepted;
++}
++static int parallel_number(cmx_thread_case *task,cm_host_context *context,const char *operation,
++                           cm_host_value *arguments,size_t count,int64_t expected){
++    cm_host_value result={0};int accepted=parallel_call(task,context,operation,arguments,count,&result);
++    int matched=accepted&&result.kind==CM_HOST_INTEGER&&result.integer==expected;
++    cm_host_value_clear(&result);return matched;
++}
++static int parallel_snapshot(const cm_host_value *value,const char *expected){
++    return value->kind==CM_HOST_STRING&&value->data&&value->owned&&!value->managed_owned&&
++           value->size==strlen(expected)&&!memcmp(value->data,expected,value->size+1);
++}
++static int parallel_text(cmx_thread_case *task,cm_host_context *context,const char *operation,
++                         cm_host_value *arguments,size_t count,const char *expected,cm_host_value *retained){
++    cm_host_value result={0};int accepted=parallel_call(task,context,operation,arguments,count,&result);
++    int matched=accepted&&parallel_snapshot(&result,expected);
++    if(matched&&retained){cm_host_value_clear(retained);*retained=result;memset(&result,0,sizeof(result));}
++    cm_host_value_clear(&result);return matched;
++}
++static void *parallel_context_worker(void *opaque){
++    static const int types[]={XML_READER_TYPE_ELEMENT,XML_READER_TYPE_ELEMENT,XML_READER_TYPE_TEXT,
++                             XML_READER_TYPE_END_ELEMENT,XML_READER_TYPE_ELEMENT,XML_READER_TYPE_END_ELEMENT};
++    static const int depths[]={0,1,2,1,1,0};
++    static const char *const names[]={"r","item",NULL,"item","empty","r"};
++    cmx_thread_case *task=opaque;cm_host_context *context=NULL;
++    cm_host_value arguments[3],result={0},root_snapshot={0},text_snapshot={0};
++    char input[256],uri[32],identifier[16],text[48];int locked=0,status;
++    int64_t reader=0,document=0;void *remaining=NULL;
++#define WORKER_CHECK(expression) do {++task->checks;if(!(expression)){ \
++    if(!task->failure[0])snprintf(task->failure,sizeof(task->failure),"XML thread %u: %.220s",task->index,#expression); \
++    goto done;}} while(0)
++    WORKER_CHECK(pthread_mutex_lock(&task->gate->mutex)==0);locked=1;
++    ++task->gate->ready;WORKER_CHECK(pthread_cond_broadcast(&task->gate->condition)==0);
++    status=0;
++    while(!task->gate->released&&status==0)status=pthread_cond_wait(&task->gate->condition,&task->gate->mutex);
++    WORKER_CHECK(status==0);
++    status=pthread_mutex_unlock(&task->gate->mutex);locked=0;WORKER_CHECK(status==0);
++    context=cm_host_create(NULL,NULL,NULL);WORKER_CHECK(context);
++    status=snprintf(uri,sizeof(uri),"urn:thread:%u",task->index);WORKER_CHECK(status>0&&(size_t)status<sizeof(uri));
++    status=snprintf(identifier,sizeof(identifier),"%u",task->index);WORKER_CHECK(status>0&&(size_t)status<sizeof(identifier));
++    for(unsigned iteration=0;iteration<CMX_PARALLEL_ITERATIONS;++iteration){
++        size_t length;unsigned namespace_attributes=0,id_attributes=0;
++        status=snprintf(text,sizeof(text),"worker-%u-pass-%u",task->index,iteration);
++        WORKER_CHECK(status>0&&(size_t)status<sizeof(text));
++        status=snprintf(input,sizeof(input),"<r xmlns='%s' id='%s'><item>%s</item><empty/></r>",uri,identifier,text);
++        WORKER_CHECK(status>0&&(size_t)status<sizeof(input));length=(size_t)status;
++        WORKER_CHECK(parallel_call(task,context,"reader_new",NULL,0,&result));
++        WORKER_CHECK(result.kind==CM_HOST_HANDLE&&result.integer>INT32_MAX);reader=result.integer;
++        WORKER_CHECK(parallel_call(task,context,"document_new",NULL,0,&result));
++        WORKER_CHECK(result.kind==CM_HOST_HANDLE&&result.integer>INT32_MAX&&result.integer!=reader);document=result.integer;
++        if(iteration==0){task->first_reader=reader;task->first_document=document;}
++        arguments[0]=handle(reader);arguments[1]=bytes(input,sizeof(input));arguments[2]=integer((int64_t)length);
++        WORKER_CHECK(parallel_number(task,context,"reader_open",arguments,3,1));
++        arguments[0]=handle(document);WORKER_CHECK(parallel_number(task,context,"document_parse",arguments,3,1));
++        memset(input,'?',sizeof(input)); /* Both owners must use their counted private copies. */
++        WORKER_CHECK(parallel_number(task,context,"document_element_count",arguments,1,3));
++        WORKER_CHECK(parallel_text(task,context,"document_root_local_name",arguments,1,"r",NULL));
++        WORKER_CHECK(parallel_text(task,context,"document_root_namespace_uri",arguments,1,uri,&root_snapshot));
++        arguments[0]=handle(reader);
++        for(size_t event=0;event<sizeof(types)/sizeof(types[0]);++event){
++            WORKER_CHECK(parallel_number(task,context,"reader_read",arguments,1,1));
++            WORKER_CHECK(parallel_number(task,context,"reader_node_type",arguments,1,types[event]));
++            WORKER_CHECK(parallel_number(task,context,"reader_depth",arguments,1,depths[event]));
++            if(names[event]){
++                WORKER_CHECK(parallel_text(task,context,"reader_local_name",arguments,1,names[event],NULL));
++                WORKER_CHECK(parallel_text(task,context,"reader_namespace_uri",arguments,1,uri,NULL));
++            }else{
++                WORKER_CHECK(parallel_text(task,context,"reader_value",arguments,1,text,&text_snapshot));
++                WORKER_CHECK(parallel_number(task,context,"reader_value_bytes",arguments,1,(int64_t)strlen(text)));
++            }
++            if(event==0){
++                WORKER_CHECK(parallel_number(task,context,"reader_attribute_count",arguments,1,2));
++                for(int64_t attribute=0;attribute<2;++attribute){
++                    arguments[1]=integer(attribute);
++                    WORKER_CHECK(parallel_call(task,context,"reader_attr_namespace_declaration",arguments,2,&result));
++                    WORKER_CHECK(result.kind==CM_HOST_INTEGER&&(result.integer==0||result.integer==1));
++                    if(result.integer){
++                        ++namespace_attributes;
++                        WORKER_CHECK(parallel_text(task,context,"reader_attr_value",arguments,2,uri,NULL));
++                    }else{
++                        ++id_attributes;
++                        WORKER_CHECK(parallel_text(task,context,"reader_attr_local_name",arguments,2,"id",NULL));
++                        WORKER_CHECK(parallel_text(task,context,"reader_attr_value",arguments,2,identifier,NULL));
++                    }
++                }
++                WORKER_CHECK(namespace_attributes==1&&id_attributes==1);
++            }
++            if(event==4)WORKER_CHECK(parallel_number(task,context,"reader_empty",arguments,1,1));
++        }
++        WORKER_CHECK(parallel_number(task,context,"reader_read",arguments,1,0));
++        WORKER_CHECK(parallel_number(task,context,"reader_read",arguments,1,0));
++        WORKER_CHECK(parallel_number(task,context,"reader_error_code",arguments,1,0));
++        WORKER_CHECK(parallel_number(task,context,"reader_close",arguments,1,1));reader=0;
++        arguments[0]=handle(document);WORKER_CHECK(parallel_number(task,context,"document_close",arguments,1,1));document=0;
++        remaining=NULL;WORKER_CHECK(cm_host_resource_find_unique(context,cmx_reader_tag,&remaining,task->failure,sizeof(task->failure))&&remaining==NULL);
++        remaining=NULL;WORKER_CHECK(cm_host_resource_find_unique(context,cmx_document_tag,&remaining,task->failure,sizeof(task->failure))&&remaining==NULL);
++        WORKER_CHECK(parallel_snapshot(&root_snapshot,uri)&&parallel_snapshot(&text_snapshot,text));
++        cm_host_value_clear(&root_snapshot);cm_host_value_clear(&text_snapshot);++task->completed;
++    }
++    /* Exercise context destruction with both native owners still live and a
++     * current reader event. The independent returned snapshot must survive. */
++    memcpy(input,"<live/>",8);
++    WORKER_CHECK(parallel_call(task,context,"reader_new",NULL,0,&result));
++    WORKER_CHECK(result.kind==CM_HOST_HANDLE&&result.integer>INT32_MAX);reader=result.integer;
++    WORKER_CHECK(parallel_call(task,context,"document_new",NULL,0,&result));
++    WORKER_CHECK(result.kind==CM_HOST_HANDLE&&result.integer>INT32_MAX&&result.integer!=reader);document=result.integer;
++    arguments[0]=handle(reader);arguments[1]=bytes(input,7);arguments[2]=integer(7);
++    WORKER_CHECK(parallel_number(task,context,"reader_open",arguments,3,1));
++    WORKER_CHECK(parallel_number(task,context,"reader_read",arguments,1,1));
++    arguments[0]=handle(document);WORKER_CHECK(parallel_number(task,context,"document_parse",arguments,3,1));
++    WORKER_CHECK(parallel_text(task,context,"document_root_local_name",arguments,1,"live",&root_snapshot));
++    cm_host_destroy(context);context=NULL;
++    WORKER_CHECK(parallel_snapshot(&root_snapshot,"live"));task->success=1;
++done:
++    if(locked)pthread_mutex_unlock(&task->gate->mutex);
++    cm_host_value_clear(&result);cm_host_value_clear(&root_snapshot);cm_host_value_clear(&text_snapshot);
++    cm_host_destroy(context);return NULL;
++#undef WORKER_CHECK
++}
++static void parallel_contexts(void){
++    cmx_thread_gate gate={PTHREAD_MUTEX_INITIALIZER,PTHREAD_COND_INITIALIZER,0,0};
++    cmx_thread_case tasks[CMX_PARALLEL_WORKERS]={0};pthread_t threads[CMX_PARALLEL_WORKERS];
++    int64_t identities[2*CMX_PARALLEL_WORKERS];size_t identity_count=0;int status=0;
++    diagnostic[0]=0;
++    for(unsigned i=0;i<CMX_PARALLEL_WORKERS;++i){tasks[i].gate=&gate;tasks[i].index=i;}
++    for(unsigned i=0;i<CMX_PARALLEL_WORKERS;++i)CHECK(pthread_create(&threads[i],NULL,parallel_context_worker,&tasks[i])==0);
++    CHECK(pthread_mutex_lock(&gate.mutex)==0);
++    while(gate.ready<CMX_PARALLEL_WORKERS&&status==0)status=pthread_cond_wait(&gate.condition,&gate.mutex);
++    CHECK(status==0&&gate.ready==CMX_PARALLEL_WORKERS);gate.released=1;
++    CHECK(pthread_cond_broadcast(&gate.condition)==0);CHECK(pthread_mutex_unlock(&gate.mutex)==0);
++    for(unsigned i=0;i<CMX_PARALLEL_WORKERS;++i)CHECK(pthread_join(threads[i],NULL)==0);
++    CHECK(pthread_cond_destroy(&gate.condition)==0);CHECK(pthread_mutex_destroy(&gate.mutex)==0);
++    for(unsigned i=0;i<CMX_PARALLEL_WORKERS;++i){
++        snprintf(diagnostic,sizeof(diagnostic),"%s",tasks[i].failure);checks+=tasks[i].checks;
++        CHECK(tasks[i].success&&tasks[i].completed==CMX_PARALLEL_ITERATIONS);
++        identities[identity_count++]=tasks[i].first_reader;identities[identity_count++]=tasks[i].first_document;
++    }
++    for(size_t i=0;i<identity_count;++i)for(size_t j=i+1;j<identity_count;++j)CHECK(identities[i]!=identities[j]);
++}
+ #endif
+ 
+ int main(void){
+@@ -363,7 +532,7 @@
+     CHECK(number(context,"available",NULL,0)==1);expect_string(context,"version",NULL,0,"2.15.4");
+     golden_reader(context);immutable_document(context);input_and_xml_policy(context);no_resource_policy(context);
+     state_and_handle_contracts(context);boundary_contracts(context);cleanup_and_recycling(context);
+-    snapshot_failure_is_transactional(context);inherited_whitespace_default(context);
++    snapshot_failure_is_transactional(context);inherited_whitespace_default(context);parallel_contexts();
+ #else
+     CHECK(number(context,"available",NULL,0)==0);expect_string(context,"version",NULL,0,"unavailable");
+     rejected(context,"reader_new",NULL,0);rejected(context,"document_new",NULL,0);

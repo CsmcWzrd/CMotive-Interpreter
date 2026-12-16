@@ -1,0 +1,16 @@
+{
+  "command": [
+    "make",
+    "test"
+  ],
+  "test_jobs": 2,
+  "exit_code": 2,
+  "seconds": 136.04,
+  "log": "evidence/parrot-upstream-full-sanitizer-final.log",
+  "log_sha256": "561ecfbafe1defc93b657e9af1eb0591abff11420323b857306996bb0cd879bc",
+  "runtime_sha256": "210b236f80c50c85e65dffe792f46855ba00f97490a303d8c2545f25b3fc539f",
+  "env": {
+    "ASAN_OPTIONS": "detect_leaks=0:detect_stack_use_after_return=0",
+    "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+  }
+}

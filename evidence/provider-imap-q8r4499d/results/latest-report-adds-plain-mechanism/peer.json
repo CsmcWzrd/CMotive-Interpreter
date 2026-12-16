@@ -1,0 +1,90 @@
+{
+  "errors": [],
+  "events": [
+    {
+      "event": "accepted"
+    },
+    {
+      "authenticated": false,
+      "command": "CAPABILITY",
+      "event": "command",
+      "secure": false,
+      "selected": false
+    },
+    {
+      "event": "initial-capabilities-sent"
+    },
+    {
+      "authenticated": false,
+      "command": "STARTTLS",
+      "event": "command",
+      "secure": false,
+      "selected": false
+    },
+    {
+      "certificate": "server",
+      "event": "tls-upgrade-attempt"
+    },
+    {
+      "event": "tls-ready",
+      "version": "TLSv1.3"
+    },
+    {
+      "authenticated": false,
+      "command": "CAPABILITY",
+      "event": "command",
+      "secure": true,
+      "selected": false
+    },
+    {
+      "coalesced": false,
+      "completion": "OK",
+      "event": "current-capabilities-sent",
+      "report_count": 2
+    },
+    {
+      "authenticated": false,
+      "command": "AUTHENTICATE",
+      "event": "command",
+      "secure": true,
+      "selected": false
+    },
+    {
+      "event": "plain-form",
+      "initial_response": false
+    },
+    {
+      "event": "authenticated",
+      "mechanism": "PLAIN"
+    },
+    {
+      "authenticated": true,
+      "command": "SELECT",
+      "event": "command",
+      "secure": true,
+      "selected": false
+    },
+    {
+      "authenticated": true,
+      "command": "UID",
+      "event": "command",
+      "secure": true,
+      "selected": true
+    },
+    {
+      "event": "body-sent",
+      "sha256": "0d987dd0da18361f3969e54679e257e01adaf8ea4aabaf20f6121b9cb5d1e221",
+      "size": 14
+    },
+    {
+      "authenticated": true,
+      "command": "LOGOUT",
+      "event": "command",
+      "secure": true,
+      "selected": true
+    },
+    {
+      "event": "logout"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+==================
+WARNING: ThreadSanitizer: data race (pid=11)
+  Write of size 8 at 0x7f3ba533a7f8 by thread T1 (mutexes: write M0):
+    #0 Parrot_alarm_runloop src/alarm.c:194 (libparrot.so.8.2.0+0xc1a5d) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+
+  Previous read of size 8 at 0x7f3ba533a7f8 by main thread:
+    #0 Parrot_alarm_check src/alarm.c:223 (libparrot.so.8.2.0+0xc1ecf) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #1 observe_alarm /workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_parrot_alarm.c:28 (alarm-before+0x134b) (BuildId: f209c615d16899544c68f5e1feac04a1aec65d58)
+    #2 main /workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_parrot_alarm.c:53 (alarm-before+0x153a) (BuildId: f209c615d16899544c68f5e1feac04a1aec65d58)
+
+  Location is global 'alarm_serial' of size 8 at 0x7f3ba533a7f8 (libparrot.so.8.2.0+0x33a7f8)
+
+  Mutex M0 (0x7f3ba533a7c0) created at:
+    #0 pthread_mutex_init ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1315 (libtsan.so.2+0x5545f) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 Parrot_alarm_init src/alarm.c:69 (libparrot.so.8.2.0+0xc1d75) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #2 Parrot_cx_init_scheduler src/scheduler.c:73 (libparrot.so.8.2.0+0x11318d) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #3 Parrot_interp_initialize_interpreter src/interp/api.c:338 (libparrot.so.8.2.0+0xdefa4) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #4 Parrot_api_make_interpreter src/embed/api.c:156 (libparrot.so.8.2.0+0xb1385) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #5 main /workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_parrot_alarm.c:49 (alarm-before+0x14fe) (BuildId: f209c615d16899544c68f5e1feac04a1aec65d58)
+
+  Thread T1 (tid=13, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 Parrot_alarm_init src/alarm.c:75 (libparrot.so.8.2.0+0xc1cf8) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #2 Parrot_cx_init_scheduler src/scheduler.c:73 (libparrot.so.8.2.0+0x11318d) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #3 Parrot_interp_initialize_interpreter src/interp/api.c:338 (libparrot.so.8.2.0+0xdefa4) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #4 Parrot_api_make_interpreter src/embed/api.c:156 (libparrot.so.8.2.0+0xb1385) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #5 main /workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_parrot_alarm.c:49 (alarm-before+0x14fe) (BuildId: f209c615d16899544c68f5e1feac04a1aec65d58)
+
+SUMMARY: ThreadSanitizer: data race src/alarm.c:194 in Parrot_alarm_runloop
+==================

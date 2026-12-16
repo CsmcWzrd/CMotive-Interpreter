@@ -1,0 +1,18 @@
+{
+  "status": "BOUNDED_SOURCE_REVIEW_COMPLETE_UNEXECUTED",
+  "reviewer": "protocol_research",
+  "c_sha256": "f43cb9ae5870ca31f1f72ca42e9f415a458bfbb42c03f2fd97f16ccd6ec2a7ec",
+  "python_sha256": "e066821db72dfb7ea49b71b757b1c23dc6b5fb832e30fb5bd91b3734a34be879",
+  "concrete_findings_addressed": [
+    "Case-specific negative phase requirements prevent earlier same-code failures satisfying the intended case.",
+    "Catchable SIGTERM enters owned-child cleanup; per-case BaseException/finally ensures peer teardown.",
+    "Temporary Python SIGINT/SIGTERM handlers defer interruption through successful spawn and PID registration; pending interruption then enters kill/reap protection. Prior handlers restore on every exit, with no inherited OS blocked-signal mask or preexec_fn."
+  ],
+  "remaining_concrete_blockers_in_bounded_review": [],
+  "declared_cases": 29,
+  "candidate_imports_compilations_or_executions": 0,
+  "scope_limits": [
+    "Not runtime verification of signal handling or protocol cases.",
+    "Internal parser-span, malformed-response, broader IMAPrev2, CMotive integration and provider-instrumentation tests remain explicitly pending."
+  ]
+}

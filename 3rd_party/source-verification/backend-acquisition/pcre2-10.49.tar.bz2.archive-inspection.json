@@ -1,0 +1,3056 @@
+{
+  "status": "STATIC_ARCHIVE_PATH_REVIEW_PASS",
+  "archive": "pcre2-10.49.tar.bz2",
+  "archive_sha256": "53c156e1ba416a20da8e65395daa132da0d80e76910424caca3fcdae7831d384",
+  "member_count": 506,
+  "declared_uncompressed_bytes": 13813672,
+  "root_paths": [
+    "pcre2-10.49"
+  ],
+  "types": {
+    "directory": 13,
+    "file": 493
+  },
+  "issues": [],
+  "archive_extracted": false,
+  "source_executed": false,
+  "build_or_tests_run": false,
+  "members": [
+    {
+      "name": "pcre2-10.49",
+      "type": "directory",
+      "size": 0,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/configure.ac",
+      "type": "file",
+      "size": 49644,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/RunTest.bat",
+      "type": "file",
+      "size": 16346,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/depcomp",
+      "type": "file",
+      "size": 23568,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/HACKING",
+      "type": "file",
+      "size": 43857,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/ar-lib",
+      "type": "file",
+      "size": 5875,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/compile",
+      "type": "file",
+      "size": 7400,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/pcre2-config.in",
+      "type": "file",
+      "size": 2589,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/libpcre2-posix.pc.in",
+      "type": "file",
+      "size": 383,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/vms",
+      "type": "directory",
+      "size": 0,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/vms/openvms_readme.txt",
+      "type": "file",
+      "size": 433,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/vms/pcre2.h_patch",
+      "type": "file",
+      "size": 877,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/vms/stdint.h",
+      "type": "file",
+      "size": 211,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/vms/configure.com",
+      "type": "file",
+      "size": 38867,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/install-sh",
+      "type": "file",
+      "size": 15358,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/m4",
+      "type": "directory",
+      "size": 0,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/m4/pcre2_visibility.m4",
+      "type": "file",
+      "size": 3463,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/m4/ltoptions.m4",
+      "type": "file",
+      "size": 14525,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/m4/ltversion.m4",
+      "type": "file",
+      "size": 714,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/m4/ax_pthread.m4",
+      "type": "file",
+      "size": 22556,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/m4/ltsugar.m4",
+      "type": "file",
+      "size": 4395,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/m4/lt~obsolete.m4",
+      "type": "file",
+      "size": 6151,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/m4/pcre2_zos.m4",
+      "type": "file",
+      "size": 1992,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/m4/pcre2_check_vscript.m4",
+      "type": "file",
+      "size": 4776,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/m4/libtool.m4",
+      "type": "file",
+      "size": 308138,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/AUTHORS.md",
+      "type": "file",
+      "size": 4232,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/NEWS",
+      "type": "file",
+      "size": 28573,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/COPYING",
+      "type": "file",
+      "size": 97,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches",
+      "type": "directory",
+      "size": 0,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.48-Fix-compiler-integer-overflows.patch",
+      "type": "file",
+      "size": 6332,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.48-Check-JIT-mode-before-validation.patch",
+      "type": "file",
+      "size": 13329,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.48-Fix-allocation-byte-sizing.patch",
+      "type": "file",
+      "size": 2497,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.48-Fix-character-list-generator.patch",
+      "type": "file",
+      "size": 5065,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.48-Keep-escape-error-offset-in-pattern.patch",
+      "type": "file",
+      "size": 2614,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.45-Memory-reports-only-compiled.patch",
+      "type": "file",
+      "size": 205253,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.48-Fix-JIT-match-context-reuse.patch",
+      "type": "file",
+      "size": 18821,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.48-Fix-repeated-substitute-escapes.patch",
+      "type": "file",
+      "size": 2274,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.39-Fix-incorrect-detection.patch",
+      "type": "file",
+      "size": 2207,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.48-Fix-JIT-STR_END.patch",
+      "type": "file",
+      "size": 1394,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.48-Write-serialization-padding.patch",
+      "type": "file",
+      "size": 2871,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.48-Fix-DFA-workspace-overflows.patch",
+      "type": "file",
+      "size": 5526,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.44-Fix-locking-region.patch",
+      "type": "file",
+      "size": 1273,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.40-B-Fixed-an-issue-affecting.patch",
+      "type": "file",
+      "size": 20708,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.47-Fix-for-callback.patch",
+      "type": "file",
+      "size": 5523,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.48-Fix-scan-prefix-repeat-reset.patch",
+      "type": "file",
+      "size": 1183,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.40-A-Fixed-a-unicode.patch",
+      "type": "file",
+      "size": 2305,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.48-Fix-invalid-UTF-backwards-scans.patch",
+      "type": "file",
+      "size": 6232,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.43-Avoid-LIMIT_HEAP-integer.patch",
+      "type": "file",
+      "size": 5319,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.43-Fix-heapframe-overflow.patch",
+      "type": "file",
+      "size": 6395,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.37-Remove-real-POSIX.patch",
+      "type": "file",
+      "size": 13559,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.44-Fix-incorrect-compiling.patch",
+      "type": "file",
+      "size": 2367,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/patches/pcre2-10.49-Fix-large-stack-allocation.patch",
+      "type": "file",
+      "size": 4250,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/configure",
+      "type": "file",
+      "size": 634008,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/test-driver",
+      "type": "file",
+      "size": 4879,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/RunGrepTest.bat",
+      "type": "file",
+      "size": 70409,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/aclocal.m4",
+      "type": "file",
+      "size": 58983,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/BUILD.bazel",
+      "type": "file",
+      "size": 5483,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/libpcre2-32.pc.in",
+      "type": "file",
+      "size": 449,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/SUPPORT-LIFECYCLE.md",
+      "type": "file",
+      "size": 20266,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/RunGrepTest",
+      "type": "file",
+      "size": 69835,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/INSTALL",
+      "type": "file",
+      "size": 15766,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/libpcre2-8.pc.in",
+      "type": "file",
+      "size": 446,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/MODULE.bazel",
+      "type": "file",
+      "size": 232,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps",
+      "type": "directory",
+      "size": 0,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit",
+      "type": "directory",
+      "size": 0,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/LICENSE",
+      "type": "file",
+      "size": 1444,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/README.md",
+      "type": "file",
+      "size": 1855,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src",
+      "type": "directory",
+      "size": 0,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitNativePPC_32.c",
+      "type": "file",
+      "size": 17441,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitNativeLOONGARCH_64.c",
+      "type": "file",
+      "size": 128764,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitNativeRISCV_32.c",
+      "type": "file",
+      "size": 5697,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitNativePPC_64.c",
+      "type": "file",
+      "size": 24387,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitNativeX86_common.c",
+      "type": "file",
+      "size": 161732,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/allocator_src",
+      "type": "directory",
+      "size": 0,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/allocator_src/sljitWXExecAllocatorPosix.c",
+      "type": "file",
+      "size": 4854,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/allocator_src/sljitExecAllocatorWindows.c",
+      "type": "file",
+      "size": 1808,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/allocator_src/sljitProtExecAllocatorPosix.c",
+      "type": "file",
+      "size": 4397,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/allocator_src/sljitExecAllocatorCore.c",
+      "type": "file",
+      "size": 11296,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/allocator_src/sljitWXExecAllocatorWindows.c",
+      "type": "file",
+      "size": 3795,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/allocator_src/sljitProtExecAllocatorNetBSD.c",
+      "type": "file",
+      "size": 2598,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/allocator_src/sljitExecAllocatorPosix.c",
+      "type": "file",
+      "size": 2105,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/allocator_src/sljitExecAllocatorApple.c",
+      "type": "file",
+      "size": 4002,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/allocator_src/sljitExecAllocatorFreeBSD.c",
+      "type": "file",
+      "size": 2729,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitNativeMIPS_32.c",
+      "type": "file",
+      "size": 15157,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitLir.c",
+      "type": "file",
+      "size": 137370,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitNativeARM_64.c",
+      "type": "file",
+      "size": 111857,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitSerialize.c",
+      "type": "file",
+      "size": 19196,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitNativePPC_common.c",
+      "type": "file",
+      "size": 110173,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitConfig.h",
+      "type": "file",
+      "size": 5568,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitLir.h",
+      "type": "file",
+      "size": 123269,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitNativeX86_64.c",
+      "type": "file",
+      "size": 38939,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitNativeMIPS_common.c",
+      "type": "file",
+      "size": 156096,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitNativeARM_T2_32.c",
+      "type": "file",
+      "size": 140574,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitNativeX86_32.c",
+      "type": "file",
+      "size": 47018,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitNativeMIPS_64.c",
+      "type": "file",
+      "size": 12257,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitNativeS390X.c",
+      "type": "file",
+      "size": 142069,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitConfigCPU.h",
+      "type": "file",
+      "size": 10218,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitNativeARM_32.c",
+      "type": "file",
+      "size": 145264,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitNativeRISCV_common.c",
+      "type": "file",
+      "size": 164196,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitUtils.c",
+      "type": "file",
+      "size": 10430,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitConfigInternal.h",
+      "type": "file",
+      "size": 39464,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/deps/sljit/sljit_src/sljitNativeRISCV_64.c",
+      "type": "file",
+      "size": 9621,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/build.zig.zon",
+      "type": "file",
+      "size": 743,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/Makefile.am",
+      "type": "file",
+      "size": 33218,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/SECURITY.md",
+      "type": "file",
+      "size": 3712,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/cmake",
+      "type": "directory",
+      "size": 0,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/cmake/COPYING-CMAKE-SCRIPTS",
+      "type": "file",
+      "size": 1326,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/cmake/PCRE2CheckVscript.cmake",
+      "type": "file",
+      "size": 4978,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/cmake/FindReadline.cmake",
+      "type": "file",
+      "size": 2192,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/cmake/PCRE2WarningAsError.cmake",
+      "type": "file",
+      "size": 1185,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/cmake/PCRE2UseSystemExtensions.cmake",
+      "type": "file",
+      "size": 2677,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/cmake/FindEditline.cmake",
+      "type": "file",
+      "size": 512,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/cmake/pcre2-config.cmake.in",
+      "type": "file",
+      "size": 3294,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/Makefile.in",
+      "type": "file",
+      "size": 292333,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/LICENCE.md",
+      "type": "file",
+      "size": 4011,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata",
+      "type": "directory",
+      "size": 0,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepoutputCbz2",
+      "type": "file",
+      "size": 26,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput27",
+      "type": "file",
+      "size": 57317,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput12-32",
+      "type": "file",
+      "size": 52113,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput17",
+      "type": "file",
+      "size": 23736,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput8-8-3",
+      "type": "file",
+      "size": 28917,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput15",
+      "type": "file",
+      "size": 4663,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput23",
+      "type": "file",
+      "size": 422,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepnot.bz2",
+      "type": "file",
+      "size": 551,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput3",
+      "type": "file",
+      "size": 1503,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput19",
+      "type": "file",
+      "size": 685,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput28",
+      "type": "file",
+      "size": 3120,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput10",
+      "type": "file",
+      "size": 12219,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput21",
+      "type": "file",
+      "size": 432,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepfilelist",
+      "type": "file",
+      "size": 41,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepoutputUN",
+      "type": "file",
+      "size": 83,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutputheap-32",
+      "type": "file",
+      "size": 4315,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepoutputCU",
+      "type": "file",
+      "size": 506,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepoutputN",
+      "type": "file",
+      "size": 826,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput18",
+      "type": "file",
+      "size": 4830,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput3B",
+      "type": "file",
+      "size": 3509,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinputheap",
+      "type": "file",
+      "size": 909,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepinput3",
+      "type": "file",
+      "size": 813,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput3A",
+      "type": "file",
+      "size": 3445,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testbtables",
+      "type": "file",
+      "size": 1088,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput8-32-4",
+      "type": "file",
+      "size": 28944,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput8-16-2",
+      "type": "file",
+      "size": 29139,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput27",
+      "type": "file",
+      "size": 46487,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput8-8-4",
+      "type": "file",
+      "size": 28918,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepoutputCN",
+      "type": "file",
+      "size": 979,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutputheap-16",
+      "type": "file",
+      "size": 4315,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput7",
+      "type": "file",
+      "size": 45119,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput8-16-4",
+      "type": "file",
+      "size": 28937,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput15",
+      "type": "file",
+      "size": 12051,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput9",
+      "type": "file",
+      "size": 18370,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepinput8",
+      "type": "file",
+      "size": 228,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput20",
+      "type": "file",
+      "size": 1404,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput28",
+      "type": "file",
+      "size": 2259,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepinputv",
+      "type": "file",
+      "size": 279,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput18",
+      "type": "file",
+      "size": 2411,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepinputC.gz",
+      "type": "file",
+      "size": 313,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput9",
+      "type": "file",
+      "size": 12796,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput20",
+      "type": "file",
+      "size": 2438,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/wintestinput3",
+      "type": "file",
+      "size": 1516,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput1",
+      "type": "file",
+      "size": 174339,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput14-16",
+      "type": "file",
+      "size": 4271,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput22-16",
+      "type": "file",
+      "size": 3277,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/greplist",
+      "type": "file",
+      "size": 211,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput22-32",
+      "type": "file",
+      "size": 3100,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput11-16",
+      "type": "file",
+      "size": 33407,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepoutput8",
+      "type": "file",
+      "size": 3351,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput22-8",
+      "type": "file",
+      "size": 3377,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepoutputCNU",
+      "type": "file",
+      "size": 470,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput13",
+      "type": "file",
+      "size": 399,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput17",
+      "type": "file",
+      "size": 30554,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepinputBad8_Trail",
+      "type": "file",
+      "size": 4,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput23",
+      "type": "file",
+      "size": 217,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput29",
+      "type": "file",
+      "size": 133,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput2",
+      "type": "file",
+      "size": 515978,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput16",
+      "type": "file",
+      "size": 231,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput5",
+      "type": "file",
+      "size": 181604,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepoutputCgz",
+      "type": "file",
+      "size": 13,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput13",
+      "type": "file",
+      "size": 318,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput8-8-2",
+      "type": "file",
+      "size": 29111,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput5",
+      "type": "file",
+      "size": 69364,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput25",
+      "type": "file",
+      "size": 262896,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput24",
+      "type": "file",
+      "size": 4756,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepinputC.bz2",
+      "type": "file",
+      "size": 315,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput25",
+      "type": "file",
+      "size": 676,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput14-32",
+      "type": "file",
+      "size": 3556,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput7",
+      "type": "file",
+      "size": 105389,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/valgrind-jit.supp",
+      "type": "file",
+      "size": 127,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput6",
+      "type": "file",
+      "size": 132421,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput14-8",
+      "type": "file",
+      "size": 5850,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/greppatN4",
+      "type": "file",
+      "size": 8,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutputheap-8",
+      "type": "file",
+      "size": 4313,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput12-16",
+      "type": "file",
+      "size": 53634,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput24",
+      "type": "file",
+      "size": 9161,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput26",
+      "type": "file",
+      "size": 38786,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput1",
+      "type": "file",
+      "size": 130506,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepoutputC",
+      "type": "file",
+      "size": 1345,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/wintestoutput3",
+      "type": "file",
+      "size": 3621,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput16",
+      "type": "file",
+      "size": 513,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepinput",
+      "type": "file",
+      "size": 37455,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput10",
+      "type": "file",
+      "size": 54374,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput29",
+      "type": "file",
+      "size": 160,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput6",
+      "type": "file",
+      "size": 93632,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepbinary",
+      "type": "file",
+      "size": 45,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput2",
+      "type": "file",
+      "size": 151019,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepinputx",
+      "type": "file",
+      "size": 551,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput19",
+      "type": "file",
+      "size": 516,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput4",
+      "type": "file",
+      "size": 62164,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput12",
+      "type": "file",
+      "size": 12108,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput14",
+      "type": "file",
+      "size": 2340,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput21",
+      "type": "file",
+      "size": 1917,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput22",
+      "type": "file",
+      "size": 1900,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepinputUN",
+      "type": "file",
+      "size": 13,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepoutput",
+      "type": "file",
+      "size": 35731,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput26",
+      "type": "file",
+      "size": 47855,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput3",
+      "type": "file",
+      "size": 3437,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput11",
+      "type": "file",
+      "size": 17727,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepinputBad8",
+      "type": "file",
+      "size": 12,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testinput8",
+      "type": "file",
+      "size": 7236,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput4",
+      "type": "file",
+      "size": 94380,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/grepinputM",
+      "type": "file",
+      "size": 275,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/testdata/testoutput11-32",
+      "type": "file",
+      "size": 35279,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/RunTest",
+      "type": "file",
+      "size": 31830,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/missing",
+      "type": "file",
+      "size": 6878,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/config.sub",
+      "type": "file",
+      "size": 35406,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/libpcre2-16.pc.in",
+      "type": "file",
+      "size": 449,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/build.zig",
+      "type": "file",
+      "size": 9349,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/CMakeLists.txt",
+      "type": "file",
+      "size": 56509,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/config.guess",
+      "type": "file",
+      "size": 49482,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/src",
+      "type": "directory",
+      "size": 0,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_match_next.c",
+      "type": "file",
+      "size": 6147,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_jit_test.c",
+      "type": "file",
+      "size": 110785,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_string_utils.c",
+      "type": "file",
+      "size": 5251,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_compile_class.c",
+      "type": "file",
+      "size": 77486,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_intmodedep.h",
+      "type": "file",
+      "size": 42725,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_compile_cgroup.c",
+      "type": "file",
+      "size": 15844,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_internal.h",
+      "type": "file",
+      "size": 109066,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_serialize.c",
+      "type": "file",
+      "size": 10118,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_maketables.c",
+      "type": "file",
+      "size": 7076,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_dfa_match.c",
+      "type": "file",
+      "size": 144966,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_newline.c",
+      "type": "file",
+      "size": 6307,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/config.h.generic",
+      "type": "file",
+      "size": 19160,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_dftables.c",
+      "type": "file",
+      "size": 9937,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_valid_utf.c",
+      "type": "file",
+      "size": 13053,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_error.c",
+      "type": "file",
+      "size": 15788,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_auto_possess.c",
+      "type": "file",
+      "size": 42060,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_printint_inc.h",
+      "type": "file",
+      "size": 29975,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_match_data.c",
+      "type": "file",
+      "size": 6211,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_jit_simd_inc.h",
+      "type": "file",
+      "size": 81119,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_jit_misc_inc.h",
+      "type": "file",
+      "size": 7742,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_context.c",
+      "type": "file",
+      "size": 17769,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_convert.c",
+      "type": "file",
+      "size": 33556,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_config.c",
+      "type": "file",
+      "size": 7634,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_jit_match_inc.h",
+      "type": "file",
+      "size": 7371,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2test.c",
+      "type": "file",
+      "size": 150813,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2posix.h",
+      "type": "file",
+      "size": 7276,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_ucp.h",
+      "type": "file",
+      "size": 10554,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_ord2utf.c",
+      "type": "file",
+      "size": 3735,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_fuzzsupport.c",
+      "type": "file",
+      "size": 27433,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_study.c",
+      "type": "file",
+      "size": 60735,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_match.c",
+      "type": "file",
+      "size": 251370,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_chartables.c.ebcdic-1047-nl25",
+      "type": "file",
+      "size": 7772,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2.h.in",
+      "type": "file",
+      "size": 52004,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_chartables.c.dist",
+      "type": "file",
+      "size": 7703,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_chartables.c.ebcdic-1047-nl15",
+      "type": "file",
+      "size": 7772,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_chkdint.c",
+      "type": "file",
+      "size": 3140,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_substitute.c",
+      "type": "file",
+      "size": 55648,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/libpcre2-32.sym.in",
+      "type": "file",
+      "size": 2766,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_ucptables_inc.h",
+      "type": "file",
+      "size": 64899,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_script_run.c",
+      "type": "file",
+      "size": 11882,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_pattern_info.c",
+      "type": "file",
+      "size": 11653,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2demo.c",
+      "type": "file",
+      "size": 16921,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2.h.generic",
+      "type": "file",
+      "size": 51962,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/libpcre2-8.sym.in",
+      "type": "file",
+      "size": 2687,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/config.h.in",
+      "type": "file",
+      "size": 18045,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_find_bracket.c",
+      "type": "file",
+      "size": 6862,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2test_inc.h",
+      "type": "file",
+      "size": 209560,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/libpcre2-posix.sym.in",
+      "type": "file",
+      "size": 256,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_substring.c",
+      "type": "file",
+      "size": 18736,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_tables.c",
+      "type": "file",
+      "size": 13637,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_jit_char_inc.h",
+      "type": "file",
+      "size": 66329,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2posix_test.c",
+      "type": "file",
+      "size": 7400,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_compile.c",
+      "type": "file",
+      "size": 378024,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/config-cmake.h.in",
+      "type": "file",
+      "size": 1783,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_xclass.c",
+      "type": "file",
+      "size": 15524,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_util.h",
+      "type": "file",
+      "size": 7228,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_jit_compile.c",
+      "type": "file",
+      "size": 444767,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/libpcre2-16.sym.in",
+      "type": "file",
+      "size": 2766,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2grep.c",
+      "type": "file",
+      "size": 138051,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2posix.c",
+      "type": "file",
+      "size": 15529,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_ucd.c",
+      "type": "file",
+      "size": 359377,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_extuni.c",
+      "type": "file",
+      "size": 5389,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/src/pcre2_compile.h",
+      "type": "file",
+      "size": 16360,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/ChangeLog",
+      "type": "file",
+      "size": 163598,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc",
+      "type": "directory",
+      "size": 0,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_get_error_message.3",
+      "type": "file",
+      "size": 1233,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_substring_get_bynumber.3",
+      "type": "file",
+      "size": 1501,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_substring_free.3",
+      "type": "file",
+      "size": 701,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html",
+      "type": "directory",
+      "size": 0,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_substring_get_bynumber.html",
+      "type": "file",
+      "size": 2011,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2perform.html",
+      "type": "file",
+      "size": 12806,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_code_free.html",
+      "type": "file",
+      "size": 1231,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_match_context_free.html",
+      "type": "file",
+      "size": 1211,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2pattern.html",
+      "type": "file",
+      "size": 187425,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_max_varlookbehind.html",
+      "type": "file",
+      "size": 1283,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_substring_length_bynumber.html",
+      "type": "file",
+      "size": 1506,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2-config.html",
+      "type": "file",
+      "size": 3500,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_serialize_decode.html",
+      "type": "file",
+      "size": 2535,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2partial.html",
+      "type": "file",
+      "size": 19479,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2api.html",
+      "type": "file",
+      "size": 217277,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_substring_get_byname.html",
+      "type": "file",
+      "size": 2175,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_match_context_create.html",
+      "type": "file",
+      "size": 1249,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2convert.html",
+      "type": "file",
+      "size": 7916,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_general_context_copy.html",
+      "type": "file",
+      "size": 1213,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_optimize.html",
+      "type": "file",
+      "size": 1997,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_heap_limit.html",
+      "type": "file",
+      "size": 1064,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_get_match_data_size.html",
+      "type": "file",
+      "size": 1041,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_get_mark.html",
+      "type": "file",
+      "size": 1493,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_newline.html",
+      "type": "file",
+      "size": 1554,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_jit_match.html",
+      "type": "file",
+      "size": 2515,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_convert_context_copy.html",
+      "type": "file",
+      "size": 1145,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_match.html",
+      "type": "file",
+      "size": 3762,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_next_match.html",
+      "type": "file",
+      "size": 1937,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_match_data_create.html",
+      "type": "file",
+      "size": 1743,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2grep.html",
+      "type": "file",
+      "size": 56397,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_callout.html",
+      "type": "file",
+      "size": 1264,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_substitute.html",
+      "type": "file",
+      "size": 5035,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_maketables_free.html",
+      "type": "file",
+      "size": 1211,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_get_match_data_heapframes_size.html",
+      "type": "file",
+      "size": 1098,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_jit_stack_create.html",
+      "type": "file",
+      "size": 1805,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_jit_compile.html",
+      "type": "file",
+      "size": 2823,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_compile_context_create.html",
+      "type": "file",
+      "size": 1259,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_compile_extra_options.html",
+      "type": "file",
+      "size": 2441,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2sample.html",
+      "type": "file",
+      "size": 3947,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_code_copy.html",
+      "type": "file",
+      "size": 1358,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2unicode.html",
+      "type": "file",
+      "size": 23543,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_recursion_memory_management.html",
+      "type": "file",
+      "size": 1229,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_max_pattern_compiled_length.html",
+      "type": "file",
+      "size": 1433,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2jit.html",
+      "type": "file",
+      "size": 23485,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_get_ovector_count.html",
+      "type": "file",
+      "size": 1060,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2syntax.html",
+      "type": "file",
+      "size": 30991,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2build.html",
+      "type": "file",
+      "size": 29385,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_config.html",
+      "type": "file",
+      "size": 3704,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_convert_context_create.html",
+      "type": "file",
+      "size": 1239,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_compile_context_free.html",
+      "type": "file",
+      "size": 1221,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_parens_nest_limit.html",
+      "type": "file",
+      "size": 1110,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_bsr.html",
+      "type": "file",
+      "size": 1187,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/NON-AUTOTOOLS-BUILD.txt",
+      "type": "file",
+      "size": 21903,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/index.html",
+      "type": "file",
+      "size": 14009,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_substitute_callout.html",
+      "type": "file",
+      "size": 1327,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_substitute_case_callout.html",
+      "type": "file",
+      "size": 1456,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2serialize.html",
+      "type": "file",
+      "size": 10079,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2limits.html",
+      "type": "file",
+      "size": 3919,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_jit_stack_assign.html",
+      "type": "file",
+      "size": 2550,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2callout.html",
+      "type": "file",
+      "size": 20361,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_converted_pattern_free.html",
+      "type": "file",
+      "size": 1237,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2test.html",
+      "type": "file",
+      "size": 101761,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_compile_recursion_guard.html",
+      "type": "file",
+      "size": 1652,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_get_startchar.html",
+      "type": "file",
+      "size": 1418,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_pattern_info.html",
+      "type": "file",
+      "size": 4804,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_dfa_match.html",
+      "type": "file",
+      "size": 3853,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_substring_nametable_scan.html",
+      "type": "file",
+      "size": 1825,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_match_limit.html",
+      "type": "file",
+      "size": 1055,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_match_data_free.html",
+      "type": "file",
+      "size": 1541,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_jit_stack_free.html",
+      "type": "file",
+      "size": 1211,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_substring_copy_bynumber.html",
+      "type": "file",
+      "size": 1848,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_recursion_limit.html",
+      "type": "file",
+      "size": 1085,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_match_data_create_from_pattern.html",
+      "type": "file",
+      "size": 2036,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_get_error_message.html",
+      "type": "file",
+      "size": 1733,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_offset_limit.html",
+      "type": "file",
+      "size": 1061,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_convert_context_free.html",
+      "type": "file",
+      "size": 1202,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_substring_list_free.html",
+      "type": "file",
+      "size": 1201,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_maketables.html",
+      "type": "file",
+      "size": 1635,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_glob_separator.html",
+      "type": "file",
+      "size": 1324,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_depth_limit.html",
+      "type": "file",
+      "size": 1068,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_substring_number_from_name.html",
+      "type": "file",
+      "size": 1633,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_substring_copy_byname.html",
+      "type": "file",
+      "size": 2047,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_code_copy_with_tables.html",
+      "type": "file",
+      "size": 1479,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_serialize_get_number_of_codes.html",
+      "type": "file",
+      "size": 1622,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/README.txt",
+      "type": "file",
+      "size": 47878,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_substring_list_get.html",
+      "type": "file",
+      "size": 2124,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_character_tables.html",
+      "type": "file",
+      "size": 1425,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_substring_free.html",
+      "type": "file",
+      "size": 1184,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2posix.html",
+      "type": "file",
+      "size": 17082,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_compile_context_copy.html",
+      "type": "file",
+      "size": 1164,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2demo.html",
+      "type": "file",
+      "size": 17580,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_general_context_create.html",
+      "type": "file",
+      "size": 1470,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2matching.html",
+      "type": "file",
+      "size": 11223,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_callout_enumerate.html",
+      "type": "file",
+      "size": 2419,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_jit_free_unused_memory.html",
+      "type": "file",
+      "size": 1316,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_substring_length_byname.html",
+      "type": "file",
+      "size": 1442,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_general_context_free.html",
+      "type": "file",
+      "size": 1160,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_max_pattern_length.html",
+      "type": "file",
+      "size": 1324,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2compat.html",
+      "type": "file",
+      "size": 13435,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_match_context_copy.html",
+      "type": "file",
+      "size": 1152,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_serialize_encode.html",
+      "type": "file",
+      "size": 2709,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_serialize_free.html",
+      "type": "file",
+      "size": 1175,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_set_glob_escape.html",
+      "type": "file",
+      "size": 1353,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_compile.html",
+      "type": "file",
+      "size": 5293,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_get_ovector_pointer.html",
+      "type": "file",
+      "size": 1136,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2.html",
+      "type": "file",
+      "size": 10101,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/html/pcre2_pattern_convert.html",
+      "type": "file",
+      "size": 2651,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2matching.3",
+      "type": "file",
+      "size": 9764,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_serialize_get_number_of_codes.3",
+      "type": "file",
+      "size": 1112,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_callout_enumerate.3",
+      "type": "file",
+      "size": 1890,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2grep.txt",
+      "type": "file",
+      "size": 63436,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2api.3",
+      "type": "file",
+      "size": 207663,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2posix.3",
+      "type": "file",
+      "size": 15449,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_jit_compile.3",
+      "type": "file",
+      "size": 2298,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_substring_nametable_scan.3",
+      "type": "file",
+      "size": 1319,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_dfa_match.3",
+      "type": "file",
+      "size": 3438,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_pattern_convert.3",
+      "type": "file",
+      "size": 2140,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_compile_context_copy.3",
+      "type": "file",
+      "size": 674,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_serialize_encode.3",
+      "type": "file",
+      "size": 2193,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_max_pattern_compiled_length.3",
+      "type": "file",
+      "size": 927,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2demo.3",
+      "type": "file",
+      "size": 17342,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_optimize.3",
+      "type": "file",
+      "size": 1518,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_next_match.3",
+      "type": "file",
+      "size": 1433,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_get_startchar.3",
+      "type": "file",
+      "size": 936,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_match_data_create.3",
+      "type": "file",
+      "size": 1245,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2serialize.3",
+      "type": "file",
+      "size": 8958,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_compile_extra_options.3",
+      "type": "file",
+      "size": 2259,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_compile_recursion_guard.3",
+      "type": "file",
+      "size": 1152,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_converted_pattern_free.3",
+      "type": "file",
+      "size": 759,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2sample.3",
+      "type": "file",
+      "size": 3408,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_jit_stack_free.3",
+      "type": "file",
+      "size": 713,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_compile_context_free.3",
+      "type": "file",
+      "size": 729,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2compat.3",
+      "type": "file",
+      "size": 12792,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_parens_nest_limit.3",
+      "type": "file",
+      "size": 618,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2partial.3",
+      "type": "file",
+      "size": 17958,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_compile_context_create.3",
+      "type": "file",
+      "size": 766,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2pattern.3",
+      "type": "file",
+      "size": 182891,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_get_match_data_size.3",
+      "type": "file",
+      "size": 554,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_convert_context_create.3",
+      "type": "file",
+      "size": 757,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_glob_escape.3",
+      "type": "file",
+      "size": 878,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2unicode.3",
+      "type": "file",
+      "size": 22760,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_substring_length_byname.3",
+      "type": "file",
+      "size": 941,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_callout.3",
+      "type": "file",
+      "size": 777,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_depth_limit.3",
+      "type": "file",
+      "size": 580,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_convert_context_copy.3",
+      "type": "file",
+      "size": 666,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2-config.1",
+      "type": "file",
+      "size": 2572,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_offset_limit.3",
+      "type": "file",
+      "size": 576,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_match.3",
+      "type": "file",
+      "size": 3379,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_substring_copy_byname.3",
+      "type": "file",
+      "size": 1539,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2-config.txt",
+      "type": "file",
+      "size": 3006,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_match_context_free.3",
+      "type": "file",
+      "size": 721,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_substring_copy_bynumber.3",
+      "type": "file",
+      "size": 1335,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2grep.1",
+      "type": "file",
+      "size": 53290,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2limits.3",
+      "type": "file",
+      "size": 3461,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_general_context_copy.3",
+      "type": "file",
+      "size": 722,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_recursion_limit.3",
+      "type": "file",
+      "size": 591,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_get_mark.3",
+      "type": "file",
+      "size": 1010,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_code_copy_with_tables.3",
+      "type": "file",
+      "size": 974,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_glob_separator.3",
+      "type": "file",
+      "size": 846,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_recursion_memory_management.3",
+      "type": "file",
+      "size": 721,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2perform.3",
+      "type": "file",
+      "size": 11658,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_jit_stack_create.3",
+      "type": "file",
+      "size": 1298,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_substitute_callout.3",
+      "type": "file",
+      "size": 831,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_substring_list_free.3",
+      "type": "file",
+      "size": 714,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_substring_number_from_name.3",
+      "type": "file",
+      "size": 1129,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_heap_limit.3",
+      "type": "file",
+      "size": 576,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2callout.3",
+      "type": "file",
+      "size": 18829,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_match_data_create_from_pattern.3",
+      "type": "file",
+      "size": 1525,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_max_varlookbehind.3",
+      "type": "file",
+      "size": 780,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_substitute_case_callout.3",
+      "type": "file",
+      "size": 952,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_match_context_copy.3",
+      "type": "file",
+      "size": 664,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2build.3",
+      "type": "file",
+      "size": 25879,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_substitute.3",
+      "type": "file",
+      "size": 4815,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_get_ovector_count.3",
+      "type": "file",
+      "size": 575,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_substring_length_bynumber.3",
+      "type": "file",
+      "size": 1002,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2test.1",
+      "type": "file",
+      "size": 97354,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_max_pattern_length.3",
+      "type": "file",
+      "size": 830,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_compile.3",
+      "type": "file",
+      "size": 4729,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2convert.3",
+      "type": "file",
+      "size": 6673,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_general_context_free.3",
+      "type": "file",
+      "size": 669,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_newline.3",
+      "type": "file",
+      "size": 1064,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_config.3",
+      "type": "file",
+      "size": 3345,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2test.txt",
+      "type": "file",
+      "size": 106637,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_pattern_info.3",
+      "type": "file",
+      "size": 4529,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_code_copy.3",
+      "type": "file",
+      "size": 879,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_character_tables.3",
+      "type": "file",
+      "size": 912,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_jit_match.3",
+      "type": "file",
+      "size": 1961,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_get_ovector_pointer.3",
+      "type": "file",
+      "size": 648,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_match_limit.3",
+      "type": "file",
+      "size": 569,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_general_context_create.3",
+      "type": "file",
+      "size": 973,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_maketables.3",
+      "type": "file",
+      "size": 1115,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_get_match_data_heapframes_size.3",
+      "type": "file",
+      "size": 598,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_substring_get_byname.3",
+      "type": "file",
+      "size": 1668,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_match_context_create.3",
+      "type": "file",
+      "size": 758,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2jit.3",
+      "type": "file",
+      "size": 21613,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_jit_stack_assign.3",
+      "type": "file",
+      "size": 1994,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2.3",
+      "type": "file",
+      "size": 9104,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_match_data_free.3",
+      "type": "file",
+      "size": 1047,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_convert_context_free.3",
+      "type": "file",
+      "size": 726,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_substring_list_get.3",
+      "type": "file",
+      "size": 1620,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_serialize_decode.3",
+      "type": "file",
+      "size": 2017,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_serialize_free.3",
+      "type": "file",
+      "size": 687,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_jit_free_unused_memory.3",
+      "type": "file",
+      "size": 823,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_set_bsr.3",
+      "type": "file",
+      "size": 710,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_code_free.3",
+      "type": "file",
+      "size": 748,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2_maketables_free.3",
+      "type": "file",
+      "size": 713,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2syntax.3",
+      "type": "file",
+      "size": 26896,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/doc/pcre2.txt",
+      "type": "file",
+      "size": 652064,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/perltest.sh",
+      "type": "file",
+      "size": 14454,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/ltmain.sh",
+      "type": "file",
+      "size": 333053,
+      "mode": "0o755"
+    },
+    {
+      "name": "pcre2-10.49/NON-AUTOTOOLS-BUILD",
+      "type": "file",
+      "size": 21903,
+      "mode": "0o644"
+    },
+    {
+      "name": "pcre2-10.49/README",
+      "type": "file",
+      "size": 47878,
+      "mode": "0o644"
+    }
+  ]
+}

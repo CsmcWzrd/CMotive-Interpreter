@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "status": "PASS",
+  "scope": "Actual Linux x86_64 native-artifact manifest, fixture and relocation smoke; not a CMake or other-host qualification",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "architecture": "x86_64",
+    "pointer_bytes": 8
+  },
+  "manifest": "build/native-binding-smoke-06/project/native-artifacts.json",
+  "manifest_sha256": "eae19a0684318c1e420ea6a5168b9ac0de03afbabf9d8d1f0f63bb49c132bbe8",
+  "commands": [
+    {
+      "name": "build-exz-fixture",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DCM_EXZ_LZMA_ABI_SHIM=1",
+        "-shared",
+        "-fPIC",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/exz.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/native_codec_fixture.c",
+        "-Wl,-l:liblzma.so.5",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-binding-smoke-06/project/native-fixtures/libcmotive_fixture_exz.so"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "log": "build/native-binding-smoke-06/build-exz-fixture.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsed_seconds": 0.102
+    },
+    {
+      "name": "build-preprocessor-fixture",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-shared",
+        "-fPIC",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/source.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/preprocess.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/platform.c",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-binding-smoke-06/project/native-fixtures/libcmotive_fixture_preprocessor.so"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "log": "build/native-binding-smoke-06/build-preprocessor-fixture.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsed_seconds": 0.249
+    },
+    {
+      "name": "exz-native-fixture",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_exz.py"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "log": "build/native-binding-smoke-06/exz-native-fixture.log",
+      "log_sha256": "88903f86a5b3549dcec3f994353033c91f86e1c4e9dffd3e17b6547f36a51259",
+      "elapsed_seconds": 0.436
+    },
+    {
+      "name": "preprocessor-native-fixture",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_preprocessor.py"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "log": "build/native-binding-smoke-06/preprocessor-native-fixture.log",
+      "log_sha256": "2af0cd48bf54fa2667a1dc85f930ae51fb4dc10dc2e78d81dbd8c3e71e6edcab",
+      "elapsed_seconds": 0.242
+    },
+    {
+      "name": "native-relocation",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-binding-smoke-06/relocation-smoke.py",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-binding-smoke-06/relocated"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "log": "build/native-binding-smoke-06/native-relocation.log",
+      "log_sha256": "8cc721d740fbb0d591542aacc158b58cad5f63ba11ff30d6664a4a0b9108aa25",
+      "elapsed_seconds": 0.367
+    }
+  ],
+  "limitations": [
+    "CMake/CTest were unavailable",
+    "No Windows, macOS or ARM execution",
+    "Commands precede the final class-array shutdown fix and are not release qualification"
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "version": "0.7.0-dev",
+  "status": "NOT_GA",
+  "production_ready": false,
+  "evidence_fresh": true,
+  "source_fingerprint": "befcbecd2ed2968a0991e0f60f18a7719bb439a1c568c8b30a9c30c7fa5fa4c9",
+  "test_fingerprint": "b194bf7dbe1e4ccab279bb072366661f43d1be509140aded640594eb2e3a7b3e",
+  "binary_sha256": {
+    "bin/CMotive": "8d2d3a9e9d64e6b8a0e08a27d62b65a9a79953bdbb407c7347484197396bdbf4",
+    "bin/CMotiveBCC": "01bdcbfc564320b10bc7e84f4397ba40d741cb894aa0d7e2d0dcd33153b33806",
+    "lib/libparrot.so.8.2.0": "4555e0eef596830ceb833e7ad1c30a771491fd1d3f3e3ba7218615ed351ead34",
+    "stdlib/CMotiveAndObjective.exz": "57774b68e9c611f56acbd6f519f40450f3b0c75beaf42620f888cc7808ee0a97",
+    "stdlib/Sys.exz": "d0e3b7cfb3d257487851890135995e85e6f90de8948790458804eeab6f342481",
+    "stdlib/SysSTL.exz": "34957067fbd8b86c69701eafa14bd22ba1afd39cfa7c794ef871188aade0bdda",
+    "libexec/CMotive.exz": "53dd7cae009cee1b2b93af4c1177968f33cc6c2eea79ad910732e1ad84b005fd",
+    "libexec/CMotiveBCC.exz": "7abb006b313b82f330f9ec9c174fbe86ec5406ea5dbd94b0917dc8fa1a193f9e"
+  },
+  "quality_level": "tested native interpreter implementation for the reported scope",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python_test_runtime": "3.12.16"
+  },
+  "core_public_classes": 36,
+  "core_headers": 43,
+  "core_public_methods": 227,
+  "core_methods_exercised": 227,
+  "missing_core_methods": [],
+  "stateless_replay_cases": 1776,
+  "stateless_replay_assertions": 169132,
+  "stateful_model_groups": 13,
+  "stateful_model_assertions": 4461,
+  "independent_arithmetic_cases": 1024,
+  "original_conformance": {
+    "original_source_cases": 43,
+    "accepted_checks": 43,
+    "rejected_or_unsupported": 0,
+    "semantic_probes": 15,
+    "semantic_pass": 15,
+    "semantic_gaps": [],
+    "unsupported_probes": []
+  },
+  "original_language_qa": {
+    "positive_groups": 44,
+    "positive_groups_passed": 44,
+    "original_assertions": 736,
+    "original_assertions_in_passed_groups": 736,
+    "negative_cases": 48,
+    "negative_cases_passed": 48,
+    "gaps": []
+  },
+  "supplied_language_replay_complete": true,
+  "original_language_parity": false,
+  "race_qualification_current": true,
+  "qualified_native_hosts": [
+    "Linux-x86_64"
+  ],
+  "native_platform_evidence": {
+    "Linux-x86_64": {
+      "status": "PASS",
+      "receipt": "evidence/native-Linux-x86_64.json",
+      "scope": "Complete Linux Make qualification"
+    },
+    "Windows-x86_64": {
+      "status": "ABSENT",
+      "recorded_status": "ABSENT",
+      "receipt": "evidence/native-Windows-x86_64-installation.json",
+      "errors": [
+        "Malformed/inaccessible native evidence: Invalid retained relative path: None"
+      ]
+    },
+    "Windows-arm64": {
+      "status": "ABSENT",
+      "recorded_status": "ABSENT",
+      "receipt": "evidence/native-Windows-aarch64-installation.json",
+      "errors": [
+        "Malformed/inaccessible native evidence: Invalid retained relative path: None"
+      ]
+    },
+    "macOS-x86_64": {
+      "status": "ABSENT",
+      "recorded_status": "ABSENT",
+      "receipt": "evidence/native-Darwin-x86_64-installation.json",
+      "errors": [
+        "Malformed/inaccessible native evidence: Invalid retained relative path: None"
+      ]
+    },
+    "macOS-arm64": {
+      "status": "ABSENT",
+      "recorded_status": "ABSENT",
+      "receipt": "evidence/native-Darwin-aarch64-installation.json",
+      "errors": [
+        "Malformed/inaccessible native evidence: Invalid retained relative path: None"
+      ]
+    },
+    "Linux-arm32": {
+      "status": "ABSENT",
+      "recorded_status": "ABSENT",
+      "receipt": "evidence/native-Linux-arm-installation.json",
+      "errors": [
+        "Malformed/inaccessible native evidence: Invalid retained relative path: None"
+      ]
+    },
+    "Linux-arm64": {
+      "status": "ABSENT",
+      "recorded_status": "ABSENT",
+      "receipt": "evidence/native-Linux-aarch64-installation.json",
+      "errors": [
+        "Malformed/inaccessible native evidence: Invalid retained relative path: None"
+      ]
+    }
+  },
+  "outstanding_native_hosts": [
+    "Windows-x86_64",
+    "Windows-arm64",
+    "macOS-x86_64",
+    "macOS-arm64",
+    "Linux-arm32",
+    "Linux-arm64"
+  ],
+  "blockers": [
+    {
+      "id": "ORIGINAL_LANGUAGE_PARITY",
+      "detail": {
+        "confirmed_source_gaps": [],
+        "implemented_source_compatibility": [
+          "Class-value arrays with initialized-prefix ownership, checked aliases and copy/assignment semantics.",
+          "Dynamic/Type managed opaque aliases, flat nested class declarations, untyped New(), and $Class out-of-class method definitions.",
+          "Typed multiple-conversion output with dynamic width/precision and managed FormatArguments through separately compiled Sys libraries."
+        ],
+        "source_compatibility_execution_current": true,
+        "execution_profile_differences": [
+          "Managed tasks are cooperatively scheduled rather than simultaneously executing callbacks on native OS threads.",
+          "Formatted output supports at most 32 typed values and a 4096-byte format, with sequential conversions and dynamic width/precision. Positional formats, unrestricted native variadics and matching general variadic input are not implemented; legacy single-value formatting retains its separate rules."
+        ],
+        "audit": "docs/ORIGINAL-LANGUAGE-BOUNDARIES.md",
+        "example_inventory": "docs/ORIGINAL-EXAMPLE-INVENTORY.md",
+        "interpretation": "Passing the complete supplied QA is a bounded result, not exhaustive original-language parity. Native linkage and pointer reinterpretation are separately excluded by the interpreter design."
+      }
+    },
+    {
+      "id": "NATIVE_PLATFORM_QUALIFICATION",
+      "detail": [
+        "Windows-x86_64",
+        "Windows-arm64",
+        "macOS-x86_64",
+        "macOS-arm64",
+        "Linux-arm32",
+        "Linux-arm64"
+      ]
+    },
+    {
+      "id": "LEAK_QUALIFICATION",
+      "detail": {
+        "message": "Complete leak-detector qualification is absent. Post-warmup allocation counters and ASan/UBSan do not replace an executed LeakSanitizer check.",
+        "recorded_leak_sanitizer": {
+          "status": "BLOCKED",
+          "reason": "Independent clean and intentional-leak probes both fail thread suspension/ptrace permissions.",
+          "claimed_leak_checks": 0
+        }
+      }
+    }
+  ],
+  "runtime_policy": "Trusted compiler-generated bytecode; not a hostile-code sandbox."
+}

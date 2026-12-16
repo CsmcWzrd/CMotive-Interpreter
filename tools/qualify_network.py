@@ -5,18 +5,22 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 
 from release_gate import source_fingerprint,test_fingerprint,current_binary_hashes
 from qualify_native import save_receipt
 import network_build
+import provider_imap_evidence
 
 ROOT=Path(__file__).resolve().parents[1]
 EVIDENCE=ROOT/'evidence'
-SUITES=('test_web_backend','test_backend_services','test_network_transfer','test_ssh_snmp','test_tls_quic','test_database','test_noncopyable')
+SUITES=('test_web_backend','test_backend_services','test_network_transfer','test_ssh_snmp','test_tls_quic','test_database','test_noncopyable',
+        'test_xml','test_regex','test_unicode')
 PROTOCOL_SANITIZER_ENV={
     'CMOTIVE_TEST_CFLAGS':'-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer',
     'ASAN_OPTIONS':'detect_leaks=0:halt_on_error=1',
@@ -42,15 +46,15 @@ def main():
     report={'format':1,'status':'RUNNING','scope':'implemented Linux networking and backend APIs; controlled loopback peers',
             'source_fingerprint':source_id,'test_fingerprint':test_id,'binary_sha256':binaries,
             'network_sdk_sha256':sdk_before,'peer_tool_sha256':peer_before,'commands':[],'suites':[],
-            'protocol_sanitizers':[],
+            'protocol_sanitizers':[], 'provider_imap':None,
             'limitations':['Full IMAP4rev2 conformance is not established by the UID-operation interoperability fixture.',
               'Third-party dependency libraries are source-built but not uniformly sanitizer-instrumented.',
               'LeakSanitizer is a separate unmet production gate; a skipped strict-LSan test is not a pass.',
               'Network transfers are synchronous; server/gateway and async facilities remain separate work.',
               'Native execution on other OS/architectures is not inferred from this Linux run.']}
     save_receipt(EVIDENCE/'network-qualification.json',report)
-    def run(name,command,environment=None,timeout=900):
-        log=EVIDENCE/('network-'+name+'.log');begin=time.monotonic()
+    def run(name,command,environment=None,timeout=900,log_directory=None):
+        log=(log_directory or EVIDENCE)/('network-'+name+'.log');begin=time.monotonic()
         with log.open('wb') as output:
             try:code=subprocess.run(list(map(str,command)),cwd=ROOT,env=environment or env,stdout=output,stderr=subprocess.STDOUT,timeout=timeout).returncode
             except subprocess.TimeoutExpired:code=124;output.write(b'\nNETWORK QUALIFICATION TIMEOUT\n')
@@ -65,6 +69,32 @@ def main():
     failures=[]
     try:
         if not sdk_before or not peer_before:raise RuntimeError('Required private SDK or pinned independent peer tools absent')
+        # This is a separately retained public-libcurl proof. Its 29 cases are
+        # neither VM unit-test methods nor full IMAP4rev2 conformance. A unique
+        # output directory preserves every attempted run and its partial data.
+        provider_work=Path(tempfile.mkdtemp(prefix='provider-imap-',dir=EVIDENCE))
+        provider_output=provider_work/'results'
+        compiler=shutil.which('cc')
+        if not compiler:raise RuntimeError('Native compiler missing for provider capability qualification')
+        command=[sys.executable,'-B',provider_imap_evidence.RUNNER,'--project',str(ROOT),
+                 '--output',str(provider_output),'--cc',compiler]
+        row,_=run('imap-capability-provider',command,timeout=420,log_directory=provider_work)
+        report['provider_imap']=row
+        result=provider_output/'result.json'
+        if result.is_file():
+            row.update(result=result.relative_to(ROOT).as_posix(),result_sha256=sha(result))
+        if row['exit']==0:
+            try:
+                summary=provider_imap_evidence.validate_result(ROOT,result,compiler=compiler)
+                row.update(cases=summary['cases'],evidence_sha256=summary['evidence_sha256'])
+                errors=provider_imap_evidence.receipt_errors(ROOT,row)
+                if errors:
+                    row['status']='FAIL';row['validation_errors']=errors;failures.extend(errors)
+            except (OSError,ValueError,RuntimeError,KeyError,TypeError,AssertionError) as error:
+                row['status']='FAIL';row['validation_errors']=[str(error)];failures.append(row['name']+': '+str(error))
+        else:
+            failures.append(row['name'])
+        save_receipt(EVIDENCE/'network-qualification.json',report)
         work=ROOT/'build/network-resource-qualification';work.mkdir(parents=True,exist_ok=True)
         report['work_directory']=work.relative_to(ROOT).as_posix()
         base=['cc','-std=c11','-O1','-g','-ffunction-sections','-fdata-sections','-Isrc','-Wall','-Wextra','-Wpedantic','-Werror',

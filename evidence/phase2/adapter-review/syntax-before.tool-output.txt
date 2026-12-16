@@ -1,0 +1,33 @@
+Observed tool output from command chunk 93b446, transcribed without rerunning the initial check.
+Exit code: 1
+Command: timeout 30s cc -std=c11 -O1 -g -Isrc -Wall -Wextra -Wpedantic -Werror -DCMOTIVE_HAVE_XML=1 -I3rd_party/install/include/libxml2 -fsyntax-only src/host_xml.c
+
+src/host_xml.c: In function ‘cmx_declaration’:
+src/host_xml.c:184:5: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+  184 |     if(!g)return;++g->failure->declaration_callbacks;cmx_stop(g,CMX_DOCTYPE,"XML DTD declarations are unsupported");
+      |     ^~
+src/host_xml.c:184:18: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  184 |     if(!g)return;++g->failure->declaration_callbacks;cmx_stop(g,CMX_DOCTYPE,"XML DTD declarations are unsupported");
+      |                  ^~
+src/host_xml.c: In function ‘cmx_resolve_entity’:
+src/host_xml.c:215:5: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+  215 |     if(g)cmx_stop(g,CMX_RESOURCE,"XML external entity resolution is disabled");return NULL;
+      |     ^~
+src/host_xml.c:215:80: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  215 |     if(g)cmx_stop(g,CMX_RESOURCE,"XML external entity resolution is disabled");return NULL;
+      |                                                                                ^~~~~~
+src/host_xml.c: In function ‘cmx_string_copy’:
+src/host_xml.c:319:5: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+  319 |     if(n)memcpy(copy,input,n);copy[n]=0;out->bytes=copy;out->size=n;*budget+=n;return 1;
+      |     ^~
+src/host_xml.c:319:31: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  319 |     if(n)memcpy(copy,input,n);copy[n]=0;out->bytes=copy;out->size=n;*budget+=n;return 1;
+      |                               ^~~~
+src/host_xml.c: In function ‘cmx_document_release’:
+src/host_xml.c:454:5: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+  454 |     if(owner->native)xmlFreeDoc(owner->native);owner->native=NULL;
+      |     ^~
+src/host_xml.c:454:48: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  454 |     if(owner->native)xmlFreeDoc(owner->native);owner->native=NULL;
+      |                                                ^~~~~
+cc1: all warnings being treated as errors

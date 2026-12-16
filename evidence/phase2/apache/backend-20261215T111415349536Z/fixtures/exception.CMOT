@@ -1,0 +1,6 @@
+#####CMotive
+Plugin Sys::Exception;
+Void DiagnosticLeaf () { Sys::Exception::throwCode("apache-diagnostic-private",73); }
+Void DiagnosticMiddle () { DiagnosticLeaf(); }
+I32 main () { DiagnosticMiddle(); Return 0; }
+#####CMotive-End

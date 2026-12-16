@@ -1,0 +1,19 @@
+{
+  "status": "BLOCKED",
+  "scope": "native CMake components and relocated installation",
+  "host": {
+    "system": "Linux",
+    "release": "6.18.64",
+    "machine": "x86_64",
+    "pointer_bytes": 8
+  },
+  "commands": [],
+  "scenarios": [],
+  "binary_sha256": {},
+  "limitations": [
+    "This does not substitute for the full language and standard-library suites.",
+    "No other operating system, architecture, sanitizer or race result is implied."
+  ],
+  "error": "A configured native CMake build and native cmake/ctest tools are required.",
+  "elapsed_seconds": 0.002
+}

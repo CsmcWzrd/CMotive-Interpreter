@@ -1,0 +1,498 @@
+{
+  "architecture": "one interpreter process per Apache request",
+  "binary_manifest": {
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/bin/httpd": "70ec5300f5c2ba86d6fc5ea02c02c498fe637a2e38d431ffb4621c6035c8528b",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libapr-1.so": "36afa23271246ee4ce3a950dc9da8ae20bed8945712b3c7330d2b8bdbebba0b4",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libapr-1.so.0": "36afa23271246ee4ce3a950dc9da8ae20bed8945712b3c7330d2b8bdbebba0b4",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libapr-1.so.0.7.6": "36afa23271246ee4ce3a950dc9da8ae20bed8945712b3c7330d2b8bdbebba0b4",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libaprutil-1.so": "fd1db408bbbd26ffe12b1dff52a1f93768d944f7103525e3c51fbe61589c5ec7",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libaprutil-1.so.0": "fd1db408bbbd26ffe12b1dff52a1f93768d944f7103525e3c51fbe61589c5ec7",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libaprutil-1.so.0.6.6": "fd1db408bbbd26ffe12b1dff52a1f93768d944f7103525e3c51fbe61589c5ec7",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libexpat.so": "0500b8858fe3c3d2df715b923f47bac5947fec20e22ae447b5cf1957d3912d39",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libexpat.so.1": "0500b8858fe3c3d2df715b923f47bac5947fec20e22ae447b5cf1957d3912d39",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libexpat.so.1.14.0": "0500b8858fe3c3d2df715b923f47bac5947fec20e22ae447b5cf1957d3912d39",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libpcre2-8.so": "c4f5728cc6921bff387fb40b57364de6e97fa67df3d747732eff327e617af4a8",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libpcre2-8.so.0": "c4f5728cc6921bff387fb40b57364de6e97fa67df3d747732eff327e617af4a8",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libpcre2-8.so.0.16.1": "c4f5728cc6921bff387fb40b57364de6e97fa67df3d747732eff327e617af4a8",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_authz_core.so": "e4399a62c3d0da42a3af27ab18067b642fd1f21739cea5c91ba58828eb391d46",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_cmotive.so": "2833dfca0ed5894cc5f5f7b543b0a29255d87bf14df140a2f4f00d40309df664",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_dir.so": "f15caf3220ae2c74ad3894982f2496f3e44eb55d7266ff0c11ef69aaad5a30ae",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_mime.so": "a4321c7c83b89dae919975685451b3383ffdb93a0b456b96033ac4a95b714fa3",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_mpm_event.so": "fbac41e7f5b87fb3362676d670903f177754524326dfeb6f13116e14692667fb",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_mpm_worker.so": "a0dd4cb7582d7d15cdca7a1131f415b333608d44cdb3038c19acd309c2613e9a",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_unixd.so": "81a0287e41a2c1949427b40c8bcf1b74f955dddc68df2414d4e12892ec330aaa",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/apache/mod_cmotive.so": "2833dfca0ed5894cc5f5f7b543b0a29255d87bf14df140a2f4f00d40309df664",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotive": "5d3d3ceccd08d5bb074d10b066a53057664ea9c0ebaf5a0476cbdbc4349a9aae",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC": "34083a126e87ab1c22ca8ccb937a97277586d5053808152f7cde21119f9f4ed9",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/libexec/CMotive.exz": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/libexec/CMotiveBCC.exz": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47"
+  },
+  "concurrency": [],
+  "errors": 0,
+  "failures": 0,
+  "fixtures": {
+    "bad-framing": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-8284i6t5/applications/bad-framing.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-8284i6t5/applications/bad-framing.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/bad-framing.exz",
+      "exz_sha256": "93f5747a831c947988c554047f0c2111740ad27e40df2a7796d1d963d02afb40",
+      "seconds": 0.05703117399934854,
+      "source": "fixtures/bad-framing.CMOT",
+      "source_sha256": "fb9ac352816bf8ef08cfb87b8f6dc84b12e96b58210cf140ab2c3b474f062f06",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "concurrent": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-8284i6t5/applications/concurrent.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-8284i6t5/applications/concurrent.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/concurrent.exz",
+      "exz_sha256": "e421aaec737bc1940a261a21c77728af2234d86322eaaf4afe669eaea61dbde9",
+      "seconds": 0.3611196440006097,
+      "source": "fixtures/concurrent.CMOT",
+      "source_sha256": "9b9ff92f3b8debad064db22cbc93525b0dcafc237685c2adfac943cd85dc2a13",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "created": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-8284i6t5/applications/created.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-8284i6t5/applications/created.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/created.exz",
+      "exz_sha256": "4a277f17094512824a640077a3c3333f9c1a58ddbed7712259b96af81c2396b8",
+      "seconds": 0.051837428999533586,
+      "source": "fixtures/created.CMOT",
+      "source_sha256": "c02af77b0f29634c31b8b380c0442b5e1717da7a01432bc87c298f393eaeee3c",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "duplicate-status": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-8284i6t5/applications/duplicate-status.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-8284i6t5/applications/duplicate-status.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/duplicate-status.exz",
+      "exz_sha256": "a671e512b6c6cdbc43ab2cb974ea134432f91bb4f6ba5fb83635c77ec4056fd5",
+      "seconds": 0.052329736000501725,
+      "source": "fixtures/duplicate-status.CMOT",
+      "source_sha256": "53ed6ce141a48fbfcd6ad4de5caa934ab4d8595dd0525794f25e4545d2452e74",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "echo": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-8284i6t5/applications/echo.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-8284i6t5/applications/echo.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/echo.exz",
+      "exz_sha256": "34f233195f200c211881db46f0ac5f559a93d794e708d9dbb3626aa58895f138",
+      "seconds": 0.3214104819999193,
+      "source": "fixtures/echo.CMOT",
+      "source_sha256": "85bd830b0a8416fd6801fc38a5b03f22821a3926141b72a3765eeab99a41aeb8",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "empty": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-8284i6t5/applications/empty.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-8284i6t5/applications/empty.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/empty.exz",
+      "exz_sha256": "f8bddc4b91880e939ac96a746bca378178cd6abc6c7e57692c930aa62b38f2b3",
+      "seconds": 0.05168282799968438,
+      "source": "fixtures/empty.CMOT",
+      "source_sha256": "72702f537b8fd5045cef0d01f39542fbf32457722fed04f6df9395e875a1a8f5",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "exception": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-8284i6t5/applications/exception.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-8284i6t5/applications/exception.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/exception.exz",
+      "exz_sha256": "9eec1d7211a97d0a70d29bcc65454983591b0077df524861b64e492225bb724d",
+      "seconds": 0.13605544600068242,
+      "source": "fixtures/exception.CMOT",
+      "source_sha256": "dead4148fe05751497ddf190e1975586ae1354ec6f96893b355bfd657752b881",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "exit": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-8284i6t5/applications/exit.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-8284i6t5/applications/exit.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/exit.exz",
+      "exz_sha256": "e2154ec80645fd4670cca1da49ddbadcaf4557fa5b7f0c3767bfb0c5bc6bcfef",
+      "seconds": 0.05469578799966257,
+      "source": "fixtures/exit.CMOT",
+      "source_sha256": "033fd2d6457e3bc4273f50b33011d98af56f1e2cd227a03172495cd5a667a341",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "logging": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-8284i6t5/applications/logging.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-8284i6t5/applications/logging.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/logging.exz",
+      "exz_sha256": "53c2db1ec2525a2aea91adb21188f154de7a0ca9d15c5e7a6e59b721b6d82083",
+      "seconds": 0.08292994499970519,
+      "source": "fixtures/logging.CMOT",
+      "source_sha256": "42ddad07bc74acdff2e442d2d209e6aedf3b2b2eb94934f2bc234960c6fe23fc",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "no-headers": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-8284i6t5/applications/no-headers.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-8284i6t5/applications/no-headers.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/no-headers.exz",
+      "exz_sha256": "76f215f122e380bd5e24574dd94a637dd282e95a13d044f13a3604dec82ff0b7",
+      "seconds": 0.056908774000476114,
+      "source": "fixtures/no-headers.CMOT",
+      "source_sha256": "a00a59f8837b2f96b967fbc39f64710b50057765590294478712e6522f28b6c5",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "stderr-limit": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-8284i6t5/applications/stderr-limit.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-8284i6t5/applications/stderr-limit.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/stderr-limit.exz",
+      "exz_sha256": "b82e7ac587c3da22527cd74ac3ea50d075d2820498ff607f5a1dd948af364257",
+      "seconds": 0.17983124100010173,
+      "source": "fixtures/stderr-limit.CMOT",
+      "source_sha256": "e63967ae2f25779b0b73da74dd11034558121f03f852f3dfa41fc413cb0352c0",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "stdout-limit": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-8284i6t5/applications/stdout-limit.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-8284i6t5/applications/stdout-limit.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/stdout-limit.exz",
+      "exz_sha256": "6817cb96a09f80e2608771a68f9d71d92be803535e296bf1b8427a9ba10a5dbc",
+      "seconds": 0.2202252650004084,
+      "source": "fixtures/stdout-limit.CMOT",
+      "source_sha256": "970ab97e6c68f7eb86f9d5e9106eaeb97d0a9e3ebdeee164b092818497d9cfbc",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    },
+    "timeout": {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC",
+        "/tmp/cmotive-httpd-8284i6t5/applications/timeout.CMOT",
+        "-I",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include",
+        "-o",
+        "/tmp/cmotive-httpd-8284i6t5/applications/timeout.exz"
+      ],
+      "exit_code": 0,
+      "exz": "fixtures/timeout.exz",
+      "exz_sha256": "6a21481a4f092bcca3658f13d80c430c9360ddbff881ccdd1617b322a50d7e8c",
+      "seconds": 0.2219862700003432,
+      "source": "fixtures/timeout.CMOT",
+      "source_sha256": "9275af79da15cc6bf0adc6b0c26c22ac4575ac46f84696d948cf4f96b79082d4",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 90
+    }
+  },
+  "format": 1,
+  "host": {
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "native_checks": [],
+  "production_ready": false,
+  "requests": [
+    {
+      "body_sha256": "33ff9a98bf92504386d8c680916439028be28e6e185fbb444c6ceb0706b0f92c",
+      "chunked": false,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 10:11:05 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "1486"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 1027,
+      "response_bytes": 1486,
+      "seconds": 0.08747461799976008,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/echo.exz?identity=one%20two&n=7"
+    },
+    {
+      "body_sha256": "ac2ce33c7716f4767db5e6157a6e4a0afb81ea942679816686b6fb4d14e9b1cf",
+      "chunked": true,
+      "headers": [
+        [
+          "Date",
+          "Tue, 15 Dec 2026 10:11:05 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.72 (Unix)"
+        ],
+        [
+          "Content-Length",
+          "1206"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Content-Type",
+          "application/octet-stream"
+        ]
+      ],
+      "method": "POST",
+      "request_bytes": 768,
+      "response_bytes": 1206,
+      "seconds": 0.056464131999746314,
+      "server": "server-1-event",
+      "status": 200,
+      "target": "/echo.exz?chunked=1"
+    }
+  ],
+  "selected_tests": [
+    "ApacheHTTP.test_binary_request_metadata_and_chunked_body"
+  ],
+  "servers": [
+    {
+      "configuration_sha256": "fd05640cd81160343d1325f2bafe758e199248e444864f43c2ef4bf13dc40e37",
+      "exit_code": 0,
+      "logs_sha256": {
+        "error.log": "58ead958351643cd0dbe64c2fbc2585ac6f3f2859f0a8d967a9972226b5c16fa",
+        "httpd.conf": "fd05640cd81160343d1325f2bafe758e199248e444864f43c2ef4bf13dc40e37",
+        "launcher.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mapped_objects": [
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/bin/httpd",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libapr-1.so.0",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libaprutil-1.so.0",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libexpat.so.1",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib/libpcre2-8.so.0",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_authz_core.so",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_cmotive.so",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_mpm_event.so",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/modules/mod_unixd.so"
+      ],
+      "module_check": "Loaded Modules:\n core_module (static)\n so_module (static)\n http_module (static)\n mpm_event_module (shared)\n unixd_module (shared)\n authz_core_module (shared)\n cmotive_module (shared)\n",
+      "module_check_exit": 0,
+      "mpm": "event",
+      "name": "server-1-event",
+      "parent_pid": 47,
+      "port": 50835,
+      "sdk": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install",
+      "vm": "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotive"
+    }
+  ],
+  "skipped": 0,
+  "source_manifest": {
+    "3rd_party/apache/downloads/apr-1.7.6.tar.bz2": "49030d92d2575da735791b496dc322f3ce5cff9494779ba8cc28c7f46c5deb32",
+    "3rd_party/apache/downloads/apr-1.7.6.tar.bz2.asc": "24c2f1ab9c7b9cc9410f44ddd7a659316993685fd9c4f8c4b7bc67eb3e83e331",
+    "3rd_party/apache/downloads/apr-1.7.6.tar.bz2.sha256": "0be3e0446dea446b7717dd24f636452e8322995afe1c93ff5c21c1cdea3d69fb",
+    "3rd_party/apache/downloads/apr-util-1.6.6.tar.bz2": "aa77dd25f036731b7246abbfbebe6cc813b42799b62c874bc82bd4e1f90f2918",
+    "3rd_party/apache/downloads/apr-util-1.6.6.tar.bz2.asc": "8c2241aa4b967835a427d590d57ff5086f1db435faf6b4ee76cbed36e7714db8",
+    "3rd_party/apache/downloads/apr-util-1.6.6.tar.bz2.sha256": "9a13c07b7e46a6898e4f9965591e716df2d4fea3e640d172ef4a05636100b1bb",
+    "3rd_party/apache/downloads/expat-2.11.0.tar.xz": "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa",
+    "3rd_party/apache/downloads/expat-2.9.0-release.json": "f6ca84c767b319e9eb0b12622cf237c157af3548e4c891f657263e048b1a5c8c",
+    "3rd_party/apache/downloads/httpd-2.4.72.tar.bz2": "da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051",
+    "3rd_party/apache/downloads/httpd-2.4.72.tar.bz2.asc": "9021d36dbb757cb69d29cb02395ed36592e943b6078de211aaea3eee61c4bfab",
+    "3rd_party/apache/downloads/httpd-2.4.72.tar.bz2.sha256": "811cde2fbead82c1abe5fa1386780a8f77c28e5787c135cc4d39cdcbd76ef442",
+    "3rd_party/apache/licenses/apr-LICENSE": "f854aeef66ecd55a126226e82b3f26793fc3b1c584647f6a0edc5639974c38ad",
+    "3rd_party/apache/licenses/apr-NOTICE": "252c3a65e94f29e17e3e21a850aee2419990fe269ea7bde8329906a3fdf4f5a1",
+    "3rd_party/apache/licenses/apr-util-LICENSE": "ef5609d18601645ad6fe22c6c122094be40e976725c1d0490778abacc836e7a2",
+    "3rd_party/apache/licenses/apr-util-NOTICE": "ae9ea247e33f1b4fcb49b697241e3f95df9ea0e770eedb189a0ab5fd10ced4c1",
+    "3rd_party/apache/licenses/expat-COPYING": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+    "3rd_party/apache/licenses/httpd-LICENSE": "47b8c2b6c3309282a99d4a3001575c790fead690cc14734628c4667d2bbffc43",
+    "3rd_party/apache/licenses/httpd-NOTICE": "e13ed577b7fb9084118758837ff30d14824ff7efab958000295067428712149c",
+    "apache/Makefile": "3d839ecd7723821a14249d08bd6cc702cad2bd6547d89fe5e1c69540b5a1dd87",
+    "apache/build_server.py": "dc90cdc91b5ce8af4145d7d8dfde808d318b686eebe73d0b4f954fb6e866af6f",
+    "apache/cmotive_process.c": "624e6018616814c1d065bdcced22ea1531704c75ab624c24befdb2376a40487e",
+    "apache/cmotive_process.h": "92c58d966bb7b8d2464cfcfbac67d0ec4342b5931dbb9d55c58266e263431d1f",
+    "apache/dependencies.lock.json": "9fd60e31071f7932ac6e438d66c31b7a782b2ba4181d09f5912782e646da898c",
+    "apache/mod_cmotive.c": "f9b70b62851c1b8b6f0e5782c43a9c9b35c84218880e720e1f15ef7917bbf5b6",
+    "stdlib/include/CMotiveAndObjective/AlgorithmsI64.HMOT": "99de28056d70d87a166aa34dd6c5b187e9364cabec36f14f484ccb89778b7986",
+    "stdlib/include/CMotiveAndObjective/ArrayVectorI64.HMOT": "48c425a75ceb59c84c6fb1b524a3b9f5f4a91d71b33ea81961699bd8a1f97494",
+    "stdlib/include/CMotiveAndObjective/Ascii.HMOT": "7ea45009c9e84ba83937d9dd1762b244e7fe987c4431b2cdfdf812deaefaa9c6",
+    "stdlib/include/CMotiveAndObjective/Base64.HMOT": "ef595b3626abf94513979de3a70de0011fbaf50e5e636de347137cf9f3620fa6",
+    "stdlib/include/CMotiveAndObjective/Base64Url.HMOT": "41f390de5d35496472fad9c29e46c3597dd1a4e9c8093af1595a3ae2164e7c74",
+    "stdlib/include/CMotiveAndObjective/BinaryHeapI64.HMOT": "7396e4ca66716fbbad02df6d1f1431e191e146c53202e7acd0b07bcea1e0ef5e",
+    "stdlib/include/CMotiveAndObjective/BitManip.HMOT": "a17900472e37338d59d83e2b4a4bd489a69b404751f145ed6186ff34c648d7b6",
+    "stdlib/include/CMotiveAndObjective/ByteStrings.HMOT": "0e0b355f4c80c1315535daf16528eea540af8e2617cba2a41e412cec44336959",
+    "stdlib/include/CMotiveAndObjective/Bytes.HMOT": "fe9bf8d3fa9b8e85d23c9b895e27f3bd0e6bea787ef6d3496f4323b6fa476306",
+    "stdlib/include/CMotiveAndObjective/CheckedInt.HMOT": "7d2314bdf37c1419550e6b74373478971dd4ad85bcc7fad09f36e549721169cf",
+    "stdlib/include/CMotiveAndObjective/Checksums.HMOT": "dfc0a328ead87b952b73882a688ea6d198778c7374a2289c2ec5b3d2daee93a0",
+    "stdlib/include/CMotiveAndObjective/Csv.HMOT": "fc6715be73e23a158a7710c19971d02384cb9e9b1e3a71eddc1772cb37aab576",
+    "stdlib/include/CMotiveAndObjective/DListI64.HMOT": "c74df581f6f2e6a281c8c515f9e38ccd9e9253c62fc686fcda2050b37e874e20",
+    "stdlib/include/CMotiveAndObjective/Date.HMOT": "b72a32b7823b3f9f9a93bb5a57e670d7cbc2c33e50b0d3ff7c88d22fda271c35",
+    "stdlib/include/CMotiveAndObjective/Endian.HMOT": "05de23274a98e34d1811b23b063f18df7bfee582ac773fe84b3d220ace9e2f89",
+    "stdlib/include/CMotiveAndObjective/HashMapI64.HMOT": "e0017c140e6478c0ffbc399353c22d8b0d32018248330e2f80b4db155079a323",
+    "stdlib/include/CMotiveAndObjective/HashSetI64.HMOT": "326a79f189d0412ed78e5714a197982c2a0785e138e55de49401dc157eb823fa",
+    "stdlib/include/CMotiveAndObjective/Hex.HMOT": "0a5391acbc596048926f2c98fb7e8d405efd2b1b2ea726abc55a1c6fb1f366d6",
+    "stdlib/include/CMotiveAndObjective/IntegerMath.HMOT": "e6fa3c10e113354ea558663bbf40ccb6b5a0f17d8abd278c51ff4df3a3a3f308",
+    "stdlib/include/CMotiveAndObjective/IntegerText.HMOT": "09bace29f58d091c22b5fd10e77ec66a59f4f8d374a73e472fc67c6aa7a90456",
+    "stdlib/include/CMotiveAndObjective/Internal/DLNode.HMOT": "5b7c15112d342772034c58617e515cd6974801c6a406f3bd7807d727fd8e06da",
+    "stdlib/include/CMotiveAndObjective/Internal/HashOps.HMOT": "e08bf8d84588cb6dd8d81bb45bfa51d6955b713d9e988b381fbb99c94a3799dc",
+    "stdlib/include/CMotiveAndObjective/Internal/JsonLex.HMOT": "2f2d56df980fbcec9ca9784168664e67e8d6418ce9fb804906c42ed859413f8f",
+    "stdlib/include/CMotiveAndObjective/Internal/JsonOps.HMOT": "82dc25680da63e875727a36ef4473aba5f9335c158b4b41bee647c612c83ec40",
+    "stdlib/include/CMotiveAndObjective/Internal/RBNode.HMOT": "175e2a2bd15cae967ac03874342f7bec7499fae14781c677be1e7f9e0c0fdc6c",
+    "stdlib/include/CMotiveAndObjective/Internal/RBTreeOps.HMOT": "c878c32ced563ed28ffa7770fdf077869bacee530203ebc1dac9078c645a0633",
+    "stdlib/include/CMotiveAndObjective/Internal/SLNode.HMOT": "0414ef63a32b3db438add86e415fd6dfd540c3eeeb0cab585a772f4f86f22b09",
+    "stdlib/include/CMotiveAndObjective/JsonString.HMOT": "812c3fe18bfbcd0a49e09bdeb36940d6d2d7a076fc49e32972367ba4fa858ea9",
+    "stdlib/include/CMotiveAndObjective/JsonTokens.HMOT": "160a89874eda37678d752eb5712d128c29d0135ff2a756a79397eb1a4e60bf90",
+    "stdlib/include/CMotiveAndObjective/MultiMapI64.HMOT": "aba54383dcce86681ab115cf5c5d43cc8024d53dd82a2047f5277b1061041042",
+    "stdlib/include/CMotiveAndObjective/Pcg32.HMOT": "9222c70726885ef19fe7be33e492789efbe466592104ea093660c04e0b0af0fe",
+    "stdlib/include/CMotiveAndObjective/QueueI64.HMOT": "389144d4ecfd7a353f48fa6bf037fcc87571d9b6215a265b3e1e1dda4ebcc3ee",
+    "stdlib/include/CMotiveAndObjective/RedBlackTreeI64.HMOT": "9fa00fdf75525ed1d711ca8d6431f2d197f92acf5aada511e53bdf5c90231c9e",
+    "stdlib/include/CMotiveAndObjective/SListI64.HMOT": "d87a66f15bd4f6f6a2fea380b8f9425df4601e9d2dfaddfbbc58014eb572ca34",
+    "stdlib/include/CMotiveAndObjective/Sha256.HMOT": "5be631a06e460601a719e601a51f93ecb859219e6440cfee1ec1edabe055fab1",
+    "stdlib/include/CMotiveAndObjective/SortedMapI64.HMOT": "3d247c1985fdf037506dbf8abe18688a841b5705585effcdaed4cc2ae3791eb8",
+    "stdlib/include/CMotiveAndObjective/StackI64.HMOT": "e4fb1ed2f730e83c9cca1234eba8f6cf97744c1881813f7c512fde5fd6a5104d",
+    "stdlib/include/CMotiveAndObjective/Uri.HMOT": "742f3648db3a914f3646e780daeec9576e3d28eab239c536f84bf6bb6638ecfb",
+    "stdlib/include/CMotiveAndObjective/Utf16.HMOT": "509fa14dba3a7c46246d93e7364bd9694405fbf5283516935b1ead07d08a483d",
+    "stdlib/include/CMotiveAndObjective/Utf32.HMOT": "b08e46554a3fe222cd567f9db8285db7ad2c3ffa9f5b1a863078ce907e0b71ea",
+    "stdlib/include/CMotiveAndObjective/Utf8.HMOT": "867c6eaf95acbfbaec51e3a9935ee879e18d130fd40f64d72ccc58463a799201",
+    "stdlib/include/CMotiveAndObjective/Uuid.HMOT": "1bb7d5aa034ae42f3f6a925e64a7507ca7ad6106d5201470240548c97d166ae0",
+    "stdlib/include/CMotiveAndObjective/VarInt.HMOT": "87932302bce4ba7667c1b2659041864087c1e4ff30fe2b219994ca877d33756e",
+    "stdlib/include/Sys/Algorithms.HMOT": "9cb5ee4ea79f0ef24032140ca67ed597d62e1e9bb8de8ef886c230722932446a",
+    "stdlib/include/Sys/Backend.HMOT": "9e91b346e32d1e52aa41966af9c0e35250c0e3451feedcea02da01dae4edb12b",
+    "stdlib/include/Sys/Database.HMOT": "174b5618bb194cecbe8c0c2ce782d0d27e565652a169f4825187b9fa85671441",
+    "stdlib/include/Sys/Exception.HMOT": "cb08d47129b7cb86920db210b886b3466caa7213ebcfcc7d9f30f103dbd2e0d6",
+    "stdlib/include/Sys/File.HMOT": "093d20f7930cab50e8497b1cbeef915494490c5ad873324e50e20e36745a8309",
+    "stdlib/include/Sys/Filesystem.HMOT": "6e988e1dce69028ed1bd3e9600507ac958e77f80fd8a6dcc96285bf28b02f580",
+    "stdlib/include/Sys/IO.HMOT": "3c15550b30ddb782dc67c654705f810db4e6106f4723091a147f0301a30a6e65",
+    "stdlib/include/Sys/Locks.HMOT": "e75d5edaa993aea3f72e583960f54b0c80f730c33a6b30229a7b264d27eda43b",
+    "stdlib/include/Sys/Logging.HMOT": "e86091f1a2e8ec4750e1da296322150948b7af5c1695a27c983ae557a44acb7f",
+    "stdlib/include/Sys/Math.HMOT": "e8fd52f1a4843ca0a234e0e0580e72bcd114eb53c857ebbfc546bcb08d9dccea",
+    "stdlib/include/Sys/MathExtended.HMOT": "fc5b02e50db26e15ac45f1843b9133c1451936dc7f547223c0778f8663d35c96",
+    "stdlib/include/Sys/Net.HMOT": "f65bc9b2e2d9bf3f553ac7ff0f8f1f7ea996688b2038381fdd1a00f3feb6a48f",
+    "stdlib/include/Sys/Network.HMOT": "4994655801c222a181ed77ab526caf4d8dbbc5714f7f96b4455cbb830a2c7bce",
+    "stdlib/include/Sys/QUIC.HMOT": "db5e27f5ac6cff1246ba1c8c5937663fa2f5bccff72693e854d196b58970cdc8",
+    "stdlib/include/Sys/Regex.HMOT": "37af1c50ecaaef2ce830ac911b97613d1775595161c98b10e4d2b2973618b4dc",
+    "stdlib/include/Sys/SNMP.HMOT": "4bc54b1b0c7dcaef0379db9d9eb8f272ce7fdc69786a80fe2bc04ed9478ac4a6",
+    "stdlib/include/Sys/SSH.HMOT": "8e384816f4678465923f8211eb64909cce1b9cfb44af661a1c31851b38d9feef",
+    "stdlib/include/Sys/STL.HMOT": "8ae3258caf3cf540e5865ea194c7e21aef2f66794405c6579c9c1a84aa2d6dbd",
+    "stdlib/include/Sys/Stdio.HMOT": "b69644e259318bfc33f8730a28a8844f037ab0d4f8ff0db7b45c9e27342c21eb",
+    "stdlib/include/Sys/String.HMOT": "db8b49c964030a09fa6dd1609391dda33e91372ed53a15514c43d56429877872",
+    "stdlib/include/Sys/TLS.HMOT": "cf03847cb44060612126894a0ac0902f64722accc02ad2b27fe7fad6e2f459e0",
+    "stdlib/include/Sys/Thread.HMOT": "c298d55e3b99d5f43669ad263093556ecd63c119511e89832a1563a7aa7c7535",
+    "stdlib/include/Sys/Unicode.HMOT": "b3daed358d7e4d0dc86f8a33b6bfa115863b22eae5347ca7a1903f8a1bd5989e",
+    "stdlib/include/Sys/Web.HMOT": "cba723129ec575f5be45b3633bba0626f54f658c5a54ec1031e56436890ea0fb",
+    "stdlib/include/Sys/Wide.HMOT": "a42599cc50d660fe3473a476bfcf4f96085d8e1c3a12d20f36484131629611f6",
+    "stdlib/include/Sys/XML.HMOT": "c4ddce1f338564b00874f059aa494d2c74ccc88261b4f0c033e61932b50f86f5",
+    "tests/test_apache_backend.py": "8c349f7ca679a7c4fecb9416c8925a021b4ee1694c01ec175793f40e421642ee",
+    "tests/test_apache_process.c": "17b61d1e49d437cf0f2c99c10bc80a32022aefff9c0b6d64f64e2b818b5a6310"
+  },
+  "started_utc": "20261215T101102810899Z",
+  "status": "PASS",
+  "tests_run": 1
+}

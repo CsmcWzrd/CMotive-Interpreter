@@ -3,6 +3,7 @@ test_extract_rejects_unsafe_and_conflicting_members_before_writing (__main__.Dis
 test_exz_rehashed_malformed_headers_names_padding_and_profile (__main__.DistributionToolsTests.test_exz_rehashed_malformed_headers_names_padding_and_profile) ... ok
 test_exz_rejects_concatenation_truncation_and_wrong_checksum (__main__.DistributionToolsTests.test_exz_rejects_concatenation_truncation_and_wrong_checksum) ... ok
 test_exz_valid_and_all_packaged_archives_get_native_verification (__main__.DistributionToolsTests.test_exz_valid_and_all_packaged_archives_get_native_verification) ... ok
+test_fixture_package_ignores_generated_caches_and_preserves_source_and_data (__main__.DistributionToolsTests.test_fixture_package_ignores_generated_caches_and_preserves_source_and_data) ... ok
 test_fresh_not_ga_report_allowed_and_stale_report_refused (__main__.DistributionToolsTests.test_fresh_not_ga_report_allowed_and_stale_report_refused) ... ok
 test_manifest_complete_and_unchanged (__main__.DistributionToolsTests.test_manifest_complete_and_unchanged) ... ok
 test_manifest_omissions_duplicates_and_unsafe_paths (__main__.DistributionToolsTests.test_manifest_omissions_duplicates_and_unsafe_paths) ... ok
@@ -16,6 +17,6 @@ test_private_runtime_probe_requires_exact_locked_versions_and_real_digest (__mai
 test_validation_remains_active_under_python_optimization (__main__.DistributionToolsTests.test_validation_remains_active_under_python_optimization) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 1.521s
+Ran 17 tests in 0.457s
 
 OK

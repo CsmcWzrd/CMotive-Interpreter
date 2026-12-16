@@ -1,0 +1,40 @@
+{
+  "label": "curl-configure",
+  "command": [
+    "./configure",
+    "--prefix=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install",
+    "--libdir=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+    "--enable-shared",
+    "--disable-static",
+    "--disable-manual",
+    "--with-openssl=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install",
+    "--with-nghttp2=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install",
+    "--with-nghttp3=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install",
+    "--with-ngtcp2=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install",
+    "--with-libssh=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install",
+    "--without-libssh2",
+    "--with-zlib=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install",
+    "--without-brotli",
+    "--without-zstd",
+    "--without-libpsl",
+    "--without-libidn2",
+    "--disable-ldap",
+    "--disable-ldaps",
+    "--without-librtmp",
+    "--without-gssapi",
+    "--enable-threaded-resolver",
+    "--with-ca-bundle=/etc/ssl/certs/ca-certificates.crt",
+    "--with-ca-path=/etc/ssl/certs"
+  ],
+  "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/curl-modified-fz_w3wzu/curl-8.24.0",
+  "environment_overrides": {
+    "PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "PKG_CONFIG_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig",
+    "LD_LIBRARY_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+    "LANG": "C",
+    "LC_ALL": "C"
+  },
+  "exit_status": 1,
+  "elapsed_seconds": 21.81,
+  "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/curl-configure.log"
+}

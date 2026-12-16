@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "version": "0.9.0-dev",
+  "status": "IN_PROGRESS_NOT_GA",
+  "production_ready": false,
+  "current_product_qualification_complete": false,
+  "note": "The corrected provider SDK is READY; actual current-recipe curl/XML/PCRE2/ICU builds and configured upstream checks passed. Canonical enabled commands/images/standard libraries/examples and all 29 standalone IMAP provider cases passed. Broad final enabled qualification remains in progress. Final canonical diagnostics (13 methods), Apache backend (15 methods/41 HTTP requests), native logging/process ASan-UBSan checks and moved-runtime Apache execution also passed. Full functional/native/install/race/clean-build gates remain pending.",
+  "known_open_items": [
+    "Current full functional/native/install/instrumented qualification",
+    "Complete race qualification and original interruption diagnosis",
+    "Leak checking blocked by host thread-suspension permission",
+    "Native Windows/macOS/ARM qualification",
+    "Documented language/Phobos/full IMAP conformance gaps"
+  ],
+  "updated_at_utc": "2026-12-15T10:20:26.156223+00:00"
+}

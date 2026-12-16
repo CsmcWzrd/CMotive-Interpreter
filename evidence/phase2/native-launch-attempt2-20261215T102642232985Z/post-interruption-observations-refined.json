@@ -1,0 +1,24 @@
+{
+  "checked_utc": "2026-12-15T10:33:13.301574+00:00",
+  "session_id": 60290,
+  "session_exit": 130,
+  "session_recheck_result": "write_stdin failed: Unknown process id 60290",
+  "visible_executables": [
+    {
+      "pid": 1,
+      "executable": "codex-linux-sandbox"
+    },
+    {
+      "pid": 2,
+      "executable": "/bin/bash"
+    },
+    {
+      "pid": 5,
+      "executable": "python3"
+    }
+  ],
+  "visible_owned_matches": [],
+  "scope": "Managed exec PID namespace only; no host-wide enumeration capability available. The earlier loose text match included only the checker launcher command and its shell, not actual compiler/VM/replay processes.",
+  "checker_pid_namespace": "pid:[4026532390]",
+  "no_signals_sent": true
+}

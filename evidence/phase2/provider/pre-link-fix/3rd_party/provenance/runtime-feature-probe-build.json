@@ -1,0 +1,33 @@
+{
+  "command": [
+    "cc",
+    "-std=c11",
+    "-D_DEFAULT_SOURCE",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/include",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/runtime-feature-probe.c",
+    "-L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+    "-lnetsnmp",
+    "-lssh",
+    "-lngtcp2",
+    "-lnghttp3",
+    "-lnghttp2",
+    "-lcurl",
+    "-lssl",
+    "-lcrypto",
+    "-lz",
+    "-lsqlite3",
+    "-lm",
+    "-pthread",
+    "-o",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin/cmotive-network-probe"
+  ],
+  "exit_status": 1,
+  "timeout_seconds": 120,
+  "elapsed_seconds": 0.44271228499974313,
+  "environment_policy": "PATH/HOME plus LANG=C and LC_ALL=C; no loader overrides",
+  "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/runtime-feature-probe-build.log",
+  "log_sha256": "bb64ff27f11690cc5ceb055a5ec12afd25fc192006bebbbad88f88f8c92e550e"
+}

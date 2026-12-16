@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "attempt": 3,
+  "status": "PASS",
+  "production_ready": false,
+  "started_utc": "20261215T103455380528Z",
+  "source_fingerprint": "6801fd62007115c0c858f23281ba710f770dbca2a71277ac44b6e7279268fb49",
+  "test_fingerprint": "a6f512fd02bcd48e967187182eb43896f697ae1e2715ec6318b2689725564980",
+  "build_directory": "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native/phase2-linux-x86_64-attempt3",
+  "qualification_output": "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/native-Linux-x86_64-installation-attempt3.json",
+  "command": [
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/tools/cmake/cmake/data/bin/cmake",
+    "-S",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2",
+    "-B",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native/phase2-linux-x86_64-attempt3",
+    "-G",
+    "Unix Makefiles",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DCMOTIVE_ENABLE_TESTS=ON",
+    "-DCMOTIVE_ENABLE_NETWORK=ON",
+    "-DCMOTIVE_ENABLE_SANITIZERS=OFF",
+    "-DCMOTIVE_ALLOW_LZMA_ABI_SHIM=ON",
+    "-DCMOTIVE_NETWORK_PREFIX=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install",
+    "-DPARROT_SOURCE_DIR=/workspace/scratch/91d2091f9332/cmotive-phase2/vendor/parrot-master",
+    "-DPARROT_LIBRARY=/workspace/scratch/91d2091f9332/cmotive-phase2/vendor/parrot-master/blib/lib/libparrot.so.8.2.0",
+    "-DPARROT_RUNTIME=/workspace/scratch/91d2091f9332/cmotive-phase2/vendor/parrot-master/blib/lib/libparrot.so.8.2.0",
+    "-DCMAKE_C_COMPILER=/usr/bin/cc",
+    "-DPython3_EXECUTABLE=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+  ],
+  "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2",
+  "timeout_seconds": 300,
+  "path": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/tools/cmake/cmake/data/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+  "input_freeze": {
+    "path": "evidence/phase2/qualification-input-freeze.json",
+    "sha256": "177a1dd681330114908dadd546ba409f28ec184c12558ba3f99da965ba10ac46"
+  },
+  "prior_attempts": {
+    "evidence/phase2/native-Linux-x86_64-installation.json": "a4e3efac00690b6fcc1b458daafafe9b5dc114dd648de0b285fa30f5b4ad1413",
+    "evidence/phase2/native-Linux-x86_64-installation-attempt2.json": "67b2d8e925453b09d9dd95f489a74ae2f972a65f592da3844d8e3a968bef0336"
+  },
+  "parrot_tool_sha256": "1048c8bde61dbf6a223f4a7b39296fbc1882c69caf9066c43d477285f0b93324",
+  "exit_code": 0,
+  "seconds": 2.386379506000594,
+  "log": "evidence/phase2/native-launch-attempt3-20261215T103455380528Z/initial-configure.log",
+  "log_sha256": "c54cd2f81e19bd9c23b35f93461fbb148269bfe5337844539e365ecba6abefff",
+  "finished_utc": "2026-12-15T10:34:58.226158+00:00"
+}

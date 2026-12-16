@@ -1,0 +1,50 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "/workspace/scratch/91d2091f9332/recovery/package_phase2.py",
+    "--root",
+    "/workspace/scratch/91d2091f9332/recovery/package-review/checks-3/documentation-only-runtime",
+    "--profile",
+    "runtime",
+    "--output",
+    "/workspace/scratch/91d2091f9332/recovery/package-review/checks-3/documentation-only-runtime.require-complete.zip",
+    "--require-complete"
+  ],
+  "exit_code": 1,
+  "elapsed_seconds": 0.07999166600029639,
+  "timeout_seconds": 30,
+  "output_exists": false,
+  "script_sha256_before": "d3782b083ed474a37b5da422fc20e5e6e8a5e9f969904ec9d78829b4ef93a369",
+  "script_sha256_after": "d3782b083ed474a37b5da422fc20e5e6e8a5e9f969904ec9d78829b4ef93a369",
+  "default_partial_manifest_completeness": {
+    "complete_for_profile": false,
+    "qualification_implied": false,
+    "required_missing": [
+      "bin/CMotive",
+      "bin/CMotiveBCC",
+      "lib/libparrot.so.8.2.0",
+      "libexec/CMotive.exz",
+      "libexec/CMotiveBCC.exz",
+      "stdlib/CMotiveAndObjective.exz",
+      "stdlib/Sys.exz",
+      "stdlib/SysSTL.exz",
+      "apache/mod_cmotive.so",
+      "3rd_party/apache/install/bin/httpd",
+      "3rd_party/apache/install/modules/mod_cmotive.so",
+      "3rd_party/install/lib/libcurl.so*",
+      "3rd_party/install/lib/libssh.so*",
+      "3rd_party/install/lib/libnetsnmp.so*",
+      "3rd_party/install/lib/libssl.so*",
+      "3rd_party/install/lib/libcrypto.so*",
+      "3rd_party/install/lib/libz.so*",
+      "3rd_party/install/lib/libsqlite3.so*",
+      "3rd_party/install/lib/libxml2.so*",
+      "3rd_party/install/lib/libpcre2-8.so*",
+      "3rd_party/install/lib/libicuuc.so*",
+      "3rd_party/install/lib/libicudata.so*"
+    ]
+  },
+  "result": "PASS",
+  "qualification_credit": false
+}

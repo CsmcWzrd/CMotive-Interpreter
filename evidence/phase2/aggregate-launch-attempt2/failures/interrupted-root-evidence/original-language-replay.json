@@ -1,0 +1,2448 @@
+{
+  "scope": "unchanged original runtime/feature/negative QA with interpreter envelopes",
+  "status": "PASS",
+  "positive_cases": [
+    {
+      "source": "cases/features/01_class_fields_methods.CMOT",
+      "source_sha256": "7e787a164bf86c9afab87233f619fab5fa601b63fc224b6e073270786fb12bf4",
+      "assertion_ids": [
+        "FEATURE-0001",
+        "FEATURE-0002",
+        "FEATURE-0003",
+        "FEATURE-0004"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "06f891c58771ce873bf113c354386f94299ca7fcbb030801b419f8dcbb12caae",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/02_lifecycle_new_delete.CMOT",
+      "source_sha256": "be0971a9aff27aeeb9e2c8474db7c50855e61be21e2ddfb07ae2125661e3bb16",
+      "assertion_ids": [
+        "FEATURE-0005",
+        "FEATURE-0006",
+        "FEATURE-0007",
+        "FEATURE-0008"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "3083b477fd765e759d36f44d12e7f71b720d4f2b5151cbd71f24b59217e9c66b",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/03_inheritance.CMOT",
+      "source_sha256": "ff7065cf7a44bbd0ab902fa9d0b37fff974509432b8a39005fbd69eb49c4fdbc",
+      "assertion_ids": [
+        "FEATURE-0009",
+        "FEATURE-0010",
+        "FEATURE-0011",
+        "FEATURE-0012"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "5fc54bb0e006fe2641a9b75c3b89337c3f7b5f1d98683a254f0abb7c6ca657c6",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/04_virtual_dispatch.CMOT",
+      "source_sha256": "056cc38c4a114694b92a8c9ee2061645e48d5d42ec984569c8a8f41efb53962f",
+      "assertion_ids": [
+        "FEATURE-0013",
+        "FEATURE-0014",
+        "FEATURE-0015",
+        "FEATURE-0016"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "31d1148e06c4f9cecc0ad479a8fd8de769011dc966cd13bea959c77841f55454",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/05_constructor_overload.CMOT",
+      "source_sha256": "1ce8acdbd56222cf65ab89dc16eaf719a0dcd5de9ef3ac355cd9b7ab8403d3ce",
+      "assertion_ids": [
+        "FEATURE-0017",
+        "FEATURE-0018",
+        "FEATURE-0019",
+        "FEATURE-0020"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "ba9057f082c896cffa569766a7f5735f1665501eddd79990170e6fc00164f872",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/06_auto_getset.CMOT",
+      "source_sha256": "d18178e332684a204c76273abf8329bf3f6e3107be3bf44ad4ae4b4e6b82c99e",
+      "assertion_ids": [
+        "FEATURE-0021",
+        "FEATURE-0022",
+        "FEATURE-0023",
+        "FEATURE-0024"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "e69b30f9843b53d64c817751e1d35ee851591f84a804f602e2117958809ab707",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/07_operation_overload.CMOT",
+      "source_sha256": "684f398d5808a588b122504cf958930a6c5b46ba162e848900d7a900624b5815",
+      "assertion_ids": [
+        "FEATURE-0025",
+        "FEATURE-0026",
+        "FEATURE-0027",
+        "FEATURE-0028"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "44fb2d91dbf8b79ec9c17b47ba41c9c648661b97bd1431885e9d6263b0097750",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/08_templates.CMOT",
+      "source_sha256": "91a3cd284d1e82f3c48f0b49ea86848d6406662dfe833447b5bb1cb1aa3746f4",
+      "assertion_ids": [
+        "FEATURE-0029",
+        "FEATURE-0030",
+        "FEATURE-0031",
+        "FEATURE-0032"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "19572d67ea6e7da0e23c13af1b3a7f8b1496d68b1be4378f10b0f86c1c0915c8",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/09_exceptions.CMOT",
+      "source_sha256": "c116875f4977f2c6063e3a163927a35fca2210d3129cb45877ed05276ecd8fcb",
+      "assertion_ids": [
+        "FEATURE-0033",
+        "FEATURE-0034",
+        "FEATURE-0035",
+        "FEATURE-0036"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "2acbe34d7c8d54f8b21017131e7e4b0d8a1f7c7bcb6262b0f27f754ec2013092",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/10_exception_destructor.CMOT",
+      "source_sha256": "02aa0790277fdeed3673ba868d0a0c6ea3f1ae782d7e393743984290a50d2845",
+      "assertion_ids": [
+        "FEATURE-0037",
+        "FEATURE-0038",
+        "FEATURE-0039",
+        "FEATURE-0040"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "3e2fde0be81cc0702cd9ce8354c2a95e3bb4d26eed3d359ae0b6f2bd281b0fe9",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/11_dynamic_struct.CMOT",
+      "source_sha256": "744998918d948343d150cb1b89647c250a36e0a264061609861dc488e029444e",
+      "assertion_ids": [
+        "FEATURE-0041",
+        "FEATURE-0042",
+        "FEATURE-0043",
+        "FEATURE-0044"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "64378f4f0678b0f0eabea1b1cb505d6ac20beddbce678c1541aa667397f9f3a5",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/12_fptr_global.CMOT",
+      "source_sha256": "5be4329bd8ce3927f4ae7458594d74becc55a299311a8310b50bfe4a5edb8df7",
+      "assertion_ids": [
+        "FEATURE-0045",
+        "FEATURE-0046",
+        "FEATURE-0047",
+        "FEATURE-0048"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "729892cd634b91a58b5e650f7c5ccad10645156accf5a019c518c0198c800eef",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/13_tstore_threadstore.CMOT",
+      "source_sha256": "2c8b437913b9f97cbd7d20d3da70db14157ac86ebea88b72a9766d493757c1ce",
+      "assertion_ids": [
+        "FEATURE-0049",
+        "FEATURE-0050",
+        "FEATURE-0051",
+        "FEATURE-0052"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "cd0e34cea3bddb7673d12b157c5995a6fab9663265dd1887f2a7c2938ec8a695",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/14_target_hit_direct.CMOT",
+      "source_sha256": "df138fc9e570cff1f055819c2c84b2216df66e1c459db2c9e6574f65498024fa",
+      "assertion_ids": [
+        "FEATURE-0053",
+        "FEATURE-0054",
+        "FEATURE-0055",
+        "FEATURE-0056"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "3c5adeb798e98157f2fb10c231731813f7d03c42134f0e297aa6beea27c7e690",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "3\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/15_target_hit_object.CMOT",
+      "source_sha256": "469ff684eed5b9ae1f15c2ef637f774dee6fdbf633bd96c246f2277465e43aee",
+      "assertion_ids": [
+        "FEATURE-0057",
+        "FEATURE-0058",
+        "FEATURE-0059",
+        "FEATURE-0060"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "bc4aeaeb2ae4c0a31f852669012f1fa015ed9553a3a686f2e2a88ca7a3c02a85",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "7\n11\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/16_packages.CMOT",
+      "source_sha256": "cd8bdfbdb4763cf434a4b5e3529ed7b289d5790b67959fa982486696f403e1cc",
+      "assertion_ids": [
+        "FEATURE-0061",
+        "FEATURE-0062",
+        "FEATURE-0063",
+        "FEATURE-0064"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "eaae02aaf719ee5ea045ce2097b23892f830da17965af503913899bcdbe0caac",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/17_stl_sequence.CMOT",
+      "source_sha256": "edf9f4fc155421d126ddbf4d1ff41dabe092d9ee1f65caee9fda70347f4de1c4",
+      "assertion_ids": [
+        "FEATURE-0065",
+        "FEATURE-0066",
+        "FEATURE-0067",
+        "FEATURE-0068"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "28611326fe2336c0872b53f7e3b8d79fbc41c11316d5f2a76769341f29a92cfe",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/18_stl_maps.CMOT",
+      "source_sha256": "0cd0a55b177329e6bd5d63162ae9e7f338c759a9f3bfe9215e7ac21737433547",
+      "assertion_ids": [
+        "FEATURE-0069",
+        "FEATURE-0070",
+        "FEATURE-0071",
+        "FEATURE-0072"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "889f9520b0c44badb0f220590064bac9662160038bfaea07e254f351bf092ba8",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/19_stl_trees.CMOT",
+      "source_sha256": "225c5bd1b550f396bc5fdc74b37de100e004bb99ecc0a2ef2ac8a361fafa2626",
+      "assertion_ids": [
+        "FEATURE-0073",
+        "FEATURE-0074",
+        "FEATURE-0075",
+        "FEATURE-0076"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "a76b02232214be58817685ff963b96b08028b15c398a4ca4b70cea2a90e857f2",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/20_algorithms.CMOT",
+      "source_sha256": "31187bb17653abadf87494c654c47dbdb8bbc0f19a8f4159f0d73f67159e497f",
+      "assertion_ids": [
+        "FEATURE-0077",
+        "FEATURE-0078",
+        "FEATURE-0079",
+        "FEATURE-0080"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "3483b1c43b98160372d1fcf5ea57ff4881b50de1e28b0d4f9695fce3940dd8dd",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/21_io_string_wide_math.CMOT",
+      "source_sha256": "03334e818297641033ce70f86e1062b78bda77d93d6b9992cca90a26d20214d6",
+      "assertion_ids": [
+        "FEATURE-0081",
+        "FEATURE-0082",
+        "FEATURE-0083",
+        "FEATURE-0084"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "593bb9388376709deb94bb62a363c5ae2e4240ac75cc044ba103f2c07103ef10",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "64\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/22_filesystem_logging_locks.CMOT",
+      "source_sha256": "4be0a7cff0182e6616408098872fabc63cfc7fc0a9b242494aee12b2ee4b8e3e",
+      "assertion_ids": [
+        "FEATURE-0085",
+        "FEATURE-0086",
+        "FEATURE-0087",
+        "FEATURE-0088"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "225ad893983dc5926085884852f7b3f2a5211a2d6fccb99649f4e65e360ce3a1",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "[info] expanded sys packages\n"
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/23_thread.CMOT",
+      "source_sha256": "b9375ed956c175f970c59919d26b8fc26f3474802dc1243e42a01447cb9e8396",
+      "assertion_ids": [
+        "FEATURE-0089",
+        "FEATURE-0090",
+        "FEATURE-0091",
+        "FEATURE-0092"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "973c9d43f1aa81f6f16c07cdd5005d7f8ac80cc69ea0df85894e40b629cc4de7",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/features/24_net.CMOT",
+      "source_sha256": "ef99bdfee0e71ede8cec676d1e97bcaa9344d7a5618c477d6f5d4ca0f67e95f5",
+      "assertion_ids": [
+        "FEATURE-0093",
+        "FEATURE-0094",
+        "FEATURE-0095",
+        "FEATURE-0096"
+      ],
+      "assertion_count": 4,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "35ae75e7c76575eb741e091877b4a914fbea2fd1f03cccac61b9f2b2182fbc8e",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_01.CMOT",
+      "source_sha256": "afff8ed31b72bcd82f9cf4e096acb0434d333a3b249a73434597b079241d4e43",
+      "assertion_ids": [
+        "LANG-0001",
+        "LANG-0002",
+        "LANG-0003",
+        "LANG-0004",
+        "LANG-0005",
+        "LANG-0006",
+        "LANG-0007",
+        "LANG-0008",
+        "LANG-0009",
+        "LANG-0010",
+        "LANG-0011",
+        "LANG-0012",
+        "LANG-0013",
+        "LANG-0014",
+        "LANG-0015",
+        "LANG-0016",
+        "LANG-0017",
+        "LANG-0018",
+        "LANG-0019",
+        "LANG-0020",
+        "LANG-0021",
+        "LANG-0022",
+        "LANG-0023",
+        "LANG-0024",
+        "LANG-0025",
+        "LANG-0026",
+        "LANG-0027",
+        "LANG-0028",
+        "LANG-0029",
+        "LANG-0030",
+        "LANG-0031",
+        "LANG-0032"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "304f4e45a9b63acd62e53e84465bf504e0e55164b9e83de60fc49ec586471908",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-01 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_02.CMOT",
+      "source_sha256": "891040e4e6979c39904e70061871c1767dd56d224c785daa927767d552188211",
+      "assertion_ids": [
+        "LANG-0033",
+        "LANG-0034",
+        "LANG-0035",
+        "LANG-0036",
+        "LANG-0037",
+        "LANG-0038",
+        "LANG-0039",
+        "LANG-0040",
+        "LANG-0041",
+        "LANG-0042",
+        "LANG-0043",
+        "LANG-0044",
+        "LANG-0045",
+        "LANG-0046",
+        "LANG-0047",
+        "LANG-0048",
+        "LANG-0049",
+        "LANG-0050",
+        "LANG-0051",
+        "LANG-0052",
+        "LANG-0053",
+        "LANG-0054",
+        "LANG-0055",
+        "LANG-0056",
+        "LANG-0057",
+        "LANG-0058",
+        "LANG-0059",
+        "LANG-0060",
+        "LANG-0061",
+        "LANG-0062",
+        "LANG-0063",
+        "LANG-0064"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "aa0c3a4014d86a5fa92bc39a4f311939a0a54ba2fc9432a9d014905469730770",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-02 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_03.CMOT",
+      "source_sha256": "d169998eb4c07b28757121b460257af49cfa11a46d32ac0935262e6846f0f0de",
+      "assertion_ids": [
+        "LANG-0065",
+        "LANG-0066",
+        "LANG-0067",
+        "LANG-0068",
+        "LANG-0069",
+        "LANG-0070",
+        "LANG-0071",
+        "LANG-0072",
+        "LANG-0073",
+        "LANG-0074",
+        "LANG-0075",
+        "LANG-0076",
+        "LANG-0077",
+        "LANG-0078",
+        "LANG-0079",
+        "LANG-0080",
+        "LANG-0081",
+        "LANG-0082",
+        "LANG-0083",
+        "LANG-0084",
+        "LANG-0085",
+        "LANG-0086",
+        "LANG-0087",
+        "LANG-0088",
+        "LANG-0089",
+        "LANG-0090",
+        "LANG-0091",
+        "LANG-0092",
+        "LANG-0093",
+        "LANG-0094",
+        "LANG-0095",
+        "LANG-0096"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "e671ee6a09aafcd8451d5d3f49e2dc60f0797785bf6c44874612a0ddc3f2043a",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-03 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_04.CMOT",
+      "source_sha256": "7a6cf7ce39a6379217db311b77e551e7fb55c6d0a1fcf0bf6e2f47e0a87076ab",
+      "assertion_ids": [
+        "LANG-0097",
+        "LANG-0098",
+        "LANG-0099",
+        "LANG-0100",
+        "LANG-0101",
+        "LANG-0102",
+        "LANG-0103",
+        "LANG-0104",
+        "LANG-0105",
+        "LANG-0106",
+        "LANG-0107",
+        "LANG-0108",
+        "LANG-0109",
+        "LANG-0110",
+        "LANG-0111",
+        "LANG-0112",
+        "LANG-0113",
+        "LANG-0114",
+        "LANG-0115",
+        "LANG-0116",
+        "LANG-0117",
+        "LANG-0118",
+        "LANG-0119",
+        "LANG-0120",
+        "LANG-0121",
+        "LANG-0122",
+        "LANG-0123",
+        "LANG-0124",
+        "LANG-0125",
+        "LANG-0126",
+        "LANG-0127",
+        "LANG-0128"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "23fc99f755f363918f92763a56c9357b64cbf7458807fd3da3f18239593d9c76",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-04 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_05.CMOT",
+      "source_sha256": "53251f7aded1cf448ef67f253dc25f4535659851c0d594735746dbad1cada326",
+      "assertion_ids": [
+        "LANG-0129",
+        "LANG-0130",
+        "LANG-0131",
+        "LANG-0132",
+        "LANG-0133",
+        "LANG-0134",
+        "LANG-0135",
+        "LANG-0136",
+        "LANG-0137",
+        "LANG-0138",
+        "LANG-0139",
+        "LANG-0140",
+        "LANG-0141",
+        "LANG-0142",
+        "LANG-0143",
+        "LANG-0144",
+        "LANG-0145",
+        "LANG-0146",
+        "LANG-0147",
+        "LANG-0148",
+        "LANG-0149",
+        "LANG-0150",
+        "LANG-0151",
+        "LANG-0152",
+        "LANG-0153",
+        "LANG-0154",
+        "LANG-0155",
+        "LANG-0156",
+        "LANG-0157",
+        "LANG-0158",
+        "LANG-0159",
+        "LANG-0160"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "5b1fe03580afcbeb66df2701ecb9071a45a52e6ea33571f68ebb0667a29046b0",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-05 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_06.CMOT",
+      "source_sha256": "9f35cdc65c53f4f65ba4e5bbac2fa19518a46f247d137668f50c130368141e6c",
+      "assertion_ids": [
+        "LANG-0161",
+        "LANG-0162",
+        "LANG-0163",
+        "LANG-0164",
+        "LANG-0165",
+        "LANG-0166",
+        "LANG-0167",
+        "LANG-0168",
+        "LANG-0169",
+        "LANG-0170",
+        "LANG-0171",
+        "LANG-0172",
+        "LANG-0173",
+        "LANG-0174",
+        "LANG-0175",
+        "LANG-0176",
+        "LANG-0177",
+        "LANG-0178",
+        "LANG-0179",
+        "LANG-0180",
+        "LANG-0181",
+        "LANG-0182",
+        "LANG-0183",
+        "LANG-0184",
+        "LANG-0185",
+        "LANG-0186",
+        "LANG-0187",
+        "LANG-0188",
+        "LANG-0189",
+        "LANG-0190",
+        "LANG-0191",
+        "LANG-0192"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "b3586b43a58c0aac05a7a23e5aba901184c738f37dfdaa6199e5ab1cd95c5b90",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-06 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_07.CMOT",
+      "source_sha256": "00f9b38ea081a4429227ceb1aaf661eb26a629e746ffe26753bd438d9e201dde",
+      "assertion_ids": [
+        "LANG-0193",
+        "LANG-0194",
+        "LANG-0195",
+        "LANG-0196",
+        "LANG-0197",
+        "LANG-0198",
+        "LANG-0199",
+        "LANG-0200",
+        "LANG-0201",
+        "LANG-0202",
+        "LANG-0203",
+        "LANG-0204",
+        "LANG-0205",
+        "LANG-0206",
+        "LANG-0207",
+        "LANG-0208",
+        "LANG-0209",
+        "LANG-0210",
+        "LANG-0211",
+        "LANG-0212",
+        "LANG-0213",
+        "LANG-0214",
+        "LANG-0215",
+        "LANG-0216",
+        "LANG-0217",
+        "LANG-0218",
+        "LANG-0219",
+        "LANG-0220",
+        "LANG-0221",
+        "LANG-0222",
+        "LANG-0223",
+        "LANG-0224"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "59f4805bedcd0853d14debafc119c7add6edbd1ec730626fab8b08a6042f01a8",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-07 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_08.CMOT",
+      "source_sha256": "f493a1b156e08f062cc968c00f78aedaff54d1153c7411aa83233a8ef928eab0",
+      "assertion_ids": [
+        "LANG-0225",
+        "LANG-0226",
+        "LANG-0227",
+        "LANG-0228",
+        "LANG-0229",
+        "LANG-0230",
+        "LANG-0231",
+        "LANG-0232",
+        "LANG-0233",
+        "LANG-0234",
+        "LANG-0235",
+        "LANG-0236",
+        "LANG-0237",
+        "LANG-0238",
+        "LANG-0239",
+        "LANG-0240",
+        "LANG-0241",
+        "LANG-0242",
+        "LANG-0243",
+        "LANG-0244",
+        "LANG-0245",
+        "LANG-0246",
+        "LANG-0247",
+        "LANG-0248",
+        "LANG-0249",
+        "LANG-0250",
+        "LANG-0251",
+        "LANG-0252",
+        "LANG-0253",
+        "LANG-0254",
+        "LANG-0255",
+        "LANG-0256"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "500aae265a5297113640bcf6a1ace044d2c770e500366e0083f28a8b965e1028",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-08 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_09.CMOT",
+      "source_sha256": "3b7791a14abab6e9f3ba3b0e9dcae2640d0e4bf6d3094778e6730526be289bf3",
+      "assertion_ids": [
+        "LANG-0257",
+        "LANG-0258",
+        "LANG-0259",
+        "LANG-0260",
+        "LANG-0261",
+        "LANG-0262",
+        "LANG-0263",
+        "LANG-0264",
+        "LANG-0265",
+        "LANG-0266",
+        "LANG-0267",
+        "LANG-0268",
+        "LANG-0269",
+        "LANG-0270",
+        "LANG-0271",
+        "LANG-0272",
+        "LANG-0273",
+        "LANG-0274",
+        "LANG-0275",
+        "LANG-0276",
+        "LANG-0277",
+        "LANG-0278",
+        "LANG-0279",
+        "LANG-0280",
+        "LANG-0281",
+        "LANG-0282",
+        "LANG-0283",
+        "LANG-0284",
+        "LANG-0285",
+        "LANG-0286",
+        "LANG-0287",
+        "LANG-0288"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "330b590752fee2cfa5258318a30c927cd7963ca254b61fcd0ac12e36eefc9981",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-09 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_10.CMOT",
+      "source_sha256": "03c10dee2906e5e76c8cf87c7ad79bc5e24de2db3da1d97f8d26ccb173aa7fd9",
+      "assertion_ids": [
+        "LANG-0289",
+        "LANG-0290",
+        "LANG-0291",
+        "LANG-0292",
+        "LANG-0293",
+        "LANG-0294",
+        "LANG-0295",
+        "LANG-0296",
+        "LANG-0297",
+        "LANG-0298",
+        "LANG-0299",
+        "LANG-0300",
+        "LANG-0301",
+        "LANG-0302",
+        "LANG-0303",
+        "LANG-0304",
+        "LANG-0305",
+        "LANG-0306",
+        "LANG-0307",
+        "LANG-0308",
+        "LANG-0309",
+        "LANG-0310",
+        "LANG-0311",
+        "LANG-0312",
+        "LANG-0313",
+        "LANG-0314",
+        "LANG-0315",
+        "LANG-0316",
+        "LANG-0317",
+        "LANG-0318",
+        "LANG-0319",
+        "LANG-0320"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "e51ad8a6dcd4e7bfcba3a6cb0d3dc03f2ca6248e42392bcfc6ed0575fb11c539",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-10 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_11.CMOT",
+      "source_sha256": "e3becd680428762f3f350ebce9a9e77eb71f1a0fa52183781a11b8af47dde43f",
+      "assertion_ids": [
+        "LANG-0321",
+        "LANG-0322",
+        "LANG-0323",
+        "LANG-0324",
+        "LANG-0325",
+        "LANG-0326",
+        "LANG-0327",
+        "LANG-0328",
+        "LANG-0329",
+        "LANG-0330",
+        "LANG-0331",
+        "LANG-0332",
+        "LANG-0333",
+        "LANG-0334",
+        "LANG-0335",
+        "LANG-0336",
+        "LANG-0337",
+        "LANG-0338",
+        "LANG-0339",
+        "LANG-0340",
+        "LANG-0341",
+        "LANG-0342",
+        "LANG-0343",
+        "LANG-0344",
+        "LANG-0345",
+        "LANG-0346",
+        "LANG-0347",
+        "LANG-0348",
+        "LANG-0349",
+        "LANG-0350",
+        "LANG-0351",
+        "LANG-0352"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "1b02b4b722aaaba15622aad4b80c5e8be579afc2b2b850bfeb292e6e0535b6fa",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-11 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_12.CMOT",
+      "source_sha256": "c8020565cc0fa059ce6a0db9915dc13767adc0c3a046d57f13c0a0aff0b42afa",
+      "assertion_ids": [
+        "LANG-0353",
+        "LANG-0354",
+        "LANG-0355",
+        "LANG-0356",
+        "LANG-0357",
+        "LANG-0358",
+        "LANG-0359",
+        "LANG-0360",
+        "LANG-0361",
+        "LANG-0362",
+        "LANG-0363",
+        "LANG-0364",
+        "LANG-0365",
+        "LANG-0366",
+        "LANG-0367",
+        "LANG-0368",
+        "LANG-0369",
+        "LANG-0370",
+        "LANG-0371",
+        "LANG-0372",
+        "LANG-0373",
+        "LANG-0374",
+        "LANG-0375",
+        "LANG-0376",
+        "LANG-0377",
+        "LANG-0378",
+        "LANG-0379",
+        "LANG-0380",
+        "LANG-0381",
+        "LANG-0382",
+        "LANG-0383",
+        "LANG-0384"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "ad4159482322c2f96f76b9e929a651ee0ec152569e14f74ec210d014feeda948",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-12 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_13.CMOT",
+      "source_sha256": "5629a7f8223c59e18f40253ba5ec186e205013fd7ff4905f69b3a8f279102476",
+      "assertion_ids": [
+        "LANG-0385",
+        "LANG-0386",
+        "LANG-0387",
+        "LANG-0388",
+        "LANG-0389",
+        "LANG-0390",
+        "LANG-0391",
+        "LANG-0392",
+        "LANG-0393",
+        "LANG-0394",
+        "LANG-0395",
+        "LANG-0396",
+        "LANG-0397",
+        "LANG-0398",
+        "LANG-0399",
+        "LANG-0400",
+        "LANG-0401",
+        "LANG-0402",
+        "LANG-0403",
+        "LANG-0404",
+        "LANG-0405",
+        "LANG-0406",
+        "LANG-0407",
+        "LANG-0408",
+        "LANG-0409",
+        "LANG-0410",
+        "LANG-0411",
+        "LANG-0412",
+        "LANG-0413",
+        "LANG-0414",
+        "LANG-0415",
+        "LANG-0416"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "4905f8d78e4075fb54374e67fcaeaf389d8533f768045992260d08194314c87c",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-13 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_14.CMOT",
+      "source_sha256": "fff7900b74198d0e90509b23370d3bd22db2ed4378b5096c02e5d1bf31c148ff",
+      "assertion_ids": [
+        "LANG-0417",
+        "LANG-0418",
+        "LANG-0419",
+        "LANG-0420",
+        "LANG-0421",
+        "LANG-0422",
+        "LANG-0423",
+        "LANG-0424",
+        "LANG-0425",
+        "LANG-0426",
+        "LANG-0427",
+        "LANG-0428",
+        "LANG-0429",
+        "LANG-0430",
+        "LANG-0431",
+        "LANG-0432",
+        "LANG-0433",
+        "LANG-0434",
+        "LANG-0435",
+        "LANG-0436",
+        "LANG-0437",
+        "LANG-0438",
+        "LANG-0439",
+        "LANG-0440",
+        "LANG-0441",
+        "LANG-0442",
+        "LANG-0443",
+        "LANG-0444",
+        "LANG-0445",
+        "LANG-0446",
+        "LANG-0447",
+        "LANG-0448"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "83c09c3530d08609cc84771497ba056ad31368d0fe2c44125b99058b3978219a",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-14 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_15.CMOT",
+      "source_sha256": "696cc9a27c68cae967029f8ee6dde665818400b8860b409accc1665590026bb4",
+      "assertion_ids": [
+        "LANG-0449",
+        "LANG-0450",
+        "LANG-0451",
+        "LANG-0452",
+        "LANG-0453",
+        "LANG-0454",
+        "LANG-0455",
+        "LANG-0456",
+        "LANG-0457",
+        "LANG-0458",
+        "LANG-0459",
+        "LANG-0460",
+        "LANG-0461",
+        "LANG-0462",
+        "LANG-0463",
+        "LANG-0464",
+        "LANG-0465",
+        "LANG-0466",
+        "LANG-0467",
+        "LANG-0468",
+        "LANG-0469",
+        "LANG-0470",
+        "LANG-0471",
+        "LANG-0472",
+        "LANG-0473",
+        "LANG-0474",
+        "LANG-0475",
+        "LANG-0476",
+        "LANG-0477",
+        "LANG-0478",
+        "LANG-0479",
+        "LANG-0480"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "9a7cb0d54ddd6ad205dd2affee993746ac6f59d7fbd63320ee4d1df59d769358",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-15 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_16.CMOT",
+      "source_sha256": "878b5fef863f60991d9f7724bfb91ae043fc68657af251f0c7fa8fa0becbde14",
+      "assertion_ids": [
+        "LANG-0481",
+        "LANG-0482",
+        "LANG-0483",
+        "LANG-0484",
+        "LANG-0485",
+        "LANG-0486",
+        "LANG-0487",
+        "LANG-0488",
+        "LANG-0489",
+        "LANG-0490",
+        "LANG-0491",
+        "LANG-0492",
+        "LANG-0493",
+        "LANG-0494",
+        "LANG-0495",
+        "LANG-0496",
+        "LANG-0497",
+        "LANG-0498",
+        "LANG-0499",
+        "LANG-0500",
+        "LANG-0501",
+        "LANG-0502",
+        "LANG-0503",
+        "LANG-0504",
+        "LANG-0505",
+        "LANG-0506",
+        "LANG-0507",
+        "LANG-0508",
+        "LANG-0509",
+        "LANG-0510",
+        "LANG-0511",
+        "LANG-0512"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "f9dbc4922e8a6adae8432acb0d0c99fe7d047cbd9b461618b69ab60d7cc67dc3",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-16 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_17.CMOT",
+      "source_sha256": "9f89fda43a888a8ec0d76b4dd3396651d92f32dd9da40aca672800ba0419ad77",
+      "assertion_ids": [
+        "LANG-0513",
+        "LANG-0514",
+        "LANG-0515",
+        "LANG-0516",
+        "LANG-0517",
+        "LANG-0518",
+        "LANG-0519",
+        "LANG-0520",
+        "LANG-0521",
+        "LANG-0522",
+        "LANG-0523",
+        "LANG-0524",
+        "LANG-0525",
+        "LANG-0526",
+        "LANG-0527",
+        "LANG-0528",
+        "LANG-0529",
+        "LANG-0530",
+        "LANG-0531",
+        "LANG-0532",
+        "LANG-0533",
+        "LANG-0534",
+        "LANG-0535",
+        "LANG-0536",
+        "LANG-0537",
+        "LANG-0538",
+        "LANG-0539",
+        "LANG-0540",
+        "LANG-0541",
+        "LANG-0542",
+        "LANG-0543",
+        "LANG-0544"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "3db46f89465565b3d5d8d4659f8c38379823fe35a867f44fd4a1a673bbdbf888",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-17 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_18.CMOT",
+      "source_sha256": "3234c2c6e536ae6734414cd738d15ad397e306c8af7b5847fa082534f78bbea5",
+      "assertion_ids": [
+        "LANG-0545",
+        "LANG-0546",
+        "LANG-0547",
+        "LANG-0548",
+        "LANG-0549",
+        "LANG-0550",
+        "LANG-0551",
+        "LANG-0552",
+        "LANG-0553",
+        "LANG-0554",
+        "LANG-0555",
+        "LANG-0556",
+        "LANG-0557",
+        "LANG-0558",
+        "LANG-0559",
+        "LANG-0560",
+        "LANG-0561",
+        "LANG-0562",
+        "LANG-0563",
+        "LANG-0564",
+        "LANG-0565",
+        "LANG-0566",
+        "LANG-0567",
+        "LANG-0568",
+        "LANG-0569",
+        "LANG-0570",
+        "LANG-0571",
+        "LANG-0572",
+        "LANG-0573",
+        "LANG-0574",
+        "LANG-0575",
+        "LANG-0576"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "7262f3843298436917bd17ae34ba0fc86746d804567baf7d4260f3ea26eba41e",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-18 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_19.CMOT",
+      "source_sha256": "5a0c2b1f144d0ad27c508c3c1d85026d5121d8c1ad9d69605a5eda5fe70003e9",
+      "assertion_ids": [
+        "LANG-0577",
+        "LANG-0578",
+        "LANG-0579",
+        "LANG-0580",
+        "LANG-0581",
+        "LANG-0582",
+        "LANG-0583",
+        "LANG-0584",
+        "LANG-0585",
+        "LANG-0586",
+        "LANG-0587",
+        "LANG-0588",
+        "LANG-0589",
+        "LANG-0590",
+        "LANG-0591",
+        "LANG-0592",
+        "LANG-0593",
+        "LANG-0594",
+        "LANG-0595",
+        "LANG-0596",
+        "LANG-0597",
+        "LANG-0598",
+        "LANG-0599",
+        "LANG-0600",
+        "LANG-0601",
+        "LANG-0602",
+        "LANG-0603",
+        "LANG-0604",
+        "LANG-0605",
+        "LANG-0606",
+        "LANG-0607",
+        "LANG-0608"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "9efda1ee186abd087892a9cf9c72cda23f15384db6bf273a002ca470a2a2db68",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-19 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "source": "cases/runtime/runtime_20.CMOT",
+      "source_sha256": "952cb3ac9c2c348a7b0e74394c67e3f032b956b82f942ff48137650f6510b311",
+      "assertion_ids": [
+        "LANG-0609",
+        "LANG-0610",
+        "LANG-0611",
+        "LANG-0612",
+        "LANG-0613",
+        "LANG-0614",
+        "LANG-0615",
+        "LANG-0616",
+        "LANG-0617",
+        "LANG-0618",
+        "LANG-0619",
+        "LANG-0620",
+        "LANG-0621",
+        "LANG-0622",
+        "LANG-0623",
+        "LANG-0624",
+        "LANG-0625",
+        "LANG-0626",
+        "LANG-0627",
+        "LANG-0628",
+        "LANG-0629",
+        "LANG-0630",
+        "LANG-0631",
+        "LANG-0632",
+        "LANG-0633",
+        "LANG-0634",
+        "LANG-0635",
+        "LANG-0636",
+        "LANG-0637",
+        "LANG-0638",
+        "LANG-0639",
+        "LANG-0640"
+      ],
+      "assertion_count": 32,
+      "compile": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "archive_sha256": "f2f7804a673d1c20ff27d64f251f12de744bfbb1c6b94e4b5a1cf24147173bb7",
+      "run": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "PASS LANG-GROUP-20 32\n",
+        "stderr": ""
+      },
+      "status": "PASS"
+    }
+  ],
+  "negative_cases": [
+    {
+      "id": "NEG-0001",
+      "kind": "undefined-base",
+      "source": "cases/negative/undefined_base_00.cmot.txt",
+      "source_sha256": "4b349c999d0c7af9b382f666958173eb4da74539040866ca6f4507b757f4a085",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0001.CMOT:1:1: unknown base class 'QaMissing0'\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0002",
+      "kind": "undefined-base",
+      "source": "cases/negative/undefined_base_01.cmot.txt",
+      "source_sha256": "b2a815e5a1c2dc79803edf479c00a01b447801d401c191c946e4da4d3afe324f",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0002.CMOT:1:1: unknown base class 'QaMissing1'\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0003",
+      "kind": "undefined-base",
+      "source": "cases/negative/undefined_base_02.cmot.txt",
+      "source_sha256": "6cd97352f5d715ff3418b7c74289f1a1e96b8ebe958452c3c2ea1e25739579a6",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0003.CMOT:1:1: unknown base class 'QaMissing2'\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0004",
+      "kind": "undefined-base",
+      "source": "cases/negative/undefined_base_03.cmot.txt",
+      "source_sha256": "84e232eca9f56b7c14963cdb5dee29e1e3fabe4fb732f6ecbea55cb6058e63b0",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0004.CMOT:1:1: unknown base class 'QaMissing3'\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0005",
+      "kind": "undefined-base",
+      "source": "cases/negative/undefined_base_04.cmot.txt",
+      "source_sha256": "d427be318920b8700b41f0d5e6fcee1ccdce5dd91215e84b190ccc23a0c73b46",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0005.CMOT:1:1: unknown base class 'QaMissing4'\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0006",
+      "kind": "undefined-base",
+      "source": "cases/negative/undefined_base_05.cmot.txt",
+      "source_sha256": "72b84356554e6b6d3ee2ebbbaa62995b63529e581ab03f88ca414fb196c31741",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0006.CMOT:1:1: unknown base class 'QaMissing5'\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0007",
+      "kind": "undefined-base",
+      "source": "cases/negative/undefined_base_06.cmot.txt",
+      "source_sha256": "4fb605f58440fbd0cc12b0b768daff5e1c85def73100160cf17c3d357ef30de6",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0007.CMOT:1:1: unknown base class 'QaMissing6'\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0008",
+      "kind": "undefined-base",
+      "source": "cases/negative/undefined_base_07.cmot.txt",
+      "source_sha256": "4de730fb2b7f098079624dc5c03d8fb76b531db117bba450dc944e3a4b846b6c",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0008.CMOT:1:1: unknown base class 'QaMissing7'\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0009",
+      "kind": "undefined-base",
+      "source": "cases/negative/undefined_base_08.cmot.txt",
+      "source_sha256": "f58d5ba0046a9603e9e3469df89fe6c38c1b291e7709b4807f717646b005b88a",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0009.CMOT:1:1: unknown base class 'QaMissing8'\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0010",
+      "kind": "undefined-base",
+      "source": "cases/negative/undefined_base_09.cmot.txt",
+      "source_sha256": "43f3334617c144f5d994a5e81edcca5a410a346f39a393957f889a2612fd31ea",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0010.CMOT:1:1: unknown base class 'QaMissing9'\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0011",
+      "kind": "undefined-base",
+      "source": "cases/negative/undefined_base_10.cmot.txt",
+      "source_sha256": "599c44bc55f9226219b12772bbe3b3ef908ba50fcd206d4014029b01241c09f8",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0011.CMOT:1:1: unknown base class 'QaMissing10'\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0012",
+      "kind": "undefined-base",
+      "source": "cases/negative/undefined_base_11.cmot.txt",
+      "source_sha256": "0114eaaa486b00bd61b7d1dd381842cd05459bfadd8d95ca62e7b0ae82a91e5c",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0012.CMOT:1:1: unknown base class 'QaMissing11'\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0013",
+      "kind": "undefined-base",
+      "source": "cases/negative/undefined_base_12.cmot.txt",
+      "source_sha256": "f6919f78aaf3a15715fc4cdc0486a62af8ed03fb7bbb23e6315fb0fadb5558bf",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0013.CMOT:1:1: unknown base class 'QaMissing12'\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0014",
+      "kind": "undefined-base",
+      "source": "cases/negative/undefined_base_13.cmot.txt",
+      "source_sha256": "1af55f46a247caf85f38ecc1b3fd816dd85b976081ece44714969866db95c0b3",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0014.CMOT:1:1: unknown base class 'QaMissing13'\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0015",
+      "kind": "undefined-base",
+      "source": "cases/negative/undefined_base_14.cmot.txt",
+      "source_sha256": "1f29ae9f6418c306e71bde0eba5117a06d248cafb017d4f4f5f32084473d6c8a",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0015.CMOT:1:1: unknown base class 'QaMissing14'\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0016",
+      "kind": "undefined-base",
+      "source": "cases/negative/undefined_base_15.cmot.txt",
+      "source_sha256": "1132b9579271fd8f539fafbd02204d94d679e3e1b3d23750dc956a25930f8244",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0016.CMOT:1:1: unknown base class 'QaMissing15'\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0017",
+      "kind": "missing-input",
+      "source": "cases/negative/missing_input_00.path",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0017.CMOT: No such file or directory\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0018",
+      "kind": "missing-input",
+      "source": "cases/negative/missing_input_01.path",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0018.CMOT: No such file or directory\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0019",
+      "kind": "missing-input",
+      "source": "cases/negative/missing_input_02.path",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0019.CMOT: No such file or directory\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0020",
+      "kind": "missing-input",
+      "source": "cases/negative/missing_input_03.path",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0020.CMOT: No such file or directory\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0021",
+      "kind": "missing-input",
+      "source": "cases/negative/missing_input_04.path",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0021.CMOT: No such file or directory\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0022",
+      "kind": "missing-input",
+      "source": "cases/negative/missing_input_05.path",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0022.CMOT: No such file or directory\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0023",
+      "kind": "missing-input",
+      "source": "cases/negative/missing_input_06.path",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0023.CMOT: No such file or directory\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0024",
+      "kind": "missing-input",
+      "source": "cases/negative/missing_input_07.path",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0024.CMOT: No such file or directory\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0025",
+      "kind": "missing-input",
+      "source": "cases/negative/missing_input_08.path",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0025.CMOT: No such file or directory\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0026",
+      "kind": "missing-input",
+      "source": "cases/negative/missing_input_09.path",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0026.CMOT: No such file or directory\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0027",
+      "kind": "missing-input",
+      "source": "cases/negative/missing_input_10.path",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0027.CMOT: No such file or directory\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0028",
+      "kind": "missing-input",
+      "source": "cases/negative/missing_input_11.path",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0028.CMOT: No such file or directory\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0029",
+      "kind": "missing-input",
+      "source": "cases/negative/missing_input_12.path",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0029.CMOT: No such file or directory\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0030",
+      "kind": "missing-input",
+      "source": "cases/negative/missing_input_13.path",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0030.CMOT: No such file or directory\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0031",
+      "kind": "missing-input",
+      "source": "cases/negative/missing_input_14.path",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0031.CMOT: No such file or directory\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0032",
+      "kind": "missing-input",
+      "source": "cases/negative/missing_input_15.path",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0032.CMOT: No such file or directory\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0033",
+      "kind": "downstream-c-error",
+      "source": "cases/negative/c_error_00.cmot.txt",
+      "source_sha256": "c6b4b9f60372ca8c3596941040cbf29fc79a4c1b0f65fbf0d60813560bf163b7",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0033.CMOT:2:37: assignment needs an lvalue\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0034",
+      "kind": "downstream-c-error",
+      "source": "cases/negative/c_error_01.cmot.txt",
+      "source_sha256": "f8063b75305b964316b46b9cb95e4c9982d2bae4debfb856f37a4c7d2c733f63",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0034.CMOT:2:37: assignment needs an lvalue\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0035",
+      "kind": "downstream-c-error",
+      "source": "cases/negative/c_error_02.cmot.txt",
+      "source_sha256": "0adb03880aecff7e27f35569f5a228536262889e36d735d10abb376b13f1a321",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0035.CMOT:2:37: assignment needs an lvalue\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0036",
+      "kind": "downstream-c-error",
+      "source": "cases/negative/c_error_03.cmot.txt",
+      "source_sha256": "4c787fbba4564f52f09a9eb2e760a7a5769d303f6a85e3f1bccff5f100409f97",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0036.CMOT:2:37: assignment needs an lvalue\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0037",
+      "kind": "downstream-c-error",
+      "source": "cases/negative/c_error_04.cmot.txt",
+      "source_sha256": "400e051bff3133f45cb6bb4fb191080dae32f609e5a476b824e2f03009698060",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0037.CMOT:2:37: assignment needs an lvalue\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0038",
+      "kind": "downstream-c-error",
+      "source": "cases/negative/c_error_05.cmot.txt",
+      "source_sha256": "8f1df73f015df63bd8d27ea9c7c2e23a04fc172256c2232e78d712022348dff4",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0038.CMOT:2:37: assignment needs an lvalue\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0039",
+      "kind": "downstream-c-error",
+      "source": "cases/negative/c_error_06.cmot.txt",
+      "source_sha256": "8f503291fe3e9d108bc076adeb3e961e6ec6ffae59ba47452113eed195ae51d0",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0039.CMOT:2:37: assignment needs an lvalue\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0040",
+      "kind": "downstream-c-error",
+      "source": "cases/negative/c_error_07.cmot.txt",
+      "source_sha256": "283a13cbf5d37f7d146861b29f1e6d3a8f9a419b052d11d25738b38de9a12ad3",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0040.CMOT:2:37: assignment needs an lvalue\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0041",
+      "kind": "downstream-c-error",
+      "source": "cases/negative/c_error_08.cmot.txt",
+      "source_sha256": "568025d735dbb5a063810aa2f934f7cebded2883c208da53cc2ca633de4d160c",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0041.CMOT:2:37: assignment needs an lvalue\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0042",
+      "kind": "downstream-c-error",
+      "source": "cases/negative/c_error_09.cmot.txt",
+      "source_sha256": "ccac1f2372f11ba9d50c8f83de7887088b702cdb68439142e4e6aef25ee41fae",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0042.CMOT:2:37: assignment needs an lvalue\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0043",
+      "kind": "downstream-c-error",
+      "source": "cases/negative/c_error_10.cmot.txt",
+      "source_sha256": "5ed06e4002a1a69c4bf51762c98b3c1812a1ea380cbb23ab8b9d6d32385b7f15",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0043.CMOT:2:39: assignment needs an lvalue\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0044",
+      "kind": "downstream-c-error",
+      "source": "cases/negative/c_error_11.cmot.txt",
+      "source_sha256": "48b23231490b83553ced78b1bede16bb6b879c446d352a31d3be66629d78ae23",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0044.CMOT:2:39: assignment needs an lvalue\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0045",
+      "kind": "downstream-c-error",
+      "source": "cases/negative/c_error_12.cmot.txt",
+      "source_sha256": "e817b17e16a90137399ce81fd532236f6ee89ca83a8fd8d71641809abec5e40f",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0045.CMOT:2:39: assignment needs an lvalue\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0046",
+      "kind": "downstream-c-error",
+      "source": "cases/negative/c_error_13.cmot.txt",
+      "source_sha256": "b03a4025648445006396659bc5b586e2b9d59f73bfc688c0b9f66fa64cfb9de6",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0046.CMOT:2:39: assignment needs an lvalue\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0047",
+      "kind": "downstream-c-error",
+      "source": "cases/negative/c_error_14.cmot.txt",
+      "source_sha256": "27fc1ea13493694d6826ebd5d5ee8953ff2e211b73ac1f74d9871deba8999b47",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0047.CMOT:2:39: assignment needs an lvalue\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "id": "NEG-0048",
+      "kind": "downstream-c-error",
+      "source": "cases/negative/c_error_15.cmot.txt",
+      "source_sha256": "3adc73cef308acfd8cbd86a99fc778d09a306b4e41b43e90a1d5f02c0ac58a3e",
+      "compile": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "CMotiveBCC: /tmp/cmotive-original-qa-cyuecypd/NEG-0048.CMOT:2:39: assignment needs an lvalue\n"
+      },
+      "output_preserved": true,
+      "status": "PASS"
+    }
+  ],
+  "compiler_sha256": "72108b13cca945b6fe249fe1ea2b33d13a0ae36b5ade3f3fa4ae1f61448d3ed0",
+  "vm_sha256": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+  "canonical_commands": true,
+  "baseline_zip_sha256": "555e81bf59f4b99d80765d01cb7dbb35797ddd35507076297dfa1364843a8c0f",
+  "source_changes": [
+    "mandatory first and last interpreter marker lines"
+  ],
+  "stdlib_resolution": "marked interpreter Sys headers from stdlib/include",
+  "evidence_schema": 1,
+  "run_id": "8606059a9397463f9113194a60b3ab73",
+  "started_at_utc": "2026-12-15T11:13:24.378040+00:00",
+  "command": [
+    "tests/replay_original_language.py"
+  ],
+  "process_id": 1734,
+  "build_identity_unchanged": true,
+  "input_identity_unchanged": true,
+  "evidence_errors": [],
+  "elapsed_seconds": 13.343,
+  "source_fingerprint": "9ba89eab017a51367376f198e369ef097ca0a06e8b335e59e69016200c0ec5ff",
+  "binary_sha256": {
+    "bin/CMotive": "ac80d6931207893585229323699e81aee37996d8f09625813e4e3ec6fe36a4c6",
+    "bin/CMotiveBCC": "72108b13cca945b6fe249fe1ea2b33d13a0ae36b5ade3f3fa4ae1f61448d3ed0",
+    "lib/libparrot.so.8.2.0": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+    "stdlib/CMotiveAndObjective.exz": "f95b8c46badcb1c17b4774156d520fa87e9992a6e7f343e90eeabfcff32eb3c9",
+    "stdlib/Sys.exz": "5211a27f50ca03db4bf36f2d89f3e5b7890e0ec17bbb6e30c2ce2710690d85cf",
+    "stdlib/SysSTL.exz": "2bf3feceab0ef5ab3b11903cfbc0d6dc16f68279b0d79a996df655428d4c4d58",
+    "libexec/CMotive.exz": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e",
+    "libexec/CMotiveBCC.exz": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47",
+    "3rd_party/install/lib/libcrypto.so": "70b17dc9a8aa5277163430cb4752fff5957a7272b1f3f85a040f11971431f70e",
+    "3rd_party/install/lib/libcrypto.so.3": "70b17dc9a8aa5277163430cb4752fff5957a7272b1f3f85a040f11971431f70e",
+    "3rd_party/install/lib/libcurl.so": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467",
+    "3rd_party/install/lib/libcurl.so.4": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467",
+    "3rd_party/install/lib/libcurl.so.4.8.0": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467",
+    "3rd_party/install/lib/libicudata.so": "342e80b9dd1471026e6c72e1edf9aabceabf0226fa3cb9703b161032f5186de4",
+    "3rd_party/install/lib/libicudata.so.79": "342e80b9dd1471026e6c72e1edf9aabceabf0226fa3cb9703b161032f5186de4",
+    "3rd_party/install/lib/libicudata.so.79.1": "342e80b9dd1471026e6c72e1edf9aabceabf0226fa3cb9703b161032f5186de4",
+    "3rd_party/install/lib/libicuuc.so": "9c8b76ab08f6dcf8d12c6a047e426163161256702c13085190d19a697ff445f8",
+    "3rd_party/install/lib/libicuuc.so.79": "9c8b76ab08f6dcf8d12c6a047e426163161256702c13085190d19a697ff445f8",
+    "3rd_party/install/lib/libicuuc.so.79.1": "9c8b76ab08f6dcf8d12c6a047e426163161256702c13085190d19a697ff445f8",
+    "3rd_party/install/lib/libnetsnmp.so": "304fb0278d0dfb2cae5ba09abb8f3938cc15d8890051ad2cbddc80be0dcf94d7",
+    "3rd_party/install/lib/libnetsnmp.so.45": "304fb0278d0dfb2cae5ba09abb8f3938cc15d8890051ad2cbddc80be0dcf94d7",
+    "3rd_party/install/lib/libnetsnmp.so.45.0.0": "304fb0278d0dfb2cae5ba09abb8f3938cc15d8890051ad2cbddc80be0dcf94d7",
+    "3rd_party/install/lib/libnetsnmpagent.so": "51339187d5923b1c07d100091ec490483e9030412a2d62460006e5b887204fa9",
+    "3rd_party/install/lib/libnetsnmpagent.so.45": "51339187d5923b1c07d100091ec490483e9030412a2d62460006e5b887204fa9",
+    "3rd_party/install/lib/libnetsnmpagent.so.45.0.0": "51339187d5923b1c07d100091ec490483e9030412a2d62460006e5b887204fa9",
+    "3rd_party/install/lib/libnetsnmphelpers.so": "d8c5af1e55494e6c3816e305a3bce19880010e6ec363687acf3c3c5e603e2faa",
+    "3rd_party/install/lib/libnetsnmphelpers.so.45": "d8c5af1e55494e6c3816e305a3bce19880010e6ec363687acf3c3c5e603e2faa",
+    "3rd_party/install/lib/libnetsnmphelpers.so.45.0.0": "d8c5af1e55494e6c3816e305a3bce19880010e6ec363687acf3c3c5e603e2faa",
+    "3rd_party/install/lib/libnetsnmpmibs.so": "f9bfe5eb8331b1ca65e6567bb6af355519da9aefa7536871416bbbede96b4909",
+    "3rd_party/install/lib/libnetsnmpmibs.so.45": "f9bfe5eb8331b1ca65e6567bb6af355519da9aefa7536871416bbbede96b4909",
+    "3rd_party/install/lib/libnetsnmpmibs.so.45.0.0": "f9bfe5eb8331b1ca65e6567bb6af355519da9aefa7536871416bbbede96b4909",
+    "3rd_party/install/lib/libnetsnmptrapd.so": "1d062851bec7d0e6f8d6e2e8523dad0903681111712656271db9e9b35316995e",
+    "3rd_party/install/lib/libnetsnmptrapd.so.45": "1d062851bec7d0e6f8d6e2e8523dad0903681111712656271db9e9b35316995e",
+    "3rd_party/install/lib/libnetsnmptrapd.so.45.0.0": "1d062851bec7d0e6f8d6e2e8523dad0903681111712656271db9e9b35316995e",
+    "3rd_party/install/lib/libnghttp2.so": "0b330ee6a991ead2db6c95a232e042cc8a8977501d0b98d4b7db6aa744715501",
+    "3rd_party/install/lib/libnghttp2.so.14": "0b330ee6a991ead2db6c95a232e042cc8a8977501d0b98d4b7db6aa744715501",
+    "3rd_party/install/lib/libnghttp2.so.14.30.0": "0b330ee6a991ead2db6c95a232e042cc8a8977501d0b98d4b7db6aa744715501",
+    "3rd_party/install/lib/libnghttp3.so": "8f4cbbfb43b7bb7cd5cd9613f37425e69f6df733a6ea900b1583ed084ea718fb",
+    "3rd_party/install/lib/libnghttp3.so.9": "8f4cbbfb43b7bb7cd5cd9613f37425e69f6df733a6ea900b1583ed084ea718fb",
+    "3rd_party/install/lib/libnghttp3.so.9.9.0": "8f4cbbfb43b7bb7cd5cd9613f37425e69f6df733a6ea900b1583ed084ea718fb",
+    "3rd_party/install/lib/libngtcp2.so": "e6b37d8d4f0f7d5e1ce139b4fd4a96f19b325fc36b2b24b9eb15e4026d5a5536",
+    "3rd_party/install/lib/libngtcp2.so.16": "e6b37d8d4f0f7d5e1ce139b4fd4a96f19b325fc36b2b24b9eb15e4026d5a5536",
+    "3rd_party/install/lib/libngtcp2.so.16.12.0": "e6b37d8d4f0f7d5e1ce139b4fd4a96f19b325fc36b2b24b9eb15e4026d5a5536",
+    "3rd_party/install/lib/libngtcp2_crypto_ossl.so": "ab089cfa5f6f6271d669778e7d7de3e089344f95408689aabe1ecbaaae80663d",
+    "3rd_party/install/lib/libngtcp2_crypto_ossl.so.0": "ab089cfa5f6f6271d669778e7d7de3e089344f95408689aabe1ecbaaae80663d",
+    "3rd_party/install/lib/libngtcp2_crypto_ossl.so.0.3.2": "ab089cfa5f6f6271d669778e7d7de3e089344f95408689aabe1ecbaaae80663d",
+    "3rd_party/install/lib/libpcre2-8.so": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+    "3rd_party/install/lib/libpcre2-8.so.0": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+    "3rd_party/install/lib/libpcre2-8.so.0.16.1": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+    "3rd_party/install/lib/libsqlite3.so": "826c41cbfda6d9299bd3264e7c5be30605cd9880e61572b59d8d97c229ade076",
+    "3rd_party/install/lib/libsqlite3.so.0": "826c41cbfda6d9299bd3264e7c5be30605cd9880e61572b59d8d97c229ade076",
+    "3rd_party/install/lib/libsqlite3.so.3.55.0": "826c41cbfda6d9299bd3264e7c5be30605cd9880e61572b59d8d97c229ade076",
+    "3rd_party/install/lib/libssh.so": "7f1758af6b095ed1266eaee76a2a39ae594cbcfea6369e86b7e9699d1ef361f6",
+    "3rd_party/install/lib/libssh.so.4": "7f1758af6b095ed1266eaee76a2a39ae594cbcfea6369e86b7e9699d1ef361f6",
+    "3rd_party/install/lib/libssh.so.4.12.0": "7f1758af6b095ed1266eaee76a2a39ae594cbcfea6369e86b7e9699d1ef361f6",
+    "3rd_party/install/lib/libssl.so": "21787efc4fb467b078de49105db2d88a6b99f8e7f501f50c121e38ab471b92a1",
+    "3rd_party/install/lib/libssl.so.3": "21787efc4fb467b078de49105db2d88a6b99f8e7f501f50c121e38ab471b92a1",
+    "3rd_party/install/lib/libxml2.so": "bae744116c8d3f3e1ab475c55406c9ea88f9e467f27f4fbdd58f085e32d4670e",
+    "3rd_party/install/lib/libxml2.so.16": "bae744116c8d3f3e1ab475c55406c9ea88f9e467f27f4fbdd58f085e32d4670e",
+    "3rd_party/install/lib/libxml2.so.16.1.4": "bae744116c8d3f3e1ab475c55406c9ea88f9e467f27f4fbdd58f085e32d4670e",
+    "3rd_party/install/lib/libz.so": "55f35a15f4ce0d6ba585ad18fd84b8b634e286c1f72a034647665bfd2f3cefe5",
+    "3rd_party/install/lib/libz.so.1": "55f35a15f4ce0d6ba585ad18fd84b8b634e286c1f72a034647665bfd2f3cefe5",
+    "3rd_party/install/lib/libz.so.1.4": "55f35a15f4ce0d6ba585ad18fd84b8b634e286c1f72a034647665bfd2f3cefe5",
+    "apache/mod_cmotive.so": "2833dfca0ed5894cc5f5f7b543b0a29255d87bf14df140a2f4f00d40309df664",
+    "3rd_party/apache/install/bin/httpd": "70ec5300f5c2ba86d6fc5ea02c02c498fe637a2e38d431ffb4621c6035c8528b",
+    "3rd_party/apache/install/lib/libapr-1.so": "36afa23271246ee4ce3a950dc9da8ae20bed8945712b3c7330d2b8bdbebba0b4",
+    "3rd_party/apache/install/lib/libapr-1.so.0": "36afa23271246ee4ce3a950dc9da8ae20bed8945712b3c7330d2b8bdbebba0b4",
+    "3rd_party/apache/install/lib/libapr-1.so.0.7.6": "36afa23271246ee4ce3a950dc9da8ae20bed8945712b3c7330d2b8bdbebba0b4",
+    "3rd_party/apache/install/lib/libaprutil-1.so": "fd1db408bbbd26ffe12b1dff52a1f93768d944f7103525e3c51fbe61589c5ec7",
+    "3rd_party/apache/install/lib/libaprutil-1.so.0": "fd1db408bbbd26ffe12b1dff52a1f93768d944f7103525e3c51fbe61589c5ec7",
+    "3rd_party/apache/install/lib/libaprutil-1.so.0.6.6": "fd1db408bbbd26ffe12b1dff52a1f93768d944f7103525e3c51fbe61589c5ec7",
+    "3rd_party/apache/install/lib/libexpat.so": "0500b8858fe3c3d2df715b923f47bac5947fec20e22ae447b5cf1957d3912d39",
+    "3rd_party/apache/install/lib/libexpat.so.1": "0500b8858fe3c3d2df715b923f47bac5947fec20e22ae447b5cf1957d3912d39",
+    "3rd_party/apache/install/lib/libexpat.so.1.14.0": "0500b8858fe3c3d2df715b923f47bac5947fec20e22ae447b5cf1957d3912d39",
+    "3rd_party/apache/install/lib/libpcre2-8.so": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+    "3rd_party/apache/install/lib/libpcre2-8.so.0": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+    "3rd_party/apache/install/lib/libpcre2-8.so.0.16.1": "5170cee3cea5cd7e2d9f9c3b8be7e950266c8bb876ff36052f8df6821b787ec3",
+    "3rd_party/apache/install/modules/mod_authz_core.so": "e4399a62c3d0da42a3af27ab18067b642fd1f21739cea5c91ba58828eb391d46",
+    "3rd_party/apache/install/modules/mod_cmotive.so": "2833dfca0ed5894cc5f5f7b543b0a29255d87bf14df140a2f4f00d40309df664",
+    "3rd_party/apache/install/modules/mod_dir.so": "f15caf3220ae2c74ad3894982f2496f3e44eb55d7266ff0c11ef69aaad5a30ae",
+    "3rd_party/apache/install/modules/mod_mime.so": "a4321c7c83b89dae919975685451b3383ffdb93a0b456b96033ac4a95b714fa3",
+    "3rd_party/apache/install/modules/mod_mpm_event.so": "fbac41e7f5b87fb3362676d670903f177754524326dfeb6f13116e14692667fb",
+    "3rd_party/apache/install/modules/mod_mpm_worker.so": "a0dd4cb7582d7d15cdca7a1131f415b333608d44cdb3038c19acd309c2613e9a",
+    "3rd_party/apache/install/modules/mod_unixd.so": "81a0287e41a2c1949427b40c8bcf1b74f955dddc68df2414d4e12892ec330aaa"
+  },
+  "input_sha256": {
+    "Makefile": "6dbc8f47d688c93e1d076ecb92357e9b910fa68f97d388356a4ecaa8a6be88c6",
+    "stdlib/CMotiveAndObjective.CMOT": "4a6c35f44223b4a27f16f038e873183feba2198e4e764c45995f27103d768895",
+    "tests/evidence_helpers.py": "3e075d5cd479d8e4619ddab06bf3dfa92c5e1c45ae0f7eff61bef9ac7b509493",
+    "tests/replay_original_language.py": "895674b4fa3ddbd414dc2b8861f75483bd99e3f2c03f921e99f47be1187e68cb",
+    "tools/release_gate.py": "7ec887f3d71531f0c2b863558bf348451ef388df3432d5348f79bbd45384ad85",
+    "vendor/cmotive-frontend-0.3.0-source.zip": "555e81bf59f4b99d80765d01cb7dbb35797ddd35507076297dfa1364843a8c0f"
+  },
+  "summary": {
+    "positive_groups": 44,
+    "positive_groups_passed": 44,
+    "original_assertions": 736,
+    "original_assertions_in_passed_groups": 736,
+    "negative_cases": 48,
+    "negative_cases_passed": 48,
+    "gaps": []
+  },
+  "finished_at_utc": "2026-12-15T11:13:37.720280+00:00"
+}

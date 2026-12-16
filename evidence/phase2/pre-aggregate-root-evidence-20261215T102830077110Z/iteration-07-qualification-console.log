@@ -1,0 +1,50 @@
+mkdir -p libexec
+bin/build-tool-images libexec
+bin/CMotiveBCC stdlib/CMotiveAndObjective.CMOT -I stdlib/include --library --module CMotiveAndObjective -o stdlib/CMotiveAndObjective.exz
+bin/CMotiveBCC stdlib/Sys.CMOT -I stdlib/include --library --module Sys -o stdlib/Sys.exz
+bin/CMotiveBCC stdlib/SysSTL.CMOT -I stdlib/include --library --module SysSTL -o stdlib/SysSTL.exz
+sh tools/build_examples.sh
+42
+55
+Sorted values from interpreted CMotiveAndObjective:
+10
+20
+30
+Interpreted SHA-256 check passed.
+linked Sys 42
+linked STL 3
+CMotive | -7 | 18446744073709551615 | 1.25
+buffer 0042:ok
+python3 tools/qualify_linux.py
+integration: PASS
+compiler-semantics: PASS
+preprocessor: PASS
+exz-independent: PASS
+driver-hardening: PASS
+original-preprocessor-replay: PASS
+original-semantic-probes: PASS
+numeric-edges: PASS
+original-examples-inventory: PASS
+distribution-tools: PASS
+release-evidence: PASS
+tool-images: PASS
+original-language-replay: PASS
+language-completion: PASS
+class-value-arrays: PASS
+legacy-compatibility: PASS
+array-value-models: PASS
+formatted-output: PASS
+format-library: PASS
+native-evidence: PASS
+sys-stl: PASS
+sys-stdlib: PASS
+sys-extended: PASS
+sys-compatibility: PASS
+main-arguments: PASS
+parrot-patches: PASS
+stdlib-replay: PASS
+native-components: PASS
+stdlib-models: PASS
+sanitized-commands: PASS
+clean-build: PASS
+Linux implemented-scope qualification: PASS

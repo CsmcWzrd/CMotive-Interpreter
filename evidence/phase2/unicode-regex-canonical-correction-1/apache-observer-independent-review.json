@@ -1,0 +1,32 @@
+{
+  "canonical_test_at_review_sha256": "8c349f7ca679a7c4fecb9416c8925a021b4ee1694c01ec175793f40e421642ee",
+  "checks": [
+    "The same cmdline read establishes executable/fixture identity and supplies the asserted argv snapshot.",
+    "The remaining active_workers callers retain set-of-PID behavior.",
+    "Exact descriptor argv, both secret sentinels, overlap threshold, eight responses, teardown observations and deadlines are unchanged.",
+    "Deterministic controls extract the actual staged assertion AST and use owned real children with a readiness/release handshake.",
+    "A normal exited-but-unreaped child demonstrates the old empty-second-read failure without invalidating its retained live argv.",
+    "Malformed descriptor and both privacy sentinel controls remain rejected.",
+    "All retained control input and stdout/stderr hashes match their receipts."
+  ],
+  "format": 1,
+  "limitations": [
+    "Review and retained deterministic controls do not qualify Apache HTTP/MPM behavior; root coordinates a fresh complete suite after integration."
+  ],
+  "qualification_credit": false,
+  "reviewed_inputs": {
+    "/workspace/scratch/91d2091f9332/recovery/apache-observer-correction/after/tests/test_apache_backend.py": "6cc410bcc6407fd81db14e736cd21638bcd2604eaba7193e73c64cc66a40810f",
+    "/workspace/scratch/91d2091f9332/recovery/apache-observer-correction/apache-observer.patch": "509d5392b3631910bf8b36ccd4896f4e181566d33ce99f8a7cb23c88dcaeb142",
+    "/workspace/scratch/91d2091f9332/recovery/apache-observer-correction/before/tests/test_apache_backend.py": "8c349f7ca679a7c4fecb9416c8925a021b4ee1694c01ec175793f40e421642ee",
+    "/workspace/scratch/91d2091f9332/recovery/apache-observer-correction/controls-launch.json": "bf986214e28cdb999298de7b2d7361c18778f8b625c615d591ad8c693418f2ce",
+    "/workspace/scratch/91d2091f9332/recovery/apache-observer-correction/controls.json": "c1041ae07d6624d8f170483ee35b8c6fa743e1512e4047c63c2237f747953073",
+    "/workspace/scratch/91d2091f9332/recovery/apache-observer-correction/controls.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/workspace/scratch/91d2091f9332/recovery/apache-observer-correction/controls.stdout": "396102e69dacdbe7f8dbb093c84b082c36c00d81b8de00cb52d871a22f398b35",
+    "/workspace/scratch/91d2091f9332/recovery/apache-observer-correction/owned_child.py": "498cd31fc411c915ba9f3dece197b9b89288e48183e91f7044f315a4e2312a73",
+    "/workspace/scratch/91d2091f9332/recovery/apache-observer-correction/run_controls.py": "f4df4eb5e487aa04333d793a96f1ed28281230948e380bca6376af5c5e3b795d"
+  },
+  "reviewed_utc": "2026-12-15T11:03:33.551462+00:00",
+  "reviewer": "runtime_recovery",
+  "scope": "Minimal staged Apache argv observer correction and retained deterministic controls; no control rerun or canonical edits",
+  "status": "READ_ONLY_REVIEW_NO_BLOCKING_ISSUE"
+}

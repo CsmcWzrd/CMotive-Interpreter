@@ -1,0 +1,71 @@
+{
+  "scope": "Small synthetic archive checks; no CMotive binary or provider is executed.",
+  "script_sha256": "d3782b083ed474a37b5da422fc20e5e6e8a5e9f969904ec9d78829b4ef93a369",
+  "script_copy": "/workspace/scratch/91d2091f9332/recovery/package-review/checks-3/package_phase2.reviewed.py",
+  "qualification_credit": false,
+  "records": [
+    {
+      "name": "valid-symlink-utf8-modes-and-repeatability-zip",
+      "result": "PASS",
+      "sha256": "a36f1aafcc8d6d9367160ca0529ad8b1df99825625f49b018e62197f8dbd4d74",
+      "members": 15
+    },
+    {
+      "name": "valid-symlink-utf8-modes-and-repeatability-tar.gz",
+      "result": "PASS",
+      "sha256": "4ce838535993610443d6997ab532028c271aa4b988b4bcede2cb3a614083938c",
+      "members": 15
+    },
+    {
+      "name": "excluded-target-zip",
+      "result": "PASS",
+      "rejection": "checkpoint symlink traverses an unretained directory: lib/omitted"
+    },
+    {
+      "name": "excluded-target-tar.gz",
+      "result": "PASS",
+      "rejection": "checkpoint symlink traverses an unretained directory: lib/omitted"
+    },
+    {
+      "name": "excluded-intermediate-alias-zip",
+      "result": "PASS",
+      "rejection": "checkpoint symlink traverses an unretained directory: lib/omitted"
+    },
+    {
+      "name": "excluded-intermediate-alias-tar.gz",
+      "result": "PASS",
+      "rejection": "checkpoint symlink traverses an unretained directory: lib/omitted"
+    },
+    {
+      "name": "manifest-mode-change-zip",
+      "result": "PASS",
+      "rejection": "checkpoint manifest ZIP type/mode differs"
+    },
+    {
+      "name": "manifest-mode-change-tar.gz",
+      "result": "PASS",
+      "rejection": "checkpoint manifest TAR type/mode differs"
+    },
+    {
+      "name": "omitted-directory-step",
+      "result": "REJECTED",
+      "rejection": "checkpoint symlink traverses an unretained directory: lib/omitted-step"
+    },
+    {
+      "name": "inventory-directory-read-error",
+      "result": "REJECTED",
+      "rejection": "Synthetic directory read failure"
+    },
+    {
+      "name": "changed-input-keeps-existing-output",
+      "result": "PASS",
+      "rejection": "checkpoint input changed during staging: src/source.c"
+    },
+    {
+      "name": "documentation-only-runtime",
+      "result": "ACCEPTED_PARTIAL_PROFILE",
+      "retained_non_manifest_members": 9,
+      "detail": "Presence/completeness policy observation, not product qualification."
+    }
+  ]
+}

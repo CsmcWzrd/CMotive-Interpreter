@@ -1,0 +1,10 @@
+{
+  "command": [
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/parrot",
+    "--runcore=bounds",
+    "/tmp/cmotive-parrot-task-proof.pir"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "src/thread.c:188:9: runtime error: member access within misaligned address 0x000000000001 for type 'struct PMC', which requires 8 byte alignment\n0x000000000001: note: pointer points here\n<memory cannot be printed>\n    #0 0x7ff40462f5e5 in Parrot_thread_create_local_sub src/thread.c:188\n    #1 0x7ff404630579 in Parrot_thread_create_local_task src/thread.c:234\n    #2 0x7ff404631d0d in Parrot_thread_schedule_task src/thread.c:280\n    #3 0x7ff40462d14a in Parrot_cx_schedule_task src/scheduler.c:453\n    #4 0x7ff4049f2530 in Parrot_Task_invoke src/pmc/task.pmc:199\n    #5 0x7ff404580005 in Parrot_pcc_invoke_from_sig_object src/call/pcc.c:299\n    #6 0x7ff40453d627 in Parrot_ext_call src/extend.c:155\n    #7 0x7ff40462dae1 in Parrot_cx_next_task src/scheduler.c:231\n    #8 0x7ff40462dd66 in Parrot_cx_outer_runloop src/scheduler.c:149\n    #9 0x7ff40462e839 in Parrot_cx_begin_execution src/scheduler.c:109\n    #10 0x7ff4046581f6 in Parrot_pf_execute_bytecode_program src/packfile/api.c:2924\n    #11 0x7ff404525001 in Parrot_api_run_bytecode src/embed/bytecode.c:162\n    #12 0x55c6ead80553 in main frontend/parrot2/main.c:192\n    #13 0x7ff402fe6ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)\n    #14 0x7ff402fe6d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)\n    #15 0x55c6ead7d400 in _start (/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/parrot+0x6400) (BuildId: 4d07076434dc71e2f95a8ed144615983f53092b4)\n\n"
+}

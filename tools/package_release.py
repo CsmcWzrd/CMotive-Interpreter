@@ -10,8 +10,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT.parent/'deliverables'
-VERSION = '0.8.0-dev'
-STAMP = (2026, 12, 13, 0, 0, 0)
+VERSION = '0.9.0-dev'
+STAMP = (2026, 12, 15, 0, 0, 0)
 
 
 def member_path(name):
@@ -161,6 +161,10 @@ def main():
         source += [str(p.relative_to(ROOT)) for p in (ROOT/directory).rglob('*') if p.is_file() and '__pycache__' not in p.parts]
     source += [str(p.relative_to(ROOT)) for p in (ROOT/'tests').glob('*') if p.is_file() and p.suffix in ['.c','.py']]
     source += fixture_source_members()
+    from native_evidence import phase2_product_inputs, phase2_test_inputs
+    phase2_source = [str(p.relative_to(ROOT)) for p in phase2_product_inputs(ROOT)]
+    source += phase2_source
+    source += [str(p.relative_to(ROOT)) for p in phase2_test_inputs(ROOT)]
     source += [str(p.relative_to(ROOT)) for p in (ROOT/'vendor').glob('*.zip')]
     source += [str(p.relative_to(ROOT)) for p in (ROOT/'vendor').glob('*.patch')]
     source += ['vendor/parrot-runtime-patches.json']
@@ -171,10 +175,14 @@ def main():
                'libexec/CMotive.exz','libexec/CMotiveBCC.exz','stdlib/CMotiveAndObjective.exz',
                'stdlib/Sys.exz','stdlib/SysSTL.exz']
     runtime += [str(p.relative_to(ROOT)) for p in (ROOT/'licenses').glob('*') if p.is_file()]
+    runtime += [str(p.relative_to(ROOT)) for p in (ROOT/'stdlib').rglob('*')
+                if p.is_file() and p.suffix.upper() in {'.HMOT', '.HMTV', '.CMOT', '.CMTV', '.JSON', '.MD'}]
     runtime += [str(p.relative_to(ROOT)) for p in (ROOT/'examples').glob('*') if p.is_file()]
     # Complete corresponding Parrot source travels with the runtime distribution.
     runtime += ['vendor/parrot-source-8.2.0.zip','tools/build_parrot.sh',
                 'tools/apply_parrot_patches.pl','vendor/parrot-runtime-patches.json']
+    runtime += [str(p.relative_to(ROOT)) for p in (ROOT/'vendor').glob('*.zip')
+                if p.name != 'parrot-source-8.2.0.zip']
     runtime += [str(p.relative_to(ROOT)) for p in (ROOT/'docs').glob('*') if p.is_file() and p.suffix in {'.md', '.json', '.csv'}]
     runtime += [str(p.relative_to(ROOT)) for p in (ROOT/'vendor').glob('*.patch')]
     # Corresponding sources, retained notices and portable build recipes travel
@@ -182,11 +190,15 @@ def main():
     third_party = []
     base = ROOT/'3rd_party'
     third_party += [str(p.relative_to(ROOT)) for p in base.glob('*') if p.is_file()]
-    for directory in ('downloads', 'licenses', 'provenance', 'logs'):
+    for directory in ('downloads', 'licenses', 'provenance', 'logs', 'source-verification'):
         third_party += [str(p.relative_to(ROOT)) for p in (base/directory).rglob('*') if p.is_file()]
     source += third_party
     source += [str(p.relative_to(ROOT)) for p in (base/'test-downloads').rglob('*') if p.is_file()]
     runtime += third_party
+    runtime += phase2_source
+    runtime += [str(p.relative_to(ROOT)) for p in (ROOT/'3rd_party/apache/install').rglob('*')
+                if p.is_file() and not p.is_symlink()]
+    runtime += ['apache/mod_cmotive.so']
     runtime += [str(p.relative_to(ROOT)) for p in (base/'install').rglob('*') if p.is_file() and not p.is_symlink()]
     paths=[]
     for kind,members in [('source',source),('linux-x86_64',runtime)]:

@@ -1,0 +1,35 @@
+{
+  "status": "STAGED_NOT_APPLIED_NOT_EXECUTED",
+  "scope": "One host gateway diagnostic string; no condition, marshalling, dispatch, lifetime, bounds, ABI, test or provider changes",
+  "file": "src/host_bridge.c",
+  "before_sha256": "42d1353e29b10ac2fc1a60a8afdf1e5bd5f0b1662785bdc32a6fcdcc4c51a921",
+  "after_sha256": "1284dafed08802e66993bd3afc33ff3569fdc85694ea02060c4f34d4438cf9a1",
+  "mode": "0644",
+  "old_diagnostic": "host service requires a bounded managed array",
+  "new_diagnostic": "host service requires a bounded managed array from a live managed allocation",
+  "diagnostic_byte_count": 76,
+  "host_error_buffer_bytes": 2048,
+  "reviewed_site": "array_view failure return; all existing boolean checks remain byte-identical",
+  "assertion_compatibility": {
+    "tests/test_web_backend.py:105": "Substring managed allocation is restored for Null; malformed UTF8 still reaches its unchanged web-text diagnostic.",
+    "tests/test_xml.py:478": "Substring bounded managed array remains unchanged.",
+    "tests/test_compiler_semantics.py:306-307": "Existing complete old prefix remains; forbidden pointer outside managed allocation phrase is still absent.",
+    "other_managed_allocation_assertions": "Compiler pointer arithmetic/dereference/class-reference failures use their independent unchanged messages."
+  },
+  "unchanged_test_sha256": {
+    "tests/test_web_backend.py": "2fe33ffe5821e30a3e673e6b307150f0978a3a829dba05d6e1ac9a9c68b088cf",
+    "tests/test_xml.py": "5db33c84c2029755de9a564e9060514ac980eff0ba733ee591cf7593f3ca8ef5",
+    "tests/test_compiler_semantics.py": "7c61f74f04af48415e1365108db13fdaa959266aee8840c3128e446c88a3d307",
+    "tests/test_sys_stdlib.py": "7eca0f1a51ddd78ca2ef3baaa96de2d3734e162c146f5327e64c5f60f011bfc7",
+    "tests/test_legacy_compatibility.py": "0d65289addb86971d4010a4f37c162497ff83a7d0d89f755cb6b02fe3ad77c0b",
+    "tests/test_class_value_arrays.py": "b1f9e7eba92935ef35049713e0f24944207f319193dc408ed4e6786c87251984"
+  },
+  "focused_validation_plan": [
+    "Existing WebBackend.test_invalid_native_text_and_null_rejected unchanged, including malformed UTF8 and Null subcases.",
+    "Existing XML null/zero/negative/oversized count and valid UTF8 BOM method unchanged.",
+    "Existing compiler null-gateway rejection, nonnull lifetime/pointer bounds, and valid ranges/references/free(NULL) methods unchanged."
+  ],
+  "canonical_source_unchanged": true,
+  "provider_rebuild_needed": false,
+  "executed_test_credit": false
+}

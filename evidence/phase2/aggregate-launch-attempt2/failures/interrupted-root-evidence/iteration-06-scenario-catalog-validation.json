@@ -1,0 +1,586 @@
+{
+  "format": 1,
+  "scope": "scenario-catalog-structure",
+  "stage": "final editorial corrections applied; final322-row refresh",
+  "status": "PASS",
+  "qualifies_product": false,
+  "qualifies_native_target": false,
+  "markdown": {
+    "path": "docs/TEST-SCENARIOS.md",
+    "sha256": "98283ca38e4aff3a4f4eb43aea25468c7836fa40cc75af5936598e70fb1832e5"
+  },
+  "csv": {
+    "path": "docs/TEST-SCENARIOS.csv",
+    "sha256": "6587ec2f3334d7cb8ac355de8056e1dca937a75b9d7de321e4329a595303fd1a",
+    "columns": [
+      "section",
+      "id",
+      "setup_action",
+      "required_result",
+      "automation",
+      "status"
+    ],
+    "records": 322,
+    "unique_ids": 322,
+    "all_rows_have_six_fields": true,
+    "exact_cell_roundtrip": true
+  },
+  "section_counts": {
+    "1. Source envelope, encodings and filenames": 14,
+    "2. Include resolution and preprocessing": 15,
+    "3. Scalar semantics and numeric boundaries": 23,
+    "4. Functions, overloads, defaults and qualifiers": 20,
+    "5. Objects, arrays, control flow and destruction": 29,
+    "6. Module interfaces and archive linking": 11,
+    "7. EXZ container, XZ compression and byte padding": 14,
+    "8. Actual command bytecode and terminal dispatch": 18,
+    "9. Host service boundary and native resource lifetime": 13,
+    "10. Sys library behavior and independent algorithms": 21,
+    "11. Tasks, locks and scheduling": 18,
+    "12. Public embedding, callbacks and VM cleanup": 18,
+    "13. Native process, filesystem and installed layout": 12,
+    "14. Pinned sources, packages, evidence and repeatability": 16,
+    "15. Performance, endurance and failure recovery": 7,
+    "16. Class-value arrays and ownership": 40,
+    "17. Historical source-form compatibility": 14,
+    "18. Native evidence and ABI transition": 19
+  },
+  "status_counts": {
+    "Automated": 295,
+    "Automated; FIFO support required": 1,
+    "Automated; symlink portion requires host support": 2,
+    "Automated; allocator-fill portion requires glibc": 1,
+    "Automated with verified native artifact roles; each native target needs its own run": 2,
+    "Known defect": 1,
+    "Manual/native": 8,
+    "Automated; threaded SDK required": 1,
+    "Automated current export regression; broad upstream execution is historical": 1,
+    "Automated upstream; execution scope determined by matching receipt": 1,
+    "Blocked": 1,
+    "Historical five-patch run; AF_UNIX subcase blocked": 1,
+    "Linux Make tests executed; CMake execution unavailable here": 1,
+    "Automated; native Windows still required": 1,
+    "Automated check in runner; target execution pending": 1,
+    "Automated; final receipt requires the frozen inputs": 1,
+    "Manual release review": 1,
+    "Executed measurement": 2
+  },
+  "automation_index_paths": [
+    {
+      "code": "DRIVER",
+      "path": "tests/test_driver_hardening.py",
+      "kind": "file"
+    },
+    {
+      "code": "ARGS",
+      "path": "tests/test_main_arguments.py",
+      "kind": "file"
+    },
+    {
+      "code": "PP",
+      "path": "tests/test_preprocessor.py",
+      "kind": "file"
+    },
+    {
+      "code": "PPC",
+      "path": "tests/test_preprocessor_native.c",
+      "kind": "file"
+    },
+    {
+      "code": "SEM",
+      "path": "tests/test_compiler_semantics.py",
+      "kind": "file"
+    },
+    {
+      "code": "LANG",
+      "path": "tests/test_language_completion.py",
+      "kind": "file"
+    },
+    {
+      "code": "ARR",
+      "path": "tests/test_class_value_arrays.py",
+      "kind": "file"
+    },
+    {
+      "code": "ARRMODEL",
+      "path": "tests/test_array_value_models.py",
+      "kind": "file"
+    },
+    {
+      "code": "LEGACY",
+      "path": "tests/test_legacy_compatibility.py",
+      "kind": "file"
+    },
+    {
+      "code": "NATIVEPROOF",
+      "path": "tests/test_native_evidence.py",
+      "kind": "file"
+    },
+    {
+      "code": "NATIVEPROOF",
+      "path": "tools/native_evidence.py",
+      "kind": "file"
+    },
+    {
+      "code": "NUM",
+      "path": "tests/test_numeric_edges.py",
+      "kind": "file"
+    },
+    {
+      "code": "INT",
+      "path": "tests/test_integration.py",
+      "kind": "file"
+    },
+    {
+      "code": "FUZZ",
+      "path": "tests/test_compiler_fuzz.c",
+      "kind": "file"
+    },
+    {
+      "code": "EXZC",
+      "path": "tests/test_exz.c",
+      "kind": "file"
+    },
+    {
+      "code": "EXZ",
+      "path": "tests/test_exz.py",
+      "kind": "file"
+    },
+    {
+      "code": "TOOLS",
+      "path": "tests/test_tool_images.py",
+      "kind": "file"
+    },
+    {
+      "code": "HOST",
+      "path": "tests/test_host_services.c",
+      "kind": "file"
+    },
+    {
+      "code": "SYS",
+      "path": "tests/test_sys_stdlib.py",
+      "kind": "file"
+    },
+    {
+      "code": "REPLAY",
+      "path": "tests/test_stdlib_replay.py",
+      "kind": "file"
+    },
+    {
+      "code": "MODEL",
+      "path": "tests/test_stdlib_models.py",
+      "kind": "file"
+    },
+    {
+      "code": "ORIGINAL",
+      "path": "tests/test_original_conformance.py",
+      "kind": "file"
+    },
+    {
+      "code": "ORIGINAL",
+      "path": "tests/replay_original_language.py",
+      "kind": "file"
+    },
+    {
+      "code": "ORIGINAL",
+      "path": "tests/replay_original_preprocessor.py",
+      "kind": "file"
+    },
+    {
+      "code": "INVENTORY",
+      "path": "tests/inventory_original_examples.py",
+      "kind": "file"
+    },
+    {
+      "code": "EMB",
+      "path": "tests/test_parrot_bridge.c",
+      "kind": "file"
+    },
+    {
+      "code": "CALLBACK",
+      "path": "tests/test_parrot_callback.c",
+      "kind": "file"
+    },
+    {
+      "code": "CALLBACK",
+      "path": "tests/fixtures/parrot_callback/",
+      "kind": "directory"
+    },
+    {
+      "code": "LIFE",
+      "path": "tests/test_parrot_bridge_stress.c",
+      "kind": "file"
+    },
+    {
+      "code": "LIFE",
+      "path": "tests/test_parrot_lifetime_paths.c",
+      "kind": "file"
+    },
+    {
+      "code": "LIFE",
+      "path": "tests/test_parrot_lifetime.c",
+      "kind": "file"
+    },
+    {
+      "code": "OFFSET",
+      "path": "tests/test_parrot_offsets.c",
+      "kind": "file"
+    },
+    {
+      "code": "RANDOM",
+      "path": "tests/test_parrot_random.c",
+      "kind": "file"
+    },
+    {
+      "code": "WORD",
+      "path": "tests/test_parrot_integer_ops.py",
+      "kind": "file"
+    },
+    {
+      "code": "ALARM",
+      "path": "tests/test_parrot_alarm.c",
+      "kind": "file"
+    },
+    {
+      "code": "STL",
+      "path": "tests/test_sys_stl.py",
+      "kind": "file"
+    },
+    {
+      "code": "COMPAT",
+      "path": "tests/test_sys_compatibility.py",
+      "kind": "file"
+    },
+    {
+      "code": "EXT",
+      "path": "tests/test_sys_extended.py",
+      "kind": "file"
+    },
+    {
+      "code": "EXTBR",
+      "path": "tests/test_extended_bridge.c",
+      "kind": "file"
+    },
+    {
+      "code": "FULLSAN",
+      "path": "tools/qualify_sanitized_commands.py",
+      "kind": "file"
+    },
+    {
+      "code": "RACE",
+      "path": "tools/qualify_race.py",
+      "kind": "file"
+    },
+    {
+      "code": "PLATFORM",
+      "path": "tests/test_platform.c",
+      "kind": "file"
+    },
+    {
+      "code": "PLATFORM",
+      "path": "tests/test_native_launch.py",
+      "kind": "file"
+    },
+    {
+      "code": "PATCH",
+      "path": "tests/test_parrot_patches.py",
+      "kind": "file"
+    },
+    {
+      "code": "DIST",
+      "path": "tests/test_distribution_tools.py",
+      "kind": "file"
+    },
+    {
+      "code": "CLEAN",
+      "path": "tools/check_clean_build.py",
+      "kind": "file"
+    },
+    {
+      "code": "RECEIPT",
+      "path": "tests/test_release_evidence.py",
+      "kind": "file"
+    },
+    {
+      "code": "NATIVE",
+      "path": "tools/qualify_native.py",
+      "kind": "file"
+    },
+    {
+      "code": "LINUX",
+      "path": "tools/qualify_linux.py",
+      "kind": "file"
+    }
+  ],
+  "inline_automation_paths": [
+    {
+      "scenario": "THR-010",
+      "reference": "evidence/parrot-task-proof.json",
+      "resolved_paths": [
+        "evidence/parrot-task-proof.json"
+      ]
+    },
+    {
+      "scenario": "VM-013",
+      "reference": "t/pmc/bytebuffer*.t",
+      "resolved_paths": [
+        "vendor/parrot-master/t/pmc/bytebuffer.t",
+        "vendor/parrot-master/t/pmc/bytebuffer2.t"
+      ]
+    },
+    {
+      "scenario": "VM-013",
+      "reference": "t/pmc/stringbuilder.t",
+      "resolved_paths": [
+        "vendor/parrot-master/t/pmc/stringbuilder.t"
+      ]
+    },
+    {
+      "scenario": "VM-013",
+      "reference": "t/pmc/hash.t",
+      "resolved_paths": [
+        "vendor/parrot-master/t/pmc/hash.t"
+      ]
+    },
+    {
+      "scenario": "VM-013",
+      "reference": "t/op/string*.t",
+      "resolved_paths": [
+        "vendor/parrot-master/t/op/string.t",
+        "vendor/parrot-master/t/op/string_cclass.t",
+        "vendor/parrot-master/t/op/string_cmp.t",
+        "vendor/parrot-master/t/op/string_cs.t",
+        "vendor/parrot-master/t/op/string_mem.t",
+        "vendor/parrot-master/t/op/stringu.t"
+      ]
+    },
+    {
+      "scenario": "VM-014",
+      "reference": "t/pmc/namespace*.t",
+      "resolved_paths": [
+        "vendor/parrot-master/t/pmc/namespace-old.t",
+        "vendor/parrot-master/t/pmc/namespace-subs.t",
+        "vendor/parrot-master/t/pmc/namespace.t"
+      ]
+    },
+    {
+      "scenario": "VM-014",
+      "reference": "t/pmc/context.t",
+      "resolved_paths": [
+        "vendor/parrot-master/t/pmc/context.t"
+      ]
+    },
+    {
+      "scenario": "VM-014",
+      "reference": "t/pmc/packfile*.t",
+      "resolved_paths": [
+        "vendor/parrot-master/t/pmc/packfile.t",
+        "vendor/parrot-master/t/pmc/packfileannotation.t",
+        "vendor/parrot-master/t/pmc/packfileannotations.t",
+        "vendor/parrot-master/t/pmc/packfilebytecodesegment.t",
+        "vendor/parrot-master/t/pmc/packfileconstanttable.t",
+        "vendor/parrot-master/t/pmc/packfiledirectory.t",
+        "vendor/parrot-master/t/pmc/packfileopmap.t",
+        "vendor/parrot-master/t/pmc/packfilerawsegment.t",
+        "vendor/parrot-master/t/pmc/packfilesegment.t",
+        "vendor/parrot-master/t/pmc/packfileview.t"
+      ]
+    },
+    {
+      "scenario": "VM-014",
+      "reference": "t/pmc/schedulermessage.t",
+      "resolved_paths": [
+        "vendor/parrot-master/t/pmc/schedulermessage.t"
+      ]
+    },
+    {
+      "scenario": "VM-015",
+      "reference": "evidence/sanitizer-host-probe.json",
+      "resolved_paths": [
+        "evidence/sanitizer-host-probe.json"
+      ]
+    },
+    {
+      "scenario": "VM-016",
+      "reference": "evidence/parrot-upstream-five-patch-sanitizer.*",
+      "resolved_paths": [
+        "evidence/parrot-upstream-five-patch-sanitizer.json",
+        "evidence/parrot-upstream-five-patch-sanitizer.log"
+      ]
+    },
+    {
+      "scenario": "NAT-010",
+      "reference": "tools/build_native.ps1",
+      "resolved_paths": [
+        "tools/build_native.ps1"
+      ]
+    },
+    {
+      "scenario": "PERF-001",
+      "reference": "evidence/compiler-performance-baseline.json",
+      "resolved_paths": [
+        "evidence/compiler-performance-baseline.json"
+      ]
+    },
+    {
+      "scenario": "PERF-002",
+      "reference": "evidence/compiler-performance-optimized.json",
+      "resolved_paths": [
+        "evidence/compiler-performance-optimized.json"
+      ]
+    }
+  ],
+  "test_method_counts_at_review": {
+    "tests/test_class_value_arrays.py": {
+      "methods": 52,
+      "sha256": "b1f9e7eba92935ef35049713e0f24944207f319193dc408ed4e6786c87251984",
+      "kind": "source inspection only; not an execution receipt"
+    },
+    "tests/test_legacy_compatibility.py": {
+      "methods": 18,
+      "sha256": "0d65289addb86971d4010a4f37c162497ff83a7d0d89f755cb6b02fe3ad77c0b",
+      "kind": "source inspection only; not an execution receipt"
+    },
+    "tests/test_array_value_models.py": {
+      "methods": 3,
+      "sha256": "d460f45904616a45f524dab6e5e2119828faa99bf90bd2c75c27bcf8e78631f8",
+      "kind": "source inspection only; not an execution receipt"
+    },
+    "tests/test_native_evidence.py": {
+      "methods": 28,
+      "sha256": "8ce3037d9bc41db2e1f01c19b7b189c3cb5aa856f1e8ba5deff985950003d6ce",
+      "kind": "source inspection only; not an execution receipt"
+    },
+    "tests/test_tool_images.py": {
+      "methods": 24,
+      "sha256": "c93d4bac22aaff58094d51c090f6b4631d2a726d7f2beb62d2511248f9947b75",
+      "kind": "source inspection only; not an execution receipt"
+    },
+    "tests/test_driver_hardening.py": {
+      "methods": 21,
+      "sha256": "044004b297057e2775f361a911046500ef279f91ff424b3b1072bd241d9d4832",
+      "kind": "source inspection only; not an execution receipt"
+    },
+    "tests/test_language_completion.py": {
+      "methods": 58,
+      "sha256": "ce355a2a4359b7f58970c3c20973b77429486ff4e84cad4e8c65782ff8c4201f",
+      "kind": "source inspection only; not an execution receipt"
+    },
+    "tests/test_release_evidence.py": {
+      "methods": 20,
+      "sha256": "e749a7598be2d1754c3a1e2fd1a2457161dd20f68064e33e3ff242e606e98f2f",
+      "kind": "source inspection only; not an execution receipt"
+    },
+    "tests/test_main_arguments.py": {
+      "methods": 11,
+      "sha256": "ba1d652352983cce25a9433652b6b0e26bcc8fb1ce54ddf039a4719800ac3a27",
+      "kind": "source inspection only; not an execution receipt"
+    },
+    "tests/test_sys_stdlib.py": {
+      "methods": 22,
+      "sha256": "7eca0f1a51ddd78ca2ef3baaa96de2d3734e162c146f5327e64c5f60f011bfc7",
+      "kind": "source inspection only; not an execution receipt"
+    }
+  },
+  "scope_notes": [
+    "CSV preserves the current Markdown cells verbatim; Automated means a mapped test exists, not a current product or native-platform PASS.",
+    "NVE-001 through NVE-014 are synthetic native-evidence verifier/parser fixture coverage; no foreign native commands are executed by those validator tests.",
+    "NVE-018 and NVE-019 concern gate behavior/fingerprint verification and do not qualify native target execution.",
+    "Actual Linux artifact-manifest/fixture/relocation smoke is separately recorded in evidence/iteration-06-native-binding-smoke.json; it is not a CMake installation or non-Linux native qualification.",
+    "The actual native runner prerequisite refusal is BLOCKED, as recorded in evidence/qualification-preflight-06-native-installation.json.",
+    "Historical upstream/performance evidence references resolve, but historical results do not qualify changed source or binaries.",
+    "No implementation or test suite was run or changed by this catalog audit. Required product and native execution outcomes remain in their separate matching receipts."
+  ],
+  "audit_findings": [],
+  "supported_language": {
+    "path": "docs/SUPPORTED-LANGUAGE.md",
+    "sha256": "e3625c2023f01564927117f64393ecae253e36dd106f62f267c5adff0e3efe8e"
+  },
+  "new_shutdown_scenario_methods": {
+    "CVA-034": {
+      "path": "tests/test_class_value_arrays.py",
+      "methods": [
+        "test_uncaught_main_exception_cleans_local_task_local_and_global_owners",
+        "test_uncaught_main_exception_finishes_cross_archive_owners_once"
+      ]
+    },
+    "CVA-035": {
+      "path": "tests/test_class_value_arrays.py",
+      "methods": [
+        "test_uncaught_main_exception_drains_tasks_and_preserves_original_error"
+      ]
+    },
+    "CVA-036": {
+      "path": "tests/test_class_value_arrays.py",
+      "methods": [
+        "test_main_exception_cleanup_failure_is_terminal",
+        "test_normal_tls_failure_finishes_globals_without_duplicate_cleanup",
+        "test_normal_global_failure_does_not_repeat_finished_tls_cleanup"
+      ]
+    },
+    "CVA-037": {
+      "path": "tests/test_class_value_arrays.py",
+      "methods": [
+        "test_caught_main_return_cleanup_error_restores_task_start_capability"
+      ]
+    },
+    "CVA-038": {
+      "path": "tests/test_class_value_arrays.py",
+      "methods": [
+        "test_main_cleanup_rejects_new_tasks_before_lifetime_teardown",
+        "test_normal_shutdown_drains_children_in_reused_registry_slots"
+      ]
+    },
+    "CVA-039": {
+      "path": "tests/test_class_value_arrays.py",
+      "methods": [
+        "test_terminal_exit_stops_outer_function_and_field_cleanup",
+        "test_terminal_exit_bypasses_constructor_and_initializer_abort_guards",
+        "test_terminal_clone_abort_skips_completed_array_prefix_and_outer_owners"
+      ]
+    },
+    "CVA-040": {
+      "path": "tests/test_class_value_arrays.py",
+      "methods": [
+        "test_shutdown_reentry_does_not_repeat_owner_destruction",
+        "test_normal_global_failure_does_not_repeat_finished_tls_cleanup"
+      ]
+    }
+  },
+  "resolved_audit_findings": [
+    "Removed the stale unsupported by-value class-array boundary; actual remaining array restrictions are explicit.",
+    "Removed the stale unsupported historical alias/nested-class/New()/dollar-method boundary; flat-package and locally-declared-owner restrictions remain explicit.",
+    "NVE-001 now identifies synthetic parser fixtures, and section18 explicitly separates verifier coverage from real native execution.",
+    "CVA-034 through CVA-040 map to existing focused shutdown/recovery methods. Source method count is52, not a newly executed test result.",
+    "CVA-032 count is correct:20 checkpoints x3 banks x6 observations x2 compilation modes =720 observed values; each mode performs80 model operations.",
+    "OBJ-016 now maps both SEM and ARR, including the actual unsupported class-array-form rejection fixtures.",
+    "CMD-011 and CMD-012 now describe automation through actual native artifact roles and retain the requirement for a separate target-host run."
+  ],
+  "markdown_unchanged_during_refresh": true,
+  "editorial_rows": {
+    "OBJ-016": {
+      "section": "5. Objects, arrays, control flow and destruction",
+      "id": "OBJ-016",
+      "setup_action": "Request invalid void arrays or unsupported class-array forms.",
+      "required_result": "Explicit checked rejection; never fake success.",
+      "automation": "SEM, ARR",
+      "status": "Automated"
+    },
+    "CMD-011": {
+      "section": "8. Actual command bytecode and terminal dispatch",
+      "id": "CMD-011",
+      "setup_action": "Relocate installation and clear PATH/loader search overrides.",
+      "required_result": "Commands locate their own command images and native runtime.",
+      "automation": "TOOLS, NATIVE",
+      "status": "Automated with verified native artifact roles; each native target needs its own run"
+    },
+    "CMD-012": {
+      "section": "8. Actual command bytecode and terminal dispatch",
+      "id": "CMD-012",
+      "setup_action": "Remove or corrupt the command image.",
+      "required_result": "Fail before a terminal request; no C parser fallback.",
+      "automation": "TOOLS, NATIVE",
+      "status": "Automated with verified native artifact roles; each native target needs its own run"
+    }
+  }
+}

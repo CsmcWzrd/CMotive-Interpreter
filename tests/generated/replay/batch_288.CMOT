@@ -1,0 +1,148 @@
+#####CMotive
+I32 Case288 () {
+obj : Ascii;
+actual : I32 = obj.IsAscii((I32)(186));
+If (actual != (I32)(0)) { Println("case 288: Ascii.IsAscii result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case289 () {
+obj : Ascii;
+actual : I32 = obj.IsAscii((I32)(-8));
+If (actual != (I32)(0)) { Println("case 289: Ascii.IsAscii result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case290 () {
+obj : Ascii;
+actual : I32 = obj.IsAscii((I32)(58));
+If (actual != (I32)(1)) { Println("case 290: Ascii.IsAscii result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case291 () {
+obj : Ascii;
+actual : I32 = obj.IsAscii((I32)(-46));
+If (actual != (I32)(0)) { Println("case 291: Ascii.IsAscii result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case292 () {
+obj : Ascii;
+actual : I32 = obj.IsAscii((I32)(230));
+If (actual != (I32)(0)) { Println("case 292: Ascii.IsAscii result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case293 () {
+obj : Ascii;
+actual : I32 = obj.IsAscii((I32)(196));
+If (actual != (I32)(0)) { Println("case 293: Ascii.IsAscii result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case294 () {
+obj : Ascii;
+actual : I32 = obj.IsAscii((I32)(47));
+If (actual != (I32)(1)) { Println("case 294: Ascii.IsAscii result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case295 () {
+obj : Ascii;
+actual : I32 = obj.IsAscii((I32)(-134));
+If (actual != (I32)(0)) { Println("case 295: Ascii.IsAscii result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case296 () {
+obj : Ascii;
+actual : I32 = obj.IsAscii((I32)(335));
+If (actual != (I32)(0)) { Println("case 296: Ascii.IsAscii result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case297 () {
+obj : Ascii;
+actual : I32 = obj.IsAscii((I32)(-101));
+If (actual != (I32)(0)) { Println("case 297: Ascii.IsAscii result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case298 () {
+obj : Ascii;
+actual : I32 = obj.IsAscii((I32)(-148));
+If (actual != (I32)(0)) { Println("case 298: Ascii.IsAscii result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case299 () {
+obj : Ascii;
+actual : I32 = obj.IsAscii((I32)(-144));
+If (actual != (I32)(0)) { Println("case 299: Ascii.IsAscii result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case300 () {
+obj : Ascii;
+actual : I32 = obj.IsAscii((I32)(483));
+If (actual != (I32)(0)) { Println("case 300: Ascii.IsAscii result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case301 () {
+obj : Ascii;
+actual : I32 = obj.IsAscii((I32)(221));
+If (actual != (I32)(0)) { Println("case 301: Ascii.IsAscii result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case302 () {
+obj : Ascii;
+actual : I32 = obj.IsAscii((I32)(324));
+If (actual != (I32)(0)) { Println("case 302: Ascii.IsAscii result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case303 () {
+obj : Ascii;
+actual : I32 = obj.IsAscii((I32)(-97));
+If (actual != (I32)(0)) { Println("case 303: Ascii.IsAscii result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case304 () {
+obj : Ascii;
+actual : I32 = obj.IsBlank((I32)(-163));
+If (actual != (I32)(0)) { Println("case 304: Ascii.IsBlank result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case305 () {
+obj : Ascii;
+actual : I32 = obj.IsBlank((I32)(319));
+If (actual != (I32)(0)) { Println("case 305: Ascii.IsBlank result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case306 () {
+obj : Ascii;
+actual : I32 = obj.IsBlank((I32)(82));
+If (actual != (I32)(0)) { Println("case 306: Ascii.IsBlank result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case307 () {
+obj : Ascii;
+actual : I32 = obj.IsBlank((I32)(232));
+If (actual != (I32)(0)) { Println("case 307: Ascii.IsBlank result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case308 () {
+obj : Ascii;
+actual : I32 = obj.IsBlank((I32)(-34));
+If (actual != (I32)(0)) { Println("case 308: Ascii.IsBlank result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case309 () {
+obj : Ascii;
+actual : I32 = obj.IsBlank((I32)(30));
+If (actual != (I32)(0)) { Println("case 309: Ascii.IsBlank result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case310 () {
+obj : Ascii;
+actual : I32 = obj.IsBlank((I32)(420));
+If (actual != (I32)(0)) { Println("case 310: Ascii.IsBlank result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case311 () {
+obj : Ascii;
+actual : I32 = obj.IsBlank((I32)(222));
+If (actual != (I32)(0)) { Println("case 311: Ascii.IsBlank result"); Println(actual); Return 1; }
+Return 0; }
+I32 main () {
+If (Case288() != 0) { Return 1; }
+If (Case289() != 0) { Return 1; }
+If (Case290() != 0) { Return 1; }
+If (Case291() != 0) { Return 1; }
+If (Case292() != 0) { Return 1; }
+If (Case293() != 0) { Return 1; }
+If (Case294() != 0) { Return 1; }
+If (Case295() != 0) { Return 1; }
+If (Case296() != 0) { Return 1; }
+If (Case297() != 0) { Return 1; }
+If (Case298() != 0) { Return 1; }
+If (Case299() != 0) { Return 1; }
+If (Case300() != 0) { Return 1; }
+If (Case301() != 0) { Return 1; }
+If (Case302() != 0) { Return 1; }
+If (Case303() != 0) { Return 1; }
+If (Case304() != 0) { Return 1; }
+If (Case305() != 0) { Return 1; }
+If (Case306() != 0) { Return 1; }
+If (Case307() != 0) { Return 1; }
+If (Case308() != 0) { Return 1; }
+If (Case309() != 0) { Return 1; }
+If (Case310() != 0) { Return 1; }
+If (Case311() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

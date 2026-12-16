@@ -1,0 +1,15 @@
+{
+  "status": "CANONICAL_LINK_RECIPE_CORRECTED",
+  "cause": "Before relocation a fresh private libcurl has no RUNPATH. The network feature probe must provide a private link-time search path for transitive DT_NEEDED providers, including libngtcp2_crypto_ossl.so.0.",
+  "correction": "Add -Wl,-rpath-link,<private install/lib> to the canonical and incremental feature-probe link command; no loader override or system fallback.",
+  "compile_only_verification": "evidence/phase2/provider/link-fix-probe/result.json",
+  "preserved_prior_execution": "evidence/phase2/provider/pre-link-fix/retention.json",
+  "recipe_sha256": "4ae4b7407b3c71a8340b9f233358a17cfa251168ca9ab6ccb4158fe47d3eec5b",
+  "selected_providers_must_be_rebuilt": [
+    "curl",
+    "libxml2",
+    "pcre2",
+    "icu"
+  ],
+  "ready_published": false
+}

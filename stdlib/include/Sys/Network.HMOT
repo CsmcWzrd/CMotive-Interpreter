@@ -94,6 +94,7 @@ Class IMAPClient NonCopyable {
         Int32 ReadBody buffer : Char* offset : Int32 count : Int32 () { Return cmotive_sys_transfer_body_read(handle, buffer, offset, count); }
         Char* ResponseHeaders () { Return cmotive_sys_transfer_response_headers(handle); }
         Int32 AllowPlaintext enabled : Boolean () { Return cmotive_sys_transfer_plaintext(handle, enabled); }
+        Int32 RequireRev2 enabled : Boolean () { Return cmotive_sys_transfer_imap_rev2(handle, enabled); }
         Int32 Fetch url : Char* () { Return cmotive_sys_transfer_perform(handle, "DEFAULT", url, "", 0); }
         Int32 Command url : Char* command : Char* () { Return cmotive_sys_transfer_perform(handle, command, url, "", 0); }
     }

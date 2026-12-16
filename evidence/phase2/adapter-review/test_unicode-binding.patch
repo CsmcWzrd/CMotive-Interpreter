@@ -1,0 +1,54 @@
+--- a/tests/test_unicode.py
++++ b/tests/test_unicode.py
+@@ -16,11 +16,12 @@
+ import unicodedata
+ import unittest
+ 
++from native_tools import command_path
++
+ ROOT=Path(__file__).resolve().parents[1]
+-BCC=Path(os.environ.get("CMOTIVE_TEST_COMPILER",os.environ.get("CMOTIVE_BCC",str(ROOT/"bin/CMotiveBCC"))))
+-VM=Path(os.environ.get("CMOTIVE_TEST_VM",os.environ.get("CMOTIVE_VM",str(ROOT/"bin/CMotive"))))
+ sys.path.insert(0,str(ROOT/"tools"))
+ import network_build
++from native_evidence import clean_loader_environment
+ 
+ NORMAL_GROUPS=("descriptor_contract","initialization_profile","utf8_validation","normalization_vectors",
+                "folding_vectors","locale_vectors","phase_status_contract","capacity_and_aliasing",
+@@ -40,16 +41,17 @@
+         archive=source.with_suffix(".exz")
+         prefix="Plugin Sys::Unicode;\nPlugin Sys::File;\n" if headers else ""
+         source.write_text("#####CMotive\n"+prefix+body+"\n#####CMotive-End\n",encoding="utf-8")
+-        command=[str(BCC),str(source),"-o",str(archive)]
++        command=[str(command_path("compiler")),str(source),"-o",str(archive)]
+         command += ["-I",str(ROOT/"stdlib/include")] if headers else ["--link",str(ROOT/"stdlib/Sys.exz")]
+-        result=subprocess.run(command,cwd=self.directory,capture_output=True,timeout=90)
++        result=subprocess.run(command,cwd=self.directory,capture_output=True,timeout=90,
++                              env=clean_loader_environment())
+         self.assertEqual(result.returncode,0,(result.stdout+result.stderr).decode("utf-8","replace"))
+         self.assertTrue(archive.is_file())
+         return archive
+ 
+     def execute(self,archive,*arguments,environment=None):
+-        result=subprocess.run([str(VM),str(archive),"--",*map(str,arguments)],cwd=self.directory,
+-                              env=environment,capture_output=True,timeout=60)
++        result=subprocess.run([str(command_path("vm")),str(archive),"--",*map(str,arguments)],cwd=self.directory,
++                              env=clean_loader_environment(environment),capture_output=True,timeout=60)
+         self.assertEqual(result.returncode,0,(result.stdout+result.stderr).decode("utf-8","replace"))
+         self.assertEqual(result.stderr,b"")
+         return result.stdout.decode("utf-8","strict")
+@@ -228,10 +230,11 @@
+         if profile!="disabled":
+             command += ["-L"+str(prefix/"lib"),"-Wl,-rpath,"+str(prefix/"lib"),"-licuuc","-licudata"]
+         command += ["-lm","-pthread","-o",str(binary)]
+-        built=subprocess.run(command,cwd=ROOT,capture_output=True,timeout=180)
++        environment=clean_loader_environment()
++        built=subprocess.run(command,cwd=ROOT,env=environment,capture_output=True,timeout=180)
+         self.assertEqual(built.returncode,0,(built.stdout+built.stderr).decode("utf-8","replace"))
+-        environment=dict(os.environ,LC_ALL="C",ASAN_OPTIONS="detect_leaks=0:halt_on_error=1",
+-                         UBSAN_OPTIONS="halt_on_error=1:print_stacktrace=1")
++        environment.update(LC_ALL="C",ASAN_OPTIONS="detect_leaks=0:halt_on_error=1",
++                           UBSAN_OPTIONS="halt_on_error=1:print_stacktrace=1")
+         cases=[((),NORMAL_GROUPS),(('init-failure',),("initialization_failure_cached",)),
+                (('concurrent-first',),("concurrent_first_use",)),(('ambient-default',),("explicit_root_ignores_ambient",))]
+         if profile=="disabled":cases=[((),("descriptor_contract","disabled_profile"))]

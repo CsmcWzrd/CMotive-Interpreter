@@ -21,7 +21,7 @@ import zipfile
 
 from qualify_native import save_receipt
 import network_build
-from native_evidence import sanitizer_runtime_pins
+from native_evidence import sanitizer_runtime_pins, audit_linux_runtime, runtime_libraries
 from qualify_native_components import verify_patch_targets
 from release_gate import source_fingerprint, test_fingerprint, current_binary_hashes
 
@@ -87,6 +87,7 @@ def main():
               'completed_interpreted_suites': 0, 'whole_vm_instrumented': False,
               'limitations': ['Executed paths only; race detection does not prove race freedom.',
                               'Managed CMotive tasks use one owning interpreter and cooperative scheduling.',
+                              'The new adapter/registry contracts are TSan-built; their external provider DSOs are ordinary private source builds.',
                               'No unavailable detector check is counted as completed.']}
     EVIDENCE.mkdir(exist_ok=True)
     (ROOT / 'build').mkdir(exist_ok=True)
@@ -207,6 +208,43 @@ def main():
         report['components'].append({'name': 'host-services', 'status': 'PASS', 'whole_vm_instrumented': False,
                                      'binary_sha256': digest(host), 'run_log': row['log'], 'run_log_sha256': row['log_sha256']})
         report['completed_native_components'] = 1
+        # These C contracts instrument the adapter, registry and included
+        # first-party helpers with TSan. External provider DSOs are the ordinary
+        # pinned SDK; this makes no claim that their internals are instrumented.
+        for name, marker in (
+                ('xml', r'^xml: ([1-9][0-9]*) checks passed\n\Z'),
+                ('regex', r'^regex native: ([1-9][0-9]*) checks passed\n\Z'),
+                ('unicode', r'^Unicode native: ([1-9][0-9]*) checks passed\n\Z')):
+            binary = work / name
+            extensions = [p for p in network_build.extension_sources(snapshot)
+                          if Path(p).name != 'host_' + name + '.c']
+            run(name + '-build', [cc, '-std=c11', *FLAGS, '-Wall', '-Wextra', '-Werror', '-pedantic', '-Isrc',
+                *network_build.compile_flags(snapshot), 'tests/test_' + name + '.c',
+                'src/host_services.c', 'src/platform.c', *extensions,
+                *[flag for flag in network_build.link_flags(snapshot) if not flag.startswith('-Wl,-rpath,')],
+                '-Wl,-rpath,$ORIGIN/project/3rd_party/install/lib', '-lm', '-pthread', '-o', binary], snapshot)
+            row, text = run(name, [binary], snapshot, timeout=120)
+            completed = re.search(marker, text, re.MULTILINE)
+            require(completed, name + ' native contract did not report completed checks')
+            result = {'name': name, 'status': 'PASS', 'whole_vm_instrumented': False,
+                      'external_provider_instrumented': False, 'checks': int(completed.group(1)),
+                      'binary_sha256': digest(binary), 'run_log': row['log'], 'run_log_sha256': row['log_sha256']}
+            if name == 'unicode':
+                # A fresh process is essential: pthread_once must still be
+                # uninitialized when four barrier-synchronized threads call it.
+                first, output = run('unicode-concurrent-first', [binary, 'concurrent-first'], snapshot, timeout=120)
+                matched = re.fullmatch(r'Unicode group concurrent_first_use: ([1-9][0-9]*) checks passed\nUnicode native: \1 checks passed\n', output)
+                require(matched, 'Unicode simultaneous first-use assertions did not finish')
+                result['concurrent_first_use'] = {'command': first['name'], 'checks': int(matched.group(1)),
+                    'log': first['log'], 'log_sha256': first['log_sha256']}
+            report['components'].append(result)
+            report['completed_native_components'] += 1
+        backend_audit = audit_linux_runtime(work, [work / name for name in ('xml', 'regex', 'unicode')],
+            runtime_libraries(snapshot / '3rd_party/install/lib'), sanitizer_pins=report['sanitizer_runtime_sha256'])
+        backend_audit_path = work / 'native-backend-loader-audit.json'
+        save_receipt(backend_audit_path, backend_audit)
+        report['native_backend_loader_audit'] = {'path': str(backend_audit_path.relative_to(ROOT)),
+            'sha256': digest(backend_audit_path)}
         if args.native_only:
             report['status'] = 'NATIVE_ONLY_PASS'
         else:
@@ -315,7 +353,7 @@ def main():
                 for directory in ('bin', 'lib', 'libexec', 'stdlib')
                 for path in (snapshot / directory).glob('*')
                 if path.is_file() and (directory != 'stdlib' or path.suffix == '.exz')}
-            for filename in ('test_tool_images.py', 'test_sys_stdlib.py', 'test_sys_stl.py', 'test_sys_compatibility.py', 'test_sys_extended.py', 'test_class_value_arrays.py', 'test_array_value_models.py', 'test_formatted_output.py', 'test_format_library.py', 'test_web_backend.py', 'test_backend_services.py', 'test_network_transfer.py', 'test_ssh_snmp.py', 'test_tls_quic.py', 'test_database.py', 'test_noncopyable.py'):
+            for filename in ('test_tool_images.py', 'test_sys_stdlib.py', 'test_sys_stl.py', 'test_sys_compatibility.py', 'test_sys_extended.py', 'test_class_value_arrays.py', 'test_array_value_models.py', 'test_formatted_output.py', 'test_format_library.py', 'test_web_backend.py', 'test_backend_services.py', 'test_network_transfer.py', 'test_ssh_snmp.py', 'test_tls_quic.py', 'test_database.py', 'test_noncopyable.py', 'test_xml.py', 'test_regex.py', 'test_unicode.py'):
                 row, _ = run(filename.removesuffix('.py'), [sys.executable, snapshot / 'tests' / filename], snapshot, timeout=900)
                 report['suites'].append(row); report['completed_interpreted_suites'] += 1
             report['status'] = 'PASS'

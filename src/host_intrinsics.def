@@ -44,6 +44,11 @@ CM_HOST_OP("cmotive_sys_logging_info", "s", 'i')
 CM_HOST_OP("cmotive_sys_logging_warn", "s", 'i')
 CM_HOST_OP("cmotive_sys_logging_error", "s", 'i')
 CM_HOST_OP("cmotive_sys_logging_fatal", "s", 'i')
+CM_HOST_OP("cmotive_sys_logging_set_file", "si", 'i')
+CM_HOST_OP("cmotive_sys_logging_set_console", "i", 'i')
+CM_HOST_OP("cmotive_sys_logging_flush", "", 'i')
+CM_HOST_OP("cmotive_sys_io_read_bytes", "Bi", 'i')
+CM_HOST_OP("cmotive_sys_io_write_bytes", "bi", 'i')
 CM_HOST_OP("cmotive_sys_string_strdup", "s", 's')
 CM_HOST_OP("cmotive_sys_string_trim", "s", 's')
 CM_HOST_OP("cmotive_sys_string_to_upper", "s", 's')
@@ -267,3 +272,6 @@ CM_HOST_OP("cmotive_sys_io_format_ldouble", "sl", 'i')
 #include "quic_intrinsics.def"
 #include "backend_intrinsics.def"
 #include "database_intrinsics.def"
+#include "xml_intrinsics.def"
+#include "regex_intrinsics.def"
+#include "unicode_intrinsics.def"

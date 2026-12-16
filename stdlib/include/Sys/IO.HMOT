@@ -97,6 +97,8 @@ OStream
         Int32 WriteDouble value : Double () { Return cmotive_sys_io_print_double(value); }
         Int32 WriteLdouble value : Ldouble () { Return cmotive_sys_ldouble_print(value,0); }
         Int32 WriteUint value : Uint () { Return cmotive_sys_io_print_uint(value); }
+        // Counted bytes preserve embedded NULs and ignore the text format.
+        Int WriteBytes data : Uchar* count : Int () { Return cmotive_sys_io_write_bytes(data,count); }
 
         handle : Void* = Null; Block
         OStream
@@ -159,6 +161,7 @@ IStream
         Int32 readInt out : Int* () { Return This.ReadInt(out); }
         Int32 readString out : Char* () { Return This.ReadString(out); }
         Int32 ReadDouble out : Double* () { cmotive_sys_io_set_input_format(_format); Return cmotive_sys_io_scan_double(out); }
+        Int ReadBytes data : Uchar* count : Int () { Return cmotive_sys_io_read_bytes(data,count); }
 
         handle : Void* = Null; Block
         IStream

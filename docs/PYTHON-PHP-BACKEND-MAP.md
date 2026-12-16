@@ -24,7 +24,11 @@ Python's removed `cgi`/`telnetlib` modules are not presented as 3.15 facilities.
 | MIME extension lookup | `mimetypes` | Fileinfo has broader content inspection | Deterministic extension lookup. Does not inspect file contents or claim Fileinfo equivalence. |
 | JSON text/tokens | `json` | JSON extension | Existing `CMotiveAndObjective::JsonString` and `JsonTokens` classes. Their documented parsing/token scope remains unchanged; arbitrary object graph serialization is not inferred. |
 | CSV | `csv` | CSV file/string helpers | Existing interpreted `Csv` class, with bounded buffer-oriented API. |
-| Unicode and byte codecs | String codecs, `base64`, `binascii` | String/encoding extensions | Existing UTF8/UTF16/UTF32, Base64/Base64Url/Hex, Bytes, ByteStrings, Endian, VarInt classes. ICU normalization/collation is separate unfinished scope. |
+| Unicode and byte codecs | String codecs, `unicodedata`, `base64`, `binascii` | String/encoding and intl extensions | Existing UTF8/UTF16/UTF32, Base64/Base64Url/Hex, Bytes, ByteStrings, Endian, VarInt classes plus `Sys::Unicode` validation, normalization, folding and explicit-locale casing. Collation remains separate scope. |
+| XML | `xml.etree.ElementTree`, XML parsers | XMLReader and XML/DOM extensions | `Sys::XML::Reader` and `Document` support bounded UTF-8 memory input, namespace-aware reading and immutable root metadata. DTD/external resolution is disabled; no full DOM/XPath/serialization parity. |
+| Regular expressions | `re` | PCRE extension | `Sys::Regex::RegexPattern` and `RegexMatch` use PCRE2 with bounded match resources, explicit Unicode/binary modes and capture snapshots. Python `re` syntax is not a compatibility promise. |
+| Logging and diagnostics | `logging`, `traceback` | Error handling/logging | Context-owned file/stdout/stderr logging, flush/write-error reporting and runtime call stacks for unhandled exceptions. Original source-line debugging remains separate. |
+| Apache request execution | Web gateway integrations | Apache module SAPI | The CMotive Apache module supports parallel threaded-MPM requests using a separate CMotive child per request. It does not share an in-process interpreter or emulate PHP globals. |
 | Hashes and message authentication | `hashlib`, `hmac` | Hash extension | Existing interpreted SHA256 plus source-built provider-backed SHA256/SHA512/HMAC operations in `Sys::Backend::Crypto`. |
 | Cryptographic random bytes | `secrets`, `os.urandom` | `random_bytes` | Checked provider-backed random bytes. Existing Pcg32 is a separate deterministic noncryptographic generator. |
 | Key derivation and comparison | `hashlib.pbkdf2_hmac`, `hmac.compare_digest` | `hash_pbkdf2`, `hash_equals` | Explicit bounded PBKDF2-HMAC-SHA256 and constant-time content comparison. These primitives do not by themselves define a password storage format or an authentication/session system. |
@@ -83,9 +87,8 @@ contract.
 The broad backend request remains open for useful additions beyond this tested
 packet. Concrete next packets are network database drivers for PostgreSQL and
 MySQL/MariaDB, connection pooling, asynchronous database work, backup/restore
-and broader SQLite facilities; bounded XML parsing with external resolution
-disabled; maintained regex/Unicode engines; HTTP request/response and gateway
-integration; multipart/MIME composition; authentication/session storage helpers;
+and broader SQLite facilities; XML XPath/serialization and Unicode collation;
+persistent/direct-embedding gateway execution; multipart/MIME composition; authentication/session storage helpers;
 and asynchronous cancellation/event-loop integration for network clients.
 Each external provider must be pinned, fetched, compiled, dynamically used,
 licensed, packaged and tested through real CMotive bytecode before it is counted.

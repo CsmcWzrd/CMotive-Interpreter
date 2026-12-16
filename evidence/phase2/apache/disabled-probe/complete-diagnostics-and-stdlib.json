@@ -1,0 +1,21 @@
+{
+  "profile": "provider-disabled diagnostic commands",
+  "results": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_runtime_diagnostics.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "6052e7f54b9a8f792ef520aed2e974bfbfaeed084d00ec769eb8cbdc958ab28e"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_sys_stdlib.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "9335571afcd22122bb5685d3b09017371dd898df540c8bb6b409b1c04fbe3710"
+    }
+  ]
+}

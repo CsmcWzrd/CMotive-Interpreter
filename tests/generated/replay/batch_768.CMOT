@@ -1,0 +1,343 @@
+#####CMotive
+I32 Case768 () {
+obj : ByteStrings;
+b0 : Uchar[9] = {87,253,103,142,51,7,106,113,153};
+actual : I64 = obj.SubstituteByte(b0,(I64)(9),(Uchar)(116),(Uchar)(94));
+If (actual != (I64)(0)) { Println("case 768: ByteStrings.SubstituteByte result"); Println(actual); Return 1; }
+e0 : Uchar[9] = {87,253,103,142,51,7,106,113,153};
+k0 : I64 = 0; While (k0 < 9) {
+If (b0[k0] != e0[k0]) { Println("case 768: ByteStrings.SubstituteByte buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case769 () {
+obj : ByteStrings;
+b0 : Uchar[2] = {32,32};
+actual : I64 = obj.SubstituteByte(b0,(I64)(2),(Uchar)(85),(Uchar)(83));
+If (actual != (I64)(0)) { Println("case 769: ByteStrings.SubstituteByte result"); Println(actual); Return 1; }
+e0 : Uchar[2] = {32,32};
+k0 : I64 = 0; While (k0 < 2) {
+If (b0[k0] != e0[k0]) { Println("case 769: ByteStrings.SubstituteByte buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case770 () {
+obj : ByteStrings;
+b0 : Uchar[14] = {42,103,203,97,95,116,209,183,69,162,89,224,242,123};
+actual : I64 = obj.SubstituteByte(b0,(I64)(14),(Uchar)(59),(Uchar)(98));
+If (actual != (I64)(0)) { Println("case 770: ByteStrings.SubstituteByte result"); Println(actual); Return 1; }
+e0 : Uchar[14] = {42,103,203,97,95,116,209,183,69,162,89,224,242,123};
+k0 : I64 = 0; While (k0 < 14) {
+If (b0[k0] != e0[k0]) { Println("case 770: ByteStrings.SubstituteByte buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case771 () {
+obj : ByteStrings;
+b0 : Uchar[70] = {20,211,93,174,198,9,172,199,211,187,218,27,5,8,62,140,232,245,0,35,149,74,19,251,50,62,204,231,232,91,52,247,183,101,21,218,108,204,86,169,230,83,20,115,172,27,146,195,128,0,224,103,72,109,37,19,231,232,67,240,127,247,9,71,187,153,9,142,5,134};
+actual : I64 = obj.SubstituteByte(b0,(I64)(70),(Uchar)(254),(Uchar)(148));
+If (actual != (I64)(0)) { Println("case 771: ByteStrings.SubstituteByte result"); Println(actual); Return 1; }
+e0 : Uchar[70] = {20,211,93,174,198,9,172,199,211,187,218,27,5,8,62,140,232,245,0,35,149,74,19,251,50,62,204,231,232,91,52,247,183,101,21,218,108,204,86,169,230,83,20,115,172,27,146,195,128,0,224,103,72,109,37,19,231,232,67,240,127,247,9,71,187,153,9,142,5,134};
+k0 : I64 = 0; While (k0 < 70) {
+If (b0[k0] != e0[k0]) { Println("case 771: ByteStrings.SubstituteByte buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case772 () {
+obj : ByteStrings;
+b0 : Uchar[14] = {83,86,5,7,54,111,3,81,160,25,231,255,75,135};
+actual : I64 = obj.SubstituteByte(b0,(I64)(14),(Uchar)(210),(Uchar)(153));
+If (actual != (I64)(0)) { Println("case 772: ByteStrings.SubstituteByte result"); Println(actual); Return 1; }
+e0 : Uchar[14] = {83,86,5,7,54,111,3,81,160,25,231,255,75,135};
+k0 : I64 = 0; While (k0 < 14) {
+If (b0[k0] != e0[k0]) { Println("case 772: ByteStrings.SubstituteByte buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case773 () {
+obj : ByteStrings;
+b0 : Uchar[19] = {134,107,43,161,7,229,110,25,154,208,202,26,55,191,49,115,12,146,179};
+actual : I64 = obj.SubstituteByte(b0,(I64)(19),(Uchar)(100),(Uchar)(195));
+If (actual != (I64)(0)) { Println("case 773: ByteStrings.SubstituteByte result"); Println(actual); Return 1; }
+e0 : Uchar[19] = {134,107,43,161,7,229,110,25,154,208,202,26,55,191,49,115,12,146,179};
+k0 : I64 = 0; While (k0 < 19) {
+If (b0[k0] != e0[k0]) { Println("case 773: ByteStrings.SubstituteByte buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case774 () {
+obj : ByteStrings;
+actual : I64 = obj.SubstituteByte(Null,(I64)(1),(Uchar)(0),(Uchar)(1));
+If (actual != (I64)(-1)) { Println("case 774: ByteStrings.SubstituteByte result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case775 () {
+obj : ByteStrings;
+b0 : Uchar[55] = {215,44,44,77,74,95,201,180,182,10,213,254,60,222,79,71,151,245,112,127,105,9,3,0,143,94,219,24,222,148,161,115,246,248,211,211,169,142,102,239,107,88,231,162,252,65,243,105,131,207,172,88,119,161,196};
+actual : I64 = obj.SubstituteByte(b0,(I64)(55),(Uchar)(52),(Uchar)(46));
+If (actual != (I64)(0)) { Println("case 775: ByteStrings.SubstituteByte result"); Println(actual); Return 1; }
+e0 : Uchar[55] = {215,44,44,77,74,95,201,180,182,10,213,254,60,222,79,71,151,245,112,127,105,9,3,0,143,94,219,24,222,148,161,115,246,248,211,211,169,142,102,239,107,88,231,162,252,65,243,105,131,207,172,88,119,161,196};
+k0 : I64 = 0; While (k0 < 55) {
+If (b0[k0] != e0[k0]) { Println("case 775: ByteStrings.SubstituteByte buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case776 () {
+obj : ByteStrings;
+b0 : Uchar[38] = {231,249,96,244,244,153,42,42,236,164,177,215,128,4,60,126,8,9,78,77,218,234,100,7,190,6,66,223,172,42,209,180,59,158,75,88,244,228};
+actual : I64 = obj.SubstituteByte(b0,(I64)(38),(Uchar)(39),(Uchar)(60));
+If (actual != (I64)(0)) { Println("case 776: ByteStrings.SubstituteByte result"); Println(actual); Return 1; }
+e0 : Uchar[38] = {231,249,96,244,244,153,42,42,236,164,177,215,128,4,60,126,8,9,78,77,218,234,100,7,190,6,66,223,172,42,209,180,59,158,75,88,244,228};
+k0 : I64 = 0; While (k0 < 38) {
+If (b0[k0] != e0[k0]) { Println("case 776: ByteStrings.SubstituteByte buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case777 () {
+obj : ByteStrings;
+b0 : Uchar[22] = {52,218,220,12,241,180,131,72,150,125,35,151,170,228,8,88,66,241,158,20,103,162};
+actual : I64 = obj.SubstituteByte(b0,(I64)(22),(Uchar)(19),(Uchar)(158));
+If (actual != (I64)(0)) { Println("case 777: ByteStrings.SubstituteByte result"); Println(actual); Return 1; }
+e0 : Uchar[22] = {52,218,220,12,241,180,131,72,150,125,35,151,170,228,8,88,66,241,158,20,103,162};
+k0 : I64 = 0; While (k0 < 22) {
+If (b0[k0] != e0[k0]) { Println("case 777: ByteStrings.SubstituteByte buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case778 () {
+obj : ByteStrings;
+b0 : Uchar[25] = {252,104,180,19,216,205,43,235,86,111,132,111,133,229,135,73,21,37,205,89,51,168,83,242,38};
+actual : I64 = obj.SubstituteByte(b0,(I64)(25),(Uchar)(58),(Uchar)(253));
+If (actual != (I64)(0)) { Println("case 778: ByteStrings.SubstituteByte result"); Println(actual); Return 1; }
+e0 : Uchar[25] = {252,104,180,19,216,205,43,235,86,111,132,111,133,229,135,73,21,37,205,89,51,168,83,242,38};
+k0 : I64 = 0; While (k0 < 25) {
+If (b0[k0] != e0[k0]) { Println("case 778: ByteStrings.SubstituteByte buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case779 () {
+obj : ByteStrings;
+b0 : Uchar[3] = {109,231,189};
+actual : I64 = obj.SubstituteByte(b0,(I64)(3),(Uchar)(72),(Uchar)(192));
+If (actual != (I64)(0)) { Println("case 779: ByteStrings.SubstituteByte result"); Println(actual); Return 1; }
+e0 : Uchar[3] = {109,231,189};
+k0 : I64 = 0; While (k0 < 3) {
+If (b0[k0] != e0[k0]) { Println("case 779: ByteStrings.SubstituteByte buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case780 () {
+obj : ByteStrings;
+b0 : Uchar[48] = {87,43,216,27,168,241,79,144,35,186,70,168,12,192,234,79,8,81,177,177,247,165,216,228,37,18,123,36,152,7,93,115,50,43,159,127,197,68,180,196,176,215,114,160,157,184,153,72};
+actual : I64 = obj.SubstituteByte(b0,(I64)(48),(Uchar)(78),(Uchar)(131));
+If (actual != (I64)(0)) { Println("case 780: ByteStrings.SubstituteByte result"); Println(actual); Return 1; }
+e0 : Uchar[48] = {87,43,216,27,168,241,79,144,35,186,70,168,12,192,234,79,8,81,177,177,247,165,216,228,37,18,123,36,152,7,93,115,50,43,159,127,197,68,180,196,176,215,114,160,157,184,153,72};
+k0 : I64 = 0; While (k0 < 48) {
+If (b0[k0] != e0[k0]) { Println("case 780: ByteStrings.SubstituteByte buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case781 () {
+obj : ByteStrings;
+b0 : Uchar[72] = {168,73,205,233,67,74,112,157,40,254,228,94,120,171,229,168,247,84,248,252,226,142,227,126,226,24,142,216,98,148,9,27,109,83,82,40,109,89,55,87,56,132,174,176,24,239,173,43,168,174,9,212,54,248,205,7,184,176,86,38,217,199,227,212,70,186,119,196,172,253,6,213};
+actual : I64 = obj.SubstituteByte(b0,(I64)(72),(Uchar)(206),(Uchar)(91));
+If (actual != (I64)(0)) { Println("case 781: ByteStrings.SubstituteByte result"); Println(actual); Return 1; }
+e0 : Uchar[72] = {168,73,205,233,67,74,112,157,40,254,228,94,120,171,229,168,247,84,248,252,226,142,227,126,226,24,142,216,98,148,9,27,109,83,82,40,109,89,55,87,56,132,174,176,24,239,173,43,168,174,9,212,54,248,205,7,184,176,86,38,217,199,227,212,70,186,119,196,172,253,6,213};
+k0 : I64 = 0; While (k0 < 72) {
+If (b0[k0] != e0[k0]) { Println("case 781: ByteStrings.SubstituteByte buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case782 () {
+obj : ByteStrings;
+b0 : Uchar[41] = {103,157,131,35,17,148,165,123,70,16,226,225,43,157,216,81,35,72,23,122,22,23,130,194,60,108,119,24,230,121,151,75,142,27,185,16,162,252,56,224,219};
+actual : I64 = obj.SubstituteByte(b0,(I64)(41),(Uchar)(66),(Uchar)(72));
+If (actual != (I64)(0)) { Println("case 782: ByteStrings.SubstituteByte result"); Println(actual); Return 1; }
+e0 : Uchar[41] = {103,157,131,35,17,148,165,123,70,16,226,225,43,157,216,81,35,72,23,122,22,23,130,194,60,108,119,24,230,121,151,75,142,27,185,16,162,252,56,224,219};
+k0 : I64 = 0; While (k0 < 41) {
+If (b0[k0] != e0[k0]) { Println("case 782: ByteStrings.SubstituteByte buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case783 () {
+obj : ByteStrings;
+b0 : Uchar[66] = {5,106,182,44,218,157,255,186,249,182,93,231,216,45,64,116,136,214,23,149,202,37,59,229,116,85,37,45,144,31,95,185,247,29,81,208,229,170,192,149,227,189,102,180,119,188,71,194,79,72,77,218,208,190,25,96,89,222,84,16,227,132,187,139,152,49};
+actual : I64 = obj.SubstituteByte(b0,(I64)(66),(Uchar)(185),(Uchar)(99));
+If (actual != (I64)(1)) { Println("case 783: ByteStrings.SubstituteByte result"); Println(actual); Return 1; }
+e0 : Uchar[66] = {5,106,182,44,218,157,255,186,249,182,93,231,216,45,64,116,136,214,23,149,202,37,59,229,116,85,37,45,144,31,95,99,247,29,81,208,229,170,192,149,227,189,102,180,119,188,71,194,79,72,77,218,208,190,25,96,89,222,84,16,227,132,187,139,152,49};
+k0 : I64 = 0; While (k0 < 66) {
+If (b0[k0] != e0[k0]) { Println("case 783: ByteStrings.SubstituteByte buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case784 () {
+obj : ByteStrings;
+b0 : Uchar[34] = {28,103,165,48,132,58,200,207,185,207,248,6,204,105,12,167,133,61,98,218,86,155,253,47,0,226,146,212,71,6,209,153,31,217};
+b2 : I64[1] = {77};
+b3 : I64[1] = {88};
+actual : I32 = obj.TrimAscii(b0,(I64)(34),b2,b3);
+If (actual != (I32)(0)) { Println("case 784: ByteStrings.TrimAscii result"); Println(actual); Return 1; }
+e0 : Uchar[34] = {28,103,165,48,132,58,200,207,185,207,248,6,204,105,12,167,133,61,98,218,86,155,253,47,0,226,146,212,71,6,209,153,31,217};
+k0 : I64 = 0; While (k0 < 34) {
+If (b0[k0] != e0[k0]) { Println("case 784: ByteStrings.TrimAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+e2 : I64[1] = {0};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 784: ByteStrings.TrimAscii buffer 2"); Println(k2); Return 1; }
+k2++; }
+e3 : I64[1] = {34};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 784: ByteStrings.TrimAscii buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case785 () {
+obj : ByteStrings;
+b0 : Uchar[63] = {37,86,150,168,45,8,176,6,30,238,169,45,62,230,98,76,102,186,120,90,188,83,146,51,125,60,107,79,1,141,177,95,255,108,215,13,64,157,227,250,152,80,109,122,241,121,166,100,53,205,67,153,88,164,243,26,126,221,103,197,16,124,102};
+b2 : I64[1] = {77};
+b3 : I64[1] = {88};
+actual : I32 = obj.TrimAscii(b0,(I64)(63),b2,b3);
+If (actual != (I32)(0)) { Println("case 785: ByteStrings.TrimAscii result"); Println(actual); Return 1; }
+e0 : Uchar[63] = {37,86,150,168,45,8,176,6,30,238,169,45,62,230,98,76,102,186,120,90,188,83,146,51,125,60,107,79,1,141,177,95,255,108,215,13,64,157,227,250,152,80,109,122,241,121,166,100,53,205,67,153,88,164,243,26,126,221,103,197,16,124,102};
+k0 : I64 = 0; While (k0 < 63) {
+If (b0[k0] != e0[k0]) { Println("case 785: ByteStrings.TrimAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+e2 : I64[1] = {0};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 785: ByteStrings.TrimAscii buffer 2"); Println(k2); Return 1; }
+k2++; }
+e3 : I64[1] = {63};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 785: ByteStrings.TrimAscii buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case786 () {
+obj : ByteStrings;
+b0 : Uchar[32] = {226,203,245,190,207,151,23,252,12,204,146,197,31,90,167,137,101,159,172,249,50,239,73,13,243,118,20,206,61,210,101,26};
+b2 : I64[1] = {77};
+b3 : I64[1] = {88};
+actual : I32 = obj.TrimAscii(b0,(I64)(32),b2,b3);
+If (actual != (I32)(0)) { Println("case 786: ByteStrings.TrimAscii result"); Println(actual); Return 1; }
+e0 : Uchar[32] = {226,203,245,190,207,151,23,252,12,204,146,197,31,90,167,137,101,159,172,249,50,239,73,13,243,118,20,206,61,210,101,26};
+k0 : I64 = 0; While (k0 < 32) {
+If (b0[k0] != e0[k0]) { Println("case 786: ByteStrings.TrimAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+e2 : I64[1] = {0};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 786: ByteStrings.TrimAscii buffer 2"); Println(k2); Return 1; }
+k2++; }
+e3 : I64[1] = {32};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 786: ByteStrings.TrimAscii buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case787 () {
+obj : ByteStrings;
+b0 : Uchar[51] = {254,129,155,146,11,173,50,208,67,216,109,36,121,53,95,122,228,216,12,84,176,87,88,170,168,153,204,154,203,139,88,73,16,202,226,224,80,134,123,173,5,140,167,65,156,101,230,117,19,99,62};
+b2 : I64[1] = {77};
+b3 : I64[1] = {88};
+actual : I32 = obj.TrimAscii(b0,(I64)(51),b2,b3);
+If (actual != (I32)(0)) { Println("case 787: ByteStrings.TrimAscii result"); Println(actual); Return 1; }
+e0 : Uchar[51] = {254,129,155,146,11,173,50,208,67,216,109,36,121,53,95,122,228,216,12,84,176,87,88,170,168,153,204,154,203,139,88,73,16,202,226,224,80,134,123,173,5,140,167,65,156,101,230,117,19,99,62};
+k0 : I64 = 0; While (k0 < 51) {
+If (b0[k0] != e0[k0]) { Println("case 787: ByteStrings.TrimAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+e2 : I64[1] = {0};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 787: ByteStrings.TrimAscii buffer 2"); Println(k2); Return 1; }
+k2++; }
+e3 : I64[1] = {51};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 787: ByteStrings.TrimAscii buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case788 () {
+obj : ByteStrings;
+b0 : Uchar[22] = {117,154,115,167,223,74,34,209,34,75,98,237,187,248,150,21,28,185,116,91,16,155};
+b2 : I64[1] = {77};
+b3 : I64[1] = {88};
+actual : I32 = obj.TrimAscii(b0,(I64)(22),b2,b3);
+If (actual != (I32)(0)) { Println("case 788: ByteStrings.TrimAscii result"); Println(actual); Return 1; }
+e0 : Uchar[22] = {117,154,115,167,223,74,34,209,34,75,98,237,187,248,150,21,28,185,116,91,16,155};
+k0 : I64 = 0; While (k0 < 22) {
+If (b0[k0] != e0[k0]) { Println("case 788: ByteStrings.TrimAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+e2 : I64[1] = {0};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 788: ByteStrings.TrimAscii buffer 2"); Println(k2); Return 1; }
+k2++; }
+e3 : I64[1] = {22};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 788: ByteStrings.TrimAscii buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case789 () {
+obj : ByteStrings;
+b0 : Uchar[76] = {193,167,113,25,19,171,159,162,50,191,54,216,171,229,87,242,145,154,46,71,211,178,88,65,145,247,211,120,39,60,87,33,251,84,175,150,111,246,169,214,122,219,132,65,113,81,27,113,11,102,181,218,17,109,53,13,39,98,221,206,78,198,112,185,159,109,159,54,62,136,189,214,24,153,158,188};
+b2 : I64[1] = {77};
+b3 : I64[1] = {88};
+actual : I32 = obj.TrimAscii(b0,(I64)(76),b2,b3);
+If (actual != (I32)(0)) { Println("case 789: ByteStrings.TrimAscii result"); Println(actual); Return 1; }
+e0 : Uchar[76] = {193,167,113,25,19,171,159,162,50,191,54,216,171,229,87,242,145,154,46,71,211,178,88,65,145,247,211,120,39,60,87,33,251,84,175,150,111,246,169,214,122,219,132,65,113,81,27,113,11,102,181,218,17,109,53,13,39,98,221,206,78,198,112,185,159,109,159,54,62,136,189,214,24,153,158,188};
+k0 : I64 = 0; While (k0 < 76) {
+If (b0[k0] != e0[k0]) { Println("case 789: ByteStrings.TrimAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+e2 : I64[1] = {0};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 789: ByteStrings.TrimAscii buffer 2"); Println(k2); Return 1; }
+k2++; }
+e3 : I64[1] = {76};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 789: ByteStrings.TrimAscii buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case790 () {
+obj : ByteStrings;
+b0 : Uchar[27] = {29,219,99,40,42,235,186,220,98,6,188,206,178,156,181,21,226,217,29,188,184,182,33,57,198,101,54};
+b2 : I64[1] = {77};
+b3 : I64[1] = {88};
+actual : I32 = obj.TrimAscii(b0,(I64)(27),b2,b3);
+If (actual != (I32)(0)) { Println("case 790: ByteStrings.TrimAscii result"); Println(actual); Return 1; }
+e0 : Uchar[27] = {29,219,99,40,42,235,186,220,98,6,188,206,178,156,181,21,226,217,29,188,184,182,33,57,198,101,54};
+k0 : I64 = 0; While (k0 < 27) {
+If (b0[k0] != e0[k0]) { Println("case 790: ByteStrings.TrimAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+e2 : I64[1] = {0};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 790: ByteStrings.TrimAscii buffer 2"); Println(k2); Return 1; }
+k2++; }
+e3 : I64[1] = {27};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 790: ByteStrings.TrimAscii buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case791 () {
+obj : ByteStrings;
+b0 : Uchar[38] = {157,191,22,37,83,9,81,119,25,81,140,74,81,94,60,107,190,137,159,241,48,13,173,172,76,31,94,17,79,230,35,164,84,96,23,7,106,199};
+b2 : I64[1] = {77};
+b3 : I64[1] = {88};
+actual : I32 = obj.TrimAscii(b0,(I64)(38),b2,b3);
+If (actual != (I32)(0)) { Println("case 791: ByteStrings.TrimAscii result"); Println(actual); Return 1; }
+e0 : Uchar[38] = {157,191,22,37,83,9,81,119,25,81,140,74,81,94,60,107,190,137,159,241,48,13,173,172,76,31,94,17,79,230,35,164,84,96,23,7,106,199};
+k0 : I64 = 0; While (k0 < 38) {
+If (b0[k0] != e0[k0]) { Println("case 791: ByteStrings.TrimAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+e2 : I64[1] = {0};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 791: ByteStrings.TrimAscii buffer 2"); Println(k2); Return 1; }
+k2++; }
+e3 : I64[1] = {38};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 791: ByteStrings.TrimAscii buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 main () {
+If (Case768() != 0) { Return 1; }
+If (Case769() != 0) { Return 1; }
+If (Case770() != 0) { Return 1; }
+If (Case771() != 0) { Return 1; }
+If (Case772() != 0) { Return 1; }
+If (Case773() != 0) { Return 1; }
+If (Case774() != 0) { Return 1; }
+If (Case775() != 0) { Return 1; }
+If (Case776() != 0) { Return 1; }
+If (Case777() != 0) { Return 1; }
+If (Case778() != 0) { Return 1; }
+If (Case779() != 0) { Return 1; }
+If (Case780() != 0) { Return 1; }
+If (Case781() != 0) { Return 1; }
+If (Case782() != 0) { Return 1; }
+If (Case783() != 0) { Return 1; }
+If (Case784() != 0) { Return 1; }
+If (Case785() != 0) { Return 1; }
+If (Case786() != 0) { Return 1; }
+If (Case787() != 0) { Return 1; }
+If (Case788() != 0) { Return 1; }
+If (Case789() != 0) { Return 1; }
+If (Case790() != 0) { Return 1; }
+If (Case791() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

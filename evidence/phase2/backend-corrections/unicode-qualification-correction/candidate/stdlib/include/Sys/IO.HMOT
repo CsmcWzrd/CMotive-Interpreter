@@ -1,0 +1,316 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_IO_HMOT
+#define CMOTIVE_SYS_IO_HMOT
+Package Sys::IO {
+
+// Typed output values stay in ordinary managed class fields. Numeric values
+// are captured by value; strings are borrowed and checked when rendered.
+// The compiler and host bridge validate this exact bounded collection layout.
+Class FormatValue {
+    Public {
+        kind : Int = 0; Block
+        signed_value : Int = 0; Block
+        unsigned_value : Uint = 0; Block
+        number_value : Double = 0.0; Block
+        extended_value : Ldouble = 0.0L; Block
+        string_value : Char* = Null; Block
+    }
+};
+
+Class FormatArguments {
+    Private {
+        _count : Int = 0; Block
+        _values : FormatValue[32]; Block
+        Void RequireSpace () {
+            If (_count < 0 || _count >= 32) {
+                cmotive_sys_error_raise("format arguments exceed the 32-value limit");
+            }
+        }
+    }
+    Public {
+        Int Count () { Return _count; }
+        Int Capacity () { Return 32; }
+        Boolean Empty () { Return _count == 0; }
+        Void Clear () {
+            index : Int = 0; empty : FormatValue = Zero;
+            While (index < _count) { _values[index] = empty; index++; }
+            _count = 0;
+        }
+        FormatArguments* Add value : Int () {
+            This.RequireSpace();
+            _values[_count].signed_value = value;
+            _values[_count].kind = 1;
+            _count++;
+            Return &This;
+        }
+        FormatArguments* Add value : Uint () {
+            This.RequireSpace();
+            _values[_count].unsigned_value = value;
+            _values[_count].kind = 2;
+            _count++;
+            Return &This;
+        }
+        FormatArguments* Add value : Double () {
+            This.RequireSpace();
+            _values[_count].number_value = value;
+            _values[_count].kind = 3;
+            _count++;
+            Return &This;
+        }
+        FormatArguments* Add value : Ldouble () {
+            This.RequireSpace();
+            _values[_count].extended_value = value;
+            _values[_count].kind = 4;
+            _count++;
+            Return &This;
+        }
+        FormatArguments* Add value : Char* () {
+            This.RequireSpace();
+            _values[_count].string_value = value;
+            _values[_count].kind = 5;
+            _count++;
+            Return &This;
+        }
+    }
+};
+
+Class
+OStream
+{
+    Private { _format : Char* = ""; Block }
+    Public
+    {
+        // Fluent console aliases are ordinary managed methods.
+        OStream* expect fmt : Char* () { This.Expect(fmt); Return &This; }
+        OStream* write text : Char* () { cmotive_sys_io_format_string(_format,text); Return &This; }
+        OStream* write value : Int () { cmotive_sys_io_format_int(_format,value); Return &This; }
+        OStream* write value : Uint () { cmotive_sys_io_format_uint(_format,value); Return &This; }
+        OStream* write value : Double () { cmotive_sys_io_format_double(_format,value); Return &This; }
+        OStream* write value : Ldouble () { cmotive_sys_io_format_ldouble(_format,value); Return &This; }
+        OStream* write values : Const FormatArguments* () { cmotive_sys_io_format_arguments(_format,values); Return &This; }
+        OStream* expectValues fmt : Char* () { This.ExpectValues(fmt); Return &This; }
+        OStream* writeFormat fmt : Char* values : Const FormatArguments* () { cmotive_sys_io_format_arguments(fmt,values); Return &This; }
+        Int32 WriteFormat fmt : Char* values : Const FormatArguments* () { Return cmotive_sys_io_format_arguments(fmt,values); }
+        OStream* flush () { This.Flush(); Return &This; }
+        Int32 writeInt value : Int () { Return This.WriteInt(value); }
+        Int32 println text : Char* () { Return This.Println(text); }
+        Int32 WriteDouble value : Double () { Return cmotive_sys_io_print_double(value); }
+        Int32 WriteLdouble value : Ldouble () { Return cmotive_sys_ldouble_print(value,0); }
+        Int32 WriteUint value : Uint () { Return cmotive_sys_io_print_uint(value); }
+        // Counted bytes preserve embedded NULs and ignore the text format.
+        Int WriteBytes data : Uchar* count : Int () { Return cmotive_sys_io_write_bytes(data,count); }
+
+        handle : Void* = Null; Block
+        OStream
+        ()
+        {
+            handle = Null;
+        }
+        Void
+        Expect
+        fmt : Char*
+        ()
+        {
+            cmotive_sys_io_validate_output_format(fmt);
+            _format = fmt;
+        }
+        Void ExpectValues fmt : Char* () {
+            cmotive_sys_io_validate_values_format(fmt);
+            _format = fmt;
+        }
+        Int32
+        Write
+        text : Char*
+        ()
+        {
+            Return cmotive_sys_io_print(text);
+        }
+        Int32
+        WriteInt
+        value : Int
+        ()
+        {
+            Return cmotive_sys_io_print_int(value);
+        }
+        Int32
+        Println
+        text : Char*
+        ()
+        {
+            Return cmotive_sys_io_println(text);
+        }
+        Int32
+        Flush
+        ()
+        {
+            Return cmotive_sys_io_flush();
+        }
+    }
+};
+
+Class
+IStream
+{
+    Private { _format : Char* = ""; Block }
+    Public
+    {
+        IStream* expect fmt : Char* () { This.Expect(fmt); Return &This; }
+        IStream* read value : Int* () { This.ReadInt(value); Return &This; }
+        IStream* read value : Char* () { This.ReadString(value); Return &This; }
+        IStream* read value : Double* () { This.ReadDouble(value); Return &This; }
+        Int32 readInt out : Int* () { Return This.ReadInt(out); }
+        Int32 readString out : Char* () { Return This.ReadString(out); }
+        Int32 ReadDouble out : Double* () { cmotive_sys_io_set_input_format(_format); Return cmotive_sys_io_scan_double(out); }
+        Int ReadBytes data : Uchar* count : Int () { Return cmotive_sys_io_read_bytes(data,count); }
+
+        handle : Void* = Null; Block
+        IStream
+        ()
+        {
+            handle = Null;
+        }
+        Void
+        Expect
+        fmt : Char*
+        ()
+        {
+            cmotive_sys_io_set_input_format(fmt);
+            _format = fmt;
+        }
+        Int32
+        ReadInt
+        out : Int*
+        ()
+        {
+            cmotive_sys_io_set_input_format(_format);
+            Return cmotive_sys_io_scan_int(out);
+        }
+        Int32
+        ReadString
+        out : Char*
+        ()
+        {
+            cmotive_sys_io_set_input_format(_format);
+            Return cmotive_sys_io_scan_string(out);
+        }
+    }
+};
+
+Class
+Formatter
+{
+    Public
+    {
+        Int32
+        Print
+        text : Char*
+        ()
+        {
+            Return cmotive_sys_io_print(text);
+        }
+        Int32
+        Println
+        text : Char*
+        ()
+        {
+            Return cmotive_sys_io_println(text);
+        }
+        Int32
+        Printf
+        fmt : Char*
+        ()
+        {
+            Return cmotive_sys_io_printf(fmt);
+        }
+        Int32 Printf fmt : Char* values : Const FormatArguments* () {
+            Return cmotive_sys_io_format_arguments(fmt,values);
+        }
+        Int32
+        Sprintf
+        dst : Char*
+        fmt : Char*
+        ()
+        {
+            Return cmotive_sys_io_sprintf(dst, fmt);
+        }
+        Int32 Sprintf dst : Char* fmt : Char* values : Const FormatArguments* () {
+            Return cmotive_sys_io_sprintf_arguments(dst,fmt,values);
+        }
+        Int32
+        Scanf
+        fmt : Char*
+        ()
+        {
+            Return cmotive_sys_io_scanf(fmt);
+        }
+    }
+};
+
+Int32
+Print
+text : Char*
+()
+{
+    Return cmotive_sys_io_print(text);
+}
+
+Int32
+Println
+text : Char*
+()
+{
+    Return cmotive_sys_io_println(text);
+}
+
+Int32
+Printf
+fmt : Char*
+()
+{
+    Return cmotive_sys_io_printf(fmt);
+}
+
+Int32 Printf fmt : Char* values : Const FormatArguments* () {
+    Return cmotive_sys_io_format_arguments(fmt,values);
+}
+
+Int32
+Sprintf
+dst : Char*
+fmt : Char*
+()
+{
+    Return cmotive_sys_io_sprintf(dst, fmt);
+}
+
+Int32 Sprintf dst : Char* fmt : Char* values : Const FormatArguments* () {
+    Return cmotive_sys_io_sprintf_arguments(dst,fmt,values);
+}
+
+Int32
+Scanf
+fmt : Char*
+()
+{
+    Return cmotive_sys_io_scanf(fmt);
+}
+
+cout : OStream;
+cin : IStream;
+
+Class HostError { Public {
+    Int32 Code () { Return cmotive_sys_error_last(); }
+    Char* Message () { Return cmotive_sys_error_message(cmotive_sys_error_last()); }
+} };
+
+Int32 print text : Char* () { Return cmotive_sys_io_print(text); }
+Int32 println text : Char* () { Return cmotive_sys_io_println(text); }
+Int32 printf format : Char* () { Return cmotive_sys_io_printf(format); }
+Int32 printf format : Char* values : Const FormatArguments* () { Return cmotive_sys_io_format_arguments(format,values); }
+Int32 sprintf destination : Char* format : Char* () { Return cmotive_sys_io_sprintf(destination,format); }
+Int32 sprintf destination : Char* format : Char* values : Const FormatArguments* () { Return cmotive_sys_io_sprintf_arguments(destination,format,values); }
+Int32 scanf format : Char* () { Return cmotive_sys_io_scanf(format); }
+
+}
+#endif
+#####CMotive-End

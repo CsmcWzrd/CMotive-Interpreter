@@ -9,6 +9,7 @@ libraries and all source examples. Boost Software License 1.0.
 """
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -21,6 +22,7 @@ import tempfile
 import time
 
 from release_gate import current_binary_hashes, source_fingerprint, test_fingerprint
+from native_evidence import PRIVATE_LIBRARY_STEMS
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "evidence"
@@ -44,6 +46,42 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def expected_source_version(header):
+    """Read one literal version from the captured, simple C version header."""
+    try:
+        text = header.decode("ascii")
+    except UnicodeDecodeError as error:
+        raise RuntimeError("src/version.h is not ASCII") from error
+    require("\\" not in text, "src/version.h contains an escaped or continued definition")
+    # Ignore C comments while preserving quoted strings and line boundaries.
+    text = re.sub(r'"[^"\r\n]*"|/\*.*?\*/|//[^\r\n]*',
+                  lambda match: match[0] if match[0].startswith('"') else
+                  re.sub(r"[^\r\n]", " ", match[0]), text, flags=re.DOTALL)
+    require("/*" not in text and "*/" not in text,
+            "src/version.h contains a malformed comment")
+    definitions = re.findall(r"^[ \t]*#[ \t]*define[ \t]+CMOTIVE_VERSION\b[^\r\n]*",
+                             text, re.MULTILINE)
+    require(len(definitions) == 1, "src/version.h must define CMOTIVE_VERSION exactly once")
+    require(not re.search(r"^[ \t]*#[ \t]*undef[ \t]+CMOTIVE_VERSION\b", text, re.MULTILINE),
+            "src/version.h must not undefine CMOTIVE_VERSION")
+    match = re.fullmatch(
+        r'[ \t]*#[ \t]*define[ \t]+CMOTIVE_VERSION[ \t]+"'
+        r'([0-9]+\.[0-9]+\.[0-9]+(?:[-+][A-Za-z0-9]+(?:[.+-][A-Za-z0-9]+)*)?)"[ \t]*',
+        definitions[0])
+    require(match is not None, "src/version.h must provide one literal dotted version")
+    return match[1]
+
+
+def require_command_version(output, name, expected_version):
+    """Accept one complete command/version/runtime line, never a prefix match."""
+    require(name in ("CMotive", "CMotiveBCC"), "unsupported version command: " + name)
+    pattern = (re.escape(name + " " + expected_version) +
+               r"; Parrot [0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*)?"
+               r" / PBC [0-9]+\.[0-9]+ \(Artistic License 2\.0\); EXZ format 2; module ABI [1-9][0-9]*\n")
+    require(re.fullmatch(pattern, output) is not None,
+            name + ": unexpected command/runtime version; expected " + expected_version)
+
+
 def save_receipt(path, report):
     path.parent.mkdir(parents=True, exist_ok=True)
     descriptor, temporary = tempfile.mkstemp(prefix=".cmotive-clean-build-", dir=path.parent)
@@ -65,9 +103,10 @@ def snapshot_paths():
     paths += [path for path in (ROOT / "src").rglob("*")
               if path.is_file() and path.suffix in {".c", ".h", ".def", ".inc"}]
     paths += [path for path in (ROOT / "3rd_party").glob("*")
-              if path.is_file() and path.name in {"build.py", "build_native.py", "relocate.py", "lock.json", "runtime-feature-probe.c", "sqlite-feature-test.c", "README.md"}]
+              if path.is_file() and path.name in {"build.py", "build_native.py", "relocate.py", "lock.json", "runtime-feature-probe.c", "sqlite-feature-test.c", "README.md", "curl_patch.py", "curl-patches.json", "curl-8.24.0-imap-capability-v2.patch", "backend_providers.py", "backend-profiles.json", "backend-feature-probe.c"}]
     paths += [path for path in (ROOT / "3rd_party/downloads").rglob("*") if path.is_file()]
     paths += [path for path in (ROOT / "3rd_party/licenses").rglob("*") if path.is_file()]
+    paths += [path for path in (ROOT / "3rd_party/source-verification").rglob("*") if path.is_file()]
     for directory in ("stdlib", "examples"):
         paths += [path for path in (ROOT / directory).rglob("*")
                   if path.is_file() and path.suffix.upper() in SOURCE_SUFFIXES]
@@ -103,12 +142,13 @@ def clean_environment(jobs):
     env = os.environ.copy()
     removed = {"LD_LIBRARY_PATH", "LD_PRELOAD", "LD_AUDIT", "LD_DEBUG", "LD_DEBUG_OUTPUT",
                "LD_TRACE_LOADED_OBJECTS", "LIBRARY_PATH", "CPATH", "C_INCLUDE_PATH",
-               "CPLUS_INCLUDE_PATH", "COMPILER_PATH", "GCC_EXEC_PREFIX", "CC", "CFLAGS",
+               "CPLUS_INCLUDE_PATH", "COMPILER_PATH", "GCC_EXEC_PREFIX", "CC", "CFLAGS", "CXX", "CXXFLAGS",
                "CPPFLAGS", "LDFLAGS", "LDLIBS", "MAKEFLAGS", "MFLAGS", "MAKEOVERRIDES",
                "MAKEFILES", "PARROT_SRC", "PARROT_LIB", "PARROT_SOURCE_DIR", "PARROT_LIBRARY",
                "PARROT_RUNTIME", "PARROT_LIBRARY_PATH", "PARROT_INCLUDE_PATH", "PARROT_DYNEXT",
                "LZMA_LIB", "PERL5LIB", "PERL5OPT", "PERLLIB", "UNZIP", "UNZIPOPT",
-               "ASAN_OPTIONS", "UBSAN_OPTIONS", "LSAN_OPTIONS", "BASH_ENV", "ENV"}
+               "ASAN_OPTIONS", "UBSAN_OPTIONS", "LSAN_OPTIONS", "BASH_ENV", "ENV",
+               "ICU_DATA", "ICU_DATA_FILTER_FILE", "ICU_DATA_BUILDTOOL_OPTS", "TZDATA", "CONFIG_SITE"}
     for name in list(env):
         if name in removed or name.startswith("DYLD_") or name.startswith("CMOTIVE_"):
             env.pop(name, None)
@@ -187,11 +227,13 @@ def main():
             require(shutil.which(tool, path=env.get("PATH")), "missing build tool: " + tool)
         paths = snapshot_paths()
         copied = {str(path.relative_to(ROOT)): path.read_bytes() for path in paths}
+        expected_version = expected_source_version(copied["src/version.h"])
         snapshot_hashes = {name: hashlib.sha256(data).hexdigest() for name, data in copied.items()}
         inputs = {**snapshot_hashes, **{name: digest(ROOT / name) for name in QUALIFICATION_FILES}}
         report.update(source_fingerprint=source_fingerprint(), test_fingerprint=test_fingerprint(),
                       binary_sha256=current_binary_hashes(), snapshot_input_sha256=snapshot_hashes,
                       input_sha256=inputs, snapshot_file_count=len(copied),
+                      expected_command_version=expected_version,
                       snapshot_excludes=["existing SDK/configuration", "native binaries", "generated EXZ/PBC", "prior test evidence"],
                       build_jobs=args.jobs)
         require(all(value is not None for value in report["binary_sha256"].values()),
@@ -252,10 +294,25 @@ def main():
                     external.get("recipe_sha256") == digest(directory / "3rd_party/build_native.py") and
                     external.get("lock_sha256") == digest(directory / "3rd_party/lock.json"),
                     label + ": private SDK was not rebuilt from the locked sources")
+            helper_spec = importlib.util.spec_from_file_location("cmotive_clean_curl_patch", directory / "3rd_party/curl_patch.py")
+            helper = importlib.util.module_from_spec(helper_spec)
+            helper_spec.loader.exec_module(helper)
+            modified = helper.verify_sdk(directory / "3rd_party", directory / "3rd_party/install")
+            require(external.get("curl_modification_state_sha256") == digest(directory / "3rd_party/install" / helper.STATE) and
+                    external.get("curl_modification_inputs") == modified["inputs"],
+                    label + ": modified provider SDK provenance differs from the completed source build")
+            backend_spec = importlib.util.spec_from_file_location("cmotive_clean_backends", ROOT / "3rd_party/backend_providers.py")
+            backend_helper = importlib.util.module_from_spec(backend_spec)
+            backend_spec.loader.exec_module(backend_helper)
+            backend = backend_helper.verify_sdk(directory / "3rd_party", directory / "3rd_party/install")
+            require(external.get("backend_provider_state_sha256") == digest(directory / "3rd_party/install" / backend_helper.STATE) and
+                    external.get("backend_provider_inputs") == backend["inputs"] and
+                    external.get("backend_observed_features") == backend["observed_features"],
+                    label + ": XML/regex/Unicode completed source-build provenance differs")
             build["third_party_source_build"] = str(external_receipt.relative_to(ROOT))
             build["third_party_source_build_sha256"] = digest(external_receipt)
             build["third_party_sdk_sha256"] = {str(path.relative_to(directory)): digest(path)
-                for part in ("include", "lib") for path in (directory / "3rd_party/install" / part).rglob("*") if path.is_file()}
+                for path in (directory / "3rd_party/install").rglob("*") if path.is_file()}
             for relative, expected_library in [*((name, deployed_library) for name in NATIVE_OUTPUTS[:3]),
                                                ("vendor/parrot-master/parrot", sdk_library)]:
                 row, text = command(label + "-loader-" + Path(relative).name,
@@ -265,20 +322,28 @@ def main():
                         label + ": " + relative + " does not resolve its own freshly rebuilt Parrot library")
                 require("not found" not in text, label + ": unresolved dynamic dependency in " + relative)
                 private_network = {}
+                private_sonames = {}
                 if relative.startswith("bin/"):
-                    for soname, resolved in re.findall(r"^\s*(lib(?:curl|ssh|netsnmp|ssl|crypto|z|sqlite3|nghttp2|nghttp3|ngtcp2(?:_crypto_ossl)?)\.so[^ ]*)\s*=>\s*(.*?)\s+\(0x[0-9a-fA-F]+\)\s*$", text, re.MULTILINE):
+                    stems = {stem for row in locked['libraries'] for stem in PRIVATE_LIBRARY_STEMS[row['name']]}
+                    for soname, resolved in re.findall(r"^\s*(\S+)\s*=>\s*(.*?)\s+\(0x[0-9a-fA-F]+\)\s*$", text, re.MULTILINE):
+                        if not any(soname == stem or soname.startswith(stem + '.') for stem in stems):
+                            continue
+                        require(soname not in private_sonames, label + ": duplicate private loader SONAME")
                         path = Path(resolved).resolve(strict=True)
                         require(path.is_relative_to((directory / "3rd_party/install/lib").resolve()),
                                 label + ": external dependency fell back outside the rebuilt private SDK: " + soname)
                         private_network[str(path.relative_to(ROOT))] = digest(path)
-                    require(len(private_network) >= 11, label + ": command did not load all expected private dependency libraries")
+                        private_sonames[soname] = str(path.relative_to(ROOT))
+                    require(all(any(name == stem or name.startswith(stem + '.') for name in private_sonames) for stem in stems),
+                            label + ": command did not load every expected private dependency family")
                 build["loader_resolution"].append({"binary": relative, "resolved_library": str(expected_library.relative_to(ROOT)),
                                                     "runtime_sha256": digest(expected_library),
                                                     "private_network_sha256": private_network,
+                                                    "private_network_sonames": private_sonames,
                                                     "own_rebuilt_runtime": True, "log": row["log"], "log_sha256": row["log_sha256"]})
             for name in ("CMotive", "CMotiveBCC"):
                 _, version = command(label + "-version-" + name, [directory / "bin" / name, "--version"], directory, timeout=30)
-                require("0.8.0" in version and "Parrot" in version, label + ": unexpected command/runtime version")
+                require_command_version(version, name, expected_version)
             print(label + ": compiling and executing every source example", flush=True)
             command(label + "-examples", ["sh", "tools/build_examples.sh"], directory)
             require(archived_outputs(directory) == expected, label + ": generated EXZ inventory differs from required artifacts")

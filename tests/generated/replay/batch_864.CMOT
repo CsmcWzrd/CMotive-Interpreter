@@ -1,0 +1,268 @@
+#####CMotive
+I32 Case864 () {
+obj : Bytes;
+b0 : Uchar[94] = {75,7,63,20,221,142,195,87,113,132,216,206,52,248,122,73,236,98,138,213,12,102,93,85,155,134,139,225,226,107,124,244,221,69,131,178,86,220,246,173,27,39,136,61,222,203,15,235,150,236,65,36,195,124,51,178,106,172,214,17,193,52,244,111,4,85,122,113,158,127,51,196,190,189,28,203,82,39,157,149,207,112,19,228,106,38,233,58,14,51,161,9,82,1};
+actual : I32 = obj.ToUpperAscii(b0,(I64)(94));
+If (actual != (I32)(0)) { Println("case 864: Bytes.ToUpperAscii result"); Println(actual); Return 1; }
+e0 : Uchar[94] = {75,7,63,20,221,142,195,87,81,132,216,206,52,248,90,73,236,66,138,213,12,70,93,85,155,134,139,225,226,75,124,244,221,69,131,178,86,220,246,173,27,39,136,61,222,203,15,235,150,236,65,36,195,124,51,178,74,172,214,17,193,52,244,79,4,85,90,81,158,127,51,196,190,189,28,203,82,39,157,149,207,80,19,228,74,38,233,58,14,51,161,9,82,1};
+k0 : I64 = 0; While (k0 < 94) {
+If (b0[k0] != e0[k0]) { Println("case 864: Bytes.ToUpperAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case865 () {
+obj : Bytes;
+b0 : Uchar[80] = {160,243,231,109,11,30,224,95,60,105,251,35,79,87,185,249,45,70,42,33,170,240,193,147,184,190,109,129,7,45,162,130,124,133,94,154,154,29,241,86,157,45,189,159,215,171,99,150,60,140,191,14,169,212,198,123,196,26,188,138,199,126,188,114,124,222,83,154,227,254,95,131,205,43,114,111,46,161,33,15};
+actual : I32 = obj.ToUpperAscii(b0,(I64)(80));
+If (actual != (I32)(0)) { Println("case 865: Bytes.ToUpperAscii result"); Println(actual); Return 1; }
+e0 : Uchar[80] = {160,243,231,77,11,30,224,95,60,73,251,35,79,87,185,249,45,70,42,33,170,240,193,147,184,190,77,129,7,45,162,130,124,133,94,154,154,29,241,86,157,45,189,159,215,171,67,150,60,140,191,14,169,212,198,123,196,26,188,138,199,126,188,82,124,222,83,154,227,254,95,131,205,43,82,79,46,161,33,15};
+k0 : I64 = 0; While (k0 < 80) {
+If (b0[k0] != e0[k0]) { Println("case 865: Bytes.ToUpperAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case866 () {
+obj : Bytes;
+b0 : Uchar[23] = {26,193,65,177,185,12,38,57,141,89,177,3,89,54,254,10,70,129,249,31,219,125,230};
+actual : I32 = obj.ToUpperAscii(b0,(I64)(23));
+If (actual != (I32)(0)) { Println("case 866: Bytes.ToUpperAscii result"); Println(actual); Return 1; }
+e0 : Uchar[23] = {26,193,65,177,185,12,38,57,141,89,177,3,89,54,254,10,70,129,249,31,219,125,230};
+k0 : I64 = 0; While (k0 < 23) {
+If (b0[k0] != e0[k0]) { Println("case 866: Bytes.ToUpperAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case867 () {
+obj : Bytes;
+b0 : Uchar[79] = {211,110,127,145,220,142,14,75,82,254,172,167,15,99,78,141,80,182,59,124,188,121,190,68,1,110,164,183,58,5,87,145,83,203,233,181,221,208,143,176,134,114,101,6,61,25,72,6,151,252,188,134,188,44,160,228,40,31,183,129,62,254,163,9,112,104,174,161,204,188,53,128,18,84,51,119,35,200,128};
+actual : I32 = obj.ToUpperAscii(b0,(I64)(79));
+If (actual != (I32)(0)) { Println("case 867: Bytes.ToUpperAscii result"); Println(actual); Return 1; }
+e0 : Uchar[79] = {211,78,127,145,220,142,14,75,82,254,172,167,15,67,78,141,80,182,59,124,188,89,190,68,1,78,164,183,58,5,87,145,83,203,233,181,221,208,143,176,134,82,69,6,61,25,72,6,151,252,188,134,188,44,160,228,40,31,183,129,62,254,163,9,80,72,174,161,204,188,53,128,18,84,51,87,35,200,128};
+k0 : I64 = 0; While (k0 < 79) {
+If (b0[k0] != e0[k0]) { Println("case 867: Bytes.ToUpperAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case868 () {
+obj : Bytes;
+b0 : Uchar[79] = {118,92,35,93,247,73,226,111,178,115,191,125,141,250,231,42,80,89,190,102,109,61,226,201,145,215,146,95,218,252,250,194,106,43,10,234,100,63,245,231,164,67,237,160,157,66,193,96,130,212,200,94,155,13,235,29,12,158,160,80,129,234,131,224,175,129,107,143,87,28,44,140,104,97,106,220,169,143,26};
+actual : I32 = obj.ToUpperAscii(b0,(I64)(79));
+If (actual != (I32)(0)) { Println("case 868: Bytes.ToUpperAscii result"); Println(actual); Return 1; }
+e0 : Uchar[79] = {86,92,35,93,247,73,226,79,178,83,191,125,141,250,231,42,80,89,190,70,77,61,226,201,145,215,146,95,218,252,250,194,74,43,10,234,68,63,245,231,164,67,237,160,157,66,193,96,130,212,200,94,155,13,235,29,12,158,160,80,129,234,131,224,175,129,75,143,87,28,44,140,72,65,74,220,169,143,26};
+k0 : I64 = 0; While (k0 < 79) {
+If (b0[k0] != e0[k0]) { Println("case 868: Bytes.ToUpperAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case869 () {
+obj : Bytes;
+b0 : Uchar[36] = {218,101,44,55,95,162,93,113,55,215,244,77,148,207,5,56,36,175,76,94,217,194,121,98,202,40,151,253,246,113,112,199,1,250,54,88};
+actual : I32 = obj.ToUpperAscii(b0,(I64)(36));
+If (actual != (I32)(0)) { Println("case 869: Bytes.ToUpperAscii result"); Println(actual); Return 1; }
+e0 : Uchar[36] = {218,69,44,55,95,162,93,81,55,215,244,77,148,207,5,56,36,175,76,94,217,194,89,66,202,40,151,253,246,81,80,199,1,250,54,88};
+k0 : I64 = 0; While (k0 < 36) {
+If (b0[k0] != e0[k0]) { Println("case 869: Bytes.ToUpperAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case870 () {
+obj : Bytes;
+b0 : Uchar[56] = {145,125,141,95,247,218,145,139,191,137,198,144,146,246,187,212,112,202,198,194,86,197,188,230,203,62,25,245,106,5,255,9,149,27,151,192,149,241,79,134,5,21,168,183,69,239,36,29,48,214,15,8,24,148,167,93};
+actual : I32 = obj.ToUpperAscii(b0,(I64)(56));
+If (actual != (I32)(0)) { Println("case 870: Bytes.ToUpperAscii result"); Println(actual); Return 1; }
+e0 : Uchar[56] = {145,125,141,95,247,218,145,139,191,137,198,144,146,246,187,212,80,202,198,194,86,197,188,230,203,62,25,245,74,5,255,9,149,27,151,192,149,241,79,134,5,21,168,183,69,239,36,29,48,214,15,8,24,148,167,93};
+k0 : I64 = 0; While (k0 < 56) {
+If (b0[k0] != e0[k0]) { Println("case 870: Bytes.ToUpperAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case871 () {
+obj : Bytes;
+b0 : Uchar[22] = {138,252,252,223,1,118,65,176,126,88,27,189,245,221,67,39,246,59,157,120,227,38};
+actual : I32 = obj.ToUpperAscii(b0,(I64)(22));
+If (actual != (I32)(0)) { Println("case 871: Bytes.ToUpperAscii result"); Println(actual); Return 1; }
+e0 : Uchar[22] = {138,252,252,223,1,86,65,176,126,88,27,189,245,221,67,39,246,59,157,88,227,38};
+k0 : I64 = 0; While (k0 < 22) {
+If (b0[k0] != e0[k0]) { Println("case 871: Bytes.ToUpperAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case872 () {
+obj : Bytes;
+b0 : Uchar[24] = {118,220,217,122,28,51,65,24,115,31,228,37,171,40,180,166,220,140,253,12,22,173,93,109};
+actual : I32 = obj.ToUpperAscii(b0,(I64)(24));
+If (actual != (I32)(0)) { Println("case 872: Bytes.ToUpperAscii result"); Println(actual); Return 1; }
+e0 : Uchar[24] = {86,220,217,90,28,51,65,24,83,31,228,37,171,40,180,166,220,140,253,12,22,173,93,77};
+k0 : I64 = 0; While (k0 < 24) {
+If (b0[k0] != e0[k0]) { Println("case 872: Bytes.ToUpperAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case873 () {
+obj : Bytes;
+b0 : Uchar[14] = {33,173,183,56,79,166,56,174,69,214,158,215,67,203};
+actual : I32 = obj.ToUpperAscii(b0,(I64)(14));
+If (actual != (I32)(0)) { Println("case 873: Bytes.ToUpperAscii result"); Println(actual); Return 1; }
+e0 : Uchar[14] = {33,173,183,56,79,166,56,174,69,214,158,215,67,203};
+k0 : I64 = 0; While (k0 < 14) {
+If (b0[k0] != e0[k0]) { Println("case 873: Bytes.ToUpperAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case874 () {
+obj : Bytes;
+b0 : Uchar[89] = {175,150,110,172,70,112,24,106,80,203,252,209,151,226,212,214,87,148,248,138,97,125,82,193,124,213,103,199,23,53,243,138,40,7,0,251,92,70,107,15,31,35,92,207,123,228,94,50,33,16,58,238,18,29,138,219,252,71,242,140,170,214,73,242,47,186,4,241,20,187,209,70,218,113,187,45,77,135,127,15,228,194,142,161,216,12,29,231,108};
+actual : I32 = obj.ToUpperAscii(b0,(I64)(89));
+If (actual != (I32)(0)) { Println("case 874: Bytes.ToUpperAscii result"); Println(actual); Return 1; }
+e0 : Uchar[89] = {175,150,78,172,70,80,24,74,80,203,252,209,151,226,212,214,87,148,248,138,65,125,82,193,124,213,71,199,23,53,243,138,40,7,0,251,92,70,75,15,31,35,92,207,123,228,94,50,33,16,58,238,18,29,138,219,252,71,242,140,170,214,73,242,47,186,4,241,20,187,209,70,218,81,187,45,77,135,127,15,228,194,142,161,216,12,29,231,76};
+k0 : I64 = 0; While (k0 < 89) {
+If (b0[k0] != e0[k0]) { Println("case 874: Bytes.ToUpperAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case875 () {
+obj : Bytes;
+b0 : Uchar[14] = {229,111,96,19,114,60,25,169,116,11,12,236,174,96};
+actual : I32 = obj.ToUpperAscii(b0,(I64)(14));
+If (actual != (I32)(0)) { Println("case 875: Bytes.ToUpperAscii result"); Println(actual); Return 1; }
+e0 : Uchar[14] = {229,79,96,19,82,60,25,169,84,11,12,236,174,96};
+k0 : I64 = 0; While (k0 < 14) {
+If (b0[k0] != e0[k0]) { Println("case 875: Bytes.ToUpperAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case876 () {
+obj : Bytes;
+b0 : Uchar[60] = {64,142,169,124,0,79,211,236,111,242,209,184,41,147,249,27,192,215,234,227,88,110,65,197,149,160,37,90,88,87,151,33,199,57,155,206,248,231,198,173,53,93,74,148,95,18,79,1,82,241,197,18,57,3,169,39,94,132,132,173};
+actual : I32 = obj.ToUpperAscii(b0,(I64)(60));
+If (actual != (I32)(0)) { Println("case 876: Bytes.ToUpperAscii result"); Println(actual); Return 1; }
+e0 : Uchar[60] = {64,142,169,124,0,79,211,236,79,242,209,184,41,147,249,27,192,215,234,227,88,78,65,197,149,160,37,90,88,87,151,33,199,57,155,206,248,231,198,173,53,93,74,148,95,18,79,1,82,241,197,18,57,3,169,39,94,132,132,173};
+k0 : I64 = 0; While (k0 < 60) {
+If (b0[k0] != e0[k0]) { Println("case 876: Bytes.ToUpperAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case877 () {
+obj : Bytes;
+b0 : Uchar[87] = {121,225,140,18,245,125,14,130,245,26,44,247,106,45,189,71,219,130,204,157,242,175,198,78,131,181,114,220,15,101,18,80,223,18,83,49,88,137,192,239,108,229,118,177,179,142,69,124,255,4,33,216,6,195,107,197,9,119,7,200,96,116,79,208,171,78,173,163,120,247,119,216,96,194,93,65,222,190,13,72,108,135,128,216,122,45,5};
+actual : I32 = obj.ToUpperAscii(b0,(I64)(87));
+If (actual != (I32)(0)) { Println("case 877: Bytes.ToUpperAscii result"); Println(actual); Return 1; }
+e0 : Uchar[87] = {89,225,140,18,245,125,14,130,245,26,44,247,74,45,189,71,219,130,204,157,242,175,198,78,131,181,82,220,15,69,18,80,223,18,83,49,88,137,192,239,76,229,86,177,179,142,69,124,255,4,33,216,6,195,75,197,9,87,7,200,96,84,79,208,171,78,173,163,88,247,87,216,96,194,93,65,222,190,13,72,76,135,128,216,90,45,5};
+k0 : I64 = 0; While (k0 < 87) {
+If (b0[k0] != e0[k0]) { Println("case 877: Bytes.ToUpperAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case878 () {
+obj : Bytes;
+b0 : Uchar[32] = {254,190,123,181,105,208,97,231,212,46,138,63,143,242,166,14,176,19,10,110,12,212,5,239,180,143,54,170,74,38,106,102};
+actual : I32 = obj.ToUpperAscii(b0,(I64)(32));
+If (actual != (I32)(0)) { Println("case 878: Bytes.ToUpperAscii result"); Println(actual); Return 1; }
+e0 : Uchar[32] = {254,190,123,181,73,208,65,231,212,46,138,63,143,242,166,14,176,19,10,78,12,212,5,239,180,143,54,170,74,38,74,70};
+k0 : I64 = 0; While (k0 < 32) {
+If (b0[k0] != e0[k0]) { Println("case 878: Bytes.ToUpperAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case879 () {
+obj : Bytes;
+b0 : Uchar[70] = {246,174,158,64,240,243,168,175,52,86,145,18,238,95,43,222,73,48,33,235,98,141,239,80,176,25,134,255,158,241,116,39,58,225,220,148,191,235,142,157,97,150,17,99,137,138,187,218,141,246,102,40,105,229,186,181,48,37,4,134,198,101,213,108,204,45,0,128,53,167};
+actual : I32 = obj.ToUpperAscii(b0,(I64)(70));
+If (actual != (I32)(0)) { Println("case 879: Bytes.ToUpperAscii result"); Println(actual); Return 1; }
+e0 : Uchar[70] = {246,174,158,64,240,243,168,175,52,86,145,18,238,95,43,222,73,48,33,235,66,141,239,80,176,25,134,255,158,241,84,39,58,225,220,148,191,235,142,157,65,150,17,67,137,138,187,218,141,246,70,40,73,229,186,181,48,37,4,134,198,69,213,76,204,45,0,128,53,167};
+k0 : I64 = 0; While (k0 < 70) {
+If (b0[k0] != e0[k0]) { Println("case 879: Bytes.ToUpperAscii buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case880 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Add((I64)(-5592393401954723417),(I64)(-5655676580636897624),b2);
+If (actual != (I32)(-2)) { Println("case 880: CheckedInt.Add result"); Println(actual); Return 1; }
+e2 : I64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 880: CheckedInt.Add buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case881 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Add((I64)(2949043616618804871),(I64)(1941152267752406757),b2);
+If (actual != (I32)(0)) { Println("case 881: CheckedInt.Add result"); Println(actual); Return 1; }
+e2 : I64[1] = {4890195884371211628};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 881: CheckedInt.Add buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case882 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Add((I64)(6348807308104594036),(I64)(-5588323256525005373),b2);
+If (actual != (I32)(0)) { Println("case 882: CheckedInt.Add result"); Println(actual); Return 1; }
+e2 : I64[1] = {760484051579588663};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 882: CheckedInt.Add buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case883 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Add((I64)(5210400587915235446),(I64)(-1330112092237674139),b2);
+If (actual != (I32)(0)) { Println("case 883: CheckedInt.Add result"); Println(actual); Return 1; }
+e2 : I64[1] = {3880288495677561307};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 883: CheckedInt.Add buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case884 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Add((I64)(5320753705050410156),(I64)(1133882760898706590),b2);
+If (actual != (I32)(0)) { Println("case 884: CheckedInt.Add result"); Println(actual); Return 1; }
+e2 : I64[1] = {6454636465949116746};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 884: CheckedInt.Add buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case885 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Add((I64)(-6256974211673562220),(I64)(-1816614020935928195),b2);
+If (actual != (I32)(0)) { Println("case 885: CheckedInt.Add result"); Println(actual); Return 1; }
+e2 : I64[1] = {-8073588232609490415};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 885: CheckedInt.Add buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case886 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Add((I64)(6764641625343065389),(I64)(-2287326817797543608),b2);
+If (actual != (I32)(0)) { Println("case 886: CheckedInt.Add result"); Println(actual); Return 1; }
+e2 : I64[1] = {4477314807545521781};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 886: CheckedInt.Add buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case887 () {
+obj : CheckedInt;
+b2 : I64[1] = {1234};
+actual : I32 = obj.Add((I64)(-4055505136878299817),(I64)(-3504683886278256440),b2);
+If (actual != (I32)(0)) { Println("case 887: CheckedInt.Add result"); Println(actual); Return 1; }
+e2 : I64[1] = {-7560189023156556257};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 887: CheckedInt.Add buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 main () {
+If (Case864() != 0) { Return 1; }
+If (Case865() != 0) { Return 1; }
+If (Case866() != 0) { Return 1; }
+If (Case867() != 0) { Return 1; }
+If (Case868() != 0) { Return 1; }
+If (Case869() != 0) { Return 1; }
+If (Case870() != 0) { Return 1; }
+If (Case871() != 0) { Return 1; }
+If (Case872() != 0) { Return 1; }
+If (Case873() != 0) { Return 1; }
+If (Case874() != 0) { Return 1; }
+If (Case875() != 0) { Return 1; }
+If (Case876() != 0) { Return 1; }
+If (Case877() != 0) { Return 1; }
+If (Case878() != 0) { Return 1; }
+If (Case879() != 0) { Return 1; }
+If (Case880() != 0) { Return 1; }
+If (Case881() != 0) { Return 1; }
+If (Case882() != 0) { Return 1; }
+If (Case883() != 0) { Return 1; }
+If (Case884() != 0) { Return 1; }
+If (Case885() != 0) { Return 1; }
+If (Case886() != 0) { Return 1; }
+If (Case887() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "status": "PASS_FOR_REPORTED_COMPONENT_SCOPE",
+  "scope": "EXZ transport; marked source/preprocessing; native CLI boundaries; original preprocessor and Contains examples",
+  "source_sha256": {
+    "src/exz.c": "a98e04d71c94f69d897785bd40deb73a35249b697309ac1d70d6d62e352e3972",
+    "src/exz.h": "32ce2e391e6cf09bbd3a9ac0462afb1e791f2cb006825f0634e3f821407b9d51",
+    "src/source.c": "76bb6a119a16d9f5a0e6c00a357ea9025586e6ef14c398eae9b9d293f708ac12",
+    "src/source.h": "db5d7af4aab55dedf5600560cd2b9f6c0bffac7f008a78edeecb69580e5078be",
+    "src/preprocess.c": "95398716c6dbc45c29559f672806892cbe95397c90726d078c8a5141a172eb04",
+    "src/preprocess.h": "fa9821f68debab46d725a02d1a93cd4becdb80135a74c6bc2fdce69c27118785",
+    "src/compiler.c": "390b188b0d4c9df99fda6440476e2bb24b5f0adec8c93ca7307270a793754478",
+    "src/driver.c": "f88b60d8a9c71b95467d4eefa69055ff76bb02be8406517d65b41914a60fff55",
+    "src/platform.c": "e8faf3f5ae41919a828d0d53372efcfb87423c9cb2e89db1b513b573bd4a0c23",
+    "src/parrot_bridge.c": "6e0fcc7a0b9e1cd2c5b834cd365cd8e5855f56fef39405753096f3b55e162ca2",
+    "vendor/cmotive-parrot-line-init.patch": "130b5ec309d4607f6b371156ecbbd8f34d8e7fe86da38f15a024de26e0dd9bdb",
+    "tools/build_parrot.sh": "fc2d542d5ef6301e5ef1f140591aede8cc76e16953f7a124fe334c0937a63214"
+  },
+  "binary_sha256": {
+    "bin/CMotive": "ccdf65013f980cca386607edbc00eba7ad55ce4bc3374452a7d153a825341e48",
+    "bin/CMotiveBCC": "33e50e4d69faa096818b242f1240ee0ae57228ccf97696e277e5590794218a24",
+    "lib/libparrot.so.8.2.0": "20abe700867721ef568b951f470901231e9fc60e5ee06213ab52a705b24acee4",
+    "stdlib/CMotiveAndObjective.exz": "2e700931f0d7e99f96e4c682be2298a1b011189962d8c0186cab356716da419b"
+  },
+  "components": {
+    "exz_native": {
+      "status": "PASS",
+      "checks": 8896,
+      "evidence": "evidence/exz-native-test.log"
+    },
+    "exz_asan_ubsan": {
+      "status": "PASS",
+      "checks": 8896,
+      "evidence": "evidence/exz-sanitized-test.log"
+    },
+    "exz_independent_oracle": {
+      "status": "PASS",
+      "groups": 8,
+      "evidence": "evidence/exz-oracle-test.log"
+    },
+    "preprocessor": {
+      "status": "PASS",
+      "groups": 13,
+      "evidence": "evidence/component-preprocessor.log",
+      "log_sha256": "7958d53f7efc2b5160f8761c07db027a09e2c401816f8c6f0f2c202ec9d00db2"
+    },
+    "driver_hardening": {
+      "status": "PASS",
+      "groups": 16,
+      "evidence": "evidence/component-driver-hardening.log",
+      "log_sha256": "6253bf1e20516a623775ab12fa004ec875db42bfa060c5f1415de4a422d47d1f"
+    },
+    "preprocessor_asan_ubsan": {
+      "status": "PASS",
+      "cases": 4105,
+      "evidence": "evidence/preprocessor-sanitized-test.log"
+    },
+    "original_preprocessor": {
+      "status": "PASS_FOR_REPORTED_SCOPE",
+      "programs": 22,
+      "original_assertion_markers": 176,
+      "unsupported_sys_io_adapter_programs": 2,
+      "evidence": "evidence/component-original-preprocessor-replay.json"
+    },
+    "original_contains_declarations": {
+      "status": "PASS",
+      "declarations": 2,
+      "evidence": "evidence/original-contains-declarations.json"
+    }
+  },
+  "sanitizer_scope": "Own EXZ codec and preprocessor sources are unchanged from their recorded sanitized runs. Native CLI checks were re-executed against the patched Parrot runtime. Linked system libraries and upstream Parrot are not fully sanitizer-qualified by this receipt. ASAN_OPTIONS=detect_leaks=0; LSan unavailable under host ptrace.",
+  "production_qualification": false,
+  "runtime_policy": "Trusted compiler-produced bytecode; no hostile-bytecode sandbox claim.",
+  "revalidated_with_patched_parrot": true
+}

@@ -1,0 +1,23 @@
+STDOUT
+
+STDERR
+==================
+WARNING: ThreadSanitizer: data race (pid=14)
+  Read of size 4 at 0x565015a610c0 by thread T2:
+    #0 worker /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race.c:14 (intentional-race+0x123a) (BuildId: c4cea10e82fd2675e0314e28402c82ddfe6ebcf1)
+
+  Previous write of size 4 at 0x565015a610c0 by thread T1:
+    #0 worker /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race.c:14 (intentional-race+0x124b) (BuildId: c4cea10e82fd2675e0314e28402c82ddfe6ebcf1)
+
+  Location is global 'counter' of size 4 at 0x565015a610c0 (intentional-race+0x40c0)
+
+  Thread T2 (tid=17, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race.c:23 (intentional-race+0x12ed) (BuildId: c4cea10e82fd2675e0314e28402c82ddfe6ebcf1)
+
+  Thread T1 (tid=16, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race.c:23 (intentional-race+0x12cb) (BuildId: c4cea10e82fd2675e0314e28402c82ddfe6ebcf1)
+
+SUMMARY: ThreadSanitizer: data race /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race.c:14 in worker
+==================

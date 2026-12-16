@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "tools/build_parrot.sh",
+        "/workspace/scratch/59e80f5ccddf/clean-source-rebuild-lineinit-a/vendor/parrot-master"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 34.381
+    },
+    {
+      "argv": [
+        "make",
+        "stdlib"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 1.272
+    },
+    {
+      "argv": [
+        "sh",
+        "tools/build_examples.sh"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.766
+    }
+  ],
+  "elapsed_seconds": 36.42,
+  "source_hashes_unchanged": true,
+  "all_five_exz_unchanged": true,
+  "source_sha256": {
+    "compilers/imcc/imcc.l": "aedc2b5a270c3cbea205133c476b6a3276369911482f4f14548e0dcabe4b7933",
+    "compilers/imcc/imclexer.c": "ea8dce16054a9d79758aece8be9af88779cfda5a1096b80e55eb7ca84477faea"
+  },
+  "exz_sha256": {
+    "stdlib/CMotiveAndObjective.exz": "2e700931f0d7e99f96e4c682be2298a1b011189962d8c0186cab356716da419b",
+    "examples/math.exz": "1b5b50373f0d8ae25264146e418265b488513229eaae30c05e9e7db10ffbd944",
+    "examples/sample-example.exz": "49436532763593b0646aae1e339ef60a038f323cb5c9461b7c697af438ba74e2",
+    "examples/linked.exz": "4d0d9637eb039f42c36d384f9976c3eb11bc6093ef1e5c034246892e8243965d",
+    "examples/classes.exz": "cdf187dfe1f653e6db185cb0c0e2070a6c244082195d022bc46e395d25a63932"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "format": 1,
+  "status": "PROVIDER_SCOPE_COMPLETED_NOT_PRODUCT_GA",
+  "created_utc": "2026-12-15T10:20:43.582217+00:00",
+  "provider_owned_sdk_and_evidence_writes_finished": true,
+  "frozen_owned_source_identity_unchanged": true,
+  "sdk_status": "INCREMENTAL_PRIVATE_SDK_READY",
+  "sdk_regular_files": 1510,
+  "sdk_regular_file_bytes": 246785897,
+  "freshly_compiled_providers": [
+    "curl",
+    "icu",
+    "libxml2",
+    "pcre2"
+  ],
+  "inherited_source_built_providers": [
+    "openssl",
+    "nghttp2",
+    "nghttp3",
+    "ngtcp2",
+    "libssh",
+    "net-snmp",
+    "zlib",
+    "sqlite"
+  ],
+  "records": {
+    "backend_ready": {
+      "path": "3rd_party/install/share/cmotive/backend-providers.json",
+      "sha256": "23cc80b2a4d9fb497bc2c000c5c7f869a0f3b6ec504af241e2233ad1526206b1"
+    },
+    "curl_ready": {
+      "path": "3rd_party/install/share/cmotive/curl-modification.json",
+      "sha256": "75e16eef6ea81c9f56571b58881f5e8807a08c6b54343bdd9cd31f49ddf3fb5f"
+    },
+    "loader_audit": {
+      "path": "3rd_party/provenance/loader-audit.json",
+      "sha256": "3e5eb15a6e2c9114a2f7f7736a7dbe1d43e63234695679664783a898c75d6a1e"
+    },
+    "incremental_sdk": {
+      "path": "evidence/phase2/provider/incremental-sdk-result.json",
+      "sha256": "715a3707e38253ed9bcdd392512128ee83ce6b23dd5bf6f5662f72c33ec505a3"
+    },
+    "provider_execution": {
+      "path": "evidence/phase2/provider/frozen-build-execution.json",
+      "sha256": "0d5058e0b6110a568e109a2aa1f2c2c2047dedfb0a09058f3b60d19a94d471df"
+    },
+    "imap_receipt": {
+      "path": "evidence/phase2/provider/imap-capability-receipt.json",
+      "sha256": "f4e5efa640a85901d2242d8791de38eaf93ed61b7b968acf69ecf709d198b3b5"
+    },
+    "imap_result": {
+      "path": "evidence/phase2/provider/imap-capability-results/result.json",
+      "sha256": "150c7c798e0706b38806d7f12bc805206de64b875166c2e420ec1f12f06d75ab"
+    },
+    "recipe_freeze": {
+      "path": "evidence/phase2/provider/recipe-freeze.json",
+      "sha256": "489f5b37392b5b9d42385dc7bfece3426e26d88f00edbd709afa2b1e539a562b"
+    },
+    "build_record_unit": {
+      "path": "evidence/phase2/provider/provider-build-record-unit-final.log",
+      "sha256": "d470bd7167ec7a210e697a4cbdb2835733cfe89606478ce8019d5dee429e3c76"
+    },
+    "imap_evidence_unit": {
+      "path": "evidence/phase2/provider/provider-evidence-unit-reviewed-pins.log",
+      "sha256": "496e3bcbb30e69dfe56afccd1b8320a6d73ec073cb150fc467178bfb91478a66"
+    }
+  },
+  "observed_features": {
+    "format": 1,
+    "status": "PASS",
+    "libxml2": {
+      "version": "2.15.4",
+      "encoded_version": "21504",
+      "required_features": true
+    },
+    "pcre2": {
+      "version": "10.49",
+      "unicode_version": "17.0.0",
+      "unicode": 1,
+      "jit": 0,
+      "never_backslash_c": 1,
+      "newline": 2,
+      "bsr": 1,
+      "captures": true
+    },
+    "icu": {
+      "version": "79.1",
+      "unicode_version": "18.0",
+      "data_version": "79.1",
+      "no_files": true,
+      "normalization_and_fold": true,
+      "locale_data_and_casing": true
+    }
+  },
+  "curl_modification_id": "cmotive-imap-capability-v2",
+  "actual_provider_fixture": {
+    "status": "PASS",
+    "cases": 29,
+    "elapsed_seconds": 3.0796422869998423,
+    "loaded_libcurl_sha256": "c496f5e98157e876054a53546291ba4a2c8af899aceef749cdc795608e3a5467",
+    "strict_retained_proof_validation": "PASS",
+    "complete_retained_proof_files": 183,
+    "full_imap4rev2_conformance": false
+  },
+  "configured_upstream_checks": {
+    "libxml2": "8/8 configured CTest checks passed",
+    "pcre2": "2/2 configured CTest checks passed",
+    "icu": "Configured testdata, intltest and cintltst checks and config selfcheck passed; upstream known-issue/suppression notes remain retained",
+    "curl": "Source configure/build/install/version succeeded; separate actual 29-case public-libcurl fixture passed; full upstream curl suite not claimed"
+  },
+  "synthetic_validation_only": {
+    "provider_build_lifecycle_test_methods": 24,
+    "imap_receipt_validator_test_methods": 30,
+    "native_execution_credit": false
+  },
+  "retained_failures": [
+    {
+      "path": "evidence/phase2/provider/curl-attempt1",
+      "cause": "Restored legacy libtool metadata referenced the old workspace",
+      "correction": "Preserved and removed unnecessary inherited .la files from active private prefix; immutable baseline untouched"
+    },
+    {
+      "path": "evidence/phase2/provider/pre-link-fix",
+      "cause": "Private transitive dependency not found when linking the fresh network feature probe before relocation",
+      "correction": "Canonical build.py and finalizer add explicit private -Wl,-rpath-link search path; rebuilt under new recipe"
+    },
+    {
+      "path": "evidence/phase2/provider/curl-attempt3",
+      "cause": "Incremental execution overlapped PCRE2 staging and curl configure; host mv opened the PCRE2 DSO during copy",
+      "correction": "All subsequent provider build/install/finalization operations executed strictly sequentially"
+    },
+    {
+      "path": "evidence/phase2/provider/pre-receipt-fix",
+      "cause": "Backend aggregate summary overwrote raw build-command receipt; independent review found analogous curl patch-application receipt loss",
+      "correction": "Distinct aggregate paths, bound raw curl patch/phase proof, 24 synthetic lifecycle controls, independent review, explicit guard-pin refresh, then fresh sequential source execution"
+    }
+  ],
+  "owned_change_index": [
+    "evidence/phase2/provider/candidate-integration.json",
+    "evidence/phase2/provider/recipe-freeze.json",
+    "tests/provider_imap/REVIEWED-IDENTITY-UPDATE.json"
+  ],
+  "limits": [
+    "This is an incremental selected-provider SDK, not a fresh source build of all twelve dependencies.",
+    "Inherited provider commands and source-build provenance remain historical and are not relabeled as fresh execution.",
+    "Configured upstream checks and the local public-libcurl fixture are not exhaustive upstream or IMAP4rev2 conformance.",
+    "No full qualify_network, product build, aggregate/native release qualification or Library write was run by this agent.",
+    "Overall product production readiness remains a separate parent-owned gate."
+  ]
+}

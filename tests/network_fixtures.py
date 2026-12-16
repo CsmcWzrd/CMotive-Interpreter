@@ -222,6 +222,361 @@ def imap_handler(*,starttls=None,message=b'Subject: fixture\r\n\r\nlocal body\r\
     return serve
 
 
+def strict_imap_handler(*, starttls=None, allow_plaintext=False, revision='dual',
+                        username=b'fixture-user', password=b'fixture-pass',
+                        bad_auth=False, reject_starttls=False,
+                        capability_lines=None, capability_result=b'OK braces {123}',
+                        enabled_lines=None, enable_result=b'OK braces {123}',
+                        message=b'Subject: rev2 fixture\r\n\r\nlocal rev2 body\r\n',
+                        esearch=b'UID ALL 7 COUNT 1', expected_command=None,
+                        expect_abort_after=None, barriers=None,
+                        disconnect_after=None, timeout=8.0):
+    """Independent, bounded IMAP revision peer for a single logical operation.
+
+    Only local dummy credentials are accepted. Authentication payloads are
+    consumed but never placed in the transcript or diagnostic messages.
+    ``capability_lines`` and ``enabled_lines`` are tuples of exact wire bytes
+    replacing the authenticated control responses, including their CRLFs.
+    None uses valid defaults; an empty tuple omits the untagged response.
+    Completion result bytes exclude the command tag and final CRLF. This
+    intentionally permits a test to supply malformed response grammar.
+
+    Barriers map ``capability``/``enable``/``operation`` to a pair of Events:
+    (response_sent, release). The independent driver releases them outside
+    native callbacks. A requested disconnect then signals imap_disconnected
+    before accepting exactly one replacement connection. The replacement may
+    perform normal TLS/authentication but no new application command.
+
+    An explicit expect_abort_after phase accepts EOF or cleanup LOGOUT there;
+    any further negotiation/mailbox operation is a fixture failure. Without
+    that expectation, EOF before the actual operation completes is a failure.
+    This is a finite test peer, not a general IMAP server or conformance claim.
+    """
+    import base64
+    import binascii
+
+    if revision not in {'dual', 'rev2', 'rev1'}:
+        raise ValueError('unsupported strict IMAP fixture revision')
+    phases = {'greeting', 'starttls', 'auth', 'capability', 'enable', 'operation', 'reconnect'}
+    if expect_abort_after is not None and expect_abort_after not in phases:
+        raise ValueError('unsupported strict IMAP abort phase')
+    if disconnect_after not in {None, 'capability', 'enable'}:
+        raise ValueError('unsupported strict IMAP disconnect phase')
+    if not (0 < timeout <= 60):
+        raise ValueError('strict IMAP fixture timeout must be in (0, 60] seconds')
+    if not isinstance(username, bytes) or not isinstance(password, bytes):
+        raise TypeError('strict IMAP dummy credentials must be bytes')
+    if not username or len(username) > 256 or len(password) > 256 or b'\x00' in username + password:
+        raise ValueError('invalid strict IMAP dummy credential shape')
+    if not isinstance(message, bytes) or len(message) > 2 * 1024 * 1024:
+        raise ValueError('strict IMAP fixture message bound')
+    if not isinstance(esearch, bytes) or len(esearch) > 8192 or any(c in esearch for c in (b'\r', b'\n', b'\x00')):
+        raise ValueError('invalid strict IMAP ESEARCH response data')
+    if expected_command is not None and (not isinstance(expected_command, bytes)
+                                        or not expected_command or len(expected_command) > 8192
+                                        or any(c in expected_command for c in (b'\r', b'\n', b'\x00'))):
+        raise ValueError('invalid strict IMAP expected command')
+    for result in (capability_result, enable_result):
+        if not isinstance(result, bytes) or len(result) > 65536:
+            raise ValueError('strict IMAP completion response bound')
+    raw_capabilities = None if capability_lines is None else tuple(capability_lines)
+    raw_enabled = None if enabled_lines is None else tuple(enabled_lines)
+    for lines in (raw_capabilities, raw_enabled):
+        if lines is not None and (len(lines) > 512 or any(not isinstance(line, bytes) for line in lines)
+                                  or sum(len(line) for line in lines) > 2 * 1024 * 1024):
+            raise ValueError('strict IMAP configured response bound')
+    barriers = dict(barriers or {})
+    if any(phase not in {'capability', 'enable', 'operation'} for phase in barriers):
+        raise ValueError('unsupported strict IMAP barrier phase')
+    if any(not isinstance(pair, (tuple, list)) or len(pair) != 2
+           or any(not hasattr(event, 'set') or not hasattr(event, 'wait') for event in pair)
+           for pair in barriers.values()):
+        raise ValueError('strict IMAP barriers require Event pairs')
+    versions = {'dual': b'IMAP4rev1 IMAP4rev2', 'rev2': b'IMAP4rev2', 'rev1': b'IMAP4rev1'}[revision]
+    default_capabilities = b'* CAPABILITY ' + versions + b' AUTH=PLAIN ENABLE\r\n'
+    expected_abort = expect_abort_after
+    if expected_abort is None and bad_auth:
+        expected_abort = 'auth'
+    if expected_abort is None and reject_starttls:
+        expected_abort = 'starttls'
+
+    def serve(first_conn, peer):
+        deadline = time.monotonic() + timeout
+        peer.imap_events = []
+        peer.imap_response_headers = b''
+        peer.imap_operation_body = b''
+        peer.imap_disconnected = threading.Event()
+        peer.imap_connection_count = 0
+        peer.imap_last_operation = None
+        peer.imap_command_count = 0
+        peer.imap_received_bytes = 0
+        peer.imap_sent_bytes = 0
+        conn = first_conn
+
+        def remaining():
+            value = deadline - time.monotonic()
+            if value <= 0:
+                raise AssertionError('strict IMAP fixture lifecycle deadline')
+            return value
+
+        def event(name, **fields):
+            if len(peer.imap_events) >= 128:
+                raise AssertionError('strict IMAP fixture event bound')
+            peer.imap_events.append({'event': name, 'connection': peer.imap_connection_count, **fields})
+
+        def send(payload, *, operation_header=False):
+            if len(payload) > 4 * 1024 * 1024 - peer.imap_sent_bytes:
+                raise AssertionError('strict IMAP fixture response byte bound')
+            peer.imap_sent_bytes += len(payload)
+            if operation_header:
+                peer.imap_response_headers += payload
+            conn.settimeout(remaining())
+            conn.sendall(payload)
+
+        def read_line(*, authentication=False):
+            data = bytearray()
+            while True:
+                conn.settimeout(remaining())
+                part = conn.recv(1)
+                if not part:
+                    if data:
+                        raise AssertionError('strict IMAP truncated command')
+                    return None
+                peer.imap_received_bytes += len(part)
+                if peer.imap_received_bytes > 65536 or len(data) >= 8192:
+                    raise AssertionError('strict IMAP command byte bound')
+                data += part
+                if part == b'\n':
+                    if not data.endswith(b'\r\n') or b'\r' in data[:-2] or b'\x00' in data:
+                        raise AssertionError('strict IMAP command framing')
+                    line = bytes(data)
+                    if authentication:
+                        peer.transcript.append(b'<AUTHENTICATE PLAIN response redacted>\r\n')
+                    else:
+                        fields = line[:-2].split(b' ', 2)
+                        if len(fields) > 1 and fields[1].upper() in {b'AUTHENTICATE', b'LOGIN'}:
+                            peer.transcript.append(fields[0] + b' ' + fields[1].upper() + b' <redacted>\r\n')
+                        else:
+                            peer.transcript.append(line)
+                    return line[:-2]
+
+        def phase_boundary(phase, state):
+            event('phase_complete', phase=phase)
+            if phase in barriers:
+                reached, release = barriers[phase]
+                reached.set()
+                if not release.wait(remaining()):
+                    raise AssertionError('strict IMAP phase barrier deadline: ' + phase)
+            if disconnect_after == phase and peer.imap_connection_count == 1:
+                event('disconnect', phase=phase)
+                # Intentional disconnect is a named negative scenario. It is
+                # acknowledged before the driver starts the following phase.
+                conn.shutdown(socket.SHUT_RDWR)
+                conn.close()
+                peer.imap_disconnected.set()
+                return True
+            return False
+
+        def can_end(state):
+            if state['operation_complete']:
+                return True
+            if peer.imap_connection_count == 2 and state['phase'] == 'auth':
+                return True
+            return expected_abort is not None and state['phase'] == expected_abort
+
+        try:
+            for connection_index in range(2 if disconnect_after else 1):
+                peer.imap_connection_count = connection_index + 1
+                state = {'phase': 'greeting', 'tls': isinstance(conn, ssl.SSLSocket),
+                         'authenticated': False, 'capability': False, 'enabled': False,
+                         'selected': False, 'operation_complete': False}
+                peer.connection = conn
+                event('connect', tls=state['tls'])
+                send(b'* OK strict local IMAP fixture\r\n')
+                disconnected = False
+                while True:
+                    try:
+                        line = read_line()
+                        if line is None:
+                            if not can_end(state):
+                                raise AssertionError('strict IMAP EOF before expected operation/abort')
+                            event('eof', phase=state['phase'])
+                            return
+                        peer.imap_command_count += 1
+                        if peer.imap_command_count > 32:
+                            raise AssertionError('strict IMAP command count bound')
+                        if b' ' not in line:
+                            raise AssertionError('strict IMAP command lacks tag separator')
+                        tag, command = line.split(b' ', 1)
+                        if not tag or len(tag) > 256 or any(ch <= 32 or ch >= 127 for ch in tag):
+                            raise AssertionError('strict IMAP invalid command tag')
+                        upper = command.upper()
+                        if upper == b'LOGOUT':
+                            if not can_end(state):
+                                raise AssertionError('strict IMAP unexpected early LOGOUT')
+                            event('logout', phase=state['phase'])
+                            send(b'* BYE strict fixture complete\r\n' + tag + b' OK logged out\r\n')
+                            return
+                        if state['operation_complete'] or (can_end(state) and state['phase'] != 'operation'):
+                            raise AssertionError('strict IMAP received command after terminal operation/abort phase')
+                        if upper == b'CAPABILITY':
+                            if state['selected']:
+                                raise AssertionError('strict IMAP CAPABILITY after mailbox selection')
+                            if not state['authenticated']:
+                                event('capability', authenticated=False, tls=state['tls'])
+                                caps = versions + b' AUTH=PLAIN ENABLE'
+                                if not state['tls'] and not allow_plaintext:
+                                    caps += b' LOGINDISABLED'
+                                    if starttls is not None:
+                                        caps += b' STARTTLS'
+                                send(b'* CAPABILITY ' + caps + b'\r\n' + tag + b' OK preauthentication capabilities\r\n')
+                            else:
+                                if state['capability']:
+                                    raise AssertionError('strict IMAP repeated authenticated CAPABILITY')
+                                state['phase'] = 'capability'
+                                state['capability'] = True
+                                event('capability', authenticated=True, tls=state['tls'])
+                                lines = (default_capabilities,) if raw_capabilities is None else raw_capabilities
+                                send(b''.join(lines) + tag + b' ' + capability_result + b'\r\n')
+                                if phase_boundary('capability', state):
+                                    disconnected = True
+                                    break
+                        elif upper == b'STARTTLS':
+                            if state['tls'] or state['authenticated'] or starttls is None:
+                                raise AssertionError('strict IMAP invalid STARTTLS state')
+                            state['phase'] = 'starttls'
+                            event('starttls')
+                            if reject_starttls:
+                                send(tag + b' NO TLS unavailable\r\n')
+                                continue
+                            send(tag + b' OK begin TLS\r\n')
+                            conn.settimeout(remaining())
+                            try:
+                                conn = starttls.wrap_socket(conn, server_side=True)
+                            except ssl.SSLError:
+                                if peer.tolerate_tls_failure and expected_abort == 'starttls':
+                                    event('tls_rejected')
+                                    return
+                                raise
+                            peer.connection = conn
+                            state['tls'] = True
+                            event('tls_established')
+                        elif upper == b'AUTHENTICATE PLAIN' or upper.startswith(b'AUTHENTICATE PLAIN '):
+                            if state['authenticated'] or (not state['tls'] and not allow_plaintext):
+                                raise AssertionError('strict IMAP authentication outside allowed TLS/state')
+                            state['phase'] = 'auth'
+                            event('authenticate_plain', tls=state['tls'])
+                            fields = command.split(b' ')
+                            if len(fields) == 2:
+                                send(b'+ \r\n')
+                                payload = read_line(authentication=True)
+                                if payload is None:
+                                    raise AssertionError('strict IMAP missing SASL response')
+                            elif len(fields) == 3:
+                                payload = fields[2]
+                            else:
+                                raise AssertionError('strict IMAP invalid SASL initial response shape')
+                            try:
+                                decoded = base64.b64decode(payload, validate=True)
+                            except (binascii.Error, ValueError):
+                                raise AssertionError('strict IMAP invalid SASL encoding') from None
+                            credentials = decoded.split(b'\x00')
+                            accepted = (not bad_auth and len(credentials) == 3
+                                        and credentials[0] in {b'', username}
+                                        and credentials[1] == username and credentials[2] == password)
+                            if accepted:
+                                state['authenticated'] = True
+                                send(tag + b' OK authenticated\r\n')
+                                event('authenticated')
+                            else:
+                                if expected_abort != 'auth':
+                                    raise AssertionError('strict IMAP dummy authentication unexpectedly failed')
+                                send(tag + b' NO authentication failed\r\n')
+                                event('authentication_rejected')
+                        elif upper.startswith(b'LOGIN'):
+                            raise AssertionError('strict IMAP requires negotiated AUTHENTICATE PLAIN, not LOGIN')
+                        elif upper == b'ENABLE IMAP4REV2':
+                            if (not state['authenticated'] or not state['capability']
+                                    or state['selected'] or state['enabled'] or revision != 'dual'):
+                                raise AssertionError('strict IMAP ENABLE outside expected state')
+                            state['phase'] = 'enable'
+                            event('enable')
+                            lines = (b'* ENABLED IMAP4rev2\r\n',) if raw_enabled is None else raw_enabled
+                            send(b''.join(lines) + tag + b' ' + enable_result + b'\r\n')
+                            state['enabled'] = True
+                            if phase_boundary('enable', state):
+                                disconnected = True
+                                break
+                        else:
+                            if (not state['authenticated'] or not state['capability']
+                                    or revision == 'rev1' or (revision == 'dual' and not state['enabled'])):
+                                raise AssertionError('strict IMAP operation before authenticated revision activation')
+                            state['phase'] = 'operation'
+                            if upper.startswith(b'SELECT '):
+                                if state['selected']:
+                                    raise AssertionError('strict IMAP repeated SELECT')
+                                state['selected'] = True
+                                event('select')
+                                response = (b'* 1 EXISTS\r\n* FLAGS (\\Seen)\r\n'
+                                            b'* LIST () "/" "INBOX"\r\n'
+                                            b'* OK [PERMANENTFLAGS (\\Seen \\*)] flags\r\n'
+                                            b'* OK [UIDNEXT 8] next\r\n'
+                                            b'* OK [UIDVALIDITY 42] valid\r\n'
+                                            + tag + b' OK [READ-WRITE] selected\r\n')
+                                send(response, operation_header=True)
+                                if expected_command != command:
+                                    continue
+                            else:
+                                if expected_command is not None and command != expected_command:
+                                    raise AssertionError('strict IMAP caller command differed from expected bytes')
+                                if upper.startswith(b'UID FETCH ') or upper.startswith(b'FETCH '):
+                                    if not state['selected']:
+                                        raise AssertionError('strict IMAP FETCH before SELECT')
+                                    event('fetch')
+                                    peer.imap_operation_body = message
+                                    send(b'* 1 FETCH (UID 7 BODY[] {' + str(len(message)).encode() + b'}\r\n', operation_header=True)
+                                    send(message)
+                                    send(b')\r\n' + tag + b' OK fetched\r\n', operation_header=True)
+                                elif upper.startswith(b'UID SEARCH '):
+                                    if not state['selected']:
+                                        raise AssertionError('strict IMAP SEARCH before SELECT')
+                                    event('search')
+                                    response = b'* ESEARCH (TAG "' + tag + b'") ' + esearch + b'\r\n'
+                                    peer.imap_operation_body = response
+                                    send(response + tag + b' OK searched\r\n', operation_header=True)
+                                elif upper == b'NOOP':
+                                    event('noop')
+                                    send(tag + b' OK alive\r\n', operation_header=True)
+                                else:
+                                    raise AssertionError('strict IMAP unexpected caller operation')
+                            peer.imap_last_operation = command
+                            state['operation_complete'] = True
+                            if phase_boundary('operation', state):
+                                raise AssertionError('strict IMAP unexpected operation disconnect setting')
+                    except (BrokenPipeError, ConnectionResetError, ssl.SSLEOFError):
+                        if can_end(state):
+                            event('expected_close', phase=state['phase'])
+                            return
+                        raise AssertionError('strict IMAP connection failed before expected terminal phase') from None
+                if not disconnected:
+                    raise AssertionError('strict IMAP connection ended without explicit outcome')
+                peer.socket.settimeout(remaining())
+                conn, address = peer.socket.accept()
+                if address[0] != '127.0.0.1':
+                    conn.close()
+                    raise AssertionError('strict IMAP replacement was not loopback')
+                conn.settimeout(remaining())
+                if peer.tls is not None:
+                    conn = peer.tls.wrap_socket(conn, server_side=True)
+                peer.connection = conn
+            raise AssertionError('strict IMAP fixture exceeded connection bound')
+        finally:
+            if conn is not first_conn:
+                conn.close()
+
+    return serve
+
+
 def telnet_handler(conn,peer):
     # WILL ECHO and DO SUPPRESS-GO-AHEAD force real IAC negotiation.
     conn.sendall(b'\xff\xfb\x01\xff\xfd\x03ready\r\n')

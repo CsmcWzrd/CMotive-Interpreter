@@ -16,11 +16,11 @@ LZMA_LIB ?= -l:liblzma.so.5
 LDFLAGS += -L$(PARROT_LIB) -Wl,-rpath,'$$ORIGIN/../lib'
 LDLIBS += -l:libparrot.so.8.2.0 $(LZMA_LIB) -lm -pthread
 ifeq ($(CMOTIVE_NETWORK),1)
-CPPFLAGS += -DCMOTIVE_HAVE_NETWORK=1 -I$(CMOTIVE_NETWORK_PREFIX)/include
+CPPFLAGS += -DCMOTIVE_HAVE_NETWORK=1 -DCMOTIVE_HAVE_XML=1 -DCMOTIVE_HAVE_REGEX=1 -DCMOTIVE_HAVE_UNICODE=1 -I$(CMOTIVE_NETWORK_PREFIX)/include -I$(CMOTIVE_NETWORK_PREFIX)/include/libxml2
 LDFLAGS += -L$(CMOTIVE_NETWORK_PREFIX)/lib -Wl,-rpath,'$$ORIGIN/../3rd_party/install/lib'
-LDLIBS += -lcurl -lssh -lnetsnmp -lssl -lcrypto -lz -lsqlite3
+LDLIBS += -lcurl -lssh -lnetsnmp -lssl -lcrypto -lz -lsqlite3 -lxml2 -lpcre2-8 -licuuc -licudata
 endif
-EXTENSIONS = src/host_web.c src/host_transfer.c src/host_ssh.c src/host_snmp.c src/host_tls.c src/host_quic.c src/host_backend.c src/host_database.c
+EXTENSIONS = src/host_web.c src/host_transfer.c src/host_ssh.c src/host_snmp.c src/host_tls.c src/host_quic.c src/host_backend.c src/host_database.c src/host_xml.c src/host_regex.c src/host_unicode.c
 COMMON = src/source.c src/preprocess.c src/compiler.c src/exz.c src/parrot_bridge.c src/platform.c src/host_services.c $(EXTENSIONS) src/host_bridge.c src/tool_services.c src/tool_images.c src/driver.c
 HEADERS = $(wildcard src/*.h)
 DEFINITIONS = $(wildcard src/*intrinsics.def)
@@ -35,6 +35,13 @@ PARROT_SRC=$(PARROT_SRC)
 CMOTIVE_NETWORK=$(CMOTIVE_NETWORK)
 endef
 all: bin/CMotive bin/CMotiveBCC tool-images
+ifeq ($(CMOTIVE_NETWORK),1)
+.PHONY: network-sdk-check
+network-sdk-check:
+	python3 3rd_party/curl_patch.py --verify-sdk "$(CMOTIVE_NETWORK_PREFIX)"
+	python3 3rd_party/backend_providers.py --verify-sdk "$(CMOTIVE_NETWORK_PREFIX)"
+bin/CMotive bin/CMotiveBCC bin/build-tool-images: | network-sdk-check
+endif
 bin:
 	mkdir -p bin
 build:

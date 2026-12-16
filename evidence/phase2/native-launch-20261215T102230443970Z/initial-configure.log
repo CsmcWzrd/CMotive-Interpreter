@@ -1,0 +1,22 @@
+-- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found Perl: /usr/bin/perl (found version "5.40.1")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Performing Test CMOTIVE_PARROT_SDK_MATCHES
+-- Performing Test CMOTIVE_PARROT_SDK_MATCHES - Success
+-- Found Python3: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 (found version "3.12.16") found components: Interpreter
+Current modified curl SDK identity verified; no build or protocol qualification performed
+Current private XML/regex/Unicode SDK source and artifact identity verified; no new build or product qualification
+-- Parrot source: /workspace/scratch/91d2091f9332/cmotive-phase2/vendor/parrot-master
+-- Parrot link library: /workspace/scratch/91d2091f9332/cmotive-phase2/vendor/parrot-master/blib/lib/libparrot.so.8.2.0
+-- Parrot runtime: /workspace/scratch/91d2091f9332/cmotive-phase2/vendor/parrot-master/blib/lib/libparrot.so.8.2.0
+-- Using liblzma ABI shim: ON
+-- Configuring done (2.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/91d2091f9332/cmotive-phase2/build/native/phase2-linux-x86_64

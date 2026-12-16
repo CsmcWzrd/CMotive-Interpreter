@@ -1,0 +1,112 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_XML_HMOT
+#define CMOTIVE_SYS_XML_HMOT
+// Bounded XML classes. Boost Software License 1.0.
+// UTF-8 XML 1.0 memory only. No DTD, external resolution or file/URL parsing.
+// Input uses managed bytes plus count. XML itself forbids embedded U+0000.
+Package Sys::XML {
+
+Class Reader NonCopyable {
+    Private { _handle : Void* = Null; Block }
+    Public {
+        ~Reader () { This.Close(); }
+        Boolean Available () { Return cmotive_sys_xml_available() != 0; }
+        Char* Version () { Return cmotive_sys_xml_version(); }
+        Boolean OpenBytes source : Void* count : Int () {
+            If (_handle == Null) { _handle = cmotive_sys_xml_reader_new(); }
+            Return cmotive_sys_xml_reader_open(_handle, (Char*)source, count) != 0;
+        }
+        Boolean IsOpen () {
+            If (_handle == Null) { Return False; }
+            Return cmotive_sys_xml_reader_is_open(_handle) != 0;
+        }
+        // Read: 1=current copied event, 0=EOF, -1=recorded parser/policy failure.
+        // Getters require a current event. EOF/failure clears the prior event.
+        Int Read () { Return cmotive_sys_xml_reader_read(_handle); }
+        Int Close () {
+            old : Void* = _handle; _handle = Null;
+            If (old == Null) { Return 0; }
+            Return cmotive_sys_xml_reader_close(old);
+        }
+        Int ErrorCode () {
+            If (_handle == Null) { Return 0; }
+            Return cmotive_sys_xml_reader_error_code(_handle);
+        }
+        Char* ErrorText () {
+            If (_handle == Null) { Return ""; }
+            Return cmotive_sys_xml_reader_error_text(_handle);
+        }
+        Int ErrorLine () { Return cmotive_sys_xml_reader_error_line(_handle); }
+        Int ErrorColumn () { Return cmotive_sys_xml_reader_error_column(_handle); }
+        Int ProviderErrorCode () { Return cmotive_sys_xml_reader_provider_error_code(_handle); }
+        // Provider reader kinds: 1 element, 3 text, 4 CDATA, 7 PI, 8 comment,
+        // 13 whitespace, 14 significant whitespace, 15 end element.
+        Int NodeType () { Return cmotive_sys_xml_reader_node_type(_handle); }
+        Int Depth () { Return cmotive_sys_xml_reader_depth(_handle); }
+        Boolean IsEmptyElement () { Return cmotive_sys_xml_reader_empty(_handle) != 0; }
+        Boolean HasValue () { Return cmotive_sys_xml_reader_has_value(_handle) != 0; }
+        Char* LocalName () { Return cmotive_sys_xml_reader_local_name(_handle); }
+        Char* Prefix () { Return cmotive_sys_xml_reader_prefix(_handle); }
+        Char* NamespaceURI () { Return cmotive_sys_xml_reader_namespace_uri(_handle); }
+        Char* Value () { Return cmotive_sys_xml_reader_value(_handle); }
+        Int ValueBytes () { Return cmotive_sys_xml_reader_value_bytes(_handle); }
+        // Copy writes the entire value, without a terminator, or raises a host
+        // bounds error without writing. Counts are UTF-8 bytes, not characters.
+        Int CopyValue destination : Void* capacity : Int () {
+            Return cmotive_sys_xml_reader_value_copy(_handle, (Char*)destination, capacity);
+        }
+        // Includes namespace declarations. Attribute order is provider order;
+        // callers should match expanded names, not assign semantic order.
+        Int AttributeCount () { Return cmotive_sys_xml_reader_attribute_count(_handle); }
+        Char* AttributeLocalName index : Int () { Return cmotive_sys_xml_reader_attr_local_name(_handle, index); }
+        Char* AttributePrefix index : Int () { Return cmotive_sys_xml_reader_attr_prefix(_handle, index); }
+        Char* AttributeNamespaceURI index : Int () { Return cmotive_sys_xml_reader_attr_namespace_uri(_handle, index); }
+        Char* AttributeValue index : Int () { Return cmotive_sys_xml_reader_attr_value(_handle, index); }
+        Boolean IsNamespaceDeclaration index : Int () { Return cmotive_sys_xml_reader_attr_namespace_declaration(_handle, index) != 0; }
+        Int AttributeValueBytes index : Int () { Return cmotive_sys_xml_reader_attr_value_bytes(_handle, index); }
+        Int CopyAttributeValue index : Int destination : Void* capacity : Int () {
+            Return cmotive_sys_xml_reader_attr_value_copy(_handle, index, (Char*)destination, capacity);
+        }
+    }
+};
+
+Class Document NonCopyable {
+    Private { _handle : Void* = Null; Block }
+    Public {
+        ~Document () { This.Close(); }
+        Boolean Available () { Return cmotive_sys_xml_available() != 0; }
+        Char* Version () { Return cmotive_sys_xml_version(); }
+        Boolean ParseBytes source : Void* count : Int () {
+            If (_handle == Null) { _handle = cmotive_sys_xml_document_new(); }
+            Return cmotive_sys_xml_document_parse(_handle, (Char*)source, count) != 0;
+        }
+        Boolean IsOpen () {
+            If (_handle == Null) { Return False; }
+            Return cmotive_sys_xml_document_is_open(_handle) != 0;
+        }
+        Int Close () {
+            old : Void* = _handle; _handle = Null;
+            If (old == Null) { Return 0; }
+            Return cmotive_sys_xml_document_close(old);
+        }
+        Int ErrorCode () {
+            If (_handle == Null) { Return 0; }
+            Return cmotive_sys_xml_document_error_code(_handle);
+        }
+        Char* ErrorText () {
+            If (_handle == Null) { Return ""; }
+            Return cmotive_sys_xml_document_error_text(_handle);
+        }
+        Int ErrorLine () { Return cmotive_sys_xml_document_error_line(_handle); }
+        Int ErrorColumn () { Return cmotive_sys_xml_document_error_column(_handle); }
+        Int ProviderErrorCode () { Return cmotive_sys_xml_document_provider_error_code(_handle); }
+        Char* RootLocalName () { Return cmotive_sys_xml_document_root_local_name(_handle); }
+        Char* RootPrefix () { Return cmotive_sys_xml_document_root_prefix(_handle); }
+        Char* RootNamespaceURI () { Return cmotive_sys_xml_document_root_namespace_uri(_handle); }
+        Int ElementCount () { Return cmotive_sys_xml_document_element_count(_handle); }
+    }
+};
+
+}
+#endif
+#####CMotive-End

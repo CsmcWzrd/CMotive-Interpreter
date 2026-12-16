@@ -1,0 +1,6 @@
+{
+  "status": "SOURCE_ONLY_REVIEW",
+  "reviewed_python_sha256": "398a09a1183b732c5d119e34f3858837327ff02da3750a1338272fe2cbdcbcd0",
+  "finding": "Popen and PID registration precede cleanup try. A catchable interruption after spawn can bypass known-child cleanup. Defer Python signal handler delivery through PID ownership, then raise inside the protected cleanup region. Do not change child signal masks or use preexec_fn from a threaded parent.",
+  "executions": 0
+}

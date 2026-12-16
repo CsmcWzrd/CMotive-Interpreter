@@ -16,7 +16,7 @@ They have no executable `.EXZCMOT` main member. Running a library as an applicat
 is rejected before its initialization code executes. EXZ uses XZ compression and
 the same 4096-byte padding and verification rules as the core library.
 
-This API description follows 0.8.0-dev / module ABI 7. Tool images, libraries and
+This API description follows 0.9.0-dev / module ABI 7. Tool images, libraries and
 consumer archives must be rebuilt together; ABI 6 and earlier modules cannot be
 mixed with this runtime. EXZ container format 2 remains unchanged. The current
 build's qualification outcomes belong to [VERIFICATION.md](../VERIFICATION.md)
@@ -49,7 +49,7 @@ case-sensitive `#####CMotive` and `#####CMotive-End` envelope.
 
 | Module | Public classes and behavior |
 |---|---|
-| `Sys::IO` | `OStream`, `IStream`, `Formatter`, `FormatArguments`, `FormatValue`, `HostError`; bounded typed formatted output, input, fluent `cout`/`cin`, error details |
+| `Sys::IO` | `OStream`, `IStream`, `Formatter`, `FormatArguments`, `FormatValue`, `HostError`; bounded typed formatted output, input, counted binary `ReadBytes`/`WriteBytes`, fluent `cout`/`cin`, error details |
 | `Sys::File` | `File`; binary open/read/write/seek/tell/eof/flush/close with opaque managed handles |
 | `Sys::Filesystem` | `Path`, `Filesystem`; stat-based existence/kind/size, directory creation, rename, remove, current directory |
 | `Sys::String` | `CString`, `Memory`, `Character`, `StringParser`; checked byte-string algorithms, numeric conversions, parsing, bounded memory operations |
@@ -66,7 +66,10 @@ case-sensitive `#####CMotive` and `#####CMotive-End` envelope.
 | `Sys::Database` | `SQLiteConnection`, `SQLiteStatement`; bounded embedded-SQLite subset with one prepared SQL statement, typed bindings, row access and explicit SQL transactions; native extension loading is unavailable. [API and limits](DATABASE.md). |
 | `Sys::Thread` | `Thread`, `Threading`; managed callback start/join/detach/current/yield, plus OS sleep services |
 | `Sys::Locks` | `Mutex`, `RecursiveMutex`, `RwLock`, `SpinLock`, `ConditionVariable`, `Semaphore`; scheduler-aware synchronization and timed waits |
-| `Sys::Logging` | `Logger` and original functional APIs; level filtering and diagnostic-stream output |
+| `Sys::Logging` | `Logger` and original functional APIs; level filtering, context-owned file/console destinations, flush and checked I/O results |
+| `Sys::XML` | Bounded UTF-8 XML reader/document metadata with DTD and external-resource resolution disabled |
+| `Sys::Regex` | Counted Unicode/binary PCRE2 matching and independent capture snapshots with resource limits |
+| `Sys::Unicode` | Strict UTF-8, NFC/NFD/NFKC/NFKD, case folding and explicit-locale casing through ICU |
 | `Sys::Exception` | `Exception`, `throwText`, `throwCode`, `lastCode`; managed exceptions and per-VM exception-code state |
 | `Sys::Algorithms` | `Algorithms`; 11 actual sort algorithms, 5 search algorithms, sortedness, reverse, rotation, adjacent uniqueness and comparisons |
 | `Sys::STL` | 12 generic collection families described below; typed storage and method specialization without native integer bit reinterpretation |
@@ -85,7 +88,7 @@ handles raise a diagnostic.
 ## Managed host boundary
 
 `src/host_intrinsics.def` is the shared compiler/runtime descriptor registry. It
-includes the Web, transfer, SSH, SNMP, TLS, QUIC, Backend and Database extension
+includes the Web, transfer, SSH, SNMP, TLS, QUIC, Backend, Database, XML, Regex and Unicode extension
 descriptor files. `src/host_services.h` defines the VM-independent C boundary;
 `src/host_extensions.h` supplies the shared context-bound resource, returned-string
 and error helpers used by those extension dispatchers. The compiler checks

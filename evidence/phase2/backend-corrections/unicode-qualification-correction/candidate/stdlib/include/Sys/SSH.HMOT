@@ -1,0 +1,66 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_SSH_HMOT
+#define CMOTIVE_SYS_SSH_HMOT
+Package Sys::SSH {
+
+Boolean Available () { Return cmotive_sys_ssh_available() != 0; }
+Char* Version () { Return cmotive_sys_ssh_version(); }
+
+// Handle values are VM capabilities, never native addresses. These resource
+// owners must not be copied while open. Close is idempotent on this owner.
+Class Session NonCopyable {
+    Private { _handle : Void* = Null; Block }
+    Public {
+        ~Session () { This.Close(); }
+        Boolean Connect address : Char* port : Int user : Char* knownHosts : Char* timeoutMs : Int () {
+            This.Close();
+            _handle = cmotive_sys_ssh_connect(address,port,user,knownHosts,timeoutMs);
+            Return _handle != Null;
+        }
+        Int AuthPassword password : Char* () {
+            Return cmotive_sys_ssh_auth_password(_handle,password);
+        }
+        Int AuthKey keyFile : Char* passphrase : Char* () {
+            Return cmotive_sys_ssh_auth_key(_handle,keyFile,passphrase);
+        }
+        Void* Handle () { Return _handle; }
+        Int Close () {
+            old : Void* = _handle; _handle = Null;
+            If (old == Null) { Return 0; }
+            Return cmotive_sys_ssh_close(old);
+        }
+    }
+};
+
+Class Channel NonCopyable {
+    Private { _handle : Void* = Null; Block }
+    Public {
+        ~Channel () { This.Close(); }
+        Boolean Open session : Session* timeoutMs : Int () {
+            This.Close();
+            _handle = cmotive_sys_ssh_open_channel(session.Handle(),timeoutMs);
+            Return _handle != Null;
+        }
+        Int Exec command : Char* timeoutMs : Int () {
+            Return cmotive_sys_ssh_exec(_handle,command,timeoutMs);
+        }
+        Int Read destination : Char* count : Int stderrStream : Boolean timeoutMs : Int () {
+            Return cmotive_sys_ssh_read(_handle,destination,count,stderrStream,timeoutMs);
+        }
+        // Write may complete partially. Its return value is the byte count.
+        Int Write source : Char* count : Int timeoutMs : Int () {
+            Return cmotive_sys_ssh_write(_handle,source,count,timeoutMs);
+        }
+        Int SendEOF timeoutMs : Int () { Return cmotive_sys_ssh_send_eof(_handle,timeoutMs); }
+        Boolean EOF () { Return cmotive_sys_ssh_eof(_handle) != 0; }
+        Int ExitStatus () { Return cmotive_sys_ssh_exit_status(_handle); }
+        Int Close () {
+            old : Void* = _handle; _handle = Null;
+            If (old == Null) { Return 0; }
+            Return cmotive_sys_ssh_close_channel(old);
+        }
+    }
+};
+}
+#endif
+#####CMotive-End

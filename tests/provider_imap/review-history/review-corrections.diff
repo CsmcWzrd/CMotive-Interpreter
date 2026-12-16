@@ -1,0 +1,184 @@
+--- before-review/run_capability_cases.py
++++ after-review/run_capability_cases.py
+@@ -41,7 +41,8 @@
+     row = dict(name=name, reports=reports, result=result, auth=auth, ir=ir,
+                initial=INITIAL, completion="OK", policy="default", caller_ir=False,
+                implicit_tls=False, coalesce=False, certificate="server",
+-               starttls_status="OK", completion_text="capabilities complete")
++               starttls_status="OK", completion_text="capabilities complete",
++               expected_phase="refresh")
+     row.update(options)
+     return row
+ 
+@@ -90,13 +91,13 @@
+     case("refresh-no-without-old-denial", [], completion="NO", result=8,
+          auth=None, initial="IMAP4rev1 STARTTLS"),
+     case("required-starttls-not-offered", [], initial="IMAP4rev1",
+-         result=64, auth=None),
++         result=64, auth=None, expected_phase="initial-capability"),
+     case("required-starttls-declined", [], starttls_status="NO",
+-         result=64, auth=None),
++         result=64, auth=None, expected_phase="starttls-declined"),
+     case("verified-implicit-tls-baseline", ["IMAP4rev1 AUTH=PLAIN"],
+          implicit_tls=True),
+     case("hostname-verification-rejection", [], certificate="wrong",
+-         result=60, auth=None),
++         result=60, auth=None, expected_phase="certificate"),
+ ]
+ 
+ 
+@@ -178,6 +179,7 @@
+         connection.sendall(value)
+ 
+     def upgrade(self, connection):
++        self.event("tls-upgrade-attempt", certificate=self.definition["certificate"])
+         try:
+             upgraded = self.context.wrap_socket(connection, server_side=True)
+         except ssl.SSLError:
+@@ -333,16 +335,21 @@
+ 
+     def finish(self):
+         # Called after the child exited/was killed. No delay to make a case pass.
+-        self.thread.join(1)
+-        alive = self.thread.is_alive()
+-        self.stop.set()
+-        with self.lock:
+-            connection = self.connection
+-        if connection:
+-            with contextlib.suppress(OSError):
+-                connection.shutdown(socket.SHUT_RDWR)
+-        self.listener.close()
+-        self.thread.join(1)
++        alive = False
++        try:
++            if self.thread.ident is not None:
++                self.thread.join(1)
++            alive = self.thread.is_alive()
++        finally:
++            self.stop.set()
++            with self.lock:
++                connection = self.connection
++            if connection:
++                with contextlib.suppress(OSError):
++                    connection.shutdown(socket.SHUT_RDWR)
++            self.listener.close()
++            if self.thread.ident is not None:
++                self.thread.join(1)
+         require(not alive and not self.thread.is_alive(), "Fixture did not finish after child")
+         require(not self.errors, "Fixture error: " + "\n".join(self.errors))
+ 
+@@ -402,7 +409,48 @@
+     events = peer.events
+     commands = [x for x in events if x["event"] == "command"]
+     auth = [x for x in events if x["event"] == "authenticated"]
+-    require(sum(x["event"] == "accepted" for x in events) == 1, "Connection count differs")
++    def count(name):
++        return sum(x["event"] == name for x in events)
++    def position(name):
++        matches = [i for i, x in enumerate(events) if x["event"] == name]
++        require(len(matches) == 1, "Missing/duplicate prerequisite event: " + name)
++        return matches[0]
++    require(count("accepted") == 1, "Connection count differs")
++    phase = definition["expected_phase"]
++    if phase == "refresh":
++        require(count("tls-upgrade-attempt") == count("tls-ready") ==
++                count("current-capabilities-sent") == 1,
++                "Did not reach the intended server-TLS/capability phase")
++        require(position("tls-upgrade-attempt") < position("tls-ready") <
++                position("current-capabilities-sent"), "Capability phase order differs")
++        current = next(x for x in events if x["event"] == "current-capabilities-sent")
++        require(current["report_count"] == len(definition["reports"]) and
++                current["completion"] == definition["completion"],
++                "Intended current response was not sent")
++        if not definition["implicit_tls"]:
++            require(position("initial-capabilities-sent") < position("tls-upgrade-attempt"),
++                    "Missing initial capability phase before upgrade")
++    elif phase == "initial-capability":
++        require(count("initial-capabilities-sent") == 1 and
++                count("tls-upgrade-attempt") == count("tls-ready") ==
++                count("current-capabilities-sent") == 0 and
++                not any(x["command"] == "STARTTLS" for x in commands),
++                "Required-TLS-unavailable case did not stop at the intended phase")
++    elif phase == "starttls-declined":
++        require(position("initial-capabilities-sent") < position("starttls-declined") and
++                count("tls-upgrade-attempt") == count("tls-ready") ==
++                count("current-capabilities-sent") == 0,
++                "Required-TLS-declined case did not stop at the intended phase")
++    elif phase == "certificate":
++        require(definition["certificate"] == "wrong" and
++                position("initial-capabilities-sent") < position("tls-upgrade-attempt") and
++                count("current-capabilities-sent") == 0,
++                "Wrong-hostname case did not reach its intended TLS verification attempt")
++        # A server can finish its side of the handshake before the client rejects
++        # the hostname. The exact client verification error is checked above;
++        # a server-side alert is not required or claimed.
++    else:
++        raise AssertionError("Unknown intended fixture phase")
+     if definition["result"] == 0:
+         require(result["body_hex"] == BODY.hex(), "Independent body oracle mismatch")
+         require(result["verify_query"] == 0 and result["ssl_verify_result"] == 0,
+@@ -463,6 +511,11 @@
+     save(output/"result.json", report)
+     environment = {key:os.environ[key] for key in ("PATH","HOME","TMPDIR","TZ") if key in os.environ}
+     environment.update(LANG="C.UTF-8", LC_ALL="C.UTF-8", PYTHONDONTWRITEBYTECODE="1")
++    previous_sigterm = signal.getsignal(signal.SIGTERM)
++    def terminate_supervisor(number, frame):
++        del frame
++        raise KeyboardInterrupt("Supervisor received signal " + str(number))
++    signal.signal(signal.SIGTERM, terminate_supervisor)
+     try:
+         compiled = output/"compile"
+         compiled.mkdir()
+@@ -490,23 +543,37 @@
+                 directory.mkdir()
+                 save(directory/"definition.json", definition)
+                 peer = Fixture(definition, tls_context(certs, definition["certificate"]))
+-                peer.thread.start()
+                 failure = None
++                interrupted = None
+                 try:
++                    peer.thread.start()
+                     command = [binary, str(peer.port), certs["ca"], definition["policy"],
+                                str(int(definition["caller_ir"])), str(int(definition["implicit_tls"]))]
+                     process = run_process(command, project, environment, directory, 8)
+-                    peer.finish()
+-                    outcome = validate_case(definition, process, directory, peer, sdk, provider_sha256)
+-                except Exception:
++                except BaseException as error:
+                     failure = traceback.format_exc()
+-                    with contextlib.suppress(Exception):
++                    if isinstance(error, (KeyboardInterrupt, SystemExit)):
++                        interrupted = error
++                finally:
++                    try:
+                         peer.finish()
+-                    outcome = dict(status="UNEXPECTED_STOPPED", definition=definition, error=failure)
+-                finally:
++                    except BaseException as error:
++                        failure = (failure or "") + "\nPeer cleanup:\n" + traceback.format_exc()
++                        if isinstance(error, (KeyboardInterrupt, SystemExit)):
++                            interrupted = error
+                     save(directory/"peer.json", dict(events=peer.events, errors=peer.errors))
++                if not failure:
++                    try:
++                        outcome = validate_case(definition, process, directory, peer, sdk, provider_sha256)
++                    except Exception:
++                        failure = traceback.format_exc()
++                if failure:
++                    outcome = dict(status="INTERRUPTED" if interrupted else "UNEXPECTED_STOPPED",
++                                   definition=definition, error=failure)
+                 report["cases"].append(outcome)
+                 save(output/"result.json", report)
++                if interrupted:
++                    raise interrupted
+                 if failure:
+                     raise AssertionError("Case failed: "+definition["name"])
+         require({name:sha(name) for name in identities} == identities,
+@@ -519,6 +586,7 @@
+         report["status"] = "INTERRUPTED" if isinstance(error, KeyboardInterrupt) else "UNEXPECTED_STOPPED"
+         report["error"] = traceback.format_exc()
+     finally:
++        signal.signal(signal.SIGTERM, previous_sigterm)
+         report["finished_utc"] = utc()
+         save(output/"result.json", report)
+     print(report["status"]+": "+str(output/"result.json"))

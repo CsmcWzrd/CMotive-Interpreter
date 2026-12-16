@@ -1,0 +1,209 @@
+
+Dynamic section at offset 0xa2cf8 contains 40 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libparrot.so.8.2.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblzma.so.5]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcurl.so.4]
+ 0x0000000000000001 (NEEDED)             Shared library: [libssh.so.4]
+ 0x0000000000000001 (NEEDED)             Shared library: [libnetsnmp.so.45]
+ 0x0000000000000001 (NEEDED)             Shared library: [libssl.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcrypto.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libsqlite3.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libxml2.so.16]
+ 0x0000000000000001 (NEEDED)             Shared library: [libpcre2-8.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libicuuc.so.79]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/../lib:$ORIGIN/../3rd_party/install/lib]
+ 0x000000000000000c (INIT)               0x18000
+ 0x000000000000000d (FINI)               0x78b24
+ 0x0000000000000019 (INIT_ARRAY)         0x9ccd0
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x9ccd8
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x3e8
+ 0x0000000000000005 (STRTAB)             0x33f8
+ 0x0000000000000006 (SYMTAB)             0x428
+ 0x000000000000000a (STRSZ)              8354 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000003 (PLTGOT)             0xa3fe8
+ 0x0000000000000002 (PLTRELSZ)           11952 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x145b8
+ 0x0000000000000007 (RELA)               0x5a98
+ 0x0000000000000008 (RELASZ)             60192 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffb (FLAGS_1)            Flags: PIE
+ 0x000000006ffffffe (VERNEED)            0x5898
+ 0x000000006fffffff (VERNEEDNUM)         8
+ 0x000000006ffffff0 (VERSYM)             0x549a
+ 0x000000006ffffff9 (RELACOUNT)          2497
+ 0x0000000000000000 (NULL)               0x0
+
+Version symbols section '.gnu.version' contains 510 entries:
+ Addr: 0x000000000000549a  Offset: 0x0000549a  Link: 5 (.dynsym)
+  000:   0 (*local*)       2 (GLIBC_2.2.5)   3 (PCRE2_10.47)   4 (GLIBC_2.2.5)
+  004:   5 (OPENSSL_3.2.0)   2 (GLIBC_2.2.5)   3 (PCRE2_10.47)   2 (GLIBC_2.2.5)
+  008:   4 (GLIBC_2.2.5)   6 (OPENSSL_3.0.0)   1 (*global*)      4 (GLIBC_2.2.5)
+  00c:   2 (GLIBC_2.2.5)   5 (OPENSSL_3.2.0)   1 (*global*)      4 (GLIBC_2.2.5)
+  010:   4 (GLIBC_2.2.5)   1 (*global*)      3 (PCRE2_10.47)   1 (*global*)   
+  014:   1 (*global*)      7 (GLIBC_2.14)    1 (*global*)      4 (GLIBC_2.2.5)
+  018:   1 (*global*)      8 (OPENSSL_3.0.0)   1 (*global*)      9 (LIBSSH_4_5_0)
+  01c:   1 (*global*)      3 (PCRE2_10.47)   a (GLIBC_2.33)    4 (GLIBC_2.2.5)
+  020:   1 (*global*)      8 (OPENSSL_3.0.0)   8 (OPENSSL_3.0.0)   1 (*global*)   
+  024:   4 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)      1 (*global*)   
+  028:   b (GLIBC_2.35)    1 (*global*)      2 (GLIBC_2.2.5)   1 (*global*)   
+  02c:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   c (GLIBC_2.3)     1 (*global*)   
+  030:   4 (GLIBC_2.2.5)   d (GLIBC_2.29)    4 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  034:   4 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)   8 (OPENSSL_3.0.0)   d (GLIBC_2.29) 
+  038:   e (GLIBC_2.32)    f (GLIBC_2.23)    8 (OPENSSL_3.0.0)   5 (OPENSSL_3.2.0)
+  03c:  10 (GLIBC_2.34)    1 (*global*)      1 (*global*)      4 (GLIBC_2.2.5)
+  040:   6 (OPENSSL_3.0.0)   1 (*global*)      1 (*global*)      1 (*global*)   
+  044:   1 (*global*)      1 (*global*)      4 (GLIBC_2.2.5)   9 (LIBSSH_4_5_0)
+  048:   1 (*global*)      1 (*global*)     10 (GLIBC_2.34)    8 (OPENSSL_3.0.0)
+  04c:   9 (LIBSSH_4_5_0)   1 (*global*)      4 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)
+  050:  11 (ZLIB_1.2.2)    4 (GLIBC_2.2.5)   3 (PCRE2_10.47)   1 (*global*)   
+  054:   c (GLIBC_2.3)     1 (*global*)      1 (*global*)      6 (OPENSSL_3.0.0)
+  058:   2 (GLIBC_2.2.5)   9 (LIBSSH_4_5_0)   4 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)
+  05c:   6 (OPENSSL_3.0.0)   4 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)   
+  060:   2 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)      4 (GLIBC_2.2.5)
+  064:   4 (GLIBC_2.2.5)  10 (GLIBC_2.34)    4 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)
+  068:   2 (GLIBC_2.2.5)   5 (OPENSSL_3.2.0)   1 (*global*)      4 (GLIBC_2.2.5)
+  06c:   4 (GLIBC_2.2.5)  10 (GLIBC_2.34)    2 (GLIBC_2.2.5)   f (GLIBC_2.23) 
+  070:   4 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   1 (*global*)     12 (GLIBC_2.3.2)
+  074:   1 (*global*)      9 (LIBSSH_4_5_0)   1 (*global*)      1 (*global*)   
+  078:   4 (GLIBC_2.2.5)   1 (*global*)      5 (OPENSSL_3.2.0)   9 (LIBSSH_4_5_0)
+  07c:  10 (GLIBC_2.34)    c (GLIBC_2.3)     8 (OPENSSL_3.0.0)   2 (GLIBC_2.2.5)
+  080:   3 (PCRE2_10.47)   4 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)   1 (*global*)   
+  084:   3 (PCRE2_10.47)   4 (GLIBC_2.2.5)  13 (GLIBC_2.17)    9 (LIBSSH_4_5_0)
+  088:   6 (OPENSSL_3.0.0)   1 (*global*)      2 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)
+  08c:   d (GLIBC_2.29)    2 (GLIBC_2.2.5)   8 (OPENSSL_3.0.0)   9 (LIBSSH_4_5_0)
+  090:   1 (*global*)      1 (*global*)      4 (GLIBC_2.2.5)   1 (*global*)   
+  094:   4 (GLIBC_2.2.5)   1 (*global*)      4 (GLIBC_2.2.5)  14 (XZ_5.0)     
+  098:   3 (PCRE2_10.47)   1 (*global*)      1 (*global*)      4 (GLIBC_2.2.5)
+  09c:   1 (*global*)      1 (*global*)      c (GLIBC_2.3)     d (GLIBC_2.29) 
+  0a0:   1 (*global*)      6 (OPENSSL_3.0.0)   4 (GLIBC_2.2.5)  12 (GLIBC_2.3.2)
+  0a4:   4 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)   
+  0a8:   2 (GLIBC_2.2.5)   3 (PCRE2_10.47)   1 (*global*)      4 (GLIBC_2.2.5)
+  0ac:   1 (*global*)      1 (*global*)     10 (GLIBC_2.34)    4 (GLIBC_2.2.5)
+  0b0:   3 (PCRE2_10.47)   1 (*global*)      4 (GLIBC_2.2.5)   1 (*global*)   
+  0b4:   2 (GLIBC_2.2.5)   9 (LIBSSH_4_5_0)   1 (*global*)      1 (*global*)   
+  0b8:  10 (GLIBC_2.34)    2 (GLIBC_2.2.5)   1 (*global*)      2 (GLIBC_2.2.5)
+  0bc:   1 (*global*)      4 (GLIBC_2.2.5)   1 (*global*)      2 (GLIBC_2.2.5)
+  0c0:   1 (*global*)      4 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)   
+  0c4:   8 (OPENSSL_3.0.0)   4 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)   
+  0c8:   2 (GLIBC_2.2.5)  10 (GLIBC_2.34)    1 (*global*)      3 (PCRE2_10.47)
+  0cc:  12 (GLIBC_2.3.2)   5 (OPENSSL_3.2.0)   4 (GLIBC_2.2.5)   1 (*global*)   
+  0d0:   2 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)  10 (GLIBC_2.34)    8 (OPENSSL_3.0.0)
+  0d4:   3 (PCRE2_10.47)   1 (*global*)      6 (OPENSSL_3.0.0)  15 (LIBSSH_4_10_0)
+  0d8:   4 (GLIBC_2.2.5)   1 (*global*)      8 (OPENSSL_3.0.0)   1 (*global*)   
+  0dc:   1 (*global*)      1 (*global*)      c (GLIBC_2.3)     5 (OPENSSL_3.2.0)
+  0e0:   1 (*global*)      2 (GLIBC_2.2.5)   5 (OPENSSL_3.2.0)  16 (ZLIB_1.2.0) 
+  0e4:   1 (*global*)      4 (GLIBC_2.2.5)   1 (*global*)      9 (LIBSSH_4_5_0)
+  0e8:   4 (GLIBC_2.2.5)   1 (*global*)      8 (OPENSSL_3.0.0)   1 (*global*)   
+  0ec:   1 (*global*)      1 (*global*)      2 (GLIBC_2.2.5)   1 (*global*)   
+  0f0:  10 (GLIBC_2.34)    1 (*global*)      6 (OPENSSL_3.0.0)   1 (*global*)   
+  0f4:   3 (PCRE2_10.47)   1 (*global*)      1 (*global*)      1 (*global*)   
+  0f8:   1 (*global*)      5 (OPENSSL_3.2.0)   9 (LIBSSH_4_5_0)   2 (GLIBC_2.2.5)
+  0fc:   1 (*global*)      1 (*global*)      2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  100:   4 (GLIBC_2.2.5)   9 (LIBSSH_4_5_0)   4 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  104:   9 (LIBSSH_4_5_0)   8 (OPENSSL_3.0.0)   8 (OPENSSL_3.0.0)   2 (GLIBC_2.2.5)
+  108:   c (GLIBC_2.3)     1 (*global*)      1 (*global*)      2 (GLIBC_2.2.5)
+  10c:   4 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)     12 (GLIBC_2.3.2)
+  110:   3 (PCRE2_10.47)   4 (GLIBC_2.2.5)   3 (PCRE2_10.47)   1 (*global*)   
+  114:   2 (GLIBC_2.2.5)  14 (XZ_5.0)        4 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  118:  10 (GLIBC_2.34)    8 (OPENSSL_3.0.0)   1 (*global*)      3 (PCRE2_10.47)
+  11c:   2 (GLIBC_2.2.5)   9 (LIBSSH_4_5_0)   1 (*global*)      1 (*global*)   
+  120:   1 (*global*)      1 (*global*)      2 (GLIBC_2.2.5)   3 (PCRE2_10.47)
+  124:   4 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)   8 (OPENSSL_3.0.0)  17 (OPENSSL_3.5.0)
+  128:   2 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)   9 (LIBSSH_4_5_0)
+  12c:   2 (GLIBC_2.2.5)   1 (*global*)      4 (GLIBC_2.2.5)   1 (*global*)   
+  130:  18 (GLIBC_2.38)    2 (GLIBC_2.2.5)   6 (OPENSSL_3.0.0)   2 (GLIBC_2.2.5)
+  134:   8 (OPENSSL_3.0.0)   1 (*global*)      1 (*global*)      c (GLIBC_2.3)  
+  138:   4 (GLIBC_2.2.5)   8 (OPENSSL_3.0.0)   1 (*global*)      4 (GLIBC_2.2.5)
+  13c:   4 (GLIBC_2.2.5)   8 (OPENSSL_3.0.0)   1 (*global*)      d (GLIBC_2.29) 
+  140:   2 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)      1 (*global*)   
+  144:   3 (PCRE2_10.47)   1 (*global*)      2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  148:   4 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)
+  14c:   3 (PCRE2_10.47)   4 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   1 (*global*)   
+  150:   2 (GLIBC_2.2.5)  19 (GLIBC_2.27)    9 (LIBSSH_4_5_0)   1 (*global*)   
+  154:   2 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  158:   9 (LIBSSH_4_5_0)   1 (*global*)     10 (GLIBC_2.34)   17 (OPENSSL_3.5.0)
+  15c:   8 (OPENSSL_3.0.0)  12 (GLIBC_2.3.2)   a (GLIBC_2.33)    5 (OPENSSL_3.2.0)
+  160:   2 (GLIBC_2.2.5)   1 (*global*)      2 (GLIBC_2.2.5)   3 (PCRE2_10.47)
+  164:   1 (*global*)      3 (PCRE2_10.47)   1 (*global*)      2 (GLIBC_2.2.5)
+  168:   2 (GLIBC_2.2.5)   1 (*global*)      4 (GLIBC_2.2.5)   1 (*global*)   
+  16c:   2 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)      1 (*global*)   
+  170:   2 (GLIBC_2.2.5)   9 (LIBSSH_4_5_0)   4 (GLIBC_2.2.5)   1 (*global*)   
+  174:   8 (OPENSSL_3.0.0)   1 (*global*)      4 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)
+  178:   1 (*global*)      2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  17c:   6 (OPENSSL_3.0.0)   1 (*global*)      3 (PCRE2_10.47)   6 (OPENSSL_3.0.0)
+  180:   4 (GLIBC_2.2.5)   8 (OPENSSL_3.0.0)   3 (PCRE2_10.47)   5 (OPENSSL_3.2.0)
+  184:   1 (*global*)      8 (OPENSSL_3.0.0)   1 (*global*)      1 (*global*)   
+  188:   1 (*global*)      2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   1 (*global*)   
+  18c:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)   1 (*global*)   
+  190:   1 (*global*)      2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  194:  10 (GLIBC_2.34)    9 (LIBSSH_4_5_0)   4 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  198:   1 (*global*)     17 (OPENSSL_3.5.0)   2 (GLIBC_2.2.5)   6 (OPENSSL_3.0.0)
+  19c:   3 (PCRE2_10.47)   3 (PCRE2_10.47)  10 (GLIBC_2.34)    4 (GLIBC_2.2.5)
+  1a0:   1 (*global*)      1 (*global*)      4 (GLIBC_2.2.5)   8 (OPENSSL_3.0.0)
+  1a4:   8 (OPENSSL_3.0.0)   1 (*global*)      1 (*global*)      6 (OPENSSL_3.0.0)
+  1a8:   2 (GLIBC_2.2.5)   1 (*global*)      8 (OPENSSL_3.0.0)   2 (GLIBC_2.2.5)
+  1ac:   1 (*global*)      1 (*global*)      4 (GLIBC_2.2.5)   1 (*global*)   
+  1b0:   1 (*global*)      3 (PCRE2_10.47)   2 (GLIBC_2.2.5)  14 (XZ_5.0)     
+  1b4:   1 (*global*)      2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)
+  1b8:   1 (*global*)      1 (*global*)     10 (GLIBC_2.34)    4 (GLIBC_2.2.5)
+  1bc:   1 (*global*)      1 (*global*)      1 (*global*)      2 (GLIBC_2.2.5)
+  1c0:   1 (*global*)      1 (*global*)      5 (OPENSSL_3.2.0)   1 (*global*)   
+  1c4:   1 (*global*)      1 (*global*)      1 (*global*)      8 (OPENSSL_3.0.0)
+  1c8:   1 (*global*)      4 (GLIBC_2.2.5)   8 (OPENSSL_3.0.0)   1 (*global*)   
+  1cc:   1 (*global*)      1 (*global*)      4 (GLIBC_2.2.5)   6 (OPENSSL_3.0.0)
+  1d0:   1 (*global*)      2 (GLIBC_2.2.5)   9 (LIBSSH_4_5_0)   8 (OPENSSL_3.0.0)
+  1d4:   1 (*global*)      9 (LIBSSH_4_5_0)   2 (GLIBC_2.2.5)   1 (*global*)   
+  1d8:   2 (GLIBC_2.2.5)   1 (*global*)      2 (GLIBC_2.2.5)   9 (LIBSSH_4_5_0)
+  1dc:   4 (GLIBC_2.2.5)   6 (OPENSSL_3.0.0)   4 (GLIBC_2.2.5)   8 (OPENSSL_3.0.0)
+  1e0:   6 (OPENSSL_3.0.0)   2 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)   
+  1e4:   1 (*global*)      9 (LIBSSH_4_5_0)   4 (GLIBC_2.2.5)   1 (*global*)   
+  1e8:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   5 (OPENSSL_3.2.0)  10 (GLIBC_2.34) 
+  1ec:   1 (*global*)      9 (LIBSSH_4_5_0)   8 (OPENSSL_3.0.0)   6 (OPENSSL_3.0.0)
+  1f0:  17 (OPENSSL_3.5.0)   4 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)   
+  1f4:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1f8:   4 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)   4 (GLIBC_2.2.5)
+  1fc:   1 (*global*)      1 (*global*)   
+
+Version needs section '.gnu.version_r' contains 8 entries:
+ Addr: 0x0000000000005898  Offset: 0x00005898  Link: 6 (.dynstr)
+  000000: Version: 1  File: liblzma.so.5  Cnt: 1
+  0x0010:   Name: XZ_5.0  Flags: none  Version: 20
+  0x0020: Version: 1  File: libz.so.1  Cnt: 2
+  0x0030:   Name: ZLIB_1.2.0  Flags: none  Version: 22
+  0x0040:   Name: ZLIB_1.2.2  Flags: none  Version: 17
+  0x0050: Version: 1  File: libssh.so.4  Cnt: 2
+  0x0060:   Name: LIBSSH_4_10_0  Flags: none  Version: 21
+  0x0070:   Name: LIBSSH_4_5_0  Flags: none  Version: 9
+  0x0080: Version: 1  File: libcrypto.so.3  Cnt: 1
+  0x0090:   Name: OPENSSL_3.0.0  Flags: none  Version: 6
+  0x00a0: Version: 1  File: libssl.so.3  Cnt: 3
+  0x00b0:   Name: OPENSSL_3.5.0  Flags: none  Version: 23
+  0x00c0:   Name: OPENSSL_3.0.0  Flags: none  Version: 8
+  0x00d0:   Name: OPENSSL_3.2.0  Flags: none  Version: 5
+  0x00e0: Version: 1  File: libc.so.6  Cnt: 8
+  0x00f0:   Name: GLIBC_2.17  Flags: none  Version: 19
+  0x0100:   Name: GLIBC_2.3.2  Flags: none  Version: 18
+  0x0110:   Name: GLIBC_2.34  Flags: none  Version: 16
+  0x0120:   Name: GLIBC_2.32  Flags: none  Version: 14
+  0x0130:   Name: GLIBC_2.3  Flags: none  Version: 12
+  0x0140:   Name: GLIBC_2.33  Flags: none  Version: 10
+  0x0150:   Name: GLIBC_2.14  Flags: none  Version: 7
+  0x0160:   Name: GLIBC_2.2.5  Flags: none  Version: 4
+  0x0170: Version: 1  File: libpcre2-8.so.0  Cnt: 1
+  0x0180:   Name: PCRE2_10.47  Flags: none  Version: 3
+  0x0190: Version: 1  File: libm.so.6  Cnt: 6
+  0x01a0:   Name: GLIBC_2.27  Flags: none  Version: 25
+  0x01b0:   Name: GLIBC_2.38  Flags: none  Version: 24
+  0x01c0:   Name: GLIBC_2.23  Flags: none  Version: 15
+  0x01d0:   Name: GLIBC_2.29  Flags: none  Version: 13
+  0x01e0:   Name: GLIBC_2.35  Flags: none  Version: 11
+  0x01f0:   Name: GLIBC_2.2.5  Flags: none  Version: 2

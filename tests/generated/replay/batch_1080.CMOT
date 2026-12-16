@@ -1,0 +1,148 @@
+#####CMotive
+I32 Case1080 () {
+obj : Date;
+actual : I32 = obj.IsValid((I32)(1836),(I32)(6),(I32)(11));
+If (actual != (I32)(1)) { Println("case 1080: Date.IsValid result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1081 () {
+obj : Date;
+actual : I32 = obj.IsValid((I32)(1689),(I32)(10),(I32)(17));
+If (actual != (I32)(1)) { Println("case 1081: Date.IsValid result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1082 () {
+obj : Date;
+actual : I32 = obj.IsValid((I32)(1721),(I32)(1),(I32)(27));
+If (actual != (I32)(1)) { Println("case 1082: Date.IsValid result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1083 () {
+obj : Date;
+actual : I32 = obj.IsValid((I32)(1796),(I32)(5),(I32)(26));
+If (actual != (I32)(1)) { Println("case 1083: Date.IsValid result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1084 () {
+obj : Date;
+actual : I32 = obj.IsValid((I32)(1626),(I32)(1),(I32)(30));
+If (actual != (I32)(1)) { Println("case 1084: Date.IsValid result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1085 () {
+obj : Date;
+actual : I32 = obj.IsValid((I32)(1970),(I32)(5),(I32)(25));
+If (actual != (I32)(1)) { Println("case 1085: Date.IsValid result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1086 () {
+obj : Date;
+actual : I32 = obj.IsValid((I32)(1725),(I32)(11),(I32)(17));
+If (actual != (I32)(1)) { Println("case 1086: Date.IsValid result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1087 () {
+obj : Date;
+actual : I32 = obj.IsValid((I32)(1904),(I32)(12),(I32)(29));
+If (actual != (I32)(1)) { Println("case 1087: Date.IsValid result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1088 () {
+obj : Date;
+actual : I32 = obj.Weekday((I32)(2347),(I32)(2),(I32)(1));
+If (actual != (I32)(6)) { Println("case 1088: Date.Weekday result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1089 () {
+obj : Date;
+actual : I32 = obj.Weekday((I32)(1863),(I32)(8),(I32)(31));
+If (actual != (I32)(1)) { Println("case 1089: Date.Weekday result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1090 () {
+obj : Date;
+actual : I32 = obj.Weekday((I32)(1989),(I32)(1),(I32)(12));
+If (actual != (I32)(4)) { Println("case 1090: Date.Weekday result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1091 () {
+obj : Date;
+actual : I32 = obj.Weekday((I32)(1666),(I32)(12),(I32)(22));
+If (actual != (I32)(3)) { Println("case 1091: Date.Weekday result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1092 () {
+obj : Date;
+actual : I32 = obj.Weekday((I32)(1802),(I32)(2),(I32)(8));
+If (actual != (I32)(1)) { Println("case 1092: Date.Weekday result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1093 () {
+obj : Date;
+actual : I32 = obj.Weekday((I32)(1832),(I32)(10),(I32)(16));
+If (actual != (I32)(2)) { Println("case 1093: Date.Weekday result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1094 () {
+obj : Date;
+actual : I32 = obj.Weekday((I32)(1885),(I32)(8),(I32)(9));
+If (actual != (I32)(0)) { Println("case 1094: Date.Weekday result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1095 () {
+obj : Date;
+actual : I32 = obj.Weekday((I32)(1658),(I32)(4),(I32)(9));
+If (actual != (I32)(2)) { Println("case 1095: Date.Weekday result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1096 () {
+obj : Date;
+actual : I32 = obj.Weekday((I32)(5727),(I32)(8),(I32)(31));
+If (actual != (I32)(0)) { Println("case 1096: Date.Weekday result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1097 () {
+obj : Date;
+actual : I32 = obj.Weekday((I32)(1951),(I32)(5),(I32)(5));
+If (actual != (I32)(6)) { Println("case 1097: Date.Weekday result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1098 () {
+obj : Date;
+actual : I32 = obj.Weekday((I32)(1970),(I32)(2),(I32)(26));
+If (actual != (I32)(4)) { Println("case 1098: Date.Weekday result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1099 () {
+obj : Date;
+actual : I32 = obj.Weekday((I32)(1917),(I32)(3),(I32)(24));
+If (actual != (I32)(6)) { Println("case 1099: Date.Weekday result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1100 () {
+obj : Date;
+actual : I32 = obj.Weekday((I32)(1670),(I32)(2),(I32)(22));
+If (actual != (I32)(6)) { Println("case 1100: Date.Weekday result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1101 () {
+obj : Date;
+actual : I32 = obj.Weekday((I32)(4364),(I32)(1),(I32)(31));
+If (actual != (I32)(5)) { Println("case 1101: Date.Weekday result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1102 () {
+obj : Date;
+actual : I32 = obj.Weekday((I32)(7472),(I32)(11),(I32)(1));
+If (actual != (I32)(5)) { Println("case 1102: Date.Weekday result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1103 () {
+obj : Date;
+actual : I32 = obj.Weekday((I32)(1622),(I32)(3),(I32)(10));
+If (actual != (I32)(4)) { Println("case 1103: Date.Weekday result"); Println(actual); Return 1; }
+Return 0; }
+I32 main () {
+If (Case1080() != 0) { Return 1; }
+If (Case1081() != 0) { Return 1; }
+If (Case1082() != 0) { Return 1; }
+If (Case1083() != 0) { Return 1; }
+If (Case1084() != 0) { Return 1; }
+If (Case1085() != 0) { Return 1; }
+If (Case1086() != 0) { Return 1; }
+If (Case1087() != 0) { Return 1; }
+If (Case1088() != 0) { Return 1; }
+If (Case1089() != 0) { Return 1; }
+If (Case1090() != 0) { Return 1; }
+If (Case1091() != 0) { Return 1; }
+If (Case1092() != 0) { Return 1; }
+If (Case1093() != 0) { Return 1; }
+If (Case1094() != 0) { Return 1; }
+If (Case1095() != 0) { Return 1; }
+If (Case1096() != 0) { Return 1; }
+If (Case1097() != 0) { Return 1; }
+If (Case1098() != 0) { Return 1; }
+If (Case1099() != 0) { Return 1; }
+If (Case1100() != 0) { Return 1; }
+If (Case1101() != 0) { Return 1; }
+If (Case1102() != 0) { Return 1; }
+If (Case1103() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

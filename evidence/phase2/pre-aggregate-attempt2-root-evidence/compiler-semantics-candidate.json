@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "groups": 41,
+  "scope": "Real compiler/EXZ/Parrot semantic regressions and rejected-input diagnostics; candidate compiler, production VM",
+  "command": "CMOTIVE_BCC=bin/CMotiveBCC-test python3 tests/test_compiler_semantics.py",
+  "sha256": {
+    "src/compiler.c": "390b188b0d4c9df99fda6440476e2bb24b5f0adec8c93ca7307270a793754478",
+    "src/compiler.h": "3347014b4c9de58049459513e74131f5135f219809dbe799b4b754c4943c10fe",
+    "tests/test_compiler_semantics.py": "b77296270525693ee62f3d8bdaaffa1d199449641248029a17a06c3afc15511e",
+    "bin/CMotiveBCC-test": "abd4c3b11eee5667cd8802845f5402fcbb5da4bba01e0ad7a3fc3c79b46b8a62",
+    "bin/CMotive": "ccdf65013f980cca386607edbc00eba7ad55ce4bc3374452a7d153a825341e48",
+    "evidence/compiler-semantics-temporary.log": "e7b27195e8d441a95157d47af0dd578c4f185518da25253e675978cbc08acc3e"
+  }
+}

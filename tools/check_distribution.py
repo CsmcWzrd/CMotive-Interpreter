@@ -33,6 +33,14 @@ RUNTIME_FILES = frozenset({
     'tools/apply_parrot_patches.pl', 'LICENSE', 'THIRD-PARTY-NOTICES.md',
     '3rd_party/lock.json', '3rd_party/build.py', '3rd_party/build_native.py',
     '3rd_party/relocate.py', '3rd_party/runtime-feature-probe.c', '3rd_party/README.md',
+    '3rd_party/curl_patch.py', '3rd_party/curl-patches.json', '3rd_party/curl-8.24.0-imap-capability-v2.patch',
+    '3rd_party/backend_providers.py', '3rd_party/backend-profiles.json', '3rd_party/backend-feature-probe.c',
+    'examples/phase2-backend-demo.CMOT', 'examples/phase2-backend-demo.exz',
+    'examples/apache-echo.CMOT', 'examples/apache-echo.exz',
+    'apache/mod_cmotive.so', 'apache/mod_cmotive.c', 'apache/cmotive_process.c',
+    'apache/dependencies.lock.json', 'apache/build_server.py', 'apache/README.md',
+    '3rd_party/apache/install/bin/httpd', '3rd_party/apache/install/modules/mod_cmotive.so',
+    '3rd_party/apache/install/modules/mod_mpm_event.so', '3rd_party/apache/install/modules/mod_mpm_worker.so',
 })
 
 
@@ -222,9 +230,9 @@ def check_distribution(archive):
         bcc, vm = release/'bin/CMotiveBCC', release/'bin/CMotive'
         loader_audit = native.audit_linux_runtime(release, [bcc, vm])
         checks.append('relocated_private_dso_closure_without_loader_overrides_or_system_fallback')
-        def call(argv, expected=0, stdout=None):
+        def call(argv, expected=0, stdout=None, stdin=None):
             p = subprocess.run([str(a) for a in argv], cwd=release, env=env,
-                               capture_output=True, text=True, timeout=180)
+                               capture_output=True, text=True, input=stdin, timeout=180)
             commands.append({'argv': [str(a).replace(str(release), '<release>') for a in argv],
                              'exit': p.returncode, 'stdout': p.stdout, 'stderr': p.stderr})
             validate_command(p, expected, stdout, commands[-1])
@@ -248,6 +256,11 @@ def check_distribution(archive):
         call([vm, 'examples/stl-library-demo.exz'], stdout='linked STL 3\n')
         formatted_expected = 'CMotive | -7 | 18446744073709551615 | 1.25\nbuffer 0042:ok\n'
         call([vm, 'examples/formatted-output.exz'], stdout=formatted_expected)
+        backend_expected = 'message\nregex matched\nNFC UTF-8 bytes\n2\n'
+        backend_log = '[info] backend example started\n[info] backend example completed\n'
+        result = call([vm, 'examples/phase2-backend-demo.exz'], stdout=backend_expected)
+        require(result.stderr == backend_log, 'phase-two example logging differs after relocation')
+        call([vm, 'examples/apache-echo.exz'], stdout='Content-Type: application/octet-stream\n\n', stdin='')
         checks.append('prebuilt_examples_in_relocated_utf8_space_path')
         call([bcc, 'examples/classes.CMOT', '-o', 'classes-new.exz'])
         call([vm, 'classes-new.exz'], stdout='42\n')
@@ -262,6 +275,12 @@ def check_distribution(archive):
         call([vm, 'stl-new.exz'], stdout='linked STL 3\n')
         call([bcc, 'examples/formatted-output.CMOT', '--link', 'stdlib/Sys.exz', '-o', 'formatted-new.exz'])
         call([vm, 'formatted-new.exz'], stdout=formatted_expected)
+        call([bcc, 'examples/phase2-backend-demo.CMOT', '--link', 'stdlib/Sys.exz', '-o', 'backend-new.exz'])
+        result = call([vm, 'backend-new.exz', '--', 'backend-new.log'], stdout=backend_expected)
+        require(not result.stderr and (release/'backend-new.log').read_text() == backend_log,
+                'phase-two relocated file logging differs')
+        call([bcc, 'examples/apache-echo.CMOT', '--link', 'stdlib/Sys.exz', '-o', 'apache-echo-new.exz'])
+        call([vm, 'apache-echo-new.exz'], stdout='Content-Type: application/octet-stream\n\n', stdin='')
         checks.append('compile_and_run_without_python_or_external_parrot_on_PATH')
         call([vm, 'libexec/CMotiveBCC.exz', 'examples/classes.CMOT', '-o', 'direct-image.exz'])
         require((release/'direct-image.exz').is_file(), 'compiler image returned without producing an archive')

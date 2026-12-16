@@ -233,9 +233,9 @@ python3 tests/inventory_original_examples.py \
 
 - Run status: `COMPLETE`.
 - Input/binary identity stable during run: `true`.
-- Compiler SHA-256: `517fe634ced3ff17ac660abbdf13616ab6705562cf25a13451bdea04c68618d6`.
+- Compiler SHA-256: `72108b13cca945b6fe249fe1ea2b33d13a0ae36b5ade3f3fa4ae1f61448d3ed0`.
 - Original ZIP SHA-256: `555e81bf59f4b99d80765d01cb7dbb35797ddd35507076297dfa1364843a8c0f`.
-- Elapsed time: 3.805 seconds.
+- Elapsed time: 1.766 seconds.
 - Complete commands, source hashes, header identities, stdout/stderr, and per-input timings are recorded in `evidence/original-examples-inventory.json`.
 - `evidence/original-examples-inventory-first-check.json` preserves the unclassified first run (165 checks, 141 accepted, 24 rejected) before this source review.
 - `docs/ORIGINAL-LANGUAGE-BOUNDARIES.md` distinguishes real original implementation from accepted-but-ignored syntax and deliberate interpreter boundaries.

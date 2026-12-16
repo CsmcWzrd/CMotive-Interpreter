@@ -1,0 +1,94 @@
+#####CMotive
+I32 main () {u:Sys::Unicode; input:Uchar[1]={73};
+            output:Uchar[4]={165,165,165,165}; locale:Char* = Null;
+            If(u.LowerSize(input,1,"en_us")!=-11005) {Return 1;}
+            localeError:Int=cmotive_sys_error_last(); If(localeError==0) {Return 2;}
+        
+                        If(u.ValidateUTF8(input,1)!=0 || cmotive_sys_error_last()!=0) {Return 3;}
+                        If(u.LowerSize(input,0,Null)!=-11005) {Return 4;}
+                        If(cmotive_sys_error_last()!=localeError) {Return 5;}
+                        If(output[0]!=165 || output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 6;}
+                    
+                        If(u.ValidateUTF8(input,1)!=0 || cmotive_sys_error_last()!=0) {Return 3;}
+                        If(u.LowerSize(input,1,Null)!=-11005) {Return 4;}
+                        If(cmotive_sys_error_last()!=localeError) {Return 5;}
+                        If(output[0]!=165 || output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 6;}
+                    
+                        If(u.ValidateUTF8(input,1)!=0 || cmotive_sys_error_last()!=0) {Return 3;}
+                        If(u.LowerSize(input,0,locale)!=-11005) {Return 4;}
+                        If(cmotive_sys_error_last()!=localeError) {Return 5;}
+                        If(output[0]!=165 || output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 6;}
+                    
+                        If(u.ValidateUTF8(input,1)!=0 || cmotive_sys_error_last()!=0) {Return 3;}
+                        If(u.LowerSize(input,1,locale)!=-11005) {Return 4;}
+                        If(cmotive_sys_error_last()!=localeError) {Return 5;}
+                        If(output[0]!=165 || output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 6;}
+                    
+                        If(u.ValidateUTF8(input,1)!=0 || cmotive_sys_error_last()!=0) {Return 3;}
+                        If(u.Lower(input,0,Null,output,4)!=-11005) {Return 4;}
+                        If(cmotive_sys_error_last()!=localeError) {Return 5;}
+                        If(output[0]!=165 || output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 6;}
+                    
+                        If(u.ValidateUTF8(input,1)!=0 || cmotive_sys_error_last()!=0) {Return 3;}
+                        If(u.Lower(input,1,Null,output,4)!=-11005) {Return 4;}
+                        If(cmotive_sys_error_last()!=localeError) {Return 5;}
+                        If(output[0]!=165 || output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 6;}
+                    
+                        If(u.ValidateUTF8(input,1)!=0 || cmotive_sys_error_last()!=0) {Return 3;}
+                        If(u.Lower(input,0,locale,output,4)!=-11005) {Return 4;}
+                        If(cmotive_sys_error_last()!=localeError) {Return 5;}
+                        If(output[0]!=165 || output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 6;}
+                    
+                        If(u.ValidateUTF8(input,1)!=0 || cmotive_sys_error_last()!=0) {Return 3;}
+                        If(u.Lower(input,1,locale,output,4)!=-11005) {Return 4;}
+                        If(cmotive_sys_error_last()!=localeError) {Return 5;}
+                        If(output[0]!=165 || output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 6;}
+                    
+                        If(u.ValidateUTF8(input,1)!=0 || cmotive_sys_error_last()!=0) {Return 3;}
+                        If(u.UpperSize(input,0,Null)!=-11005) {Return 4;}
+                        If(cmotive_sys_error_last()!=localeError) {Return 5;}
+                        If(output[0]!=165 || output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 6;}
+                    
+                        If(u.ValidateUTF8(input,1)!=0 || cmotive_sys_error_last()!=0) {Return 3;}
+                        If(u.UpperSize(input,1,Null)!=-11005) {Return 4;}
+                        If(cmotive_sys_error_last()!=localeError) {Return 5;}
+                        If(output[0]!=165 || output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 6;}
+                    
+                        If(u.ValidateUTF8(input,1)!=0 || cmotive_sys_error_last()!=0) {Return 3;}
+                        If(u.UpperSize(input,0,locale)!=-11005) {Return 4;}
+                        If(cmotive_sys_error_last()!=localeError) {Return 5;}
+                        If(output[0]!=165 || output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 6;}
+                    
+                        If(u.ValidateUTF8(input,1)!=0 || cmotive_sys_error_last()!=0) {Return 3;}
+                        If(u.UpperSize(input,1,locale)!=-11005) {Return 4;}
+                        If(cmotive_sys_error_last()!=localeError) {Return 5;}
+                        If(output[0]!=165 || output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 6;}
+                    
+                        If(u.ValidateUTF8(input,1)!=0 || cmotive_sys_error_last()!=0) {Return 3;}
+                        If(u.Upper(input,0,Null,output,4)!=-11005) {Return 4;}
+                        If(cmotive_sys_error_last()!=localeError) {Return 5;}
+                        If(output[0]!=165 || output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 6;}
+                    
+                        If(u.ValidateUTF8(input,1)!=0 || cmotive_sys_error_last()!=0) {Return 3;}
+                        If(u.Upper(input,1,Null,output,4)!=-11005) {Return 4;}
+                        If(cmotive_sys_error_last()!=localeError) {Return 5;}
+                        If(output[0]!=165 || output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 6;}
+                    
+                        If(u.ValidateUTF8(input,1)!=0 || cmotive_sys_error_last()!=0) {Return 3;}
+                        If(u.Upper(input,0,locale,output,4)!=-11005) {Return 4;}
+                        If(cmotive_sys_error_last()!=localeError) {Return 5;}
+                        If(output[0]!=165 || output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 6;}
+                    
+                        If(u.ValidateUTF8(input,1)!=0 || cmotive_sys_error_last()!=0) {Return 3;}
+                        If(u.Upper(input,1,locale,output,4)!=-11005) {Return 4;}
+                        If(cmotive_sys_error_last()!=localeError) {Return 5;}
+                        If(output[0]!=165 || output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 6;}
+                    
+            If(locale!=Null) {Return 7;}
+            If(u.LowerSize(input,-1,Null)!=-11000 || u.Upper(input,-1,locale,output,4)!=-11000) {Return 8;}
+            If(output[0]!=165 || output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 9;}
+            If(u.Lower(input,1,"",output,4)!=1 || output[0]!=105 || cmotive_sys_error_last()!=0) {Return 10;}
+            If(output[1]!=165 || output[2]!=165 || output[3]!=165) {Return 11;}
+            Return 0;}
+        
+#####CMotive-End

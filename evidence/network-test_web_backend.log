@@ -1,5 +1,19 @@
-..............
+......F.......
+======================================================================
+FAIL: test_invalid_native_text_and_null_rejected (__main__.WebBackend.test_invalid_native_text_and_null_rejected) (expression='Null')
 ----------------------------------------------------------------------
-Ran 14 tests in 28.410s
+Traceback (most recent call last):
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_web_backend.py", line 107, in test_invalid_native_text_and_null_rejected
+    output, _ = self.run_source("I32 main () {web:Web; Println(web.EncodeComponent(" + expression + ")); Return 0;}",
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_web_backend.py", line 62, in run_source
+    return self.execute(self.compile(body), **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_web_backend.py", line 58, in execute
+    self.assertIn(diagnostic, errors)
+AssertionError: 'managed allocation' not found in "CMotive: host service requires a bounded managed array\nCall stack:\ncurrent instr.: '__cm_6f06ab7f5a1a4d38_host' pc 2982 ((file unknown):997)\ncalled from Sub 'CM_Sys__Web__Web__EncodeComponent__1_i8_p1_a0_q0' pc 5550 ((file unknown):1909)\ncalled from Sub 'cmotive_entry' pc 32884 ((file unknown):8694)\n\n"
 
-OK
+----------------------------------------------------------------------
+Ran 14 tests in 11.271s
+
+FAILED (failures=1)

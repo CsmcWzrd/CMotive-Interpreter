@@ -1,0 +1,11 @@
+--- a/src/host_bridge.c
++++ b/src/host_bridge.c
+@@ -122,7 +122,7 @@
+         !Parrot_api_pmc_get_integer(b->interpreter, view->data, &view->length) ||
+         view->offset < 0 || view->length < view->offset ||
+         (uint64_t)view->length > CM_HOST_MAX_BUFFER)
+-        return failed(error, capacity, "host service requires a bounded managed array");
++        return failed(error, capacity, "host service requires a bounded managed array from a live managed allocation");
+     return 1;
+ }
+ 

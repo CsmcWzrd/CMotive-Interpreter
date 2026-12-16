@@ -1,0 +1,240 @@
+{
+  "format": 1,
+  "status": "PASS",
+  "scope": "staged version helpers only",
+  "product_qualification_credit": false,
+  "full_builds_executed": false,
+  "canonical_unchanged": true,
+  "expected_command_version": "0.9.0-dev",
+  "original_sha256": "149e54381f03714306c408be64e0c71cc86cc24d3dafbe89bc6eedf2a48cc4fa",
+  "staged_sha256": "fbbcbbc57457352d76cd18a2b47411cff37cea1d58a1e848c996f5343be0f4e3",
+  "controls_sha256": "d41b28d085550ced42c097c7be38bd54b1240b112b3ba5336e9f1e0807e7f460",
+  "header_sha256": "73ac1250cc01a25c84bb9b86085e946417e4b8ce11a8c7ef62f488ea9d094f78",
+  "observed_commands": [
+    {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotive",
+        "--version"
+      ],
+      "binary_sha256": "9b4aed24638770b23cfaa06c8a10c697f1efb6adb81066699a817b01fc6da04e",
+      "exit_status": 0,
+      "stdout": "CMotive 0.9.0-dev; Parrot 8.2.0-devel / PBC 13.1 (Artistic License 2.0); EXZ format 2; module ABI 7\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+        "--version"
+      ],
+      "binary_sha256": "e0b480f12ed2529f60e30c02071f96edeb4801821471b42310177917239e5894",
+      "exit_status": 0,
+      "stdout": "CMotiveBCC 0.9.0-dev; Parrot 8.2.0-devel / PBC 13.1 (Artistic License 2.0); EXZ format 2; module ABI 7\n",
+      "stderr": ""
+    }
+  ],
+  "controls": [
+    {
+      "name": "captured-current-header",
+      "status": "PASS",
+      "observed": "ACCEPTED"
+    },
+    {
+      "name": "commented-out-decoy-ignored",
+      "status": "PASS",
+      "observed": "ACCEPTED"
+    },
+    {
+      "name": "missing-definition",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "src/version.h must define CMOTIVE_VERSION exactly once"
+    },
+    {
+      "name": "duplicate-same-definition",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "src/version.h must define CMOTIVE_VERSION exactly once"
+    },
+    {
+      "name": "duplicate-other-definition",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "src/version.h must define CMOTIVE_VERSION exactly once"
+    },
+    {
+      "name": "duplicate-malformed-definition",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "src/version.h must define CMOTIVE_VERSION exactly once"
+    },
+    {
+      "name": "nonliteral-definition",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "src/version.h must provide one literal dotted version"
+    },
+    {
+      "name": "definition-trailing-tokens",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "src/version.h must provide one literal dotted version"
+    },
+    {
+      "name": "definition-unclosed-quote",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "src/version.h must provide one literal dotted version"
+    },
+    {
+      "name": "definition-continued",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "src/version.h contains an escaped or continued definition"
+    },
+    {
+      "name": "definition-comment-only",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "src/version.h must define CMOTIVE_VERSION exactly once"
+    },
+    {
+      "name": "definition-unclosed-comment",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "src/version.h contains a malformed comment"
+    },
+    {
+      "name": "definition-undefined-afterward",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "src/version.h must not undefine CMOTIVE_VERSION"
+    },
+    {
+      "name": "non-ascii-header",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "src/version.h is not ASCII"
+    },
+    {
+      "name": "CMotive-actual-version-output",
+      "status": "PASS",
+      "observed": "ACCEPTED"
+    },
+    {
+      "name": "CMotive-old-version",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "CMotive: unexpected command/runtime version; expected 0.9.0-dev"
+    },
+    {
+      "name": "CMotive-extended-version-prefix",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "CMotive: unexpected command/runtime version; expected 0.9.0-dev"
+    },
+    {
+      "name": "CMotive-wrong-command",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "CMotive: unexpected command/runtime version; expected 0.9.0-dev"
+    },
+    {
+      "name": "CMotive-extended-command-prefix",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "CMotive: unexpected command/runtime version; expected 0.9.0-dev"
+    },
+    {
+      "name": "CMotive-wrong-runtime-name",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "CMotive: unexpected command/runtime version; expected 0.9.0-dev"
+    },
+    {
+      "name": "CMotive-missing-runtime-version",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "CMotive: unexpected command/runtime version; expected 0.9.0-dev"
+    },
+    {
+      "name": "CMotive-trailing-content",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "CMotive: unexpected command/runtime version; expected 0.9.0-dev"
+    },
+    {
+      "name": "CMotive-duplicate-version-line",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "CMotive: unexpected command/runtime version; expected 0.9.0-dev"
+    },
+    {
+      "name": "CMotive-missing-line-terminator",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "CMotive: unexpected command/runtime version; expected 0.9.0-dev"
+    },
+    {
+      "name": "CMotiveBCC-actual-version-output",
+      "status": "PASS",
+      "observed": "ACCEPTED"
+    },
+    {
+      "name": "CMotiveBCC-old-version",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "CMotiveBCC: unexpected command/runtime version; expected 0.9.0-dev"
+    },
+    {
+      "name": "CMotiveBCC-extended-version-prefix",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "CMotiveBCC: unexpected command/runtime version; expected 0.9.0-dev"
+    },
+    {
+      "name": "CMotiveBCC-wrong-command",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "CMotiveBCC: unexpected command/runtime version; expected 0.9.0-dev"
+    },
+    {
+      "name": "CMotiveBCC-extended-command-prefix",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "CMotiveBCC: unexpected command/runtime version; expected 0.9.0-dev"
+    },
+    {
+      "name": "CMotiveBCC-wrong-runtime-name",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "CMotiveBCC: unexpected command/runtime version; expected 0.9.0-dev"
+    },
+    {
+      "name": "CMotiveBCC-missing-runtime-version",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "CMotiveBCC: unexpected command/runtime version; expected 0.9.0-dev"
+    },
+    {
+      "name": "CMotiveBCC-trailing-content",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "CMotiveBCC: unexpected command/runtime version; expected 0.9.0-dev"
+    },
+    {
+      "name": "CMotiveBCC-duplicate-version-line",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "CMotiveBCC: unexpected command/runtime version; expected 0.9.0-dev"
+    },
+    {
+      "name": "CMotiveBCC-missing-line-terminator",
+      "status": "PASS",
+      "observed": "REJECTED",
+      "message": "CMotiveBCC: unexpected command/runtime version; expected 0.9.0-dev"
+    }
+  ],
+  "accepted_controls": 4,
+  "rejected_controls": 30,
+  "seconds": 0.0856
+}

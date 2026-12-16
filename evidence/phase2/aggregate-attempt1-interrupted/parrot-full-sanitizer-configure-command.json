@@ -1,0 +1,28 @@
+{
+  "command": [
+    "perl",
+    "Configure.pl",
+    "--nomanicheck",
+    "--without-gmp",
+    "--without-libffi",
+    "--without-icu",
+    "--without-gettext",
+    "--without-opengl",
+    "--without-readline",
+    "--without-pcre",
+    "--without-zlib",
+    "--cc=gcc",
+    "--link=gcc",
+    "--ld=gcc",
+    "--ccflags=-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all",
+    "--linkflags=-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all",
+    "--ldflags=-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all",
+    "--prefix=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/install"
+  ],
+  "env": {
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+  },
+  "exit_code": 0,
+  "seconds": 7.85849262499994
+}

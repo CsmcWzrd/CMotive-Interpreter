@@ -1,0 +1,30 @@
+{
+  "command": [
+    "cc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/include",
+    "-I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/include/libxml2",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/backend-feature-probe.c",
+    "-L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib",
+    "-Wl,-rpath,$ORIGIN/../lib",
+    "-lxml2",
+    "-lpcre2-8",
+    "-licuuc",
+    "-licudata",
+    "-lm",
+    "-pthread",
+    "-o",
+    "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin/cmotive-backend-probe"
+  ],
+  "exit_status": 0,
+  "timeout_seconds": 120,
+  "elapsed_seconds": 0.20081490200027474,
+  "environment_policy": "PATH/HOME plus LANG=C and LC_ALL=C; no loader overrides",
+  "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/backend-feature-probe-build.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "status": "FAILED",
+  "started_utc": "20261215T092428436439Z",
+  "root": "/workspace/scratch/91d2091f9332/cmotive-phase2",
+  "prefix": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install",
+  "commands": [
+    {
+      "label": "expat-configure",
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/sources/expat-2.11.0/configure",
+        "--prefix=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install",
+        "--enable-shared",
+        "--disable-static",
+        "--without-xmlwf",
+        "--without-examples",
+        "--without-tests",
+        "--without-docbook"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/build/expat",
+      "timeout_seconds": 180,
+      "log": "evidence/phase2/apache/build-20261215T092428436439Z/expat-configure.log",
+      "exit_code": 0,
+      "seconds": 8.099193612999898,
+      "log_sha256": "3735f7fcb47aa2f172879aed16fe7bc4f073ef6f73b068e048a053d0da8244ee"
+    },
+    {
+      "label": "expat-make",
+      "argv": [
+        "make",
+        "-j2"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/build/expat",
+      "timeout_seconds": 600,
+      "log": "evidence/phase2/apache/build-20261215T092428436439Z/expat-make.log",
+      "exit_code": 0,
+      "seconds": 4.571467079000058,
+      "log_sha256": "ef157066821df3f199625a182ef7355e82b390dba2bc7c2ed6559ce97ca64148"
+    },
+    {
+      "label": "expat-install",
+      "argv": [
+        "make",
+        "install"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/build/expat",
+      "timeout_seconds": 180,
+      "log": "evidence/phase2/apache/build-20261215T092428436439Z/expat-install.log",
+      "exit_code": 0,
+      "seconds": 0.21806983300007232,
+      "log_sha256": "659fb7d28b9eabeb9a693a00023021adb745a7d13abd9f3b5207ee1af832a992"
+    },
+    {
+      "label": "apr-configure",
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/sources/apr-1.7.6/configure",
+        "--prefix=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install",
+        "--enable-shared",
+        "--disable-static"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/build/apr",
+      "timeout_seconds": 180,
+      "log": "evidence/phase2/apache/build-20261215T092428436439Z/apr-configure.log",
+      "exit_code": 0,
+      "seconds": 24.89546236199999,
+      "log_sha256": "e47a035954ee21c34a36152c82445955e6d1bbaab6b592bd0db8bfe92af7707f"
+    },
+    {
+      "label": "apr-make",
+      "argv": [
+        "make",
+        "-j2"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/build/apr",
+      "timeout_seconds": 600,
+      "log": "evidence/phase2/apache/build-20261215T092428436439Z/apr-make.log",
+      "exit_code": 0,
+      "seconds": 10.143000857999823,
+      "log_sha256": "40e95658b8d6ee57f434a89248d5501788503db7848f1a0fe4a4f646fee0295d"
+    },
+    {
+      "label": "apr-install",
+      "argv": [
+        "make",
+        "install"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/build/apr",
+      "timeout_seconds": 180,
+      "log": "evidence/phase2/apache/build-20261215T092428436439Z/apr-install.log",
+      "exit_code": 0,
+      "seconds": 0.4667784020000454,
+      "log_sha256": "0bd9b0569b7ae0b1469e8394403c26842adb740a04df9c26c8c4068b99b3ff57"
+    },
+    {
+      "label": "apr-util-configure",
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/sources/apr-util-1.6.6/configure",
+        "--prefix=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install",
+        "--with-apr=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/bin/apr-1-config",
+        "--with-expat=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install",
+        "--without-crypto",
+        "--without-ldap",
+        "--without-pgsql",
+        "--without-mysql",
+        "--without-sqlite3",
+        "--without-sqlite2",
+        "--without-odbc",
+        "--without-berkeley-db",
+        "--with-dbm=sdbm",
+        "--enable-shared",
+        "--disable-static"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/build/apr-util",
+      "timeout_seconds": 180,
+      "log": "evidence/phase2/apache/build-20261215T092428436439Z/apr-util-configure.log",
+      "exit_code": 0,
+      "seconds": 2.98880830600001,
+      "log_sha256": "4e0e4329871c808c9035a0c54dd8d811b033fa88e7417cebf97b73b5ba59c589"
+    },
+    {
+      "label": "apr-util-make",
+      "argv": [
+        "make",
+        "-j2"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/build/apr-util",
+      "timeout_seconds": 600,
+      "log": "evidence/phase2/apache/build-20261215T092428436439Z/apr-util-make.log",
+      "exit_code": 0,
+      "seconds": 6.007181868999851,
+      "log_sha256": "15a199b6eab0940480dc804e508d8ade5360c964a9814ebaaac260e333777b5e"
+    },
+    {
+      "label": "apr-util-install",
+      "argv": [
+        "make",
+        "install"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/build/apr-util",
+      "timeout_seconds": 180,
+      "log": "evidence/phase2/apache/build-20261215T092428436439Z/apr-util-install.log",
+      "exit_code": 0,
+      "seconds": 0.322004490999916,
+      "log_sha256": "1e9f4a4d9751355d8db6fdb8a3f9e0515a7fc58f20a0549958aa3d3780927491"
+    },
+    {
+      "label": "httpd-configure",
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/sources/httpd-2.4.72/configure",
+        "--prefix=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install",
+        "--with-apr=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/bin/apr-1-config",
+        "--with-apr-util=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/bin/apu-1-config",
+        "--with-pcre=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/build/pcre2-config",
+        "--with-mpm=event",
+        "--enable-mpms-shared=event,worker",
+        "--enable-so",
+        "--enable-modules=none",
+        "--enable-authz-core=shared",
+        "--enable-unixd=shared",
+        "--enable-mime=shared",
+        "--enable-dir=shared",
+        "--disable-ssl",
+        "--disable-http2",
+        "--disable-cgi",
+        "--disable-cgid"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/build/httpd",
+      "timeout_seconds": 180,
+      "log": "evidence/phase2/apache/build-20261215T092428436439Z/httpd-configure.log",
+      "exit_code": 1,
+      "seconds": 5.202176376999887,
+      "log_sha256": "2a377a07754267e3561e1092a04307191d13630e92378096fbff20b3c22b765c"
+    }
+  ],
+  "source_lock_sha256": "9fd60e31071f7932ac6e438d66c31b7a782b2ba4181d09f5912782e646da898c",
+  "dependencies": [
+    {
+      "name": "expat",
+      "version": "2.11.0",
+      "archive": "expat-2.11.0.tar.xz",
+      "url": "https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.xz",
+      "sha256": "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa",
+      "checksum_source": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+      "source_directory": "expat-2.11.0",
+      "license": "MIT",
+      "bytes": 559812,
+      "verified_sha256": "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa"
+    },
+    {
+      "name": "apr",
+      "version": "1.7.6",
+      "archive": "apr-1.7.6.tar.bz2",
+      "url": "https://downloads.apache.org/apr/apr-1.7.6.tar.bz2",
+      "sha256": "49030d92d2575da735791b496dc322f3ce5cff9494779ba8cc28c7f46c5deb32",
+      "checksum_source": "https://downloads.apache.org/apr/apr-1.7.6.tar.bz2.sha256",
+      "source_directory": "apr-1.7.6",
+      "license": "Apache-2.0",
+      "bytes": 899670,
+      "verified_sha256": "49030d92d2575da735791b496dc322f3ce5cff9494779ba8cc28c7f46c5deb32"
+    },
+    {
+      "name": "apr-util",
+      "version": "1.6.6",
+      "archive": "apr-util-1.6.6.tar.bz2",
+      "url": "https://downloads.apache.org/apr/apr-util-1.6.6.tar.bz2",
+      "sha256": "aa77dd25f036731b7246abbfbebe6cc813b42799b62c874bc82bd4e1f90f2918",
+      "checksum_source": "https://downloads.apache.org/apr/apr-util-1.6.6.tar.bz2.sha256",
+      "source_directory": "apr-util-1.6.6",
+      "license": "Apache-2.0",
+      "bytes": 442523,
+      "verified_sha256": "aa77dd25f036731b7246abbfbebe6cc813b42799b62c874bc82bd4e1f90f2918"
+    },
+    {
+      "name": "httpd",
+      "version": "2.4.72",
+      "archive": "httpd-2.4.72.tar.bz2",
+      "url": "https://downloads.apache.org/httpd/httpd-2.4.72.tar.bz2",
+      "sha256": "da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051",
+      "checksum_source": "https://downloads.apache.org/httpd/httpd-2.4.72.tar.bz2.sha256",
+      "source_directory": "httpd-2.4.72",
+      "license": "Apache-2.0",
+      "bytes": 8756815,
+      "verified_sha256": "da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051"
+    }
+  ],
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "production_ready": false,
+  "error": "httpd-configure failed; see /workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/apache/build-20261215T092428436439Z/httpd-configure.log",
+  "finished_utc": "2026-12-15T09:25:49.155109+00:00"
+}

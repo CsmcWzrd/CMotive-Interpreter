@@ -1,0 +1,264 @@
+{
+  "scope": "source-backed retained standard C-like managed wrappers; not complete libc ABI equivalence",
+  "headers": [
+    {
+      "header": "stdlib/include/Sys/IO.HMOT",
+      "sha256": "3c15550b30ddb782dc67c654705f810db4e6106f4723091a147f0301a30a6e65",
+      "managed_host_operations": [
+        "cmotive_sys_error_last",
+        "cmotive_sys_error_message",
+        "cmotive_sys_error_raise",
+        "cmotive_sys_io_flush",
+        "cmotive_sys_io_format_arguments",
+        "cmotive_sys_io_format_double",
+        "cmotive_sys_io_format_int",
+        "cmotive_sys_io_format_ldouble",
+        "cmotive_sys_io_format_string",
+        "cmotive_sys_io_format_uint",
+        "cmotive_sys_io_print",
+        "cmotive_sys_io_print_double",
+        "cmotive_sys_io_print_int",
+        "cmotive_sys_io_print_uint",
+        "cmotive_sys_io_printf",
+        "cmotive_sys_io_println",
+        "cmotive_sys_io_read_bytes",
+        "cmotive_sys_io_scan_double",
+        "cmotive_sys_io_scan_int",
+        "cmotive_sys_io_scan_string",
+        "cmotive_sys_io_scanf",
+        "cmotive_sys_io_set_input_format",
+        "cmotive_sys_io_sprintf",
+        "cmotive_sys_io_sprintf_arguments",
+        "cmotive_sys_io_validate_output_format",
+        "cmotive_sys_io_validate_values_format",
+        "cmotive_sys_io_write_bytes",
+        "cmotive_sys_ldouble_print"
+      ],
+      "classes": [
+        "FormatValue",
+        "FormatArguments",
+        "OStream",
+        "IStream",
+        "Formatter",
+        "HostError"
+      ]
+    },
+    {
+      "header": "stdlib/include/Sys/Stdio.HMOT",
+      "sha256": "b69644e259318bfc33f8730a28a8844f037ab0d4f8ff0db7b45c9e27342c21eb",
+      "managed_host_operations": [],
+      "classes": []
+    },
+    {
+      "header": "stdlib/include/Sys/File.HMOT",
+      "sha256": "093d20f7930cab50e8497b1cbeef915494490c5ad873324e50e20e36745a8309",
+      "managed_host_operations": [
+        "cmotive_sys_file_close",
+        "cmotive_sys_file_eof",
+        "cmotive_sys_file_flush",
+        "cmotive_sys_file_open",
+        "cmotive_sys_file_read",
+        "cmotive_sys_file_remove",
+        "cmotive_sys_file_rename",
+        "cmotive_sys_file_seek",
+        "cmotive_sys_file_tell",
+        "cmotive_sys_file_write"
+      ],
+      "classes": [
+        "File"
+      ]
+    },
+    {
+      "header": "stdlib/include/Sys/Filesystem.HMOT",
+      "sha256": "6e988e1dce69028ed1bd3e9600507ac958e77f80fd8a6dcc96285bf28b02f580",
+      "managed_host_operations": [
+        "cmotive_sys_filesystem_current_path",
+        "cmotive_sys_filesystem_exists",
+        "cmotive_sys_filesystem_is_directory",
+        "cmotive_sys_filesystem_is_file",
+        "cmotive_sys_filesystem_mkdir",
+        "cmotive_sys_filesystem_remove",
+        "cmotive_sys_filesystem_rename",
+        "cmotive_sys_filesystem_size"
+      ],
+      "classes": [
+        "Path",
+        "Filesystem"
+      ]
+    },
+    {
+      "header": "stdlib/include/Sys/String.HMOT",
+      "sha256": "db8b49c964030a09fa6dd1609391dda33e91372ed53a15514c43d56429877872",
+      "managed_host_operations": [
+        "cmotive_sys_memory_compare",
+        "cmotive_sys_memory_copy",
+        "cmotive_sys_memory_set",
+        "cmotive_sys_string_atoi",
+        "cmotive_sys_string_atoll",
+        "cmotive_sys_string_free",
+        "cmotive_sys_string_str_parse",
+        "cmotive_sys_string_str_parse_at",
+        "cmotive_sys_string_str_parse_cols",
+        "cmotive_sys_string_str_parse_free",
+        "cmotive_sys_string_str_parse_rows",
+        "cmotive_sys_string_strdup",
+        "cmotive_sys_string_strerror",
+        "cmotive_sys_string_strtod",
+        "cmotive_sys_string_strtoll",
+        "cmotive_sys_string_to_lower",
+        "cmotive_sys_string_to_upper",
+        "cmotive_sys_string_trim"
+      ],
+      "classes": [
+        "CString",
+        "Memory",
+        "Character",
+        "StringParser"
+      ]
+    },
+    {
+      "header": "stdlib/include/Sys/Wide.HMOT",
+      "sha256": "a42599cc50d660fe3473a476bfcf4f96085d8e1c3a12d20f36484131629611f6",
+      "managed_host_operations": [],
+      "classes": [
+        "Wide16String",
+        "Wide32String"
+      ]
+    },
+    {
+      "header": "stdlib/include/Sys/Math.HMOT",
+      "sha256": "e8fd52f1a4843ca0a234e0e0580e72bcd114eb53c857ebbfc546bcb08d9dccea",
+      "managed_host_operations": [
+        "cmotive_sys_ldouble_cos",
+        "cmotive_sys_ldouble_pow",
+        "cmotive_sys_ldouble_sin",
+        "cmotive_sys_ldouble_sqrt",
+        "cmotive_sys_ldouble_tan",
+        "cmotive_sys_math_abs_i64",
+        "cmotive_sys_math_acos",
+        "cmotive_sys_math_asin",
+        "cmotive_sys_math_atan",
+        "cmotive_sys_math_atan2",
+        "cmotive_sys_math_cbrt",
+        "cmotive_sys_math_ceil",
+        "cmotive_sys_math_copysign",
+        "cmotive_sys_math_cos",
+        "cmotive_sys_math_cosf",
+        "cmotive_sys_math_cosh",
+        "cmotive_sys_math_e",
+        "cmotive_sys_math_erf",
+        "cmotive_sys_math_erfc",
+        "cmotive_sys_math_exp",
+        "cmotive_sys_math_exp2",
+        "cmotive_sys_math_expm1",
+        "cmotive_sys_math_fabs",
+        "cmotive_sys_math_fdim",
+        "cmotive_sys_math_floor",
+        "cmotive_sys_math_fma",
+        "cmotive_sys_math_fmax",
+        "cmotive_sys_math_fmin",
+        "cmotive_sys_math_fmod",
+        "cmotive_sys_math_fpclassify",
+        "cmotive_sys_math_frexp_value",
+        "cmotive_sys_math_hypot",
+        "cmotive_sys_math_ilogb",
+        "cmotive_sys_math_isfinite",
+        "cmotive_sys_math_isinf",
+        "cmotive_sys_math_isnan",
+        "cmotive_sys_math_isnormal",
+        "cmotive_sys_math_ldexp",
+        "cmotive_sys_math_lgamma",
+        "cmotive_sys_math_log",
+        "cmotive_sys_math_log10",
+        "cmotive_sys_math_log1p",
+        "cmotive_sys_math_log2",
+        "cmotive_sys_math_logb",
+        "cmotive_sys_math_max_u64",
+        "cmotive_sys_math_min_u64",
+        "cmotive_sys_math_modf",
+        "cmotive_sys_math_nearbyint",
+        "cmotive_sys_math_nextafter",
+        "cmotive_sys_math_pi",
+        "cmotive_sys_math_pow",
+        "cmotive_sys_math_powf",
+        "cmotive_sys_math_remainder",
+        "cmotive_sys_math_rint",
+        "cmotive_sys_math_round",
+        "cmotive_sys_math_scalbn",
+        "cmotive_sys_math_signbit",
+        "cmotive_sys_math_sin",
+        "cmotive_sys_math_sinf",
+        "cmotive_sys_math_sinh",
+        "cmotive_sys_math_sqrt",
+        "cmotive_sys_math_sqrtf",
+        "cmotive_sys_math_tan",
+        "cmotive_sys_math_tanf",
+        "cmotive_sys_math_tanh",
+        "cmotive_sys_math_tgamma",
+        "cmotive_sys_math_trunc"
+      ],
+      "classes": [
+        "Math"
+      ]
+    },
+    {
+      "header": "stdlib/include/Sys/Thread.HMOT",
+      "sha256": "c298d55e3b99d5f43669ad263093556ecd63c119511e89832a1563a7aa7c7535",
+      "managed_host_operations": [
+        "cmotive_sys_thread_current",
+        "cmotive_sys_thread_detach",
+        "cmotive_sys_thread_join",
+        "cmotive_sys_thread_sleep_ms",
+        "cmotive_sys_thread_sleep_ns",
+        "cmotive_sys_thread_sleep_us",
+        "cmotive_sys_thread_start",
+        "cmotive_sys_thread_yield"
+      ],
+      "classes": [
+        "Thread",
+        "Threading"
+      ]
+    },
+    {
+      "header": "stdlib/include/Sys/Locks.HMOT",
+      "sha256": "e75d5edaa993aea3f72e583960f54b0c80f730c33a6b30229a7b264d27eda43b",
+      "managed_host_operations": [
+        "cmotive_sys_clock_monotonic_ns",
+        "cmotive_sys_error_raise",
+        "cmotive_sys_thread_current",
+        "cmotive_sys_thread_yield"
+      ],
+      "classes": [
+        "ManagedLockWaiter",
+        "ManagedLockReader",
+        "ManagedLockState",
+        "Mutex",
+        "RecursiveMutex",
+        "RwLock",
+        "SpinLock",
+        "ConditionVariable",
+        "Semaphore"
+      ]
+    },
+    {
+      "header": "stdlib/include/Sys/Logging.HMOT",
+      "sha256": "e86091f1a2e8ec4750e1da296322150948b7af5c1695a27c983ae557a44acb7f",
+      "managed_host_operations": [
+        "cmotive_sys_error_last",
+        "cmotive_sys_logging_debug",
+        "cmotive_sys_logging_error",
+        "cmotive_sys_logging_fatal",
+        "cmotive_sys_logging_flush",
+        "cmotive_sys_logging_info",
+        "cmotive_sys_logging_set_console",
+        "cmotive_sys_logging_set_file",
+        "cmotive_sys_logging_set_level",
+        "cmotive_sys_logging_trace",
+        "cmotive_sys_logging_warn"
+      ],
+      "classes": [
+        "Logger"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+--- a/src/host_xml.c
++++ b/src/host_xml.c
+@@ -181,7 +181,8 @@
+     ++g->failure->subset_callbacks;cmx_stop(g,CMX_DOCTYPE,"XML DOCTYPE declarations are unsupported");
+ }
+ static void cmx_declaration(cmx_guard *g) {
+-    if(!g)return;++g->failure->declaration_callbacks;cmx_stop(g,CMX_DOCTYPE,"XML DTD declarations are unsupported");
++    if(!g)return;
++    ++g->failure->declaration_callbacks;cmx_stop(g,CMX_DOCTYPE,"XML DTD declarations are unsupported");
+ }
+ static void cmx_entity_decl(void *opaque,const xmlChar *n,int type,const xmlChar *pub,const xmlChar *sys,xmlChar *content) {
+     (void)n;(void)type;(void)pub;(void)sys;(void)content;cmx_declaration(cmx_guard_for(opaque));
+@@ -212,7 +213,8 @@
+ }
+ static xmlParserInput *cmx_resolve_entity(void *opaque,const xmlChar *pub,const xmlChar *sys) {
+     cmx_guard *g=cmx_guard_for(opaque);(void)pub;(void)sys;
+-    if(g)cmx_stop(g,CMX_RESOURCE,"XML external entity resolution is disabled");return NULL;
++    if(g)cmx_stop(g,CMX_RESOURCE,"XML external entity resolution is disabled");
++    return NULL;
+ }
+ static void cmx_start_element(void *opaque,const xmlChar *local,const xmlChar *prefix,const xmlChar *uri,
+         int namespace_count,const xmlChar **namespaces,int attribute_count,int defaulted,const xmlChar **attributes) {
+@@ -316,7 +318,8 @@
+     }
+     copy=(char *)malloc(n+1);
+     if(!copy){cmx_record(f,CMX_MEMORY,"XML snapshot allocation failed");return 0;}
+-    if(n)memcpy(copy,input,n);copy[n]=0;out->bytes=copy;out->size=n;*budget+=n;return 1;
++    if(n)memcpy(copy,input,n);
++    copy[n]=0;out->bytes=copy;out->size=n;*budget+=n;return 1;
+ }
+ static void cmx_event_clear(cmx_event *event) {
+     size_t i;cmx_string_clear(&event->local);cmx_string_clear(&event->prefix);
+@@ -451,7 +454,8 @@
+     *elements=g.counts.elements;return !failure->code;
+ }
+ static void cmx_document_release(cmx_document *owner) {
+-    if(owner->native)xmlFreeDoc(owner->native);owner->native=NULL;
++    if(owner->native)xmlFreeDoc(owner->native);
++    owner->native=NULL;
+     cmx_string_clear(&owner->root_local);cmx_string_clear(&owner->root_prefix);cmx_string_clear(&owner->root_uri);
+     owner->elements=0;
+ }

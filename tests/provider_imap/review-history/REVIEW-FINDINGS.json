@@ -1,0 +1,11 @@
+{
+  "status": "SOURCE_REVIEW_FINDINGS_NOT_EXECUTION",
+  "reviewed_python_sha256": "fac1caf36a1dcd22949c0f36b98b5bba10766df0ac55842eccf2152d67a50a81",
+  "reviewed_c_sha256": "f43cb9ae5870ca31f1f72ca42e9f415a458bfbb42c03f2fd97f16ccd6ec2a7ec",
+  "reviewer": "protocol_research",
+  "findings": [
+    "Negative result oracle must prove intended protocol phase; same curl error plus no auth alone can pass an earlier failure. Require per-case TLS/current-capability or initial/STARTTLS/certificate prerequisite events and order.",
+    "Default SIGTERM does not raise into child cleanup and KeyboardInterrupt bypasses per-case except Exception; install/restore a narrow catchable signal handler and ensure peer teardown in finally."
+  ],
+  "candidate_imports_compilation_or_execution": 0
+}

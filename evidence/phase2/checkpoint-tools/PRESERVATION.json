@@ -1,0 +1,20 @@
+{
+  "scope": "Preserved development-checkpoint packager and independent synthetic controls. These do not qualify product behavior.",
+  "files": {
+    "package_phase2.py": "d3782b083ed474a37b5da422fc20e5e6e8a5e9f969904ec9d78829b4ef93a369",
+    "review_checks.py": "c584975c800aaaf6b25643079419704d432b71b27a74060165314ac82b76ed65",
+    "review.md": "266be39075dde0f386f18e427a22bf836d69b735b7ebdb5b05ddd0542062b276",
+    "review-results.json": "213c4857bf820909ad1abe86d42a1722ab6febb07b5b2aed2a6f93a54c905a98",
+    "require-complete.json": "64ba9a2e369cb490495a596e95ce4bd47742ad21b60a3438d057ce13db2124cc"
+  },
+  "replay": [
+    "python3",
+    "-B",
+    "review_checks.py",
+    "--script",
+    "package_phase2.py",
+    "--output",
+    "<new-empty-output-directory>"
+  ],
+  "original_review_paths": "Retained reports identify the original workspace. The supplied harness regenerates its synthetic fixtures."
+}

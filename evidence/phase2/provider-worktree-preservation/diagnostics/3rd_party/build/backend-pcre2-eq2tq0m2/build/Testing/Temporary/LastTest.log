@@ -1,0 +1,101 @@
+Start testing: Dec 15 09:38 UTC
+----------------------------------------------------------
+1/2 Testing: pcre2_test
+1/2 Test: pcre2_test
+Command: "/usr/bin/sh" "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-eq2tq0m2/build/pcre2_test.sh"
+Directory: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-eq2tq0m2/build
+"pcre2_test" start time: Dec 15 09:38 UTC
+Output:
+----------------------------------------------------------
+
+PCRE2 C library tests using test data from /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/sources/backend-pcre2-xp2i23xq/pcre2-10.49/testdata
+PCRE2 version 10.49 2026-09-28 (8-bit)
+
+---- Testing 8-bit library ----
+
+Test 0: Unchecked pcre2test argument tests (to improve coverage)
+  OK
+Test 1: Main non-UTF, non-UCP functionality (compatible with Perl >= 5.10)
+  OK
+Test 2: API, errors, internals and non-Perl stuff (excluding UTF-8)
+  OK
+Test 3: Locale-specific features (using 'fr_FR' locale)
+  OK
+Test 4: UTF-8 and Unicode property support (compatible with Perl >= 5.10)
+  OK
+Test 5: API, internals, and non-Perl stuff for UTF-8 and UCP support
+  OK
+Test 6: DFA matching main non-UTF, non-UCP functionality
+  OK
+Test 7: DFA matching with UTF-8 and Unicode property support
+  OK
+Test 8: Internal offsets and code size tests
+  OK
+Test 9: Specials for the basic 8-bit library
+  OK
+Test 10: Specials for the 8-bit library with UTF-8 and UCP support
+  OK
+Test 11: Specials for the basic 16-bit and 32-bit libraries
+  Skipped when running 8-bit tests
+Test 12: Specials for the 16-bit and 32-bit libraries UTF and UCP support
+  Skipped when running 8-bit tests
+Test 13: DFA specials for the basic 16-bit and 32-bit libraries
+  Skipped when running 8-bit tests
+Test 14: DFA specials for UTF and UCP support
+  OK
+Test 15: Non-JIT limits and other non-JIT tests
+  OK
+Test 16: JIT-specific features when JIT is not available
+  OK
+Test 17: JIT-specific features when JIT is available
+  Skipped because JIT is not available or nojit was specified
+Test 18: Tests of the POSIX interface, excluding UTF/UCP
+  OK
+Test 19: Tests of the POSIX interface with UTF/UCP
+  OK
+Test 20: Serialization and code copy tests
+  OK
+Test 21: \C tests without UTF (supported for DFA matching)
+  Skipped because \C is disabled
+Test 22: \C tests with UTF (not supported for DFA matching)
+  Skipped because \C is disabled
+Test 23: \C disabled test
+  OK
+Test 24: Non-UTF pattern conversion tests
+  OK
+Test 25: UTF pattern conversion tests
+  OK
+Test 26: Unicode property tests (compatible with Perl >= 5.38)
+  OK
+Test 27: Auto-generated unicode property tests
+  OK
+Test 28: EBCDIC-specific tests
+  Skipped when not targetting EBCDIC
+Test 29: EBCDIC-specific tests (for NL=0x25)
+  Skipped when not targetting EBCDIC
+
+All tests passed.
+<end of output>
+Test time =   0.38 sec
+----------------------------------------------------------
+Test Passed.
+"pcre2_test" end time: Dec 15 09:38 UTC
+"pcre2_test" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: pcre2posix_test
+2/2 Test: pcre2posix_test
+Command: "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-eq2tq0m2/build/pcre2posix_test"
+Directory: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/backend-pcre2-eq2tq0m2/build
+"pcre2posix_test" start time: Dec 15 09:38 UTC
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"pcre2posix_test" end time: Dec 15 09:38 UTC
+"pcre2posix_test" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 15 09:38 UTC

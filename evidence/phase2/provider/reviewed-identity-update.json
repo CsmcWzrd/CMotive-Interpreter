@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "scope": "Reviewed source-identity update only; no native execution or readiness credit",
+  "reason": "Separate raw-command and aggregate receipts and bind their retained evidence before SDK publication; source patch and protocol fixture logic unchanged",
+  "previous_helper_sha256": "5ade1d09d37c7413c8923e7a7835a045b072300f8d2efd975a6f1a3978c5670c",
+  "current_helper_sha256": "a65110f0dfb2ede48df13a13b79be4831003429e42d1892eb9bbafdf6ecd195f",
+  "previous_runner_sha256": "e066821db72dfb7ea49b71b757b1c23dc6b5fb832e30fb5bd91b3734a34be879",
+  "current_runner_sha256": "fcfd941a83b7cacff46daf8e8ffe385a1ce9a8992f9d6153139e638c13810ee3",
+  "native_client_sha256": "f43cb9ae5870ca31f1f72ca42e9f415a458bfbb42c03f2fd97f16ccd6ec2a7ec",
+  "native_client_unchanged": true,
+  "case_definitions_unchanged": true,
+  "case_count": 29,
+  "case_definition_sha256": "e18a50bb09eeaeef59380a91811810dd0abc24670f43f39770c35c5de10fe591",
+  "runner_diff": "--- preserved-runner\n+++ current-runner\n@@ -31,7 +31,7 @@\n HERE = Path(__file__).resolve().parent\n BODY = b\"refresh-body\\r\\n\"\n PASSWORD = b\"local-test-password\"  # Local fixture only; never included in events.\n-HELPER_SHA256 = \"5ade1d09d37c7413c8923e7a7835a045b072300f8d2efd975a6f1a3978c5670c\"\n+HELPER_SHA256 = \"a65110f0dfb2ede48df13a13b79be4831003429e42d1892eb9bbafdf6ecd195f\"\n PATCH_SHA256 = \"512f30dc18ae8a67ad57f2fd65ece0446f91a06b1040a2845de0858f931da41d\"\n PATCHED_SOURCE_SHA256 = \"d39aef5c4c09043aa5ba281ad31e4c66e6fcc51be732b5b7f92759f48543abd0\"\n INITIAL = \"IMAP4rev1 STARTTLS LOGINDISABLED\"\n",
+  "helper_review": "Independent read-only review of publication and relocated replay at the recorded current helper SHA found no additional concrete issue",
+  "preserved_previous_files": "evidence/phase2/provider/pre-receipt-fix",
+  "original_preparation_manifest_sha256": "b0c085c460cd50e020b100bc89c1a63eef9ca34e497fdbc701fd5ad857cc7b54"
+}

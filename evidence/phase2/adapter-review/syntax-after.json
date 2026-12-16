@@ -1,0 +1,30 @@
+{
+  "schema": "cmotive-adapter-syntax-observation-v1",
+  "argv": [
+    "timeout",
+    "30s",
+    "cc",
+    "-std=c11",
+    "-O1",
+    "-g",
+    "-Isrc",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-DCMOTIVE_HAVE_XML=1",
+    "-I3rd_party/install/include/libxml2",
+    "-fsyntax-only",
+    "src/host_xml.c"
+  ],
+  "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2",
+  "source_sha256_before": "cfd04f4e3be1e4a2656ec057c287794bb95a24a97fcd08f0b226662f2dff042e",
+  "source_sha256_after": "cfd04f4e3be1e4a2656ec057c287794bb95a24a97fcd08f0b226662f2dff042e",
+  "exit_code": 0,
+  "elapsed_seconds": 0.064913,
+  "timeout_seconds": 30,
+  "supervisor_timeout_seconds": 35,
+  "qualification_credit": false,
+  "stdout_file": "syntax-after.stdout",
+  "stderr_file": "syntax-after.stderr"
+}

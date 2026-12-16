@@ -1,0 +1,67 @@
+{
+  "architecture": "one interpreter process per Apache request",
+  "concurrency": [],
+  "errors": 0,
+  "failures": 0,
+  "format": 1,
+  "native_checks": [
+    {
+      "binary_sha256": "c465ab62675b822d0dadd0a2e8acc0d8d62098c35aa8851103c2e9ad122c8d46",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-pthread",
+        "-Iapache",
+        "-DCMOTIVE_TEST_ASAN=1",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "tests/test_apache_process.c",
+        "apache/cmotive_process.c",
+        "-o",
+        "/tmp/cmotive-process-test-ni2nfo66/process-test"
+      ],
+      "exit_code": 0,
+      "instrumented": true,
+      "output": "PASS: 144 isolated request-process checks, eight concurrent invocations\n"
+    },
+    {
+      "binary_sha256": "68f7a568b90e25d80b446d7850cb2ae3b4b2800134b17ed467682112f841d2ed",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-pthread",
+        "-Iapache",
+        "tests/test_apache_process.c",
+        "apache/cmotive_process.c",
+        "-o",
+        "/tmp/cmotive-process-test-ojt8arkk/process-test"
+      ],
+      "exit_code": 0,
+      "instrumented": false,
+      "output": "PASS: 144 isolated request-process checks, eight concurrent invocations\n"
+    }
+  ],
+  "production_ready": false,
+  "requests": [],
+  "selected_tests": [
+    "ApacheProcess"
+  ],
+  "servers": [],
+  "skipped": 0,
+  "started_utc": "20261215T095247487584Z",
+  "status": "PASS",
+  "tests_run": 2
+}

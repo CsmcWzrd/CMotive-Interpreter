@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "Synthetic native-evidence validator fixtures only; no product or platform qualification",
+  "qualifies_native_target": false,
+  "test_groups": 28,
+  "exit": 0,
+  "seconds": 3.024,
+  "source_sha256": {
+    "tools/qualify_native.py": "ee811976a143eeb9d6cf6c9f2587bb6a5e0f1ebd525093610ebc1696f22c362d",
+    "tools/native_evidence.py": "cec7f7dd597bd7a242ae495eb3469bf5ea30587435b18f18a6cecfc6db9cddb7",
+    "tests/test_native_evidence.py": "8ce3037d9bc41db2e1f01c19b7b189c3cb5aa856f1e8ba5deff985950003d6ce",
+    "tests/evidence_helpers.py": "3e075d5cd479d8e4619ddab06bf3dfa92c5e1c45ae0f7eff61bef9ac7b509493"
+  },
+  "inputs_unchanged": true,
+  "log": "evidence/iteration-06-native-evidence-validator.log",
+  "log_sha256": "1da2f447d338ad9e7589336a73a2b19e700c8b2e854511c23b6d2691418c59ef"
+}

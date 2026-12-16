@@ -1,0 +1,217 @@
+{
+  "format": 1,
+  "icu_data_version": "observed_from_real_linked_data_only",
+  "os_dependency_policy": "Keep existing strict baseline; record actual ELF/loader closure and reject unknown external dependencies; no new allowance inferred from source",
+  "profile_id": "cmotive-xml-regex-unicode-v1",
+  "providers": [
+    {
+      "archive": {
+        "filename": "libxml2-2.15.4.tar.xz",
+        "sha256": "98087fd181d9070724f3fbc65c7377db03038eb92bd882374daff44940138821"
+      },
+      "archive_root": "libxml2-2.15.4",
+      "build_kind": "cmake",
+      "configure_options": {
+        "BUILD_SHARED_LIBS": "ON",
+        "LIBXML2_WITH_C14N": "OFF",
+        "LIBXML2_WITH_CATALOG": "OFF",
+        "LIBXML2_WITH_DEBUG": "OFF",
+        "LIBXML2_WITH_DOCS": "OFF",
+        "LIBXML2_WITH_HISTORY": "OFF",
+        "LIBXML2_WITH_HTML": "OFF",
+        "LIBXML2_WITH_HTTP": "OFF",
+        "LIBXML2_WITH_ICONV": "OFF",
+        "LIBXML2_WITH_ICU": "OFF",
+        "LIBXML2_WITH_ISO8859X": "OFF",
+        "LIBXML2_WITH_LEGACY": "OFF",
+        "LIBXML2_WITH_MODULES": "OFF",
+        "LIBXML2_WITH_OUTPUT": "OFF",
+        "LIBXML2_WITH_PATTERN": "OFF",
+        "LIBXML2_WITH_PROGRAMS": "OFF",
+        "LIBXML2_WITH_PUSH": "ON",
+        "LIBXML2_WITH_PYTHON": "OFF",
+        "LIBXML2_WITH_READER": "ON",
+        "LIBXML2_WITH_READLINE": "OFF",
+        "LIBXML2_WITH_REGEXPS": "OFF",
+        "LIBXML2_WITH_RELAXNG": "OFF",
+        "LIBXML2_WITH_SAX1": "OFF",
+        "LIBXML2_WITH_SCHEMAS": "OFF",
+        "LIBXML2_WITH_SCHEMATRON": "OFF",
+        "LIBXML2_WITH_TESTS": "ON",
+        "LIBXML2_WITH_THREADS": "ON",
+        "LIBXML2_WITH_TLS": "OFF",
+        "LIBXML2_WITH_VALID": "OFF",
+        "LIBXML2_WITH_WRITER": "OFF",
+        "LIBXML2_WITH_XINCLUDE": "OFF",
+        "LIBXML2_WITH_XPATH": "ON",
+        "LIBXML2_WITH_XPTR": "OFF",
+        "LIBXML2_WITH_ZLIB": "OFF"
+      },
+      "header_roots": [
+        "include/libxml2"
+      ],
+      "max_members": 10000,
+      "max_unpacked_bytes": 100663296,
+      "name": "libxml2",
+      "notice_files": [
+        "licenses/libxml2-LICENSE.txt",
+        "licenses/libxml2-RUNTIME-NOTICES.txt",
+        "licenses/libxml2-source-notices/additional-notices/RUNTIME-NOTICES.txt",
+        "licenses/libxml2-source-notices/additional-notices/aclocal.m4",
+        "licenses/libxml2-source-notices/additional-notices/compile",
+        "licenses/libxml2-source-notices/additional-notices/config.guess",
+        "licenses/libxml2-source-notices/additional-notices/config.sub",
+        "licenses/libxml2-source-notices/additional-notices/depcomp",
+        "licenses/libxml2-source-notices/additional-notices/dict.c",
+        "licenses/libxml2-source-notices/additional-notices/dist-doc/html/clipboard.js",
+        "licenses/libxml2-source-notices/additional-notices/dist-doc/html/cookie.js",
+        "licenses/libxml2-source-notices/additional-notices/dist-doc/html/dynsections.js",
+        "licenses/libxml2-source-notices/additional-notices/dist-doc/html/jquery.js",
+        "licenses/libxml2-source-notices/additional-notices/dist-doc/html/menu.js",
+        "licenses/libxml2-source-notices/additional-notices/dist-doc/html/menudata.js",
+        "licenses/libxml2-source-notices/additional-notices/dist-doc/html/search/search.js",
+        "licenses/libxml2-source-notices/additional-notices/install-sh",
+        "licenses/libxml2-source-notices/additional-notices/list.c",
+        "licenses/libxml2-source-notices/additional-notices/ltmain.sh",
+        "licenses/libxml2-source-notices/additional-notices/m4/ax_recursive_eval.m4",
+        "licenses/libxml2-source-notices/additional-notices/m4/libtool.m4",
+        "licenses/libxml2-source-notices/additional-notices/m4/ltoptions.m4",
+        "licenses/libxml2-source-notices/additional-notices/m4/ltsugar.m4",
+        "licenses/libxml2-source-notices/additional-notices/m4/ltversion.m4",
+        "licenses/libxml2-source-notices/additional-notices/m4/lt~obsolete.m4",
+        "licenses/libxml2-source-notices/additional-notices/missing",
+        "licenses/libxml2-source-notices/additional-notices/result/html-tokenizer/NOTICE",
+        "licenses/libxml2-source-notices/additional-notices/test/html-tokenizer/NOTICE",
+        "licenses/libxml2-source-notices/additional-notices/test/relaxng/ISO19005-1-XMP_Packet.rng",
+        "licenses/libxml2-source-notices/additional-notices/timsort.h",
+        "licenses/libxml2-source-notices/notices/Copyright"
+      ],
+      "required_files": [
+        "lib/libxml2.so",
+        "lib/libxml2.so.16",
+        "include/libxml2/libxml/parser.h",
+        "include/libxml2/libxml/xmlreader.h"
+      ],
+      "required_sonames": [
+        "libxml2.so.16"
+      ],
+      "runtime_stems": [
+        "libxml2.so"
+      ],
+      "stage_pkgconfig": [
+        "libxml-2.0.pc"
+      ],
+      "upstream_check": "ctest --output-on-failure; exact supported configured feature profile; no claim of disabled XML facilities",
+      "version": "2.15.4"
+    },
+    {
+      "archive": {
+        "filename": "pcre2-10.49.tar.bz2",
+        "sha256": "53c156e1ba416a20da8e65395daa132da0d80e76910424caca3fcdae7831d384"
+      },
+      "archive_root": "pcre2-10.49",
+      "build_kind": "cmake",
+      "configure_options": {
+        "BUILD_SHARED_LIBS": "ON",
+        "BUILD_STATIC_LIBS": "OFF",
+        "PCRE2_BUILD_PCRE2GREP": "OFF",
+        "PCRE2_BUILD_PCRE2_16": "OFF",
+        "PCRE2_BUILD_PCRE2_32": "OFF",
+        "PCRE2_BUILD_PCRE2_8": "ON",
+        "PCRE2_BUILD_TESTS": "ON",
+        "PCRE2_NEVER_BACKSLASH_C": "ON",
+        "PCRE2_NEWLINE": "LF",
+        "PCRE2_SUPPORT_JIT": "OFF",
+        "PCRE2_SUPPORT_LIBBZ2": "OFF",
+        "PCRE2_SUPPORT_LIBEDIT": "OFF",
+        "PCRE2_SUPPORT_LIBREADLINE": "OFF",
+        "PCRE2_SUPPORT_LIBZ": "OFF",
+        "PCRE2_SUPPORT_UNICODE": "ON"
+      },
+      "header_roots": [
+        "include/pcre2.h"
+      ],
+      "max_members": 1024,
+      "max_unpacked_bytes": 33554432,
+      "name": "pcre2",
+      "notice_files": [
+        "licenses/pcre2-CMAKE-SCRIPTS-LICENSE.txt",
+        "licenses/pcre2-COPYING.txt",
+        "licenses/pcre2-LICENSE.txt",
+        "licenses/pcre2-SLJIT-LICENSE.txt"
+      ],
+      "required_files": [
+        "lib/libpcre2-8.so",
+        "lib/libpcre2-8.so.0",
+        "include/pcre2.h"
+      ],
+      "required_sonames": [
+        "libpcre2-8.so.0"
+      ],
+      "runtime_stems": [
+        "libpcre2-8.so"
+      ],
+      "stage_pkgconfig": [
+        "libpcre2-8.pc"
+      ],
+      "upstream_check": "ctest --output-on-failure; shared eight-bit Unicode non-JIT profile; POSIX/test tools not staged",
+      "version": "10.49"
+    },
+    {
+      "archive": {
+        "filename": "icu4c-79.1-sources.tgz",
+        "sha256": "06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99"
+      },
+      "archive_root": "icu",
+      "build_kind": "icu-autoconf",
+      "configure_options": [
+        "--enable-shared",
+        "--disable-static",
+        "--with-data-packaging=library",
+        "--enable-tools",
+        "--enable-tests",
+        "--disable-samples",
+        "--disable-extras",
+        "--disable-icuio",
+        "--disable-layoutex",
+        "--disable-plugins",
+        "--disable-dyload",
+        "--enable-renaming",
+        "--disable-icu-config"
+      ],
+      "cxxflags": "-O2 -g -std=c++17",
+      "header_roots": [
+        "include/unicode"
+      ],
+      "max_members": 4096,
+      "max_unpacked_bytes": 167772160,
+      "name": "icu",
+      "notice_files": [
+        "licenses/icu-LICENSE.txt"
+      ],
+      "required_files": [
+        "lib/libicuuc.so",
+        "lib/libicuuc.so.79",
+        "lib/libicudata.so",
+        "lib/libicudata.so.79",
+        "include/unicode/utypes.h",
+        "include/unicode/unorm2.h"
+      ],
+      "required_sonames": [
+        "libicuuc.so.79",
+        "libicudata.so.79"
+      ],
+      "runtime_stems": [
+        "libicuuc.so",
+        "libicudata.so"
+      ],
+      "stage_pkgconfig": [
+        "icu-uc.pc"
+      ],
+      "upstream_check": "make check on full tool/data/test build; then stage only common/data runtime; record actual DataVersion",
+      "version": "79.1"
+    }
+  ],
+  "qualification_limit": "Build configuration and acceptance contract, not observed provider availability or product qualification",
+  "target": "linux-x86_64"
+}

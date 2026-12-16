@@ -1,0 +1,93 @@
+{
+  "schema": "cmotive-adapter-review-change-preservation-v1",
+  "xml_non_whitespace_bytes_unchanged": true,
+  "test_harnesses": [
+    {
+      "file": "tests/test_regex.py",
+      "test_method_count": 21,
+      "test_method_ast_sha256": {
+        "RegexServices.test_available_version_and_unused_close": "25e51e7a6ce54f36453b87a4fea64bc5adcf8d4e79b4be4d3d42f6ea66f357cc",
+        "RegexServices.test_shared_subset_optional_empty_and_later_groups": "dd73a3e5a04e2d1c57b8926601ab2a58f95deac60c917705ea7246b541c837b7",
+        "RegexServices.test_unicode_offsets_and_embedded_nul": "159994c52d551289aab1c211b082bb9fa6eb84891ac9de01a8b068315360cb6d",
+        "RegexServices.test_binary_nul_and_non_utf8": "7722c4c45f41e47decfca37d1a960ad0afe2a485abb076db1e50b4a86462851c",
+        "RegexServices.test_search_match_at_and_full_match": "eb4fa3df80fe443ee2bba6f95dd6f51c7e076fcf672d16c2d42b04939ddb4d5e",
+        "RegexServices.test_empty_subject_and_end_offset": "bb3d572134ab52c7ceaa330e0b15e5035d44a503f65b3d47dffc98fdf310b130",
+        "RegexServices.test_flags_against_shared_subset": "16da9991918ecdbd99a22b823d50166b4ba0d6e18c351159f371cc7edd3047a5",
+        "RegexServices.test_utf8_rejection_including_prefix_before_start": "438bfae5baf8753fc087d7d7a1751a4fad7dad1ef7c6b30b1a14dfcd051270c1",
+        "RegexServices.test_binary_directives_cannot_enable_unicode": "c2500539415f209a4c60a113bd8bc8e3233167b8e2fb746975e9818ff8544831",
+        "RegexServices.test_fixed_newline_and_bsr_profile": "1c7e22c20ebb2407466a15f0781ff0cc0a63b95f765b6f8f6f01d51101c5c451",
+        "RegexServices.test_pcre_specific_reset_start_retains_byte_contract": "9ec9035bc68085fb587d3ca7807dd7f70de7ce91104cc09d39137f1a486136e8",
+        "RegexServices.test_failed_compile_preserves_previous_pattern": "c89701768b8879efee2069371636c8c9cf01df0cdf0e1c0271d9311a6df4f751",
+        "RegexServices.test_failed_match_does_not_expose_previous_captures": "8c76c2aec5f316e8e3d0ba14a7fcd066d586c091636d4932cbad6618f2270d0e",
+        "RegexServices.test_source_flags_and_offsets_reject_without_partial_results": "0e7a4afb3e38c510883d1355ffc89f2fc28d3818886077fb99582256bf36ffaf",
+        "RegexServices.test_provider_limit_errors_are_not_no_match": "4a70ae5b651d332030065cc2209e72338f7ea9917f507b790c4f903d199d291f",
+        "RegexServices.test_invalid_capabilities_halt": "e7b1591c3d7dd9396cb85e8c7629de2dc27dae6c14e1f2f83b642da2a57be636",
+        "RegexServices.test_owner_copy_rejected_before_archive_creation": "c719f25f9d94d11557209a804ca2d6914819f87cc9f5d35d05069cecbd7dd419",
+        "RegexServices.test_header_free_interpreted_library_surface": "a9fb67b9dcc7a3c01f52f062246edf165fc5ab7b1b40146236f5a6521f26b312",
+        "RegexServices.test_native_ordinary": "0974ac03c14e197341bb4a3d513bc05293c010d171eca67598500c211192801f",
+        "RegexServices.test_native_asan_ubsan": "1a35f49e98201300167a99602d99fec489ca5206e0aba6a1dbb9ba5937288e7d",
+        "RegexServices.test_native_disabled": "79fb40592ec7e53e46346019212868cfb2d5f2c229e03eb03490927230c1eecb"
+      },
+      "test_methods_unchanged": true,
+      "subprocess_deadlines": {
+        "RegexServices.compile": [
+          "90"
+        ],
+        "RegexServices.execute": [
+          "45"
+        ],
+        "RegexServices.native_contracts": [
+          "180",
+          "90"
+        ]
+      },
+      "subprocess_deadlines_unchanged": true,
+      "before_sha256": "032a967d1ad5af50301a07872eaf25a9e44fe7addd42be19ef88dd078b3e2ba2",
+      "after_sha256": "32a2a35f8e2cbf7b54f98be1daff4330e7b2a810594a5ce7b5a0780719cfe988"
+    },
+    {
+      "file": "tests/test_unicode.py",
+      "test_method_count": 21,
+      "test_method_ast_sha256": {
+        "UnicodeServices.test_provider_versions_and_stateless_copy": "40b1cef77695e7f69a81ddc229d543f8e6dbc769cf17bf3b4a1e399a9f4ddabf",
+        "UnicodeServices.test_normalization_against_independent_legacy_subset": "5f178e34bbc946358a328d8276838ed160983f5a517151607759bfa2fb163d31",
+        "UnicodeServices.test_empty_input_and_zero_capacity": "3f92612388c9b2b99eac41f9fc074bc8b293ef148620e062d3915285f9576cf7",
+        "UnicodeServices.test_strict_utf8_rejects_invalid_bytes_after_nul": "b7e8d6245693f2b94fad9b4144dcd7773ea89bb09508ff2c48ac227657772d5e",
+        "UnicodeServices.test_nul_and_supplementary_round_trip": "508bfbb81cbceb0c68ca524d7385a93f3cdc8d35a77f799f20b446f0ec9524df",
+        "UnicodeServices.test_default_casefold_against_common_subset": "5470eb71103f2fefecfc32d91293373a1be6e13b68b881bfead6509bb9c9d363",
+        "UnicodeServices.test_special_i_fold_is_explicit_and_locale_independent": "4ee8906dfe8b6e7d5c15e3ad79b062ff0eb881314486b4dc28946c9e5bb05476",
+        "UnicodeServices.test_explicit_root_lower_upper": "874b85c101163842b2bbf3952cd55380efad5cfda1013abff92d3e8518e7658d",
+        "UnicodeServices.test_turkish_tags_strip_only_keywords": "5884c74383e41b7e03f83577b682375719d6fad1c72d5e7cc90ff4fdd6721ac6",
+        "UnicodeServices.test_explicit_provider_accepted_generic_and_legacy_tags": "381e727c51bb8508c91ddcd03872d207338caf963765d761f8827135e10189a7",
+        "UnicodeServices.test_context_sensitive_greek_and_lithuanian": "58468d49b6bf8457141f7d7f6aa6ca7cba170372ce7562432b00144ae2273a5d",
+        "UnicodeServices.test_invalid_and_partially_consumed_locale_tags": "eedd0b6c70901515b5ee55fa05dc3468dc15954033e5c55ddecb8239f4424b8a",
+        "UnicodeServices.test_locale_input_255_256_boundary": "0eb9d0eebc583d7f74d4d0db77ce5a327caebbf272e067fa5b14db9e32aabef4",
+        "UnicodeServices.test_size_queries_and_short_outputs_are_transactional": "d9375809c9adc3cb0ba87c8a77e4d30490861cbe44a9d14c6d7d76958eb3439c",
+        "UnicodeServices.test_mode_flags_and_null_locale_reject": "4030993ab84c919785b37531abaa41bff7fb442adcf429eafbca9db13f31575f",
+        "UnicodeServices.test_aliasing_and_header_free_interpreted_library": "1478587c0db5ad3c1afbf8d2b4f19edc0125f99bec82d77e653fdb482c3aeaa2",
+        "UnicodeServices.test_output_and_intermediate_limits": "2d47ff5e2141e419b32a2843518ba23d7659dc52d994c25e172941a9c4170eae",
+        "UnicodeServices.test_external_icu_data_environment_does_not_supply_a_fallback": "4cfe14b333c4ad837cb94c772a23e960bff8c093493bdf7cd20c6058dc00c6bb",
+        "UnicodeServices.test_native_ordinary": "0974ac03c14e197341bb4a3d513bc05293c010d171eca67598500c211192801f",
+        "UnicodeServices.test_native_asan_ubsan": "1a35f49e98201300167a99602d99fec489ca5206e0aba6a1dbb9ba5937288e7d",
+        "UnicodeServices.test_native_disabled": "79fb40592ec7e53e46346019212868cfb2d5f2c229e03eb03490927230c1eecb"
+      },
+      "test_methods_unchanged": true,
+      "subprocess_deadlines": {
+        "UnicodeServices.compile": [
+          "90"
+        ],
+        "UnicodeServices.execute": [
+          "60"
+        ],
+        "UnicodeServices.native_contracts": [
+          "180",
+          "90"
+        ]
+      },
+      "subprocess_deadlines_unchanged": true,
+      "before_sha256": "8d9cac1aca2ffac01dc2dbeb035050d3b81f11d03ee6a481cb6aed440dd341c3",
+      "after_sha256": "1cc137495529f292a6da1d4e25cbb0f743a467cb7e6563b1eff5dc9100e397a2"
+    }
+  ],
+  "qualification_credit": false
+}

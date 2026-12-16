@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(CMotiveInterpreter VERSION 0.8.0 LANGUAGES C)
+project(CMotiveInterpreter VERSION 0.9.0 LANGUAGES C)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
@@ -132,16 +132,36 @@ endif()
 
 add_library(cmotive_core STATIC src/source.c src/preprocess.c src/compiler.c src/exz.c src/parrot_bridge.c src/platform.c)
 target_sources(cmotive_core PRIVATE src/host_services.c src/host_bridge.c src/tool_services.c src/tool_images.c)
-target_sources(cmotive_core PRIVATE src/host_web.c src/host_transfer.c src/host_ssh.c src/host_snmp.c src/host_tls.c src/host_quic.c src/host_backend.c src/host_database.c)
+target_sources(cmotive_core PRIVATE src/host_web.c src/host_transfer.c src/host_ssh.c src/host_snmp.c src/host_tls.c src/host_quic.c src/host_backend.c src/host_database.c src/host_xml.c src/host_regex.c src/host_unicode.c)
 target_include_directories(cmotive_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
 target_link_libraries(cmotive_core PUBLIC Parrot::Runtime CMotiveLZMA Threads::Threads)
 if(CMOTIVE_ENABLE_NETWORK)
+    find_package(Python3 COMPONENTS Interpreter REQUIRED)
+    execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/3rd_party/curl_patch.py"
+        --verify-sdk "${CMOTIVE_NETWORK_PREFIX}" RESULT_VARIABLE CMOTIVE_CURL_PATCH_STATUS)
+    if(NOT CMOTIVE_CURL_PATCH_STATUS EQUAL 0)
+        message(FATAL_ERROR "The SDK does not match the current locked curl modification; rebuild the private SDK")
+    endif()
+    execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/3rd_party/backend_providers.py"
+        --verify-sdk "${CMOTIVE_NETWORK_PREFIX}" RESULT_VARIABLE CMOTIVE_BACKEND_STATUS)
+    if(NOT CMOTIVE_BACKEND_STATUS EQUAL 0)
+        message(FATAL_ERROR "The SDK does not match the pinned XML/regex/Unicode sources and completed private build; rebuild the SDK")
+    endif()
+    add_custom_target(cmotive_network_sdk_check
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/3rd_party/curl_patch.py"
+            --verify-sdk "${CMOTIVE_NETWORK_PREFIX}"
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/3rd_party/backend_providers.py"
+            --verify-sdk "${CMOTIVE_NETWORK_PREFIX}" VERBATIM)
+    add_dependencies(cmotive_core cmotive_network_sdk_check)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+        "${CMOTIVE_NETWORK_PREFIX}/share/cmotive/curl-modification.json"
+        "${CMOTIVE_NETWORK_PREFIX}/share/cmotive/backend-providers.json")
     if(NOT EXISTS "${CMOTIVE_NETWORK_PREFIX}/include/curl/curl.h")
         message(FATAL_ERROR "Compile the pinned third-party sources first; set CMOTIVE_NETWORK_PREFIX to that private SDK")
     endif()
-    target_compile_definitions(cmotive_core PUBLIC CMOTIVE_HAVE_NETWORK=1)
-    target_include_directories(cmotive_core PUBLIC "${CMOTIVE_NETWORK_PREFIX}/include")
-    foreach(dependency curl ssh netsnmp ssl crypto z sqlite3)
+    target_compile_definitions(cmotive_core PUBLIC CMOTIVE_HAVE_NETWORK=1 CMOTIVE_HAVE_XML=1 CMOTIVE_HAVE_REGEX=1 CMOTIVE_HAVE_UNICODE=1)
+    target_include_directories(cmotive_core PUBLIC "${CMOTIVE_NETWORK_PREFIX}/include" "${CMOTIVE_NETWORK_PREFIX}/include/libxml2")
+    foreach(dependency curl ssh netsnmp ssl crypto z sqlite3 xml2 pcre2-8 icuuc icudata)
         find_library(CMOTIVE_NETWORK_${dependency} NAMES ${dependency}
             PATHS "${CMOTIVE_NETWORK_PREFIX}/lib" NO_DEFAULT_PATH REQUIRED)
         target_link_libraries(cmotive_core PUBLIC "${CMOTIVE_NETWORK_${dependency}}")
@@ -154,10 +174,22 @@ if(CMOTIVE_ENABLE_NETWORK)
         install(FILES "${dependency}" DESTINATION "lib/${dependency_subdirectory}")
     endforeach()
     install(DIRECTORY 3rd_party/licenses/ DESTINATION share/cmotive/licenses/third_party OPTIONAL)
+    # Keep a recipe-relative notice tree as well as the conventional install
+    # location. The data-only input inventory binds both layouts identically.
+    install(DIRECTORY 3rd_party/licenses/ DESTINATION share/cmotive/3rd_party/licenses OPTIONAL)
     install(DIRECTORY 3rd_party/downloads/ DESTINATION share/cmotive/3rd_party/downloads OPTIONAL)
+    install(DIRECTORY 3rd_party/source-verification/ DESTINATION share/cmotive/3rd_party/source-verification)
     install(FILES 3rd_party/build.py 3rd_party/build_native.py 3rd_party/relocate.py
         3rd_party/lock.json 3rd_party/runtime-feature-probe.c 3rd_party/sqlite-feature-test.c 3rd_party/README.md
+        3rd_party/curl_patch.py 3rd_party/curl-patches.json 3rd_party/curl-8.24.0-imap-capability-v2.patch
+        3rd_party/backend_providers.py 3rd_party/backend-profiles.json 3rd_party/backend-feature-probe.c
         DESTINATION share/cmotive/3rd_party OPTIONAL)
+    install(FILES "${CMOTIVE_NETWORK_PREFIX}/share/cmotive/curl-modification.json"
+        DESTINATION share/cmotive/3rd_party)
+    install(FILES "${CMOTIVE_NETWORK_PREFIX}/share/cmotive/backend-providers.json"
+        DESTINATION share/cmotive/3rd_party)
+    install(DIRECTORY "${CMOTIVE_NETWORK_PREFIX}/share/cmotive/backend-provenance/"
+        DESTINATION share/cmotive/3rd_party/backend-provenance)
 endif()
 if(MSVC)
     target_compile_options(cmotive_core PRIVATE /W4 /utf-8)

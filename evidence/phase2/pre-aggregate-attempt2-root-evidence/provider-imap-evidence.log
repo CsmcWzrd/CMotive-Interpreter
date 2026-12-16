@@ -1,0 +1,35 @@
+test_authentication_without_tls_is_rejected (__main__.ProviderEvidenceTests.test_authentication_without_tls_is_rejected) ... ok
+test_case_reordering_is_rejected (__main__.ProviderEvidenceTests.test_case_reordering_is_rejected) ... ok
+test_changed_provider_bytes_are_rejected (__main__.ProviderEvidenceTests.test_changed_provider_bytes_are_rejected) ... ok
+test_changed_source_input_is_rejected (__main__.ProviderEvidenceTests.test_changed_source_input_is_rejected) ... ok
+test_complete_schema_control_and_wrapper (__main__.ProviderEvidenceTests.test_complete_schema_control_and_wrapper) ... ok
+test_deadline_increase_is_rejected (__main__.ProviderEvidenceTests.test_deadline_increase_is_rejected) ... ok
+test_different_sdk_state_is_rejected (__main__.ProviderEvidenceTests.test_different_sdk_state_is_rejected) ... ok
+test_duplicate_case_is_rejected (__main__.ProviderEvidenceTests.test_duplicate_case_is_rejected) ... ok
+test_duplicate_native_json_field_is_rejected (__main__.ProviderEvidenceTests.test_duplicate_native_json_field_is_rejected) ... ok
+test_failed_aggregate_is_rejected (__main__.ProviderEvidenceTests.test_failed_aggregate_is_rejected) ... ok
+test_failed_case_is_rejected (__main__.ProviderEvidenceTests.test_failed_case_is_rejected) ... ok
+test_forged_outer_success_cannot_hide_failure (__main__.ProviderEvidenceTests.test_forged_outer_success_cannot_hide_failure) ... ok
+test_missing_input_binding_is_rejected (__main__.ProviderEvidenceTests.test_missing_input_binding_is_rejected) ... ok
+test_missing_process_record_is_rejected (__main__.ProviderEvidenceTests.test_missing_process_record_is_rejected) ... ok
+test_missing_tls_phase_is_rejected (__main__.ProviderEvidenceTests.test_missing_tls_phase_is_rejected) ... ok
+test_negative_prerequisite_cannot_authenticate (__main__.ProviderEvidenceTests.test_negative_prerequisite_cannot_authenticate) ... ok
+test_nonzero_native_exit_is_rejected (__main__.ProviderEvidenceTests.test_nonzero_native_exit_is_rejected) ... ok
+test_outer_log_error_cannot_be_hidden_by_updated_hash (__main__.ProviderEvidenceTests.test_outer_log_error_cannot_be_hidden_by_updated_hash) ... ok
+test_overlong_native_cleanup_is_rejected (__main__.ProviderEvidenceTests.test_overlong_native_cleanup_is_rejected) ... ok
+test_partial_result_is_rejected (__main__.ProviderEvidenceTests.test_partial_result_is_rejected) ... ok
+test_result_path_escape_is_rejected (__main__.ProviderEvidenceTests.test_result_path_escape_is_rejected) ... ok
+test_symlink_case_directory_is_rejected (__main__.ProviderEvidenceTests.test_symlink_case_directory_is_rejected) ... ok
+test_timeout_is_rejected (__main__.ProviderEvidenceTests.test_timeout_is_rejected) ... ok
+test_unknown_proof_addition_invalidates_envelope (__main__.ProviderEvidenceTests.test_unknown_proof_addition_invalidates_envelope) ... ok
+test_wrong_body_rejected_after_consistent_receipt_edits (__main__.ProviderEvidenceTests.test_wrong_body_rejected_after_consistent_receipt_edits) ... ok
+test_wrong_capability_phase_is_rejected (__main__.ProviderEvidenceTests.test_wrong_capability_phase_is_rejected) ... ok
+test_wrong_independent_body_event_is_rejected (__main__.ProviderEvidenceTests.test_wrong_independent_body_event_is_rejected) ... ok
+test_wrong_native_policy_is_rejected (__main__.ProviderEvidenceTests.test_wrong_native_policy_is_rejected) ... ok
+test_wrong_negative_result_is_rejected (__main__.ProviderEvidenceTests.test_wrong_negative_result_is_rejected) ... ok
+test_wrong_sasl_form_is_rejected (__main__.ProviderEvidenceTests.test_wrong_sasl_form_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.116s
+
+OK

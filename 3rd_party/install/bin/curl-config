@@ -25,7 +25,7 @@
 
 # shellcheck disable=SC2006
 
-prefix='/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix'
+prefix='/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install'
 # Used in 'libdir'
 # shellcheck disable=SC2034
 exec_prefix="${prefix}"
@@ -149,8 +149,8 @@ while test "$#" -gt 0; do
     ;;
 
   --libs)
-    if test "/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib" != '/usr/lib' && test "/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib" != '/usr/lib64'; then
-      curllibdir="-L/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib "
+    if test "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib" != '/usr/lib' && test "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib" != '/usr/lib64'; then
+      curllibdir="-L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib "
     else
       curllibdir=''
     fi
@@ -167,7 +167,7 @@ while test "$#" -gt 0; do
 
   --static-libs)
     if test 'no' != 'no'; then
-      echo "/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib/libcurl.a -L/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib -lnghttp3 -lngtcp2_crypto_ossl -lngtcp2 -lnghttp2 -lssh -lssl -lcrypto -lssl -lcrypto -lz"
+      echo "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.a -L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib -L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib -L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib -lnghttp3 -lngtcp2_crypto_ossl -lngtcp2 -lnghttp2 -lssh -lssl -lcrypto -lssl -lcrypto -lz"
     else
       echo 'curl was built with static libraries disabled' >&2
       exit 1
@@ -175,7 +175,7 @@ while test "$#" -gt 0; do
     ;;
 
   --configure)
-    echo " '--prefix=/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix' '--libdir=/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib' '--enable-shared' '--disable-static' '--disable-manual' '--with-openssl=/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix' '--with-nghttp2=/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix' '--with-nghttp3=/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix' '--with-ngtcp2=/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix' '--with-libssh=/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix' '--without-libssh2' '--with-zlib=/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix' '--without-brotli' '--without-zstd' '--without-libpsl' '--without-libidn2' '--disable-ldap' '--disable-ldaps' '--without-librtmp' '--without-gssapi' '--enable-threaded-resolver' '--with-ca-bundle=/etc/ssl/certs/ca-certificates.crt' '--with-ca-path=/etc/ssl/certs'"
+    echo " '--prefix=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install' '--libdir=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib' '--enable-shared' '--disable-static' '--disable-manual' '--with-openssl=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install' '--with-nghttp2=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install' '--with-nghttp3=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install' '--with-ngtcp2=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install' '--with-libssh=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install' '--without-libssh2' '--with-zlib=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install' '--without-brotli' '--without-zstd' '--without-libpsl' '--without-libidn2' '--disable-ldap' '--disable-ldaps' '--without-librtmp' '--without-gssapi' '--enable-threaded-resolver' '--with-ca-bundle=/etc/ssl/certs/ca-certificates.crt' '--with-ca-path=/etc/ssl/certs'"
     ;;
 
   *)

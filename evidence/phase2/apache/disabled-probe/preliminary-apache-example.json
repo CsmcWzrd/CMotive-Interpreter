@@ -1,0 +1,77 @@
+{
+  "profile": "preliminary provider-disabled current isolated commands; real precompiled Sys.exz; no header include path",
+  "production_ready": false,
+  "input_sha256": {
+    "examples/apache-echo.CMOT": "d4fbbc3f7188553cf8132490f9e99abec44cf0176b065c07b1c41849fdf19a91",
+    "build/apache-probe/stdlib/Sys.exz": "86b674bfebbfd6d45233f434c812261e0d46922265a7d4a08b0d3702eec39f04",
+    "build/apache-probe/bin/CMotiveBCC": "34083a126e87ab1c22ca8ccb937a97277586d5053808152f7cde21119f9f4ed9",
+    "build/apache-probe/bin/CMotive": "5d3d3ceccd08d5bb074d10b066a53057664ea9c0ebaf5a0476cbdbc4349a9aae",
+    "build/apache-probe/libexec/CMotiveBCC.exz": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47",
+    "build/apache-probe/libexec/CMotive.exz": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e",
+    "lib/libparrot.so.8.2.0": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a"
+  },
+  "commands": [
+    {
+      "label": "apache-example-compile",
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotiveBCC",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/examples/apache-echo.CMOT",
+        "--link",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/stdlib/Sys.exz",
+        "-o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/apache-echo.exz"
+      ],
+      "exit_code": 0,
+      "seconds": 1.3042535020003925,
+      "stdout": "evidence/phase2/apache/disabled-probe/apache-example-compile.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "evidence/phase2/apache/disabled-probe/apache-example-compile.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": null,
+      "input_sha256": null
+    },
+    {
+      "label": "apache-example-eof",
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotive",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/apache-echo.exz"
+      ],
+      "exit_code": 0,
+      "seconds": 0.16173187299955316,
+      "stdout": "evidence/phase2/apache/disabled-probe/apache-example-eof.stdout",
+      "stdout_sha256": "b19136b318f526aecadf023908fe1d6734c60227c5f9df8d17de8f7dd28f4b49",
+      "stderr": "evidence/phase2/apache/disabled-probe/apache-example-eof.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 0,
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exact_header_and_payload_match": true
+    },
+    {
+      "label": "apache-example-binary",
+      "argv": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/bin/CMotive",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/apache-probe/apache-echo.exz"
+      ],
+      "exit_code": 0,
+      "seconds": 0.15227486099956877,
+      "stdout": "evidence/phase2/apache/disabled-probe/apache-example-binary.stdout",
+      "stdout_sha256": "bc6dc8c84a6173927cad0ab6410ba7a064ad80d35b9214fbdeb3fc3ca30fdc82",
+      "stderr": "evidence/phase2/apache/disabled-probe/apache-example-binary.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_bytes": 8962,
+      "input_sha256": "ca8f7f02e82ebedeabfa8eceb27cf05f8d001779f700224655a2481a71c5c5b0",
+      "exact_header_and_payload_match": true
+    }
+  ],
+  "archive_sha256": "da479b9407a78c03383bd9a4c494eaa33cf3ae0535efed0e7e4b4de94da6dfcd",
+  "input_sha256_after": {
+    "examples/apache-echo.CMOT": "d4fbbc3f7188553cf8132490f9e99abec44cf0176b065c07b1c41849fdf19a91",
+    "build/apache-probe/stdlib/Sys.exz": "86b674bfebbfd6d45233f434c812261e0d46922265a7d4a08b0d3702eec39f04",
+    "build/apache-probe/bin/CMotiveBCC": "34083a126e87ab1c22ca8ccb937a97277586d5053808152f7cde21119f9f4ed9",
+    "build/apache-probe/bin/CMotive": "5d3d3ceccd08d5bb074d10b066a53057664ea9c0ebaf5a0476cbdbc4349a9aae",
+    "build/apache-probe/libexec/CMotiveBCC.exz": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47",
+    "build/apache-probe/libexec/CMotive.exz": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e",
+    "lib/libparrot.so.8.2.0": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a"
+  },
+  "status": "PASS"
+}

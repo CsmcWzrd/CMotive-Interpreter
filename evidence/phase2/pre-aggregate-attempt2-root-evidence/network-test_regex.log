@@ -1,0 +1,29 @@
+test_available_version_and_unused_close (__main__.RegexServices.test_available_version_and_unused_close) ... ok
+test_binary_directives_cannot_enable_unicode (__main__.RegexServices.test_binary_directives_cannot_enable_unicode) ... ok
+test_binary_nul_and_non_utf8 (__main__.RegexServices.test_binary_nul_and_non_utf8) ... ok
+test_empty_subject_and_end_offset (__main__.RegexServices.test_empty_subject_and_end_offset) ... ok
+test_failed_compile_preserves_previous_pattern (__main__.RegexServices.test_failed_compile_preserves_previous_pattern) ... ok
+test_failed_match_does_not_expose_previous_captures (__main__.RegexServices.test_failed_match_does_not_expose_previous_captures) ... ok
+test_fixed_newline_and_bsr_profile (__main__.RegexServices.test_fixed_newline_and_bsr_profile) ... ok
+test_flags_against_shared_subset (__main__.RegexServices.test_flags_against_shared_subset) ... ok
+test_header_free_interpreted_library_surface (__main__.RegexServices.test_header_free_interpreted_library_surface) ... ok
+test_invalid_capabilities_halt (__main__.RegexServices.test_invalid_capabilities_halt) ... ok
+test_native_asan_ubsan (__main__.RegexServices.test_native_asan_ubsan) ... Regex native asan-ubsan: 10177 checks passed in 14 groups
+ok
+test_native_disabled (__main__.RegexServices.test_native_disabled) ... Regex native disabled: 94 checks passed in 3 groups
+ok
+test_native_ordinary (__main__.RegexServices.test_native_ordinary) ... Regex native ordinary: 10177 checks passed in 14 groups
+ok
+test_owner_copy_rejected_before_archive_creation (__main__.RegexServices.test_owner_copy_rejected_before_archive_creation) ... ok
+test_pcre_specific_reset_start_retains_byte_contract (__main__.RegexServices.test_pcre_specific_reset_start_retains_byte_contract) ... ok
+test_provider_limit_errors_are_not_no_match (__main__.RegexServices.test_provider_limit_errors_are_not_no_match) ... ok
+test_search_match_at_and_full_match (__main__.RegexServices.test_search_match_at_and_full_match) ... ok
+test_shared_subset_optional_empty_and_later_groups (__main__.RegexServices.test_shared_subset_optional_empty_and_later_groups) ... ok
+test_source_flags_and_offsets_reject_without_partial_results (__main__.RegexServices.test_source_flags_and_offsets_reject_without_partial_results) ... ok
+test_unicode_offsets_and_embedded_nul (__main__.RegexServices.test_unicode_offsets_and_embedded_nul) ... ok
+test_utf8_rejection_including_prefix_before_start (__main__.RegexServices.test_utf8_rejection_including_prefix_before_start) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 77.051s
+
+OK

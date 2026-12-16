@@ -2,7 +2,7 @@
 0000000000d03650 T PDB_load_source
 0000000000d065d0 T PDB_print
 0000000000cf5dc0 T PDB_script_file
-000000000223e980 B PMCNULL
+000000000223e9c0 B PMCNULL
 0000000000e45610 T PackFile_Annotations_add_entry
 0000000000e4be70 T PackFile_ConstTable_pack
 0000000000e4b350 T PackFile_ConstTable_pack_size
@@ -969,10 +969,10 @@
 0000000000d15020 T Parrot_api_unwrap_pointer
 0000000000d14800 T Parrot_api_wrap_pointer
 0000000000d185b0 T Parrot_api_write_bytecode_to_file
-0000000002127ea0 D Parrot_ascii_encoding_ptr
+0000000002127ee0 D Parrot_ascii_encoding_ptr
 0000000000e636d0 T Parrot_asctime_r
 0000000000d2ce00 T Parrot_assert
-000000000212c160 D Parrot_binary_encoding_ptr
+000000000212c1a0 D Parrot_binary_encoding_ptr
 0000000000d3c530 T Parrot_block_GC_mark
 0000000000d3c6b0 T Parrot_block_GC_mark_locked
 0000000000d3c9b0 T Parrot_block_GC_move
@@ -1008,7 +1008,7 @@
 0000000000cf6720 T Parrot_debugger_start
 0000000000e8b30c T Parrot_default_class_init
 0000000000d294a0 T Parrot_default_encoding
-000000000223bac0 B Parrot_default_encoding_ptr
+000000000223bb00 B Parrot_default_encoding_ptr
 0000000000e8b084 T Parrot_default_get_isa
 0000000000e8ac99 T Parrot_default_get_mro
 0000000000e8908e T Parrot_default_get_vtable
@@ -1272,7 +1272,7 @@
 0000000000d8cfd0 T Parrot_key_set_to_string
 0000000000d8af80 T Parrot_key_string
 0000000000d89f60 T Parrot_key_type
-000000000212a760 D Parrot_latin1_encoding_ptr
+000000000212a7a0 D Parrot_latin1_encoding_ptr
 0000000000d92420 T Parrot_lib_add_path
 0000000000d92710 T Parrot_lib_add_path_from_cstring
 0000000000d93bb0 T Parrot_lib_search_paths_as_string
@@ -1325,7 +1325,7 @@
 0000000000d9f010 T Parrot_ns_set_global
 0000000000d9f2d0 T Parrot_ns_store_global
 0000000000d9f6b0 T Parrot_ns_store_sub
-00000000021265e0 D Parrot_null_encoding_ptr
+0000000002126620 D Parrot_null_encoding_ptr
 0000000000dfa180 T Parrot_oo_find_vtable_override
 0000000000df9f90 T Parrot_oo_find_vtable_override_for_class
 0000000000df83c0 T Parrot_oo_get_class
@@ -1439,7 +1439,7 @@
 0000000000e3e380 T Parrot_pf_tag_constant
 0000000000e41450 T Parrot_pf_unpack
 0000000000e46990 T Parrot_pf_write_pbc_file
-000000000223ba80 B Parrot_platform_encoding_ptr
+000000000223bac0 B Parrot_platform_encoding_ptr
 0000000000e04140 T Parrot_pmc_box_c_string_array
 0000000000e04030 T Parrot_pmc_box_integer
 0000000000e03f20 T Parrot_pmc_box_number
@@ -1564,16 +1564,16 @@
 0000000000e00fa0 T Parrot_thaw
 0000000000e013e0 T Parrot_thaw_constants
 0000000000e01170 T Parrot_thaw_pbc
-0000000002135da0 D Parrot_ucs2_encoding_ptr
-0000000002138140 D Parrot_ucs4_encoding_ptr
+0000000002135de0 D Parrot_ucs2_encoding_ptr
+0000000002138180 D Parrot_ucs4_encoding_ptr
 0000000000d3c5f0 T Parrot_unblock_GC_mark
 0000000000d3c770 T Parrot_unblock_GC_mark_locked
 0000000000d3ca70 T Parrot_unblock_GC_move
 0000000000d3c8f0 T Parrot_unblock_GC_sweep
 0000000000e63aa0 T Parrot_unsetenv
 0000000000e635c0 T Parrot_usleep
-0000000002132fa0 D Parrot_utf16_encoding_ptr
-000000000212eb00 D Parrot_utf8_encoding_ptr
+0000000002132fe0 D Parrot_utf16_encoding_ptr
+000000000212eb40 D Parrot_utf8_encoding_ptr
 0000000000e39ae0 T Parrot_util_byte_index
 0000000000e39d70 T Parrot_util_byte_rindex
 0000000000e39050 T Parrot_util_float_rand
@@ -1597,7 +1597,7 @@
 0000000000d2d723 T Parrot_x_jump_out
 0000000000d2d5e0 T Parrot_x_on_exit
 0000000000d2dc34 T Parrot_x_panic_and_exit
-000000000223b320 B STRINGNULL
+000000000223b360 B STRINGNULL
                  w _ITM_deregisterTMCloneTable
                  w _ITM_registerTMCloneTable
                  U __asan_handle_no_return
@@ -1638,18 +1638,18 @@
                  U __environ@GLIBC_2.2.5
                  U __errno_location@GLIBC_2.2.5
                  w __gmon_start__
-000000000223e9c0 B __odr_asan.PMCNULL
-0000000002246560 B __odr_asan.Parrot_ascii_encoding_ptr
-0000000002246960 B __odr_asan.Parrot_binary_encoding_ptr
-000000000223bb01 B __odr_asan.Parrot_default_encoding_ptr
-00000000022468c0 B __odr_asan.Parrot_latin1_encoding_ptr
-0000000002246341 B __odr_asan.Parrot_null_encoding_ptr
-000000000223bb00 B __odr_asan.Parrot_platform_encoding_ptr
-0000000002246bc0 B __odr_asan.Parrot_ucs2_encoding_ptr
-0000000002246c60 B __odr_asan.Parrot_ucs4_encoding_ptr
-0000000002246b60 B __odr_asan.Parrot_utf16_encoding_ptr
-0000000002246a80 B __odr_asan.Parrot_utf8_encoding_ptr
-000000000223b360 B __odr_asan.STRINGNULL
+000000000223ea00 B __odr_asan.PMCNULL
+00000000022465a0 B __odr_asan.Parrot_ascii_encoding_ptr
+00000000022469a0 B __odr_asan.Parrot_binary_encoding_ptr
+000000000223bb41 B __odr_asan.Parrot_default_encoding_ptr
+0000000002246900 B __odr_asan.Parrot_latin1_encoding_ptr
+0000000002246381 B __odr_asan.Parrot_null_encoding_ptr
+000000000223bb40 B __odr_asan.Parrot_platform_encoding_ptr
+0000000002246c00 B __odr_asan.Parrot_ucs2_encoding_ptr
+0000000002246ca0 B __odr_asan.Parrot_ucs4_encoding_ptr
+0000000002246ba0 B __odr_asan.Parrot_utf16_encoding_ptr
+0000000002246ac0 B __odr_asan.Parrot_utf8_encoding_ptr
+000000000223b3a0 B __odr_asan.STRINGNULL
                  U __ubsan_handle_add_overflow_abort
                  U __ubsan_handle_divrem_overflow_abort
                  U __ubsan_handle_mul_overflow_abort

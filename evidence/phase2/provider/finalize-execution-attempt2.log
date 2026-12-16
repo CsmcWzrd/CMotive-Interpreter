@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/provider/finalize_incremental_sdk.py", line 102, in <module>
+    main()
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/provider/finalize_incremental_sdk.py", line 79, in main
+    backend_state = backend_providers.publish_sdk(BASE, PREFIX)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/backend_providers.py", line 449, in publish_sdk
+    require(row['record'].get('exit_status') == 0 and sha(regular(base, receipt)) == row['receipt_sha256']
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/backend_providers.py", line 33, in require
+    raise RuntimeError(message)
+RuntimeError: Completed provider command evidence changed

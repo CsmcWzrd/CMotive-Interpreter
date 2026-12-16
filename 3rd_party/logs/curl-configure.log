@@ -188,12 +188,12 @@ checking if argv can be written to... yes
 checking if GSS-API support is requested... no
 checking whether to enable Windows native SSL/TLS... no
 checking whether to enable Amiga native SSL/TLS (AmiSSL 5)... no
-configure: PKG_CONFIG_LIBDIR is set to "/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib/pkgconfig"
+configure: PKG_CONFIG_LIBDIR is set to "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig"
 checking for pkg-config... /usr/bin/pkg-config
 checking for openssl options with pkg-config... found
 configure: pkg-config: SSL_LIBS: "-lssl -lcrypto "
-configure: pkg-config: SSL_LDFLAGS: "-L/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib "
-configure: pkg-config: SSL_CPPFLAGS: "-I/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/include "
+configure: pkg-config: SSL_LDFLAGS: "-L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib "
+configure: pkg-config: SSL_CPPFLAGS: "-I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../include "
 checking for HMAC_Update in -lcrypto... yes
 checking for SSL_connect in -lssl... yes
 checking for openssl/rsa.h... yes
@@ -207,7 +207,7 @@ checking for LibreSSL... no
 checking for OpenSSL >= 3... checking for SSL_set_quic_use_legacy_codepoint... no
 checking for SSL_set_quic_tls_cbs... yes
 configure: OpenSSL with QUIC APIv2
-configure: Added /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib to CURL_LIBRARY_PATH
+configure: Added /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib to CURL_LIBRARY_PATH
 checking for DES support in OpenSSL... yes
 checking whether to enable Apple OS native certificate validation... no
 configure: built with one SSL backend
@@ -218,41 +218,41 @@ checking whether to use OpenSSL's built-in CA store... no
 checking CA cert bundle path to embed in the curl tool... no
 checking for ssh_new in -lssh... yes
 checking for libssh/libssh.h... yes
-configure: Added /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib to CURL_LIBRARY_PATH
+configure: Added /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib to CURL_LIBRARY_PATH
 checking whether versioned symbols are wanted... no
 checking whether to build with libidn2... no
 checking for pkg-config... (cached) /usr/bin/pkg-config
 checking for libnghttp2 options with pkg-config... found
 configure: -l is -lnghttp2 
-configure: -I is -I/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/include 
-configure: -L is -L/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib 
+configure: -I is -I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../include 
+configure: -L is -L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib 
 checking for nghttp2_session_get_stream_local_window_size in -lnghttp2... yes
 checking for nghttp2/nghttp2.h... yes
-configure: Added /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib to CURL_LIBRARY_PATH
+configure: Added /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib to CURL_LIBRARY_PATH
 checking for pkg-config... (cached) /usr/bin/pkg-config
 checking for libngtcp2 options with pkg-config... found
 configure: -l is -lngtcp2 
-configure: -I is -I/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/include 
-configure: -L is -L/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib 
+configure: -I is -I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../include 
+configure: -L is -L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib 
 checking for ngtcp2_conn_client_new_versioned in -lngtcp2... yes
 checking for ngtcp2/ngtcp2.h... yes
-configure: Added /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib to CURL_LIBRARY_PATH
+configure: Added /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib to CURL_LIBRARY_PATH
 checking for pkg-config... (cached) /usr/bin/pkg-config
 checking for libngtcp2_crypto_ossl options with pkg-config... found
 configure: -l is -lngtcp2_crypto_ossl 
-configure: -I is -I/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/include 
-configure: -L is -L/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib 
+configure: -I is -I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../include 
+configure: -L is -L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib 
 checking for ngtcp2_crypto_recv_client_initial_cb in -lngtcp2_crypto_ossl... yes
 checking for ngtcp2/ngtcp2_crypto.h... yes
-configure: Added /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib to CURL_LIBRARY_PATH
+configure: Added /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib to CURL_LIBRARY_PATH
 checking for pkg-config... (cached) /usr/bin/pkg-config
 checking for libnghttp3 options with pkg-config... found
 configure: -l is -lnghttp3 
-configure: -I is -I/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/include 
-configure: -L is -L/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib 
+configure: -I is -I/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../include 
+configure: -L is -L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib 
 checking for nghttp3_conn_client_new_versioned in -lnghttp3... yes
 checking for nghttp3/nghttp3.h... yes
-configure: Added /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib to CURL_LIBRARY_PATH
+configure: Added /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib to CURL_LIBRARY_PATH
 checking for sys/types.h... (cached) yes
 checking for sys/select.h... yes
 checking for sys/ioctl.h... yes
@@ -588,13 +588,13 @@ configure: WARNING: unrecognized options: --without-librtmp
 configure: Configured to build curl/libcurl:
 
   Host setup:       x86_64-pc-linux-gnu
-  Install prefix:   /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix
+  Install prefix:   /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install
   Compiler:         gcc
    CFLAGS:          -Werror-implicit-function-declaration -O2 -Wno-system-headers
    CFLAGS extras:   
-   CPPFLAGS:        -D_GNU_SOURCE -isystem /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/include -isystem /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/include -isystem /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/include -isystem /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/include -isystem /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/include -isystem /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/include -isystem /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/include
-   LDFLAGS:         -L/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib -L/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib -L/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib -L/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib -L/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib -L/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib -L/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib
-     curl-config:   -L/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib
+   CPPFLAGS:        -D_GNU_SOURCE -isystem /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/include -isystem /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../include -isystem /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/include -isystem /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../include -isystem /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../include -isystem /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../include -isystem /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../include
+   LDFLAGS:         -L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib -L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib -L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib -L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib -L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib -L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib -L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib
+     curl-config:   -L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib -L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib -L/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig/../../lib
    LIBS:            -lnghttp3 -lngtcp2_crypto_ossl -lngtcp2 -lnghttp2 -lssh -lssh -lssl -lcrypto -lssl -lcrypto -lz
 
   curl version:     8.24.0

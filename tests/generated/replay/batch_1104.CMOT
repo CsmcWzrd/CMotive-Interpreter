@@ -1,0 +1,348 @@
+#####CMotive
+I32 Case1104 () {
+obj : Endian;
+b0 : Uchar[12] = {193,126,165,165,165,165,165,165,165,165,165,165};
+b4 : U64[1] = {19};
+actual : I32 = obj.Read(b0,(I64)(2),(I32)(2),(I32)(0),b4);
+If (actual != (I32)(0)) { Println("case 1104: Endian.Read result"); Println(actual); Return 1; }
+e0 : Uchar[12] = {193,126,165,165,165,165,165,165,165,165,165,165};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 1104: Endian.Read buffer 0"); Println(k0); Return 1; }
+k0++; }
+e4 : U64[1] = {32449};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 1104: Endian.Read buffer 4"); Println(k4); Return 1; }
+k4++; }
+Return 0; }
+I32 Case1105 () {
+obj : Endian;
+b0 : Uchar[12] = {96,155,168,104,165,165,165,165,165,165,165,165};
+b4 : U64[1] = {19};
+actual : I32 = obj.Read(b0,(I64)(4),(I32)(4),(I32)(1),b4);
+If (actual != (I32)(0)) { Println("case 1105: Endian.Read result"); Println(actual); Return 1; }
+e0 : Uchar[12] = {96,155,168,104,165,165,165,165,165,165,165,165};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 1105: Endian.Read buffer 0"); Println(k0); Return 1; }
+k0++; }
+e4 : U64[1] = {1620813928};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 1105: Endian.Read buffer 4"); Println(k4); Return 1; }
+k4++; }
+Return 0; }
+I32 Case1106 () {
+obj : Endian;
+b0 : Uchar[12] = {174,107,71,204,165,165,165,165,165,165,165,165};
+b4 : U64[1] = {19};
+actual : I32 = obj.Read(b0,(I64)(4),(I32)(4),(I32)(0),b4);
+If (actual != (I32)(0)) { Println("case 1106: Endian.Read result"); Println(actual); Return 1; }
+e0 : Uchar[12] = {174,107,71,204,165,165,165,165,165,165,165,165};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 1106: Endian.Read buffer 0"); Println(k0); Return 1; }
+k0++; }
+e4 : U64[1] = {3427232686};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 1106: Endian.Read buffer 4"); Println(k4); Return 1; }
+k4++; }
+Return 0; }
+I32 Case1107 () {
+obj : Endian;
+b0 : Uchar[12] = {51,165,165,165,165,165,165,165,165,165,165,165};
+b4 : U64[1] = {19};
+actual : I32 = obj.Read(b0,(I64)(1),(I32)(1),(I32)(0),b4);
+If (actual != (I32)(0)) { Println("case 1107: Endian.Read result"); Println(actual); Return 1; }
+e0 : Uchar[12] = {51,165,165,165,165,165,165,165,165,165,165,165};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 1107: Endian.Read buffer 0"); Println(k0); Return 1; }
+k0++; }
+e4 : U64[1] = {51};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 1107: Endian.Read buffer 4"); Println(k4); Return 1; }
+k4++; }
+Return 0; }
+I32 Case1108 () {
+obj : Endian;
+b0 : Uchar[12] = {52,165,165,165,165,165,165,165,165,165,165,165};
+b4 : U64[1] = {19};
+actual : I32 = obj.Read(b0,(I64)(1),(I32)(1),(I32)(0),b4);
+If (actual != (I32)(0)) { Println("case 1108: Endian.Read result"); Println(actual); Return 1; }
+e0 : Uchar[12] = {52,165,165,165,165,165,165,165,165,165,165,165};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 1108: Endian.Read buffer 0"); Println(k0); Return 1; }
+k0++; }
+e4 : U64[1] = {52};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 1108: Endian.Read buffer 4"); Println(k4); Return 1; }
+k4++; }
+Return 0; }
+I32 Case1109 () {
+obj : Endian;
+b0 : Uchar[12] = {125,5,165,165,165,165,165,165,165,165,165,165};
+b4 : U64[1] = {19};
+actual : I32 = obj.Read(b0,(I64)(2),(I32)(2),(I32)(0),b4);
+If (actual != (I32)(0)) { Println("case 1109: Endian.Read result"); Println(actual); Return 1; }
+e0 : Uchar[12] = {125,5,165,165,165,165,165,165,165,165,165,165};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 1109: Endian.Read buffer 0"); Println(k0); Return 1; }
+k0++; }
+e4 : U64[1] = {1405};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 1109: Endian.Read buffer 4"); Println(k4); Return 1; }
+k4++; }
+Return 0; }
+I32 Case1110 () {
+obj : Endian;
+b0 : Uchar[12] = {100,17,2,113,42,81,230,62,165,165,165,165};
+b4 : U64[1] = {19};
+actual : I32 = obj.Read(b0,(I64)(8),(I32)(8),(I32)(0),b4);
+If (actual != (I32)(0)) { Println("case 1110: Endian.Read result"); Println(actual); Return 1; }
+e0 : Uchar[12] = {100,17,2,113,42,81,230,62,165,165,165,165};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 1110: Endian.Read buffer 0"); Println(k0); Return 1; }
+k0++; }
+e4 : U64[1] = {4532399317721420132};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 1110: Endian.Read buffer 4"); Println(k4); Return 1; }
+k4++; }
+Return 0; }
+I32 Case1111 () {
+obj : Endian;
+b0 : Uchar[12] = {30,165,165,165,165,165,165,165,165,165,165,165};
+b4 : U64[1] = {19};
+actual : I32 = obj.Read(b0,(I64)(1),(I32)(1),(I32)(0),b4);
+If (actual != (I32)(0)) { Println("case 1111: Endian.Read result"); Println(actual); Return 1; }
+e0 : Uchar[12] = {30,165,165,165,165,165,165,165,165,165,165,165};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 1111: Endian.Read buffer 0"); Println(k0); Return 1; }
+k0++; }
+e4 : U64[1] = {30};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 1111: Endian.Read buffer 4"); Println(k4); Return 1; }
+k4++; }
+Return 0; }
+I32 Case1112 () {
+obj : Endian;
+b0 : Uchar[12] = {19,165,165,165,165,165,165,165,165,165,165,165};
+b4 : U64[1] = {19};
+actual : I32 = obj.Read(b0,(I64)(1),(I32)(1),(I32)(1),b4);
+If (actual != (I32)(0)) { Println("case 1112: Endian.Read result"); Println(actual); Return 1; }
+e0 : Uchar[12] = {19,165,165,165,165,165,165,165,165,165,165,165};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 1112: Endian.Read buffer 0"); Println(k0); Return 1; }
+k0++; }
+e4 : U64[1] = {19};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 1112: Endian.Read buffer 4"); Println(k4); Return 1; }
+k4++; }
+Return 0; }
+I32 Case1113 () {
+obj : Endian;
+b0 : Uchar[12] = {209,171,106,21,165,165,165,165,165,165,165,165};
+b4 : U64[1] = {19};
+actual : I32 = obj.Read(b0,(I64)(4),(I32)(4),(I32)(0),b4);
+If (actual != (I32)(0)) { Println("case 1113: Endian.Read result"); Println(actual); Return 1; }
+e0 : Uchar[12] = {209,171,106,21,165,165,165,165,165,165,165,165};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 1113: Endian.Read buffer 0"); Println(k0); Return 1; }
+k0++; }
+e4 : U64[1] = {359312337};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 1113: Endian.Read buffer 4"); Println(k4); Return 1; }
+k4++; }
+Return 0; }
+I32 Case1114 () {
+obj : Endian;
+b0 : Uchar[12] = {22,114,165,165,165,165,165,165,165,165,165,165};
+b4 : U64[1] = {19};
+actual : I32 = obj.Read(b0,(I64)(2),(I32)(2),(I32)(0),b4);
+If (actual != (I32)(0)) { Println("case 1114: Endian.Read result"); Println(actual); Return 1; }
+e0 : Uchar[12] = {22,114,165,165,165,165,165,165,165,165,165,165};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 1114: Endian.Read buffer 0"); Println(k0); Return 1; }
+k0++; }
+e4 : U64[1] = {29206};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 1114: Endian.Read buffer 4"); Println(k4); Return 1; }
+k4++; }
+Return 0; }
+I32 Case1115 () {
+obj : Endian;
+b0 : Uchar[12] = {155,106,165,165,165,165,165,165,165,165,165,165};
+b4 : U64[1] = {19};
+actual : I32 = obj.Read(b0,(I64)(2),(I32)(2),(I32)(1),b4);
+If (actual != (I32)(0)) { Println("case 1115: Endian.Read result"); Println(actual); Return 1; }
+e0 : Uchar[12] = {155,106,165,165,165,165,165,165,165,165,165,165};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 1115: Endian.Read buffer 0"); Println(k0); Return 1; }
+k0++; }
+e4 : U64[1] = {39786};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 1115: Endian.Read buffer 4"); Println(k4); Return 1; }
+k4++; }
+Return 0; }
+I32 Case1116 () {
+obj : Endian;
+b0 : Uchar[12] = {71,117,139,80,165,165,165,165,165,165,165,165};
+b4 : U64[1] = {19};
+actual : I32 = obj.Read(b0,(I64)(4),(I32)(4),(I32)(1),b4);
+If (actual != (I32)(0)) { Println("case 1116: Endian.Read result"); Println(actual); Return 1; }
+e0 : Uchar[12] = {71,117,139,80,165,165,165,165,165,165,165,165};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 1116: Endian.Read buffer 0"); Println(k0); Return 1; }
+k0++; }
+e4 : U64[1] = {1198885712};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 1116: Endian.Read buffer 4"); Println(k4); Return 1; }
+k4++; }
+Return 0; }
+I32 Case1117 () {
+obj : Endian;
+b0 : Uchar[12] = {158,165,165,165,165,165,165,165,165,165,165,165};
+b4 : U64[1] = {19};
+actual : I32 = obj.Read(b0,(I64)(1),(I32)(1),(I32)(0),b4);
+If (actual != (I32)(0)) { Println("case 1117: Endian.Read result"); Println(actual); Return 1; }
+e0 : Uchar[12] = {158,165,165,165,165,165,165,165,165,165,165,165};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 1117: Endian.Read buffer 0"); Println(k0); Return 1; }
+k0++; }
+e4 : U64[1] = {158};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 1117: Endian.Read buffer 4"); Println(k4); Return 1; }
+k4++; }
+Return 0; }
+I32 Case1118 () {
+obj : Endian;
+b0 : Uchar[12] = {238,12,165,165,165,165,165,165,165,165,165,165};
+b4 : U64[1] = {19};
+actual : I32 = obj.Read(b0,(I64)(2),(I32)(2),(I32)(1),b4);
+If (actual != (I32)(0)) { Println("case 1118: Endian.Read result"); Println(actual); Return 1; }
+e0 : Uchar[12] = {238,12,165,165,165,165,165,165,165,165,165,165};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 1118: Endian.Read buffer 0"); Println(k0); Return 1; }
+k0++; }
+e4 : U64[1] = {60940};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 1118: Endian.Read buffer 4"); Println(k4); Return 1; }
+k4++; }
+Return 0; }
+I32 Case1119 () {
+obj : Endian;
+b0 : Uchar[12] = {252,165,165,165,165,165,165,165,165,165,165,165};
+b4 : U64[1] = {19};
+actual : I32 = obj.Read(b0,(I64)(1),(I32)(1),(I32)(0),b4);
+If (actual != (I32)(0)) { Println("case 1119: Endian.Read result"); Println(actual); Return 1; }
+e0 : Uchar[12] = {252,165,165,165,165,165,165,165,165,165,165,165};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 1119: Endian.Read buffer 0"); Println(k0); Return 1; }
+k0++; }
+e4 : U64[1] = {252};
+k4 : I64 = 0; While (k4 < 1) {
+If (b4[k4] != e4[k4]) { Println("case 1119: Endian.Read buffer 4"); Println(k4); Return 1; }
+k4++; }
+Return 0; }
+I32 Case1120 () {
+obj : Endian;
+b3 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.Write((U64)(2650121277),(I32)(4),(I32)(0),b3,(I64)(12));
+If (actual != (I32)(0)) { Println("case 1120: Endian.Write result"); Println(actual); Return 1; }
+e3 : Uchar[12] = {61,164,245,157,165,165,165,165,165,165,165,165};
+k3 : I64 = 0; While (k3 < 12) {
+If (b3[k3] != e3[k3]) { Println("case 1120: Endian.Write buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1121 () {
+obj : Endian;
+b3 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.Write((U64)(30),(I32)(1),(I32)(1),b3,(I64)(12));
+If (actual != (I32)(0)) { Println("case 1121: Endian.Write result"); Println(actual); Return 1; }
+e3 : Uchar[12] = {30,165,165,165,165,165,165,165,165,165,165,165};
+k3 : I64 = 0; While (k3 < 12) {
+If (b3[k3] != e3[k3]) { Println("case 1121: Endian.Write buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1122 () {
+obj : Endian;
+b3 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.Write((U64)(157),(I32)(1),(I32)(0),b3,(I64)(12));
+If (actual != (I32)(0)) { Println("case 1122: Endian.Write result"); Println(actual); Return 1; }
+e3 : Uchar[12] = {157,165,165,165,165,165,165,165,165,165,165,165};
+k3 : I64 = 0; While (k3 < 12) {
+If (b3[k3] != e3[k3]) { Println("case 1122: Endian.Write buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1123 () {
+obj : Endian;
+b3 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.Write((U64)(14402),(I32)(2),(I32)(0),b3,(I64)(12));
+If (actual != (I32)(0)) { Println("case 1123: Endian.Write result"); Println(actual); Return 1; }
+e3 : Uchar[12] = {66,56,165,165,165,165,165,165,165,165,165,165};
+k3 : I64 = 0; While (k3 < 12) {
+If (b3[k3] != e3[k3]) { Println("case 1123: Endian.Write buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1124 () {
+obj : Endian;
+b3 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.Write((U64)(22275),(I32)(2),(I32)(0),b3,(I64)(12));
+If (actual != (I32)(0)) { Println("case 1124: Endian.Write result"); Println(actual); Return 1; }
+e3 : Uchar[12] = {3,87,165,165,165,165,165,165,165,165,165,165};
+k3 : I64 = 0; While (k3 < 12) {
+If (b3[k3] != e3[k3]) { Println("case 1124: Endian.Write buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1125 () {
+obj : Endian;
+b3 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.Write((U64)(16841),(I32)(2),(I32)(1),b3,(I64)(12));
+If (actual != (I32)(0)) { Println("case 1125: Endian.Write result"); Println(actual); Return 1; }
+e3 : Uchar[12] = {65,201,165,165,165,165,165,165,165,165,165,165};
+k3 : I64 = 0; While (k3 < 12) {
+If (b3[k3] != e3[k3]) { Println("case 1125: Endian.Write buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1126 () {
+obj : Endian;
+b3 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.Write((U64)(19889),(I32)(2),(I32)(0),b3,(I64)(12));
+If (actual != (I32)(0)) { Println("case 1126: Endian.Write result"); Println(actual); Return 1; }
+e3 : Uchar[12] = {177,77,165,165,165,165,165,165,165,165,165,165};
+k3 : I64 = 0; While (k3 < 12) {
+If (b3[k3] != e3[k3]) { Println("case 1126: Endian.Write buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1127 () {
+obj : Endian;
+b3 : Uchar[12] = {165,165,165,165,165,165,165,165,165,165,165,165};
+actual : I32 = obj.Write((U64)(5714003855051834704),(I32)(8),(I32)(0),b3,(I64)(12));
+If (actual != (I32)(0)) { Println("case 1127: Endian.Write result"); Println(actual); Return 1; }
+e3 : Uchar[12] = {80,197,147,105,59,56,76,79,165,165,165,165};
+k3 : I64 = 0; While (k3 < 12) {
+If (b3[k3] != e3[k3]) { Println("case 1127: Endian.Write buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 main () {
+If (Case1104() != 0) { Return 1; }
+If (Case1105() != 0) { Return 1; }
+If (Case1106() != 0) { Return 1; }
+If (Case1107() != 0) { Return 1; }
+If (Case1108() != 0) { Return 1; }
+If (Case1109() != 0) { Return 1; }
+If (Case1110() != 0) { Return 1; }
+If (Case1111() != 0) { Return 1; }
+If (Case1112() != 0) { Return 1; }
+If (Case1113() != 0) { Return 1; }
+If (Case1114() != 0) { Return 1; }
+If (Case1115() != 0) { Return 1; }
+If (Case1116() != 0) { Return 1; }
+If (Case1117() != 0) { Return 1; }
+If (Case1118() != 0) { Return 1; }
+If (Case1119() != 0) { Return 1; }
+If (Case1120() != 0) { Return 1; }
+If (Case1121() != 0) { Return 1; }
+If (Case1122() != 0) { Return 1; }
+If (Case1123() != 0) { Return 1; }
+If (Case1124() != 0) { Return 1; }
+If (Case1125() != 0) { Return 1; }
+If (Case1126() != 0) { Return 1; }
+If (Case1127() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "groups": 14,
+  "seconds": 3.683,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "tests/test_parrot_patches.py"
+  ],
+  "log": "evidence/parrot-patches.log",
+  "log_sha256": "be0b4a9df3df7f01a915beacf9b9dd6c69f70b3262f3643e396ff8bbed6a3c6c",
+  "manifest_sha256": "d0a72848b42985ab0598396585157af3272100b248661242b7eb842fa880ffe7",
+  "script_sha256": "f7bf3af3f5d970383d123cbfc041dff75001a6b6acb3c95268986764c20a346c",
+  "test_sha256": "677f286e59223e76679fb1dc41721d46100a46aa08e40ed765d19b416971a72c",
+  "source_fingerprint": "dc6192f51fb5cb1f4539f3461a17057eb1c17543c69b281d7f8561fc87a010c8",
+  "test_fingerprint": "a3a81f6085343485c2ae7fb3daa04209a518f736ecf906b72c4258a053b4ddf9",
+  "patches": 8,
+  "distinct_source_targets": 30
+}

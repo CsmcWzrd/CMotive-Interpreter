@@ -1,0 +1,16 @@
+#####CMotive
+Plugin Sys::Unicode;
+Plugin Sys::File;
+I32 main argc:I32 argv:Char** () {
+            u:Sys::Unicode; file:File; input:Uchar[1048576]; output:Uchar[4096];
+            If(!u.Available()) {Println(u.InitializationError());Return 90;}
+            If(!file.open(argv[1],"rb")) {Return 1;}
+            If(file.read(input,1)!=1) {Return 2;} file.close();
+            For(i:Int=0;i<4096;i++) {output[i]=165;}
+            Println(u.ValidateUTF8(input,1));
+            needed:Int=u.FoldSize(input,1,2); Println(needed);
+            actual:Int=u.Fold(input,1,2,output,4096); Println(actual);
+            If(!file.open(argv[2],"wb")) {Return 3;}
+            If(file.write(output,4096)!=4096) {Return 4;} file.close();Return 0;
+        }
+#####CMotive-End

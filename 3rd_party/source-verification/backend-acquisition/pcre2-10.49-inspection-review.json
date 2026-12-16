@@ -1,0 +1,69 @@
+{
+  "status": "SOURCE_ACQUIRED_STATICALLY_INSPECTED_NOT_INTEGRATED",
+  "provider": "pcre2-10.49",
+  "official_references": [
+    "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.49",
+    "https://api.github.com/repos/PCRE2Project/pcre2/releases/tags/pcre2-10.49"
+  ],
+  "release": {
+    "tag_name": "pcre2-10.49",
+    "name": "PCRE2 10.49",
+    "published_at": "2026-09-28T12:51:22Z",
+    "draft": false,
+    "prerelease": false
+  },
+  "release_api_path": "downloads/pcre2-10.49-release-api.json",
+  "release_api_sha256": "cb115d79eb8e16aa7b7855f336d7cf53494433f81ef9ea89ac9fe894ca0f7c4d",
+  "assets": [
+    {
+      "upstream_name": "pcre2-10.49.tar.bz2",
+      "asset_id": 595404175,
+      "official_url": "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2",
+      "relative_path": "downloads/pcre2-10.49.tar.bz2",
+      "size": 2185271,
+      "sha256": "53c156e1ba416a20da8e65395daa132da0d80e76910424caca3fcdae7831d384",
+      "published_digest": "sha256:53c156e1ba416a20da8e65395daa132da0d80e76910424caca3fcdae7831d384",
+      "published_digest_match": true
+    },
+    {
+      "upstream_name": "pcre2-10.49.tar.bz2.sig",
+      "asset_id": 595404156,
+      "official_url": "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2.sig",
+      "relative_path": "downloads/pcre2-10.49.tar.bz2.sig",
+      "size": 566,
+      "sha256": "195ed167511ccb6b34f9676d5e37f7cc71490ca6ec00fc65851bacb3fb43bdcb",
+      "published_digest": "sha256:195ed167511ccb6b34f9676d5e37f7cc71490ca6ec00fc65851bacb3fb43bdcb",
+      "published_digest_match": true
+    }
+  ],
+  "signature_assets_retained": true,
+  "independent_signature_verification": false,
+  "archive_review": {
+    "status": "STATIC_ARCHIVE_PATH_REVIEW_PASS",
+    "archive": "pcre2-10.49.tar.bz2",
+    "archive_sha256": "53c156e1ba416a20da8e65395daa132da0d80e76910424caca3fcdae7831d384",
+    "member_count": 506,
+    "declared_uncompressed_bytes": 13813672,
+    "root_paths": [
+      "pcre2-10.49"
+    ],
+    "types": {
+      "directory": 13,
+      "file": 493
+    },
+    "issues": []
+  },
+  "whole_source_tree_extracted": false,
+  "downloaded_provider_source_executed": false,
+  "configure_or_compile_performed": false,
+  "tests_or_product_processes_run": false,
+  "canonical_checkout_modified": false,
+  "shared_manifest_modified": false,
+  "design_assessment": "API-DESIGN.md",
+  "source_notices_and_context": "context-manifest.json",
+  "caveats": [
+    "Publisher digest matching does not establish independent release signer trust.",
+    "No integration, runtime dependency closure, relocation, feature or production-readiness claim.",
+    "Proposed build switches and API contracts require future implementation and qualification."
+  ]
+}

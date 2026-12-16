@@ -1,0 +1,31 @@
+{
+  "errors": [],
+  "events": [
+    {
+      "event": "accepted"
+    },
+    {
+      "authenticated": false,
+      "command": "CAPABILITY",
+      "event": "command",
+      "secure": false,
+      "selected": false
+    },
+    {
+      "event": "initial-capabilities-sent"
+    },
+    {
+      "authenticated": false,
+      "command": "STARTTLS",
+      "event": "command",
+      "secure": false,
+      "selected": false
+    },
+    {
+      "event": "starttls-declined"
+    },
+    {
+      "event": "client-eof"
+    }
+  ]
+}

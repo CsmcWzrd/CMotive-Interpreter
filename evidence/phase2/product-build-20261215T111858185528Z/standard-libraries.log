@@ -1,0 +1,9 @@
+python3 3rd_party/curl_patch.py --verify-sdk "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install"
+Current modified curl SDK identity verified; no build or protocol qualification performed
+python3 3rd_party/backend_providers.py --verify-sdk "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install"
+Current private XML/regex/Unicode SDK source and artifact identity verified; no new build or product qualification
+mkdir -p libexec
+bin/build-tool-images libexec
+bin/CMotiveBCC stdlib/CMotiveAndObjective.CMOT -I stdlib/include --library --module CMotiveAndObjective -o stdlib/CMotiveAndObjective.exz
+bin/CMotiveBCC stdlib/Sys.CMOT -I stdlib/include --library --module Sys -o stdlib/Sys.exz
+bin/CMotiveBCC stdlib/SysSTL.CMOT -I stdlib/include --library --module SysSTL -o stdlib/SysSTL.exz

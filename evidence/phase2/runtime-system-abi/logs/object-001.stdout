@@ -1,0 +1,68 @@
+
+Dynamic section at offset 0xab88 contains 31 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libaprutil-1.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libapr-1.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/../lib]
+ 0x000000000000000c (INIT)               0x2000
+ 0x000000000000000d (FINI)               0x6830
+ 0x0000000000000019 (INIT_ARRAY)         0xab78
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0xab80
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x3b0
+ 0x0000000000000005 (STRTAB)             0xab8
+ 0x0000000000000006 (SYMTAB)             0x3e0
+ 0x000000000000000a (STRSZ)              1207 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000003 (PLTGOT)             0xadb8
+ 0x0000000000000002 (PLTRELSZ)           1536 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x1248
+ 0x0000000000000007 (RELA)               0x1098
+ 0x0000000000000008 (RELASZ)             432 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
+ 0x000000006ffffffe (VERNEED)            0x1008
+ 0x000000006fffffff (VERNEEDNUM)         2
+ 0x000000006ffffff0 (VERSYM)             0xf70
+ 0x000000006ffffff9 (RELACOUNT)          10
+ 0x0000000000000000 (NULL)               0x0
+
+Version symbols section '.gnu.version' contains 73 entries:
+ Addr: 0x0000000000000f70  Offset: 0x00000f70  Link: 5 (.dynsym)
+  000:   0 (*local*)       1 (*global*)      2 (GLIBC_2.2.5)   1 (*global*)   
+  004:   1 (*global*)      2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  008:   1 (*global*)      1 (*global*)      2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  00c:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)   
+  010:   1 (*global*)      1 (*global*)      1 (*global*)      2 (GLIBC_2.2.5)
+  014:   1 (*global*)      1 (*global*)      1 (*global*)      3 (GLIBC_2.3)  
+  018:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  01c:   1 (*global*)      1 (*global*)      2 (GLIBC_2.2.5)   1 (*global*)   
+  020:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  024:   2 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)      2 (GLIBC_2.2.5)
+  028:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   4 (GLIBC_2.4)     1 (*global*)   
+  02c:   1 (*global*)      5 (GLIBC_2.38)    2 (GLIBC_2.2.5)   1 (*global*)   
+  030:   3 (GLIBC_2.3)     2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   1 (*global*)   
+  034:   2 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)      1 (*global*)   
+  038:   2 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)      2 (GLIBC_2.2.5)
+  03c:   1 (*global*)      2 (GLIBC_2.2.5)   6 (GLIBC_2.34)    7 (GLIBC_2.2.5)
+  040:   8 (GLIBC_2.14)    1 (*global*)      1 (*global*)      1 (*global*)   
+  044:   1 (*global*)      2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  048:   2 (GLIBC_2.2.5)
+
+Version needs section '.gnu.version_r' contains 2 entries:
+ Addr: 0x0000000000001008  Offset: 0x00001008  Link: 6 (.dynstr)
+  000000: Version: 1  File: libm.so.6  Cnt: 1
+  0x0010:   Name: GLIBC_2.2.5  Flags: none  Version: 7
+  0x0020: Version: 1  File: libc.so.6  Cnt: 6
+  0x0030:   Name: GLIBC_2.14  Flags: none  Version: 8
+  0x0040:   Name: GLIBC_2.34  Flags: none  Version: 6
+  0x0050:   Name: GLIBC_2.38  Flags: none  Version: 5
+  0x0060:   Name: GLIBC_2.4  Flags: none  Version: 4
+  0x0070:   Name: GLIBC_2.3  Flags: none  Version: 3
+  0x0080:   Name: GLIBC_2.2.5  Flags: none  Version: 2

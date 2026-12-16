@@ -1,0 +1,19 @@
+{
+  "auth": "PLAIN",
+  "caller_ir": false,
+  "certificate": "server",
+  "coalesce": false,
+  "completion": "oK",
+  "completion_text": "capabilities complete",
+  "expected_phase": "refresh",
+  "implicit_tls": false,
+  "initial": "IMAP4rev1 STARTTLS LOGINDISABLED",
+  "ir": false,
+  "name": "case-insensitive-and-extension-atoms",
+  "policy": "default",
+  "reports": [
+    "iMaP4rEv1 aUtH=pLaIn X-CMOTIVE-EXTENSION"
+  ],
+  "result": 0,
+  "starttls_status": "OK"
+}

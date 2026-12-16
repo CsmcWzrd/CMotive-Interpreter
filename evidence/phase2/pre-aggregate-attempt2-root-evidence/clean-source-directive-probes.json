@@ -1,0 +1,44 @@
+[
+  {
+    "prefix": "dotline",
+    "command": [
+      "evidence/directive-probes/compile_fixture",
+      "evidence/directive-probes/dotline.pir",
+      "evidence/directive-probes/dotline.pbc"
+    ],
+    "exit": 1,
+    "stderr": "error:imcc:syntax error, unexpected DOT ('.')\n\tin file '(file unknown)' line 1\n\n"
+  },
+  {
+    "prefix": "hashline",
+    "command": [
+      "evidence/directive-probes/compile_fixture",
+      "evidence/directive-probes/hashline.pir",
+      "evidence/directive-probes/hashline.pbc"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "line_dump": " 5603:  set_i_ic\n 5604:  exit_i\n"
+  },
+  {
+    "prefix": "hashspace",
+    "command": [
+      "evidence/directive-probes/compile_fixture",
+      "evidence/directive-probes/hashspace.pir",
+      "evidence/directive-probes/hashspace.pbc"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "line_dump": " 564b:  set_i_ic\n 564c:  exit_i\n"
+  },
+  {
+    "prefix": "annotate",
+    "command": [
+      "evidence/directive-probes/compile_fixture",
+      "evidence/directive-probes/annotate.pir",
+      "evidence/directive-probes/annotate.pbc"
+    ],
+    "exit": 1,
+    "stderr": "error:imcc:syntax error, unexpected ANNOTATE ('.annotate')\n\tin file '(file unknown)' line 1\n\n"
+  }
+]

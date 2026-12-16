@@ -1,0 +1,36 @@
+{
+  "scope": "Selected local pinned source/header reads for fixture construction only; no compilation, extraction, import or test execution",
+  "observations": [
+    "Pinned UID FETCH form is UID FETCH <uid> BODY[] for the constructed URL.",
+    "PLAIN data is authzid NUL user NUL password; the fixture leaves authzid unset.",
+    "SASL initial response uses the current server IR flag OR explicit caller option.",
+    "Required STARTTLS absence or negative response follows CURLE_USE_SSL_FAILED.",
+    "Current helper verifies modified source-build and SDK identity; this is distinct from protocol result."
+  ],
+  "inputs": {
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/curl-8.24.0/lib/curl_sasl.c": {
+      "bytes": 26366,
+      "sha256": "a55f1bc9c3f5d1d2dd0a6de7a057758cb4405c8c18c2fa4f516afee4ded93d51"
+    },
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/curl-8.24.0/lib/vauth/cleartext.c": {
+      "bytes": 3464,
+      "sha256": "6028eb7a29cc2753fab402cac654faee5bc7e8575df3ef4a359fc18827105da7"
+    },
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/curl-8.24.0/lib/creds.h": {
+      "bytes": 4025,
+      "sha256": "1078da4fccfd723f443978091718a1c6e01e42d258446b401a42a5c682c9d2d6"
+    },
+    "/workspace/scratch/59e80f5ccddf/recovery/imap-capability-reset-candidate-v2/after-guarded/lib/imap.c": {
+      "bytes": 72881,
+      "sha256": "d39aef5c4c09043aa5ba281ad31e4c66e6fcc51be732b5b7f92759f48543abd0"
+    },
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/include/curl/curl.h": {
+      "bytes": 136707,
+      "sha256": "7aa151db3841d4baaff20138b6f7340fddd156e435e564d1e05ea5477c3c95a9"
+    },
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/network_fixtures.py": {
+      "bytes": 17612,
+      "sha256": "a9e07aa1147f58a72fbe84259fdaccd846c2bfa2245dd8037b77371805d4f094"
+    }
+  }
+}

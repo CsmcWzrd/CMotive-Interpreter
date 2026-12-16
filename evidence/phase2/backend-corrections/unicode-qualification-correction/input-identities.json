@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "scope": "Read-only preserved Unicode qualification failure and staged correction",
+  "files": [
+    {
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_unicode.py",
+      "retained": "original/tests/test_unicode.py",
+      "sha256": "1cc137495529f292a6da1d4e25cbb0f743a467cb7e6563b1eff5dc9100e397a2",
+      "bytes": 15301
+    },
+    {
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_unicode.c",
+      "retained": "original/tests/test_unicode.c",
+      "sha256": "f0ece4f7f593239eeea807c62761bce44bc026e14c564a9a7d85ad45c21528c9",
+      "bytes": 23091
+    },
+    {
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/include/Sys/Unicode.HMOT",
+      "retained": "original/stdlib/include/Sys/Unicode.HMOT",
+      "sha256": "b3daed358d7e4d0dc86f8a33b6bfa115863b22eae5347ca7a1903f8a1bd5989e",
+      "bytes": 3486
+    },
+    {
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/src/host_unicode.c",
+      "retained": "original/src/host_unicode.c",
+      "sha256": "745e81c8074756ac5a31ae739beaf986bf5429d529d3a0d31749cb10ab8f32c6",
+      "bytes": 21456
+    },
+    {
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/src/unicode_intrinsics.def",
+      "retained": "original/src/unicode_intrinsics.def",
+      "sha256": "0e789b1c07a670daafedfffb6264a5c0355ed6f0bbc377a6a5c0578cc13e2dba",
+      "bytes": 902
+    },
+    {
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/src/compiler.c",
+      "retained": "original/src/compiler.c",
+      "sha256": "ce1e1eff671bfc405788182f97aada5882f8b1df5467370ee9d7dbe5eda89438",
+      "bytes": 230439
+    },
+    {
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/src/host_bridge.c",
+      "retained": "original/src/host_bridge.c",
+      "sha256": "42d1353e29b10ac2fc1a60a8afdf1e5bd5f0b1662785bdc32a6fcdcc4c51a921",
+      "bytes": 28349
+    },
+    {
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/src/host_services.c",
+      "retained": "original/src/host_services.c",
+      "sha256": "caed1f5388caca987a393f6f2b8324a7ed0eaf9a4b9e3bc870e3b8cfe79d0a79",
+      "bytes": 75681
+    },
+    {
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/docs/UNICODE.md",
+      "retained": "original/docs/UNICODE.md",
+      "sha256": "5cafa17346aa6a4e2da8a5de9ac28c57bcf641d111cdb3fb67b7fa50bb19ce88",
+      "bytes": 14894
+    },
+    {
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/network-test_unicode.log",
+      "retained": "original/evidence/network-test_unicode.log",
+      "sha256": "fe52ca53c3070d52185080dd64be02f71469e039649388a11eb4d5406fcba2e2",
+      "bytes": 6609
+    },
+    {
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/native-components-ordinary-unicode.log",
+      "retained": "original/evidence/native-components-ordinary-unicode.log",
+      "sha256": "1121da25794e4161863aec9632ea80ac32b99961acb7a039cb30428cb0d4c93f",
+      "bytes": 633
+    },
+    {
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/native-components-sanitized-unicode.log",
+      "retained": "original/evidence/native-components-sanitized-unicode.log",
+      "sha256": "1121da25794e4161863aec9632ea80ac32b99961acb7a039cb30428cb0d4c93f",
+      "bytes": 633
+    },
+    {
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotive",
+      "sha256": "9b4aed24638770b23cfaa06c8a10c697f1efb6adb81066699a817b01fc6da04e",
+      "bytes": 2166728
+    },
+    {
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/bin/CMotiveBCC",
+      "sha256": "e0b480f12ed2529f60e30c02071f96edeb4801821471b42310177917239e5894",
+      "bytes": 2166728
+    },
+    {
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/stdlib/Sys.exz",
+      "sha256": "86b674bfebbfd6d45233f434c812261e0d46922265a7d4a08b0d3702eec39f04",
+      "bytes": 118784
+    },
+    {
+      "source": "/workspace/scratch/91d2091f9332/cmotive-phase2/tools/native_evidence.py",
+      "sha256": "029f63101fc588c97df49b137f5cefda1bb4dca70aab290757848caaad3f3a0b",
+      "bytes": 91733
+    }
+  ]
+}

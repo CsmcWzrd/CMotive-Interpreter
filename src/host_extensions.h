@@ -13,6 +13,12 @@ int64_t cm_host_resource_add(cm_host_context *, const char *type, void *object,
                             cm_host_resource_destructor, char *, size_t);
 void *cm_host_resource_get(cm_host_context *, int64_t, const char *type,
                            char *, size_t);
+/* Internal extension-state lookup, never an interpreted operation. Returns 1
+ * with *out NULL when absent, 1 with the unique matching typed object, or 0
+ * for invalid arguments/duplicate matches. It does not add a slot, transfer
+ * ownership, or expose an ID. Context mutation remains caller-serialized. */
+int cm_host_resource_find_unique(cm_host_context *, const char *type, void **out,
+                                char *, size_t);
 int cm_host_resource_close(cm_host_context *, int64_t, const char *type,
                             char *, size_t);
 void cm_host_set_error(cm_host_context *, int value);
@@ -37,4 +43,13 @@ int cm_backend_call(cm_host_context *, const char *, cm_host_value *,
                     cm_host_value *, char *, size_t);
 int cm_database_call(cm_host_context *, const char *, cm_host_value *,
                      cm_host_value *, char *, size_t);
+int cm_xml_call(cm_host_context *, const char *, cm_host_value *,
+                cm_host_value *, char *, size_t);
+int cm_regex_call(cm_host_context *, const char *, cm_host_value *,
+                  cm_host_value *, char *, size_t);
+/* Optional early process startup hook. Lazy Unicode calls use this same once
+ * guard. This does not authorize prior/concurrent external use of private ICU. */
+int cm_unicode_initialize(char *, size_t);
+int cm_unicode_call(cm_host_context *, const char *, cm_host_value *,
+                    cm_host_value *, char *, size_t);
 #endif

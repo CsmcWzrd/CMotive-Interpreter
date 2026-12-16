@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "Diagnostic continuation of initial runtime snapshot; does not qualify current canonical compiler",
+  "exit": 0,
+  "whole_vm_instrumented": true,
+  "binary": "build/race-qualification-j99xjeut/callback",
+  "binary_sha256": "df1506317d0902a3a11de3ccf1f73a712e5a86844ecfa6badea80043b447f6a0",
+  "instrumented_runtime_tree": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/race-qualification-j99xjeut/instrumented/parrot-master",
+  "instrumented_runtime_sha256": "32febcd3503368c8143442d4034bbb31db9a217567e31593b490f68e9c1cc463",
+  "source_sha256": {
+    "tests/test_parrot_callback.c": "2bb5ee6cfea6d08fa80ca73be0a59ae49274c20d494b67b0086071ba26f39922",
+    "src/platform.c": "919b5f69f41d858970e0d8c6d469da16516e8582c0011edc7ea30ddb08a2fdaf"
+  },
+  "log": "evidence/race-callback-diagnostic.log",
+  "log_sha256": "885917fbd8e40cb8fbc8cc0eecc9dd8c268ab17dcc0ed1c79c3fdba03bafd0fb",
+  "seconds": 0.116
+}

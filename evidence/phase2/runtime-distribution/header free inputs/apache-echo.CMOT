@@ -1,0 +1,24 @@
+#####CMotive
+// Header-free binary request handler for the Apache cmotive-handler.
+// Compile with --link stdlib/Sys.exz; install only its .exz in the handler directory.
+I32 main argc:I32 argv:Char** () {
+    input:Sys::IO::IStream;
+    output:Sys::IO::OStream;
+    logger:Sys::Logging::Logger;
+    data:Uchar[4096];
+    count:Int;
+    Println("Content-Type: application/octet-stream");
+    Println("");
+    While ((count=input.ReadBytes(data,4096))>0) {
+        If (output.WriteBytes(data,count)!=count) {
+            logger.error("response write failed");
+            Return 2;
+        }
+    }
+    If (count<0) {
+        logger.error("request body read failed");
+        Return 1;
+    }
+    Return 0;
+}
+#####CMotive-End

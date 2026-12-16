@@ -1,0 +1,6 @@
+{
+  "status": "FAILED",
+  "error_type": "RuntimeError",
+  "message": "runtime-feature-probe-build failed with exit 1",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/provider/finalize_incremental_sdk.py\", line 101, in <module>\n    main()\n  File \"/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/provider/finalize_incremental_sdk.py\", line 69, in main\n    execute(\"runtime-feature-probe-build\", network, 120)\n  File \"/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/provider/finalize_incremental_sdk.py\", line 51, in execute\n    raise RuntimeError(label + \" failed with exit \" + str(result.returncode))\nRuntimeError: runtime-feature-probe-build failed with exit 1\n"
+}

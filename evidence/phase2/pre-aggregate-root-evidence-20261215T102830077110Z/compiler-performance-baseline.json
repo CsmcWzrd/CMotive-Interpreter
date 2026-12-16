@@ -1,0 +1,111 @@
+{
+  "configuration": "baseline native snapshot",
+  "rows": [
+    {
+      "array_elements": 128,
+      "source_bytes": 695,
+      "expected_sum": 60483,
+      "frontend": {
+        "seconds": 0.005606,
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "compile": {
+        "seconds": 0.046411,
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "seconds": 0.009132,
+        "exit": 0,
+        "stdout": "60483\n",
+        "stderr": ""
+      },
+      "pir_bytes": 18121,
+      "archive_bytes": 4096
+    },
+    {
+      "array_elements": 512,
+      "source_bytes": 2199,
+      "expected_sum": 251277,
+      "frontend": {
+        "seconds": 0.004208,
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "compile": {
+        "seconds": 0.219666,
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "seconds": 0.013952,
+        "exit": 0,
+        "stdout": "251277\n",
+        "stderr": ""
+      },
+      "pir_bytes": 58539,
+      "archive_bytes": 12288
+    },
+    {
+      "array_elements": 2048,
+      "source_bytes": 8189,
+      "expected_sum": 1024467,
+      "frontend": {
+        "seconds": 0.007834,
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "compile": {
+        "seconds": 3.548685,
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "seconds": 0.032279,
+        "exit": 0,
+        "stdout": "1024467\n",
+        "stderr": ""
+      },
+      "pir_bytes": 228975,
+      "archive_bytes": 24576
+    },
+    {
+      "array_elements": 4096,
+      "source_bytes": 16180,
+      "expected_sum": 2064234,
+      "frontend": {
+        "seconds": 0.013532,
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "compile": {
+        "seconds": 14.772192,
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "seconds": 0.059578,
+        "exit": 0,
+        "stdout": "2064234\n",
+        "stderr": ""
+      },
+      "pir_bytes": 458150,
+      "archive_bytes": 45056
+    }
+  ],
+  "identities": {
+    "bin/CMotive": "ccdf65013f980cca386607edbc00eba7ad55ce4bc3374452a7d153a825341e48",
+    "bin/CMotiveBCC": "33e50e4d69faa096818b242f1240ee0ae57228ccf97696e277e5590794218a24",
+    "lib/libparrot.so.8.2.0": "20abe700867721ef568b951f470901231e9fc60e5ee06213ab52a705b24acee4"
+  },
+  "scope": "array initializer scales in one function, checksum executed when compile succeeds"
+}

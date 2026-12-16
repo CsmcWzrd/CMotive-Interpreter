@@ -1,0 +1,57 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_TLS_HMOT
+#define CMOTIVE_SYS_TLS_HMOT
+Package Sys::TLS {
+// Numeric endpoint, verified server name, explicit CA file, finite deadline.
+Class TLSConnection NonCopyable {
+    Private { _handle : Void* = Null; Block }
+    Public {
+        ~TLSConnection () { This.Close(); }
+        Boolean IsOpen () { Return _handle != Null; }
+        // Ownership transfer used by TLSListener; the source handle is consumed.
+        Void TakeHandle source : Void* () { This.Close(); _handle = source; }
+        Boolean Connect address : Char* port : Int serverName : Char* caFile : Char* alpn : Char* timeoutMs : Int () {
+            This.Close();
+            _handle = cmotive_sys_tls_connect(address, port, serverName, caFile, alpn, timeoutMs);
+            Return _handle != Null;
+        }
+        Int Read buffer : Char* count : Int timeoutMs : Int () { Return cmotive_sys_tls_read(_handle, buffer, count, timeoutMs); }
+        Int Write buffer : Char* count : Int timeoutMs : Int () { Return cmotive_sys_tls_write(_handle, buffer, count, timeoutMs); }
+        Char* Version () { Return cmotive_sys_tls_version(_handle); }
+        Char* ALPN () { Return cmotive_sys_tls_alpn(_handle); }
+        Int Shutdown timeoutMs : Int () { Return cmotive_sys_tls_shutdown(_handle, timeoutMs); }
+        Int Close () {
+            result : Int = 0;
+            If (_handle != Null) { result = cmotive_sys_tls_close(_handle); _handle = Null; }
+            Return result;
+        }
+    }
+};
+Class TLSListener NonCopyable {
+    Private { _handle : Void* = Null; Block }
+    Public {
+        ~TLSListener () { This.Close(); }
+        Boolean IsOpen () { Return _handle != Null; }
+        Boolean Listen address : Char* port : Int certificateFile : Char* keyFile : Char* alpn : Char* () {
+            This.Close();
+            _handle = cmotive_sys_tls_listen(address, port, certificateFile, keyFile, alpn);
+            Return _handle != Null;
+        }
+        Int LocalPort () { Return cmotive_sys_tls_local_port(_handle); }
+        TLSConnection* Accept timeoutMs : Int () {
+            native : Void* = cmotive_sys_tls_accept(_handle, timeoutMs);
+            If (native == Null) { Return Null; }
+            connection : TLSConnection* = New TLSConnection();
+            connection.TakeHandle(native);
+            Return connection;
+        }
+        Int Close () {
+            result : Int = 0;
+            If (_handle != Null) { result = cmotive_sys_tls_listener_close(_handle); _handle = Null; }
+            Return result;
+        }
+    }
+};
+}
+#endif
+#####CMotive-End

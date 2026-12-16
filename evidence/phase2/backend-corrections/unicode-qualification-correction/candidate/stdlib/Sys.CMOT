@@ -1,0 +1,28 @@
+#####CMotive
+// Interpreted system libraries. Host access is through the managed VM gateway.
+Plugin Sys::IO;
+Plugin Sys::Stdio;
+Plugin Sys::Exception;
+Plugin Sys::File;
+Plugin Sys::Filesystem;
+Plugin Sys::String;
+Plugin Sys::Wide;
+Plugin Sys::Math;
+Plugin Sys::Net;
+Plugin Sys::Network;
+Plugin Sys::Web;
+Plugin Sys::SSH;
+Plugin Sys::SNMP;
+Plugin Sys::TLS;
+Plugin Sys::QUIC;
+Plugin Sys::Backend;
+Plugin Sys::Database;
+Plugin Sys::XML;
+Plugin Sys::Regex;
+Plugin Sys::Unicode;
+Plugin Sys::Locks;
+Plugin Sys::Logging;
+Plugin Sys::Algorithms;
+Plugin Sys::Thread;
+Package Sys;
+#####CMotive-End

@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "version": "0.9.0-dev",
+  "status": "SCOPED_VALIDATION_COMPLETE_NOT_GA",
+  "production_ready": false,
+  "current_product_qualification_complete": false,
+  "source_fingerprint": "9ba89eab017a51367376f198e369ef097ca0a06e8b335e59e69016200c0ec5ff",
+  "test_fingerprint": "7e737b63fb8934b55d1bae9abb86fe867d0edee25dd7bd6ba81fdb097e792a6e",
+  "note": "Descriptive development-checkpoint progress. The unchanged production gate will be evaluated after fresh complete qualification. Scoped results do not substitute for aggregate/native/race/clean-build receipts.",
+  "focused_results": {
+    "compiler_semantics": {
+      "passed_methods": 44,
+      "receipt": "evidence/phase2/backend-canonical-validation-20261215T105238849715Z/receipt.json"
+    },
+    "xml": {
+      "passed_methods": 24,
+      "receipt": "evidence/phase2/backend-canonical-validation-20261215T105238849715Z/receipt.json"
+    },
+    "unicode": {
+      "passed_methods": 22,
+      "receipt": "evidence/phase2/unicode-regex-canonical-correction-1/receipt.json"
+    },
+    "regex": {
+      "passed_methods": 21,
+      "receipt": "evidence/phase2/unicode-regex-canonical-correction-1/receipt.json"
+    },
+    "runtime_diagnostics": {
+      "passed_methods": 13,
+      "receipt": "evidence/phase2/apache/qualification-20261215T105947078049Z/receipt.json",
+      "qualification_receipt_overall_status": "FAIL",
+      "note": "Diagnostics command passed; the separate Apache command in that receipt failed and is preserved. New Apache receipt below supersedes only that command."
+    },
+    "apache": {
+      "passed_methods": 15,
+      "requests": 41,
+      "receipt": "evidence/phase2/apache/backend-20261215T110403477679Z/receipt.json"
+    },
+    "standalone_provider_imap": {
+      "passed_cases": 29,
+      "receipt": "evidence/phase2/provider/imap-capability-results/result.json"
+    }
+  },
+  "historical_failed_runs": [
+    "evidence/phase2/aggregate-attempt1-interrupted/INTERRUPTION.json",
+    "evidence/phase2/native-Linux-x86_64-installation.json",
+    "evidence/phase2/native-Linux-x86_64-installation-attempt2.json",
+    "evidence/phase2/native-Linux-x86_64-installation-attempt3.json",
+    "evidence/phase2/apache/backend-20261215T105958541204Z/receipt.json"
+  ],
+  "known_open_items": [
+    "Fresh complete aggregate, native installation, sanitizer, race and two-clean-build qualification of the corrected frozen inputs",
+    "LeakSanitizer is blocked by host thread-suspension permission; zero completed leak checks",
+    "Actual native Windows, macOS, ARM32 and ARM64 execution and qualification",
+    "Complete RFC 9051 interoperability/conformance and broader typed IMAP/MIME APIs",
+    "Native simultaneous callbacks, remaining formatting profile differences and original-source debugging",
+    "The wider Phobos/library inventory and documented deferred backend facilities"
+  ],
+  "updated_at_utc": "2026-12-15T11:04:50.975602+00:00"
+}

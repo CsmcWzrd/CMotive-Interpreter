@@ -1,0 +1,72 @@
+{
+  "actionable_findings": [],
+  "application_receipt_sha256": "08bd5b8f2d33e616ee81e3f46e5d97fd37c867cb70865b904922f74c3192052e",
+  "canonical_edits_by_reviewer": false,
+  "files": {
+    "/workspace/scratch/91d2091f9332/recovery/managed-host-null-correction/after/src/compiler.c": {
+      "bytes": 230482,
+      "sha256": "a0481d127b3b9102578bc677140b2b00228bc25055e4358312447ec38de8be2f"
+    },
+    "/workspace/scratch/91d2091f9332/recovery/managed-host-null-correction/after/tests/test_compiler_semantics.py": {
+      "bytes": 16182,
+      "sha256": "7c61f74f04af48415e1365108db13fdaa959266aee8840c3128e446c88a3d307"
+    },
+    "/workspace/scratch/91d2091f9332/recovery/managed-host-null-correction/compiler-null-preflight.patch": {
+      "bytes": 984,
+      "sha256": "3d501976059c3f98892771dc2b9272216111651c684d5e801f15c6e90b631565"
+    },
+    "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/candidate/stdlib/include/Sys/Unicode.HMOT": {
+      "bytes": 3843,
+      "sha256": "20f63a1da5cf3abd8c678603e3c2f805b70b46b54db212c6f7542d3a2dbe286a"
+    },
+    "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/candidate/tests/test_unicode.py": {
+      "bytes": 17256,
+      "sha256": "7893e1c7c11f8fd60b1ad2bad155e7ec44b21be22e7661025785152a70d2502c"
+    },
+    "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/unicode-candidate.patch": {
+      "bytes": 4600,
+      "sha256": "4c2ba4d14fed3b0db10439c27a838412001bcc486c681376b32c52b485c8ae25"
+    },
+    "src/compiler.c": {
+      "bytes": 230482,
+      "sha256": "a0481d127b3b9102578bc677140b2b00228bc25055e4358312447ec38de8be2f"
+    },
+    "src/host_bridge.c": {
+      "bytes": 28349,
+      "sha256": "42d1353e29b10ac2fc1a60a8afdf1e5bd5f0b1662785bdc32a6fcdcc4c51a921"
+    },
+    "src/host_intrinsics.def": {
+      "bytes": 13800,
+      "sha256": "a6822b5edc420c7bcbb78ffffbb76f9a1a77038886f338b66357c4562d340f63"
+    },
+    "src/host_unicode.c": {
+      "bytes": 21456,
+      "sha256": "745e81c8074756ac5a31ae739beaf986bf5429d529d3a0d31749cb10ab8f32c6"
+    },
+    "stdlib/include/Sys/Unicode.HMOT": {
+      "bytes": 3843,
+      "sha256": "20f63a1da5cf3abd8c678603e3c2f805b70b46b54db212c6f7542d3a2dbe286a"
+    },
+    "tests/test_compiler_semantics.py": {
+      "bytes": 16182,
+      "sha256": "7c61f74f04af48415e1365108db13fdaa959266aee8840c3128e446c88a3d307"
+    },
+    "tests/test_unicode.py": {
+      "bytes": 17256,
+      "sha256": "7893e1c7c11f8fd60b1ad2bad155e7ec44b21be22e7661025785152a70d2502c"
+    }
+  },
+  "format": 1,
+  "observations": [
+    "Only null managed s/b/B/I/N arguments skip preliminary offset validation. Gateway array_view rejects null before cm_host_call or output commitment. Nonnull lifetime and bounds validation remains unchanged.",
+    "Existing free(NULL) special dispatch and opaque-handle null semantics are unchanged. Boxing, closed type tags, argument arrays and the marshalling ABI are unchanged.",
+    "Unicode wrappers replace only their local null locale parameter with a bounded underscore sentinel. The project-owned ASCII locale validator rejects underscore before ICU parsing. Native provider availability and input/locale error ordering remain in force; outputs remain unchanged on failure.",
+    "The native Unicode output regex now recognizes digits in the already-executed utf8_validation group. Exact expected group inventory and total check validation remain enforced.",
+    "Reviewed additive managed-null, stale-pointer, bounds, valid-buffer/reference/free(NULL), header/header-free locale, output preservation, and caller-parameter preservation controls. Execution claims belong to the correction authors and canonical reruns, not this read-only review."
+  ],
+  "recorded_utc": "20261215T105947078049Z",
+  "reviewer": "/root/apache_diagnostics",
+  "scope": "Read-only independent review of staged compiler null-preflight and Unicode qualification corrections; reviewed before canonical application, recorded after guarded application.",
+  "tests_executed_by_reviewer_for_review": 0,
+  "verdict": "NO_ACTIONABLE_DEFECT_FOUND"
+}

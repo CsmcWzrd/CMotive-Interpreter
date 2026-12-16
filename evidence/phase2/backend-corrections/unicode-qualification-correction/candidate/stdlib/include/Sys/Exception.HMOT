@@ -1,0 +1,63 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_EXCEPTION_HMOT
+#define CMOTIVE_SYS_EXCEPTION_HMOT
+Package Sys::Exception {
+_cmotive_exception_last_code : Int32 = 0;
+
+Class
+Exception
+{
+    Public
+    {
+        message : Char* = ""; Block
+        code : I32 = 0; Block
+
+        Exception
+        ()
+        {
+        }
+
+        Exception
+        msg : Char*
+        ()
+        {
+            message = msg;
+        }
+
+        Char*
+        what
+        ()
+        {
+            Return message;
+        }
+    }
+};
+
+Void
+throwText
+message : Char*
+()
+{
+    Throw message;
+}
+
+Void
+throwCode
+message : Char*
+code : I32
+()
+{
+    _cmotive_exception_last_code = code;
+    Throw message;
+}
+
+I32
+lastCode
+()
+{
+    Return _cmotive_exception_last_code;
+}
+
+}
+#endif
+#####CMotive-End

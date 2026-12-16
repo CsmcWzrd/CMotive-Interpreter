@@ -1,0 +1,59 @@
+
+Dynamic section at offset 0x81e8 contains 29 entries:
+  Tag        Type                         Name/Value
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/..]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcrypto.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000010 (SYMBOLIC)           0x0
+ 0x000000000000000c (INIT)               0x2000
+ 0x000000000000000d (FINI)               0x39d4
+ 0x0000000000000019 (INIT_ARRAY)         0x5db0
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x5db8
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x7728
+ 0x0000000000000005 (STRTAB)             0x7d38
+ 0x0000000000000006 (SYMTAB)             0x7750
+ 0x000000000000000a (STRSZ)              1194 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x5fe8
+ 0x0000000000000002 (PLTRELSZ)           1320 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0xfd8
+ 0x0000000000000007 (RELA)               0xde0
+ 0x0000000000000008 (RELASZ)             504 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000000000001e (FLAGS)              SYMBOLIC
+ 0x000000006ffffffb (FLAGS_1)            Flags: NODELETE
+ 0x000000006ffffffe (VERNEED)            0xd90
+ 0x000000006fffffff (VERNEEDNUM)         2
+ 0x000000006ffffff0 (VERSYM)             0xd10
+ 0x000000006ffffff9 (RELACOUNT)          16
+ 0x0000000000000000 (NULL)               0x0
+
+Version symbols section '.gnu.version' contains 63 entries:
+ Addr: 0x0000000000000d10  Offset: 0x00000d10  Link: 25 (.dynsym)
+  000:   0 (*local*)       2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  004:   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   2 (GLIBC_2.2.5)
+  008:   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)
+  00c:   3 (OPENSSL_3.0.0)   2 (GLIBC_2.2.5)   3 (OPENSSL_3.0.0)   2 (GLIBC_2.2.5)
+  010:   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   2 (GLIBC_2.2.5)
+  014:   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)
+  018:   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   2 (GLIBC_2.2.5)   3 (OPENSSL_3.0.0)
+  01c:   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)
+  020:   3 (OPENSSL_3.0.0)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   3 (OPENSSL_3.0.0)
+  024:   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)
+  028:   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  02c:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)
+  030:   2 (GLIBC_2.2.5)   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   1 (*global*)   
+  034:   3 (OPENSSL_3.0.0)   2 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)   
+  038:   3 (OPENSSL_3.0.0)   3 (OPENSSL_3.0.0)   2 (GLIBC_2.2.5)   3 (OPENSSL_3.0.0)
+  03c:   4 (GLIBC_2.38)    1 (*global*)      1 (*global*)   
+
+Version needs section '.gnu.version_r' contains 2 entries:
+ Addr: 0x0000000000000d90  Offset: 0x00000d90  Link: 26 (.dynstr)
+  000000: Version: 1  File: libcrypto.so.3  Cnt: 1
+  0x0010:   Name: OPENSSL_3.0.0  Flags: none  Version: 3
+  0x0020: Version: 1  File: libc.so.6  Cnt: 2
+  0x0030:   Name: GLIBC_2.38  Flags: none  Version: 4
+  0x0040:   Name: GLIBC_2.2.5  Flags: none  Version: 2

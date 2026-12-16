@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "groups": 41,
+  "compiler_exit_status": 0,
+  "command": "python3 tests/test_compiler_semantics.py",
+  "scope": "Native production-path CMotiveBCC and CMotive executables; real EXZ compilation/execution plus strict-rejection regressions",
+  "evidence": "evidence/compiler-semantics.log",
+  "sha256": {
+    "src/compiler.c": "390b188b0d4c9df99fda6440476e2bb24b5f0adec8c93ca7307270a793754478",
+    "src/compiler.h": "3347014b4c9de58049459513e74131f5135f219809dbe799b4b754c4943c10fe",
+    "src/source.c": "76bb6a119a16d9f5a0e6c00a357ea9025586e6ef14c398eae9b9d293f708ac12",
+    "src/preprocess.c": "95398716c6dbc45c29559f672806892cbe95397c90726d078c8a5141a172eb04",
+    "src/driver.c": "f88b60d8a9c71b95467d4eefa69055ff76bb02be8406517d65b41914a60fff55",
+    "tests/test_compiler_semantics.py": "b77296270525693ee62f3d8bdaaffa1d199449641248029a17a06c3afc15511e",
+    "bin/CMotiveBCC": "33e50e4d69faa096818b242f1240ee0ae57228ccf97696e277e5590794218a24",
+    "bin/CMotive": "ccdf65013f980cca386607edbc00eba7ad55ce4bc3374452a7d153a825341e48"
+  }
+}

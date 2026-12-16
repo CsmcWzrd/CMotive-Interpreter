@@ -1,0 +1,26 @@
+#! /bin/sh
+#
+# Created by configure
+
+CFLAGS="-O2 -g -fstack-protector-strong"; export CFLAGS
+LDFLAGS="-Wl,-z,relro,-z,now -Wl,-rpath,/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib -Wl,-rpath,/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib"; export LDFLAGS
+"/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/sources/httpd-2.4.72/configure" \
+"--prefix=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install" \
+"--with-apr=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/bin/apr-1-config" \
+"--with-apr-util=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/bin/apu-1-config" \
+"--with-pcre=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/build/pcre2-config" \
+"--with-mpm=event" \
+"--enable-mpms-shared=event worker" \
+"--enable-so" \
+"--enable-modules=none" \
+"--enable-authz-core=shared" \
+"--enable-unixd=shared" \
+"--enable-mime=shared" \
+"--enable-dir=shared" \
+"--disable-ssl" \
+"--disable-http2" \
+"--disable-cgi" \
+"--disable-cgid" \
+"CFLAGS=-O2 -g -fstack-protector-strong" \
+"LDFLAGS=-Wl,-z,relro,-z,now -Wl,-rpath,/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/lib -Wl,-rpath,/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib" \
+"$@"

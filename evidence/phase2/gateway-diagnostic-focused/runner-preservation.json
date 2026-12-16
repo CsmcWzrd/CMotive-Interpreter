@@ -1,0 +1,31 @@
+{
+  "scope": "Exact executed external focused runner and the prior zero-test startup guard failure; no extra test execution or source modification",
+  "files": [
+    {
+      "original": "/workspace/scratch/91d2091f9332/recovery/gateway-diagnostic-compatibility/run_focused.py",
+      "retained": "executed-runner.py",
+      "bytes": 5902,
+      "sha256": "194008da0c822a7cde62948ca8f864739a4cdf09851fa43f44cb721408c49206",
+      "mode": "0644"
+    },
+    {
+      "original": "/workspace/scratch/91d2091f9332/recovery/gateway-diagnostic-compatibility/runner-startup-attempt1/run_focused.py",
+      "retained": "runner-startup-attempt1/run_focused.py",
+      "bytes": 5353,
+      "sha256": "03c30c2524441d5f347db8f0e9a10bba232f9a9d46e94a599b8a035db8599848",
+      "mode": "0644"
+    },
+    {
+      "original": "/workspace/scratch/91d2091f9332/recovery/gateway-diagnostic-compatibility/runner-startup-attempt1/failure.json",
+      "retained": "runner-startup-attempt1/failure.json",
+      "bytes": 508,
+      "sha256": "cad6ce338418dad46f33889ec959caf719c841f670aa1861892b376637fd8a22",
+      "mode": "0644"
+    }
+  ],
+  "result_sha256": "c27d74dd60bff6768ac1d79a27c234d8be4b877b68715c3fb83a39d558e860c0",
+  "result_status": "PASS",
+  "executed_test_methods": 82,
+  "test_sources_unchanged": true,
+  "source_test_binary_sdk_identity_unchanged": true
+}

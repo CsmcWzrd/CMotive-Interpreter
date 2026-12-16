@@ -1,0 +1,35 @@
+test_nested_runtime_failure_call_stack (__main__.RuntimeDiagnostics.test_nested_runtime_failure_call_stack) ... FAIL
+test_nested_user_exception_and_caught_exception (__main__.RuntimeDiagnostics.test_nested_user_exception_and_caught_exception) ... FAIL
+test_file_append_truncate_failed_open_and_console_destinations (__main__.RuntimeDiagnostics.test_file_append_truncate_failed_open_and_console_destinations) ... ok
+test_write_failure_is_reported_to_application (__main__.RuntimeDiagnostics.test_write_failure_is_reported_to_application) ... ok
+test_binary_stdio_and_eof (__main__.RuntimeDiagnostics.test_binary_stdio_and_eof) ... ok
+test_binary_stdio_rejects_out_of_bounds_count (__main__.RuntimeDiagnostics.test_binary_stdio_rejects_out_of_bounds_count) ... ok
+
+======================================================================
+FAIL: test_nested_runtime_failure_call_stack (__main__.RuntimeDiagnostics.test_nested_runtime_failure_call_stack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_runtime_diagnostics.py", line 70, in test_nested_runtime_failure_call_stack
+    self.assert_stack(self.execute(archive, expected=1), "division")
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_runtime_diagnostics.py", line 63, in assert_stack
+    self.assertTrue(all(at >= 0 for at in positions), text)
+AssertionError: False is not true : CMotive: division by zero
+Call stack:
+current instr.: 'cmotive_entry' pc 3538 ((file unknown):1191)
+
+
+
+======================================================================
+FAIL: test_nested_user_exception_and_caught_exception (__main__.RuntimeDiagnostics.test_nested_user_exception_and_caught_exception)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_runtime_diagnostics.py", line 78, in test_nested_user_exception_and_caught_exception
+    self.assert_stack(self.execute(archive, expected=1), "diagnostic-sentinel")
+  File "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_runtime_diagnostics.py", line 59, in assert_stack
+    self.assertIn(message, text)
+AssertionError: 'diagnostic-sentinel' not found in "CMotive: CMotive user exception\nCall stack:\ncurrent instr.: 'cmotive_entry' pc 4584 ((file unknown):1512)\n\n"
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.390s
+
+FAILED (failures=2)

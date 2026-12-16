@@ -1,0 +1,121 @@
+{
+  "canonical_test_sha256": "8c349f7ca679a7c4fecb9416c8925a021b4ee1694c01ec175793f40e421642ee",
+  "canonical_unchanged": true,
+  "cases": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "/workspace/scratch/91d2091f9332/recovery/apache-observer-correction/owned_child.py",
+        "--",
+        "/proc/self/fd/3"
+      ],
+      "exit_code": 0,
+      "exited_state": "Z",
+      "live_snapshot_accepted": true,
+      "name": "normal_exit_snapshot",
+      "old_second_read_hex": "",
+      "old_two_read_assertion_would_fail": true,
+      "pid": 7,
+      "reaped": true,
+      "retained_snapshot": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "/workspace/scratch/91d2091f9332/recovery/apache-observer-correction/owned_child.py",
+        "--",
+        "/proc/self/fd/3",
+        ""
+      ],
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "/workspace/scratch/91d2091f9332/recovery/apache-observer-correction/owned_child.py",
+        "--",
+        "/proc/self/fd/4"
+      ],
+      "assertion_failure": "Lists differ: [b'--', b'/proc/self/fd/4'] != [b'--', b'/proc/self/fd/3']\n\nFirst differing element 1:\nb'/proc/self/fd/4'\nb'/proc/self/fd/3'\n\n- [b'--', b'/proc/self/fd/4']\n?                         ^\n\n+ [b'--', b'/proc/self/fd/3']\n?                         ^\n",
+      "exit_code": 0,
+      "exited_state": "Z",
+      "live_snapshot_accepted": false,
+      "name": "malformed_descriptor_detected",
+      "old_second_read_hex": "",
+      "old_two_read_assertion_would_fail": true,
+      "pid": 8,
+      "reaped": true,
+      "retained_snapshot": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "/workspace/scratch/91d2091f9332/recovery/apache-observer-correction/owned_child.py",
+        "--",
+        "/proc/self/fd/4",
+        ""
+      ],
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "/workspace/scratch/91d2091f9332/recovery/apache-observer-correction/owned_child.py",
+        "--",
+        "/proc/self/fd/3",
+        "local-metadata-sentinel"
+      ],
+      "assertion_failure": "b'local-metadata-sentinel' unexpectedly found in b'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\\x00/workspace/scratch/91d2091f9332/recovery/apache-observer-correction/owned_child.py\\x00--\\x00/proc/self/fd/3\\x00local-metadata-sentinel\\x00'",
+      "exit_code": 0,
+      "exited_state": "Z",
+      "live_snapshot_accepted": false,
+      "name": "authorization_leak_detected",
+      "old_second_read_hex": "",
+      "old_two_read_assertion_would_fail": true,
+      "pid": 9,
+      "reaped": true,
+      "retained_snapshot": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "/workspace/scratch/91d2091f9332/recovery/apache-observer-correction/owned_child.py",
+        "--",
+        "/proc/self/fd/3",
+        "local-metadata-sentinel",
+        ""
+      ],
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "/workspace/scratch/91d2091f9332/recovery/apache-observer-correction/owned_child.py",
+        "--",
+        "/proc/self/fd/3",
+        "metadata-cookie"
+      ],
+      "assertion_failure": "b'metadata-cookie' unexpectedly found in b'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\\x00/workspace/scratch/91d2091f9332/recovery/apache-observer-correction/owned_child.py\\x00--\\x00/proc/self/fd/3\\x00metadata-cookie\\x00'",
+      "exit_code": 0,
+      "exited_state": "Z",
+      "live_snapshot_accepted": false,
+      "name": "cookie_leak_detected",
+      "old_second_read_hex": "",
+      "old_two_read_assertion_would_fail": true,
+      "pid": 10,
+      "reaped": true,
+      "retained_snapshot": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "/workspace/scratch/91d2091f9332/recovery/apache-observer-correction/owned_child.py",
+        "--",
+        "/proc/self/fd/3",
+        "metadata-cookie",
+        ""
+      ],
+      "status": "PASS"
+    }
+  ],
+  "finished_utc": "2026-12-15T11:01:46.579241+00:00",
+  "format": 1,
+  "inputs": {
+    "after/tests/test_apache_backend.py": "6cc410bcc6407fd81db14e736cd21638bcd2604eaba7193e73c64cc66a40810f",
+    "apache-observer.patch": "509d5392b3631910bf8b36ccd4896f4e181566d33ce99f8a7cb23c88dcaeb142",
+    "before/tests/test_apache_backend.py": "8c349f7ca679a7c4fecb9416c8925a021b4ee1694c01ec175793f40e421642ee",
+    "owned_child.py": "498cd31fc411c915ba9f3dece197b9b89288e48183e91f7044f315a4e2312a73",
+    "run_controls.py": "f4df4eb5e487aa04333d793a96f1ed28281230948e380bca6376af5c5e3b795d"
+  },
+  "scope": "Owned local child processes and the actual staged observer assertions; no HTTP or production qualification",
+  "started_utc": "2026-12-15T11:01:46.508268+00:00",
+  "status": "PASS"
+}

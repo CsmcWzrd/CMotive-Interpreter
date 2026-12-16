@@ -1,0 +1,32 @@
+{
+  "version": "0.7.0-dev",
+  "status": "QUALIFIED_LINUX_PROFILE_AND_DISTRIBUTION_NOT_GA",
+  "production_ready": false,
+  "updated_at_utc": "2026-12-11T06:36:47.261966+00:00",
+  "source_fingerprint": "befcbecd2ed2968a0991e0f60f18a7719bb439a1c568c8b30a9c30c7fa5fa4c9",
+  "test_fingerprint": "b194bf7dbe1e4ccab279bb072366661f43d1be509140aded640594eb2e3a7b3e",
+  "aggregate_jobs": 31,
+  "native_component_results": 32,
+  "sanitized_command_suites": 15,
+  "tsan_components": 8,
+  "tsan_interpreted_suites": 9,
+  "byte_identical_exz_count": 12,
+  "scenarios": 382,
+  "scenario_sections": 19,
+  "leak_checks_completed": 0,
+  "blockers": [
+    "ORIGINAL_LANGUAGE_PARITY",
+    "NATIVE_PLATFORM_QUALIFICATION",
+    "LEAK_QUALIFICATION"
+  ],
+  "finding": "Host console and Parrot output ordering corrected; original failure and final regressions retained.",
+  "next_packet": "F1-P0/P1 isolated native worker lifecycle harness from docs/ITERATION-07-NATIVE-TASK-AUDIT.md; no native callback parallelism claim.",
+  "production_gate_exit_status": 3,
+  "distribution": {
+    "ordinary": "PASS",
+    "optimized_python": "PASS",
+    "checks_per_run": 10,
+    "commands_per_run": 40,
+    "runtime_zip_sha256": "5cfa7ac690c6d4a186e2219ad69b84ab07e5539babf1fa4edc0ae7e7e47af863"
+  }
+}

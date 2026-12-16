@@ -1,0 +1,177 @@
+--- a/lib/imap.c
++++ b/lib/imap.c
+@@ -112,10 +112,11 @@
+   BIT(ssldone);               /* Is connect() over SSL done? */
+   BIT(preauth);               /* Is this connection PREAUTH? */
+   BIT(tls_supported);         /* StartTLS capability supported by server */
+   BIT(login_disabled);        /* LOGIN command disabled by server */
+   BIT(ir_supported);          /* Initial response supported by server */
++  BIT(posttls_capability_received); /* Valid data for the current refresh */
+   BIT(mb_uidvalidity_set);
+ };
+ 
+ /* This IMAP struct is used in the Curl_easy. All IMAP data that is
+    connection-oriented must be in imap_conn to properly deal with the fact that
+@@ -287,10 +288,27 @@
+     return TRUE;
+ 
+   return FALSE;
+ }
+ 
++/* Classify only a current post-STARTTLS CAPABILITY completion. The caller
++ * has already matched the exact command tag. Do not accept an OK prefix. */
++static int imap_posttls_capability_status(const char *line, size_t len)
++{
++  if(len < 5 || line[len - 2] != '\r' || line[len - 1] != '\n' ||
++     memchr(line, 0, len) || memchr(line, '\r', len - 2) ||
++     memchr(line, '\n', len - 2))
++    return -1;
++
++  if(curl_strnequal(line, "OK ", 3))
++    return IMAP_RESP_OK;
++  if(curl_strnequal(line, "NO ", 3) ||
++     (len >= 6 && curl_strnequal(line, "BAD ", 4)))
++    return IMAP_RESP_NOT_OK;
++  return -1;
++}
++
+ /***********************************************************************
+  *
+  * imap_endofresp()
+  *
+  * Checks whether the given string is a valid tagged, untagged or continuation
+@@ -313,10 +331,15 @@
+   id = imapc->resptag;
+   id_len = strlen(id);
+   if(len >= id_len + 1 && !memcmp(id, line, id_len) && line[id_len] == ' ') {
+     line += id_len + 1;
+     len -= id_len + 1;
++
++    if(imapc->state == IMAP_CAPABILITY && imapc->ssldone) {
++      *resp = imap_posttls_capability_status(line, len);
++      return TRUE;
++    }
+ 
+     if(len >= 2 && !memcmp(line, "OK", 2))
+       *resp = IMAP_RESP_OK;
+     else if(len >= 7 && !memcmp(line, "PREAUTH", 7))
+       *resp = IMAP_RESP_PREAUTH;
+@@ -504,10 +527,16 @@
+   CURLcode result = CURLE_OK;
+ 
+   imapc->sasl.authmechs = SASL_AUTH_NONE; /* No known auth. mechanisms yet */
+   imapc->sasl.authused = SASL_AUTH_NONE;  /* Clear the auth. mechanism used */
+   imapc->tls_supported = FALSE;           /* Clear the TLS capability */
++  if(imapc->ssldone) {
++    /* Discard the remaining advertised pre-TLS capabilities. */
++    imapc->login_disabled = FALSE;
++    imapc->ir_supported = FALSE;
++    imapc->posttls_capability_received = FALSE;
++  }
+ 
+   /* Send the CAPABILITY command */
+   result = imap_sendf(data, imapc, "CAPABILITY");
+ 
+   if(!result)
+@@ -1014,20 +1043,101 @@
+   }
+ 
+   return imap_perform_capability(data, imapc);
+ }
+ 
++/* Read exactly the current capability line, not the receive-buffer tail.
++ * The whole atom list must be valid before its capability state is committed.
++ * Unknown atoms are allowed; require either supported base IMAP revision. */
++static CURLcode imap_posttls_capability_data(struct Curl_easy *data,
++                                            struct imap_conn *imapc)
++{
++  const char *line = curlx_dyn_ptr(&imapc->pp.recvbuf);
++  size_t len = imapc->pp.nfinal;
++  size_t pos = 13; /* strlen("* CAPABILITY ") */
++  unsigned short authmechs = SASL_AUTH_NONE;
++  bool revision = FALSE;
++  bool tls_supported = FALSE;
++  bool login_disabled = FALSE;
++  bool ir_supported = FALSE;
++
++  if(len > curlx_dyn_len(&imapc->pp.recvbuf) || len < 16 ||
++     line[len - 2] != '\r' || line[len - 1] != '\n' ||
++     memcmp(line, "* ", 2) || !curl_strnequal(line + 2, "CAPABILITY ", 11))
++    goto invalid;
++
++  len -= 2; /* exclude the current line's CRLF */
++  while(pos < len) {
++    size_t start = pos;
++    size_t wordlen;
++    while(pos < len && line[pos] != ' ') {
++      unsigned char c = (unsigned char)line[pos];
++      if(c < 0x21 || c > 0x7e || strchr("(){%*\"\\]", c))
++        goto invalid;
++      pos++;
++    }
++    wordlen = pos - start;
++    if(!wordlen)
++      goto invalid;
++
++    if(wordlen == 9 &&
++       (curl_strnequal(line + start, "IMAP4rev1", 9) ||
++        curl_strnequal(line + start, "IMAP4rev2", 9)))
++      revision = TRUE;
++    else if(wordlen == 8 && curl_strnequal(line + start, "STARTTLS", 8))
++      tls_supported = TRUE;
++    else if(wordlen == 13 &&
++            curl_strnequal(line + start, "LOGINDISABLED", 13))
++      login_disabled = TRUE;
++    else if(wordlen == 7 && curl_strnequal(line + start, "SASL-IR", 7))
++      ir_supported = TRUE;
++    else if(wordlen > 5 && curl_strnequal(line + start, "AUTH=", 5)) {
++      size_t llen;
++      unsigned short mechbit =
++        Curl_sasl_decode_mech(line + start + 5, wordlen - 5, &llen);
++      if(mechbit && llen == wordlen - 5)
++        authmechs |= mechbit;
++    }
++
++    if(pos < len && ++pos == len)
++      goto invalid; /* no trailing separator */
++  }
++  if(!revision)
++    goto invalid;
++
++  imapc->sasl.authmechs = authmechs;
++  imapc->tls_supported = tls_supported;
++  imapc->login_disabled = login_disabled;
++  imapc->ir_supported = ir_supported;
++  imapc->posttls_capability_received = TRUE;
++  return CURLE_OK;
++
++invalid:
++  failf(data, "Invalid post-STARTTLS CAPABILITY data");
++  return CURLE_WEIRD_SERVER_REPLY;
++}
++
+ /* For CAPABILITY responses */
+ static CURLcode imap_state_capability_resp(struct Curl_easy *data,
+                                            struct imap_conn *imapc,
+                                            int imapcode,
+                                            imapstate instate)
+ {
+   CURLcode result = CURLE_OK;
+   const char *line = curlx_dyn_ptr(&imapc->pp.recvbuf);
+ 
+   (void)instate;
++
++  if(imapc->ssldone) {
++    if(imapcode == '*')
++      return imap_posttls_capability_data(data, imapc);
++    if(imapcode != IMAP_RESP_OK || !imapc->posttls_capability_received) {
++      failf(data, "Post-STARTTLS CAPABILITY refresh failed");
++      return CURLE_WEIRD_SERVER_REPLY;
++    }
++    return imap_perform_authentication(data, imapc);
++  }
+ 
+   /* Do we have an untagged response? */
+   if(imapcode == '*') {
+     line += 2;
+ 

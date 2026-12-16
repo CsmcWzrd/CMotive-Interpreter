@@ -1,0 +1,121 @@
+{
+  "status": "FAIL",
+  "scope": "Linux native components; full Parrot ASan/UBSan",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.64"
+  },
+  "commands": [
+    {
+      "name": "compiler-version",
+      "command": [
+        "cc",
+        "--version"
+      ],
+      "exit": 0,
+      "seconds": 0.004,
+      "log": "evidence/native-components-compiler-version.log",
+      "log_sha256": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc"
+    },
+    {
+      "name": "lsan-probe-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O0",
+        "-g",
+        "-fsanitize=address,undefined",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native-components-adz5xa5a/sanitizer_probe.c",
+        "-o",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native-components-adz5xa5a/sanitizer_probe"
+      ],
+      "exit": 0,
+      "seconds": 0.114,
+      "log": "evidence/native-components-lsan-probe-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "lsan-clean",
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native-components-adz5xa5a/sanitizer_probe"
+      ],
+      "exit": 1,
+      "seconds": 0.016,
+      "log": "evidence/native-components-lsan-clean.log",
+      "log_sha256": "758c1e0a68141bd09e5653a362159bbfe19cecbe9c0ed102da0b341d80bc0a41"
+    },
+    {
+      "name": "lsan-intentional-leak",
+      "command": [
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native-components-adz5xa5a/sanitizer_probe",
+        "leak"
+      ],
+      "exit": 1,
+      "seconds": 0.016,
+      "log": "evidence/native-components-lsan-intentional-leak.log",
+      "log_sha256": "7f82389ec2eb40a4ca622b3e78937c766b368a0e948721fe518864bf9ebfd831"
+    },
+    {
+      "name": "parrot-patches",
+      "command": [
+        "perl",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/tools/apply_parrot_patches.pl",
+        "/workspace/scratch/91d2091f9332/cmotive-phase2/build/native-components-adz5xa5a/instrumented/parrot-master"
+      ],
+      "exit": 0,
+      "seconds": 0.215,
+      "log": "evidence/native-components-parrot-patches.log",
+      "log_sha256": "b5bfaf9996d1b21358a7959031e43e0e20a09e01dc0359c794fa2770729f99ac"
+    },
+    {
+      "name": "parrot-sanitizer-configure",
+      "command": [
+        "perl",
+        "Configure.pl",
+        "--nomanicheck",
+        "--without-gmp",
+        "--without-libffi",
+        "--without-icu",
+        "--without-gettext",
+        "--without-opengl",
+        "--without-readline",
+        "--without-pcre",
+        "--without-zlib",
+        "--cc=cc",
+        "--link=cc",
+        "--ld=cc",
+        "--ccflags=-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all",
+        "--linkflags=-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all",
+        "--ldflags=-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all",
+        "--prefix=/workspace/scratch/91d2091f9332/cmotive-phase2/build/native-components-adz5xa5a/instrumented-install"
+      ],
+      "exit": 0,
+      "seconds": 7.283,
+      "log": "evidence/native-components-parrot-sanitizer-configure.log",
+      "log_sha256": "9c8d736f4e9e2cb34758eb5820633c759b76b0d0dd994a7fefb1334fa4f2d882"
+    }
+  ],
+  "components": [],
+  "blocked_checks": [
+    "LeakSanitizer: host thread-suspension restriction"
+  ],
+  "limitations": [
+    "Retained-allocation counters do not replace LeakSanitizer.",
+    "This suite does not establish race freedom or native support on other hosts.",
+    "The separate broad upstream suite includes its own skips, TODOs and host blocks."
+  ],
+  "source_fingerprint": "9ba89eab017a51367376f198e369ef097ca0a06e8b335e59e69016200c0ec5ff",
+  "test_fingerprint": "7e737b63fb8934b55d1bae9abb86fe867d0edee25dd7bd6ba81fdb097e792a6e",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "work_directory": "build/native-components-adz5xa5a",
+  "patch_manifest_sha256": "d0a72848b42985ab0598396585157af3272100b248661242b7eb842fa880ffe7",
+  "ordinary_runtime_sha256": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+  "leak_sanitizer": {
+    "status": "BLOCKED",
+    "reason": "Independent clean and intentional-leak probes both fail thread suspension/ptrace permissions.",
+    "claimed_leak_checks": 0
+  },
+  "error": "qualification interrupted before all required results",
+  "elapsed_seconds": 79.597
+}

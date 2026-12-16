@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "scope": "Read-only catalog/AST reference validation after the HTTP/2 fixture edit; not product execution",
+  "product_runs": 0,
+  "scenarios": 510,
+  "sections": 27,
+  "network_backend_ownership_method_references": 113,
+  "catalog_receipt_refresh_required": false,
+  "catalog_receipt_rewritten": false,
+  "existing_receipt_sha256": "1fae6214353a0f06aa61cf97771b5447d07f2c01ab28c5488549a8aeb0932be9",
+  "catalog_sha256": {
+    "docs/TEST-SCENARIOS.csv": "fb96addc3909f64343c4a13c099357a64b654c26a53af916ac760abaec2d58cf",
+    "docs/TEST-SCENARIOS.md": "0337fe57fa6bf0fef4d5e8930f8ced529a05e1ecfc4fa09a8725a1fed3af5032"
+  },
+  "method_counts": {
+    "tests/test_network_transfer.py": 48,
+    "tests/test_ssh_snmp.py": 9,
+    "tests/test_tls_quic.py": 5,
+    "tests/test_web_backend.py": 14,
+    "tests/test_backend_services.py": 9,
+    "tests/test_database.py": 12,
+    "tests/test_noncopyable.py": 16
+  },
+  "referenced_test_sha256": {
+    "tests/test_network_transfer.py": "c05941fc5aec21f6e4a670dbca3e8e063ef91ee4512f488a24f406071d54aad9",
+    "tests/test_ssh_snmp.py": "8a877c8f8736deaa71b1a42a0b5e65125dde69c24e9681d41d9074caffadb02f",
+    "tests/test_tls_quic.py": "83127966f6194cd14995bb5d6140c305bae9664469f776833fdf64810dd5a5ba",
+    "tests/test_web_backend.py": "2fe33ffe5821e30a3e673e6b307150f0978a3a829dba05d6e1ac9a9c68b088cf",
+    "tests/test_backend_services.py": "395de4e7e3106da9e82d1f82f783a54033b311c533a76670b3aecdfd748eae5c",
+    "tests/test_database.py": "4fe0352dfaf7be8afb6251b78e7e97561955b992151618638989b58c36ea7d0c",
+    "tests/test_noncopyable.py": "6645dbcc40410e17bc229564808d00b40d799dee5eba1c63419fd68152ff4385"
+  },
+  "http2_fixture_sha256": "a9e07aa1147f58a72fbe84259fdaccd846c2bfa2245dd8037b77371805d4f094",
+  "source_fingerprint": "98a6647dfeb06336483407203172a99eee3038c787c0e49b55a15f1f4921f29a",
+  "test_fingerprint": "eae378863f73398234392d1aea0550bb9091af1e3e45b48a02c3fbb661e54571",
+  "check_harness_sha256": "29a2450a695933b3f5f4ff3cd2a7e055cc51140d409e3bd67495e8538dbf90c4",
+  "validation_basis": "Retained catalog hashes, exact Markdown/CSV equivalence and the existing generator's AST method-mapping contract",
+  "inputs_unchanged": true
+}

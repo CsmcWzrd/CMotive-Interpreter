@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "status": "PASS",
+  "scope": "corrected focused runtime controls; previously built external candidate compiler unchanged",
+  "full_qualification": false,
+  "canonical_modified": false,
+  "provider_rebuilt": false,
+  "prior_build_and_xml_result": "/workspace/scratch/91d2091f9332/recovery/managed-host-null-correction/attempt1-fixture-correction/focused-result.json",
+  "prior_result_sha256": "0712156ad30d694186806197496da849a8dc13e52a90aa2693e3eff7ee2c3d22",
+  "prior_control_failure_preserved": true,
+  "test_fixture_correction": "Use a runtime Int zero delta, because literal zero is a null pointer constant under the existing compiler pointer-addition rules.",
+  "test_before_sha256": "75e52c83969864841318f43c30c753ff3530839ff231723dff31c683a954c993",
+  "test_after_sha256": "7c61f74f04af48415e1365108db13fdaa959266aee8840c3128e446c88a3d307",
+  "compiler_sha256": "ce9448a8f9943a9f29a3afc4bc21236b3e2a7a54b011fdf3c5f0e0d94db62c33",
+  "staged_compiler_source_sha256": "a0481d127b3b9102578bc677140b2b00228bc25055e4358312447ec38de8be2f",
+  "canonical_compiler_source_sha256": "ce1e1eff671bfc405788182f97aada5882f8b1df5467370ee9d7dbe5eda89438",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/workspace/scratch/91d2091f9332/recovery/managed-host-null-correction/after/tests/test_compiler_semantics.py",
+    "CompilerSemantics.test_null_host_arguments_reach_managed_gateway",
+    "CompilerSemantics.test_host_preflight_preserves_nonnull_lifetime_and_pointer_bounds",
+    "CompilerSemantics.test_valid_host_ranges_references_and_null_free_are_preserved"
+  ],
+  "exit_code": 0,
+  "stdout": "/workspace/scratch/91d2091f9332/recovery/managed-host-null-correction/focused-logs/host-null-lifetime-range-controls-attempt2.stdout",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr": "/workspace/scratch/91d2091f9332/recovery/managed-host-null-correction/focused-logs/host-null-lifetime-range-controls-attempt2.stderr",
+  "stderr_sha256": "231d347f5c5dc7559c067d9fd80e10d6e5af4fc9e496d3fc81fbf5c91ce68ded",
+  "seconds": 1.2845
+}

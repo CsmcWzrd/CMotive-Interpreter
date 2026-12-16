@@ -1,0 +1,40 @@
+{
+  "command": [
+    "make",
+    "test"
+  ],
+  "test_jobs": 2,
+  "exit_code": 2,
+  "seconds": 127.276,
+  "log": "evidence/parrot-upstream-full-sanitizer-qualified.log",
+  "log_sha256": "06de04036c630add844d66314fcdd94ab5c7115458a0a83c0b7d8a22edff3423",
+  "runtime_sha256": "d50dfa30a031ccee0f0521cbde525d57f24a2dfe14761c4eb12528e505599d87",
+  "env": {
+    "ASAN_OPTIONS": "detect_leaks=0:detect_stack_use_after_return=0",
+    "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+  },
+  "deterministic_regressions": [
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-g",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/include",
+        "tests/test_parrot_random.c",
+        "-L/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib",
+        "-lparrot",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/test_parrot_random"
+      ],
+      "compile_exit": 0,
+      "exit_code": 0,
+      "stdout": "PASS: 10000 deterministic rand48 oracle checks\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -9,6 +9,8 @@ import re
 import shutil
 import subprocess
 import sys
+import curl_patch
+import backend_providers
 
 BASE = Path(__file__).resolve().parent
 SYSTEM_LIBRARIES = {"libc.so.6", "libm.so.6", "libdl.so.2", "libpthread.so.0", "librt.so.1",
@@ -35,16 +37,18 @@ def audit(prefix, env):
     entries = []
     for path in elf_files(prefix):
         dynamic = run(["readelf", "-d", str(path)], env)
-        if "(NEEDED)" not in dynamic:
-            continue
-        loaded = run(["ldd", str(path)], env)
+        # The real ICU data DSO can have no DT_NEEDED entries. Retain its
+        # observed SONAME/hash without trying to run ldd on a static data image.
+        needed = re.findall(r"\(NEEDED\).*?\[(.*?)\]", dynamic)
+        loaded = run(["ldd", str(path)], env) if needed else ""
         if "not found" in loaded:
             raise RuntimeError("Unresolved native dependency: " + loaded)
         for name, destination in re.findall(r"^\s*(\S+)\s+=>\s+(\S+)", loaded, re.M):
             if name not in SYSTEM_LIBRARIES and not Path(destination).resolve().is_relative_to(prefix.resolve()):
                 raise RuntimeError("Unexpected system-library fallback for " + str(path) + ": " + name + " => " + destination)
         entries.append({"path": str(path.relative_to(prefix)), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                        "needed": re.findall(r"\(NEEDED\).*?\[(.*?)\]", dynamic),
+                        "needed": needed,
+                        "soname": next(iter(re.findall(r"\(SONAME\).*?\[(.*?)\]", dynamic)), None),
                         "runpath": re.findall(r"\((?:RUNPATH|RPATH)\).*?\[(.*?)\]", dynamic), "loader": loaded})
     return entries
 
@@ -55,12 +59,19 @@ def main():
     parser.add_argument("--audit-only", action="store_true")
     args = parser.parse_args()
     prefix = args.prefix.resolve()
-    for required in ("lib/libcurl.so", "lib/libsqlite3.so", "include/sqlite3.h", "bin/cmotive-network-probe"):
+    if args.audit_only:
+        curl_patch.verify_sdk(BASE, prefix)
+        backend_providers.verify_sdk(BASE, prefix)
+    for required in ("lib/libcurl.so", "lib/libsqlite3.so", "include/sqlite3.h", "bin/cmotive-network-probe",
+                     "lib/libxml2.so.16", "lib/libpcre2-8.so.0", "lib/libicuuc.so.79",
+                     "lib/libicudata.so.79", "bin/cmotive-backend-probe"):
         if not (prefix / required).is_file():
             raise SystemExit("SDK missing required artifact: " + str(prefix / required))
     env = os.environ.copy()
-    for variable in ("LD_LIBRARY_PATH", "LD_PRELOAD", "DYLD_LIBRARY_PATH"):
-        env.pop(variable, None)
+    for variable in list(env):
+        if variable.startswith(("LD_", "DYLD_")) or variable in {
+                "OPENSSL_CONF", "OPENSSL_CONF_INCLUDE", "OPENSSL_MODULES", "ICU_DATA"}:
+            env.pop(variable, None)
     commands = []
     materialized = []
     removed_libtool_metadata = []
@@ -99,11 +110,15 @@ def main():
             removed_libtool_metadata.append(str(path.relative_to(prefix)))
             path.unlink()
     original = audit(prefix, env)
+    backend_original = backend_providers.validate_probe(json.loads(run([str(prefix / "bin/cmotive-backend-probe")], env)))
     target = BASE / "build/relocated-sdk"
     if target.exists():
         shutil.rmtree(target)
     shutil.copytree(prefix, target, symlinks=True)
     moved = audit(target, env)
+    backend_moved = backend_providers.validate_probe(json.loads(run([str(target / "bin/cmotive-backend-probe")], env)))
+    if backend_moved != backend_original:
+        raise RuntimeError("Backend provider feature/data result changed after SDK relocation")
     capabilities = run([str(target / "bin/curl"), "--version"], env)
     openssl = run([str(target / "bin/openssl"), "version", "-a"], env)
     feature_probe = run([str(target / "bin/cmotive-network-probe")], env)
@@ -118,6 +133,7 @@ def main():
             raise RuntimeError("Missing curl protocol: " + protocol)
     report = {"prefix": str(prefix), "relocated_prefix": str(target), "commands": commands,
               "original": original, "relocated": moved, "curl_version": capabilities,
+              "backend_feature_probe_original": backend_original, "backend_feature_probe": backend_moved,
               "openssl_version": openssl, "feature_probe": feature_probe, "loader_overrides_removed": True,
               "materialized_soname_aliases": materialized, "removed_libtool_metadata": removed_libtool_metadata,
               "system_runtime_allowlist": sorted(SYSTEM_LIBRARIES), "passed": True}

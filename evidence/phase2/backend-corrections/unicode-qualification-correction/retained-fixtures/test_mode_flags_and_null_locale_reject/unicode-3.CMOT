@@ -1,0 +1,6 @@
+#####CMotive
+Plugin Sys::Unicode;
+Plugin Sys::File;
+I32 main () {u:Sys::Unicode; input:Uchar[1]={73};output:Uchar[1]={165};
+            If(u.Lower(input,1,Null,output,1)!=-11005 || output[0]!=165) {Return 1;} Return 0;}
+#####CMotive-End

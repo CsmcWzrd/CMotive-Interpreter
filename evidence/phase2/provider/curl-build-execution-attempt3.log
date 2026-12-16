@@ -1,0 +1,275 @@
+START curl-patch-curl-modified-fz_w3wzu
+{"label": "curl-patch-curl-modified-fz_w3wzu", "command": ["patch", "--batch", "--forward", "--fuzz=0", "--no-backup-if-mismatch", "-p1", "-i", "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/curl-8.24.0-imap-capability-v2.patch"], "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/curl-modified-fz_w3wzu/curl-8.24.0", "environment_overrides": {"PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback", "PKG_CONFIG_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig", "LD_LIBRARY_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib", "LANG": "C", "LC_ALL": "C"}, "exit_status": 0, "elapsed_seconds": 0.0, "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/curl-patch-curl-modified-fz_w3wzu.log"}
+START curl-configure
+{"label": "curl-configure", "command": ["./configure", "--prefix=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install", "--libdir=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib", "--enable-shared", "--disable-static", "--disable-manual", "--with-openssl=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install", "--with-nghttp2=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install", "--with-nghttp3=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install", "--with-ngtcp2=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install", "--with-libssh=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install", "--without-libssh2", "--with-zlib=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install", "--without-brotli", "--without-zstd", "--without-libpsl", "--without-libidn2", "--disable-ldap", "--disable-ldaps", "--without-librtmp", "--without-gssapi", "--enable-threaded-resolver", "--with-ca-bundle=/etc/ssl/certs/ca-certificates.crt", "--with-ca-path=/etc/ssl/certs"], "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/curl-modified-fz_w3wzu/curl-8.24.0", "environment_overrides": {"PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback", "PKG_CONFIG_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/pkgconfig", "LD_LIBRARY_PATH": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib", "LANG": "C", "LC_ALL": "C"}, "exit_status": 1, "elapsed_seconds": 21.81, "log": "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/logs/curl-configure.log"}
+ocket can be linked... no
+checking if closesocket might be used... no
+checking for sys/types.h... (cached) yes
+checking if CloseSocket can be linked... no
+checking if CloseSocket might be used... no
+checking for sys/types.h... (cached) yes
+checking for unistd.h... (cached) yes
+checking for fcntl.h... (cached) yes
+checking if fcntl can be linked... yes
+checking if fcntl is prototyped... yes
+checking if fcntl is compilable... yes
+checking if fcntl usage allowed... yes
+checking if fcntl might be used... yes
+checking if fcntl O_NONBLOCK is compilable... yes
+checking if fcntl O_NONBLOCK usage allowed... yes
+checking if fcntl O_NONBLOCK might be used... yes
+checking whether build target is a native Windows one... (cached) no
+checking for sys/types.h... (cached) yes
+checking for netdb.h... (cached) yes
+checking if freeaddrinfo can be linked... yes
+checking if freeaddrinfo is prototyped... yes
+checking if freeaddrinfo is compilable... yes
+checking if freeaddrinfo usage allowed... yes
+checking if freeaddrinfo might be used... yes
+checking for sys/types.h... (cached) yes
+checking for sys/xattr.h... yes
+checking if fsetxattr can be linked... yes
+checking if fsetxattr is prototyped... yes
+checking if fsetxattr takes 5 args.... yes
+checking if fsetxattr is compilable... yes
+checking if fsetxattr usage allowed... yes
+checking if fsetxattr might be used... yes
+checking for sys/types.h... (cached) yes
+checking if getaddrinfo can be linked... yes
+checking if getaddrinfo is prototyped... yes
+checking if getaddrinfo is compilable... yes
+checking if getaddrinfo seems to work... yes
+checking if getaddrinfo usage allowed... yes
+checking if getaddrinfo might be used... yes
+checking if getaddrinfo is thread-safe... yes
+checking if gethostbyname_r can be linked... yes
+checking if gethostbyname_r is prototyped... yes
+checking if gethostbyname_r takes 3 args.... no
+checking if gethostbyname_r takes 5 args.... no
+checking if gethostbyname_r takes 6 args.... yes
+checking if gethostbyname_r is compilable... yes
+checking if gethostbyname_r usage allowed... yes
+checking if gethostbyname_r might be used... yes
+checking if gethostname can be linked... yes
+checking if gethostname is prototyped... yes
+checking if gethostname is compilable... yes
+checking for gethostname arg 2 data type... size_t
+checking if gethostname usage allowed... yes
+checking if gethostname might be used... yes
+checking for sys/types.h... (cached) yes
+checking for netinet/in.h... (cached) yes
+checking for ifaddrs.h... yes
+checking if getifaddrs can be linked... yes
+checking if getifaddrs is prototyped... yes
+checking if getifaddrs is compilable... yes
+checking if getifaddrs seems to work... no
+checking if getifaddrs might be used... no
+checking if getpeername can be linked... yes
+checking if getpeername is prototyped... yes
+checking if getpeername is compilable... yes
+checking if getpeername usage allowed... yes
+checking if getpeername might be used... yes
+checking if getsockname can be linked... yes
+checking if getsockname is prototyped... yes
+checking if getsockname is compilable... yes
+checking if getsockname usage allowed... yes
+checking if getsockname might be used... yes
+checking for sys/types.h... (cached) yes
+checking if gmtime_r can be linked... yes
+checking if gmtime_r is prototyped... yes
+checking if gmtime_r is compilable... yes
+checking if gmtime_r seems to work... yes
+checking if gmtime_r usage allowed... yes
+checking if gmtime_r might be used... yes
+checking for sys/types.h... (cached) yes
+checking for unistd.h... (cached) yes
+checking for sys/ioctl.h... (cached) yes
+checking for stropts.h... no
+checking if ioctl can be linked... yes
+checking if ioctl is prototyped... yes
+checking if ioctl is compilable... yes
+checking if ioctl usage allowed... yes
+checking if ioctl might be used... yes
+checking if ioctl FIONBIO is compilable... yes
+checking if ioctl FIONBIO usage allowed... yes
+checking if ioctl FIONBIO might be used... yes
+checking if ioctl SIOCGIFADDR is compilable... yes
+checking if ioctl SIOCGIFADDR usage allowed... yes
+checking if ioctl SIOCGIFADDR might be used... yes
+checking if ioctlsocket can be linked... no
+checking if ioctlsocket might be used... no
+checking if IoctlSocket can be linked... no
+checking if IoctlSocket might be used... no
+checking if localtime_r can be linked... yes
+checking if localtime_r is prototyped... yes
+checking if localtime_r is compilable... yes
+checking if localtime_r seems to work... yes
+checking if localtime_r usage allowed... yes
+checking if localtime_r might be used... yes
+checking if memrchr can be linked... yes
+checking if memrchr is prototyped... yes
+checking if memrchr is compilable... yes
+checking if memrchr usage allowed... yes
+checking if memrchr might be used... yes
+checking for sys/types.h... (cached) yes
+checking if sigaction can be linked... yes
+checking if sigaction is prototyped... yes
+checking if sigaction is compilable... yes
+checking if sigaction usage allowed... yes
+checking if sigaction might be used... yes
+checking if siginterrupt can be linked... yes
+checking if siginterrupt is prototyped... yes
+checking if siginterrupt is compilable... yes
+checking if siginterrupt usage allowed... yes
+checking if siginterrupt might be used... yes
+checking if signal can be linked... yes
+checking if signal is prototyped... yes
+checking if signal is compilable... yes
+checking if signal usage allowed... yes
+checking if signal might be used... yes
+checking for sys/types.h... (cached) yes
+checking if sigsetjmp can be linked... no
+checking if sigsetjmp seems a macro... yes
+checking if sigsetjmp is compilable... yes
+checking if sigsetjmp usage allowed... yes
+checking if sigsetjmp might be used... yes
+checking if socket can be linked... yes
+checking if socket is prototyped... yes
+checking if socket is compilable... yes
+checking if socket usage allowed... yes
+checking if socket might be used... yes
+checking if socketpair can be linked... yes
+checking if socketpair is prototyped... yes
+checking if socketpair is compilable... yes
+checking if socketpair usage allowed... yes
+checking if socketpair might be used... yes
+checking if strerror_r can be linked... yes
+checking if strerror_r is prototyped... yes
+checking if strerror_r is compilable... yes
+checking if strerror_r is glibc like... yes
+checking if strerror_r seems to work... yes
+checking if strerror_r usage allowed... yes
+checking if strerror_r might be used... yes
+checking for accept4... yes
+checking for eventfd... yes
+checking for fnmatch... yes
+checking for geteuid... yes
+checking for getpass_r... no
+checking for getppid... yes
+checking for getpwuid... yes
+checking for getpwuid_r... yes
+checking for getrlimit... yes
+checking for mach_absolute_time... no
+checking for pipe... yes
+checking for poll... yes
+checking for sendmmsg... yes
+checking for sendmsg... yes
+checking for setlocale... yes
+checking for setrlimit... yes
+checking for utime... yes
+checking for utimes... yes
+checking for pipe2... yes
+checking for fchmod... yes
+checking for gettimeofday... yes
+checking for if_nametoindex... yes
+checking for realpath... yes
+checking for sched_yield... yes
+checking if strcasecmp can be linked... yes
+checking if strcasecmp is prototyped... yes
+checking if strcasecmp is compilable... yes
+checking if strcasecmp usage allowed... yes
+checking if strcasecmp might be used... yes
+checking if strcmpi can be linked... no
+checking if strcmpi might be used... no
+checking if stricmp can be linked... no
+checking if stricmp might be used... no
+checking if memset_s can be linked... no
+checking if memset_s might be used... no
+checking if explicit_bzero can be linked... yes
+checking if explicit_bzero is prototyped... yes
+checking if explicit_bzero is compilable... yes
+checking if explicit_bzero might be used... yes
+checking for fseeko... yes
+checking for gcc options needed to detect all undeclared functions... none needed
+checking whether fseeko is declared... yes
+checking how to set a socket into non-blocking mode... fcntl O_NONBLOCK
+checking whether to enable the threaded resolver... yes
+checking for pthread.h... yes
+checking for pthread_create... yes
+checking for dirent.h... yes
+checking for opendir... yes
+checking convert -I options to -isystem... yes
+checking whether to enable curl_easy_setopt()/curl_easy_getinfo() type checking... yes
+checking whether to enable verbose strings... yes
+checking whether to enable SSPI support (Windows native builds only)... no
+checking whether to enable basic authentication method... yes
+checking whether to enable bearer authentication method... yes
+checking whether to enable digest authentication method... yes
+checking whether to enable kerberos authentication method... yes
+checking whether to enable negotiate authentication method... yes
+checking whether to enable aws-sigv4 methods... yes
+checking whether to enable HTTP Message Signatures (RFC 9421)... no
+checking whether to enable Unix domain sockets... auto
+checking for struct sockaddr_un.sun_path... yes
+checking whether to support cookies... yes
+checking whether to support socketpair... yes
+checking whether to support HTTP authentication... yes
+checking whether to support DoH... yes
+checking whether to support the MIME API... yes
+checking whether to support binding connections locally... yes
+checking whether to support the form API... yes
+checking whether to support date parsing... yes
+checking whether to support netrc parsing... yes
+checking whether to support progress-meter... yes
+checking whether to support the SHA-512/256 hash algorithm... yes
+checking whether to support DNS shuffling... yes
+checking whether to support curl_easy_option*... yes
+checking whether to support alt-svc... yes
+checking whether to support headers-api... yes
+checking whether to support HSTS... yes
+checking whether to enable HTTPS-RR support... no
+checking for SSL_set0_wbio... yes
+checking whether to support WebSockets... yes
+checking whether hiding of library internal symbols does actually happen... yes
+checking if this build supports HTTPS-proxy... yes
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating docs/Makefile
+config.status: creating docs/examples/Makefile
+config.status: creating docs/libcurl/Makefile
+config.status: creating docs/libcurl/opts/Makefile
+config.status: creating docs/cmdline-opts/Makefile
+config.status: creating include/Makefile
+config.status: creating include/curl/Makefile
+config.status: creating src/Makefile
+config.status: creating lib/Makefile
+config.status: creating scripts/Makefile
+config.status: creating lib/libcurl.vers
+config.status: creating tests/Makefile
+config.status: creating tests/config
+config.status: creating tests/configurehelp.pm
+config.status: creating tests/certs/Makefile
+config.status: creating tests/data/Makefile
+config.status: creating tests/http/config.ini
+config.status: creating tests/http/Makefile
+config.status: creating tests/libtest/Makefile
+config.status: creating tests/perf/Makefile
+config.status: creating tests/server/Makefile
+config.status: creating tests/tunit/Makefile
+config.status: creating tests/unit/Makefile
+config.status: creating projects/Makefile
+config.status: creating projects/vms/Makefile
+config.status: creating curl-config
+config.status: creating libcurl.pc
+config.status: creating lib/curl_config.h
+config.status: executing depfiles commands
+config.status: error: in `/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/build/curl-modified-fz_w3wzu/curl-8.24.0':
+config.status: error: Something went wrong bootstrapping makefile fragments
+    for automatic dependency tracking.  If GNU make was not used, consider
+    re-running the configure script with MAKE="gmake" (or whatever is
+    necessary).  You can also try re-running configure with the
+    '--disable-dependency-tracking' option to at least be able to build
+    the package (albeit without support for automatic dependency tracking).
+See `config.log' for more details
+

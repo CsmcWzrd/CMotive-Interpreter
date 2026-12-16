@@ -1,10 +1,18 @@
-# CMotive-And-Objective interpreter edition
+# CMotive-C-Frontend: interpreter phase two
 
-Version **0.8.0-dev**. This development release implements the isolated CMotive
+Version **0.9.0-dev — interpreter phase two**. This development release implements the isolated CMotive
 interpreter profile using the supplied **Parrot 8.2 VM**. Its production status
 is determined by executed evidence in `PRODUCTION-READINESS.json`, rather than
 by a release name or iteration count. Read `VERIFICATION.md` for the tested
 scope and remaining qualifications.
+
+Phase two integrates source-built XML, regular-expression and Unicode providers,
+explicit IMAP4rev2 capability selection, file/console logging, binary stream I/O,
+runtime failure call stacks, and an Apache 2 backend. Apache runs each request in
+an isolated CMotive child process; its worker threads can serve concurrent
+requests without sharing a Parrot interpreter. Direct concurrent in-process
+embedding remains a separate requirement. Start with
+[the phase-two guide](docs/PHASE2-GUIDE.md) and [Apache setup](apache/README.md).
 
 ## Commands and interpreted images
 
@@ -33,9 +41,19 @@ library are not part of the application execution path.
 Keep the entire extracted distribution tree together when moving it, including
 `bin/`, `lib/`, `libexec/`, `stdlib/` and the private SDK under
 `3rd_party/install/`. The executed binary target is the recorded Linux x86_64 host.
-It requires compatible glibc, libm and system `liblzma.so.5`. Other distributions
-may require a source rebuild. Native Windows, macOS and ARM execution requires
-its own build and qualification receipt.
+It requires compatible glibc, libm, system `liblzma.so.5`, `libstdc++.so.6` and
+`libgcc_s.so.1`. The C++ runtime dependencies enter through the compiled ICU
+common library even though CMotive's adapter uses ICU's C API. The included
+Apache SDK also requires the system `libcrypt.so.1` ABI.
+
+This bundle was built and exercised on Debian 13 with glibc 2.41 and GCC 14.2.0.
+Read-only inspection of all 122 shipped ELF paths (75 distinct file contents)
+observed required symbol versions through **GLIBC_2.38**, **GLIBCXX_3.4.30**,
+**CXXABI_1.3.9** and **GCC_3.0**. These are observed symbol-version lower bounds;
+they do not establish compatibility with every other distribution. Rebuild
+from source when the destination cannot satisfy the required ABIs. Native
+Windows, macOS and ARM execution requires its own build and qualification
+receipt.
 
 Diagnostic builds can also retain the system `libcrypt.so.1` ABI inherited by
 Parrot's link configuration. The loader audit recognizes that exact optional OS

@@ -1,0 +1,15 @@
+#####CMotive
+Plugin Sys::IO;
+Plugin Sys::File;
+Plugin Sys::Thread;
+I32 main argc:I32 argv:Char** () {
+If (argc!=2) { Return 1; } 
+input:IStream; output:OStream; metadata:File; json:Uchar[65536]; count:Int;
+If (!metadata.open(argv[1],"rb")) { Return 4; }
+count=metadata.read(json,65535); If (count<=0 || metadata.close()!=0) { Return 5; }
+Println("Content-Type: application/octet-stream"); Println("");
+If (output.WriteBytes(json,count)!=count) { Return 6; } Println("");
+data:Uchar[97];
+While ((count=input.ReadBytes(data,97))>0) { If (output.WriteBytes(data,count)!=count) { Return 2; } }
+If (count<0) { Return 3; } Return 0; }
+#####CMotive-End

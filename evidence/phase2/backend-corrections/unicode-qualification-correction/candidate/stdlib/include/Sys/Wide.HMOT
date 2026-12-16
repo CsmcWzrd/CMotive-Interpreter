@@ -1,0 +1,441 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_WIDE_HMOT
+#define CMOTIVE_SYS_WIDE_HMOT
+Package Sys::Wide {
+// Managed code-unit algorithms; every index is checked by the interpreter.
+Uint cmotive_lib_wide16_len s : Char16* () {
+    If (s == Null) { Return 0; }
+    n : Uint = 0; While (s[n] != 0) { n++; } Return n;
+}
+Int32 cmotive_lib_wide16_cmp a : Char16* b : Char16* () {
+    i : Uint = 0; While (1) {
+        x : Uint32 = 0; y : Uint32 = 0;
+        If (a != Null) { x = a[i]; } If (b != Null) { y = b[i]; }
+        If (x < y) { Return -1; } If (x > y) { Return 1; }
+        If (x == 0) { Return 0; } i++;
+    } Return 0;
+}
+Int32 cmotive_lib_wide16_ncmp a : Char16* b : Char16* n : Uint () {
+    i : Uint = 0; While (i < n) {
+        x : Uint32 = 0; y : Uint32 = 0;
+        If (a != Null) { x = a[i]; } If (b != Null) { y = b[i]; }
+        If (x < y) { Return -1; } If (x > y) { Return 1; }
+        If (x == 0) { Return 0; } i++;
+    } Return 0;
+}
+Char16* cmotive_lib_wide16_cpy dst : Char16* src : Char16* () {
+    i : Uint = 0; If (src != Null) { While (src[i] != 0) { dst[i] = src[i]; i++; } }
+    dst[i] = 0; Return dst;
+}
+Char16* cmotive_lib_wide16_ncpy dst : Char16* src : Char16* n : Uint () {
+    i : Uint = 0; ended : Boolean = src == Null;
+    While (i < n) { If (!ended) { If (src[i] == 0) { ended = True; } }
+        If (ended) { dst[i] = 0; } Else { dst[i] = src[i]; } i++; }
+    Return dst;
+}
+Char16* cmotive_lib_wide16_cat dst : Char16* src : Char16* () {
+    n : Uint = cmotive_lib_wide16_len(dst);
+    cmotive_lib_wide16_cpy(dst + n, src); Return dst;
+}
+Char16* cmotive_lib_wide16_chr s : Char16* c : Char16 () {
+    If (s == Null) { Return Null; } i : Uint = 0;
+    While (1) { If (s[i] == c) { Return s + i; } If (s[i] == 0) { Return Null; } i++; }
+    Return Null;
+}
+Char16* cmotive_lib_wide16_rchr s : Char16* c : Char16 () {
+    If (s == Null) { Return Null; } i : Uint = 0; last : Char16* = Null;
+    While (1) { If (s[i] == c) { last = s + i; } If (s[i] == 0) { Return last; } i++; }
+    Return last;
+}
+// Managed code-unit algorithms; every index is checked by the interpreter.
+Uint cmotive_lib_wide32_len s : Char32* () {
+    If (s == Null) { Return 0; }
+    n : Uint = 0; While (s[n] != 0) { n++; } Return n;
+}
+Int32 cmotive_lib_wide32_cmp a : Char32* b : Char32* () {
+    i : Uint = 0; While (1) {
+        x : Uint32 = 0; y : Uint32 = 0;
+        If (a != Null) { x = a[i]; } If (b != Null) { y = b[i]; }
+        If (x < y) { Return -1; } If (x > y) { Return 1; }
+        If (x == 0) { Return 0; } i++;
+    } Return 0;
+}
+Int32 cmotive_lib_wide32_ncmp a : Char32* b : Char32* n : Uint () {
+    i : Uint = 0; While (i < n) {
+        x : Uint32 = 0; y : Uint32 = 0;
+        If (a != Null) { x = a[i]; } If (b != Null) { y = b[i]; }
+        If (x < y) { Return -1; } If (x > y) { Return 1; }
+        If (x == 0) { Return 0; } i++;
+    } Return 0;
+}
+Char32* cmotive_lib_wide32_cpy dst : Char32* src : Char32* () {
+    i : Uint = 0; If (src != Null) { While (src[i] != 0) { dst[i] = src[i]; i++; } }
+    dst[i] = 0; Return dst;
+}
+Char32* cmotive_lib_wide32_ncpy dst : Char32* src : Char32* n : Uint () {
+    i : Uint = 0; ended : Boolean = src == Null;
+    While (i < n) { If (!ended) { If (src[i] == 0) { ended = True; } }
+        If (ended) { dst[i] = 0; } Else { dst[i] = src[i]; } i++; }
+    Return dst;
+}
+Char32* cmotive_lib_wide32_cat dst : Char32* src : Char32* () {
+    n : Uint = cmotive_lib_wide32_len(dst);
+    cmotive_lib_wide32_cpy(dst + n, src); Return dst;
+}
+Char32* cmotive_lib_wide32_chr s : Char32* c : Char32 () {
+    If (s == Null) { Return Null; } i : Uint = 0;
+    While (1) { If (s[i] == c) { Return s + i; } If (s[i] == 0) { Return Null; } i++; }
+    Return Null;
+}
+Char32* cmotive_lib_wide32_rchr s : Char32* c : Char32 () {
+    If (s == Null) { Return Null; } i : Uint = 0; last : Char32* = Null;
+    While (1) { If (s[i] == c) { last = s + i; } If (s[i] == 0) { Return last; } i++; }
+    Return last;
+}
+
+
+Class
+Wide16String
+{
+    Public
+    {
+        value : Char16* = Null; Block
+
+        Wide16String
+        ()
+        {
+            value = Null;
+        }
+
+        Void
+        Set
+        text : Char16*
+        ()
+        {
+            value = text;
+            Return;
+        }
+
+        Char16*
+        Get
+        ()
+        {
+            Return value;
+        }
+
+        Uint
+        Length
+        ()
+        {
+            Return cmotive_lib_wide16_len(value);
+        }
+
+        Int32
+        Compare
+        other : Char16*
+        ()
+        {
+            Return cmotive_lib_wide16_cmp(value, other);
+        }
+
+        Int32
+        CompareN
+        other : Char16*
+        n : Uint
+        ()
+        {
+            Return cmotive_lib_wide16_ncmp(value, other, n);
+        }
+
+        Char16*
+        CopyTo
+        dst : Char16*
+        ()
+        {
+            Return cmotive_lib_wide16_cpy(dst, value);
+        }
+
+        Char16*
+        CopyNTo
+        dst : Char16*
+        n : Uint
+        ()
+        {
+            Return cmotive_lib_wide16_ncpy(dst, value, n);
+        }
+
+        Char16*
+        CatTo
+        dst : Char16*
+        ()
+        {
+            Return cmotive_lib_wide16_cat(dst, value);
+        }
+
+        Char16*
+        Find
+        c : Char16
+        ()
+        {
+            Return cmotive_lib_wide16_chr(value, c);
+        }
+
+        Char16*
+        RFind
+        c : Char16
+        ()
+        {
+            Return cmotive_lib_wide16_rchr(value, c);
+        }
+    }
+};
+
+Class
+Wide32String
+{
+    Public
+    {
+        value : Char32* = Null; Block
+
+        Wide32String
+        ()
+        {
+            value = Null;
+        }
+
+        Void
+        Set
+        text : Char32*
+        ()
+        {
+            value = text;
+            Return;
+        }
+
+        Char32*
+        Get
+        ()
+        {
+            Return value;
+        }
+
+        Uint
+        Length
+        ()
+        {
+            Return cmotive_lib_wide32_len(value);
+        }
+
+        Int32
+        Compare
+        other : Char32*
+        ()
+        {
+            Return cmotive_lib_wide32_cmp(value, other);
+        }
+
+        Int32
+        CompareN
+        other : Char32*
+        n : Uint
+        ()
+        {
+            Return cmotive_lib_wide32_ncmp(value, other, n);
+        }
+
+        Char32*
+        CopyTo
+        dst : Char32*
+        ()
+        {
+            Return cmotive_lib_wide32_cpy(dst, value);
+        }
+
+        Char32*
+        CopyNTo
+        dst : Char32*
+        n : Uint
+        ()
+        {
+            Return cmotive_lib_wide32_ncpy(dst, value, n);
+        }
+
+        Char32*
+        CatTo
+        dst : Char32*
+        ()
+        {
+            Return cmotive_lib_wide32_cat(dst, value);
+        }
+
+        Char32*
+        Find
+        c : Char32
+        ()
+        {
+            Return cmotive_lib_wide32_chr(value, c);
+        }
+
+        Char32*
+        RFind
+        c : Char32
+        ()
+        {
+            Return cmotive_lib_wide32_rchr(value, c);
+        }
+    }
+};
+
+// Backward-compatible functional wrappers follow.
+// 16-bit and 32-bit wide-string helpers.  Char16 maps to uint16_t and Char32
+// maps to uint32_t in generated C.
+
+U64
+w16len
+s : Char16*
+()
+{
+    Return cmotive_lib_wide16_len(s);
+}
+
+I32
+w16cmp
+a : Char16*
+b : Char16*
+()
+{
+    Return cmotive_lib_wide16_cmp(a, b);
+}
+
+Char16*
+w16cpy
+dst : Char16*
+src : Char16*
+()
+{
+    Return cmotive_lib_wide16_cpy(dst, src);
+}
+
+Char16*
+w16ncpy
+dst : Char16*
+src : Char16*
+n : U64
+()
+{
+    Return cmotive_lib_wide16_ncpy(dst, src, n);
+}
+
+Char16*
+w16chr
+s : Char16*
+c : Char16
+()
+{
+    Return cmotive_lib_wide16_chr(s, c);
+}
+
+U64
+w32len
+s : Char32*
+()
+{
+    Return cmotive_lib_wide32_len(s);
+}
+
+I32
+w32cmp
+a : Char32*
+b : Char32*
+()
+{
+    Return cmotive_lib_wide32_cmp(a, b);
+}
+
+Char32*
+w32cpy
+dst : Char32*
+src : Char32*
+()
+{
+    Return cmotive_lib_wide32_cpy(dst, src);
+}
+
+Char32*
+w32ncpy
+dst : Char32*
+src : Char32*
+n : U64
+()
+{
+    Return cmotive_lib_wide32_ncpy(dst, src, n);
+}
+
+Char32*
+w32chr
+s : Char32*
+c : Char32
+()
+{
+    Return cmotive_lib_wide32_chr(s, c);
+}
+
+Char16*
+w16cat
+dst : Char16*
+src : Char16*
+()
+{
+    Return cmotive_lib_wide16_cat(dst, src);
+}
+
+I32
+w16ncmp
+a : Char16*
+b : Char16*
+n : U64
+()
+{
+    Return cmotive_lib_wide16_ncmp(a, b, n);
+}
+
+Char16*
+w16rchr
+s : Char16*
+c : Char16
+()
+{
+    Return cmotive_lib_wide16_rchr(s, c);
+}
+
+Char32*
+w32cat
+dst : Char32*
+src : Char32*
+()
+{
+    Return cmotive_lib_wide32_cat(dst, src);
+}
+
+I32
+w32ncmp
+a : Char32*
+b : Char32*
+n : U64
+()
+{
+    Return cmotive_lib_wide32_ncmp(a, b, n);
+}
+
+Char32*
+w32rchr
+s : Char32*
+c : Char32
+()
+{
+    Return cmotive_lib_wide32_rchr(s, c);
+}
+
+}
+#endif
+#####CMotive-End

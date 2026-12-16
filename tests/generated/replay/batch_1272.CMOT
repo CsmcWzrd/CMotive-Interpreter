@@ -1,0 +1,388 @@
+#####CMotive
+I32 Case1272 () {
+obj : IntegerText;
+b0 : Uchar[17] = {45,51,69,57,53,53,69,68,70,55,50,49,54,49,50,50,49};
+b3 : I64[1] = {918};
+actual : I32 = obj.ParseI64(b0,(I64)(17),(I32)(16),b3);
+If (actual != (I32)(0)) { Println("case 1272: IntegerText.ParseI64 result"); Println(actual); Return 1; }
+e0 : Uchar[17] = {45,51,69,57,53,53,69,68,70,55,50,49,54,49,50,50,49};
+k0 : I64 = 0; While (k0 < 17) {
+If (b0[k0] != e0[k0]) { Println("case 1272: IntegerText.ParseI64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-4509614915666186785};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1272: IntegerText.ParseI64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1273 () {
+obj : IntegerText;
+b0 : Uchar[20] = {51,54,52,51,48,51,53,50,52,48,51,52,55,50,49,50,53,53,48,48};
+b3 : I64[1] = {918};
+actual : I32 = obj.ParseI64(b0,(I64)(20),(I32)(8),b3);
+If (actual != (I32)(0)) { Println("case 1273: IntegerText.ParseI64 result"); Println(actual); Return 1; }
+e0 : Uchar[20] = {51,54,52,51,48,51,53,50,52,48,51,52,55,50,49,50,53,53,48,48};
+k0 : I64 = 0; While (k0 < 20) {
+If (b0[k0] != e0[k0]) { Println("case 1273: IntegerText.ParseI64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {550299694671637312};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1273: IntegerText.ParseI64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1274 () {
+obj : IntegerText;
+b0 : Uchar[16] = {52,68,55,69,56,52,66,67,66,69,67,48,57,52,52,51};
+b3 : I64[1] = {918};
+actual : I32 = obj.ParseI64(b0,(I64)(16),(I32)(16),b3);
+If (actual != (I32)(0)) { Println("case 1274: IntegerText.ParseI64 result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {52,68,55,69,56,52,66,67,66,69,67,48,57,52,52,51};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1274: IntegerText.ParseI64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {5584046534175003715};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1274: IntegerText.ParseI64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1275 () {
+obj : IntegerText;
+b0 : Uchar[20] = {45,54,54,55,56,51,51,54,52,49,49,52,52,56,49,57,53,50,50,52};
+b3 : I64[1] = {918};
+actual : I32 = obj.ParseI64(b0,(I64)(20),(I32)(10),b3);
+If (actual != (I32)(0)) { Println("case 1275: IntegerText.ParseI64 result"); Println(actual); Return 1; }
+e0 : Uchar[20] = {45,54,54,55,56,51,51,54,52,49,49,52,52,56,49,57,53,50,50,52};
+k0 : I64 = 0; While (k0 < 20) {
+If (b0[k0] != e0[k0]) { Println("case 1275: IntegerText.ParseI64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-6678336411448195224};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1275: IntegerText.ParseI64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1276 () {
+obj : IntegerText;
+b0 : Uchar[20] = {45,50,55,55,57,55,55,50,49,49,49,50,49,49,54,51,53,49,53,53};
+b3 : I64[1] = {918};
+actual : I32 = obj.ParseI64(b0,(I64)(20),(I32)(10),b3);
+If (actual != (I32)(0)) { Println("case 1276: IntegerText.ParseI64 result"); Println(actual); Return 1; }
+e0 : Uchar[20] = {45,50,55,55,57,55,55,50,49,49,49,50,49,49,54,51,53,49,53,53};
+k0 : I64 = 0; While (k0 < 20) {
+If (b0[k0] != e0[k0]) { Println("case 1276: IntegerText.ParseI64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-2779772111211635155};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1276: IntegerText.ParseI64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1277 () {
+obj : IntegerText;
+b0 : Uchar[13] = {49,67,72,70,56,81,54,53,78,80,84,71,53};
+b3 : I64[1] = {918};
+actual : I32 = obj.ParseI64(b0,(I64)(13),(I32)(36),b3);
+If (actual != (I32)(0)) { Println("case 1277: IntegerText.ParseI64 result"); Println(actual); Return 1; }
+e0 : Uchar[13] = {49,67,72,70,56,81,54,53,78,80,84,71,53};
+k0 : I64 = 0; While (k0 < 13) {
+If (b0[k0] != e0[k0]) { Println("case 1277: IntegerText.ParseI64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {6381544497010306133};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1277: IntegerText.ParseI64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1278 () {
+obj : IntegerText;
+b0 : Uchar[32] = {45,50,50,48,50,50,50,51,49,48,49,50,51,48,51,48,51,51,49,51,51,51,48,50,51,49,48,50,51,51,49,50};
+b3 : I64[1] = {918};
+actual : I32 = obj.ParseI64(b0,(I64)(32),(I32)(4),b3);
+If (actual != (I32)(0)) { Println("case 1278: IntegerText.ParseI64 result"); Println(actual); Return 1; }
+e0 : Uchar[32] = {45,50,50,48,50,50,50,51,49,48,49,50,51,48,51,48,51,51,49,51,51,51,48,50,51,49,48,50,51,51,49,50};
+k0 : I64 = 0; While (k0 < 32) {
+If (b0[k0] != e0[k0]) { Println("case 1278: IntegerText.ParseI64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-2930513828681798390};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1278: IntegerText.ParseI64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1279 () {
+obj : IntegerText;
+b0 : Uchar[20] = {45,54,56,52,56,51,52,49,53,49,55,50,50,57,56,54,54,52,56,50};
+b3 : I64[1] = {918};
+actual : I32 = obj.ParseI64(b0,(I64)(20),(I32)(10),b3);
+If (actual != (I32)(0)) { Println("case 1279: IntegerText.ParseI64 result"); Println(actual); Return 1; }
+e0 : Uchar[20] = {45,54,56,52,56,51,52,49,53,49,55,50,50,57,56,54,54,52,56,50};
+k0 : I64 = 0; While (k0 < 20) {
+If (b0[k0] != e0[k0]) { Println("case 1279: IntegerText.ParseI64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : I64[1] = {-6848341517229866482};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1279: IntegerText.ParseI64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1280 () {
+obj : IntegerText;
+b0 : Uchar[13] = {51,54,80,76,48,76,67,49,49,80,70,81,57};
+b3 : U64[1] = {918};
+actual : I32 = obj.ParseU64(b0,(I64)(13),(I32)(33),b3);
+If (actual != (I32)(0)) { Println("case 1280: IntegerText.ParseU64 result"); Println(actual); Return 1; }
+e0 : Uchar[13] = {51,54,80,76,48,76,67,49,49,80,70,81,57};
+k0 : I64 = 0; While (k0 < 13) {
+If (b0[k0] != e0[k0]) { Println("case 1280: IntegerText.ParseU64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : U64[1] = {5346186210271523109};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1280: IntegerText.ParseU64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1281 () {
+obj : IntegerText;
+b0 : Uchar[20] = {49,48,53,52,53,56,53,48,48,57,50,57,54,48,49,51,53,53,55,52};
+b3 : U64[1] = {918};
+actual : I32 = obj.ParseU64(b0,(I64)(20),(I32)(10),b3);
+If (actual != (I32)(0)) { Println("case 1281: IntegerText.ParseU64 result"); Println(actual); Return 1; }
+e0 : Uchar[20] = {49,48,53,52,53,56,53,48,48,57,50,57,54,48,49,51,53,53,55,52};
+k0 : I64 = 0; While (k0 < 20) {
+If (b0[k0] != e0[k0]) { Println("case 1281: IntegerText.ParseU64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : U64[1] = {10545850092960135574};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1281: IntegerText.ParseU64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1282 () {
+obj : IntegerText;
+b0 : Uchar[63] = {49,48,49,49,49,49,49,49,49,48,49,49,49,48,48,48,49,49,48,49,48,49,48,49,49,48,49,48,49,49,48,48,49,49,49,49,49,49,49,49,48,49,48,49,48,48,48,48,49,48,49,48,49,49,48,49,48,48,48,48,49,48,49};
+b3 : U64[1] = {918};
+actual : I32 = obj.ParseU64(b0,(I64)(63),(I32)(2),b3);
+If (actual != (I32)(0)) { Println("case 1282: IntegerText.ParseU64 result"); Println(actual); Return 1; }
+e0 : Uchar[63] = {49,48,49,49,49,49,49,49,49,48,49,49,49,48,48,48,49,49,48,49,48,49,48,49,49,48,49,48,49,49,48,48,49,49,49,49,49,49,49,49,48,49,48,49,48,48,48,48,49,48,49,48,49,49,48,49,48,48,48,48,49,48,49};
+k0 : I64 = 0; While (k0 < 63) {
+If (b0[k0] != e0[k0]) { Println("case 1282: IntegerText.ParseU64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : U64[1] = {6907513397976782469};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1282: IntegerText.ParseU64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1283 () {
+obj : IntegerText;
+b0 : Uchar[21] = {52,54,49,53,51,53,53,55,51,55,55,49,49,55,54,52,55,48,51,55,52};
+b3 : U64[1] = {918};
+actual : I32 = obj.ParseU64(b0,(I64)(21),(I32)(8),b3);
+If (actual != (I32)(0)) { Println("case 1283: IntegerText.ParseU64 result"); Println(actual); Return 1; }
+e0 : Uchar[21] = {52,54,49,53,51,53,53,55,51,55,55,49,49,55,54,52,55,48,51,55,52};
+k0 : I64 = 0; While (k0 < 21) {
+If (b0[k0] != e0[k0]) { Println("case 1283: IntegerText.ParseU64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : U64[1] = {5506697003745833212};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1283: IntegerText.ParseU64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1284 () {
+obj : IntegerText;
+b0 : Uchar[25] = {50,49,51,49,49,52,48,50,52,49,51,48,51,51,51,53,48,48,53,52,48,50,52,51,50};
+b3 : U64[1] = {918};
+actual : I32 = obj.ParseU64(b0,(I64)(25),(I32)(6),b3);
+If (actual != (I32)(0)) { Println("case 1284: IntegerText.ParseU64 result"); Println(actual); Return 1; }
+e0 : Uchar[25] = {50,49,51,49,49,52,48,50,52,49,51,48,51,51,51,53,48,48,53,52,48,50,52,51,50};
+k0 : I64 = 0; While (k0 < 25) {
+If (b0[k0] != e0[k0]) { Println("case 1284: IntegerText.ParseU64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : U64[1] = {10689434410150907156};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1284: IntegerText.ParseU64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1285 () {
+obj : IntegerText;
+b0 : Uchar[64] = {49,49,48,48,48,48,48,49,48,49,49,48,49,49,49,48,48,48,48,49,49,48,48,49,49,49,49,48,48,49,49,49,49,48,49,48,48,48,49,48,49,48,49,48,48,49,49,49,48,49,48,48,48,48,49,48,48,48,48,48,48,48,49,49};
+b3 : U64[1] = {918};
+actual : I32 = obj.ParseU64(b0,(I64)(64),(I32)(2),b3);
+If (actual != (I32)(0)) { Println("case 1285: IntegerText.ParseU64 result"); Println(actual); Return 1; }
+e0 : Uchar[64] = {49,49,48,48,48,48,48,49,48,49,49,48,49,49,49,48,48,48,48,49,49,48,48,49,49,49,49,48,48,49,49,49,49,48,49,48,48,48,49,48,49,48,49,48,48,49,49,49,48,49,48,48,48,48,49,48,48,48,48,48,48,48,49,49};
+k0 : I64 = 0; While (k0 < 64) {
+If (b0[k0] != e0[k0]) { Println("case 1285: IntegerText.ParseU64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : U64[1] = {13938106379415273987};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1285: IntegerText.ParseU64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1286 () {
+obj : IntegerText;
+b0 : Uchar[64] = {49,48,49,49,48,48,49,48,49,48,48,49,49,49,49,49,48,49,49,49,48,48,49,49,49,48,49,49,49,49,49,48,49,48,49,48,48,49,49,49,48,48,48,49,48,48,49,48,49,49,49,48,49,48,48,49,49,49,48,49,49,49,49,49};
+b3 : U64[1] = {918};
+actual : I32 = obj.ParseU64(b0,(I64)(64),(I32)(2),b3);
+If (actual != (I32)(0)) { Println("case 1286: IntegerText.ParseU64 result"); Println(actual); Return 1; }
+e0 : Uchar[64] = {49,48,49,49,48,48,49,48,49,48,48,49,49,49,49,49,48,49,49,49,48,48,49,49,49,48,49,49,49,49,49,48,49,48,49,48,48,49,49,49,48,48,48,49,48,48,49,48,49,49,49,48,49,48,48,49,49,49,48,49,49,49,49,49};
+k0 : I64 = 0; While (k0 < 64) {
+If (b0[k0] != e0[k0]) { Println("case 1286: IntegerText.ParseU64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : U64[1] = {12871133522732181983};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1286: IntegerText.ParseU64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1287 () {
+obj : IntegerText;
+b0 : Uchar[20] = {51,52,52,48,49,54,48,49,55,52,55,53,53,50,53,50,55,51,52,50};
+b3 : U64[1] = {918};
+actual : I32 = obj.ParseU64(b0,(I64)(20),(I32)(8),b3);
+If (actual != (I32)(0)) { Println("case 1287: IntegerText.ParseU64 result"); Println(actual); Return 1; }
+e0 : Uchar[20] = {51,52,52,48,49,54,48,49,55,52,55,53,53,50,53,50,55,51,52,50};
+k0 : I64 = 0; While (k0 < 20) {
+If (b0[k0] != e0[k0]) { Println("case 1287: IntegerText.ParseU64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : U64[1] = {513472064349974242};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1287: IntegerText.ParseU64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1288 () {
+obj : IntegerText;
+b0 : Uchar[20] = {49,52,54,56,49,50,49,48,51,53,49,49,52,52,57,48,55,51,55,54};
+b3 : U64[1] = {918};
+actual : I32 = obj.ParseU64(b0,(I64)(20),(I32)(10),b3);
+If (actual != (I32)(0)) { Println("case 1288: IntegerText.ParseU64 result"); Println(actual); Return 1; }
+e0 : Uchar[20] = {49,52,54,56,49,50,49,48,51,53,49,49,52,52,57,48,55,51,55,54};
+k0 : I64 = 0; While (k0 < 20) {
+If (b0[k0] != e0[k0]) { Println("case 1288: IntegerText.ParseU64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : U64[1] = {14681210351144907376};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1288: IntegerText.ParseU64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1289 () {
+obj : IntegerText;
+b0 : Uchar[16] = {51,52,67,48,48,49,52,49,48,57,53,48,52,51,67,65};
+b3 : U64[1] = {918};
+actual : I32 = obj.ParseU64(b0,(I64)(16),(I32)(16),b3);
+If (actual != (I32)(0)) { Println("case 1289: IntegerText.ParseU64 result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {51,52,67,48,48,49,52,49,48,57,53,48,52,51,67,65};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1289: IntegerText.ParseU64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : U64[1] = {3801039464341455818};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1289: IntegerText.ParseU64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1290 () {
+obj : IntegerText;
+b0 : Uchar[12] = {88,70,48,48,83,75,72,48,85,82,52,68};
+b3 : U64[1] = {918};
+actual : I32 = obj.ParseU64(b0,(I64)(12),(I32)(36),b3);
+If (actual != (I32)(0)) { Println("case 1290: IntegerText.ParseU64 result"); Println(actual); Return 1; }
+e0 : Uchar[12] = {88,70,48,48,83,75,72,48,85,82,52,68};
+k0 : I64 = 0; While (k0 < 12) {
+If (b0[k0] != e0[k0]) { Println("case 1290: IntegerText.ParseU64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : U64[1] = {4398360842157361357};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1290: IntegerText.ParseU64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1291 () {
+obj : IntegerText;
+b0 : Uchar[13] = {50,68,76,67,85,55,72,52,77,55,69,79,77};
+b3 : U64[1] = {918};
+actual : I32 = obj.ParseU64(b0,(I64)(13),(I32)(36),b3);
+If (actual != (I32)(0)) { Println("case 1291: IntegerText.ParseU64 result"); Println(actual); Return 1; }
+e0 : Uchar[13] = {50,68,76,67,85,55,72,52,77,55,69,79,77};
+k0 : I64 = 0; While (k0 < 13) {
+If (b0[k0] != e0[k0]) { Println("case 1291: IntegerText.ParseU64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : U64[1] = {11265928092444883990};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1291: IntegerText.ParseU64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1292 () {
+obj : IntegerText;
+b0 : Uchar[20] = {49,49,53,56,53,52,50,54,48,49,51,52,56,57,52,56,54,52,52,55};
+b3 : U64[1] = {918};
+actual : I32 = obj.ParseU64(b0,(I64)(20),(I32)(10),b3);
+If (actual != (I32)(0)) { Println("case 1292: IntegerText.ParseU64 result"); Println(actual); Return 1; }
+e0 : Uchar[20] = {49,49,53,56,53,52,50,54,48,49,51,52,56,57,52,56,54,52,52,55};
+k0 : I64 = 0; While (k0 < 20) {
+If (b0[k0] != e0[k0]) { Println("case 1292: IntegerText.ParseU64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : U64[1] = {11585426013489486447};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1292: IntegerText.ParseU64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1293 () {
+obj : IntegerText;
+b0 : Uchar[17] = {54,54,48,55,50,48,49,57,66,65,55,48,48,52,50,57,54};
+b3 : U64[1] = {918};
+actual : I32 = obj.ParseU64(b0,(I64)(17),(I32)(13),b3);
+If (actual != (I32)(0)) { Println("case 1293: IntegerText.ParseU64 result"); Println(actual); Return 1; }
+e0 : Uchar[17] = {54,54,48,55,50,48,49,57,66,65,55,48,48,52,50,57,54};
+k0 : I64 = 0; While (k0 < 17) {
+If (b0[k0] != e0[k0]) { Println("case 1293: IntegerText.ParseU64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : U64[1] = {4301781978033320540};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1293: IntegerText.ParseU64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1294 () {
+obj : IntegerText;
+b0 : Uchar[63] = {49,48,49,49,49,48,49,48,48,48,48,48,48,49,49,49,48,48,49,48,48,48,49,48,49,48,48,48,48,49,48,48,49,49,48,48,48,49,49,48,49,48,48,48,49,48,49,48,49,49,48,49,49,48,48,49,49,48,49,48,48,49,48};
+b3 : U64[1] = {918};
+actual : I32 = obj.ParseU64(b0,(I64)(63),(I32)(2),b3);
+If (actual != (I32)(0)) { Println("case 1294: IntegerText.ParseU64 result"); Println(actual); Return 1; }
+e0 : Uchar[63] = {49,48,49,49,49,48,49,48,48,48,48,48,48,49,49,49,48,48,49,48,48,48,49,48,49,48,48,48,48,49,48,48,49,49,48,48,48,49,49,48,49,48,48,48,49,48,49,48,49,49,48,49,49,48,48,49,49,48,49,48,48,49,48};
+k0 : I64 = 0; While (k0 < 63) {
+If (b0[k0] != e0[k0]) { Println("case 1294: IntegerText.ParseU64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : U64[1] = {6702360384776793298};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1294: IntegerText.ParseU64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 Case1295 () {
+obj : IntegerText;
+b0 : Uchar[16] = {54,48,57,70,57,54,50,48,54,65,52,65,54,49,52,50};
+b3 : U64[1] = {918};
+actual : I32 = obj.ParseU64(b0,(I64)(16),(I32)(16),b3);
+If (actual != (I32)(0)) { Println("case 1295: IntegerText.ParseU64 result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {54,48,57,70,57,54,50,48,54,65,52,65,54,49,52,50};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1295: IntegerText.ParseU64 buffer 0"); Println(k0); Return 1; }
+k0++; }
+e3 : U64[1] = {6962448614904455490};
+k3 : I64 = 0; While (k3 < 1) {
+If (b3[k3] != e3[k3]) { Println("case 1295: IntegerText.ParseU64 buffer 3"); Println(k3); Return 1; }
+k3++; }
+Return 0; }
+I32 main () {
+If (Case1272() != 0) { Return 1; }
+If (Case1273() != 0) { Return 1; }
+If (Case1274() != 0) { Return 1; }
+If (Case1275() != 0) { Return 1; }
+If (Case1276() != 0) { Return 1; }
+If (Case1277() != 0) { Return 1; }
+If (Case1278() != 0) { Return 1; }
+If (Case1279() != 0) { Return 1; }
+If (Case1280() != 0) { Return 1; }
+If (Case1281() != 0) { Return 1; }
+If (Case1282() != 0) { Return 1; }
+If (Case1283() != 0) { Return 1; }
+If (Case1284() != 0) { Return 1; }
+If (Case1285() != 0) { Return 1; }
+If (Case1286() != 0) { Return 1; }
+If (Case1287() != 0) { Return 1; }
+If (Case1288() != 0) { Return 1; }
+If (Case1289() != 0) { Return 1; }
+If (Case1290() != 0) { Return 1; }
+If (Case1291() != 0) { Return 1; }
+If (Case1292() != 0) { Return 1; }
+If (Case1293() != 0) { Return 1; }
+If (Case1294() != 0) { Return 1; }
+If (Case1295() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

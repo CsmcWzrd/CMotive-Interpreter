@@ -1,0 +1,148 @@
+#####CMotive
+I32 Case1056 () {
+obj : Date;
+actual : I32 = obj.IsLeapYear((I32)(9950));
+If (actual != (I32)(0)) { Println("case 1056: Date.IsLeapYear result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1057 () {
+obj : Date;
+actual : I32 = obj.IsLeapYear((I32)(8932));
+If (actual != (I32)(1)) { Println("case 1057: Date.IsLeapYear result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1058 () {
+obj : Date;
+actual : I32 = obj.IsLeapYear((I32)(6861));
+If (actual != (I32)(0)) { Println("case 1058: Date.IsLeapYear result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1059 () {
+obj : Date;
+actual : I32 = obj.IsLeapYear((I32)(1661));
+If (actual != (I32)(0)) { Println("case 1059: Date.IsLeapYear result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1060 () {
+obj : Date;
+actual : I32 = obj.IsLeapYear((I32)(7435));
+If (actual != (I32)(0)) { Println("case 1060: Date.IsLeapYear result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1061 () {
+obj : Date;
+actual : I32 = obj.IsLeapYear((I32)(2734));
+If (actual != (I32)(0)) { Println("case 1061: Date.IsLeapYear result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1062 () {
+obj : Date;
+actual : I32 = obj.IsLeapYear((I32)(2863));
+If (actual != (I32)(0)) { Println("case 1062: Date.IsLeapYear result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1063 () {
+obj : Date;
+actual : I32 = obj.IsLeapYear((I32)(2298));
+If (actual != (I32)(0)) { Println("case 1063: Date.IsLeapYear result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1064 () {
+obj : Date;
+actual : I32 = obj.IsLeapYear((I32)(2461));
+If (actual != (I32)(0)) { Println("case 1064: Date.IsLeapYear result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1065 () {
+obj : Date;
+actual : I32 = obj.IsLeapYear((I32)(8731));
+If (actual != (I32)(0)) { Println("case 1065: Date.IsLeapYear result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1066 () {
+obj : Date;
+actual : I32 = obj.IsLeapYear((I32)(674));
+If (actual != (I32)(0)) { Println("case 1066: Date.IsLeapYear result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1067 () {
+obj : Date;
+actual : I32 = obj.IsLeapYear((I32)(9375));
+If (actual != (I32)(0)) { Println("case 1067: Date.IsLeapYear result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1068 () {
+obj : Date;
+actual : I32 = obj.IsLeapYear((I32)(4467));
+If (actual != (I32)(0)) { Println("case 1068: Date.IsLeapYear result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1069 () {
+obj : Date;
+actual : I32 = obj.IsLeapYear((I32)(5505));
+If (actual != (I32)(0)) { Println("case 1069: Date.IsLeapYear result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1070 () {
+obj : Date;
+actual : I32 = obj.IsLeapYear((I32)(8741));
+If (actual != (I32)(0)) { Println("case 1070: Date.IsLeapYear result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1071 () {
+obj : Date;
+actual : I32 = obj.IsLeapYear((I32)(6356));
+If (actual != (I32)(1)) { Println("case 1071: Date.IsLeapYear result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1072 () {
+obj : Date;
+actual : I32 = obj.IsValid((I32)(1914),(I32)(10),(I32)(7));
+If (actual != (I32)(1)) { Println("case 1072: Date.IsValid result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1073 () {
+obj : Date;
+actual : I32 = obj.IsValid((I32)(1839),(I32)(5),(I32)(27));
+If (actual != (I32)(1)) { Println("case 1073: Date.IsValid result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1074 () {
+obj : Date;
+actual : I32 = obj.IsValid((I32)(1686),(I32)(6),(I32)(16));
+If (actual != (I32)(1)) { Println("case 1074: Date.IsValid result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1075 () {
+obj : Date;
+actual : I32 = obj.IsValid((I32)(1732),(I32)(4),(I32)(10));
+If (actual != (I32)(1)) { Println("case 1075: Date.IsValid result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1076 () {
+obj : Date;
+actual : I32 = obj.IsValid((I32)(1787),(I32)(3),(I32)(20));
+If (actual != (I32)(1)) { Println("case 1076: Date.IsValid result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1077 () {
+obj : Date;
+actual : I32 = obj.IsValid((I32)(1679),(I32)(9),(I32)(29));
+If (actual != (I32)(1)) { Println("case 1077: Date.IsValid result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1078 () {
+obj : Date;
+actual : I32 = obj.IsValid((I32)(1947),(I32)(9),(I32)(1));
+If (actual != (I32)(1)) { Println("case 1078: Date.IsValid result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1079 () {
+obj : Date;
+actual : I32 = obj.IsValid((I32)(1728),(I32)(9),(I32)(2));
+If (actual != (I32)(1)) { Println("case 1079: Date.IsValid result"); Println(actual); Return 1; }
+Return 0; }
+I32 main () {
+If (Case1056() != 0) { Return 1; }
+If (Case1057() != 0) { Return 1; }
+If (Case1058() != 0) { Return 1; }
+If (Case1059() != 0) { Return 1; }
+If (Case1060() != 0) { Return 1; }
+If (Case1061() != 0) { Return 1; }
+If (Case1062() != 0) { Return 1; }
+If (Case1063() != 0) { Return 1; }
+If (Case1064() != 0) { Return 1; }
+If (Case1065() != 0) { Return 1; }
+If (Case1066() != 0) { Return 1; }
+If (Case1067() != 0) { Return 1; }
+If (Case1068() != 0) { Return 1; }
+If (Case1069() != 0) { Return 1; }
+If (Case1070() != 0) { Return 1; }
+If (Case1071() != 0) { Return 1; }
+If (Case1072() != 0) { Return 1; }
+If (Case1073() != 0) { Return 1; }
+If (Case1074() != 0) { Return 1; }
+If (Case1075() != 0) { Return 1; }
+If (Case1076() != 0) { Return 1; }
+If (Case1077() != 0) { Return 1; }
+If (Case1078() != 0) { Return 1; }
+If (Case1079() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

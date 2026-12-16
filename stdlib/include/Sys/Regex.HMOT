@@ -1,0 +1,153 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_REGEX_HMOT
+#define CMOTIVE_SYS_REGEX_HMOT
+// Bounded regular-expression classes. Boost Software License 1.0.
+// PCRE2 8-bit syntax. Mode 0 = strict UTF-8 with UCP; mode 1 = binary bytes.
+// Flags: 1 caseless, 2 multiline, 4 dot-all, 8 extended. Unknown bits fail.
+// All offsets/counts are bytes. Input and capture data may contain NUL.
+Package Sys::Regex {
+
+Class RegexPattern NonCopyable {
+    Private {
+        _handle : Void* = Null;
+        _error_code : Int = 0;
+        _error_offset : Int = -1;
+        Block
+    }
+    Public {
+        ~RegexPattern () { This.Close(); }
+        Boolean Available () { Return cmotive_sys_regex_available() != 0; }
+        Char* Version () { Return cmotive_sys_regex_version(); }
+        Char* UnicodeVersion () { Return cmotive_sys_regex_unicode_version(); }
+        // This is an opaque managed capability, never a native address.
+        Void* Handle () { Return _handle; }
+        Boolean IsOpen () { Return _handle != Null; }
+        // Build a complete replacement first. Failure leaves an existing
+        // compiled pattern intact and publishes no new pattern handle.
+        Boolean Compile source : Void* count : Int mode : Int flags : Int () {
+            code : Int = 0; offset : Int = -1;
+            fresh : Void* = cmotive_sys_regex_compile((Char*)source, count, mode, flags, &code, &offset);
+            _error_code = code; _error_offset = offset;
+            If (fresh == Null) { Return False; }
+            This.Close(); _handle = fresh; Return True;
+        }
+        Boolean CompileUTF8 source : Void* count : Int () {
+            Return This.Compile(source, count, 0, 0);
+        }
+        Boolean CompileUTF8 source : Void* count : Int flags : Int () {
+            Return This.Compile(source, count, 0, flags);
+        }
+        Boolean CompileBinary source : Void* count : Int () {
+            Return This.Compile(source, count, 1, 0);
+        }
+        Boolean CompileBinary source : Void* count : Int flags : Int () {
+            Return This.Compile(source, count, 1, flags);
+        }
+        Int ErrorCode () { Return _error_code; }
+        Int ErrorByteOffset () { Return _error_offset; }
+        Char* ErrorText () { Return cmotive_sys_regex_error_text(_error_code); }
+        Int Mode () {
+            If (_handle == Null) { Return -1; }
+            Return cmotive_sys_regex_pattern_mode(_handle);
+        }
+        Int Flags () {
+            If (_handle == Null) { Return 0; }
+            Return cmotive_sys_regex_pattern_flags(_handle);
+        }
+        // Includes group zero, even if a later search returns no match.
+        Int GroupCount () {
+            If (_handle == Null) { Return 0; }
+            Return cmotive_sys_regex_pattern_group_count(_handle);
+        }
+        Int Close () {
+            old : Void* = _handle; _handle = Null;
+            If (old == Null) { Return 0; }
+            Return cmotive_sys_regex_pattern_close(old);
+        }
+    }
+};
+
+Class RegexMatch NonCopyable {
+    Private {
+        _handle : Void* = Null;
+        _valid : Boolean = False;
+        _error_code : Int = 0;
+        Block
+    }
+    Public {
+        ~RegexMatch () { This.Close(); }
+        // Query results: 1 matched, 0 ordinary no-match, -1 recorded failure.
+        // Each successful query installs a fresh independent snapshot. A
+        // failed query invalidates this wrapper's current-result view; the
+        // old allocation is retained only until replacement/Close and is
+        // never exposed as the result of the failed query.
+        Int Search pattern : RegexPattern* subject : Void* count : Int start : Int () {
+            _valid = False; code : Int = 0;
+            fresh : Void* = cmotive_sys_regex_match(pattern.Handle(), (Char*)subject, count, start, 0, &code);
+            _error_code = code;
+            If (fresh == Null) { Return -1; }
+            This.Close(); _handle = fresh; _valid = True;
+            Return cmotive_sys_regex_match_matched(_handle);
+        }
+        Int MatchAt pattern : RegexPattern* subject : Void* count : Int start : Int () {
+            _valid = False; code : Int = 0;
+            fresh : Void* = cmotive_sys_regex_match(pattern.Handle(), (Char*)subject, count, start, 1, &code);
+            _error_code = code;
+            If (fresh == Null) { Return -1; }
+            This.Close(); _handle = fresh; _valid = True;
+            Return cmotive_sys_regex_match_matched(_handle);
+        }
+        Int FullMatch pattern : RegexPattern* subject : Void* count : Int () {
+            _valid = False; code : Int = 0;
+            fresh : Void* = cmotive_sys_regex_match(pattern.Handle(), (Char*)subject, count, 0, 2, &code);
+            _error_code = code;
+            If (fresh == Null) { Return -1; }
+            This.Close(); _handle = fresh; _valid = True;
+            Return cmotive_sys_regex_match_matched(_handle);
+        }
+        Boolean HasResult () { Return _valid; }
+        Boolean Matched () {
+            If (!_valid) { Return False; }
+            Return cmotive_sys_regex_match_matched(_handle) != 0;
+        }
+        Int ErrorCode () { Return _error_code; }
+        Char* ErrorText () { Return cmotive_sys_regex_error_text(_error_code); }
+        Int GroupCount () {
+            If (!_valid) { Return 0; }
+            Return cmotive_sys_regex_match_group_count(_handle);
+        }
+        Boolean GroupMatched index : Int () {
+            If (!_valid) { Return False; }
+            Return cmotive_sys_regex_match_group_matched(_handle, index) != 0;
+        }
+        // UNSET/no current result => -1; a matched empty capture has start=end
+        // and GroupBytes()==0. These are half-open offsets in the input bytes.
+        Int StartByte index : Int () {
+            If (!_valid) { Return -1; }
+            Return cmotive_sys_regex_match_start(_handle, index);
+        }
+        Int EndByte index : Int () {
+            If (!_valid) { Return -1; }
+            Return cmotive_sys_regex_match_end(_handle, index);
+        }
+        Int GroupBytes index : Int () {
+            If (!_valid) { Return -1; }
+            Return cmotive_sys_regex_match_bytes(_handle, index);
+        }
+        // -1 for UNSET/no current result; otherwise copy all capture bytes
+        // without a terminator. A short destination halts without writing.
+        Int CopyGroup index : Int destination : Void* capacity : Int () {
+            If (!_valid) { Return -1; }
+            Return cmotive_sys_regex_match_copy(_handle, index, (Char*)destination, capacity);
+        }
+        Int Close () {
+            _valid = False; old : Void* = _handle; _handle = Null;
+            If (old == Null) { Return 0; }
+            Return cmotive_sys_regex_match_close(old);
+        }
+    }
+};
+
+}
+#endif
+#####CMotive-End

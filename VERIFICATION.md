@@ -1,192 +1,158 @@
-# CMotive interpreter 0.8.0-dev — qualification in progress
+# Phase-two development validation — 0.9.0-dev
 
-Date: 2026-12-13. Module ABI: **7**. Outer EXZ format: **2**.
+## Current diagnostic compatibility correction
 
-**Production readiness remains NOT_GA.** This is an active development checkpoint.
-The nine-dependency network/backend packet and compiler ownership protection have
-passed focused tests. The frozen-source aggregate, instrumented command and race
-runs, two complete source rebuilds, native CMake execution, and final distribution
-qualification are being refreshed. Historical 0.7 receipts do not qualify the
-new source or binaries; consult the generated PRODUCTION-READINESS.json.
+The source and rebuilt commands now retain both established descriptions for an
+invalid host array: **bounded managed array** and **managed allocation**. This is
+one diagnostic-literal change in `src/host_bridge.c`. Rejection conditions, bounds
+checks, lifetime checks, dispatch, ABI and every test assertion are unchanged.
 
-## Implemented work
+All **82 methods** in the unchanged Web (14), compiler semantics (44), and XML
+(24) suites passed. The canonical command/image, three-library and example build
+also passed. Their receipts are
+`evidence/phase2/gateway-diagnostic-focused/result.json` and
+`evidence/phase2/product-build-20261215T111858185528Z/receipt.json`.
+Source, test, executable and SDK identities stayed unchanged throughout these
+focused tests. Full integrated qualification is still required.
 
-- Class-based HTTP/1.1, HTTP/2 and HTTP/3 clients; SMTP, POP3, explicit IMAP UID/search operations, and Telnet.
-- SSHv2, SNMPv1/v2c/v3 authPriv, verified TLS client/listener connections, and QUIC connections/listeners/streams.
-- Strict web encodings, ordered forms/headers, HTML escaping, validated cookies, MIME/status helpers.
-- OpenSSL cryptography and bounded zlib/gzip compression.
-- SQLite connections, prepared statements, typed bindings/columns, transactions, busy/work/row limits and owned cleanup.
-- A shared typed resource registry with cross-context unique 64-bit opaque IDs.
-- Compiler-enforced NonCopyable ownership, exported through ABI 7 library metadata.
-- Nine private dynamically linked dependencies compiled from exact pinned source archives.
+The second aggregate was deliberately stopped after exposing the Web null-error
+wording mismatch. It recorded 32 completed passing suites and two failures during
+interruption; the full 38-suite result did not finish. Native attempt 4 was also
+stopped: its native build, all 14 CTest cases, 67 commands and 18 suites had
+passed, but its final receipt correctly remains incomplete/FAIL. Both original
+runs, pre-stop states and process-group cleanup records are preserved. They are
+not qualification passes for this source revision.
 
-The existing source markers, four input suffixes, 4096-byte archive member padding,
-XZ/CRC64 compression, executable/library distinction, and native/interpreted
-isolation remain regression obligations. Both actual bytecode command images and
-all three aggregate standard-library EXZs are rebuilt for ABI 7.
+The next required runs are aggregate attempt 3 and native attempt 5, followed by
+full race qualification and the unchanged production gate. Native attempt 5 will
+start after the fresh aggregate's network/backend job passes. Existing child
+limits and all required suite inventories remain unchanged.
 
-## Focused development results
+Current source fingerprint: `dfd51203b723e2bb77fb16697c092adaf914ae253ceabb4bc5d5b7d411a4908b`.  
+Current test fingerprint: `7e737b63fb8934b55d1bae9abb86fe867d0edee25dd7bd6ba81fdb097e792a6e`.  
+Updated UTC: `2026-12-15T11:22:29.239167+00:00`.
 
-These are development observations, not a substitute for the pending complete
-hash-bound qualification. Raw failures and corrections remain retained.
+The Library checkpoint and runtime version 1 remain exact historical snapshots.
+Runtime version 1 passed all 3,547 member checks and 68 commands/20 distribution
+checks after extraction into a path with spaces and UTF-8. Its 122 ELF paths were
+bound to a fresh ABI inventory; required maxima remain GLIBC 2.38, GLIBCXX 3.4.30,
+CXXABI 1.3.9 and GCC 3.0. That runtime archive predates this diagnostic-only
+correction. The complete current checkpoint is being saved next; a final runtime
+artifact will need its own archive-specific validation.
 
-| Packet | Observed focused result |
-|---|---|
-| Web native | 26714 registered checks, ordinary and ASan/UBSan |
-| Crypto/compression native | 1890 checks per enabled profile; 13 disabled-profile checks |
-| SSH/SNMP native | 825 ordinary and 825 ASan/UBSan checks; 5 interpreted programs |
-| TLS/QUIC native | 382 ordinary and 382 ASan/UBSan checks; 2 interpreted programs |
-| SQLite | 86906 ordinary and 86906 ASan/UBSan checks; 19 disabled checks; 9 interpreted methods |
-| NonCopyable compiler policy | 16 focused groups, including header-free imports and real owning STL/client classes |
-| Existing Sys regression | 22 methods passed |
-| Existing class-value array regression | 52 methods passed |
-| Dependency SDK | 9 source builds, feature probe and loader relocation audit passed |
-| SQLite dependency configuration | 519 bounded checks passed |
-| Runtime relocation | Actual nine-library interpreted probe and missing-private-library rejection passed |
-| Backend quickstart | Five complete programs compiled and executed from a relocated runtime with no headers; 26 recorded checks passed |
-| Release-evidence verifier | 34 methods passed, including contradictory raw results, exact detector inventories, ambiguous summaries, generated fixture-cache exclusion and the exact permitted TLS leak-check skip |
-| Corrected transfer fixture | All 48 methods passed on the single post-fix replay, zero skips; strict HTTP/2 result, control-frame and TLS shutdown assertions |
-| Linux loader audit | 39 regression methods passed, retaining private-provider isolation, exact diagnostic pin checks and narrow fixture-cache selection |
-| Corrected sanitizer relocation | All 26 tool-image methods passed once using the same instrumented binaries; only the audit helper changed |
-| Fixture snapshot selector | 19 bounded checks passed with a real fixture import and explicit bytecode recompile; seven source/data mutation cases remained protected |
-| Source-package fixture selection | 17 distribution-tool methods passed once, including identical packages after cache-only changes and changed packages for all seven retained fixture types |
+**Production readiness has not been achieved.** Leak detection remains blocked
+on this host with zero completed checks. The required native platforms, complete
+protocol/library scope and remaining execution/debugger contracts remain open.
+The earlier scoped evidence below is retained under its original identities.
 
-## Corrections found during qualification
+## Previous checkpoint validation (source 9ba89eab…)
 
-The native CMake SDK probe now defines `PARROT_IN_CORE` only inside its probe
-translation unit, preserving its version, pointer, integer and floating-width
-assertions. A later native-component preflight exposed that the recovered
-ordinary SDK and deployed Parrot library came from different retained builds.
-The canonical SDK/runtime were rebuilt together from the pinned source and all
-eight patches. Their deployed/build-tree library hashes now match. Both command
-launchers were rebuilt, and all 12 command/library/example EXZ files remained
-byte-identical. The evidence-retention helper now includes that exact configured
-ordinary SDK so a future recovery can preserve the measured pair.
+The corrected compiler, runtime commands, bytecode images, three standard
+libraries and supplied examples have been built. Scoped validation passes for
+compiler semantics, XML, Unicode, regular expressions, logging, exception traces
+and Apache. **This is a development checkpoint, not a production release.**
+Fresh full qualification of the corrected inputs is the next required gate.
 
-An isolated synthetic verifier test also exposed acceptance of a retained
-`FAILED` unittest summary when its network/backend JSON row claimed success.
-That part of the release gate now requires one complete, matching terminal
-success summary and binds the sole permitted skip to the actual strict-LSan method. The execution runner already
-recorded subprocess exit codes; this correction strengthens independent
-validation of saved results. Prior partial runs remain interrupted diagnostics
-and are not substituted for the restarted aggregate.
+### Previous focused execution
 
-A later aggregate exposed a local HTTP/2 fixture shutdown race: the peer closed
-its TLS socket immediately after sending the response, before draining pending
-HTTP/2 control frames. The same diagnostic EXZ and frozen binaries reproduced
-curl receive error 56 on the second original-fixture execution; all six bounded
-drain comparisons completed the exact response and observed SETTINGS
-acknowledgement plus normal GOAWAY. The fixture now drains until orderly client
-termination within a fixed time/byte bound and completes TLS shutdown. The test
-retains exact protocol, status and body requirements and adds failure diagnostics.
-Only the two fixture/test files changed; compiler, adapter and runtime binaries
-did not. Failed and interrupted records remain in
-`evidence/iteration-08-http2-interrupted/`; the causal comparison and focused
-replay are in `evidence/iteration-08-http2-fixture/`. The single complete post-fix
-transfer run passed all 48 methods with zero skips. A fresh aggregate and native
-qualification must still establish the changed test identity.
+| Scope | Observed result |
+| --- | --- |
+| Enabled build | Native commands, bytecode images, all three standard libraries and all examples passed their build stages. The backend example actually parsed XML, matched PCRE2, normalized UTF-8 to NFC and wrote logs. |
+| Compiler semantics | 44 methods passed, including new null-host-argument, stale-pointer and bounds regressions. |
+| XML | All 24 methods passed against the rebuilt canonical commands. |
+| Unicode | All 22 methods passed, zero skips. Ordinary and ASan/UBSan normal modes each reported all 11 groups and 12,427 checks; initialization, concurrent first use, ambient defaults and disabled-provider modes also passed. |
+| Regular expressions | All 21 methods passed, zero skips. Ordinary and ASan/UBSan modes each reported 14 groups and 10,177 checks; disabled mode reported three groups and 94 checks. |
+| Runtime diagnostics | All 13 methods passed on the corrected commands, including binary stdio, file/console logs, bounded nested failure traces, UTF-8 exceptions and normal Exit. Native logging/I/O modes each passed 151 checks. |
+| Apache | All 15 methods passed with zero failures/errors/skips. 41 loopback HTTP requests, event/worker concurrent request isolation, metadata secrecy, body/output limits, deadlines, error handling, graceful restart and relocation were exercised. Native process modes each passed 144 checks. |
+| Provider execution | The frozen corrected recipes compiled curl, libxml2, PCRE2 and ICU; eight unchanged source-built providers were retained from the recovered baseline. Configured upstream checks, actual feature probes and original/relocated private-loader audits passed. All 29 standalone public-libcurl capability cases passed. This is not full IMAP conformance. |
 
-The large generated ArrayVectorI64 model subsequently hit its 90-second compile
-deadline while aggregate and native qualification overlapped. The exact input
-compiled successfully once in isolation in 44.924042 seconds, and its one VM
-execution passed all 598 checks. The failed run lacks CPU/resource telemetry,
-so contention remains a plausible explanation rather than an established cause.
-The aggregate now runs the full stateful model suite after native instrumentation
-work has finished. All 32 commands, assertions and original deadlines remain;
-the separate aggregate, native CMake and race runs are also serialized. This is
-an orchestration correction with a new test fingerprint, and it requires fresh
-complete receipts. The original timeout and partial runs remain retained.
+The compiler/XML receipt is
+`evidence/phase2/backend-canonical-validation-20261215T105238849715Z/receipt.json`.
+Unicode/regex proof is in
+`evidence/phase2/unicode-regex-canonical-correction-1/`.
+The current Apache receipt is `evidence/phase2/apache/backend-20261215T110403477679Z/receipt.json`.
+Diagnostics is the passing command in
+`evidence/phase2/apache/qualification-20261215T105947078049Z/receipt.json`;
+that receipt's failed Apache command remains failed. Its successor is identified
+above. These focused suites predate or follow a test-only Apache observer change;
+they ran against the same unchanged product binaries. Their own recorded global
+test identities remain intact. They are not rebound as full current qualification.
 
-The next serialized run completed all 13 model groups and 4,461 assertions
-with the original deadlines, then found five relocation-audit errors in the
-full sanitizer tool-image suite. The instrumented Parrot library directly
-retains the system `libcrypt.so.1` dependency inherited from Perl's link settings.
-This GCC driver enables ordinary `--as-needed` linking only when sanitizer flags
-are absent; the ordinary Parrot library therefore omits that unused dependency.
-No private provider introduced it. The audit now permits the exact optional
-OS ABI while continuing to reject other `libcrypt` names and every private
-provider resolving outside the installation. All 38 audit regression methods
-passed in one focused run, including the existing strict sanitizer path/hash
-checks. The failed sanitizer run and original snapshots remain preserved;
-this tooling correction requires fresh complete qualification.
+### Earlier defects found and corrected
 
-The single complete tool-image replay then passed all 26 methods. Its original
-snapshot, binaries, images, tests and private SDK remained unchanged. Because
-the interrupted runner had not yet saved its detector pin map, the diagnostic
-reconstructed that map using the original helper and compiler and checked it
-against the preserved loader observations; the receipt labels this explicitly.
+1. The compiler's managed-pointer preflight intercepted null host arguments
+   before the gateway could produce its specified diagnostic. Null values now
+   reach the checked gateway; nonnull lifetime and bounds validation remains.
+2. Unicode null locales now reach the native invalid-locale contract without
+   bypassing error-state updates, input/provider precedence or output preservation.
+   The test receipt parser now recognizes the existing `utf8_validation` group.
+3. The restored Parrot build frontend contained an absolute RUNPATH from the
+   previous workspace. Its path was repaired to `$ORIGIN/blib/lib`; the paired
+   Parrot shared library was unchanged.
+4. The clean-build checker still expected version 0.8.0. It now obtains the
+   single literal version from the captured source and strictly validates the
+   complete command banner. Positive and malformed-banner controls are retained.
+5. The Apache observer reread `/proc` after identifying a worker and could see
+   its normal exited state. It now validates the same captured argument snapshot.
+   Four real owned-child controls reproduce the exit and retain rejection of a
+   wrong descriptor and both metadata-leak sentinels. Request/privacy assertions
+   and time limits were not weakened.
 
-A separate synthetic comparison showed that the saved-result gate ignored a
-missing or malformed diagnostic runtime pin map even while all other receipt
-fields and 460 fixture files remained unchanged. Both sanitizer and race receipt
-validators now require the exact supported detector set, canonical regular-file
-paths, matching hashes and native ABI. All 33 gate regression methods passed.
-That independent inventory validation does not repeat loader observation; actual
-loaded-path matching remains enforced by the relocation audit. No original
-failed or incomplete run is promoted by either correction.
+Guarded before/after source, patches, exact commands and raw outputs are preserved
+under `evidence/phase2/backend-corrections/`, `apache-observer-correction/`,
+`clean-version-correction/` and `native-sdk-tool-repair-20261215T102621224246Z/`.
 
-The subsequent serialized run passed all 29 pooled jobs, all 13 model groups,
-and all 22 full-command sanitizer suite subprocesses. Its final sanitizer receipt
-still failed: the snapshot had included a generated Python bytecode cache for
-the SNMP fixture, and that cache regenerated under the copied path. The fixture
-source, all built artifacts and all 51 canonical binary identities remained
-unchanged. The aggregate was stopped while the first clean bootstrap was only
-validating Parrot inputs; no complete clean-build result is claimed.
+### Earlier qualification history
 
-Fixture selection now excludes only case-sensitive `.pyc`/`.pyo` files and files
-below an exact `__pycache__` parent directory. Actual sources and arbitrary data,
-including uppercase `.PYC`, similarly named directories and an ordinary data
-file named `__pycache__`, remain protected. The producer, independent gate,
-native/race snapshots and source package use the same rule. Permanent gate and
-package regressions and a bounded real-import/recompile check preserve those
-distinctions. Both original cache byte streams and the unchanged fixture source,
-all raw passing suite logs, the final failed receipt and the interrupted build
-inventories are retained under `evidence/iteration-08-fixture-cache-selection/`.
-The original run remains failed; fresh complete qualification is required.
+The first broad run reported 34 passing pooled jobs and one failed network/backend
+job before it was stopped for the XML/Unicode corrections. It did not complete
+the aggregate. Its exact root receipts/logs are retained in
+`evidence/phase2/aggregate-attempt1-interrupted/`.
 
-Provider shared libraries are ordinary builds; host instrumentation is not a claim
-that every dependency is sanitizer-instrumented. Strict LeakSanitizer remains
-blocked by this environment and has completed zero leak checks.
+Native attempt 1 failed on the recovered frontend RUNPATH. Attempt 2 was stopped
+for the stale version assertion. Attempt 3 completed its build, all 14 CTest cases,
+installation/relocation and 19 of 41 suites before it was stopped for the actual
+XML/Unicode corrections. None of these attempts is a current native qualification
+pass. Their failed/interrupted states and original bytes remain preserved.
 
-## Scope and remaining acceptance work
+A separate fresh TSan runtime diagnostic built through 28 successful commands
+and passed the original sorting oracle once: 11 algorithms, 32 cases and 5,962
+comparisons within the original compiler/VM deadlines. The historical interrupted
+race run's cause remains undetermined. This diagnostic is not full race qualification.
 
-The implemented IMAP subset is not full RFC9051 conformance. Transfers are
-synchronous. Broader server/gateway APIs, asynchronous scheduler integration,
-XML/Unicode/regex engines, additional database drivers and exhaustive Python/PHP
-API parity are not claimed. See docs/PYTHON-PHP-BACKEND-MAP.md and the per-module
-API documents for precise limits.
+### Earlier preservation and portability
 
-A separate bounded provider investigation demonstrated connection-ID guarding
-for a prospective multi-stage rev2 operation in five expected cases. Its sixth
-STARTTLS case stopped unexpectedly: curl retained the pre-TLS `LOGINDISABLED`
-capability and rejected the post-TLS LOGIN fallback before authentication.
-That intentionally minimal peer has no SASL mechanisms and is not a complete
-conforming rev2 server; the result does not establish failure for every conforming
-server. Neither the proposed strict rev2 operation nor a provider correction is
-integrated. The exact proof and failed case remain in
-`evidence/iteration-08-imap-provider-proof/` and the follow-up document.
+All 8,143 recovered baseline files were verified by hash, size and mode. The
+iteration-43 standard library retains 43 headers, 36 public classes and 227 public
+methods; the three owning-container annotations are recorded in its provenance.
+The private SDK contains the actual built dependencies and corresponding sources.
+Provider worktree preservation retains the additional 48 configure/CTest files;
+generated intermediate objects are separate from the reproducible source inputs.
 
-Other native OS/CPU targets, full leak qualification, remaining original-language
-execution-profile differences and the wider inherited library work retain their
-existing release requirements. The compiler/VM executes trusted compiler-generated
-bytecode and is not a hostile-code sandbox.
+The initial enabled development runtime ZIP passed actual extraction into a path
+with spaces, member verification, command execution, fresh example compilation,
+binary echo and private-loader validation. That archive predates the later
+compiler/Unicode correction and is historical. The updated archive must receive
+its own validation. Its observed system ABI requirements must likewise be bound
+to its actual ELF contents; the prior artifact required GLIBC 2.38, GLIBCXX 3.4.30,
+CXXABI 1.3.9 and GCC 3.0. No other OS or architecture execution is implied.
 
-The 50-item ledger records implementation/qualification workstreams. Repeating an
-iteration number cannot satisfy an unexecuted release gate. The expanded scenario
-catalog contains 510 unique rows across 27 sections; a scenario row is not a passed
-assertion or a native-platform qualification.
+### Production work still open
 
-## Build and verification entry points
+The complete 38-suite aggregate, 41-suite native installation profile,
+26-suite full-command sanitizer profile, 19-suite managed race profile with
+11 component groups, and two fresh source builds must finish on the corrected
+inputs. LeakSanitizer controls are blocked by host thread-suspension permissions;
+zero completed leak checks are claimed. Native Windows/macOS/ARM qualification,
+complete IMAP interoperability, native simultaneous task semantics, broader
+Phobos/library coverage and source-level debugging remain explicit requirements.
 
-```sh
-python3 3rd_party/build.py --fetch  # fetch pinned sources if missing, compile private SDK
-make CMOTIVE_NETWORK=1 -j2 stdlib
-python3 3rd_party/prepare_test_tools.py  # offline retained Linux/CPython 3.12 peer wheels
-make qualify
-python3 -B tools/qualify_race.py
-python3 -B tools/release_gate.py --require-production
-```
+Previous source fingerprint: `9ba89eab017a51367376f198e369ef097ca0a06e8b335e59e69016200c0ec5ff`.  
+Test fingerprint: `7e737b63fb8934b55d1bae9abb86fe867d0edee25dd7bd6ba81fdb097e792a6e`.  
+Updated UTC: `2026-12-15T11:04:50.975602+00:00`.
 
-The ordinary dependency build is offline when `--fetch` is omitted. Final packages
-are created only after current evidence satisfies the development packaging gate;
-a NOT_GA package does not claim production promotion.
+See `docs/PHASE2-GUIDE.md`, `apache/README.md`,
+`docs/PYTHON-PHP-BACKEND-MAP.md` and `docs/PRODUCTION-FOLLOWUP.md` for the actual
+API contracts, setup and remaining work. The unchanged production gate decides
+readiness after execution; neither iteration counts nor archive integrity
+promote the release.

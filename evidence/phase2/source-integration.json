@@ -1,0 +1,61 @@
+{
+  "status": "INTEGRATED_NOT_YET_EXECUTED",
+  "utc": "2026-12-15T09:20:55.615409+00:00",
+  "packets": [
+    {
+      "packet": "recovery/candidates/CMotive-XML-Regex-ICU-Source-Integration-unexecuted-candidate/CMotive-XML-Regex-ICU-Source-Integration",
+      "manifest_sha256": "e19a8b105f03347e03b0cbbc89b72cb2c65bb08314e7343c1f7c2c4667025dba",
+      "verified_entries": 70,
+      "modified_paths": [
+        "tests/test_xml.c",
+        "tests/test_regex.c",
+        "tests/test_unicode.py",
+        "tests/test_regex.py",
+        "tests/test_ssh_snmp.py",
+        "tests/test_unicode.c",
+        "tests/test_xml.py",
+        "docs/XML.md",
+        "docs/REGEX.md",
+        "docs/UNICODE.md",
+        "stdlib/Sys.CMOT",
+        "src/regex_intrinsics.def",
+        "src/host_extensions.h",
+        "src/host_intrinsics.def",
+        "src/host_xml.c",
+        "src/host_unicode.c",
+        "src/host_services.c",
+        "src/unicode_intrinsics.def",
+        "src/host_regex.c",
+        "src/xml_intrinsics.def",
+        "stdlib/include/Sys/XML.HMOT",
+        "stdlib/include/Sys/Regex.HMOT",
+        "stdlib/include/Sys/Unicode.HMOT"
+      ],
+      "before_contents_verified": true
+    },
+    {
+      "packet": "recovery/candidates/CMotive-IMAPrev2-Combined-Source-Integration-unexecuted-candidate",
+      "manifest_sha256": "4ff042aa12c5b3fd858d60801b204832c99ff12a50492b9c820ce507cee7d052",
+      "verified_entries": 22,
+      "modified_paths": [
+        "tests/network_fixtures.py",
+        "tests/test_imap_rev2.c",
+        "tests/test_network_transfer.py",
+        "src/host_transfer.c",
+        "src/transfer_intrinsics.def",
+        "stdlib/include/Sys/Network.HMOT"
+      ],
+      "before_contents_verified": true
+    },
+    {
+      "packet": "recovery/candidates/CMotive-Backend-Gate-Test-Integration-unexecuted-candidate/recovery/next-backend-integration-candidate",
+      "manifest_sha256": "c15dd3e2c791124aeb10a8244fb7a38d6fd488601d381c4e3b3f81b2d512847b",
+      "verified_entries": 26,
+      "modified_paths": [
+        "tests/test_native_evidence.py",
+        "tests/test_release_evidence.py"
+      ],
+      "before_contents_verified": true
+    }
+  ]
+}

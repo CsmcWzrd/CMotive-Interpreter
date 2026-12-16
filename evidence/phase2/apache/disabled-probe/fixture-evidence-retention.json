@@ -1,0 +1,13 @@
+{
+  "profile": "preliminary provider-disabled commands; evidence retention check",
+  "command": [
+    "python3",
+    "tests/test_apache_backend.py",
+    "ApacheHTTP.test_binary_request_metadata_and_chunked_body"
+  ],
+  "exit_code": 0,
+  "seconds": 2.5444279910007026,
+  "log": "evidence/phase2/apache/disabled-probe/fixture-evidence-retention.log",
+  "log_sha256": "9add27eb29cc50c8d699376632848492757e5fdea85dabd2e9cf7fc9e9bf332c",
+  "test_source_sha256": "8c349f7ca679a7c4fecb9416c8925a021b4ee1694c01ec175793f40e421642ee"
+}

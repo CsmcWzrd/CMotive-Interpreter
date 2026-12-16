@@ -1,0 +1,62 @@
+cases/features/01_class_fields_methods.CMOT: PASS
+cases/features/02_lifecycle_new_delete.CMOT: PASS
+cases/features/03_inheritance.CMOT: PASS
+cases/features/04_virtual_dispatch.CMOT: PASS
+cases/features/05_constructor_overload.CMOT: PASS
+cases/features/06_auto_getset.CMOT: PASS
+cases/features/07_operation_overload.CMOT: PASS
+cases/features/08_templates.CMOT: PASS
+cases/features/09_exceptions.CMOT: PASS
+cases/features/10_exception_destructor.CMOT: PASS
+cases/features/11_dynamic_struct.CMOT: PASS
+cases/features/12_fptr_global.CMOT: PASS
+cases/features/13_tstore_threadstore.CMOT: PASS
+cases/features/14_target_hit_direct.CMOT: COMPILE_GAP
+cases/features/15_target_hit_object.CMOT: COMPILE_GAP
+cases/features/16_packages.CMOT: PASS
+cases/features/17_stl_sequence.CMOT: PASS
+cases/features/18_stl_maps.CMOT: PASS
+cases/features/19_stl_trees.CMOT: PASS
+cases/features/20_algorithms.CMOT: PASS
+cases/features/21_io_string_wide_math.CMOT: PASS
+cases/features/22_filesystem_logging_locks.CMOT: PASS
+cases/features/23_thread.CMOT: PASS
+cases/features/24_net.CMOT: PASS
+cases/runtime/runtime_01.CMOT: PASS
+cases/runtime/runtime_02.CMOT: PASS
+cases/runtime/runtime_03.CMOT: PASS
+cases/runtime/runtime_04.CMOT: PASS
+cases/runtime/runtime_05.CMOT: PASS
+cases/runtime/runtime_06.CMOT: PASS
+cases/runtime/runtime_07.CMOT: PASS
+cases/runtime/runtime_08.CMOT: PASS
+cases/runtime/runtime_09.CMOT: PASS
+cases/runtime/runtime_10.CMOT: PASS
+cases/runtime/runtime_11.CMOT: PASS
+cases/runtime/runtime_12.CMOT: PASS
+cases/runtime/runtime_13.CMOT: PASS
+cases/runtime/runtime_14.CMOT: PASS
+cases/runtime/runtime_15.CMOT: PASS
+cases/runtime/runtime_16.CMOT: PASS
+cases/runtime/runtime_17.CMOT: PASS
+cases/runtime/runtime_18.CMOT: PASS
+cases/runtime/runtime_19.CMOT: PASS
+cases/runtime/runtime_20.CMOT: PASS
+{
+  "positive_groups": 44,
+  "positive_groups_passed": 42,
+  "original_assertions": 736,
+  "original_assertions_in_passed_groups": 728,
+  "negative_cases": 48,
+  "negative_cases_passed": 48,
+  "gaps": [
+    {
+      "source": "cases/features/14_target_hit_direct.CMOT",
+      "status": "COMPILE_GAP"
+    },
+    {
+      "source": "cases/features/15_target_hit_object.CMOT",
+      "status": "COMPILE_GAP"
+    }
+  ]
+}

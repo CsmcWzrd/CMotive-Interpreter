@@ -1,0 +1,5 @@
+mkdir -p libexec
+bin/build-tool-images libexec
+bin/CMotiveBCC stdlib/CMotiveAndObjective.CMOT -I stdlib/include --library --module CMotiveAndObjective -o stdlib/CMotiveAndObjective.exz
+bin/CMotiveBCC stdlib/Sys.CMOT -I stdlib/include --library --module Sys -o stdlib/Sys.exz
+bin/CMotiveBCC stdlib/SysSTL.CMOT -I stdlib/include --library --module SysSTL -o stdlib/SysSTL.exz

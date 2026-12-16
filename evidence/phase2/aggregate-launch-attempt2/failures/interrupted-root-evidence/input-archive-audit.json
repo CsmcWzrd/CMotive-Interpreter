@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "scope": "All five distinct supplied ZIP archives plus their available README attachments were inspected; unchanged original artifacts stay outside the new interpreter tree.",
+  "selected_sources": {
+    "Parrot": "parrot-master.zip",
+    "standard_library": "CMotiveAndObjective-1.0.0-core 2.zip (iteration-43 class-based core)",
+    "language_baseline": "toolchain/CMotive-v0.3.0-source.zip embedded in the core archive",
+    "prior_checkpoint": "CMotive-Parrot-next.zip"
+  },
+  "observations": [
+    "CMotive-EXZ-foundation.zip is a Python packaging reference with opaque payloads, not a compiler or VM.",
+    "CMotive-Parrot-checkpoint.zip contains a narrow Python frontend and invokes an external Parrot executable.",
+    "CMotive-Parrot-next.zip adds basic separately compiled module calls but explicitly lacks full frontend and standard-library support.",
+    "These prior archive formats are obsolete for the new EXZ2/interface3 implementation; source must be recompiled."
+  ],
+  "files": [
+    {
+      "file": "CMotive-Parrot-next.zip",
+      "size_bytes": 11235,
+      "sha256": "849d5c48f4d66beb7a644646829f866ec43da93dd1664cdec7ffd9b1036fed7a",
+      "zip_integrity": "PASS",
+      "archive_members": 16
+    },
+    {
+      "file": "CMotiveAndObjective-1.0.0-core 2.zip",
+      "size_bytes": 5331598,
+      "sha256": "ccd813f52374efb561589572ff059dc229dd9e7b2673499dd3c7a460c445fada",
+      "zip_integrity": "PASS",
+      "archive_members": 210
+    },
+    {
+      "file": "earlier/195ee604/README.md",
+      "size_bytes": 2131,
+      "sha256": "fe118f4e58b78f608b9d78c4c8e153e940ca293fdacf7dc3dc9382161dd46521"
+    },
+    {
+      "file": "earlier/5b552190/README.md",
+      "size_bytes": 878,
+      "sha256": "ae0a9ce7edc7c7abfac5b289252fbced4b75ba1829f1590125ad8f7bb98dab00"
+    },
+    {
+      "file": "earlier/90d45383/README.md",
+      "size_bytes": 1410,
+      "sha256": "a4842d2aab32a1fe4bf72578d636cece14beeb8d0c23f8614f76d7f6ffbe8c90"
+    },
+    {
+      "file": "earlier/CMotive-EXZ-foundation.zip",
+      "size_bytes": 7213,
+      "sha256": "24b87422ecd2801e04acbb784b2dfdd49c3c48ea3a6fafcdd97e26097565f337",
+      "zip_integrity": "PASS",
+      "archive_members": 11
+    },
+    {
+      "file": "earlier/CMotive-Parrot-checkpoint.zip",
+      "size_bytes": 9373,
+      "sha256": "60a1feb4917b16809a59cdc2def15079815381703ab0a65d8f64ede9765c9f7b",
+      "zip_integrity": "PASS",
+      "archive_members": 14
+    },
+    {
+      "file": "earlier/checkpoint-readme/README.md",
+      "size_bytes": 2131,
+      "sha256": "fe118f4e58b78f608b9d78c4c8e153e940ca293fdacf7dc3dc9382161dd46521"
+    },
+    {
+      "file": "parrot-master.zip",
+      "size_bytes": 5587960,
+      "sha256": "ed78ba952fcb80611c46eb83974ac4a37c7be415818344dd6dac2a43761aaa8f",
+      "zip_integrity": "PASS",
+      "archive_members": 2648
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "bytes_excluding_self": 146168,
+  "canonical_edits": 0,
+  "declared_cases": 29,
+  "file_count_excluding_self": 16,
+  "files": [
+    {
+      "bytes": 1338,
+      "mode": 420,
+      "path": "LICENSE_1_0.txt",
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+    },
+    {
+      "bytes": 3265,
+      "mode": 420,
+      "path": "PREPARATION.json",
+      "sha256": "cde6021bf10cfc8c1e3242b12c9f39ebcdf9c7f4afdc382f526105030757ae91"
+    },
+    {
+      "bytes": 7809,
+      "mode": 420,
+      "path": "README.md",
+      "sha256": "d187b5232ed4d5b0a8feaa22af3aa3b988f27272397d129edde74b0499de4560"
+    },
+    {
+      "bytes": 1905,
+      "mode": 420,
+      "path": "SOURCE-CONTEXT.json",
+      "sha256": "ceb800b447b13c37e9e22bdb9543ff844504b21daae048de29e7f7360f340f61"
+    },
+    {
+      "bytes": 1162,
+      "mode": 420,
+      "path": "SOURCE-REVIEW.json",
+      "sha256": "68a2aea61d448594ce9dd6df3736f4b5832c8ec5e7eaf892678cb85180e7547a"
+    },
+    {
+      "bytes": 8373,
+      "mode": 420,
+      "path": "context/ORIGINAL-SCENARIOS.md",
+      "sha256": "cfc18cd4af917c5e75dd3d35527e5acbb5a785be6ae31ab9f97e06a076ed9652"
+    },
+    {
+      "bytes": 1229,
+      "mode": 420,
+      "path": "context/curl-patches.json",
+      "sha256": "9d5c6f4905de5f0b4f869e584ee07d463c286ba8a4124aa3fbba7996caadae18"
+    },
+    {
+      "bytes": 12876,
+      "mode": 420,
+      "path": "context/curl_patch.py",
+      "sha256": "5ade1d09d37c7413c8923e7a7835a045b072300f8d2efd975a6f1a3978c5670c"
+    },
+    {
+      "bytes": 468,
+      "mode": 420,
+      "path": "review-history/LAUNCH-OWNERSHIP-FINDING.json",
+      "sha256": "bd3a1d2d18faa17a5475453faf9c40cbb5ed48bac96473837338bdee4e246281"
+    },
+    {
+      "bytes": 783,
+      "mode": 420,
+      "path": "review-history/REVIEW-FINDINGS.json",
+      "sha256": "3f96371ec9c13d6daaedfc2ca5e7d23721db191fd13dc999daf10b869a2eab33"
+    },
+    {
+      "bytes": 3070,
+      "mode": 420,
+      "path": "review-history/launch-ownership-correction.diff",
+      "sha256": "5c72275a9b994c9d54ef422b6a646aae9629605c7c56ee35c919c80263a0bb9b"
+    },
+    {
+      "bytes": 9478,
+      "mode": 420,
+      "path": "review-history/review-corrections.diff",
+      "sha256": "49ec5964f91520477edfd2958292935898630fd907339f5562477890bd041839"
+    },
+    {
+      "bytes": 30396,
+      "mode": 420,
+      "path": "review-history/run_capability_cases-before-launch-ownership-review.py.txt",
+      "sha256": "398a09a1183b732c5d119e34f3858837327ff02da3750a1338272fe2cbdcbcd0"
+    },
+    {
+      "bytes": 26439,
+      "mode": 420,
+      "path": "review-history/run_capability_cases-before-review.py.txt",
+      "sha256": "fac1caf36a1dcd22949c0f36b98b5bba10766df0ac55842eccf2152d67a50a81"
+    },
+    {
+      "bytes": 5965,
+      "mode": 420,
+      "path": "tests/imap_capability_probe.c",
+      "sha256": "f43cb9ae5870ca31f1f72ca42e9f415a458bfbb42c03f2fd97f16ccd6ec2a7ec"
+    },
+    {
+      "bytes": 31612,
+      "mode": 420,
+      "path": "tests/run_capability_cases.py",
+      "sha256": "e066821db72dfb7ea49b71b757b1c23dc6b5fb832e30fb5bd91b3734a34be879"
+    }
+  ],
+  "product_provider_test_executions": 0,
+  "self_reference_excluded": true,
+  "status": "FROZEN_UNEXECUTED_SOURCE_CANDIDATE"
+}

@@ -1,0 +1,18 @@
+/usr/bin/ld: warning: libngtcp2_crypto_ossl.so.0, needed by /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so, not found (try using -rpath or -rpath-link)
+/usr/bin/ld: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so: undefined reference to `ngtcp2_crypto_ossl_ctx_new'
+/usr/bin/ld: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so: undefined reference to `ngtcp2_crypto_client_initial_cb'
+/usr/bin/ld: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so: undefined reference to `ngtcp2_crypto_recv_retry_cb'
+/usr/bin/ld: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so: undefined reference to `ngtcp2_crypto_delete_crypto_aead_ctx_cb'
+/usr/bin/ld: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so: undefined reference to `ngtcp2_crypto_ossl_configure_client_session'
+/usr/bin/ld: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so: undefined reference to `ngtcp2_crypto_get_path_challenge_data2_cb'
+/usr/bin/ld: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so: undefined reference to `ngtcp2_crypto_ossl_init'
+/usr/bin/ld: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so: undefined reference to `ngtcp2_crypto_delete_crypto_cipher_ctx_cb'
+/usr/bin/ld: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so: undefined reference to `ngtcp2_crypto_ossl_free'
+/usr/bin/ld: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so: undefined reference to `ngtcp2_crypto_encrypt_cb'
+/usr/bin/ld: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so: undefined reference to `ngtcp2_crypto_get_path_challenge_data_cb'
+/usr/bin/ld: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so: undefined reference to `ngtcp2_crypto_recv_crypto_data_cb'
+/usr/bin/ld: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so: undefined reference to `ngtcp2_crypto_ossl_ctx_del'
+/usr/bin/ld: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so: undefined reference to `ngtcp2_crypto_hp_mask_cb'
+/usr/bin/ld: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so: undefined reference to `ngtcp2_crypto_decrypt_cb'
+/usr/bin/ld: /workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/install/lib/libcurl.so: undefined reference to `ngtcp2_crypto_update_key_cb'
+collect2: error: ld returned 1 exit status

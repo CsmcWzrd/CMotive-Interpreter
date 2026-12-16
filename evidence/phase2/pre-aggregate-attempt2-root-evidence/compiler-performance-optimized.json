@@ -1,0 +1,67 @@
+{
+  "configuration": "same snapshotted frontend and source, patched ordinary Parrot runtime",
+  "rows": [
+    {
+      "array_elements": 128,
+      "compile_seconds": 0.037403,
+      "baseline_compile_seconds": 0.046411,
+      "ratio": 1.241,
+      "compile_exit": 0,
+      "compile_stderr": "",
+      "run_exit": 0,
+      "run_stdout": "60483\n",
+      "expected_stdout": "60483\n",
+      "archive_sha256": "7bc03eb95c1631333f853b88734f2df9d7910e5b856005dc0f9574b1c007d695",
+      "baseline_archive_sha256": "7bc03eb95c1631333f853b88734f2df9d7910e5b856005dc0f9574b1c007d695",
+      "identical_archive": true
+    },
+    {
+      "array_elements": 512,
+      "compile_seconds": 0.145208,
+      "baseline_compile_seconds": 0.219666,
+      "ratio": 1.513,
+      "compile_exit": 0,
+      "compile_stderr": "",
+      "run_exit": 0,
+      "run_stdout": "251277\n",
+      "expected_stdout": "251277\n",
+      "archive_sha256": "1de99772011f9ffd4b599ec34ecd7dda7f7132272dad2217214e1c9af198f026",
+      "baseline_archive_sha256": "1de99772011f9ffd4b599ec34ecd7dda7f7132272dad2217214e1c9af198f026",
+      "identical_archive": true
+    },
+    {
+      "array_elements": 2048,
+      "compile_seconds": 0.997312,
+      "baseline_compile_seconds": 3.548685,
+      "ratio": 3.558,
+      "compile_exit": 0,
+      "compile_stderr": "",
+      "run_exit": 0,
+      "run_stdout": "1024467\n",
+      "expected_stdout": "1024467\n",
+      "archive_sha256": "b50c7ba4645dabf1dfd5dcd6b47e510346304f96880ab5a9ef8bfd17f3952800",
+      "baseline_archive_sha256": "b50c7ba4645dabf1dfd5dcd6b47e510346304f96880ab5a9ef8bfd17f3952800",
+      "identical_archive": true
+    },
+    {
+      "array_elements": 4096,
+      "compile_seconds": 4.681655,
+      "baseline_compile_seconds": 14.772192,
+      "ratio": 3.155,
+      "compile_exit": 0,
+      "compile_stderr": "",
+      "run_exit": 0,
+      "run_stdout": "2064234\n",
+      "expected_stdout": "2064234\n",
+      "archive_sha256": "f94a0c4544ad92ed648d8005781ffdae60d7e4e4624092d78df8331c932400cd",
+      "baseline_archive_sha256": "f94a0c4544ad92ed648d8005781ffdae60d7e4e4624092d78df8331c932400cd",
+      "identical_archive": true
+    }
+  ],
+  "identities": {
+    "bin/CMotive": "ccdf65013f980cca386607edbc00eba7ad55ce4bc3374452a7d153a825341e48",
+    "bin/CMotiveBCC": "33e50e4d69faa096818b242f1240ee0ae57228ccf97696e277e5590794218a24",
+    "lib/libparrot.so.8.2.0": "3c6b97f5b01ea8615a2acd9dcac250c29a43eb30332640b45e4acb928c24dafc"
+  },
+  "note": "Timings from shared host, descriptive measurements rather than hard guarantees."
+}

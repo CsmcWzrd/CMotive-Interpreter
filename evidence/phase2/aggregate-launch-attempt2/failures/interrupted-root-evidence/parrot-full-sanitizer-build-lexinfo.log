@@ -1,0 +1,107 @@
+echo "Need to make bootstrap-nci. src/nci/core_thunks.c is outdated"
+echo "Need to make bootstrap-nci. src/nci/extra_thunks.c is outdated"
+Need to make bootstrap-nci. src/nci/core_thunks.c is outdated
+Need to make bootstrap-nci. src/nci/extra_thunks.c is outdated
+/usr/bin/perl tools/build/namealias_c.pl
+gcc -I./include -I./include/pmc -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -g  -fPIC  -fpermissive -falign-functions=16 -funit-at-a-time -fexcess-precision=standard -maccumulate-outgoing-args -Wall -Wextra -Waggregate-return -Wcast-qual -Wdisabled-optimization -Wdiv-by-zero -Wendif-labels -Wno-format -Wimplicit -Wimport -Winit-self -Winvalid-pch -Wjump-misses-init -Wlogical-op -Werror=missing-braces -Werror=missing-declarations -Wno-missing-format-attribute -Wmissing-include-dirs -Wmultichar -Wpacked -Wpointer-arith -Wreturn-type -Wsequence-point -Wsign-compare -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-default -Werror=undef -Wno-unused -Wvariadic-macros -Wwrite-strings -Wc++-compat -Werror=declaration-after-statement -Werror=implicit-function-declaration -Werror=missing-prototypes -Werror=nested-externs -Werror=old-style-definition -Werror=strict-prototypes -fvisibility=hidden -Icompilers/imcc/. -Isrc -o compilers/imcc/pbc.o -c compilers/imcc/pbc.c
+Can't exec "gperf": No such file or directory at tools/build/namealias_c.pl line 40.
+gperf not available or failed. Using the prepared src/string/namealias.c
+frontend/parrot2/prt0.pir out of date. Need to call: make parrot bootstrap-prt0
+compilers/imcc/pbc.c: In function ‘add_const_pmc_sub’:
+compilers/imcc/pbc.c:1722:13: warning: ‘outer_sub’ may be used uninitialized [-Wmaybe-uninitialized]
+ 1722 |             IMCC_debug(imcc, DEBUG_PBC_CONST,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1723 |                     "add_const_pmc_sub '%s' flags %x color %d (%Ss) "
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1724 |                     "lex_info %s :outer(%Ss)\n",
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1725 |                     r->name, r->pcc_sub->pragma, k,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1726 |                     sub_pmc->vtable->whoami,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~
+ 1727 |                     sub->lex_info  ? "yes" : "no",
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1728 |                     sub->outer_sub ? outer_sub->name
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1729 |                                    : Parrot_str_new(imcc->interp, "*none*", 0));
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilers/imcc/pbc.c:1718:36: note: ‘outer_sub’ was declared here
+ 1718 |             Parrot_Sub_attributes *outer_sub;
+      |                                    ^~~~~~~~~
+mkdir -p blib/lib
+mkdir -p blib/lib
+ar cr blib/lib/libparrot.a  src/string/api.o src/ops/core_ops.o src/atomic/gcc_x86.o src/core_pmcs.o src/datatypes.o src/debug.o src/disassemble.o src/dynext.o src/embed/api.o src/embed/bytecode.o src/embed/strings.o src/embed/pmc.o src/string/encoding.o src/exceptions.o src/exit.o src/extend.o src/extend_vtable.o src/alarm.o src/gc/alloc_memory.o src/gc/alloc_resources.o src/gc/api.o src/gc/gc_ms.o src/gc/gc_inf.o src/gc/gc_ms2.o src/gc/gc_gms.o src/gc/mark_sweep.o src/gc/system.o src/gc/fixed_allocator.o src/gc/variable_size_pool.o src/gc/string_gc.o src/global_setup.o src/hash.o src/hll.o src/call/pcc.o src/call/args.o src/interp/inter_cb.o src/interp/api.o src/call/ops.o src/call/context.o src/call/context_accessors.o src/key.o src/library.o src/list.o src/pointer_array.o src/string/sprintf.o src/multidispatch.o src/namespace.o src/nci/api.o src/nci/signatures.o src/nci/core_thunks.o src/nci/extra_thunks.o src/oo.o src/packfile/object_serialization.o src/pmc.o src/runcore/main.o src/runcore/cores.o src/runcore/profiling.o src/runcore/subprof.o src/scheduler.o src/thread.o src/events.o src/string/spf_render.o src/string/spf_vtable.o src/string/namealias.o src/sub.o src/runcore/trace.o src/utils.o src/vtables.o src/warnings.o src/packfile/api.o src/packfile/output.o src/packfile/pf_items.o src/packfile/segments.o src/longopt.o src/platform/generic/io.o src/platform/generic/socket.o src/platform/generic/file.o src/platform/generic/time.o src/platform/generic/encoding.o src/platform/generic/env.o src/platform/generic/cpu_type.o src/platform/generic/num_cpus.o src/platform/generic/dl.o src/platform/generic/math.o src/platform/generic/itimer.o src/platform/generic/exec.o src/platform/generic/misc.o src/platform/generic/hires_timer.o src/platform/generic/sysmem.o src/platform/generic/uid.o src/platform/generic/error.o src/platform/generic/entropy.o  src/io/api.o src/io/buffer.o src/io/filehandle.o src/io/socket.o src/io/stringhandle.o src/io/pipe.o src/io/userhandle.o src/io/utilities.o  src/pmc/default.o src/pmc/null.o src/pmc/env.o src/pmc/key.o src/pmc/unmanagedstruct.o src/pmc/managedstruct.o src/pmc/exception.o src/pmc/parrotlibrary.o src/pmc/parrotinterpreter.o src/pmc/lexpad.o src/pmc/timer.o src/pmc/pointer.o src/pmc/sub.o src/pmc/continuation.o src/pmc/coroutine.o src/pmc/nci.o src/pmc/float.o src/pmc/integer.o src/pmc/bigint.o src/pmc/bignum.o src/pmc/complex.o src/pmc/string.o src/pmc/boolean.o src/pmc/fixedintegerarray.o src/pmc/iterator.o src/pmc/fixedstringarray.o src/pmc/hash.o src/pmc/orderedhash.o src/pmc/oplib.o src/pmc/opcode.o src/pmc/callcontext.o src/pmc/addrregistry.o src/pmc/alarm.o src/pmc/arrayiterator.o src/pmc/bytebuffer.o src/pmc/callback.o src/pmc/capture.o src/pmc/class.o src/pmc/eventhandler.o src/pmc/exceptionhandler.o src/pmc/exporter.o src/pmc/filehandle.o src/pmc/fixedbooleanarray.o src/pmc/fixedfloatarray.o src/pmc/fixedpmcarray.o src/pmc/handle.o src/pmc/hashiterator.o src/pmc/hashiteratorkey.o src/pmc/imageiofreeze.o src/pmc/imageiosize.o src/pmc/imageiostrings.o src/pmc/imageiothaw.o src/pmc/imccompiler.o src/pmc/lexinfo.o src/pmc/mappedbytearray.o src/pmc/multisub.o src/pmc/namespace.o src/pmc/nativepccmethod.o src/pmc/object.o src/pmc/orderedhashiterator.o src/pmc/os.o src/pmc/packfile.o src/pmc/packfileannotation.o src/pmc/packfileannotations.o src/pmc/packfilebytecodesegment.o src/pmc/packfileconstanttable.o src/pmc/packfiledebug.o src/pmc/packfiledirectory.o src/pmc/packfileopmap.o src/pmc/packfilerawsegment.o src/pmc/packfilesegment.o src/pmc/packfileview.o src/pmc/pmclist.o src/pmc/pmcproxy.o src/pmc/proxy.o src/pmc/ptr.o src/pmc/ptrbuf.o src/pmc/ptrobj.o src/pmc/resizablebooleanarray.o src/pmc/resizablefloatarray.o src/pmc/resizableintegerarray.o src/pmc/resizablepmcarray.o src/pmc/resizablestringarray.o src/pmc/role.o src/pmc/scalar.o src/pmc/scheduler.o src/pmc/schedulermessage.o src/pmc/sockaddr.o src/pmc/socket.o src/pmc/stringbuilder.o src/pmc/stringhandle.o src/pmc/stringiterator.o src/pmc/structview.o src/pmc/task.o src/pmc/undef.o src/string/encoding/shared.o src/string/encoding/tables.o src/string/encoding/null.o src/string/encoding/ascii.o src/string/encoding/latin1.o src/string/encoding/binary.o src/string/encoding/utf8.o src/string/encoding/utf16.o src/string/encoding/ucs2.o src/string/encoding/ucs4.o compilers/imcc/imcparser.o compilers/imcc/imclexer.o compilers/imcc/imc.o compilers/imcc/main.o compilers/imcc/symreg.o compilers/imcc/instructions.o compilers/imcc/cfg.o compilers/imcc/reg_alloc.o compilers/imcc/sets.o compilers/imcc/debug.o compilers/imcc/optimizer.o compilers/imcc/pbc.o compilers/imcc/parser_util.o compilers/imcc/pcc.o compilers/imcc/api.o
+gcc -shared -L/usr/local/lib -fstack-protector-strong -fPIC -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all  -o blib/lib/libparrot.so.8.2.0 -Wl,-soname=libparrot.so.8.2.0 \
+  src/string/api.o src/ops/core_ops.o src/atomic/gcc_x86.o src/core_pmcs.o src/datatypes.o src/debug.o src/disassemble.o src/dynext.o src/embed/api.o src/embed/bytecode.o src/embed/strings.o src/embed/pmc.o src/string/encoding.o src/exceptions.o src/exit.o src/extend.o src/extend_vtable.o src/alarm.o src/gc/alloc_memory.o src/gc/alloc_resources.o src/gc/api.o src/gc/gc_ms.o src/gc/gc_inf.o src/gc/gc_ms2.o src/gc/gc_gms.o src/gc/mark_sweep.o src/gc/system.o src/gc/fixed_allocator.o src/gc/variable_size_pool.o src/gc/string_gc.o src/global_setup.o src/hash.o src/hll.o src/call/pcc.o src/call/args.o src/interp/inter_cb.o src/interp/api.o src/call/ops.o src/call/context.o src/call/context_accessors.o src/key.o src/library.o src/list.o src/pointer_array.o src/string/sprintf.o src/multidispatch.o src/namespace.o src/nci/api.o src/nci/signatures.o src/nci/core_thunks.o src/nci/extra_thunks.o src/oo.o src/packfile/object_serialization.o src/pmc.o src/runcore/main.o src/runcore/cores.o src/runcore/profiling.o src/runcore/subprof.o src/scheduler.o src/thread.o src/events.o src/string/spf_render.o src/string/spf_vtable.o src/string/namealias.o src/sub.o src/runcore/trace.o src/utils.o src/vtables.o src/warnings.o src/packfile/api.o src/packfile/output.o src/packfile/pf_items.o src/packfile/segments.o src/longopt.o src/platform/generic/io.o src/platform/generic/socket.o src/platform/generic/file.o src/platform/generic/time.o src/platform/generic/encoding.o src/platform/generic/env.o src/platform/generic/cpu_type.o src/platform/generic/num_cpus.o src/platform/generic/dl.o src/platform/generic/math.o src/platform/generic/itimer.o src/platform/generic/exec.o src/platform/generic/misc.o src/platform/generic/hires_timer.o src/platform/generic/sysmem.o src/platform/generic/uid.o src/platform/generic/error.o src/platform/generic/entropy.o  src/io/api.o src/io/buffer.o src/io/filehandle.o src/io/socket.o src/io/stringhandle.o src/io/pipe.o src/io/userhandle.o src/io/utilities.o  src/pmc/default.o src/pmc/null.o src/pmc/env.o src/pmc/key.o src/pmc/unmanagedstruct.o src/pmc/managedstruct.o src/pmc/exception.o src/pmc/parrotlibrary.o src/pmc/parrotinterpreter.o src/pmc/lexpad.o src/pmc/timer.o src/pmc/pointer.o src/pmc/sub.o src/pmc/continuation.o src/pmc/coroutine.o src/pmc/nci.o src/pmc/float.o src/pmc/integer.o src/pmc/bigint.o src/pmc/bignum.o src/pmc/complex.o src/pmc/string.o src/pmc/boolean.o src/pmc/fixedintegerarray.o src/pmc/iterator.o src/pmc/fixedstringarray.o src/pmc/hash.o src/pmc/orderedhash.o src/pmc/oplib.o src/pmc/opcode.o src/pmc/callcontext.o src/pmc/addrregistry.o src/pmc/alarm.o src/pmc/arrayiterator.o src/pmc/bytebuffer.o src/pmc/callback.o src/pmc/capture.o src/pmc/class.o src/pmc/eventhandler.o src/pmc/exceptionhandler.o src/pmc/exporter.o src/pmc/filehandle.o src/pmc/fixedbooleanarray.o src/pmc/fixedfloatarray.o src/pmc/fixedpmcarray.o src/pmc/handle.o src/pmc/hashiterator.o src/pmc/hashiteratorkey.o src/pmc/imageiofreeze.o src/pmc/imageiosize.o src/pmc/imageiostrings.o src/pmc/imageiothaw.o src/pmc/imccompiler.o src/pmc/lexinfo.o src/pmc/mappedbytearray.o src/pmc/multisub.o src/pmc/namespace.o src/pmc/nativepccmethod.o src/pmc/object.o src/pmc/orderedhashiterator.o src/pmc/os.o src/pmc/packfile.o src/pmc/packfileannotation.o src/pmc/packfileannotations.o src/pmc/packfilebytecodesegment.o src/pmc/packfileconstanttable.o src/pmc/packfiledebug.o src/pmc/packfiledirectory.o src/pmc/packfileopmap.o src/pmc/packfilerawsegment.o src/pmc/packfilesegment.o src/pmc/packfileview.o src/pmc/pmclist.o src/pmc/pmcproxy.o src/pmc/proxy.o src/pmc/ptr.o src/pmc/ptrbuf.o src/pmc/ptrobj.o src/pmc/resizablebooleanarray.o src/pmc/resizablefloatarray.o src/pmc/resizableintegerarray.o src/pmc/resizablepmcarray.o src/pmc/resizablestringarray.o src/pmc/role.o src/pmc/scalar.o src/pmc/scheduler.o src/pmc/schedulermessage.o src/pmc/sockaddr.o src/pmc/socket.o src/pmc/stringbuilder.o src/pmc/stringhandle.o src/pmc/stringiterator.o src/pmc/structview.o src/pmc/task.o src/pmc/undef.o src/string/encoding/shared.o src/string/encoding/tables.o src/string/encoding/null.o src/string/encoding/ascii.o src/string/encoding/latin1.o src/string/encoding/binary.o src/string/encoding/utf8.o src/string/encoding/utf16.o src/string/encoding/ucs2.o src/string/encoding/ucs4.o compilers/imcc/imcparser.o compilers/imcc/imclexer.o compilers/imcc/imc.o compilers/imcc/main.o compilers/imcc/symreg.o compilers/imcc/instructions.o compilers/imcc/cfg.o compilers/imcc/reg_alloc.o compilers/imcc/sets.o compilers/imcc/debug.o compilers/imcc/optimizer.o compilers/imcc/pbc.o compilers/imcc/parser_util.o compilers/imcc/pcc.o compilers/imcc/api.o -ldl -lm -lpthread -lcrypt -lrt 
+: blib/lib/libparrot.a
+/usr/bin/perl tools/build/addgenerated.pl "blib/lib/libparrot.a" "[main]" lib
+( cd blib/lib ; ln -sf libparrot.so.8.2.0 libparrot.so )
+/usr/bin/perl tools/build/addgenerated.pl "blib/lib/libparrot.so" "[main]" lib
+/usr/bin/perl tools/build/addgenerated.pl "blib/lib/libparrot.so.8.2.0" "[main]" lib
+cp tools/dev/gdb-pp-load.py blib/lib/libparrot.so.8.2.0-gdb.py
+cp tools/dev/gdb-pp.py blib/lib/GDBPrettyPrint.py
+gcc -o miniparrot frontend/parrot/main.o src/null_config.o \
+  "-Wl,-rpath=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -L"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -lparrot  -ldl -lm -lpthread -lcrypt -lrt -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all  
+gcc -o pbc_dump \
+  frontend/pbc_dump/main.o \
+  frontend/pbc_dump/packdump.o "-Wl,-rpath=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -L"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -lparrot  -ldl -lm -lpthread -lcrypt -lrt -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all  
+gcc -o pbc_disassemble \
+  frontend/pbc_disassemble/main.o \
+  "-Wl,-rpath=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -L"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/blib/lib" -lparrot  -ldl -lm -lpthread -lcrypt -lrt -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all  
+/usr/bin/perl tools/build/gen_version.pl >runtime/parrot/include/parrot_version.pir
+./miniparrot -Iruntime/parrot/include -o frontend/parrot2/prt0.pbc frontend/parrot2/prt0.pir
+./miniparrot -Iruntime/parrot/include config_lib.pir > runtime/parrot/include/config.fpmc
+src/hash.c:306:16: runtime error: null pointer passed as argument 1, which is declared to never be null
+    #0 0x7f5489174e94 in hash_compare_string_enc src/hash.c:306
+    #1 0x7f5489174e94 in hash_compare src/hash.c:437
+    #2 0x7f548917831c in Parrot_hash_get_bucket src/hash.c:1248
+    #3 0x7f548925af64 in Parrot_pf_ConstTable_rlookup_str src/packfile/output.c:409
+    #4 0x7f548966f06d in add_const_str compilers/imcc/pbc.c:1217
+    #5 0x7f54896771bb in add_1_const compilers/imcc/pbc.c:2168
+    #6 0x7f548967acaf in constant_folding compilers/imcc/pbc.c:2227
+    #7 0x7f548967acaf in e_pbc_emit compilers/imcc/pbc.c:2458
+    #8 0x7f548964fed0 in emit_flush compilers/imcc/instructions.c:692
+    #9 0x7f5489643411 in imc_compile_unit compilers/imcc/imc.c:125
+    #10 0x7f5489643a45 in imc_close_unit compilers/imcc/imc.c:234
+    #11 0x7f548960ff74 in yyparse compilers/imcc/imcc.y:1154
+    #12 0x7f54896421eb in imcc_run_compilation compilers/imcc/imcc.l:1423
+    #13 0x7f5489642ce5 in imcc_compile_buffer_safe compilers/imcc/imcc.l:1392
+    #14 0x7f5489645667 in imcc_run_compilation_internal compilers/imcc/main.c:554
+    #15 0x7f5489645667 in imcc_run_compilation_reentrant compilers/imcc/main.c:503
+    #16 0x7f548964586f in imcc_compile_file compilers/imcc/main.c:480
+    #17 0x7f5489487efa in Parrot_IMCCompiler_nci_compile_file src/pmc/imccompiler.pmc:195
+    #18 0x7f54894a141f in Parrot_NativePCCMethod_invoke src/pmc/nativepccmethod.pmc:119
+    #19 0x7f548917ffc5 in Parrot_pcc_invoke_from_sig_object src/call/pcc.c:299
+    #20 0x7f5489180a9b in Parrot_pcc_invoke_method_from_c_args src/call/pcc.c:188
+    #21 0x7f54896883a0 in imcc_compile_file_api compilers/imcc/api.c:175
+    #22 0x561fa2e35441 in run_imcc frontend/parrot/main.c:283
+    #23 0x561fa2e35441 in main frontend/parrot/main.c:219
+    #24 0x7f5487c22ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #25 0x7f5487c22d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #26 0x561fa2e32440 in _start (/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/miniparrot+0x5440) (BuildId: 7548af17c81634878d0b895cf22b1462f7719415)
+
+<unknown>: runtime error: null pointer returned from function declared to never return null
+make: *** [Makefile:909: frontend/parrot2/prt0.pbc] Error 1
+make: *** Waiting for unfinished jobs....
+    #0 0x7fcb7c42c894 in Parrot_cx_run_scheduler src/scheduler.c:291
+    #1 0x7fcb7c42c9e7 in Parrot_cx_check_scheduler src/scheduler.c:256
+    #2 0x7fcb7c1ea40c in Parrot_branch_ic src/ops/core_ops.c:13760
+    #3 0x7fcb7c417409 in runops_fast_core src/runcore/cores.c:495
+    #4 0x7fcb7c41615d in runops_int src/runcore/main.c:220
+    #5 0x7fcb7c3908fa in runops src/call/ops.c:123
+    #6 0x7fcb7c38021c in Parrot_pcc_invoke_from_sig_object src/call/pcc.c:307
+    #7 0x7fcb7c33d47c in Parrot_ext_call src/extend.c:164
+    #8 0x7fcb7c7f1f99 in Parrot_Task_invoke src/pmc/task.pmc:175
+    #9 0x7fcb7c37ffc5 in Parrot_pcc_invoke_from_sig_object src/call/pcc.c:299
+    #10 0x7fcb7c33d627 in Parrot_ext_call src/extend.c:155
+    #11 0x7fcb7c42dad1 in Parrot_cx_next_task src/scheduler.c:231
+    #12 0x7fcb7c42dd56 in Parrot_cx_outer_runloop src/scheduler.c:149
+    #13 0x7fcb7c42e829 in Parrot_cx_begin_execution src/scheduler.c:109
+    #14 0x7fcb7c4581e6 in Parrot_pf_execute_bytecode_program src/packfile/api.c:2924
+    #15 0x7fcb7c325001 in Parrot_api_run_bytecode src/embed/bytecode.c:162
+    #16 0x5646ab526eee in main frontend/parrot/main.c:233
+    #17 0x7fcb7ade6ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #18 0x7fcb7ade6d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #19 0x5646ab524440 in _start (/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/asan/parrot-master/miniparrot+0x5440) (BuildId: 7548af17c81634878d0b895cf22b1462f7719415)
+
+make: *** [Makefile:894: runtime/parrot/include/config.fpmc] Error 1

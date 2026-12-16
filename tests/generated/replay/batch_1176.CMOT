@@ -1,0 +1,228 @@
+#####CMotive
+I32 Case1176 () {
+obj : IntegerMath;
+actual : U64 = obj.Gcd((U64)(12854913108389599246),(U64)(283536353304562211));
+If (actual != (U64)(1)) { Println("case 1176: IntegerMath.Gcd result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1177 () {
+obj : IntegerMath;
+actual : U64 = obj.Gcd((U64)(1915498593339322909),(U64)(881769132486163204));
+If (actual != (U64)(1)) { Println("case 1177: IntegerMath.Gcd result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1178 () {
+obj : IntegerMath;
+actual : U64 = obj.Gcd((U64)(17198037925893506228),(U64)(2623712224886574495));
+If (actual != (U64)(1)) { Println("case 1178: IntegerMath.Gcd result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1179 () {
+obj : IntegerMath;
+actual : U64 = obj.Gcd((U64)(10375875309782951331),(U64)(11196692299405918069));
+If (actual != (U64)(1)) { Println("case 1179: IntegerMath.Gcd result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1180 () {
+obj : IntegerMath;
+actual : U64 = obj.Gcd((U64)(13919328510195549314),(U64)(9244737521267986738));
+If (actual != (U64)(2)) { Println("case 1180: IntegerMath.Gcd result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1181 () {
+obj : IntegerMath;
+actual : U64 = obj.Gcd((U64)(1034729553758851331),(U64)(8224420285926944502));
+If (actual != (U64)(1)) { Println("case 1181: IntegerMath.Gcd result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1182 () {
+obj : IntegerMath;
+actual : U64 = obj.Gcd((U64)(9159894029285975718),(U64)(17247342815034098932));
+If (actual != (U64)(2)) { Println("case 1182: IntegerMath.Gcd result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1183 () {
+obj : IntegerMath;
+actual : U64 = obj.Gcd((U64)(16030255591371843945),(U64)(7844137938703405159));
+If (actual != (U64)(1)) { Println("case 1183: IntegerMath.Gcd result"); Println(actual); Return 1; }
+Return 0; }
+I32 Case1184 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Lcm((U64)(7680243712223875532),(U64)(14501545068240800539),b2);
+If (actual != (I32)(-2)) { Println("case 1184: IntegerMath.Lcm result"); Println(actual); Return 1; }
+e2 : U64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1184: IntegerMath.Lcm buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1185 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Lcm((U64)(9364276073867936978),(U64)(18319626314382451761),b2);
+If (actual != (I32)(-2)) { Println("case 1185: IntegerMath.Lcm result"); Println(actual); Return 1; }
+e2 : U64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1185: IntegerMath.Lcm buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1186 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Lcm((U64)(10036613639878924328),(U64)(1437188102439595238),b2);
+If (actual != (I32)(-2)) { Println("case 1186: IntegerMath.Lcm result"); Println(actual); Return 1; }
+e2 : U64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1186: IntegerMath.Lcm buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1187 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Lcm((U64)(12767832484242512984),(U64)(17262120238742933534),b2);
+If (actual != (I32)(-2)) { Println("case 1187: IntegerMath.Lcm result"); Println(actual); Return 1; }
+e2 : U64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1187: IntegerMath.Lcm buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1188 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Lcm((U64)(14284013458532744534),(U64)(11886976209412875507),b2);
+If (actual != (I32)(-2)) { Println("case 1188: IntegerMath.Lcm result"); Println(actual); Return 1; }
+e2 : U64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1188: IntegerMath.Lcm buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1189 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Lcm((U64)(8263154771934205779),(U64)(4781805032388535701),b2);
+If (actual != (I32)(-2)) { Println("case 1189: IntegerMath.Lcm result"); Println(actual); Return 1; }
+e2 : U64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1189: IntegerMath.Lcm buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1190 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Lcm((U64)(12156396007471160398),(U64)(15061934765582700936),b2);
+If (actual != (I32)(-2)) { Println("case 1190: IntegerMath.Lcm result"); Println(actual); Return 1; }
+e2 : U64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1190: IntegerMath.Lcm buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1191 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Lcm((U64)(9522651411636667394),(U64)(3813444700162961128),b2);
+If (actual != (I32)(-2)) { Println("case 1191: IntegerMath.Lcm result"); Println(actual); Return 1; }
+e2 : U64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1191: IntegerMath.Lcm buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1192 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Lcm((U64)(15219683144352239216),(U64)(13235176766888436859),b2);
+If (actual != (I32)(-2)) { Println("case 1192: IntegerMath.Lcm result"); Println(actual); Return 1; }
+e2 : U64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1192: IntegerMath.Lcm buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1193 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Lcm((U64)(3126279961602936010),(U64)(2706464785509881437),b2);
+If (actual != (I32)(-2)) { Println("case 1193: IntegerMath.Lcm result"); Println(actual); Return 1; }
+e2 : U64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1193: IntegerMath.Lcm buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1194 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Lcm((U64)(6108420282561624192),(U64)(8257607640354074723),b2);
+If (actual != (I32)(-2)) { Println("case 1194: IntegerMath.Lcm result"); Println(actual); Return 1; }
+e2 : U64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1194: IntegerMath.Lcm buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1195 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Lcm((U64)(1635848962800852053),(U64)(752311818445795722),b2);
+If (actual != (I32)(-2)) { Println("case 1195: IntegerMath.Lcm result"); Println(actual); Return 1; }
+e2 : U64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1195: IntegerMath.Lcm buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1196 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Lcm((U64)(8462575692814432165),(U64)(12670574527050426208),b2);
+If (actual != (I32)(-2)) { Println("case 1196: IntegerMath.Lcm result"); Println(actual); Return 1; }
+e2 : U64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1196: IntegerMath.Lcm buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1197 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Lcm((U64)(4478186504257840773),(U64)(18188647173079828276),b2);
+If (actual != (I32)(-2)) { Println("case 1197: IntegerMath.Lcm result"); Println(actual); Return 1; }
+e2 : U64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1197: IntegerMath.Lcm buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1198 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Lcm((U64)(9082725861680542900),(U64)(14213004519487692233),b2);
+If (actual != (I32)(-2)) { Println("case 1198: IntegerMath.Lcm result"); Println(actual); Return 1; }
+e2 : U64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1198: IntegerMath.Lcm buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 Case1199 () {
+obj : IntegerMath;
+b2 : U64[1] = {1234};
+actual : I32 = obj.Lcm((U64)(9514736698398068259),(U64)(4786854203712961908),b2);
+If (actual != (I32)(-2)) { Println("case 1199: IntegerMath.Lcm result"); Println(actual); Return 1; }
+e2 : U64[1] = {1234};
+k2 : I64 = 0; While (k2 < 1) {
+If (b2[k2] != e2[k2]) { Println("case 1199: IntegerMath.Lcm buffer 2"); Println(k2); Return 1; }
+k2++; }
+Return 0; }
+I32 main () {
+If (Case1176() != 0) { Return 1; }
+If (Case1177() != 0) { Return 1; }
+If (Case1178() != 0) { Return 1; }
+If (Case1179() != 0) { Return 1; }
+If (Case1180() != 0) { Return 1; }
+If (Case1181() != 0) { Return 1; }
+If (Case1182() != 0) { Return 1; }
+If (Case1183() != 0) { Return 1; }
+If (Case1184() != 0) { Return 1; }
+If (Case1185() != 0) { Return 1; }
+If (Case1186() != 0) { Return 1; }
+If (Case1187() != 0) { Return 1; }
+If (Case1188() != 0) { Return 1; }
+If (Case1189() != 0) { Return 1; }
+If (Case1190() != 0) { Return 1; }
+If (Case1191() != 0) { Return 1; }
+If (Case1192() != 0) { Return 1; }
+If (Case1193() != 0) { Return 1; }
+If (Case1194() != 0) { Return 1; }
+If (Case1195() != 0) { Return 1; }
+If (Case1196() != 0) { Return 1; }
+If (Case1197() != 0) { Return 1; }
+If (Case1198() != 0) { Return 1; }
+If (Case1199() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

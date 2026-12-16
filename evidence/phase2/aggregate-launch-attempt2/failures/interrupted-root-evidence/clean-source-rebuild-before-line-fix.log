@@ -1,0 +1,187 @@
+Independent clean-source bootstrap from copied source inputs only.
+Input manifest SHA256: 9090619421b6c79aae6e209c4fa420a45a807275e20bfcf92bf5542accf54069
+No prebuilt bin/lib, extracted Parrot tree, or EXZ archives were copied.
+Environment PATH=/usr/bin:/bin; LD_LIBRARY_PATH and PARROT_LIBRARY unset.
+
+COMMAND ["sh", "tools/bootstrap.sh"]
+CWD /workspace/scratch/59e80f5ccddf/clean-source-rebuild
+Parrot source: /workspace/scratch/59e80f5ccddf/clean-source-rebuild/vendor/parrot-master
+Runtime library: /workspace/scratch/59e80f5ccddf/clean-source-rebuild/lib/libparrot.so.8.2.0
+mkdir -p bin
+cc -std=c11 -O2 -g -Isrc -DCM_EXZ_LZMA_ABI_SHIM=1 -I/workspace/scratch/59e80f5ccddf/clean-source-rebuild/vendor/parrot-master/include -Wall -Wextra -Wpedantic src/source.c src/preprocess.c src/compiler.c src/exz.c src/parrot_bridge.c src/platform.c src/driver.c -Llib -Wl,-rpath,'$ORIGIN/../lib' -l:libparrot.so.8.2.0 -l:liblzma.so.5 -lm -o bin/CMotive
+cc -std=c11 -DCMOTIVE_BCC -O2 -g -Isrc -DCM_EXZ_LZMA_ABI_SHIM=1 -I/workspace/scratch/59e80f5ccddf/clean-source-rebuild/vendor/parrot-master/include -Wall -Wextra -Wpedantic src/source.c src/preprocess.c src/compiler.c src/exz.c src/parrot_bridge.c src/platform.c src/driver.c -Llib -Wl,-rpath,'$ORIGIN/../lib' -l:libparrot.so.8.2.0 -l:liblzma.so.5 -lm -o bin/CMotiveBCC
+bin/CMotiveBCC stdlib/CMotiveAndObjective.CMOT -I stdlib/include --library --module CMotiveAndObjective -o stdlib/CMotiveAndObjective.exz
+Built native CMotive, CMotiveBCC, and interpreted standard library.
+
+RESULT {"argv": ["sh", "tools/bootstrap.sh"], "cwd": "/workspace/scratch/59e80f5ccddf/clean-source-rebuild", "exit": 0, "elapsed_seconds": 36.114}
+
+COMMAND ["sh", "tools/build_examples.sh"]
+CWD /workspace/scratch/59e80f5ccddf/clean-source-rebuild
+42
+55
+Sorted values from interpreted CMotiveAndObjective:
+10
+20
+30
+Interpreted SHA-256 check passed.
+
+RESULT {"argv": ["sh", "tools/build_examples.sh"], "cwd": "/workspace/scratch/59e80f5ccddf/clean-source-rebuild", "exit": 0, "elapsed_seconds": 0.868}
+
+POST-BUILD ANALYSIS
+{
+  "status": "CONFIRMED_DEBUG_LINE_METADATA_ONLY",
+  "module_occurrences": 7,
+  "members": [
+    {
+      "archive": "examples/classes.exz",
+      "member": "classes.EXZCMOT",
+      "metadata_identical": true,
+      "pbc_size_bytes": 15424,
+      "same_pbc_size": true,
+      "changed_bytes": 439,
+      "all_non_debug_bytes_identical": true,
+      "all_changes_are_debug_line_numbers": true,
+      "root_minus_clean_line_offsets": [
+        -104
+      ],
+      "debug_segments": [
+        {
+          "type": 4,
+          "name": "BYTECODE_EVAL_0_DB",
+          "offset": 13040,
+          "size": 2384
+        }
+      ]
+    },
+    {
+      "archive": "examples/linked.exz",
+      "member": "linked.EXZCMOT",
+      "metadata_identical": true,
+      "pbc_size_bytes": 12112,
+      "same_pbc_size": true,
+      "changed_bytes": 0,
+      "all_non_debug_bytes_identical": true,
+      "all_changes_are_debug_line_numbers": true,
+      "root_minus_clean_line_offsets": [],
+      "debug_segments": [
+        {
+          "type": 4,
+          "name": "BYTECODE_EVAL_0_DB",
+          "offset": 10384,
+          "size": 1728
+        }
+      ]
+    },
+    {
+      "archive": "examples/linked.exz",
+      "member": "math.LIBCMOT",
+      "metadata_identical": true,
+      "pbc_size_bytes": 12368,
+      "same_pbc_size": true,
+      "changed_bytes": 328,
+      "all_non_debug_bytes_identical": true,
+      "all_changes_are_debug_line_numbers": true,
+      "root_minus_clean_line_offsets": [
+        128
+      ],
+      "debug_segments": [
+        {
+          "type": 4,
+          "name": "BYTECODE_EVAL_0_DB",
+          "offset": 10576,
+          "size": 1792
+        }
+      ]
+    },
+    {
+      "archive": "examples/math.exz",
+      "member": "math.LIBCMOT",
+      "metadata_identical": true,
+      "pbc_size_bytes": 12368,
+      "same_pbc_size": true,
+      "changed_bytes": 328,
+      "all_non_debug_bytes_identical": true,
+      "all_changes_are_debug_line_numbers": true,
+      "root_minus_clean_line_offsets": [
+        128
+      ],
+      "debug_segments": [
+        {
+          "type": 4,
+          "name": "BYTECODE_EVAL_0_DB",
+          "offset": 10576,
+          "size": 1792
+        }
+      ]
+    },
+    {
+      "archive": "examples/sample-example.exz",
+      "member": "CMotiveAndObjective.LIBCMOT",
+      "metadata_identical": true,
+      "pbc_size_bytes": 1610656,
+      "same_pbc_size": true,
+      "changed_bytes": 132719,
+      "all_non_debug_bytes_identical": true,
+      "all_changes_are_debug_line_numbers": true,
+      "root_minus_clean_line_offsets": [
+        -33816064,
+        -105
+      ],
+      "debug_segments": [
+        {
+          "type": 4,
+          "name": "BYTECODE_EVAL_0_DB",
+          "offset": 1256672,
+          "size": 353984
+        }
+      ]
+    },
+    {
+      "archive": "examples/sample-example.exz",
+      "member": "sample-example.EXZCMOT",
+      "metadata_identical": true,
+      "pbc_size_bytes": 27424,
+      "same_pbc_size": true,
+      "changed_bytes": 836,
+      "all_non_debug_bytes_identical": true,
+      "all_changes_are_debug_line_numbers": true,
+      "root_minus_clean_line_offsets": [
+        -79
+      ],
+      "debug_segments": [
+        {
+          "type": 4,
+          "name": "BYTECODE_EVAL_0_DB",
+          "offset": 22384,
+          "size": 5040
+        }
+      ]
+    },
+    {
+      "archive": "stdlib/CMotiveAndObjective.exz",
+      "member": "CMotiveAndObjective.LIBCMOT",
+      "metadata_identical": true,
+      "pbc_size_bytes": 1610656,
+      "same_pbc_size": true,
+      "changed_bytes": 132719,
+      "all_non_debug_bytes_identical": true,
+      "all_changes_are_debug_line_numbers": true,
+      "root_minus_clean_line_offsets": [
+        -33816064,
+        -105
+      ],
+      "debug_segments": [
+        {
+          "type": 4,
+          "name": "BYTECODE_EVAL_0_DB",
+          "offset": 1256672,
+          "size": 353984
+        }
+      ]
+    }
+  ],
+  "upstream_observation": "Supplied compilers/imcc/imclexer.c yy_scan_buffer allocates a yy_buffer_state without initializing yy_bs_lineno; imcc_setup_input string path calls yy_scan_string without resetting the line number.",
+  "interpretation": "Observed debug line offsets depend on scanner allocator state; executable opcode and constant segments and CMotive interface metadata are byte-identical across this clean rebuild.",
+  "runtime_or_compiler_modified": false
+}
+Final qualification status: PASS_WITH_REPRODUCIBILITY_LIMITATION

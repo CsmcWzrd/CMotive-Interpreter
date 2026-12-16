@@ -1,0 +1,21 @@
+{
+  "host": "Linux x86_64",
+  "status": "BLOCKED_ENVIRONMENT",
+  "probe": "malloc/free and intentional unreachable malloc, compiled ASan+UBSan at -O0",
+  "observations": [
+    {
+      "case": "clean",
+      "attach_failed": true,
+      "fatal": true,
+      "log": "evidence/sanitizer-host-probe-clean.log"
+    },
+    {
+      "case": "leak",
+      "attach_failed": true,
+      "fatal": true,
+      "log": "evidence/sanitizer-host-probe-leak.log"
+    }
+  ],
+  "claimed_leak_checks": 0,
+  "reason": "LeakSanitizer child cannot attach to parent process (errno 1), also for leak-free test; cannot distinguish a real leak from clean exit."
+}

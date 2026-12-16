@@ -1,0 +1,33 @@
+{
+  "status": "CONFIGURE_FAILED",
+  "created_utc": "2026-12-15T09:38:34.993929+00:00",
+  "cause": "Incremental orchestration overlapped PCRE2 shared-prefix staging with curl configure. Host mv inherited the curl build private LD_LIBRARY_PATH and opened a PCRE2 file during copy, reporting file too short.",
+  "correction": "Serialize all subsequent source builds and staging. Canonical build.py is already sequential; keep its dependency tracking and source/recipe verification unchanged. Run curl again only after current ICU build has ended.",
+  "files": [
+    {
+      "path": "evidence/phase2/provider/curl-build-execution-attempt3.log",
+      "sha256": "b03c28acf57c3538540f70ba6be531b7fef3e992603214424ea734334101e152",
+      "bytes": 15371
+    },
+    {
+      "path": "3rd_party/logs/curl-configure.log",
+      "sha256": "f7b9a1eb741fc8465bd517ed21cedaed2fadcc246d3de2b930483e321ec7aaf3",
+      "bytes": 27669
+    },
+    {
+      "path": "3rd_party/provenance/curl-configure.json",
+      "sha256": "6c36a309e33edb3fc12850e29efaec21425681e13c4fbc4d56aa24f429fc67f0",
+      "bytes": 2196
+    },
+    {
+      "path": "3rd_party/provenance/curl-modified-build.json",
+      "sha256": "e75526a52be00ceaeb33bdeb0ef9bafa6be93a3519153de7f16ce12a81bcf1e9",
+      "bytes": 10319
+    },
+    {
+      "path": "3rd_party/build/curl-modified-fz_w3wzu/curl-8.24.0/config.log",
+      "sha256": "de5bf6b9d80d91279882552f63293f4d74000f7e4a77465edfe8d99e58be13d0",
+      "bytes": 424718
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "name": "private-metadata-module-build",
+    "argv": [
+      "make",
+      "-B",
+      "-C",
+      "apache",
+      "APXS=/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/bin/apxs"
+    ],
+    "exit_code": 0,
+    "log_sha256": "0a87756fb0b0e3062c5946d73b2487443be60c139a0ce293278c3d8f0d8b8146"
+  },
+  {
+    "name": "private-metadata-module-rpath",
+    "argv": [
+      "/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/build/patchelf",
+      "--set-rpath",
+      "$ORIGIN/../lib",
+      "/workspace/scratch/91d2091f9332/cmotive-phase2/apache/mod_cmotive.so"
+    ],
+    "exit_code": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

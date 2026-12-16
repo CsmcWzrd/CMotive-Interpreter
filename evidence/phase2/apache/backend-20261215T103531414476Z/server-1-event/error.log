@@ -1,0 +1,19 @@
+[Tue Dec 15 16:05:33.650781 2026] [mpm_event:notice] [pid 5458:tid 5458] AH00489: Apache/2.4.72 (Unix) configured -- resuming normal operations
+[Tue Dec 15 16:05:33.650914 2026] [mpm_event:info] [pid 5458:tid 5458] AH00490: Server built: Dec 15 2026 14:57:51
+[Tue Dec 15 16:05:33.650921 2026] [core:notice] [pid 5458:tid 5458] AH00094: Command line: '/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/bin/httpd -f /tmp/cmotive-httpd-pq0zz8ln/server-1-event/httpd.conf -D FOREGROUND'
+[Tue Dec 15 16:05:35.444187 2026] [:error] [pid 5459:tid 5463] [client 127.0.0.1:60510] CMotive worker=5479 status=timeout exit=0 signal=0 errno=0: interpreter deadline exceeded
+[Tue Dec 15 16:05:35.657118 2026] [mpm_event:error] [pid 5458:tid 5458] AH00484: server reached MaxRequestWorkers setting, consider raising the MaxRequestWorkers setting
+[Tue Dec 15 16:05:36.012564 2026] [mpm_event:notice] [pid 5458:tid 5458] AH00493: SIGUSR1 received.  Doing graceful restart
+[Tue Dec 15 16:05:36.013549 2026] [mpm_event:notice] [pid 5458:tid 5458] AH00489: Apache/2.4.72 (Unix) configured -- resuming normal operations
+[Tue Dec 15 16:05:36.013552 2026] [mpm_event:info] [pid 5458:tid 5458] AH00490: Server built: Dec 15 2026 14:57:51
+[Tue Dec 15 16:05:36.013554 2026] [core:notice] [pid 5458:tid 5458] AH00094: Command line: '/workspace/scratch/91d2091f9332/cmotive-phase2/3rd_party/apache/install/bin/httpd -f /tmp/cmotive-httpd-pq0zz8ln/server-1-event/httpd.conf -D FOREGROUND'
+[Tue Dec 15 16:05:38.084718 2026] [:error] [pid 5599:tid 5602] [client 127.0.0.1:52732] CMotive returned an invalid response header block
+[Tue Dec 15 16:05:38.097572 2026] [:error] [pid 5599:tid 5606] [client 127.0.0.1:52742] CMotive returned an invalid response header block
+[Tue Dec 15 16:05:38.112331 2026] [:error] [pid 5599:tid 5603] [client 127.0.0.1:52758] CMotive returned an invalid response header block
+[Tue Dec 15 16:05:38.125258 2026] [:error] [pid 5599:tid 5601] [client 127.0.0.1:52766] CMotive worker=5622 status=exit exit=7 signal=0 errno=0: interpreter returned a failure status
+[Tue Dec 15 16:05:38.282094 2026] [:error] [pid 5599:tid 5602] [client 127.0.0.1:52778] CMotive worker=5625 status=output-limit exit=0 signal=0 errno=0: interpreter output or diagnostics exceeded the configured limit
+[Tue Dec 15 16:05:38.300690 2026] [:error] [pid 5599:tid 5606] [client 127.0.0.1:52790] CMotive worker=5628 status=output-limit exit=0 signal=0 errno=0: interpreter output or diagnostics exceeded the configured limit
+[Tue Dec 15 16:05:38.317645 2026] [:info] [pid 5599:tid 5607] [client 127.0.0.1:52806] CMotive worker=5631 status=ok exit=0 signal=0 errno=0: ; diagnostics=[info] server-log-a\\x0aserver-log-b\\x0a
+[Tue Dec 15 16:05:42.265337 2026] [:error] [pid 5599:tid 5604] [client 127.0.0.1:52872] CMotive worker=5748 status=exit exit=1 signal=0 errno=0: interpreter returned a failure status; diagnostics=CMotive: apache-diagnostic-private\\x0aCall stack:\\x0acurrent instr.: 'CM_Sys__Exception__throwCode__2_i8_p1_a0_q0_i32_p0_a0_q0' pc 4321 ((file unknown):1422)\\x0acalled from Sub 'CM_CMotiveDefault__DiagnosticLeaf__0' pc 4609 ((file unknown):1495)\\x0acalled from Sub 'CM_CMotiveDefault__DiagnosticMiddle__0' pc 4685 ((file unknown):1513)\\x0acalled from Sub 'cmotive_entry' pc 4761 ((file unknown):1531)\\x0a\\x0a
+[Tue Dec 15 16:05:43.633169 2026] [core:info] [pid 5458:tid 5458] AH00096: removed PID file /tmp/cmotive-httpd-pq0zz8ln/server-1-event/httpd.pid (pid=5458)
+[Tue Dec 15 16:05:43.633301 2026] [mpm_event:notice] [pid 5458:tid 5458] AH00491: caught SIGTERM, shutting down

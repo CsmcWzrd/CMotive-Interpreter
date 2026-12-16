@@ -1,0 +1,777 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_STRING_HMOT
+#define CMOTIVE_SYS_STRING_HMOT
+Package Sys::String {
+// Portable byte strings use checked managed arrays, never native addresses.
+Uint cmotive_lib_string_strlen s : Char* () {
+    If (s == Null) { Return 0; } n : Uint = 0;
+    While (s[n] != 0) { n++; } Return n;
+}
+Int32 cmotive_lib_string_strcmp a : Char* b : Char* () {
+    i : Uint = 0; While (1) { x : Uint32 = 0; y : Uint32 = 0;
+        If (a != Null) { x = (Uchar)a[i]; } If (b != Null) { y = (Uchar)b[i]; }
+        If (x != y) { Return (Int32)x - (Int32)y; } If (x == 0) { Return 0; } i++;
+    } Return 0;
+}
+Int32 cmotive_lib_string_strncmp a : Char* b : Char* n : Uint () {
+    i : Uint = 0; While (i < n) { x : Uint32 = 0; y : Uint32 = 0;
+        If (a != Null) { x = (Uchar)a[i]; } If (b != Null) { y = (Uchar)b[i]; }
+        If (x != y) { Return (Int32)x - (Int32)y; } If (x == 0) { Return 0; } i++;
+    } Return 0;
+}
+Char* cmotive_lib_string_strcpy dst : Char* src : Char* () {
+    i : Uint = 0; If (src != Null) { While (src[i] != 0) { dst[i] = src[i]; i++; } }
+    dst[i] = 0; Return dst;
+}
+Char* cmotive_lib_string_strncpy dst : Char* src : Char* n : Uint () {
+    i : Uint = 0; ended : Boolean = src == Null;
+    While (i < n) { If (!ended) { If (src[i] == 0) { ended = True; } }
+        If (ended) { dst[i] = 0; } Else { dst[i] = src[i]; } i++; }
+    Return dst;
+}
+Char* cmotive_lib_string_strcat dst : Char* src : Char* () {
+    n : Uint = cmotive_lib_string_strlen(dst); cmotive_lib_string_strcpy(dst + n, src); Return dst;
+}
+Char* cmotive_lib_string_strncat dst : Char* src : Char* n : Uint () {
+    offset : Uint = cmotive_lib_string_strlen(dst); i : Uint = 0;
+    If (src != Null) { While (i < n && src[i] != 0) { dst[offset + i] = src[i]; i++; } }
+    dst[offset + i] = 0; Return dst;
+}
+Char* cmotive_lib_string_strchr s : Char* c : Int32 () {
+    If (s == Null) { Return Null; } i : Uint = 0;
+    While (1) { If ((Uchar)s[i] == (Uchar)c) { Return s + i; } If (s[i] == 0) { Return Null; } i++; }
+    Return Null;
+}
+Char* cmotive_lib_string_strrchr s : Char* c : Int32 () {
+    If (s == Null) { Return Null; } i : Uint = 0; last : Char* = Null;
+    While (1) { If ((Uchar)s[i] == (Uchar)c) { last = s + i; } If (s[i] == 0) { Return last; } i++; }
+    Return last;
+}
+Char* cmotive_lib_string_strstr haystack : Char* needle : Char* () {
+    If (haystack == Null) { Return Null; }
+    If (needle == Null) { Return haystack; }
+    If (needle[0] == 0) { Return haystack; }
+    i : Uint = 0; While (haystack[i] != 0) {
+        j : Uint = 0; While (needle[j] != 0 && haystack[i+j] != 0 && haystack[i+j] == needle[j]) { j++; }
+        If (needle[j] == 0) { Return haystack + i; } i++;
+    } Return Null;
+}
+Int32 cmotive_lib_string_toupper c : Int32 () {
+    u : Int32 = (Uchar)c; If (u >= 97 && u <= 122) { Return u - 32; } Return u;
+}
+Int32 cmotive_lib_string_tolower c : Int32 () {
+    u : Int32 = (Uchar)c; If (u >= 65 && u <= 90) { Return u + 32; } Return u;
+}
+Int32 cmotive_lib_string_isalpha c : Int32 () {
+    u : Int32 = (Uchar)c; Return (u >= 65 && u <= 90) || (u >= 97 && u <= 122);
+}
+Int32 cmotive_lib_string_isdigit c : Int32 () { u : Int32 = (Uchar)c; Return u >= 48 && u <= 57; }
+Int32 cmotive_lib_string_isspace c : Int32 () { u : Int32 = (Uchar)c; Return u == 32 || (u >= 9 && u <= 13); }
+Int32 cmotive_lib_string_strcasecmp a : Char* b : Char* () {
+    i : Uint = 0; While (1) { x : Int32 = 0; y : Int32 = 0;
+        If (a != Null) { x = cmotive_lib_string_tolower(a[i]); } If (b != Null) { y = cmotive_lib_string_tolower(b[i]); }
+        If (x != y) { Return x-y; } If (x == 0) { Return 0; } i++;
+    } Return 0;
+}
+Int32 cmotive_lib_string_strncasecmp a : Char* b : Char* n : Uint () {
+    i : Uint = 0; While (i < n) { x : Int32 = 0; y : Int32 = 0;
+        If (a != Null) { x = cmotive_lib_string_tolower(a[i]); } If (b != Null) { y = cmotive_lib_string_tolower(b[i]); }
+        If (x != y) { Return x-y; } If (x == 0) { Return 0; } i++;
+    } Return 0;
+}
+Uint cmotive_lib_string_strspn s : Char* accept : Char* () {
+    If (s == Null) { Return 0; } i : Uint = 0;
+    While (s[i] != 0) { If (cmotive_lib_string_strchr(accept, s[i]) == Null) { Return i; } i++; } Return i;
+}
+Uint cmotive_lib_string_strcspn s : Char* reject : Char* () {
+    If (s == Null) { Return 0; } i : Uint = 0;
+    While (s[i] != 0) { If (cmotive_lib_string_strchr(reject, s[i]) != Null) { Return i; } i++; } Return i;
+}
+Char* cmotive_lib_string_strpbrk s : Char* accept : Char* () {
+    If (s == Null) { Return Null; } i : Uint = 0;
+    While (s[i] != 0) { If (cmotive_lib_string_strchr(accept, s[i]) != Null) { Return s + i; } i++; } Return Null;
+}
+Void* cmotive_lib_string_memset dst : Void* value : Int32 n : Uint () {
+    cmotive_sys_memory_set((Char*)dst, value, n); Return dst;
+}
+Void* cmotive_lib_string_memcpy dst : Void* src : Void* n : Uint () {
+    cmotive_sys_memory_copy((Char*)dst, (Char*)src, n); Return dst;
+}
+Void* cmotive_lib_string_memmove dst : Void* src : Void* n : Uint () {
+    cmotive_sys_memory_copy((Char*)dst, (Char*)src, n); Return dst;
+}
+Int32 cmotive_lib_string_memcmp a : Void* b : Void* n : Uint () {
+    Return cmotive_sys_memory_compare((Char*)a, (Char*)b, n);
+}
+
+Class
+CString
+{
+    Public
+    {
+        value : Char* = Null; Block
+
+        CString
+        ()
+        {
+            value = Null;
+        }
+
+        Void
+        Set
+        text : Char*
+        ()
+        {
+            value = text;
+            Return;
+        }
+
+        Char*
+        Get
+        ()
+        {
+            Return value;
+        }
+
+        Uint
+        Length
+        ()
+        {
+            Return cmotive_lib_string_strlen(value);
+        }
+
+        Int32
+        Compare
+        other : Char*
+        ()
+        {
+            Return cmotive_lib_string_strcmp(value, other);
+        }
+
+        Int32
+        CompareN
+        other : Char*
+        n : Uint
+        ()
+        {
+            Return cmotive_lib_string_strncmp(value, other, n);
+        }
+
+        Boolean
+        Equals
+        other : Char*
+        ()
+        {
+            Return cmotive_lib_string_strcmp(value, other) == 0;
+        }
+
+        Char*
+        Find
+        needle : Char*
+        ()
+        {
+            Return cmotive_lib_string_strstr(value, needle);
+        }
+
+        Boolean
+        Contains
+        needle : Char*
+        ()
+        {
+            Return cmotive_lib_string_strstr(value, needle) != Null;
+        }
+
+        Char*
+        FindChar
+        c : Int32
+        ()
+        {
+            Return cmotive_lib_string_strchr(value, c);
+        }
+
+        Char*
+        RFindChar
+        c : Int32
+        ()
+        {
+            Return cmotive_lib_string_strrchr(value, c);
+        }
+
+        Char*
+        Duplicate
+        ()
+        {
+            Return cmotive_sys_string_strdup(value);
+        }
+
+        Char*
+        Trim
+        ()
+        {
+            Return cmotive_sys_string_trim(value);
+        }
+
+        Char*
+        ToUpper
+        ()
+        {
+            Return cmotive_sys_string_to_upper(value);
+        }
+
+        Char*
+        ToLower
+        ()
+        {
+            Return cmotive_sys_string_to_lower(value);
+        }
+
+        Int32
+        ToInt32
+        ()
+        {
+            Return cmotive_sys_string_atoi(value);
+        }
+
+        Int
+        ToInt
+        ()
+        {
+            Return cmotive_sys_string_atoll(value);
+        }
+
+        Double
+        ToDouble
+        ()
+        {
+            Return cmotive_sys_string_strtod(value);
+        }
+    }
+};
+
+Class
+Memory
+{
+    Public
+    {
+        Void*
+        Set
+        dst : Void*
+        value : Int32
+        n : Uint
+        ()
+        {
+            Return cmotive_lib_string_memset(dst, value, n);
+        }
+
+        Void*
+        Copy
+        dst : Void*
+        src : Void*
+        n : Uint
+        ()
+        {
+            Return cmotive_lib_string_memcpy(dst, src, n);
+        }
+
+        Void*
+        Move
+        dst : Void*
+        src : Void*
+        n : Uint
+        ()
+        {
+            Return cmotive_lib_string_memmove(dst, src, n);
+        }
+
+        Int32
+        Compare
+        a : Void*
+        b : Void*
+        n : Uint
+        ()
+        {
+            Return cmotive_lib_string_memcmp(a, b, n);
+        }
+    }
+};
+
+Class
+Character
+{
+    Public
+    {
+        Int32
+        ToUpper
+        c : Int32
+        ()
+        {
+            Return cmotive_lib_string_toupper(c);
+        }
+
+        Int32
+        ToLower
+        c : Int32
+        ()
+        {
+            Return cmotive_lib_string_tolower(c);
+        }
+
+        Boolean
+        IsAlpha
+        c : Int32
+        ()
+        {
+            Return cmotive_lib_string_isalpha(c);
+        }
+
+        Boolean
+        IsDigit
+        c : Int32
+        ()
+        {
+            Return cmotive_lib_string_isdigit(c);
+        }
+
+        Boolean
+        IsSpace
+        c : Int32
+        ()
+        {
+            Return cmotive_lib_string_isspace(c);
+        }
+    }
+};
+
+Class
+StringParser NonCopyable
+{
+    Public
+    {
+        table : Void* = Null; Block
+
+        StringParser
+        ()
+        {
+            table = Null;
+        }
+
+        ~StringParser
+        ()
+        {
+            If ( table != Null )
+            {
+                cmotive_sys_string_str_parse_free(table);
+                table = Null;
+            }
+        }
+
+        Void*
+        Parse
+        input : Char*
+        record_delimiters : Char*
+        field_delimiters : Char*
+        escape : Char
+        ()
+        {
+            If ( table != Null )
+            {
+                cmotive_sys_string_str_parse_free(table);
+            }
+            table = cmotive_sys_string_str_parse(input, record_delimiters, field_delimiters, escape);
+            Return table;
+        }
+
+        Uint
+        Rows
+        ()
+        {
+            Return cmotive_sys_string_str_parse_rows(table);
+        }
+
+        Uint
+        Cols
+        row : Uint
+        ()
+        {
+            Return cmotive_sys_string_str_parse_cols(table, row);
+        }
+
+        Char*
+        At
+        row : Uint
+        col : Uint
+        ()
+        {
+            Return cmotive_sys_string_str_parse_at(table, row, col);
+        }
+
+        Void
+        Clear
+        ()
+        {
+            If ( table != Null )
+            {
+                cmotive_sys_string_str_parse_free(table);
+                table = Null;
+            }
+            Return;
+        }
+    }
+};
+
+// Backward-compatible functional wrappers follow.
+// Byte string and memory package.  Strings are Char* and results that allocate
+// memory must be released with freePtr or str_parse_free as documented.
+
+U64
+strlen
+s : Char*
+()
+{
+    Return cmotive_lib_string_strlen(s);
+}
+
+Char*
+strcpy
+dst : Char*
+src : Char*
+()
+{
+    Return cmotive_lib_string_strcpy(dst, src);
+}
+
+Char*
+strncpy
+dst : Char*
+src : Char*
+n : U64
+()
+{
+    Return cmotive_lib_string_strncpy(dst, src, n);
+}
+
+Char*
+strcat
+dst : Char*
+src : Char*
+()
+{
+    Return cmotive_lib_string_strcat(dst, src);
+}
+
+Char*
+strncat
+dst : Char*
+src : Char*
+n : U64
+()
+{
+    Return cmotive_lib_string_strncat(dst, src, n);
+}
+
+I32
+strcmp
+a : Char*
+b : Char*
+()
+{
+    Return cmotive_lib_string_strcmp(a, b);
+}
+
+I32
+strncmp
+a : Char*
+b : Char*
+n : U64
+()
+{
+    Return cmotive_lib_string_strncmp(a, b, n);
+}
+
+Char*
+strchr
+s : Char*
+c : I32
+()
+{
+    Return cmotive_lib_string_strchr(s, c);
+}
+
+Char*
+strrchr
+s : Char*
+c : I32
+()
+{
+    Return cmotive_lib_string_strrchr(s, c);
+}
+
+Char*
+strstr
+haystack : Char*
+needle : Char*
+()
+{
+    Return cmotive_lib_string_strstr(haystack, needle);
+}
+
+Char*
+strdup
+s : Char*
+()
+{
+    Return cmotive_sys_string_strdup(s);
+}
+
+Void*
+memset
+dst : Void*
+value : I32
+n : U64
+()
+{
+    Return cmotive_lib_string_memset(dst, value, n);
+}
+
+Void*
+memcpy
+dst : Void*
+src : Void*
+n : U64
+()
+{
+    Return cmotive_lib_string_memcpy(dst, src, n);
+}
+
+Void*
+memmove
+dst : Void*
+src : Void*
+n : U64
+()
+{
+    Return cmotive_lib_string_memmove(dst, src, n);
+}
+
+I32
+memcmp
+a : Void*
+b : Void*
+n : U64
+()
+{
+    Return cmotive_lib_string_memcmp(a, b, n);
+}
+
+I32
+toUpperChar
+c : I32
+()
+{
+    Return cmotive_lib_string_toupper(c);
+}
+
+I32
+toLowerChar
+c : I32
+()
+{
+    Return cmotive_lib_string_tolower(c);
+}
+
+I32
+isAlpha
+c : I32
+()
+{
+    Return cmotive_lib_string_isalpha(c);
+}
+
+I32
+isDigit
+c : I32
+()
+{
+    Return cmotive_lib_string_isdigit(c);
+}
+
+I32
+isSpace
+c : I32
+()
+{
+    Return cmotive_lib_string_isspace(c);
+}
+
+I32
+atoi
+s : Char*
+()
+{
+    Return cmotive_sys_string_atoi(s);
+}
+
+I64
+atoll
+s : Char*
+()
+{
+    Return cmotive_sys_string_atoll(s);
+}
+
+I64
+strtoll
+s : Char*
+base : I32
+()
+{
+    Return cmotive_sys_string_strtoll(s, base);
+}
+
+Double
+strtod
+s : Char*
+()
+{
+    Return cmotive_sys_string_strtod(s);
+}
+
+Char*
+trim
+s : Char*
+()
+{
+    Return cmotive_sys_string_trim(s);
+}
+
+Char*
+toUpper
+s : Char*
+()
+{
+    Return cmotive_sys_string_to_upper(s);
+}
+
+Char*
+toLower
+s : Char*
+()
+{
+    Return cmotive_sys_string_to_lower(s);
+}
+
+Void
+freePtr
+p : Void*
+()
+{
+    cmotive_sys_string_free((Char*)p);
+    Return;
+}
+
+// Parses text into an opaque managed parser resource. Each At result is a
+// GC-managed snapshot; use str_parse_rows/cols/at and str_parse_free for access.
+Void*
+str_parse
+input : Char*
+record_delimiters : Char*
+field_delimiters : Char*
+escape : Char
+()
+{
+    Return cmotive_sys_string_str_parse(input, record_delimiters, field_delimiters, escape);
+}
+
+U64
+str_parse_rows
+table : Void*
+()
+{
+    Return cmotive_sys_string_str_parse_rows(table);
+}
+
+U64
+str_parse_cols
+table : Void*
+row : U64
+()
+{
+    Return cmotive_sys_string_str_parse_cols(table, row);
+}
+
+Char*
+str_parse_at
+table : Void*
+row : U64
+col : U64
+()
+{
+    Return cmotive_sys_string_str_parse_at(table, row, col);
+}
+
+Void
+str_parse_free
+table : Void*
+()
+{
+    cmotive_sys_string_str_parse_free(table);
+    Return;
+}
+
+U64
+strspn
+s : Char*
+accept : Char*
+()
+{
+    Return cmotive_lib_string_strspn(s, accept);
+}
+
+U64
+strcspn
+s : Char*
+reject : Char*
+()
+{
+    Return cmotive_lib_string_strcspn(s, reject);
+}
+
+Char*
+strpbrk
+s : Char*
+accept : Char*
+()
+{
+    Return cmotive_lib_string_strpbrk(s, accept);
+}
+
+Char*
+strerror
+errnum : I32
+()
+{
+    Return cmotive_sys_string_strerror(errnum);
+}
+
+I32
+strcasecmp
+a : Char*
+b : Char*
+()
+{
+    Return cmotive_lib_string_strcasecmp(a, b);
+}
+
+I32
+strncasecmp
+a : Char*
+b : Char*
+n : U64
+()
+{
+    Return cmotive_lib_string_strncasecmp(a, b, n);
+}
+
+}
+#endif
+#####CMotive-End

@@ -9,6 +9,8 @@ import subprocess
 import sys
 import tarfile
 import time
+import curl_patch
+import backend_providers
 
 BASE = Path(__file__).resolve().parent
 PREFIX = BASE / "install"
@@ -19,7 +21,7 @@ def run(label, command, cwd, env=None):
     print("START " + label, flush=True)
     with log.open("wb") as output:
         result = subprocess.run(command, cwd=cwd, env=env, stdout=output, stderr=subprocess.STDOUT)
-    recorded_keys = ("PATH", "PKG_CONFIG_PATH", "LD_LIBRARY_PATH", "CPPFLAGS", "LDFLAGS", "CFLAGS", "SNMP_TMPDIR", "SNMP_TEST_DEST", "SNMP_TRANSPORT_SPEC", "SNMP_SNMPD_PORT", "SNMP_SNMPTRAPD_PORT", "SNMP_AGENTX_PORT")
+    recorded_keys = ("PATH", "PKG_CONFIG_PATH", "LD_LIBRARY_PATH", "CPPFLAGS", "LDFLAGS", "CFLAGS", "CXXFLAGS", "PYTHON", "PYTHON3", "LANG", "LC_ALL", "TZ", "PKG_CONFIG_LIBDIR", "SNMP_TMPDIR", "SNMP_TEST_DEST", "SNMP_TRANSPORT_SPEC", "SNMP_SNMPD_PORT", "SNMP_SNMPTRAPD_PORT", "SNMP_AGENTX_PORT")
     record = {"label": label, "command": command, "cwd": str(cwd), "environment_overrides": {key: env[key] for key in recorded_keys if env and key in env and env.get(key) != os.environ.get(key)}, "exit_status": result.returncode, "elapsed_seconds": round(time.time()-started, 2), "log": str(log)}
     (BASE / "provenance" / (label + ".json")).write_text(json.dumps(record, indent=2) + "\n")
     print(json.dumps(record), flush=True)
@@ -136,12 +138,16 @@ def main():
         run("sqlite-feature-test-build", command, BASE, env)
         run("sqlite-feature-test", [str(test), str(BASE / "build/tmp")], BASE, env)
     elif name == "curl":
-        src = extract("curl-8.24.0.tar.xz", "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174")
+        curl_patch.invalidate_sdk(BASE, PREFIX)
+        src, application_receipt = curl_patch.prepare_source(BASE, run, env)
         args = ["./configure", "--prefix="+str(PREFIX), "--libdir="+str(PREFIX / "lib"), "--enable-shared", "--disable-static", "--disable-manual", "--with-openssl="+str(PREFIX), "--with-nghttp2="+str(PREFIX), "--with-nghttp3="+str(PREFIX), "--with-ngtcp2="+str(PREFIX), "--with-libssh="+str(PREFIX), "--without-libssh2", "--with-zlib="+str(PREFIX), "--without-brotli", "--without-zstd", "--without-libpsl", "--without-libidn2", "--disable-ldap", "--disable-ldaps", "--without-librtmp", "--without-gssapi", "--enable-threaded-resolver", "--with-ca-bundle=/etc/ssl/certs/ca-certificates.crt", "--with-ca-path=/etc/ssl/certs"]
         run("curl-configure", args, src, env)
         run("curl-make", ["make", "-j4"], src, env)
         run("curl-install", ["make", "install"], src, env)
         run("curl-version", [str(PREFIX / "bin/curl"), "--version"], src, env)
+        curl_patch.record_build(BASE, src, application_receipt)
+    elif name in backend_providers.NAMES:
+        backend_providers.build_provider(BASE, PREFIX, name, run, env)
     else:
         raise SystemExit("unknown dependency")
 

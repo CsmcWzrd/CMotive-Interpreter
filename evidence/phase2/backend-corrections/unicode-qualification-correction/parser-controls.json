@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "status": "RETAINED_STDOUT_PARSER_CONTROLS_PASS",
+  "qualification_credit": false,
+  "original_pattern": "^Unicode group ([a-z_]+): ([1-9][0-9]*) checks passed$",
+  "candidate_pattern": "^Unicode group ([a-z0-9_]+): ([1-9][0-9]*) checks passed$",
+  "NORMAL_GROUPS_unchanged": [
+    "descriptor_contract",
+    "initialization_profile",
+    "utf8_validation",
+    "normalization_vectors",
+    "folding_vectors",
+    "locale_vectors",
+    "phase_status_contract",
+    "capacity_and_aliasing",
+    "allocation_failures",
+    "output_limits",
+    "typed_gateway"
+  ],
+  "original_method_ASTs_unchanged_except_parser": true,
+  "new_methods": [
+    "test_null_locale_preserves_host_error_in_header_and_library"
+  ],
+  "results": [
+    {
+      "input": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/original/evidence/native-components-ordinary-unicode.log",
+      "sha256": "1121da25794e4161863aec9632ea80ac32b99961acb7a039cb30428cb0d4c93f",
+      "old_parser_groups": 10,
+      "candidate_parser_groups": 11,
+      "verified_check_total": 12427,
+      "utf8_validation_checks": 37,
+      "controls": [
+        {
+          "name": "missing_utf8",
+          "result": "REJECTED_AS_REQUIRED"
+        },
+        {
+          "name": "misspelled_utf8",
+          "result": "REJECTED_AS_REQUIRED"
+        },
+        {
+          "name": "zero_utf8_count",
+          "result": "REJECTED_AS_REQUIRED"
+        },
+        {
+          "name": "extra_duplicate_group",
+          "result": "REJECTED_AS_REQUIRED"
+        }
+      ]
+    },
+    {
+      "input": "/workspace/scratch/91d2091f9332/recovery/unicode-qualification-correction/original/evidence/native-components-sanitized-unicode.log",
+      "sha256": "1121da25794e4161863aec9632ea80ac32b99961acb7a039cb30428cb0d4c93f",
+      "old_parser_groups": 10,
+      "candidate_parser_groups": 11,
+      "verified_check_total": 12427,
+      "utf8_validation_checks": 37,
+      "controls": [
+        {
+          "name": "missing_utf8",
+          "result": "REJECTED_AS_REQUIRED"
+        },
+        {
+          "name": "misspelled_utf8",
+          "result": "REJECTED_AS_REQUIRED"
+        },
+        {
+          "name": "zero_utf8_count",
+          "result": "REJECTED_AS_REQUIRED"
+        },
+        {
+          "name": "extra_duplicate_group",
+          "result": "REJECTED_AS_REQUIRED"
+        }
+      ]
+    }
+  ]
+}

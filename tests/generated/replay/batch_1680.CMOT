@@ -1,0 +1,268 @@
+#####CMotive
+I32 Case1680 () {
+obj : Uuid;
+b0 : Uchar[16] = {211,180,173,208,216,26,108,254,117,83,172,50,191,20,59,234};
+actual : I32 = obj.Variant(b0,(I64)(16));
+If (actual != (I32)(0)) { Println("case 1680: Uuid.Variant result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {211,180,173,208,216,26,108,254,117,83,172,50,191,20,59,234};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1680: Uuid.Variant buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1681 () {
+obj : Uuid;
+b0 : Uchar[16] = {188,21,70,133,229,90,21,39,85,227,199,201,149,237,146,216};
+actual : I32 = obj.Variant(b0,(I64)(16));
+If (actual != (I32)(0)) { Println("case 1681: Uuid.Variant result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {188,21,70,133,229,90,21,39,85,227,199,201,149,237,146,216};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1681: Uuid.Variant buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1682 () {
+obj : Uuid;
+b0 : Uchar[16] = {110,101,53,190,70,43,162,77,121,18,90,9,24,219,173,82};
+actual : I32 = obj.Variant(b0,(I64)(16));
+If (actual != (I32)(0)) { Println("case 1682: Uuid.Variant result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {110,101,53,190,70,43,162,77,121,18,90,9,24,219,173,82};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1682: Uuid.Variant buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1683 () {
+obj : Uuid;
+b0 : Uchar[16] = {183,18,49,227,87,235,15,249,54,90,13,127,50,148,250,163};
+actual : I32 = obj.Variant(b0,(I64)(16));
+If (actual != (I32)(0)) { Println("case 1683: Uuid.Variant result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {183,18,49,227,87,235,15,249,54,90,13,127,50,148,250,163};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1683: Uuid.Variant buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1684 () {
+obj : Uuid;
+b0 : Uchar[16] = {64,64,48,29,34,92,33,70,50,166,217,105,237,157,88,24};
+actual : I32 = obj.Variant(b0,(I64)(16));
+If (actual != (I32)(0)) { Println("case 1684: Uuid.Variant result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {64,64,48,29,34,92,33,70,50,166,217,105,237,157,88,24};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1684: Uuid.Variant buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1685 () {
+obj : Uuid;
+b0 : Uchar[16] = {5,160,54,137,208,129,244,140,7,110,133,25,179,138,179,135};
+actual : I32 = obj.Variant(b0,(I64)(16));
+If (actual != (I32)(0)) { Println("case 1685: Uuid.Variant result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {5,160,54,137,208,129,244,140,7,110,133,25,179,138,179,135};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1685: Uuid.Variant buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1686 () {
+obj : Uuid;
+b0 : Uchar[16] = {44,88,254,148,62,63,146,146,155,27,23,140,48,80,181,168};
+actual : I32 = obj.Variant(b0,(I64)(16));
+If (actual != (I32)(1)) { Println("case 1686: Uuid.Variant result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {44,88,254,148,62,63,146,146,155,27,23,140,48,80,181,168};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1686: Uuid.Variant buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1687 () {
+obj : Uuid;
+b0 : Uchar[16] = {59,209,188,45,197,230,146,50,141,208,138,16,106,185,71,115};
+actual : I32 = obj.Variant(b0,(I64)(16));
+If (actual != (I32)(1)) { Println("case 1687: Uuid.Variant result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {59,209,188,45,197,230,146,50,141,208,138,16,106,185,71,115};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1687: Uuid.Variant buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1688 () {
+obj : Uuid;
+b0 : Uchar[16] = {169,250,88,247,32,85,185,172,98,206,106,181,10,221,114,161};
+actual : I32 = obj.Variant(b0,(I64)(16));
+If (actual != (I32)(0)) { Println("case 1688: Uuid.Variant result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {169,250,88,247,32,85,185,172,98,206,106,181,10,221,114,161};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1688: Uuid.Variant buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1689 () {
+obj : Uuid;
+b0 : Uchar[16] = {173,11,105,58,115,180,13,232,15,5,232,112,79,47,231,232};
+actual : I32 = obj.Variant(b0,(I64)(16));
+If (actual != (I32)(0)) { Println("case 1689: Uuid.Variant result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {173,11,105,58,115,180,13,232,15,5,232,112,79,47,231,232};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1689: Uuid.Variant buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1690 () {
+obj : Uuid;
+b0 : Uchar[16] = {145,182,96,18,108,225,49,61,96,140,176,154,206,71,20,25};
+actual : I32 = obj.Variant(b0,(I64)(16));
+If (actual != (I32)(0)) { Println("case 1690: Uuid.Variant result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {145,182,96,18,108,225,49,61,96,140,176,154,206,71,20,25};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1690: Uuid.Variant buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1691 () {
+obj : Uuid;
+b0 : Uchar[16] = {149,121,243,239,14,36,25,219,43,21,91,10,243,79,24,88};
+actual : I32 = obj.Variant(b0,(I64)(16));
+If (actual != (I32)(0)) { Println("case 1691: Uuid.Variant result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {149,121,243,239,14,36,25,219,43,21,91,10,243,79,24,88};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1691: Uuid.Variant buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1692 () {
+obj : Uuid;
+b0 : Uchar[16] = {137,129,123,142,135,237,18,58,147,160,107,62,202,224,173,61};
+actual : I32 = obj.Variant(b0,(I64)(16));
+If (actual != (I32)(1)) { Println("case 1692: Uuid.Variant result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {137,129,123,142,135,237,18,58,147,160,107,62,202,224,173,61};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1692: Uuid.Variant buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1693 () {
+obj : Uuid;
+b0 : Uchar[16] = {74,80,53,179,35,85,74,173,95,118,182,62,166,229,93,65};
+actual : I32 = obj.Variant(b0,(I64)(16));
+If (actual != (I32)(0)) { Println("case 1693: Uuid.Variant result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {74,80,53,179,35,85,74,173,95,118,182,62,166,229,93,65};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1693: Uuid.Variant buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1694 () {
+obj : Uuid;
+b0 : Uchar[16] = {61,247,100,246,157,199,241,94,189,248,131,21,174,65,47,137};
+actual : I32 = obj.Variant(b0,(I64)(16));
+If (actual != (I32)(1)) { Println("case 1694: Uuid.Variant result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {61,247,100,246,157,199,241,94,189,248,131,21,174,65,47,137};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1694: Uuid.Variant buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1695 () {
+obj : Uuid;
+b0 : Uchar[16] = {211,213,249,35,162,210,232,148,96,193,217,123,158,232,73,137};
+actual : I32 = obj.Variant(b0,(I64)(16));
+If (actual != (I32)(0)) { Println("case 1695: Uuid.Variant result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {211,213,249,35,162,210,232,148,96,193,217,123,158,232,73,137};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1695: Uuid.Variant buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1696 () {
+obj : Uuid;
+b0 : Uchar[16] = {17,123,170,6,115,59,34,127,3,83,120,215,158,195,117,7};
+actual : I32 = obj.Version(b0,(I64)(16));
+If (actual != (I32)(2)) { Println("case 1696: Uuid.Version result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {17,123,170,6,115,59,34,127,3,83,120,215,158,195,117,7};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1696: Uuid.Version buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1697 () {
+obj : Uuid;
+b0 : Uchar[16] = {124,197,108,37,77,72,249,195,36,224,188,253,100,163,61,50};
+actual : I32 = obj.Version(b0,(I64)(16));
+If (actual != (I32)(15)) { Println("case 1697: Uuid.Version result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {124,197,108,37,77,72,249,195,36,224,188,253,100,163,61,50};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1697: Uuid.Version buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1698 () {
+obj : Uuid;
+b0 : Uchar[16] = {156,40,55,59,24,226,18,119,97,212,151,190,225,56,35,93};
+actual : I32 = obj.Version(b0,(I64)(16));
+If (actual != (I32)(1)) { Println("case 1698: Uuid.Version result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {156,40,55,59,24,226,18,119,97,212,151,190,225,56,35,93};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1698: Uuid.Version buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1699 () {
+obj : Uuid;
+b0 : Uchar[16] = {183,202,173,46,140,79,142,170,11,217,187,224,172,155,88,26};
+actual : I32 = obj.Version(b0,(I64)(16));
+If (actual != (I32)(8)) { Println("case 1699: Uuid.Version result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {183,202,173,46,140,79,142,170,11,217,187,224,172,155,88,26};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1699: Uuid.Version buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1700 () {
+obj : Uuid;
+b0 : Uchar[16] = {227,217,236,114,163,104,131,207,22,100,111,70,246,20,58,134};
+actual : I32 = obj.Version(b0,(I64)(16));
+If (actual != (I32)(8)) { Println("case 1700: Uuid.Version result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {227,217,236,114,163,104,131,207,22,100,111,70,246,20,58,134};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1700: Uuid.Version buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1701 () {
+obj : Uuid;
+b0 : Uchar[16] = {62,249,140,8,61,103,1,254,182,2,36,19,192,240,59,176};
+actual : I32 = obj.Version(b0,(I64)(16));
+If (actual != (I32)(0)) { Println("case 1701: Uuid.Version result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {62,249,140,8,61,103,1,254,182,2,36,19,192,240,59,176};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1701: Uuid.Version buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1702 () {
+obj : Uuid;
+b0 : Uchar[16] = {111,79,170,222,234,135,146,76,192,167,151,134,106,190,155,60};
+actual : I32 = obj.Version(b0,(I64)(16));
+If (actual != (I32)(9)) { Println("case 1702: Uuid.Version result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {111,79,170,222,234,135,146,76,192,167,151,134,106,190,155,60};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1702: Uuid.Version buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 Case1703 () {
+obj : Uuid;
+b0 : Uchar[16] = {110,63,29,225,65,188,89,214,227,225,78,232,139,226,31,246};
+actual : I32 = obj.Version(b0,(I64)(16));
+If (actual != (I32)(5)) { Println("case 1703: Uuid.Version result"); Println(actual); Return 1; }
+e0 : Uchar[16] = {110,63,29,225,65,188,89,214,227,225,78,232,139,226,31,246};
+k0 : I64 = 0; While (k0 < 16) {
+If (b0[k0] != e0[k0]) { Println("case 1703: Uuid.Version buffer 0"); Println(k0); Return 1; }
+k0++; }
+Return 0; }
+I32 main () {
+If (Case1680() != 0) { Return 1; }
+If (Case1681() != 0) { Return 1; }
+If (Case1682() != 0) { Return 1; }
+If (Case1683() != 0) { Return 1; }
+If (Case1684() != 0) { Return 1; }
+If (Case1685() != 0) { Return 1; }
+If (Case1686() != 0) { Return 1; }
+If (Case1687() != 0) { Return 1; }
+If (Case1688() != 0) { Return 1; }
+If (Case1689() != 0) { Return 1; }
+If (Case1690() != 0) { Return 1; }
+If (Case1691() != 0) { Return 1; }
+If (Case1692() != 0) { Return 1; }
+If (Case1693() != 0) { Return 1; }
+If (Case1694() != 0) { Return 1; }
+If (Case1695() != 0) { Return 1; }
+If (Case1696() != 0) { Return 1; }
+If (Case1697() != 0) { Return 1; }
+If (Case1698() != 0) { Return 1; }
+If (Case1699() != 0) { Return 1; }
+If (Case1700() != 0) { Return 1; }
+If (Case1701() != 0) { Return 1; }
+If (Case1702() != 0) { Return 1; }
+If (Case1703() != 0) { Return 1; }
+Return 0; }
+#####CMotive-End

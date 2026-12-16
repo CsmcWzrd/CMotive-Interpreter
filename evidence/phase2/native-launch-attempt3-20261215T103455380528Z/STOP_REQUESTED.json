@@ -1,0 +1,13 @@
+{
+  "requested_utc": "2026-12-15T10:43:48.286697+00:00",
+  "requested_by": "root coordinator",
+  "reason": "Canonical network qualification found XML/Unicode edge-case failures requiring source/tests changes. Stop native attempt3 before changes; fresh qualification follows a later frozen input set.",
+  "reported_findings": [
+    "evidence/network-test_xml.log: null-pointer diagnostic mismatch",
+    "evidence/network-test_unicode.log: null-locale wrapper exception and missing native utf8_validation group"
+  ],
+  "native_snapshot": "evidence/phase2/native-launch-attempt3-20261215T103455380528Z/pre-stop-native-receipt.json",
+  "native_snapshot_sha256": "5e62629c2555e5d1f7e1ed26c9762288e8b1cfbb4a1b354c1efd5ce509737d70",
+  "launcher_snapshot": "evidence/phase2/native-launch-attempt3-20261215T103455380528Z/pre-stop-launcher-receipt.json",
+  "launcher_snapshot_sha256": "eda858c370ed30ed68810c42f9fcb0a77a924a59add58e34881a3b27742c240d"
+}

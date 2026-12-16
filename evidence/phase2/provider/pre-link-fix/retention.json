@@ -1,0 +1,356 @@
+{
+  "created_utc": "2026-12-15T09:37:10.718566+00:00",
+  "reason": "Preserve executed provider builds and first finalization failure before correcting canonical private transitive-library probe linking. No receipt is relabeled under changed recipe identity.",
+  "files": [
+    {
+      "path": "3rd_party/build.py",
+      "bytes": 9337,
+      "sha256": "236419a4dd5220fcd5b19a501c5b2f4613c3b67c88094416268d4fca075705ff"
+    },
+    {
+      "path": "evidence/phase2/provider/finalize_incremental_sdk.py",
+      "bytes": 4843,
+      "sha256": "89e9fc6465cffd1620257a943f9babda7afd004ea6e2ba041e28be218764fb3c"
+    },
+    {
+      "path": "evidence/phase2/provider/finalize-execution.log",
+      "bytes": 631,
+      "sha256": "52aeafcea0b4fefe22a7f0445cfe7e2b86b8d4df8debbc8d1875959e0df95b4a"
+    },
+    {
+      "path": "evidence/phase2/provider/finalize-failure.json",
+      "bytes": 788,
+      "sha256": "0cd12720c03d1e960057b36c0b6f785b8796eb7ac734a0a5957760d38067ecf7"
+    },
+    {
+      "path": "3rd_party/logs/backend-icu-tool-cxx.log",
+      "bytes": 232,
+      "sha256": "00f7e3c3e6a0308d7b60cc02429720ef6000d84c0add523f7dc030058d19961b"
+    },
+    {
+      "path": "3rd_party/logs/backend-icu-tool-make.log",
+      "bytes": 300,
+      "sha256": "cb84250d994234272d0a465014ce2931be76e9e0cb114b9bffa078c3c211e8eb"
+    },
+    {
+      "path": "3rd_party/logs/backend-pcre2-tool-cxx.log",
+      "bytes": 232,
+      "sha256": "00f7e3c3e6a0308d7b60cc02429720ef6000d84c0add523f7dc030058d19961b"
+    },
+    {
+      "path": "3rd_party/logs/backend-icu-check.log",
+      "bytes": 356591,
+      "sha256": "ed4c34adc844b686e9acddb92f3fc2bb7653c65f232e7e6f3d4f1ccad00c313a"
+    },
+    {
+      "path": "3rd_party/logs/backend-libxml2-check.log",
+      "bytes": 906,
+      "sha256": "9fd0f2ac59d4a97647c4545a6fa1fd3de7d97bd103ee4cfe05222139992daa04"
+    },
+    {
+      "path": "3rd_party/logs/backend-libxml2-build.log",
+      "bytes": 2771,
+      "sha256": "9739cf6a1d7c3bbbda41b6e322adb087dcce4650750423488ab3a09eaef3aa1c"
+    },
+    {
+      "path": "3rd_party/logs/backend-pcre2-tool-python.log",
+      "bytes": 15,
+      "sha256": "9d0ae83e540febd225949f3df4aba97c7a9f79fcf745d6c835780f52a57b50cf"
+    },
+    {
+      "path": "3rd_party/logs/backend-icu-install.log",
+      "bytes": 80022,
+      "sha256": "a83b620e6479e59ce9ffe4a4c2a88baa905730fc5c7e5c2b01f3d811dc247ce8"
+    },
+    {
+      "path": "3rd_party/logs/backend-pcre2-tool-make.log",
+      "bytes": 300,
+      "sha256": "cb84250d994234272d0a465014ce2931be76e9e0cb114b9bffa078c3c211e8eb"
+    },
+    {
+      "path": "3rd_party/logs/backend-pcre2-install.log",
+      "bytes": 35315,
+      "sha256": "e26fc400d3c29aa3f5c222e7bcfe47b54cc6d28efab36500f84de3ae81e6b60f"
+    },
+    {
+      "path": "3rd_party/logs/backend-libxml2-tool-cxx.log",
+      "bytes": 232,
+      "sha256": "00f7e3c3e6a0308d7b60cc02429720ef6000d84c0add523f7dc030058d19961b"
+    },
+    {
+      "path": "3rd_party/logs/backend-libxml2-configure.log",
+      "bytes": 961,
+      "sha256": "76435356ff690ff35dd922f69cf1ac2496449d0933847942142eefc7ed8d08cc"
+    },
+    {
+      "path": "3rd_party/logs/backend-pcre2-tool-cc.log",
+      "bytes": 231,
+      "sha256": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc"
+    },
+    {
+      "path": "3rd_party/logs/backend-libxml2-tool-make.log",
+      "bytes": 300,
+      "sha256": "cb84250d994234272d0a465014ce2931be76e9e0cb114b9bffa078c3c211e8eb"
+    },
+    {
+      "path": "3rd_party/logs/backend-pcre2-check.log",
+      "bytes": 535,
+      "sha256": "f394dbb3e926b5dac12f113baacdbc374a5cf9359e17c9137e8a2e5413700286"
+    },
+    {
+      "path": "3rd_party/logs/backend-pcre2-build.log",
+      "bytes": 2980,
+      "sha256": "d666723b7b10f3895af6e7c37fc63b0525bf55b8c43a9825a83a0b2eac2f940c"
+    },
+    {
+      "path": "3rd_party/logs/backend-icu-tool-cc.log",
+      "bytes": 231,
+      "sha256": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc"
+    },
+    {
+      "path": "3rd_party/logs/backend-libxml2-install.log",
+      "bytes": 8150,
+      "sha256": "c609866abe4464bd0f2f82711caaeac6d8b4c19f92266fb7038180ca46fcbd7e"
+    },
+    {
+      "path": "3rd_party/logs/runtime-feature-probe-sqlite.log",
+      "bytes": 606,
+      "sha256": "263a171a719b470253f24a620c0f93a39f9f2c33c360d53761591823a34acbbf"
+    },
+    {
+      "path": "3rd_party/logs/backend-icu-configure.log",
+      "bytes": 7843,
+      "sha256": "81f52031520aa38183fbe7b2b802946291cdeb15e245392e796f9cef7fa3e7ef"
+    },
+    {
+      "path": "3rd_party/logs/backend-libxml2-tool-cc.log",
+      "bytes": 231,
+      "sha256": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc"
+    },
+    {
+      "path": "3rd_party/logs/backend-icu-build.log",
+      "bytes": 164977,
+      "sha256": "0ac2751569c0df78a6b92232a15dd60b803ea259bd9a1ce098ce9ef4c2bd43fd"
+    },
+    {
+      "path": "3rd_party/logs/runtime-feature-probe-sqlite-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "3rd_party/logs/runtime-feature-probe-build.log",
+      "bytes": 2640,
+      "sha256": "bb64ff27f11690cc5ceb055a5ec12afd25fc192006bebbbad88f88f8c92e550e"
+    },
+    {
+      "path": "3rd_party/logs/runtime-feature-probe-run.log",
+      "bytes": 411,
+      "sha256": "ea2f267b58fcc7d4c9c2a5f4150b9be16574cc57748a4a95fd7f8ac05914b783"
+    },
+    {
+      "path": "3rd_party/logs/backend-pcre2-configure.log",
+      "bytes": 4858,
+      "sha256": "87e696914e9677d9190a94b165a0b66abca19cfda262c52d0a0068c6f7e7e336"
+    },
+    {
+      "path": "3rd_party/logs/backend-libxml2-tool-python.log",
+      "bytes": 15,
+      "sha256": "9d0ae83e540febd225949f3df4aba97c7a9f79fcf745d6c835780f52a57b50cf"
+    },
+    {
+      "path": "3rd_party/logs/backend-icu-tool-python.log",
+      "bytes": 15,
+      "sha256": "9d0ae83e540febd225949f3df4aba97c7a9f79fcf745d6c835780f52a57b50cf"
+    },
+    {
+      "path": "3rd_party/provenance/backend-libxml2-source.json",
+      "bytes": 12973,
+      "sha256": "f66dc3d9d4963fced68577e61e3493ed859d140b6ab8be2de5897a66ea0c5756"
+    },
+    {
+      "path": "3rd_party/provenance/backend-icu-tool-make.json",
+      "bytes": 1046,
+      "sha256": "f0f7afa1ed0f5c860cb692d532e62fa18a8c334ddf818bffbb897769fd1386d0"
+    },
+    {
+      "path": "3rd_party/provenance/backend-icu-install.json",
+      "bytes": 1230,
+      "sha256": "bb851c92561ee0c610955b3091f204488c92cd79f7f39e3a26a169100f01baf6"
+    },
+    {
+      "path": "3rd_party/provenance/backend-pcre2-build.json",
+      "bytes": 29536,
+      "sha256": "5628cc676e5ee4091ee56e7a5144bc078c68d65f563ecb5f1d87446e2dd51f36"
+    },
+    {
+      "path": "3rd_party/provenance/backend-pcre2-tool-make.json",
+      "bytes": 1041,
+      "sha256": "89ed4a6fc2a862844b515989815ea8b25842d6a5249aeee4b4e6afb0fa50c069"
+    },
+    {
+      "path": "3rd_party/provenance/backend-libxml2-configure.json",
+      "bytes": 2831,
+      "sha256": "edd875a5f2187bc6927ae9609ad5b66b32d218a32f0c64320c5fdc019ce0f20f"
+    },
+    {
+      "path": "3rd_party/provenance/backend-libxml2-tool-cc.json",
+      "bytes": 1041,
+      "sha256": "01ff891784204dc53f9cef7f0124838825a378c422bb81da546bf5d9b53fa5df"
+    },
+    {
+      "path": "3rd_party/provenance/backend-icu-configure.json",
+      "bytes": 1869,
+      "sha256": "069d476f221bc7c6e0755815281951d981ee950f5340c8920dd87112e836a44f"
+    },
+    {
+      "path": "3rd_party/provenance/backend-libxml2-install.json",
+      "bytes": 1230,
+      "sha256": "7ed87036c30715afc4606220344e7a5ecb2ccd07d355fbbc209250ac195c0d45"
+    },
+    {
+      "path": "3rd_party/provenance/backend-libxml2-tool-make.json",
+      "bytes": 1047,
+      "sha256": "b90525f57864a83fb20aa8ed6e7f38e7f2c75739c9c485c0e357291112ead622"
+    },
+    {
+      "path": "3rd_party/provenance/runtime-feature-probe-build.json",
+      "bytes": 1011,
+      "sha256": "85b8a6e46dff314b3e8a2b9850e81527c0df56d84c51439bbdd62f0f45bd8977"
+    },
+    {
+      "path": "3rd_party/provenance/backend-icu-build.json",
+      "bytes": 49879,
+      "sha256": "026ae147748822ebaab98c248f3a8bf67a3673f14b1451c9637d799c9f59b322"
+    },
+    {
+      "path": "3rd_party/provenance/backend-pcre2-check.json",
+      "bytes": 1269,
+      "sha256": "9b26843754f6ad0513fdcdbba60e494acd9a9176452bbd905c806b8185dfb94c"
+    },
+    {
+      "path": "3rd_party/provenance/backend-libxml2-tool-cxx.json",
+      "bytes": 1044,
+      "sha256": "570dca1f6ed254001ce955ee43c22b5e3b56077e3dd44e3ac41eec39fc34dbfd"
+    },
+    {
+      "path": "3rd_party/provenance/backend-pcre2-configure.json",
+      "bytes": 2202,
+      "sha256": "41b53938cecffbf29d2ef87ba21bbdf0a93ac35e6697ed6cc0bff5c8bec9d6e6"
+    },
+    {
+      "path": "3rd_party/provenance/backend-icu-check.json",
+      "bytes": 1226,
+      "sha256": "8ab1d96ec5ce21736a04bafc612e6145f14c97df443dae9a638e1ec7a7f6e649"
+    },
+    {
+      "path": "3rd_party/provenance/backend-icu-configuration.txt",
+      "bytes": 9853,
+      "sha256": "b2f5aff846acb72e3390d24bdca60b7448ff5224be5fd8075fba901d8836b9df"
+    },
+    {
+      "path": "3rd_party/provenance/backend-pcre2-install.json",
+      "bytes": 1222,
+      "sha256": "376414974307c5d3bfab275d7fd4b82a94dc295b080b344cf291d10a109c310d"
+    },
+    {
+      "path": "3rd_party/provenance/backend-pcre2-tool-cc.json",
+      "bytes": 1035,
+      "sha256": "e4cda9a5d650ad958280e7f4f154d32446af2e6841c7449b756948ebffd6b91b"
+    },
+    {
+      "path": "3rd_party/provenance/runtime-feature-probe-sqlite-build.json",
+      "bytes": 696,
+      "sha256": "9d5108425269a4ef763e42eb8cc01481bb5fe500e8318d27cc0ab569bc945341"
+    },
+    {
+      "path": "3rd_party/provenance/backend-icu-tool-python.json",
+      "bytes": 1053,
+      "sha256": "7095aabb96e996ab2c9124906772de4bb112dc493dbe315a334c098b81b4e992"
+    },
+    {
+      "path": "3rd_party/provenance/backend-pcre2-source.json",
+      "bytes": 12963,
+      "sha256": "5fe3f1dbbd92008e595898bb3cf1a1e5ccff028b3aedcd329a7dd692a8877cf9"
+    },
+    {
+      "path": "3rd_party/provenance/backend-pcre2-tool-python.json",
+      "bytes": 1048,
+      "sha256": "69d4d387c02a6ae1cb4fd02147ca8f05bd054b69177260d8ede57e525e2d6d69"
+    },
+    {
+      "path": "3rd_party/provenance/backend-icu-tool-cxx.json",
+      "bytes": 1043,
+      "sha256": "dc685f2c96ab58c523dbef43033e1dc92e6a1ce59c4968b8d1f394b2e9447de0"
+    },
+    {
+      "path": "3rd_party/provenance/backend-icu-source.json",
+      "bytes": 12956,
+      "sha256": "dadb7926ffcdc5a3506893e8ec502407da2b3dc75da8456aa34f8cf84523e239"
+    },
+    {
+      "path": "3rd_party/provenance/backend-pcre2-configuration.txt",
+      "bytes": 24530,
+      "sha256": "10ab7195f971d4b8bac5a7cbf7fa49862112e4d255a3a76444c4c06219216fc2"
+    },
+    {
+      "path": "3rd_party/provenance/curl-modified-build.json",
+      "bytes": 10319,
+      "sha256": "e75526a52be00ceaeb33bdeb0ef9bafa6be93a3519153de7f16ce12a81bcf1e9"
+    },
+    {
+      "path": "3rd_party/provenance/backend-icu-tool-cc.json",
+      "bytes": 1040,
+      "sha256": "525ba9d4f5c279c024986dd8cffb345a2f58b3780dbdbe25a7742337edfae620"
+    },
+    {
+      "path": "3rd_party/provenance/runtime-feature-probe-run.json",
+      "bytes": 1111,
+      "sha256": "a8f2faf78d14c175854cbd5d6bfd20b71516a13feb2d91358f6cfb90df114ae7"
+    },
+    {
+      "path": "3rd_party/provenance/backend-libxml2-tool-python.json",
+      "bytes": 1055,
+      "sha256": "525d58a72991effbb476ce77271c59aa4b9e33235afeabf183abf93d86be5a13"
+    },
+    {
+      "path": "3rd_party/provenance/backend-libxml2-build.json",
+      "bytes": 35266,
+      "sha256": "e7d1adca702e406514534797e8b2ffdc4212cc1d508c049569b94d38093437ab"
+    },
+    {
+      "path": "3rd_party/provenance/backend-pcre2-tool-cxx.json",
+      "bytes": 1038,
+      "sha256": "01768e4fbcc4e79b38fe782a6d98ce502978e429afa6127f69db8cca68db4265"
+    },
+    {
+      "path": "3rd_party/provenance/backend-libxml2-check.json",
+      "bytes": 1278,
+      "sha256": "e0634f523944e4d0d9528415dbbdaf93c20e78756f9c43b770892cd8e3bf0e51"
+    },
+    {
+      "path": "3rd_party/provenance/backend-libxml2-configuration.txt",
+      "bytes": 23247,
+      "sha256": "6d4af8d515e113a8c7d1a424ba4ac6660f36c4f27e2bf3b008b5b5204f18d4bd"
+    },
+    {
+      "path": "evidence/phase2/provider/libxml2-build-execution.log",
+      "bytes": 10306,
+      "sha256": "bb23ca1cd268d3efdd6d6578faad22b610f3f226023729dac9509033da9cf524"
+    },
+    {
+      "path": "evidence/phase2/provider/pcre2-build-execution.log",
+      "bytes": 9688,
+      "sha256": "aa03bb65c92f450a4091a58d171f25f7a754cfbb983b0bead554cc4b2309f687"
+    },
+    {
+      "path": "evidence/phase2/provider/icu-build-execution.log",
+      "bytes": 9344,
+      "sha256": "00d4a57ae3e400bcb41eee8733f88582e75c76f8d318ba50abba681a68bb7dc5"
+    },
+    {
+      "path": "evidence/phase2/provider/curl-build-execution-attempt2.log",
+      "bytes": 6632,
+      "sha256": "1bb12ee8e1f1df7f9f8651b5d87c72f9db3ed705059f03ae3476d3d6fce04a53"
+    }
+  ]
+}

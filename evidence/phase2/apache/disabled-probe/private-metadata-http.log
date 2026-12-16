@@ -1,0 +1,18 @@
+Apache evidence: /workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/apache/backend-20261215T095311182172Z/receipt.json
+test_binary_request_metadata_and_chunked_body (__main__.ApacheHTTP.test_binary_request_metadata_and_chunked_body) ... ok
+test_valid_utf8_metadata_and_explicit_invalid_octet_policy (__main__.ApacheHTTP.test_valid_utf8_metadata_and_explicit_invalid_octet_policy) ... ok
+test_body_limit_boundary_and_oversized_body (__main__.ApacheHTTP.test_body_limit_boundary_and_oversized_body) ... ok
+test_event_mpm_concurrent_request_isolation (__main__.ApacheHTTP.test_event_mpm_concurrent_request_isolation) ... ok
+test_worker_mpm_concurrent_request_isolation (__main__.ApacheHTTP.test_worker_mpm_concurrent_request_isolation) ... ok
+test_deadline_reaps_worker_and_next_request_succeeds (__main__.ApacheHTTP.test_deadline_reaps_worker_and_next_request_succeeds) ... ok
+test_unhandled_exception_has_private_stack_in_error_log (__main__.ApacheHTTP.test_unhandled_exception_has_private_stack_in_error_log) ... ok
+test_logging_is_separate_from_response_and_escaped (__main__.ApacheHTTP.test_logging_is_separate_from_response_and_escaped) ... ok
+test_response_headers_status_cookies_head_and_no_content (__main__.ApacheHTTP.test_response_headers_status_cookies_head_and_no_content) ... ok
+test_invalid_response_failure_and_output_limits (__main__.ApacheHTTP.test_invalid_response_failure_and_output_limits) ... ok
+test_missing_file_and_non_exz_are_not_executed (__main__.ApacheHTTP.test_missing_file_and_non_exz_are_not_executed) ... ok
+test_graceful_restart_retains_ongoing_request (__main__.ApacheHTTP.test_graceful_restart_retains_ongoing_request) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 7.684s
+
+OK

@@ -1,0 +1,54 @@
+{
+  "scope": "Syntax validation only; enabled XML execution awaits coordinator READY.",
+  "qualification_credit": false,
+  "source_sha256": "9e037b3b708cbcb213debfdd23284a77c4a47a2ebbd04955303f98286a081872",
+  "source_identity_unchanged": true,
+  "commands": [
+    {
+      "name": "enabled-syntax",
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-DCMOTIVE_HAVE_XML=1",
+        "-I3rd_party/install/include/libxml2",
+        "-fsyntax-only",
+        "tests/test_xml.c"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2",
+      "timeout_seconds": 30,
+      "exit_code": 1,
+      "elapsed_seconds": 0.061487,
+      "stdout_file": "enabled-syntax.stdout",
+      "stderr_file": "enabled-syntax.stderr"
+    },
+    {
+      "name": "disabled-syntax",
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Isrc",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-fsyntax-only",
+        "tests/test_xml.c"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2",
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "elapsed_seconds": 0.024441,
+      "stdout_file": "disabled-syntax.stdout",
+      "stderr_file": "disabled-syntax.stderr"
+    }
+  ]
+}

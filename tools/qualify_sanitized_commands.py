@@ -176,9 +176,10 @@ def main():
         suites = ["test_tool_images.py", "test_integration.py", "test_compiler_semantics.py",
                   "test_language_completion.py", "test_main_arguments.py", "test_driver_hardening.py",
                   "test_class_value_arrays.py", "test_legacy_compatibility.py", "test_array_value_models.py",
-                  "test_formatted_output.py", "test_format_library.py"]
+                  "test_formatted_output.py", "test_format_library.py", "test_runtime_diagnostics.py"]
         suites += sorted(path.name for path in (snapshot / "tests").glob("test_sys*.py"))
-        suites += ["test_web_backend.py", "test_backend_services.py", "test_network_transfer.py", "test_ssh_snmp.py", "test_tls_quic.py", "test_database.py", "test_noncopyable.py"]
+        suites += ["test_web_backend.py", "test_backend_services.py", "test_network_transfer.py", "test_ssh_snmp.py", "test_tls_quic.py", "test_database.py", "test_noncopyable.py",
+                   "test_xml.py", "test_regex.py", "test_unicode.py"]
         for filename in suites:
             row = run(filename.removesuffix(".py"), [sys.executable, snapshot / "tests" / filename], snapshot,
                       expected=None, timeout=1200)

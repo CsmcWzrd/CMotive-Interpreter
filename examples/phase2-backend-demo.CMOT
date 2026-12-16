@@ -1,0 +1,29 @@
+#####CMotive
+// Compile with --link stdlib/Sys.exz. No source headers are required.
+I32 main argc:I32 argv:Char** () {
+    logger:Sys::Logging::Logger;
+    If(argc>1 && logger.SetFile(argv[1],True)!=0) { Return 10; }
+    If(logger.info("backend example started")<0) { Return 11; }
+
+    document:Sys::XML::Document;
+    If(!document.ParseBytes("<message>hello</message>",24)) {
+        logger.error(document.ErrorText()); Return 20;
+    }
+    Println(document.RootLocalName());
+
+    pattern:Sys::Regex::RegexPattern;
+    match:Sys::Regex::RegexMatch;
+    If(!pattern.CompileUTF8("^hello$",7)) { Return 30; }
+    If(match.FullMatch(&pattern,"hello",5)!=1) { Return 31; }
+    Println("regex matched");
+
+    unicode:Sys::Unicode;
+    decomposed:Uchar[3]; decomposed[0]=101; decomposed[1]=204; decomposed[2]=129;
+    normalized:Uchar[8];
+    count:Int=unicode.NFC(decomposed,3,normalized,8);
+    If(count!=2 || normalized[0]!=195 || normalized[1]!=169) { Return 40; }
+    Println("NFC UTF-8 bytes"); Println(count);
+    If(logger.info("backend example completed")<0 || logger.Flush()!=0) { Return 50; }
+    Return 0;
+}
+#####CMotive-End

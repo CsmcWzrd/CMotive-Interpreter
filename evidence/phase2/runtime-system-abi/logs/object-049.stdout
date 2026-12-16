@@ -1,0 +1,93 @@
+
+Dynamic section at offset 0x145b0 contains 29 entries:
+  Tag        Type                         Name/Value
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/..]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcrypto.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000010 (SYMBOLIC)           0x0
+ 0x000000000000000c (INIT)               0x4000
+ 0x000000000000000d (FINI)               0xa4f8
+ 0x0000000000000019 (INIT_ARRAY)         0xdd70
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0xdd78
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0xf768
+ 0x0000000000000005 (STRTAB)             0x108e8
+ 0x0000000000000006 (SYMTAB)             0xf790
+ 0x000000000000000a (STRSZ)              3265 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0xdfe8
+ 0x0000000000000002 (PLTRELSZ)           4272 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x2660
+ 0x0000000000000007 (RELA)               0x2288
+ 0x0000000000000008 (RELASZ)             984 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000000000001e (FLAGS)              SYMBOLIC
+ 0x000000006ffffffb (FLAGS_1)            Flags: NODELETE
+ 0x000000006ffffffe (VERNEED)            0x2208
+ 0x000000006fffffff (VERNEEDNUM)         2
+ 0x000000006ffffff0 (VERSYM)             0x2096
+ 0x000000006ffffff9 (RELACOUNT)          37
+ 0x0000000000000000 (NULL)               0x0
+
+Version symbols section '.gnu.version' contains 185 entries:
+ Addr: 0x0000000000002096  Offset: 0x00002096  Link: 26 (.dynsym)
+  000:   0 (*local*)       2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  004:   2 (OPENSSL_3.0.0)   3 (GLIBC_2.2.5)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  008:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  00c:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  010:   2 (OPENSSL_3.0.0)   3 (GLIBC_2.2.5)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  014:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  018:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  01c:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  020:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  024:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  028:   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  02c:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  030:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  034:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  038:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   4 (OPENSSL_3.2.0)   2 (OPENSSL_3.0.0)
+  03c:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  040:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  044:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  048:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  04c:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   5 (OPENSSL_3.0.3)
+  050:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  054:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  058:   2 (OPENSSL_3.0.0)   6 (GLIBC_2.33)    2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  05c:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  060:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  064:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  068:   7 (GLIBC_2.3)     2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  06c:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  070:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  074:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  078:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  07c:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  080:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   3 (GLIBC_2.2.5)   2 (OPENSSL_3.0.0)
+  084:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  088:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  08c:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  090:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  094:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  098:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  09c:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  0a0:   1 (*global*)      2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  0a4:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  0a8:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  0ac:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   1 (*global*)   
+  0b0:   2 (OPENSSL_3.0.0)   1 (*global*)      2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)
+  0b4:   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   2 (OPENSSL_3.0.0)   1 (*global*)   
+  0b8:   1 (*global*)   
+
+Version needs section '.gnu.version_r' contains 2 entries:
+ Addr: 0x0000000000002208  Offset: 0x00002208  Link: 27 (.dynstr)
+  000000: Version: 1  File: libc.so.6  Cnt: 3
+  0x0010:   Name: GLIBC_2.3  Flags: none  Version: 7
+  0x0020:   Name: GLIBC_2.33  Flags: none  Version: 6
+  0x0030:   Name: GLIBC_2.2.5  Flags: none  Version: 3
+  0x0040: Version: 1  File: libcrypto.so.3  Cnt: 3
+  0x0050:   Name: OPENSSL_3.0.3  Flags: none  Version: 5
+  0x0060:   Name: OPENSSL_3.2.0  Flags: none  Version: 4
+  0x0070:   Name: OPENSSL_3.0.0  Flags: none  Version: 2

@@ -1,0 +1,18 @@
+test_contains_raw_literals (test_preprocessor.PreprocessorTests.test_contains_raw_literals) ... ok
+test_expression_and_conditional_resource_limits (test_preprocessor.PreprocessorTests.test_expression_and_conditional_resource_limits) ... ok
+test_function_macros_nested_and_quoted_arguments (test_preprocessor.PreprocessorTests.test_function_macros_nested_and_quoted_arguments) ... ok
+test_guarded_and_inactive_includes (test_preprocessor.PreprocessorTests.test_guarded_and_inactive_includes) ... ok
+test_identifiers_strings_and_comments (test_preprocessor.PreprocessorTests.test_identifiers_strings_and_comments) ... ok
+test_if_precedence_defined_short_circuit_and_ternary (test_preprocessor.PreprocessorTests.test_if_precedence_defined_short_circuit_and_ternary) ... ok
+test_logical_line_continuation (test_preprocessor.PreprocessorTests.test_logical_line_continuation) ... ok
+test_malformed_conditionals_and_macro_rejection (test_preprocessor.PreprocessorTests.test_malformed_conditionals_and_macro_rejection) ... ok
+test_native_contains_execution (test_preprocessor.PreprocessorTests.test_native_contains_execution) ... ok
+test_nested_conditional_selection (test_preprocessor.PreprocessorTests.test_nested_conditional_selection) ... ok
+test_platform_plugcase_selection (test_preprocessor.PreprocessorTests.test_platform_plugcase_selection) ... ok
+test_plugin_resolution_requires_marked_sources (test_preprocessor.PreprocessorTests.test_plugin_resolution_requires_marked_sources) ... ok
+test_replace_define_and_recursive_expansion (test_preprocessor.PreprocessorTests.test_replace_define_and_recursive_expansion) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.138s
+
+OK

@@ -1,0 +1,1334 @@
+{
+  "archive": {
+    "bytes": 273129046,
+    "format": "zip",
+    "manifest_sha256": "5e671425de276a9f6e5b249a7fdd206e6d8b088f4ea7a704fb1f65587bf41392",
+    "members": 3547,
+    "path": "/workspace/scratch/91d2091f9332/deliverables/CMotive-Interpreter-0.9.0-dev-Linux-x86_64-development-runtime.zip",
+    "sha256": "2f785a37b71ecb089e8e98299439b95c4c9bbca0ba77d8378c20b7dea7d3fffc"
+  },
+  "excluded_paths": [
+    {
+      "archive_sha256": "2f785a37b71ecb089e8e98299439b95c4c9bbca0ba77d8378c20b7dea7d3fffc",
+      "path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/relocated runtime with spaces caf\u00e9",
+      "reason": "Extracted input tree remains externally retained and is exactly reproducible from the pinned saved runtime ZIP. It is excluded here to avoid duplicating the runtime payload."
+    }
+  ],
+  "files": [
+    {
+      "bytes": 8464,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/binary fixtures/all byte values across chunk boundary.bin",
+      "path_below_preservation_root": "binary fixtures/all byte values across chunk boundary.bin",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/binary fixtures/all byte values across chunk boundary.bin",
+      "sha256": "d1fd8ac7aa2ae0d4e096201915d5ed58982a0ccfca5681e3511bc7f50266be2c"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/binary fixtures/empty body.bin",
+      "path_below_preservation_root": "binary fixtures/empty body.bin",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/binary fixtures/empty body.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/compile-apache-echo.stderr",
+      "path_below_preservation_root": "command logs/compile-apache-echo.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/compile-apache-echo.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/compile-apache-echo.stdout",
+      "path_below_preservation_root": "command logs/compile-apache-echo.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/compile-apache-echo.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/compile-phase2-backend-demo.stderr",
+      "path_below_preservation_root": "command logs/compile-phase2-backend-demo.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/compile-phase2-backend-demo.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/compile-phase2-backend-demo.stdout",
+      "path_below_preservation_root": "command logs/compile-phase2-backend-demo.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/compile-phase2-backend-demo.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/fresh-apache-echo-binary.stderr",
+      "path_below_preservation_root": "command logs/fresh-apache-echo-binary.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/fresh-apache-echo-binary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8504,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/fresh-apache-echo-binary.stdout",
+      "path_below_preservation_root": "command logs/fresh-apache-echo-binary.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/fresh-apache-echo-binary.stdout",
+      "sha256": "a8546e37eba58c601122ad2cf2d12d7aa90e27d9905e466806caaaa47be6f730"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/fresh-apache-echo-empty.stderr",
+      "path_below_preservation_root": "command logs/fresh-apache-echo-empty.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/fresh-apache-echo-empty.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 40,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/fresh-apache-echo-empty.stdout",
+      "path_below_preservation_root": "command logs/fresh-apache-echo-empty.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/fresh-apache-echo-empty.stdout",
+      "sha256": "b19136b318f526aecadf023908fe1d6734c60227c5f9df8d17de8f7dd28f4b49"
+    },
+    {
+      "bytes": 64,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/fresh-phase2-backend-demo-console.stderr",
+      "path_below_preservation_root": "command logs/fresh-phase2-backend-demo-console.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/fresh-phase2-backend-demo-console.stderr",
+      "sha256": "b1ee1314d5a9b2878879247474395e4d2c0254a7ea100f6ef33eea2de095738e"
+    },
+    {
+      "bytes": 40,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/fresh-phase2-backend-demo-console.stdout",
+      "path_below_preservation_root": "command logs/fresh-phase2-backend-demo-console.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/fresh-phase2-backend-demo-console.stdout",
+      "sha256": "c8d12aa1ad296b201e2a3bb56415025d094574a34525e5326c36191ce678c4ca"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/fresh-phase2-backend-demo-file.stderr",
+      "path_below_preservation_root": "command logs/fresh-phase2-backend-demo-file.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/fresh-phase2-backend-demo-file.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 40,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/fresh-phase2-backend-demo-file.stdout",
+      "path_below_preservation_root": "command logs/fresh-phase2-backend-demo-file.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/fresh-phase2-backend-demo-file.stdout",
+      "sha256": "c8d12aa1ad296b201e2a3bb56415025d094574a34525e5326c36191ce678c4ca"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-1.stderr",
+      "path_below_preservation_root": "command logs/loader-1.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 385,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-1.stdout",
+      "path_below_preservation_root": "command logs/loader-1.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-1.stdout",
+      "sha256": "7b8cc328b41c46a7b36ce8d391a72cae391f5a2050e2a45ae4269f28bbf8f582"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-10.stderr",
+      "path_below_preservation_root": "command logs/loader-10.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-10.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 595,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-10.stdout",
+      "path_below_preservation_root": "command logs/loader-10.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-10.stdout",
+      "sha256": "b988afdf151ca2124e9e0075d16f338333d385a599414c5c6ddd8cd2958e438e"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-11.stderr",
+      "path_below_preservation_root": "command logs/loader-11.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-11.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 595,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-11.stdout",
+      "path_below_preservation_root": "command logs/loader-11.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-11.stdout",
+      "sha256": "195f3d3e9d58720764cbd9894bd6eafae8e360213a2613e8d3c24b99b1a7391f"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-12.stderr",
+      "path_below_preservation_root": "command logs/loader-12.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-12.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 372,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-12.stdout",
+      "path_below_preservation_root": "command logs/loader-12.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-12.stdout",
+      "sha256": "d474c45b58e0cb29bbf035c440a9a294036380f1214aea65509f07e9d512fd81"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-13.stderr",
+      "path_below_preservation_root": "command logs/loader-13.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-13.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 372,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-13.stdout",
+      "path_below_preservation_root": "command logs/loader-13.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-13.stdout",
+      "sha256": "9788498bb9da204c8244aec389981a5cea81c7008f203bd8c9efc05f7ea92e43"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-14.stderr",
+      "path_below_preservation_root": "command logs/loader-14.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-14.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 372,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-14.stdout",
+      "path_below_preservation_root": "command logs/loader-14.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-14.stdout",
+      "sha256": "f5bf251b606300522ea6cd5b790f03acd92418224220374d9d867dce6f5a45a1"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-15.stderr",
+      "path_below_preservation_root": "command logs/loader-15.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-15.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 593,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-15.stdout",
+      "path_below_preservation_root": "command logs/loader-15.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-15.stdout",
+      "sha256": "faaa4cdf33d3ebef209c1140ede8323f87719cf4d07e42f1424d6229562b2d8c"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-16.stderr",
+      "path_below_preservation_root": "command logs/loader-16.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-16.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 593,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-16.stdout",
+      "path_below_preservation_root": "command logs/loader-16.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-16.stdout",
+      "sha256": "f4fe201e7d4169d32e5d89b0956493c1a10ba2f9a299f6b43e901f280c6830d5"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-17.stderr",
+      "path_below_preservation_root": "command logs/loader-17.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-17.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 593,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-17.stdout",
+      "path_below_preservation_root": "command logs/loader-17.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-17.stdout",
+      "sha256": "1c5883d3a8e184eb9276a578929b73353e4401243993bfd99e53f7ffb1802846"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-18.stderr",
+      "path_below_preservation_root": "command logs/loader-18.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-18.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 824,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-18.stdout",
+      "path_below_preservation_root": "command logs/loader-18.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-18.stdout",
+      "sha256": "2149facd67db524a3f7ec7df00455d30723ed01b9ef069c6712426a90e622f76"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-19.stderr",
+      "path_below_preservation_root": "command logs/loader-19.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-19.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 824,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-19.stdout",
+      "path_below_preservation_root": "command logs/loader-19.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-19.stdout",
+      "sha256": "ddc42995fc2496cf26329bdf8e790efd04d2a993a9fd1416b4050025bde52dfa"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-2.stderr",
+      "path_below_preservation_root": "command logs/loader-2.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 385,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-2.stdout",
+      "path_below_preservation_root": "command logs/loader-2.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-2.stdout",
+      "sha256": "0a824172cc7029418824bc2001708a8948c25b690924a96188d5ae8852d85c38"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-20.stderr",
+      "path_below_preservation_root": "command logs/loader-20.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-20.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 824,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-20.stdout",
+      "path_below_preservation_root": "command logs/loader-20.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-20.stdout",
+      "sha256": "608b1d0500b3e4f22611625f4623d7cc86f754947e616249b02928960caa3c19"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-21.stderr",
+      "path_below_preservation_root": "command logs/loader-21.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-21.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1053,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-21.stdout",
+      "path_below_preservation_root": "command logs/loader-21.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-21.stdout",
+      "sha256": "f86b76fa3538af16593b01e4a6e46ee04a70ec1533ca99debd5988df2ac916bb"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-22.stderr",
+      "path_below_preservation_root": "command logs/loader-22.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-22.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1053,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-22.stdout",
+      "path_below_preservation_root": "command logs/loader-22.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-22.stdout",
+      "sha256": "773a482c44c68d6686881d5a9cd47469db981a91b86959474e6087aeb4d5ae31"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-23.stderr",
+      "path_below_preservation_root": "command logs/loader-23.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-23.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1053,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-23.stdout",
+      "path_below_preservation_root": "command logs/loader-23.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-23.stdout",
+      "sha256": "7722ca7758701e4decde20ac40c14b741eea3028fe047808e60955218eee4385"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-24.stderr",
+      "path_below_preservation_root": "command logs/loader-24.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-24.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 155,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-24.stdout",
+      "path_below_preservation_root": "command logs/loader-24.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-24.stdout",
+      "sha256": "054db967081b90e96986e731971a09a1f111f400579f9dc029e64b307d74400a"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-25.stderr",
+      "path_below_preservation_root": "command logs/loader-25.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-25.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 155,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-25.stdout",
+      "path_below_preservation_root": "command logs/loader-25.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-25.stdout",
+      "sha256": "d5305246813ef629ccbbf4d5548e926455ba32d64e99c040028f1a4ad10e0bac"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-26.stderr",
+      "path_below_preservation_root": "command logs/loader-26.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-26.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 155,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-26.stdout",
+      "path_below_preservation_root": "command logs/loader-26.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-26.stdout",
+      "sha256": "e151d2bb00fc3a7cd648402a4c73e95aeb2c5f2fc21848d0eff3bbd9127a225e"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-27.stderr",
+      "path_below_preservation_root": "command logs/loader-27.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-27.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 155,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-27.stdout",
+      "path_below_preservation_root": "command logs/loader-27.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-27.stdout",
+      "sha256": "6006905fe8d51ab9d2cccd3e7a0af696ae62583039bdc23450ebd7e14963b7d3"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-28.stderr",
+      "path_below_preservation_root": "command logs/loader-28.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-28.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 155,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-28.stdout",
+      "path_below_preservation_root": "command logs/loader-28.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-28.stdout",
+      "sha256": "e3d54ecff032d49e00d8f7e2792a45ba69be6936c2a708d004259cfe211e1abd"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-29.stderr",
+      "path_below_preservation_root": "command logs/loader-29.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-29.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 155,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-29.stdout",
+      "path_below_preservation_root": "command logs/loader-29.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-29.stdout",
+      "sha256": "a2878a9900ba9cbdee9827c9bc9188491c6d0aefc1c034c2cd5685d8f36bae01"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-3.stderr",
+      "path_below_preservation_root": "command logs/loader-3.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 385,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-3.stdout",
+      "path_below_preservation_root": "command logs/loader-3.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-3.stdout",
+      "sha256": "db65234bbf77e2349bbf5e9dbeeaaa341a4d49363e892d641286b315d4dffd8d"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-30.stderr",
+      "path_below_preservation_root": "command logs/loader-30.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-30.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 155,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-30.stdout",
+      "path_below_preservation_root": "command logs/loader-30.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-30.stdout",
+      "sha256": "8e51c5a344a28fec9ad5fc87d732f5c0159edaa56f76631808e1aeeb3fadc87f"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-31.stderr",
+      "path_below_preservation_root": "command logs/loader-31.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-31.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 155,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-31.stdout",
+      "path_below_preservation_root": "command logs/loader-31.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-31.stdout",
+      "sha256": "7bcc154f3650fede0bfd2494766f7279bed1b3ff35d880d041d4d26631c7e09a"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-32.stderr",
+      "path_below_preservation_root": "command logs/loader-32.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-32.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 155,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-32.stdout",
+      "path_below_preservation_root": "command logs/loader-32.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-32.stdout",
+      "sha256": "25825bd2a592e968253f38d927e4f550f69c378638eb90c7773e888928d5487a"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-33.stderr",
+      "path_below_preservation_root": "command logs/loader-33.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-33.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 802,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-33.stdout",
+      "path_below_preservation_root": "command logs/loader-33.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-33.stdout",
+      "sha256": "872a44476935bc26aa859c8bdbc26696f9345ce2237f70944e524b36d7530c7a"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-34.stderr",
+      "path_below_preservation_root": "command logs/loader-34.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-34.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 802,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-34.stdout",
+      "path_below_preservation_root": "command logs/loader-34.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-34.stdout",
+      "sha256": "807cd1aed605fc5f08930c14e6bb972818e89928026c68cf8f13887bc8865ef7"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-35.stderr",
+      "path_below_preservation_root": "command logs/loader-35.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-35.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 802,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-35.stdout",
+      "path_below_preservation_root": "command logs/loader-35.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-35.stdout",
+      "sha256": "b0be60ee5905f995f72311dbea94454b1f3a89c6de55fb3616ccc3cd42473a8d"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-36.stderr",
+      "path_below_preservation_root": "command logs/loader-36.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-36.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 155,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-36.stdout",
+      "path_below_preservation_root": "command logs/loader-36.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-36.stdout",
+      "sha256": "babbb1341aba70305da6eb5f8ddcecf3c5a636e3e93c1bf4ff73a91468801f94"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-37.stderr",
+      "path_below_preservation_root": "command logs/loader-37.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-37.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 155,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-37.stdout",
+      "path_below_preservation_root": "command logs/loader-37.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-37.stdout",
+      "sha256": "ab65509495946a74673bb298cda973440e173436f7125694b515e11c4f9b3222"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-38.stderr",
+      "path_below_preservation_root": "command logs/loader-38.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-38.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 155,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-38.stdout",
+      "path_below_preservation_root": "command logs/loader-38.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-38.stdout",
+      "sha256": "21c8b60a1e5eef0e177e6cb3ce96c756bfd9421f0e27257707c4068ddef6a979"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-39.stderr",
+      "path_below_preservation_root": "command logs/loader-39.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-39.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 222,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-39.stdout",
+      "path_below_preservation_root": "command logs/loader-39.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-39.stdout",
+      "sha256": "a9032a927819866157ac97651515d144a4e9ec255330e09d92b9c747d2505cf8"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-4.stderr",
+      "path_below_preservation_root": "command logs/loader-4.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-4.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 155,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-4.stdout",
+      "path_below_preservation_root": "command logs/loader-4.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-4.stdout",
+      "sha256": "fbfde5584aa8d353477cf58bab5aa195eb5b826e11fdbc8dd4d044fa64a52f8a"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-40.stderr",
+      "path_below_preservation_root": "command logs/loader-40.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-40.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 222,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-40.stdout",
+      "path_below_preservation_root": "command logs/loader-40.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-40.stdout",
+      "sha256": "6dc34b832e054bcfeb9eaa90a28412b9a1a74e21972ec95426bb14072183f1d7"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-41.stderr",
+      "path_below_preservation_root": "command logs/loader-41.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-41.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 222,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-41.stdout",
+      "path_below_preservation_root": "command logs/loader-41.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-41.stdout",
+      "sha256": "c77073276d248607cb5b0b2b2234432a2a7884c96b67838611131ce25c736e39"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-42.stderr",
+      "path_below_preservation_root": "command logs/loader-42.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-42.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 579,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-42.stdout",
+      "path_below_preservation_root": "command logs/loader-42.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-42.stdout",
+      "sha256": "c4aa8852e4498335796a553145555a5522869324d20bc77a91bd80154c8178f9"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-43.stderr",
+      "path_below_preservation_root": "command logs/loader-43.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-43.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 579,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-43.stdout",
+      "path_below_preservation_root": "command logs/loader-43.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-43.stdout",
+      "sha256": "b8412b74327c2c3b4768e8e3dbb4d92092be17eb5af89d7f8bcb3dd3b3549144"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-44.stderr",
+      "path_below_preservation_root": "command logs/loader-44.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-44.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 579,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-44.stdout",
+      "path_below_preservation_root": "command logs/loader-44.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-44.stdout",
+      "sha256": "af51eb38ecf8c373437dd2bd8d7853f2df492f1f34b758597937acf0d59598e0"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-45.stderr",
+      "path_below_preservation_root": "command logs/loader-45.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-45.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 372,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-45.stdout",
+      "path_below_preservation_root": "command logs/loader-45.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-45.stdout",
+      "sha256": "eda9e76fdc0e83ae45b3f44c89ec1638bcf8814b4c84aefa9c0fe9c779002aa6"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-46.stderr",
+      "path_below_preservation_root": "command logs/loader-46.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-46.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 372,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-46.stdout",
+      "path_below_preservation_root": "command logs/loader-46.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-46.stdout",
+      "sha256": "3dd68fcdc673267d042502e922e184094cd071d81dc69c02cb9e769adccfba6a"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-47.stderr",
+      "path_below_preservation_root": "command logs/loader-47.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-47.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 222,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-47.stdout",
+      "path_below_preservation_root": "command logs/loader-47.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-47.stdout",
+      "sha256": "42a4ac0f4cdb27ad97d736c029d1f456576b9e9a59534e877568cb9c37e167c9"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-48.stderr",
+      "path_below_preservation_root": "command logs/loader-48.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-48.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 222,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-48.stdout",
+      "path_below_preservation_root": "command logs/loader-48.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-48.stdout",
+      "sha256": "93b12b46c3bdc84f4cc3a606ce6de028983b97f6497c807e307b41127aef2e45"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-49.stderr",
+      "path_below_preservation_root": "command logs/loader-49.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-49.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 222,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-49.stdout",
+      "path_below_preservation_root": "command logs/loader-49.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-49.stdout",
+      "sha256": "e94480bb1c15037cdfa76656831b82f9f905d5bb802419b194c0bc0953f47b6a"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-5.stderr",
+      "path_below_preservation_root": "command logs/loader-5.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-5.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 155,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-5.stdout",
+      "path_below_preservation_root": "command logs/loader-5.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-5.stdout",
+      "sha256": "c2b99c756bc57f292cd2ddc6db131fe35f4b214b1f9020766986b5f2811d8bb4"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-50.stderr",
+      "path_below_preservation_root": "command logs/loader-50.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-50.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 155,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-50.stdout",
+      "path_below_preservation_root": "command logs/loader-50.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-50.stdout",
+      "sha256": "fb80cae297384b1370f226c1f6b9c33d18c14fdf7632486dfd260fcedfd39610"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-51.stderr",
+      "path_below_preservation_root": "command logs/loader-51.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-51.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 155,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-51.stdout",
+      "path_below_preservation_root": "command logs/loader-51.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-51.stdout",
+      "sha256": "2228a36bd1d699504caa95b470afeba4078cf14ab1864641eea4bdcf361745d7"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-52.stderr",
+      "path_below_preservation_root": "command logs/loader-52.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-52.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 155,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-52.stdout",
+      "path_below_preservation_root": "command logs/loader-52.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-52.stdout",
+      "sha256": "96283fb6edbdc319157e0b51b71abc01fd7c6b61eeb715b327b79b2a27c5e5d6"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-53.stderr",
+      "path_below_preservation_root": "command logs/loader-53.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-53.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 388,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-53.stdout",
+      "path_below_preservation_root": "command logs/loader-53.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-53.stdout",
+      "sha256": "bbae3791e6adedb166b48e4e1b91f1c1965fe485403ccf9a6fcb6f3cf90f190c"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-54.stderr",
+      "path_below_preservation_root": "command logs/loader-54.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-54.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4037,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-54.stdout",
+      "path_below_preservation_root": "command logs/loader-54.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-54.stdout",
+      "sha256": "9593144f202a9b3ffb8711a77ee51c38bccad647a4242c87d7afd0037c5f7b54"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-55.stderr",
+      "path_below_preservation_root": "command logs/loader-55.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-55.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4037,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-55.stdout",
+      "path_below_preservation_root": "command logs/loader-55.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-55.stdout",
+      "sha256": "d98dc1d0ab65809b36d6e7563dff18ecc0dfb1ca7630b82cc66574c37c7c6f7e"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-56.stderr",
+      "path_below_preservation_root": "command logs/loader-56.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-56.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 222,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-56.stdout",
+      "path_below_preservation_root": "command logs/loader-56.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-56.stdout",
+      "sha256": "bad542e52e4e81bf207da17a8cc71970caea1307a0e2cc7484cf2a4bb4564b63"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-6.stderr",
+      "path_below_preservation_root": "command logs/loader-6.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-6.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1901,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-6.stdout",
+      "path_below_preservation_root": "command logs/loader-6.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-6.stdout",
+      "sha256": "2d738c496a08b042ee63f49f557c26248da2713b4a155be331b1b2e10c5bdb19"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-7.stderr",
+      "path_below_preservation_root": "command logs/loader-7.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-7.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1901,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-7.stdout",
+      "path_below_preservation_root": "command logs/loader-7.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-7.stdout",
+      "sha256": "b411a932a7542a41b24dc5986f36b93cdb9f2b66b167ac380dea45225638d7a8"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-8.stderr",
+      "path_below_preservation_root": "command logs/loader-8.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-8.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1901,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-8.stdout",
+      "path_below_preservation_root": "command logs/loader-8.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-8.stdout",
+      "sha256": "3b679232584fb1b317a385ddf29f4be93f4f2fb7c26ad56dd2ce82ab96a00883"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-9.stderr",
+      "path_below_preservation_root": "command logs/loader-9.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-9.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 595,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/loader-9.stdout",
+      "path_below_preservation_root": "command logs/loader-9.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/loader-9.stdout",
+      "sha256": "33afe3aaff747957e4e8f76b568543d270d38504a5b4583f94bcfd63aefb593a"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/prebuilt-apache-echo-binary.stderr",
+      "path_below_preservation_root": "command logs/prebuilt-apache-echo-binary.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/prebuilt-apache-echo-binary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8504,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/prebuilt-apache-echo-binary.stdout",
+      "path_below_preservation_root": "command logs/prebuilt-apache-echo-binary.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/prebuilt-apache-echo-binary.stdout",
+      "sha256": "a8546e37eba58c601122ad2cf2d12d7aa90e27d9905e466806caaaa47be6f730"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/prebuilt-apache-echo-empty.stderr",
+      "path_below_preservation_root": "command logs/prebuilt-apache-echo-empty.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/prebuilt-apache-echo-empty.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 40,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/prebuilt-apache-echo-empty.stdout",
+      "path_below_preservation_root": "command logs/prebuilt-apache-echo-empty.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/prebuilt-apache-echo-empty.stdout",
+      "sha256": "b19136b318f526aecadf023908fe1d6734c60227c5f9df8d17de8f7dd28f4b49"
+    },
+    {
+      "bytes": 64,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/prebuilt-backend-console.stderr",
+      "path_below_preservation_root": "command logs/prebuilt-backend-console.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/prebuilt-backend-console.stderr",
+      "sha256": "b1ee1314d5a9b2878879247474395e4d2c0254a7ea100f6ef33eea2de095738e"
+    },
+    {
+      "bytes": 40,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/prebuilt-backend-console.stdout",
+      "path_below_preservation_root": "command logs/prebuilt-backend-console.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/prebuilt-backend-console.stdout",
+      "sha256": "c8d12aa1ad296b201e2a3bb56415025d094574a34525e5326c36191ce678c4ca"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/prebuilt-backend-file.stderr",
+      "path_below_preservation_root": "command logs/prebuilt-backend-file.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/prebuilt-backend-file.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 40,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/prebuilt-backend-file.stdout",
+      "path_below_preservation_root": "command logs/prebuilt-backend-file.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/prebuilt-backend-file.stdout",
+      "sha256": "c8d12aa1ad296b201e2a3bb56415025d094574a34525e5326c36191ce678c4ca"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/relocated-compiler-version.stderr",
+      "path_below_preservation_root": "command logs/relocated-compiler-version.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/relocated-compiler-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 103,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/relocated-compiler-version.stdout",
+      "path_below_preservation_root": "command logs/relocated-compiler-version.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/relocated-compiler-version.stdout",
+      "sha256": "2819671fcef64b487d0d7e4e9fe4d63d2ea002a78244bd4cdd2ea09df165b1c7"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/relocated-vm-version.stderr",
+      "path_below_preservation_root": "command logs/relocated-vm-version.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/relocated-vm-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 100,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/command logs/relocated-vm-version.stdout",
+      "path_below_preservation_root": "command logs/relocated-vm-version.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/command logs/relocated-vm-version.stdout",
+      "sha256": "69f1a7622f310b2595ab84cea3ff55413d2ce8330872e6cc387321ef1c5d65cf"
+    },
+    {
+      "bytes": 2031,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/controller-invocation.json",
+      "path_below_preservation_root": "controller-invocation.json",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/controller-invocation.json",
+      "sha256": "3c6a02a6da54d3f4797f9c6eabad5bf10811aa8b91b1cb434ab09cdd670c304c"
+    },
+    {
+      "bytes": 122880,
+      "mode": 384,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/freshly compiled images/apache-echo.exz",
+      "path_below_preservation_root": "freshly compiled images/apache-echo.exz",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/freshly compiled images/apache-echo.exz",
+      "sha256": "5ff801d3270477eff5f62a4131933e7c9de96fb07313ba16117fdbae58d67d2e"
+    },
+    {
+      "bytes": 122880,
+      "mode": 384,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/freshly compiled images/phase2-backend-demo.exz",
+      "path_below_preservation_root": "freshly compiled images/phase2-backend-demo.exz",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/freshly compiled images/phase2-backend-demo.exz",
+      "sha256": "d98fb66453c3529e5ca1b05ef88218dfa9e6d670a22fd28f208168df5381b637"
+    },
+    {
+      "bytes": 118784,
+      "mode": 384,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/header free inputs/Sys.exz",
+      "path_below_preservation_root": "header free inputs/Sys.exz",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/header free inputs/Sys.exz",
+      "sha256": "5211a27f50ca03db4bf36f2d89f3e5b7890e0ec17bbb6e30c2ce2710690d85cf"
+    },
+    {
+      "bytes": 722,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/header free inputs/apache-echo.CMOT",
+      "path_below_preservation_root": "header free inputs/apache-echo.CMOT",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/header free inputs/apache-echo.CMOT",
+      "sha256": "d4fbbc3f7188553cf8132490f9e99abec44cf0176b065c07b1c41849fdf19a91"
+    },
+    {
+      "bytes": 1131,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/header free inputs/phase2-backend-demo.CMOT",
+      "path_below_preservation_root": "header free inputs/phase2-backend-demo.CMOT",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/header free inputs/phase2-backend-demo.CMOT",
+      "sha256": "97b3280cd6e7552e9694a3424bbbade8603544ee95f5815a9172d5e519a4816c"
+    },
+    {
+      "bytes": 64,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/isolated working directory/fresh-phase2-backend-demo application.log",
+      "path_below_preservation_root": "isolated working directory/fresh-phase2-backend-demo application.log",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/isolated working directory/fresh-phase2-backend-demo application.log",
+      "sha256": "b1ee1314d5a9b2878879247474395e4d2c0254a7ea100f6ef33eea2de095738e"
+    },
+    {
+      "bytes": 64,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/isolated working directory/prebuilt-backend application.log",
+      "path_below_preservation_root": "isolated working directory/prebuilt-backend application.log",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/isolated working directory/prebuilt-backend application.log",
+      "sha256": "b1ee1314d5a9b2878879247474395e4d2c0254a7ea100f6ef33eea2de095738e"
+    },
+    {
+      "bytes": 91733,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/native_evidence.reviewed.py",
+      "path_below_preservation_root": "native_evidence.reviewed.py",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/native_evidence.reviewed.py",
+      "sha256": "029f63101fc588c97df49b137f5cefda1bb4dca70aab290757848caaad3f3a0b"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/phase2-corrected-runtime-validation.stderr",
+      "path_below_preservation_root": "phase2-corrected-runtime-validation.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/phase2-corrected-runtime-validation.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 211,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/phase2-corrected-runtime-validation.stdout",
+      "path_below_preservation_root": "phase2-corrected-runtime-validation.stdout",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/phase2-corrected-runtime-validation.stdout",
+      "sha256": "0bd4dd193764ef4db35f62d30f9c6d7273fe5634d37cb02140b8c72d652c493a"
+    },
+    {
+      "bytes": 50225,
+      "mode": 384,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/private-loader-resolution.json",
+      "path_below_preservation_root": "private-loader-resolution.json",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/private-loader-resolution.json",
+      "sha256": "746342937ddb1d973aff1443668a8e741355606585e192567abbefc149ae36de"
+    },
+    {
+      "bytes": 4775,
+      "mode": 384,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/private-runtime-inventory.json",
+      "path_below_preservation_root": "private-runtime-inventory.json",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/private-runtime-inventory.json",
+      "sha256": "31e52d1cff0771ae04977d0d3836008b87f496c2a0fe38754f1cf38b578bfabb"
+    },
+    {
+      "bytes": 19658,
+      "mode": 384,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/private-source-inventory.json",
+      "path_below_preservation_root": "private-source-inventory.json",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/private-source-inventory.json",
+      "sha256": "38ad6547b7d2929edd34c3b8652123e1effd535a9014fb373f9198bd27694b2a"
+    },
+    {
+      "bytes": 124208,
+      "mode": 384,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/runtime-validation.json",
+      "path_below_preservation_root": "runtime-validation.json",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/runtime-validation.json",
+      "sha256": "4d9759e0a4b2383827cff8fc98080a051ea887ad48ba594a4b618a67198499fd"
+    },
+    {
+      "bytes": 35088,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/validate_phase2_runtime.executed.py",
+      "path_below_preservation_root": "validate_phase2_runtime.executed.py",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/validate_phase2_runtime.executed.py",
+      "sha256": "69493b77bcd4c8124243a0691c95808370e230edfc859c8d4f8130f6c7d7ebbb"
+    },
+    {
+      "bytes": 3638,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/validation-controller.executed.py",
+      "path_below_preservation_root": "validation-controller.executed.py",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/validation-controller.executed.py",
+      "sha256": "652884b355c5c2c124e9ceb9d50e3ff992db8c4ddcc3266b2c732a5c9c7af38f"
+    },
+    {
+      "bytes": 716135,
+      "mode": 384,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/verified-runtime-members.json",
+      "path_below_preservation_root": "verified-runtime-members.json",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/verified-runtime-members.json",
+      "sha256": "efd318a6ab9374e581b36fc20a8776112c75364d26506e883d0cd64a055fe57e"
+    },
+    {
+      "bytes": 459,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/phase2-corrected-runtime-report.json",
+      "path_below_preservation_root": "package-controller/phase2-corrected-runtime-report.json",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/package-controller/phase2-corrected-runtime-report.json",
+      "sha256": "c9a9875c1da8555cb4bb5dee15a1bf740ef8ad41a97f35e64f5d5f9ba7ce61e9"
+    },
+    {
+      "bytes": 2570,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/phase2-corrected-runtime-package-launch.json",
+      "path_below_preservation_root": "package-controller/phase2-corrected-runtime-package-launch.json",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/package-controller/phase2-corrected-runtime-package-launch.json",
+      "sha256": "cc912f7cc9b6072d4cb786f1b39e59a13625fb248f7527611115113c66f93627"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/phase2-corrected-runtime-package.stderr",
+      "path_below_preservation_root": "package-controller/phase2-corrected-runtime-package.stderr",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/package-controller/phase2-corrected-runtime-package.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 18752,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/package_phase2.py",
+      "path_below_preservation_root": "package-controller/package_phase2.py",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/package-controller/package_phase2.py",
+      "sha256": "d3782b083ed474a37b5da422fc20e5e6e8a5e9f969904ec9d78829b4ef93a369"
+    },
+    {
+      "bytes": 4051,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/run_corrected_runtime_package.py",
+      "path_below_preservation_root": "package-controller/run_corrected_runtime_package.py",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/package-controller/run_corrected_runtime_package.py",
+      "sha256": "2755ef051ad07f3149eb2957ea1a4bce1197820358abc9ac7d3fb7e04524e49d"
+    },
+    {
+      "bytes": 4981,
+      "mode": 420,
+      "original_path": "/workspace/scratch/91d2091f9332/recovery/preserve_corrected_runtime_proof.py",
+      "path_below_preservation_root": "preserve_corrected_runtime_proof.executed.py",
+      "retained_path": "evidence/phase2/runtime-distribution-corrected/preserve_corrected_runtime_proof.executed.py",
+      "sha256": "99fb73da46516bbd575f667f5fbd807d3ceb998d13d7008d52f0b99fd613ee85"
+    }
+  ],
+  "format": 1,
+  "original_report": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2/runtime-validation.json",
+  "original_v0_evidence": {
+    "preservation_map_path": "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/runtime-distribution/PRESERVATION-MAP.json",
+    "preservation_map_sha256": "943d9885ecd80c24102b413a6ae04467324a10fcfb5e06b5e448bc0ff18bf0ce",
+    "prior_archive_saved_in_library_by_root": true,
+    "prior_archive_sha256": "e3eae72dd2bd66247db12212e2fac9a2dfb2cf3dc5b565c38b70efedaccbdada",
+    "verified_unchanged_retained_files": 154
+  },
+  "original_validation_directory": "/workspace/scratch/91d2091f9332/recovery/development-runtime-validation-2",
+  "path_mapping_policy": "Reports preserve the exact observed absolute paths. Map raw results and generated outputs through this file inventory; no historical path is rewritten.",
+  "preservation_directory": "/workspace/scratch/91d2091f9332/cmotive-phase2/evidence/phase2/runtime-distribution-corrected",
+  "production_ready": false,
+  "qualification_credit": false,
+  "release_gate_promoted": false,
+  "retained_bytes": 1505790,
+  "retained_file_count": 162,
+  "retained_report_sha256": "4d9759e0a4b2383827cff8fc98080a051ea887ad48ba594a4b618a67198499fd",
+  "status": "CORRECTED_RUNTIME_PROOF_PRESERVED"
+}

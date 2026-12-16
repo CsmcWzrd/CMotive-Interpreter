@@ -1,0 +1,5 @@
+Final root runtime SHA256: 20abe700867721ef568b951f470901231e9fc60e5ee06213ab52a705b24acee4
+Compile command: ["cc", "-std=c11", "-O1", "-g", "-Wall", "-Wextra", "-Werror", "-Isrc", "-fsanitize=address,undefined", "-fno-omit-frame-pointer", "tests/test_platform.c", "src/platform.c", "-o", "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/platform-sanitized"]
+Run command: ["/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/platform-sanitized"]
+ASAN_OPTIONS=detect_leaks=0; UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+PASS: 27 native platform checks

@@ -1,0 +1,120 @@
+{
+  "format": 1,
+  "status": "SELECTED_SOURCE_BUILDS_COMPLETED",
+  "scope": "Four selected fresh source builds under the frozen recipe; no overall SDK or product readiness claim",
+  "recipe_freeze_sha256": "489f5b37392b5b9d42385dc7bfece3426e26d88f00edbd709afa2b1e539a562b",
+  "started_utc": "2026-12-15T10:05:08.213653+00:00",
+  "commands": [
+    {
+      "provider": "curl",
+      "status": "PASS",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "3rd_party/build_native.py",
+        "curl"
+      ],
+      "supervisor_command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=10s",
+        "1800s",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "3rd_party/build_native.py",
+        "curl"
+      ],
+      "timeout_seconds": 1800,
+      "started_utc": "2026-12-15T10:05:08.214649+00:00",
+      "log": "evidence/phase2/provider/curl-build-execution-attempt5.log",
+      "exit": 0,
+      "elapsed_seconds": 57.343899483000314,
+      "finished_utc": "2026-12-15T10:06:05.558577+00:00",
+      "log_sha256": "a5a3159d2de32c948d861153de6432bb0b0f3d7946b35618e2ca9f8f4e960262"
+    },
+    {
+      "provider": "libxml2",
+      "status": "PASS",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "3rd_party/build_native.py",
+        "libxml2"
+      ],
+      "supervisor_command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=10s",
+        "1200s",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "3rd_party/build_native.py",
+        "libxml2"
+      ],
+      "timeout_seconds": 1200,
+      "started_utc": "2026-12-15T10:06:05.566887+00:00",
+      "log": "evidence/phase2/provider/libxml2-build-execution-attempt3.log",
+      "exit": 0,
+      "elapsed_seconds": 12.814507102999414,
+      "finished_utc": "2026-12-15T10:06:18.381387+00:00",
+      "log_sha256": "32fba63d25a2c22251a2705b3250db87240da4fb16eb468f66aa2f67479181c6"
+    },
+    {
+      "provider": "pcre2",
+      "status": "PASS",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "3rd_party/build_native.py",
+        "pcre2"
+      ],
+      "supervisor_command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=10s",
+        "1200s",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "3rd_party/build_native.py",
+        "pcre2"
+      ],
+      "timeout_seconds": 1200,
+      "started_utc": "2026-12-15T10:06:18.383825+00:00",
+      "log": "evidence/phase2/provider/pcre2-build-execution-attempt3.log",
+      "exit": 0,
+      "elapsed_seconds": 14.406495413999437,
+      "finished_utc": "2026-12-15T10:06:32.790325+00:00",
+      "log_sha256": "6b1d2509dc4bd67821c22d200a5cff5bb5b77e0d37081ad6d46c7975e5537d5e"
+    },
+    {
+      "provider": "icu",
+      "status": "PASS",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "3rd_party/build_native.py",
+        "icu"
+      ],
+      "supervisor_command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=10s",
+        "2400s",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "3rd_party/build_native.py",
+        "icu"
+      ],
+      "timeout_seconds": 2400,
+      "started_utc": "2026-12-15T10:06:32.791907+00:00",
+      "log": "evidence/phase2/provider/icu-build-execution-attempt3.log",
+      "exit": 0,
+      "elapsed_seconds": 656.4212333739997,
+      "finished_utc": "2026-12-15T10:17:29.213346+00:00",
+      "log_sha256": "b65c514e4b6bf30e7f8e560fe62581e47b836f9f72bb24692e650c0a2e6d3fb6"
+    }
+  ],
+  "strictly_sequential": true,
+  "source_identity_unchanged": true,
+  "finished_utc": "2026-12-15T10:17:29.219943+00:00"
+}

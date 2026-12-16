@@ -1,0 +1,83 @@
+{
+  "scope": "Bounded adapter source review and synthetic binding checks; no product qualification.",
+  "files": {
+    "binding-unit.json": {
+      "bytes": 1243,
+      "sha256": "c70d5bbbb920dd3d7c6f06ed2b2158a7cba7abedae9984c5110f6b8f66c5422b"
+    },
+    "binding-unit.stderr": {
+      "bytes": 1084,
+      "sha256": "4b38d9340756981b1671499eb8f46719447bb380c1d6ae7b6e6a19442d3761cb"
+    },
+    "binding-unit.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "change-preservation.json": {
+      "bytes": 7109,
+      "sha256": "b43b39bda970f575e50f30f6052d47807ba094d6628d70d6d277957561f31c9f"
+    },
+    "host_xml-layout.patch": {
+      "bytes": 2167,
+      "sha256": "664d9b1b849b77a0c06f22778e68b771be5533bd00a56105f64e4214938f170c"
+    },
+    "host_xml.before.c": {
+      "bytes": 37169,
+      "sha256": "4aa1c8ce5eeb9a45f32f9f3293d4a56352c3380ff9e77fc94cb1e2c76e80718c"
+    },
+    "review-input-identities.json": {
+      "bytes": 1232,
+      "sha256": "1cc8803e760c3344af3e7b9cf57da7bde79ea32a7bbf7e04ef0b3dfc22428680"
+    },
+    "review.md": {
+      "bytes": 6578,
+      "sha256": "be280fe8c494bf752d45dd1777216db8a5882c3b811e2c682c18b4e45599e762"
+    },
+    "syntax-after.json": {
+      "bytes": 802,
+      "sha256": "ac6153f97db949557f9f507b01c949f1cb7af471a5f170e7dc5beb4103a5852c"
+    },
+    "syntax-after.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "syntax-after.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "syntax-before.json": {
+      "bytes": 1931,
+      "sha256": "667c969316f6271c940ed74e4495658d14edeac45a181f628bf780adf9999527"
+    },
+    "syntax-before.tool-output.txt": {
+      "bytes": 2518,
+      "sha256": "ca0ceabb806beb612963a8e82d8815452bb48fbd1aecb4e054c0a6215a22ea13"
+    },
+    "test_regex-binding.patch": {
+      "bytes": 3599,
+      "sha256": "74c8ff745813324815f5776274ad0ddafadafdeaae1a5498c6419c445d018e17"
+    },
+    "test_regex.before.py": {
+      "bytes": 18948,
+      "sha256": "032a967d1ad5af50301a07872eaf25a9e44fe7addd42be19ef88dd078b3e2ba2"
+    },
+    "test_unicode-binding.patch": {
+      "bytes": 3468,
+      "sha256": "e7f6bf82a909951f9af5cc63c4116f1b60a811646c606bb53bb4b3e0dbf1d011"
+    },
+    "test_unicode.before.py": {
+      "bytes": 15231,
+      "sha256": "8d9cac1aca2ffac01dc2dbeb035050d3b81f11d03ee6a481cb6aed440dd341c3"
+    },
+    "unicode-source-header-syntax.json": {
+      "bytes": 16369,
+      "sha256": "11c3d1182f0143e50c0fef3b6a7094da5a97c1802e7919b883028ff7465d3d17"
+    }
+  },
+  "changed_project_files": {
+    "src/host_xml.c": "cfd04f4e3be1e4a2656ec057c287794bb95a24a97fcd08f0b226662f2dff042e",
+    "tests/test_regex.py": "32a2a35f8e2cbf7b54f98be1daff4330e7b2a810594a5ce7b5a0780719cfe988",
+    "tests/test_unicode.py": "1cc137495529f292a6da1d4e25cbb0f743a467cb7e6563b1eff5dc9100e397a2",
+    "tests/test_adapter_bindings.py": "3c259420336637c09c536893133ab5c8914c1039d12e32185801ab6dfc275926"
+  }
+}

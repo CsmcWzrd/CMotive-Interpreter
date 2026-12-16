@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "rows": [
+    {
+      "configuration": "normal",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/test_platform_normal"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS: 43 native platform checks\n",
+      "stderr": ""
+    },
+    {
+      "configuration": "normal",
+      "command": [
+        "python3",
+        "tests/test_native_launch.py",
+        "--platform-binary",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/test_platform_normal"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"arguments_per_case\": 7, \"cases\": [\"relocated unicode path\", \"source path and different cwd\", \"forged argv zero\", \"symlink launcher\"], \"status\": \"PASS\"}\n",
+      "stderr": ""
+    },
+    {
+      "configuration": "asan-ubsan",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/test_platform_asan-ubsan"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS: 43 native platform checks\n",
+      "stderr": ""
+    },
+    {
+      "configuration": "asan-ubsan",
+      "command": [
+        "python3",
+        "tests/test_native_launch.py",
+        "--platform-binary",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/runtime-qualification-20261208/test_platform_asan-ubsan"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"arguments_per_case\": 7, \"cases\": [\"relocated unicode path\", \"source path and different cwd\", \"forged argv zero\", \"symlink launcher\"], \"status\": \"PASS\"}\n",
+      "stderr": ""
+    }
+  ],
+  "sources": {
+    "src/platform.c": "919b5f69f41d858970e0d8c6d469da16516e8582c0011edc7ea30ddb08a2fdaf",
+    "src/platform.h": "145b65632cd1def0d8a2071cfd58be1a6fd4f540c9449f6b82435b1ef7713df3",
+    "tests/test_platform.c": "f886a68515bcef3c46432dd4fe10903c98f3828fc816f43ade190a6e0c8305aa",
+    "tests/test_native_launch.py": "dd34109e78024f39f29c0098cadc1e18549482ce0c7e266df12e738913b1812a"
+  },
+  "limitations": [
+    "Native Linux x86_64 only",
+    "LeakSanitizer unavailable under host process restrictions"
+  ]
+}

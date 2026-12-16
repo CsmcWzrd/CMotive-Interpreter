@@ -1,0 +1,8 @@
+{
+  "status": "HELPER_STARTUP_GUARD_FAILURE",
+  "product_tests_executed": 0,
+  "error": "RuntimeError: Command not rebuilt with candidate: bin/CMotive",
+  "cause": "Invalid orchestration assumption: requiring a whole C string literal as contiguous ELF bytes ignores optimized constant-pool assembly. The closed product build receipt binds current binaries to the new source.",
+  "before_runner_sha256": "03c30c2524441d5f347db8f0e9a10bba232f9a9d46e94a599b8a035db8599848",
+  "source_test_sdk_changes": false
+}

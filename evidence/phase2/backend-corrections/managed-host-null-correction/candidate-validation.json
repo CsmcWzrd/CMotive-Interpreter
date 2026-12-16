@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "status": "PASS",
+  "scope": "development candidate: original failing XML method plus3 additive compiler controls",
+  "full_qualification": false,
+  "production_ready": false,
+  "canonical_modified": false,
+  "provider_rebuilt": false,
+  "focused_methods_passed": 4,
+  "original_xml_method": {
+    "name": "original-xml-null-range-bom",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "/workspace/scratch/91d2091f9332/cmotive-phase2/tests/test_xml.py",
+      "XMLServices.test_null_zero_negative_oversized_counts_and_valid_utf8_bom"
+    ],
+    "cwd": "/workspace/scratch/91d2091f9332/cmotive-phase2",
+    "exit_code": 0,
+    "seconds": 1.2127,
+    "stdout": "/workspace/scratch/91d2091f9332/recovery/managed-host-null-correction/focused-logs/original-xml-null-range-bom.stdout",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": "/workspace/scratch/91d2091f9332/recovery/managed-host-null-correction/focused-logs/original-xml-null-range-bom.stderr",
+    "stderr_sha256": "8c330dcbb5e73273b5c8113068719684ab224f7bf339aa8ee9558af0d49461c6"
+  },
+  "additive_control_receipt": "/workspace/scratch/91d2091f9332/recovery/managed-host-null-correction/focused-controls-attempt2.json",
+  "additive_control_receipt_sha256": "36282eb222687be48e866b04a3713597395d527569de0666513bbfe5c9892845",
+  "preserved_initial_control_fixture_failure": "/workspace/scratch/91d2091f9332/recovery/managed-host-null-correction/attempt1-fixture-correction",
+  "changes": [
+    {
+      "path": "src/compiler.c",
+      "before_sha256": "ce1e1eff671bfc405788182f97aada5882f8b1df5467370ee9d7dbe5eda89438",
+      "after_sha256": "a0481d127b3b9102578bc677140b2b00228bc25055e4358312447ec38de8be2f"
+    },
+    {
+      "path": "tests/test_compiler_semantics.py",
+      "before_sha256": "d9b08cbaf745434d256dfa4028e2c736f47d88be2040bc1a9da9ea89b35d8809",
+      "after_sha256": "7c61f74f04af48415e1365108db13fdaa959266aee8840c3128e446c88a3d307"
+    }
+  ],
+  "patch_sha256": "643a718012888dccbc6749bab503883eee1f8530afadc5a7aa14858ff4189926",
+  "original_failure_sha256": "ad9259246e18c8bf906522bd7434cd44f125c46f751cb624f283e241bdce3e61",
+  "canonical_before_states_still_match": true,
+  "requires_after_application": [
+    "rebuild native commands with corrected compiler",
+    "regenerate interpreted standard libraries and examples",
+    "execute combined focused XML/Unicode controls then planned current-identity qualification"
+  ]
+}
