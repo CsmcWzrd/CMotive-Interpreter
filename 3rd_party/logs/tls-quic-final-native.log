@@ -1,0 +1,27 @@
+test_native_binary_streams_lifetimes_and_rejections (__main__.TLSQUIC.test_native_binary_streams_lifetimes_and_rejections) ... FAIL
+test_native_address_and_undefined_sanitizers (__main__.TLSQUIC.test_native_address_and_undefined_sanitizers) ... ok
+
+======================================================================
+FAIL: test_native_binary_streams_lifetimes_and_rejections (__main__.TLSQUIC.test_native_binary_streams_lifetimes_and_rejections)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_tls_quic.py", line 103, in test_native_binary_streams_lifetimes_and_rejections
+    result = self.run_command([str(self.fixture), str(self.directory)])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_tls_quic.py", line 67, in run_command
+    raise AssertionError(f"Command failed ({result.returncode}): {command!r}\n{result.stdout}\n{result.stderr}")
+AssertionError: Command failed (1): ['/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/generated/tls-quic-hkokr40n/test-tls-quic-native', '/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/generated/tls-quic-hkokr40n']
+loaded OpenSSL 3.5.10 1 Dec 2026
+TLS roundtrip address=127.0.0.1 identity=localhost streams=1 parent-close=0 passed
+TLS rejected identity/ALPN case passed
+TLS rejected identity/ALPN case passed
+TLS rejected identity/ALPN case passed
+QUIC roundtrip address=127.0.0.1 identity=localhost streams=3 parent-close=0 passed
+
+TLS/QUIC test failed /workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_tls_quic.c:162: n >= 0
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 15.588s
+
+FAILED (failures=1)

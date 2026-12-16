@@ -1,0 +1,106 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_WEB_HMOT
+#define CMOTIVE_SYS_WEB_HMOT
+// Bounded interpreted web data helpers. Boost Software License 1.0.
+// Returned Char* values are GC-managed snapshots; do not call freePtr on them.
+Package Sys::Web {
+
+Class Web {
+    Public {
+        Char* EncodeComponent text : Char* () { Return cmotive_sys_web_url_encode(text); }
+        Char* DecodeComponent text : Char* () { Return cmotive_sys_web_url_decode(text); }
+        Char* EncodeForm text : Char* () { Return cmotive_sys_web_form_encode(text); }
+        Char* DecodeForm text : Char* () { Return cmotive_sys_web_form_decode(text); }
+        Char* EscapeHtml text : Char* () { Return cmotive_sys_web_html_text(text); }
+        Char* EscapeAttribute text : Char* () { Return cmotive_sys_web_html_attribute(text); }
+        Boolean HeaderNameValid text : Char* () { Return cmotive_sys_web_header_name_valid(text); }
+        Boolean HeaderValueValid text : Char* () { Return cmotive_sys_web_header_value_valid(text); }
+        Char* StatusReason code : Int () { Return cmotive_sys_web_status_reason(code); }
+        Int StatusClass code : Int () { Return cmotive_sys_web_status_class(code); }
+        Char* MimeType filename : Char* () { Return cmotive_sys_web_mime_type(filename); }
+
+        // max_age = -1 omits Max-Age; 0 requests immediate expiration.
+        // same_site is "", "Lax", "Strict" or "None" (case sensitive).
+        Char* Cookie
+        name : Char* value : Char* path : Char* domain : Char*
+        max_age : Int secure : Boolean http_only : Boolean same_site : Char*
+        () {
+            Return cmotive_sys_web_cookie_build(name, value, path, domain,
+                max_age, secure, http_only, same_site);
+        }
+    }
+};
+
+Class FormFields NonCopyable {
+    Public {
+        handle : Void* = Null; Block
+
+        FormFields () { handle = cmotive_sys_web_query_new(); }
+        ~FormFields () { This.Close(); }
+
+        Int Close () {
+            result : Int = cmotive_sys_web_query_close(handle);
+            handle = Null;
+            Return result;
+        }
+        Void Clear () {
+            fresh : Void* = cmotive_sys_web_query_new();
+            cmotive_sys_web_query_close(handle);
+            handle = fresh;
+        }
+        Int Parse text : Char* () { Return This.Parse(text, 4096, 1048575); }
+        Int Parse text : Char* max_fields : Int max_bytes : Int () {
+            fresh : Void* = cmotive_sys_web_query_parse(text, max_fields, max_bytes);
+            cmotive_sys_web_query_close(handle);
+            handle = fresh;
+            Return This.Count();
+        }
+        Int Add name : Char* value : Char* () { Return cmotive_sys_web_query_add(handle, name, value); }
+        Int Count () { Return cmotive_sys_web_query_count(handle); }
+        Char* NameAt index : Int () { Return cmotive_sys_web_query_name(handle, index); }
+        Char* ValueAt index : Int () { Return cmotive_sys_web_query_value(handle, index); }
+        Int Find name : Char* start : Int () { Return cmotive_sys_web_query_find(handle, name, start); }
+        Char* GetFirst name : Char* () {
+            index : Int = This.Find(name, 0);
+            If (index < 0) { Return Null; }
+            Return This.ValueAt(index);
+        }
+        Char* Encode () { Return cmotive_sys_web_query_encode(handle); }
+    }
+};
+
+Class HttpHeaders NonCopyable {
+    Public {
+        handle : Void* = Null; Block
+
+        HttpHeaders () { handle = cmotive_sys_web_headers_new(); }
+        ~HttpHeaders () { This.Close(); }
+
+        Int Close () {
+            result : Int = cmotive_sys_web_headers_close(handle);
+            handle = Null;
+            Return result;
+        }
+        Void Clear () {
+            fresh : Void* = cmotive_sys_web_headers_new();
+            cmotive_sys_web_headers_close(handle);
+            handle = fresh;
+        }
+        Int Add name : Char* value : Char* () { Return cmotive_sys_web_headers_add(handle, name, value); }
+        Int Count () { Return cmotive_sys_web_headers_count(handle); }
+        Char* NameAt index : Int () { Return cmotive_sys_web_headers_name(handle, index); }
+        Char* ValueAt index : Int () { Return cmotive_sys_web_headers_value(handle, index); }
+        Int Find name : Char* start : Int () { Return cmotive_sys_web_headers_find(handle, name, start); }
+        Char* GetFirst name : Char* () {
+            index : Int = This.Find(name, 0);
+            If (index < 0) { Return Null; }
+            Return This.ValueAt(index);
+        }
+        // Individual fields end with CRLF. No terminating blank line is added.
+        Char* Encode () { Return cmotive_sys_web_headers_encode(handle); }
+    }
+};
+
+}
+#endif
+#####CMotive-End

@@ -1,0 +1,31 @@
+{
+  "name": "zlib-index.html",
+  "url": "https://zlib.net/",
+  "command": [
+    "curl",
+    "--fail-with-body",
+    "--location",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "180",
+    "--proto",
+    "=https",
+    "--proto-redir",
+    "=https",
+    "--dump-header",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/logs/zlib-index.html.headers",
+    "--output",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/downloads/zlib-index.html",
+    "--write-out",
+    "%{http_code}",
+    "https://zlib.net/"
+  ],
+  "exit_status": 0,
+  "http_status": "200",
+  "bytes": 40809,
+  "sha256": "0f73c05d4ae14a9a6cb14a8374547d448f456daf205fbcffb1e6bbfebed351c4",
+  "expected_sha256": null,
+  "digest_verified": null,
+  "elapsed_seconds": 8.12
+}

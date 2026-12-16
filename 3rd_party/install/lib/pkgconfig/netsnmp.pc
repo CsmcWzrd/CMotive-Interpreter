@@ -1,0 +1,12 @@
+prefix=${pcfiledir}/../..
+exec_prefix=${prefix}
+includedir=${prefix}/include
+libdir=${prefix}/lib
+
+Name: netsnmp (Net-SNMP)
+Description: SNMP (Simple Network Management Protocol) daemon and applications.
+URL: http://www.net-snmp.org
+Version: 5.9.5.2
+Cflags: -I${includedir}
+Libs: -L${libdir} -lnetsnmp
+Libs.private: -L${prefix}/lib  -lm   -lssl -L${prefix}/lib -lssl -lcrypto   

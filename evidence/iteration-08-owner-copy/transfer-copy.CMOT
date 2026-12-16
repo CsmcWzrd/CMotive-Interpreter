@@ -1,0 +1,4 @@
+#####CMotive
+Plugin Sys::Network;
+Int32 main () { first : HTTPClient; second : HTTPClient = first; first.Close(); second.Close(); Return 0; }
+#####CMotive-End

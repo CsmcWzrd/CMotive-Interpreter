@@ -1,0 +1,26 @@
+{
+  "name": "sqlite-download.html",
+  "url": "https://www.sqlite.org/download.html",
+  "command": [
+    "curl",
+    "--fail-with-body",
+    "--location",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "120",
+    "--proto",
+    "=https",
+    "--proto-redir",
+    "=https",
+    "--dump-header",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/provenance/sqlite-download.html.headers",
+    "--output",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/provenance/sqlite-download.html",
+    "https://www.sqlite.org/download.html"
+  ],
+  "exit_status": 0,
+  "bytes": 18027,
+  "sha256": "a144c4c6f5b22709d97727cacbacdab2bfe2c50afef1c311e729c841a3aeab39",
+  "sha3_256": "f693a5b65794a3837f5e2b4054e30343d5c4e8ad006cc833d2a9ac68c0524879"
+}

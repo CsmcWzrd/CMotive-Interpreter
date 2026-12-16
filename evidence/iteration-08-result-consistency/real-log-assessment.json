@@ -1,0 +1,95 @@
+{
+  "scope": "read-only raw-format assessment of prior completed and interrupted logs",
+  "execution_rerun": false,
+  "qualification_receipt_freshness_claim": false,
+  "accepted_complete_logs": 6,
+  "rejected_logs": 2,
+  "logs": [
+    {
+      "name": "test_web_backend",
+      "expected_methods": 14,
+      "expected_skips": 0,
+      "source_log": "evidence/network-test_web_backend.log",
+      "retained_log": "real-logs/network-test_web_backend.log",
+      "log_sha256": "895361ffbf88d5a8c40d47f8dd3d03df2042ca9360d08738bcbb4faa39495404",
+      "raw_result_accepted": false,
+      "raw_result_errors": [
+        "test_web_backend: raw unittest result lacks one complete matching nonzero test-count summary",
+        "test_web_backend: raw unittest result lacks one exact terminal success summary"
+      ]
+    },
+    {
+      "name": "test_backend_services",
+      "expected_methods": 9,
+      "expected_skips": 0,
+      "source_log": "evidence/network-test_backend_services.log",
+      "retained_log": "real-logs/network-test_backend_services.log",
+      "log_sha256": "ab5df625bc76dbd4e163bed2dd888df828f90159bb93556525c31821b6541d46",
+      "raw_result_accepted": false,
+      "raw_result_errors": [
+        "test_backend_services: raw unittest result lacks one complete matching nonzero test-count summary",
+        "test_backend_services: raw unittest result lacks one exact terminal success summary"
+      ]
+    },
+    {
+      "name": "test_network_transfer",
+      "expected_methods": 48,
+      "expected_skips": 0,
+      "source_log": "evidence/network-test_network_transfer.log",
+      "retained_log": "real-logs/network-test_network_transfer.log",
+      "log_sha256": "412b5e9b666e1cb1c11454d217130406d50884f0a8ad775df6c6b7eb8956f5ef",
+      "raw_result_accepted": true,
+      "raw_result_errors": []
+    },
+    {
+      "name": "test_ssh_snmp",
+      "expected_methods": 9,
+      "expected_skips": 0,
+      "source_log": "evidence/network-test_ssh_snmp.log",
+      "retained_log": "real-logs/network-test_ssh_snmp.log",
+      "log_sha256": "5454f904a11142f6e8a622ea148ea0a5a202c341c80c0572d7ac4ca956e78854",
+      "raw_result_accepted": true,
+      "raw_result_errors": []
+    },
+    {
+      "name": "test_tls_quic",
+      "expected_methods": 5,
+      "expected_skips": 1,
+      "source_log": "evidence/network-test_tls_quic.log",
+      "retained_log": "real-logs/network-test_tls_quic.log",
+      "log_sha256": "aecf062684e1524f5d8815dd5c824d9bb491853a2fe56a6367cbfa14e2966f58",
+      "raw_result_accepted": true,
+      "raw_result_errors": []
+    },
+    {
+      "name": "test_database",
+      "expected_methods": 12,
+      "expected_skips": 0,
+      "source_log": "evidence/network-test_database.log",
+      "retained_log": "real-logs/network-test_database.log",
+      "log_sha256": "5a0d486f97451457471e9a680871690c49422f35bb269a487b66639e04a40046",
+      "raw_result_accepted": true,
+      "raw_result_errors": []
+    },
+    {
+      "name": "test_noncopyable",
+      "expected_methods": 16,
+      "expected_skips": 0,
+      "source_log": "evidence/network-test_noncopyable.log",
+      "retained_log": "real-logs/network-test_noncopyable.log",
+      "log_sha256": "cf233439ea3723083a7964827b1de6dfd23cc5987d4f68414e1f6176669f522f",
+      "raw_result_accepted": true,
+      "raw_result_errors": []
+    },
+    {
+      "name": "ssh-snmp-asan-ubsan",
+      "expected_methods": 4,
+      "expected_skips": 0,
+      "source_log": "evidence/network-ssh-snmp-asan-ubsan.log",
+      "retained_log": "real-logs/network-ssh-snmp-asan-ubsan.log",
+      "log_sha256": "8ae93d64acfb5b47a1ce98159850b26252efe640c0739555624f0ef348928411",
+      "raw_result_accepted": true,
+      "raw_result_errors": []
+    }
+  ]
+}

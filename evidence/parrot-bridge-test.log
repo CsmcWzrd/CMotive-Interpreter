@@ -1,0 +1,5 @@
+Final root runtime SHA256: 20abe700867721ef568b951f470901231e9fc60e5ee06213ab52a705b24acee4
+Compile command: ["cc", "-std=c11", "-O2", "-g", "-Wall", "-Wextra", "-Werror", "-Isrc", "-Ivendor/parrot-master/include", "tests/test_parrot_bridge.c", "src/parrot_bridge.c", "src/platform.c", "-Llib", "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib", "-l:libparrot.so.8.2.0", "-o", "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/parrot-bridge"]
+Run command: ["/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/parrot-bridge", "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/parrot-bridge-fixtures"]
+ASAN_OPTIONS=detect_leaks=0; UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+PASS: 86 native embedding checks

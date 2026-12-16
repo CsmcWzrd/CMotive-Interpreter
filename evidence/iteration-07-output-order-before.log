@@ -1,0 +1,41 @@
+test_formatted_output_and_vm_println_preserve_source_order (__main__.FormattedOutput.test_formatted_output_and_vm_println_preserve_source_order) ... FAIL
+test_formatted_output_and_vm_print_preserve_order_without_newlines (__main__.FormattedOutput.test_formatted_output_and_vm_print_preserve_order_without_newlines) ... FAIL
+test_signed_unsigned_and_character_boundaries (__main__.FormattedOutput.test_signed_unsigned_and_character_boundaries) ... ok
+test_dynamic_field_limits_and_invalid_characters (__main__.FormattedOutput.test_dynamic_field_limits_and_invalid_characters) ... ok
+
+======================================================================
+FAIL: test_formatted_output_and_vm_println_preserve_source_order (__main__.FormattedOutput.test_formatted_output_and_vm_println_preserve_source_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_formatted_output.py", line 394, in test_formatted_output_and_vm_println_preserve_source_order
+    self.execute('''I32 main(){
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_formatted_output.py", line 50, in execute
+    self.assertEqual(ran.stdout, expected)
+AssertionError: 'before\nafter\nmiddle:7\nlast\n' != 'before\nmiddle:7\nafter\nlast\n'
+  before
++ middle:7
+  after
+- middle:7
+  last
+
+
+======================================================================
+FAIL: test_formatted_output_and_vm_print_preserve_order_without_newlines (__main__.FormattedOutput.test_formatted_output_and_vm_print_preserve_order_without_newlines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_formatted_output.py", line 402, in test_formatted_output_and_vm_print_preserve_order_without_newlines
+    self.execute('''I32 main(){
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_formatted_output.py", line 50, in execute
+    self.assertEqual(ran.stdout, expected)
+AssertionError: 'ac2e\nb1d' != 'ab1cd2e\n'
+- ac2e
++ ab1cd2e
+?  ++ +
+- b1d
++ 
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.692s
+
+FAILED (failures=2)

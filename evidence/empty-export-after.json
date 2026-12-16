@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "scope": "fixed empty-export runtime with corrected registered ucs4 fixture name",
+  "commands": [
+    {
+      "name": "callback-build",
+      "command": [
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Isrc",
+        "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/empty-export-qualification-un0a2ric/parrot-master/include",
+        "tests/test_parrot_callback.c",
+        "src/platform.c",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/empty-export-qualification-un0a2ric/parrot-master/blib/lib/libparrot.so.8.2.0",
+        "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/empty-export-qualification-un0a2ric/parrot-master/blib/lib",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/empty-export-qualification-un0a2ric/exports-after-final"
+      ],
+      "exit": 0,
+      "seconds": 0.416,
+      "log": "evidence/empty-export-final-callback-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "callback",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/empty-export-qualification-un0a2ric/exports-after-final",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-6ebnxvkn/sanitized/callback fixtures"
+      ],
+      "exit": 0,
+      "seconds": 0.164,
+      "log": "evidence/empty-export-final-callback.log",
+      "log_sha256": "0f2080dad7a263e059a77f5b204fcfbfd85f76d9a81d7cc23ec29aaef8542231"
+    }
+  ],
+  "runtime_sha256": "20b5de1bd1849f15279aecf29ffc77fa79c1b96b581c059c525f32853fc0b20a",
+  "test_sha256": "1f85eac4f8fb8807bc61185b73aa1fc90324a26e279bcc3fed9a3339d3e9c908"
+}

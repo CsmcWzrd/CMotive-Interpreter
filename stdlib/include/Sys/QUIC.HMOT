@@ -1,0 +1,85 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_QUIC_HMOT
+#define CMOTIVE_SYS_QUIC_HMOT
+Package Sys::QUIC {
+// Native QUIC transport with explicit streams; HTTP/3 uses the HTTP client.
+Class QUICStream NonCopyable {
+    Private { _handle : Void* = Null; Block }
+    Public {
+        ~QUICStream () { This.Close(); }
+        Boolean IsOpen () { Return _handle != Null; }
+        Void TakeHandle source : Void* () { This.Close(); _handle = source; }
+        Int Read buffer : Char* count : Int timeoutMs : Int () { Return cmotive_sys_quic_read(_handle, buffer, count, timeoutMs); }
+        Int Write buffer : Char* count : Int timeoutMs : Int () { Return cmotive_sys_quic_write(_handle, buffer, count, timeoutMs); }
+        Int Finish () { Return cmotive_sys_quic_stream_finish(_handle); }
+        Int StreamId () { Return cmotive_sys_quic_stream_id(_handle); }
+        Int Close () {
+            result : Int = 0;
+            If (_handle != Null) { result = cmotive_sys_quic_stream_close(_handle); _handle = Null; }
+            Return result;
+        }
+    }
+};
+Class QUICConnection NonCopyable {
+    Private { _handle : Void* = Null; Block }
+    Public {
+        ~QUICConnection () { This.Close(); }
+        Boolean IsOpen () { Return _handle != Null; }
+        Void TakeHandle source : Void* () { This.Close(); _handle = source; }
+        Boolean Connect address : Char* port : Int serverName : Char* caFile : Char* alpn : Char* timeoutMs : Int () {
+            This.Close();
+            _handle = cmotive_sys_quic_connect(address, port, serverName, caFile, alpn, timeoutMs);
+            Return _handle != Null;
+        }
+        QUICStream* OpenStream direction : Int timeoutMs : Int () {
+            native : Void* = cmotive_sys_quic_stream_open(_handle, direction, timeoutMs);
+            If (native == Null) { Return Null; }
+            stream : QUICStream* = New QUICStream();
+            stream.TakeHandle(native);
+            Return stream;
+        }
+        QUICStream* AcceptStream timeoutMs : Int () {
+            native : Void* = cmotive_sys_quic_stream_accept(_handle, timeoutMs);
+            If (native == Null) { Return Null; }
+            stream : QUICStream* = New QUICStream();
+            stream.TakeHandle(native);
+            Return stream;
+        }
+        Char* ALPN () { Return cmotive_sys_quic_alpn(_handle); }
+        Int Tick () { Return cmotive_sys_quic_tick(_handle); }
+        Int Shutdown timeoutMs : Int () { Return cmotive_sys_quic_shutdown(_handle, timeoutMs); }
+        Int Close () {
+            result : Int = 0;
+            If (_handle != Null) { result = cmotive_sys_quic_close(_handle); _handle = Null; }
+            Return result;
+        }
+    }
+};
+Class QUICListener NonCopyable {
+    Private { _handle : Void* = Null; Block }
+    Public {
+        ~QUICListener () { This.Close(); }
+        Boolean IsOpen () { Return _handle != Null; }
+        Boolean Listen address : Char* port : Int certificateFile : Char* keyFile : Char* alpn : Char* () {
+            This.Close();
+            _handle = cmotive_sys_quic_listen(address, port, certificateFile, keyFile, alpn);
+            Return _handle != Null;
+        }
+        Int LocalPort () { Return cmotive_sys_quic_local_port(_handle); }
+        QUICConnection* Accept timeoutMs : Int () {
+            native : Void* = cmotive_sys_quic_accept(_handle, timeoutMs);
+            If (native == Null) { Return Null; }
+            connection : QUICConnection* = New QUICConnection();
+            connection.TakeHandle(native);
+            Return connection;
+        }
+        Int Close () {
+            result : Int = 0;
+            If (_handle != Null) { result = cmotive_sys_quic_listener_close(_handle); _handle = Null; }
+            Return result;
+        }
+    }
+};
+}
+#endif
+#####CMotive-End

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "git",
+    "apply",
+    "--reverse",
+    "--check",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-08-result-consistency/minimal.patch"
+  ],
+  "cwd": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter",
+  "exit": 0,
+  "stdout": "",
+  "stderr": "",
+  "status": "PASS",
+  "patch_sha256": "966735973cfcbeb9fa4bc89a683f3b079b5c97efdad142a586a1024316ffdb1e",
+  "scope": "read-only reverse-application check; source files were not modified"
+}

@@ -1,0 +1,31 @@
+{
+  "status": "DIAGNOSTIC_PROBE",
+  "sources": {
+    "evidence/iteration-08-owner-copy/transfer-copy.CMOT": "0d75cbe47f948c08bb18811d81e1e36bc9ebf9b4b17f637f3c8b8e21435c24bb"
+  },
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotiveBCC",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-08-owner-copy/transfer-copy.CMOT",
+        "-I",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/stdlib/include",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-08-owner-copy/transfer-copy.exz"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-08-owner-copy/transfer-copy.exz"
+      ],
+      "exit": 70,
+      "stdout": "",
+      "stderr": "destructor threw during exception unwinding\n"
+    }
+  ],
+  "production_claim": false
+}

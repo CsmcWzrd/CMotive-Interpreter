@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "tools/qualify_linux.py"
+  ],
+  "cwd": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter",
+  "log": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-aggregate.log",
+  "freeze_file": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-freeze.json",
+  "prelaunch_frozen_identities_match": true,
+  "source_fingerprint": "98a6647dfeb06336483407203172a99eee3038c787c0e49b55a15f1f4921f29a",
+  "test_fingerprint": "eae378863f73398234392d1aea0550bb9091af1e3e45b48a02c3fbb661e54571",
+  "canonical_sdk_runtime_sha256": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+  "previous_log_preserved": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-aggregate-interrupted-http2-676c18c8e63f.log",
+  "started_unix_seconds": 1797165416.33863,
+  "scope": "Canonical aggregate after H2 fixture correction; no result is claimed until completion",
+  "authorized_parent_go": true
+}

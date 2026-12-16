@@ -1,0 +1,220 @@
+TRANSCRIBED INDEPENDENT REVIEW OBSERVATIONS
+Not retained original raw subprocess logs. See README.md and observations.json.
+
+terminal-worker-before [before-task-filter]
+source: sources/terminal-worker-before.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 70
+stdout (JSON escaped): "2\n1\ncontinued after terminal destructor failure\n"
+stderr (JSON escaped): "destructor threw during exception unwinding\n"
+
+terminal-worker-after [after-task-filter]
+source: sources/terminal-worker-after.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 70
+stdout (JSON escaped): "2\n1\n"
+stderr (JSON escaped): "destructor threw during exception unwinding\n"
+
+terminal-worker-tls-after [after-task-filter]
+source: sources/terminal-worker-tls-after.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 70
+stdout (JSON escaped): "2\n1\n"
+stderr (JSON escaped): "destructor threw during exception unwinding\n"
+
+terminal-earlier-owner-before [before-central-filter]
+source: sources/terminal-earlier-owner-before.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 70
+stdout (JSON escaped): "2\n1\nearlier destructor continued after terminal failure\n"
+stderr (JSON escaped): "destructor threw during exception unwinding\n"
+
+terminal-earlier-owner-after [after-central-filter]
+source: sources/terminal-earlier-owner-after.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 70
+stdout (JSON escaped): "2\n1\n"
+stderr (JSON escaped): "destructor threw during exception unwinding\n"
+
+terminal-global-owner-after [after-central-filter]
+source: sources/terminal-global-owner-after.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 70
+stdout (JSON escaped): "2\n1\n"
+stderr (JSON escaped): "destructor threw during exception unwinding\n"
+
+terminal-main-tls-owner-after [after-central-filter]
+source: sources/terminal-main-tls-owner-after.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 70
+stdout (JSON escaped): "2\n1\n"
+stderr (JSON escaped): "destructor threw during exception unwinding\n"
+
+terminal-outer-function-after [after-central-filter]
+source: sources/terminal-outer-function-after.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 70
+stdout (JSON escaped): "2\n1\n"
+stderr (JSON escaped): "destructor threw during exception unwinding\n"
+
+u64-class-index-before [before-offset-guard]
+source: sources/u64-class-index-before.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 0
+stdout (JSON escaped): "42\n"
+stderr (JSON escaped): ""
+
+u64-class-add-before [before-offset-guard]
+source: sources/u64-class-add-before.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 0
+stdout (JSON escaped): "42\n"
+stderr (JSON escaped): ""
+
+u64-primitive-index-before [before-offset-guard]
+source: sources/u64-primitive-index-before.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 0
+stdout (JSON escaped): "42\n"
+stderr (JSON escaped): ""
+
+u64-read-after [after-offset-guard]
+source: sources/u64-read-after.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 1
+stdout (JSON escaped): ""
+stderr (JSON escaped): "CMotive: unsigned offset outside managed allocation\n"
+
+u64-store-after [after-offset-guard]
+source: sources/u64-store-after.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 1
+stdout (JSON escaped): ""
+stderr (JSON escaped): "CMotive: unsigned offset outside managed allocation\n"
+
+u64-address-after [after-offset-guard]
+source: sources/u64-address-after.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 1
+stdout (JSON escaped): ""
+stderr (JSON escaped): "CMotive: unsigned offset outside managed allocation\n"
+
+u64-plus-after [after-offset-guard]
+source: sources/u64-plus-after.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 1
+stdout (JSON escaped): ""
+stderr (JSON escaped): "CMotive: unsigned offset outside managed allocation\n"
+
+u64-minus-after [after-offset-guard]
+source: sources/u64-minus-after.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 1
+stdout (JSON escaped): ""
+stderr (JSON escaped): "CMotive: unsigned offset outside managed allocation\n"
+
+u64-compound-after [after-offset-guard]
+source: sources/u64-compound-after.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 1
+stdout (JSON escaped): ""
+stderr (JSON escaped): "CMotive: unsigned offset outside managed allocation\n"
+
+u64-primitive-after [after-offset-guard]
+source: sources/u64-primitive-after.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 1
+stdout (JSON escaped): ""
+stderr (JSON escaped): "CMotive: unsigned offset outside managed allocation\n"
+
+signed-offset-control-after [after-offset-guard]
+source: sources/signed-offset-control-after.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 0
+stdout (JSON escaped): ""
+stderr (JSON escaped): ""
+
+main-global-before [before-main-shutdown]
+source: sources/main-global-before.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 1
+stdout (JSON escaped): ""
+stderr (JSON escaped): "CMotive: CMotive user exception\n"
+
+main-tls-before [before-main-shutdown]
+source: sources/main-tls-before.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 1
+stdout (JSON escaped): ""
+stderr (JSON escaped): "CMotive: CMotive user exception\n"
+
+main-global-after [after-main-shutdown]
+source: sources/main-global-after.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 1
+stdout (JSON escaped): "2\n1\n"
+stderr (JSON escaped): "CMotive: CMotive user exception\n"
+
+main-tls-after [after-main-shutdown]
+source: sources/main-tls-after.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 1
+stdout (JSON escaped): "2\n1\n"
+stderr (JSON escaped): "CMotive: CMotive user exception\n"
+
+main-cleanup-order-after [after-main-shutdown]
+source: sources/main-cleanup-order-after.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 1
+stdout (JSON escaped): "6\n5\n4\n3\n2\n1\n"
+stderr (JSON escaped): "CMotive: CMotive user exception\n"
+
+main-original-error-after [after-main-shutdown]
+source: sources/main-original-error-after.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 1
+stdout (JSON escaped): "4\n3\n2\n1\n"
+stderr (JSON escaped): "CMotive: original main failure\n"
+
+main-global-double-diagnostic-before [before-central-filter]
+source: sources/main-global-double-diagnostic-before.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 70
+stdout (JSON escaped): "42\n42\n"
+stderr (JSON escaped): "destructor threw during exception unwinding\ndestructor threw during exception unwinding\n"
+
+main-tls-double-diagnostic-before [before-central-filter]
+source: sources/main-tls-double-diagnostic-before.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 70
+stdout (JSON escaped): "42\n42\n"
+stderr (JSON escaped): "destructor threw during exception unwinding\ndestructor threw during exception unwinding\n"
+
+canceled-return-before [before-return-rollback]
+source: sources/canceled-return-before.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 1
+stdout (JSON escaped): "recovered\n"
+stderr (JSON escaped): "CMotive: cannot start a task during lifetime teardown\n"
+
+canceled-return-after [final-candidate]
+source: sources/canceled-return-after.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 0
+stdout (JSON escaped): "recovered\nwork ran\n11\n7\n"
+stderr (JSON escaped): ""
+
+actual-cleanup-guard-final [final-candidate]
+source: sources/actual-cleanup-guard-final.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 0
+stdout (JSON escaped): "blocked during cleanup\n"
+stderr (JSON escaped): ""
+
+terminal-control-final [final-candidate]
+source: sources/terminal-control-final.CMOT
+compile exit: 0; compiler stderr: ""; compiler stdout: not retained
+execution exit: 70
+stdout (JSON escaped): "2\n1\n"
+stderr (JSON escaped): "destructor threw during exception unwinding\n"
+

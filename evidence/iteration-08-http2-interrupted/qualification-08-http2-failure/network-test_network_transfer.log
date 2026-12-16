@@ -1,0 +1,66 @@
+test_binary_post_upload (__main__.NetworkTransfer.test_binary_post_upload) ... ok
+test_close_is_idempotent (__main__.NetworkTransfer.test_close_is_idempotent) ... ok
+test_closed_resource_halts (__main__.NetworkTransfer.test_closed_resource_halts) ... ok
+test_expired_certificate_rejected (__main__.NetworkTransfer.test_expired_certificate_rejected) ... ok
+test_explicit_empty_request_header (__main__.NetworkTransfer.test_explicit_empty_request_header) ... ok
+test_head_has_no_body (__main__.NetworkTransfer.test_head_has_no_body) ... ok
+test_header_free_stdlib_client (__main__.NetworkTransfer.test_header_free_stdlib_client) ... ok
+test_header_name_rejected (__main__.NetworkTransfer.test_header_name_rejected) ... ok
+test_header_newline_rejected (__main__.NetworkTransfer.test_header_newline_rejected) ... ok
+test_http2_negotiated_without_fallback (__main__.NetworkTransfer.test_http2_negotiated_without_fallback) ... FAIL
+test_http3_negotiated_without_fallback (__main__.NetworkTransfer.test_http3_negotiated_without_fallback) ... ok
+test_http_error_status_is_not_transport_failure (__main__.NetworkTransfer.test_http_error_status_is_not_transport_failure) ... ok
+test_http_follow_redirect_and_effective_url (__main__.NetworkTransfer.test_http_follow_redirect_and_effective_url) ... ok
+test_http_get_binary_and_duplicate_headers (__main__.NetworkTransfer.test_http_get_binary_and_duplicate_headers) ... ok
+test_imap_custom_search_command (__main__.NetworkTransfer.test_imap_custom_search_command) ... ok
+test_imap_implicit_tls (__main__.NetworkTransfer.test_imap_implicit_tls) ... ok
+test_imap_mandatory_starttls (__main__.NetworkTransfer.test_imap_mandatory_starttls) ... ok
+test_imap_rev2_advertised_uid_operation (__main__.NetworkTransfer.test_imap_rev2_advertised_uid_operation) ... ok
+test_imap_uid_retrieval (__main__.NetworkTransfer.test_imap_uid_retrieval) ... ok
+test_invalid_limits_rejected (__main__.NetworkTransfer.test_invalid_limits_rejected) ... ok
+test_mail_command_newline_rejected (__main__.NetworkTransfer.test_mail_command_newline_rejected) ... ok
+test_missing_smtp_envelope_rejected (__main__.NetworkTransfer.test_missing_smtp_envelope_rejected) ... ok
+test_operation_timeout (__main__.NetworkTransfer.test_operation_timeout) ... ok
+test_pop3_explicit_plaintext_retrieval (__main__.NetworkTransfer.test_pop3_explicit_plaintext_retrieval) ... ok
+test_pop3_implicit_tls (__main__.NetworkTransfer.test_pop3_implicit_tls) ... ok
+test_pop3_mandatory_starttls (__main__.NetworkTransfer.test_pop3_mandatory_starttls) ... ok
+test_pop3_wrong_password (__main__.NetworkTransfer.test_pop3_wrong_password) ... ok
+test_private_libcurl_capabilities (__main__.NetworkTransfer.test_private_libcurl_capabilities) ... ok
+test_redirect_method_and_body_semantics (__main__.NetworkTransfer.test_redirect_method_and_body_semantics) ... ok
+test_redirect_protocol_allowlist (__main__.NetworkTransfer.test_redirect_protocol_allowlist) ... ok
+test_redirects_disabled_by_default (__main__.NetworkTransfer.test_redirects_disabled_by_default) ... ok
+test_response_body_limit_discards_partial_output (__main__.NetworkTransfer.test_response_body_limit_discards_partial_output) ... ok
+test_response_header_limit (__main__.NetworkTransfer.test_response_header_limit) ... ok
+test_response_read_bounds (__main__.NetworkTransfer.test_response_read_bounds) ... ok
+test_smtp_envelope_control_rejected (__main__.NetworkTransfer.test_smtp_envelope_control_rejected) ... ok
+test_smtp_explicit_plaintext_local_delivery (__main__.NetworkTransfer.test_smtp_explicit_plaintext_local_delivery) ... ok
+test_smtp_implicit_tls (__main__.NetworkTransfer.test_smtp_implicit_tls) ... ok
+test_smtp_mandatory_starttls (__main__.NetworkTransfer.test_smtp_mandatory_starttls) ... ok
+test_smtp_recipient_rejection (__main__.NetworkTransfer.test_smtp_recipient_rejection) ... ok
+test_smtp_starttls_unavailable_fails_closed (__main__.NetworkTransfer.test_smtp_starttls_unavailable_fails_closed) ... ok
+test_telnet_real_negotiation_and_byte_exchange (__main__.NetworkTransfer.test_telnet_real_negotiation_and_byte_exchange) ... ok
+test_untrusted_certificate_rejected (__main__.NetworkTransfer.test_untrusted_certificate_rejected) ... ok
+test_upload_bounds_rejected (__main__.NetworkTransfer.test_upload_bounds_rejected) ... ok
+test_url_credentials_rejected (__main__.NetworkTransfer.test_url_credentials_rejected) ... ok
+test_verified_https (__main__.NetworkTransfer.test_verified_https) ... ok
+test_wrong_hostname_rejected (__main__.NetworkTransfer.test_wrong_hostname_rejected) ... ok
+test_wrong_resource_type_halts (__main__.NetworkTransfer.test_wrong_resource_type_halts) ... ok
+test_wrong_scheme_halts_before_transfer (__main__.NetworkTransfer.test_wrong_scheme_halts_before_transfer) ... ok
+
+======================================================================
+FAIL: test_http2_negotiated_without_fallback (__main__.NetworkTransfer.test_http2_negotiated_without_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_network_transfer.py", line 123, in test_http2_negotiated_without_fallback
+    self.client('HTTPClient',f'client.CAFile({quote(self.certs["ca"])});client.HTTPVersion(2);If(client.Get("https://127.0.0.1:{peer.port}/h2")!=0||client.NegotiatedHTTP()!=2){{Return 1;}}'+self.verify_body(b'h2-body')+'client.Close();')
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_network_transfer.py", line 47, in client
+    return self.run_source('Int32 main () { client : '+name+'; '+statements+' Return 0; }',code=code,error=error,expected=expected,header_free=header_free)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_network_transfer.py", line 42, in run_source
+    self.assertEqual(result.returncode,code,(result.stdout+result.stderr).decode(errors='replace'))
+AssertionError: 1 != 0 : 
+
+----------------------------------------------------------------------
+Ran 48 tests in 33.166s
+
+FAILED (failures=1)

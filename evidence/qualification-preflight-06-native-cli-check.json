@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "scope": "Runner prerequisite refusal only; no native CMake build or platform qualification",
+  "qualifies_native_target": false,
+  "command": [
+    "python3",
+    "-B",
+    "tools/qualify_native.py",
+    "--build-dir",
+    "build/qualification-preflight-06/unconfigured-cmake",
+    "--output",
+    "evidence/qualification-preflight-06-native-installation.json"
+  ],
+  "exit": 1,
+  "observed_receipt_status": "BLOCKED",
+  "runner_sha256": "ee811976a143eeb9d6cf6c9f2587bb6a5e0f1ebd525093610ebc1696f22c362d",
+  "receipt": "evidence/qualification-preflight-06-native-installation.json",
+  "receipt_sha256": "0a51aa48d6caa1572fe7799314f74a0044fdaa0359d216d4900394e436dc2d35",
+  "log": "evidence/qualification-preflight-06-native-installation.log",
+  "log_sha256": "5ff1c72464151ee658c7bd9ca28bf4b61d7350dd2a99936034b7d9cc0207cc33"
+}

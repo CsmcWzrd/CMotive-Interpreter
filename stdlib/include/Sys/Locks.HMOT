@@ -1,0 +1,522 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_LOCKS_HMOT
+#define CMOTIVE_SYS_LOCKS_HMOT
+Package Sys::Locks {
+// Locks coordinate managed tasks on the owning Parrot scheduler. Blocking
+// operations yield that scheduler; no native mutex blocks the whole VM.
+Class ManagedLockWaiter { Public { ready : Boolean = False; next : ManagedLockWaiter* = Null; Block } };
+Class ManagedLockReader { Public { task : Void* = Null; depth : Uint = 0; next : ManagedLockReader* = Null; Block } };
+Class ManagedLockState { Public {
+    kind : Int32 = 0; owner : Void* = Null; depth : Uint = 0;
+    readers : Uint = 0; readerHead : ManagedLockReader* = Null;
+    head : ManagedLockWaiter* = Null; tail : ManagedLockWaiter* = Null;
+    permits : Int = 0; waiting : Uint = 0; Block
+} };
+ManagedLockState* cmotive_lib_locks_state value : Void* () {
+    If (value == Null) { cmotive_sys_error_raise("null managed synchronization handle"); Return Null; }
+    state : ManagedLockState* = (ManagedLockState*)value;
+    If (state.kind < 1 || state.kind > 6) { cmotive_sys_error_raise("incorrect managed synchronization handle type"); Return Null; }
+    Return state;
+}
+Void* cmotive_lib_locks_create kind : Int32 permits : Int () {
+    state : ManagedLockState* = New ManagedLockState(); state.kind = kind; state.permits = permits; Return state;
+}
+Void* cmotive_lib_locks_mutex_create () { Return cmotive_lib_locks_create(1,0); }
+Void* cmotive_lib_locks_recursive_mutex_create () { Return cmotive_lib_locks_create(2,0); }
+Void* cmotive_lib_locks_spin_create () { Return cmotive_lib_locks_create(3,0); }
+Void* cmotive_lib_locks_rwlock_create () { Return cmotive_lib_locks_create(4,0); }
+Void* cmotive_lib_locks_cond_create () { Return cmotive_lib_locks_create(5,0); }
+Void* cmotive_lib_locks_semaphore_create initial : Int32 () {
+    If (initial < 0) { cmotive_sys_error_raise("negative managed semaphore count"); Return Null; }
+    Return cmotive_lib_locks_create(6,initial);
+}
+Int32 cmotive_lib_locks_mutex_lock handle : Void* () {
+    state : ManagedLockState* = cmotive_lib_locks_state(handle); task : Void* = cmotive_sys_thread_current();
+    If (state.kind > 3) { cmotive_sys_error_raise("mutex operation requires a mutex or spin lock"); Return 1; }
+    If (state.owner == task) { If (state.kind == 2) { state.depth++; Return 0; } Return 3; }
+    state.waiting++; While (state.owner != Null) { cmotive_sys_thread_yield(); } state.waiting--;
+    state.owner = task; state.depth = 1; Return 0;
+}
+Int32 cmotive_lib_locks_mutex_trylock handle : Void* () {
+    state : ManagedLockState* = cmotive_lib_locks_state(handle); task : Void* = cmotive_sys_thread_current();
+    If (state.kind > 3) { cmotive_sys_error_raise("mutex operation requires a mutex or spin lock"); Return 1; }
+    If (state.owner != Null) { If (state.owner == task && state.kind == 2) { state.depth++; Return 0; } Return 1; }
+    state.owner = task; state.depth = 1; Return 0;
+}
+Int32 cmotive_lib_locks_mutex_unlock handle : Void* () {
+    state : ManagedLockState* = cmotive_lib_locks_state(handle);
+    If (state.kind > 3) { cmotive_sys_error_raise("mutex operation requires a mutex or spin lock"); Return 1; }
+    If (state.owner != cmotive_sys_thread_current()) { Return 2; }
+    state.depth--; If (state.depth == 0) { state.owner = Null; } Return 0;
+}
+Void cmotive_lib_locks_destroy handle : Void* () {
+    If (handle == Null) { Return; } state : ManagedLockState* = cmotive_lib_locks_state(handle);
+    If (state.owner != Null || state.readers != 0 || state.head != Null || state.waiting != 0) { cmotive_sys_error_raise("cannot destroy a managed synchronization resource still in use"); Return; }
+    state.kind = 0; Delete state;
+}
+Void cmotive_lib_locks_mutex_destroy handle : Void* () { cmotive_lib_locks_destroy(handle); }
+Int32 cmotive_lib_locks_spin_lock handle : Void* () { Return cmotive_lib_locks_mutex_lock(handle); }
+Int32 cmotive_lib_locks_spin_trylock handle : Void* () { Return cmotive_lib_locks_mutex_trylock(handle); }
+Int32 cmotive_lib_locks_spin_unlock handle : Void* () { Return cmotive_lib_locks_mutex_unlock(handle); }
+Void cmotive_lib_locks_spin_destroy handle : Void* () { cmotive_lib_locks_destroy(handle); }
+Int32 cmotive_lib_locks_rwlock_rdlock handle : Void* () {
+    state : ManagedLockState* = cmotive_lib_locks_state(handle); task : Void* = cmotive_sys_thread_current();
+    If (state.kind != 4) { cmotive_sys_error_raise("reader operation requires a reader/writer lock"); Return 1; }
+    If (state.owner == task) { Return 3; }
+    state.waiting++; While (state.owner != Null) { cmotive_sys_thread_yield(); } state.waiting--;
+    node : ManagedLockReader* = state.readerHead;
+    While (node != Null) { If (node.task == task) { node.depth++; state.readers++; Return 0; } node = node.next; }
+    node = New ManagedLockReader(); node.task = task; node.depth = 1; node.next = state.readerHead; state.readerHead = node; state.readers++; Return 0;
+}
+Int32 cmotive_lib_locks_rwlock_wrlock handle : Void* () {
+    state : ManagedLockState* = cmotive_lib_locks_state(handle); task : Void* = cmotive_sys_thread_current();
+    If (state.kind != 4) { cmotive_sys_error_raise("writer operation requires a reader/writer lock"); Return 1; }
+    If (state.owner == task) { Return 3; }
+    node : ManagedLockReader* = state.readerHead; While (node != Null) { If (node.task == task) { Return 3; } node = node.next; }
+    state.waiting++; While (state.owner != Null || state.readers != 0) { cmotive_sys_thread_yield(); } state.waiting--;
+    state.owner = task; state.depth = 1; Return 0;
+}
+Int32 cmotive_lib_locks_rwlock_unlock handle : Void* () {
+    state : ManagedLockState* = cmotive_lib_locks_state(handle); task : Void* = cmotive_sys_thread_current();
+    If (state.kind != 4) { cmotive_sys_error_raise("unlock requires a reader/writer lock"); Return 1; }
+    If (state.owner == task) { state.owner = Null; state.depth = 0; Return 0; }
+    node : ManagedLockReader* = state.readerHead; previous : ManagedLockReader* = Null;
+    While (node != Null) {
+        If (node.task == task) { node.depth--; state.readers--; If (node.depth == 0) { If (previous == Null) { state.readerHead = node.next; } Else { previous.next = node.next; } Delete node; } Return 0; }
+        previous = node; node = node.next;
+    } Return 2;
+}
+Void cmotive_lib_locks_rwlock_destroy handle : Void* () { cmotive_lib_locks_destroy(handle); }
+Int32 cmotive_lib_locks_cond_wait handle : Void* mutex_handle : Void* () {
+    state : ManagedLockState* = cmotive_lib_locks_state(handle); mutex : ManagedLockState* = cmotive_lib_locks_state(mutex_handle);
+    If (state.kind != 5 || mutex.kind > 2) { cmotive_sys_error_raise("condition wait requires a condition and mutex"); Return 1; }
+    If (mutex.owner != cmotive_sys_thread_current() || mutex.depth != 1) { Return 2; }
+    node : ManagedLockWaiter* = New ManagedLockWaiter();
+    If (state.tail == Null) { state.head = node; } Else { state.tail.next = node; } state.tail = node; state.waiting++;
+    cmotive_lib_locks_mutex_unlock(mutex_handle);
+    While (!node.ready) { cmotive_sys_thread_yield(); }
+    state.waiting--; Delete node; Return cmotive_lib_locks_mutex_lock(mutex_handle);
+}
+Int32 cmotive_lib_locks_cond_signal handle : Void* () {
+    state : ManagedLockState* = cmotive_lib_locks_state(handle);
+    If (state.kind != 5) { cmotive_sys_error_raise("condition signal requires a condition variable"); Return 1; }
+    node : ManagedLockWaiter* = state.head;
+    If (node != Null) { state.head = node.next; If (state.head == Null) { state.tail = Null; } node.ready = True; } Return 0;
+}
+Int32 cmotive_lib_locks_cond_broadcast handle : Void* () {
+    state : ManagedLockState* = cmotive_lib_locks_state(handle);
+    If (state.kind != 5) { cmotive_sys_error_raise("condition broadcast requires a condition variable"); Return 1; }
+    node : ManagedLockWaiter* = state.head;
+    While (node != Null) { node.ready = True; node = node.next; } state.head = Null; state.tail = Null; Return 0;
+}
+Void cmotive_lib_locks_cond_destroy handle : Void* () { cmotive_lib_locks_destroy(handle); }
+Int32 cmotive_lib_locks_semaphore_post handle : Void* () {
+    state : ManagedLockState* = cmotive_lib_locks_state(handle);
+    If (state.kind != 6) { cmotive_sys_error_raise("semaphore operation requires a semaphore"); Return 1; }
+    If (state.permits == 2147483647) { Return 1; } state.permits++; Return 0;
+}
+Int32 cmotive_lib_locks_semaphore_wait handle : Void* () {
+    state : ManagedLockState* = cmotive_lib_locks_state(handle);
+    If (state.kind != 6) { cmotive_sys_error_raise("semaphore operation requires a semaphore"); Return 1; }
+    state.waiting++; While (state.permits == 0) { cmotive_sys_thread_yield(); } state.waiting--; state.permits--; Return 0;
+}
+Int32 cmotive_lib_locks_semaphore_trywait handle : Void* () {
+    state : ManagedLockState* = cmotive_lib_locks_state(handle);
+    If (state.kind != 6) { cmotive_sys_error_raise("semaphore operation requires a semaphore"); Return 1; }
+    If (state.permits == 0) { Return 1; } state.permits--; Return 0;
+}
+Void cmotive_lib_locks_semaphore_destroy handle : Void* () { cmotive_lib_locks_destroy(handle); }
+
+
+Uint cmotive_lib_locks_timeout_ns milliseconds : Uint () {
+    If (milliseconds > 9223372036854) { cmotive_sys_error_raise("lock timeout exceeds nanosecond range"); Return 0; }
+    Return milliseconds*1000000;
+}
+Int32 cmotive_lib_locks_mutex_timedlock handle : Void* milliseconds : Uint () {
+    state : ManagedLockState* = cmotive_lib_locks_state(handle); duration : Uint = cmotive_lib_locks_timeout_ns(milliseconds);
+    start : Uint = (Uint)cmotive_sys_clock_monotonic_ns(); task : Void* = cmotive_sys_thread_current();
+    If (state.kind > 3) { cmotive_sys_error_raise("timed lock requires a mutex or spin lock"); Return 1; }
+    If (state.owner == task) { If (state.kind == 2) { state.depth++; Return 0; } Return 3; }
+    state.waiting++;
+    While (state.owner != Null) { If ((Uint)cmotive_sys_clock_monotonic_ns()-start >= duration) { state.waiting--; Return 1; } cmotive_sys_thread_yield(); }
+    state.waiting--; state.owner = task; state.depth = 1; Return 0;
+}
+Int32 cmotive_lib_locks_semaphore_timedwait handle : Void* milliseconds : Uint () {
+    state : ManagedLockState* = cmotive_lib_locks_state(handle); duration : Uint = cmotive_lib_locks_timeout_ns(milliseconds);
+    start : Uint = (Uint)cmotive_sys_clock_monotonic_ns();
+    If (state.kind != 6) { cmotive_sys_error_raise("timed wait requires a semaphore"); Return 1; }
+    state.waiting++;
+    While (state.permits == 0) { If ((Uint)cmotive_sys_clock_monotonic_ns()-start >= duration) { state.waiting--; Return 1; } cmotive_sys_thread_yield(); }
+    state.waiting--; state.permits--; Return 0;
+}
+Int32 cmotive_lib_locks_cond_timedwait handle : Void* mutex_handle : Void* milliseconds : Uint () {
+    state : ManagedLockState* = cmotive_lib_locks_state(handle); mutex : ManagedLockState* = cmotive_lib_locks_state(mutex_handle);
+    duration : Uint = cmotive_lib_locks_timeout_ns(milliseconds); start : Uint = (Uint)cmotive_sys_clock_monotonic_ns();
+    If (state.kind != 5 || mutex.kind > 2) { cmotive_sys_error_raise("timed condition wait requires a condition and mutex"); Return 1; }
+    If (mutex.owner != cmotive_sys_thread_current() || mutex.depth != 1) { Return 2; }
+    node : ManagedLockWaiter* = New ManagedLockWaiter();
+    If (state.tail == Null) { state.head = node; } Else { state.tail.next = node; } state.tail = node; state.waiting++;
+    cmotive_lib_locks_mutex_unlock(mutex_handle); expired : Boolean = False;
+    While (!node.ready) { If ((Uint)cmotive_sys_clock_monotonic_ns()-start >= duration) { expired = True; Break; } cmotive_sys_thread_yield(); }
+    If (expired) {
+        current : ManagedLockWaiter* = state.head; previous : ManagedLockWaiter* = Null;
+        While (current != Null) { If (current == node) { If (previous == Null) { state.head = node.next; } Else { previous.next = node.next; } If (state.tail == node) { state.tail = previous; } Break; } previous = current; current = current.next; }
+    }
+    state.waiting--; Delete node; result : Int32 = cmotive_lib_locks_mutex_lock(mutex_handle);
+    If (result != 0) { Return result; } Return expired ? 1 : 0;
+}
+
+Class
+Mutex NonCopyable
+{
+    Public
+    {
+        Int32 lockFor milliseconds : Uint () { Return cmotive_lib_locks_mutex_timedlock(handle, milliseconds); }
+        handle : Void* = Null; Block
+
+        Mutex
+        ()
+        {
+            handle = cmotive_lib_locks_mutex_create();
+        }
+
+        ~Mutex
+        ()
+        {
+            cmotive_lib_locks_mutex_destroy(handle);
+            handle = Null;
+        }
+
+        I32
+        lock
+        ()
+        {
+            Return cmotive_lib_locks_mutex_lock(handle);
+        }
+
+        I32
+        tryLock
+        ()
+        {
+            Return cmotive_lib_locks_mutex_trylock(handle);
+        }
+
+        I32
+        unlock
+        ()
+        {
+            Return cmotive_lib_locks_mutex_unlock(handle);
+        }
+    }
+};
+
+Class
+RecursiveMutex NonCopyable
+{
+    Public
+    {
+        Int32 lockFor milliseconds : Uint () { Return cmotive_lib_locks_mutex_timedlock(handle, milliseconds); }
+        handle : Void* = Null; Block
+
+        RecursiveMutex
+        ()
+        {
+            handle = cmotive_lib_locks_recursive_mutex_create();
+        }
+
+        ~RecursiveMutex
+        ()
+        {
+            cmotive_lib_locks_mutex_destroy(handle);
+            handle = Null;
+        }
+
+        I32
+        lock
+        ()
+        {
+            Return cmotive_lib_locks_mutex_lock(handle);
+        }
+
+        I32
+        tryLock
+        ()
+        {
+            Return cmotive_lib_locks_mutex_trylock(handle);
+        }
+
+        I32
+        unlock
+        ()
+        {
+            Return cmotive_lib_locks_mutex_unlock(handle);
+        }
+    }
+};
+
+Class
+RwLock NonCopyable
+{
+    Public
+    {
+        handle : Void* = Null; Block
+
+        RwLock
+        ()
+        {
+            handle = cmotive_lib_locks_rwlock_create();
+        }
+
+        ~RwLock
+        ()
+        {
+            cmotive_lib_locks_rwlock_destroy(handle);
+            handle = Null;
+        }
+
+        I32
+        readLock
+        ()
+        {
+            Return cmotive_lib_locks_rwlock_rdlock(handle);
+        }
+
+        I32
+        writeLock
+        ()
+        {
+            Return cmotive_lib_locks_rwlock_wrlock(handle);
+        }
+
+        I32
+        unlock
+        ()
+        {
+            Return cmotive_lib_locks_rwlock_unlock(handle);
+        }
+    }
+};
+
+Class
+SpinLock NonCopyable
+{
+    Public
+    {
+        Int32 lockFor milliseconds : Uint () { Return cmotive_lib_locks_mutex_timedlock(handle, milliseconds); }
+        handle : Void* = Null; Block
+
+        SpinLock
+        ()
+        {
+            handle = cmotive_lib_locks_spin_create();
+        }
+
+        ~SpinLock
+        ()
+        {
+            cmotive_lib_locks_spin_destroy(handle);
+            handle = Null;
+        }
+
+        I32
+        lock
+        ()
+        {
+            Return cmotive_lib_locks_spin_lock(handle);
+        }
+
+        I32
+        tryLock
+        ()
+        {
+            Return cmotive_lib_locks_spin_trylock(handle);
+        }
+
+        I32
+        unlock
+        ()
+        {
+            Return cmotive_lib_locks_spin_unlock(handle);
+        }
+    }
+};
+
+Void*
+mutexCreate
+()
+{
+    Return cmotive_lib_locks_mutex_create();
+}
+
+I32
+mutexLock
+handle : Void*
+()
+{
+    Return cmotive_lib_locks_mutex_lock(handle);
+}
+
+I32
+mutexTryLock
+handle : Void*
+()
+{
+    Return cmotive_lib_locks_mutex_trylock(handle);
+}
+
+I32
+mutexUnlock
+handle : Void*
+()
+{
+    Return cmotive_lib_locks_mutex_unlock(handle);
+}
+
+Void
+mutexDestroy
+handle : Void*
+()
+{
+    cmotive_lib_locks_mutex_destroy(handle);
+    Return;
+}
+
+Void*
+rwlockCreate
+()
+{
+    Return cmotive_lib_locks_rwlock_create();
+}
+
+I32
+rwlockReadLock
+handle : Void*
+()
+{
+    Return cmotive_lib_locks_rwlock_rdlock(handle);
+}
+
+I32
+rwlockWriteLock
+handle : Void*
+()
+{
+    Return cmotive_lib_locks_rwlock_wrlock(handle);
+}
+
+I32
+rwlockUnlock
+handle : Void*
+()
+{
+    Return cmotive_lib_locks_rwlock_unlock(handle);
+}
+
+Void
+rwlockDestroy
+handle : Void*
+()
+{
+    cmotive_lib_locks_rwlock_destroy(handle);
+    Return;
+}
+
+Class
+ConditionVariable NonCopyable
+{
+    Public
+    {
+        Int32 waitFor mutex_handle : Void* milliseconds : Uint () { Return cmotive_lib_locks_cond_timedwait(handle, mutex_handle, milliseconds); }
+        handle : Void* = Null; Block
+
+        ConditionVariable
+        ()
+        {
+            handle = cmotive_lib_locks_cond_create();
+        }
+
+        ~ConditionVariable
+        ()
+        {
+            cmotive_lib_locks_cond_destroy(handle);
+            handle = Null;
+        }
+
+        I32
+        wait
+        mutex_handle : Void*
+        ()
+        {
+            Return cmotive_lib_locks_cond_wait(handle, mutex_handle);
+        }
+
+        I32
+        signal
+        ()
+        {
+            Return cmotive_lib_locks_cond_signal(handle);
+        }
+
+        I32
+        broadcast
+        ()
+        {
+            Return cmotive_lib_locks_cond_broadcast(handle);
+        }
+    }
+};
+
+Class
+Semaphore NonCopyable
+{
+    Public
+    {
+        Int32 waitFor milliseconds : Uint () { Return cmotive_lib_locks_semaphore_timedwait(handle, milliseconds); }
+        handle : Void* = Null; Block
+
+        Semaphore
+        ()
+        {
+            handle = cmotive_lib_locks_semaphore_create(0);
+        }
+
+        Semaphore
+        initial : I32
+        ()
+        {
+            handle = cmotive_lib_locks_semaphore_create(initial);
+        }
+
+        ~Semaphore
+        ()
+        {
+            cmotive_lib_locks_semaphore_destroy(handle);
+            handle = Null;
+        }
+
+        I32
+        post
+        ()
+        {
+            Return cmotive_lib_locks_semaphore_post(handle);
+        }
+
+        I32
+        wait
+        ()
+        {
+            Return cmotive_lib_locks_semaphore_wait(handle);
+        }
+
+        I32
+        tryWait
+        ()
+        {
+            Return cmotive_lib_locks_semaphore_trywait(handle);
+        }
+    }
+};
+
+}
+#endif
+#####CMotive-End

@@ -1,0 +1,89 @@
+[  1%] Building C object CMakeFiles/cmotive_fixture_exz.dir/src/exz.c.o
+[  4%] Building C object CMakeFiles/cmotive_fixture_preprocessor.dir/src/source.c.o
+[  4%] Building C object CMakeFiles/cmotive_core.dir/src/source.c.o
+[  5%] Building C object CMakeFiles/test_platform.dir/tests/test_platform.c.o
+[  7%] Building C object CMakeFiles/test_platform.dir/src/platform.c.o
+[  8%] Building C object CMakeFiles/cmotive_core.dir/src/preprocess.c.o
+[ 10%] Building C object CMakeFiles/cmotive_fixture_preprocessor.dir/src/preprocess.c.o
+[ 11%] Linking C executable bin/test_platform
+[ 11%] Built target test_platform
+[ 13%] Building C object CMakeFiles/cmotive_core.dir/src/compiler.c.o
+[ 14%] Building C object CMakeFiles/cmotive_fixture_exz.dir/tests/native_codec_fixture.c.o
+[ 16%] Linking C shared library native-fixtures/libcmotive_fixture_exz.so
+[ 16%] Built target cmotive_fixture_exz
+[ 17%] Building C object CMakeFiles/test_parrot_offsets.dir/tests/test_parrot_offsets.c.o
+[ 19%] Linking C executable bin/test_parrot_offsets
+[ 19%] Built target test_parrot_offsets
+[ 20%] Building C object CMakeFiles/cmotive_core.dir/src/exz.c.o
+[ 22%] Building C object CMakeFiles/cmotive_core.dir/src/parrot_bridge.c.o
+[ 23%] Building C object CMakeFiles/cmotive_core.dir/src/platform.c.o
+[ 25%] Building C object CMakeFiles/cmotive_fixture_preprocessor.dir/src/platform.c.o
+[ 26%] Building C object CMakeFiles/cmotive_core.dir/src/host_services.c.o
+[ 27%] Building C object CMakeFiles/cmotive_core.dir/src/host_bridge.c.o
+[ 29%] Linking C shared library native-fixtures/libcmotive_fixture_preprocessor.so
+[ 29%] Built target cmotive_fixture_preprocessor
+[ 30%] Building C object CMakeFiles/test_parrot_random.dir/tests/test_parrot_random.c.o
+[ 32%] Linking C executable bin/test_parrot_random
+[ 32%] Built target test_parrot_random
+[ 33%] Building C object CMakeFiles/test_parrot_alarm.dir/tests/test_parrot_alarm.c.o
+[ 35%] Linking C executable bin/test_parrot_alarm
+[ 35%] Built target test_parrot_alarm
+[ 36%] Generating callback-fixtures/callback-0.pbc
+[ 38%] Generating callback-fixtures/callback-1.pbc
+[ 39%] Generating callback-fixtures/callback-2.pbc
+[ 41%] Building C object CMakeFiles/test_exz.dir/tests/test_exz.c.o
+[ 42%] Generating callback-fixtures/callback-3.pbc
+[ 42%] Built target callback_fixtures
+[ 44%] Building C object CMakeFiles/test_compiler_fuzz.dir/tests/test_compiler_fuzz.c.o
+[ 45%] Building C object CMakeFiles/test_exz.dir/src/exz.c.o
+[ 47%] Building C object CMakeFiles/test_compiler_fuzz.dir/src/compiler.c.o
+[ 48%] Linking C executable bin/test_exz
+[ 48%] Built target test_exz
+[ 50%] Building C object CMakeFiles/test_parrot_callback.dir/tests/test_parrot_callback.c.o
+[ 51%] Building C object CMakeFiles/test_parrot_callback.dir/src/platform.c.o
+[ 52%] Building C object CMakeFiles/cmotive_core.dir/src/tool_services.c.o
+[ 54%] Linking C executable bin/test_parrot_callback
+[ 54%] Built target test_parrot_callback
+[ 55%] Building C object CMakeFiles/cmotive_core.dir/src/tool_images.c.o
+[ 57%] Building C object CMakeFiles/cmotive_core.dir/src/host_web.c.o
+[ 58%] Building C object CMakeFiles/cmotive_core.dir/src/host_transfer.c.o
+[ 60%] Building C object CMakeFiles/cmotive_core.dir/src/host_ssh.c.o
+[ 61%] Building C object CMakeFiles/cmotive_core.dir/src/host_snmp.c.o
+[ 63%] Building C object CMakeFiles/cmotive_core.dir/src/host_tls.c.o
+[ 64%] Building C object CMakeFiles/cmotive_core.dir/src/host_quic.c.o
+[ 66%] Building C object CMakeFiles/cmotive_core.dir/src/host_backend.c.o
+[ 67%] Building C object CMakeFiles/cmotive_core.dir/src/host_database.c.o
+[ 69%] Linking C static library libcmotive_core.a
+[ 69%] Built target cmotive_core
+[ 70%] Building C object CMakeFiles/build-tool-images.dir/src/driver.c.o
+[ 72%] Building C object CMakeFiles/test_parrot_bridge.dir/tests/test_parrot_bridge.c.o
+[ 73%] Building C object CMakeFiles/test_extended_bridge.dir/tests/test_extended_bridge.c.o
+[ 75%] Linking C executable bin/test_extended_bridge
+[ 76%] Linking C executable bin/test_parrot_bridge
+[ 76%] Built target test_extended_bridge
+[ 77%] Building C object CMakeFiles/test_format_bridge.dir/tests/test_format_bridge.c.o
+[ 77%] Built target test_parrot_bridge
+[ 79%] Building C object CMakeFiles/test_parrot_bridge_stress.dir/tests/test_parrot_bridge_stress.c.o
+[ 80%] Linking C executable bin/test_format_bridge
+[ 82%] Linking C executable bin/build-tool-images
+[ 83%] Linking C executable bin/test_parrot_bridge_stress
+[ 83%] Built target test_format_bridge
+[ 85%] Building C object CMakeFiles/test_parrot_lifetime_paths.dir/tests/test_parrot_lifetime_paths.c.o
+[ 85%] Built target test_parrot_bridge_stress
+[ 85%] Built target build-tool-images
+[ 86%] Generating libexec/CMotive.exz, libexec/CMotiveBCC.exz
+[ 88%] Linking C executable bin/test_parrot_lifetime_paths
+[ 88%] Built target cmotive_tool_images
+[ 89%] Building C object CMakeFiles/CMotive.dir/src/driver.c.o
+[ 91%] Building C object CMakeFiles/CMotiveBCC.dir/src/driver.c.o
+[ 91%] Built target test_parrot_lifetime_paths
+[ 92%] Linking C executable bin/CMotiveBCC
+[ 92%] Built target CMotiveBCC
+[ 94%] Generating stdlib/CMotiveAndObjective.exz
+[ 95%] Generating stdlib/Sys.exz
+[ 97%] Linking C executable bin/CMotive
+[ 97%] Built target CMotive
+[ 98%] Generating stdlib/SysSTL.exz
+[100%] Linking C executable bin/test_compiler_fuzz
+[100%] Built target test_compiler_fuzz
+[100%] Built target cmotive_stdlib

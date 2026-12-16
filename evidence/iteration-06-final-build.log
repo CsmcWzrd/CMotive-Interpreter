@@ -1,0 +1,11 @@
+cc -std=c11 -O2 -g -Isrc -DCM_EXZ_LZMA_ABI_SHIM=1 -I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/include -Wall -Wextra -Wpedantic src/source.c src/preprocess.c src/compiler.c src/exz.c src/parrot_bridge.c src/platform.c src/host_services.c src/host_bridge.c src/tool_services.c src/tool_images.c src/driver.c -Llib -Wl,-rpath,'$ORIGIN/../lib' -l:libparrot.so.8.2.0 -l:liblzma.so.5 -lm -pthread -o bin/CMotive.new
+cc -std=c11 -DCMOTIVE_BCC -O2 -g -Isrc -DCM_EXZ_LZMA_ABI_SHIM=1 -I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/include -Wall -Wextra -Wpedantic src/source.c src/preprocess.c src/compiler.c src/exz.c src/parrot_bridge.c src/platform.c src/host_services.c src/host_bridge.c src/tool_services.c src/tool_images.c src/driver.c -Llib -Wl,-rpath,'$ORIGIN/../lib' -l:libparrot.so.8.2.0 -l:liblzma.so.5 -lm -pthread -o bin/CMotiveBCC.new
+mv -f bin/CMotive.new bin/CMotive
+cc -std=c11 -DCMOTIVE_IMAGE_BUILDER -O2 -g -Isrc -DCM_EXZ_LZMA_ABI_SHIM=1 -I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/include -Wall -Wextra -Wpedantic src/source.c src/preprocess.c src/compiler.c src/exz.c src/parrot_bridge.c src/platform.c src/host_services.c src/host_bridge.c src/tool_services.c src/tool_images.c src/driver.c -Llib -Wl,-rpath,'$ORIGIN/../lib' -l:libparrot.so.8.2.0 -l:liblzma.so.5 -lm -pthread -o bin/build-tool-images.new
+mv -f bin/CMotiveBCC.new bin/CMotiveBCC
+mv -f bin/build-tool-images.new bin/build-tool-images
+mkdir -p libexec
+bin/build-tool-images libexec
+bin/CMotiveBCC stdlib/CMotiveAndObjective.CMOT -I stdlib/include --library --module CMotiveAndObjective -o stdlib/CMotiveAndObjective.exz
+bin/CMotiveBCC stdlib/Sys.CMOT -I stdlib/include --library --module Sys -o stdlib/Sys.exz
+bin/CMotiveBCC stdlib/SysSTL.CMOT -I stdlib/include --library --module SysSTL -o stdlib/SysSTL.exz

@@ -1,0 +1,918 @@
+{
+  "status": "PRESERVED_FAILURE_AND_INTERRUPTED_DIAGNOSTICS",
+  "qualification_success": false,
+  "files": {
+    "README.md": {
+      "sha256": "5afbe76ac20a2a514519a4dfe720fef287505c53ffdd6c87aef147b68e996d9d",
+      "bytes": 663
+    },
+    "native-cmake-08-http2-interrupted/logs/boundary-end.stderr.log": {
+      "sha256": "45b150524e3f98b6ee550a4229fdd823011da8b5482202fecc04f7954c601baa",
+      "bytes": 208
+    },
+    "native-cmake-08-http2-interrupted/logs/boundary-end.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/boundary-start.stderr.log": {
+      "sha256": "d095611d096f3cd2795d4a24fc2a8975c5b4fba1cac2e93895f10582d64561ee",
+      "bytes": 210
+    },
+    "native-cmake-08-http2-interrupted/logs/boundary-start.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/cmake-version.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/cmake-version.stdout.log": {
+      "sha256": "0e1252fcb133da83852d9a963c3867fab16060b7320c8e88d75107423eab1b82",
+      "bytes": 90
+    },
+    "native-cmake-08-http2-interrupted/logs/ctest-version.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/ctest-version.stdout.log": {
+      "sha256": "86b1b0a75a76c4284e9736d561e021886bfccac3577720a8399d8a9272817695",
+      "bytes": 90
+    },
+    "native-cmake-08-http2-interrupted/logs/damaged-image.stderr.log": {
+      "sha256": "4cf6c3c5208cfe9d68ead2865d73cd53beab6fc5de73285350232610d751bc75",
+      "bytes": 60
+    },
+    "native-cmake-08-http2-interrupted/logs/damaged-image.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/direct-image.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/direct-image.stdout.log": {
+      "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "bytes": 3
+    },
+    "native-cmake-08-http2-interrupted/logs/host-probe-build.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/host-probe-build.stdout.log": {
+      "sha256": "91e6bd371e9a690867c0ea234e57817fe24282b348e5a6de16a7ed781b422a72",
+      "bytes": 161
+    },
+    "native-cmake-08-http2-interrupted/logs/host-probe-configure.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/host-probe-configure.stdout.log": {
+      "sha256": "f3d9a1dbf675669c860c750313dde4b00bf5a5772f7a4761498d4fdc05947d5f",
+      "bytes": 440
+    },
+    "native-cmake-08-http2-interrupted/logs/host-probe-run.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/host-probe-run.stdout.log": {
+      "sha256": "1b4e0e92764d19ff02922ed350012ac30056b0c5261706fd9a89fce434d146d6",
+      "bytes": 245
+    },
+    "native-cmake-08-http2-interrupted/logs/image-rebuild-first.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/image-rebuild-first.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/image-rebuild-second.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/image-rebuild-second.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/inspect.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/inspect.stdout.log": {
+      "sha256": "fd2cde62b116c64d7e89d96f44408856d3cc18d58ba8ffa241c84747c82bfe0c",
+      "bytes": 306
+    },
+    "native-cmake-08-http2-interrupted/logs/installed-compiler-version.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/installed-compiler-version.stdout.log": {
+      "sha256": "9dcc04263bda514e990402f6f92b7c0a338eb8c3e2aabea1d900c7b2c217d117",
+      "bytes": 103
+    },
+    "native-cmake-08-http2-interrupted/logs/installed-vm-version.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/installed-vm-version.stdout.log": {
+      "sha256": "ca09e419b2db24680f87623164b20ef90ed33917a2d37ed102e99d9e27a0fd2c",
+      "bytes": 100
+    },
+    "native-cmake-08-http2-interrupted/logs/library-compile.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/library-compile.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/library-refuse.stderr.log": {
+      "sha256": "749956f789e9c908ca23aaae36de412232c001f0bd43b38b3501ff780da2bf28",
+      "bytes": 68
+    },
+    "native-cmake-08-http2-interrupted/logs/library-refuse.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/linked-compile.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/linked-compile.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/linked-run.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/linked-run.stdout.log": {
+      "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "bytes": 3
+    },
+    "native-cmake-08-http2-interrupted/logs/missing-image-compile.stderr.log": {
+      "sha256": "c1f6b340d611f6ac1b3da01abfe9de1f89b91a9f2529151d01f397aa99fd7c96",
+      "bytes": 201
+    },
+    "native-cmake-08-http2-interrupted/logs/missing-image-compile.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/missing-image-version.stderr.log": {
+      "sha256": "c1f6b340d611f6ac1b3da01abfe9de1f89b91a9f2529151d01f397aa99fd7c96",
+      "bytes": 201
+    },
+    "native-cmake-08-http2-interrupted/logs/missing-image-version.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/native-build.stderr.log": {
+      "sha256": "bc028432c0a54fc305748df7e5514db17c96d527e62fe03cf41c397962e41da6",
+      "bytes": 26624
+    },
+    "native-cmake-08-http2-interrupted/logs/native-build.stdout.log": {
+      "sha256": "e1e2beff8c8f9c733e2d6f0f732321562e902c4921289a3e6255e03cca8777b7",
+      "bytes": 5409
+    },
+    "native-cmake-08-http2-interrupted/logs/native-configure.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/native-configure.stdout.log": {
+      "sha256": "186fde4dc78dd6efd03b84a25a98ab197255270668b777b07ac4061dd415c327",
+      "bytes": 586
+    },
+    "native-cmake-08-http2-interrupted/logs/native-ctest.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/native-ctest.stdout.log": {
+      "sha256": "f6672825f7e43db004a56faaf312f005568a550fbab7d50d28c0afd835337294",
+      "bytes": 1602
+    },
+    "native-cmake-08-http2-interrupted/logs/native-install.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/native-install.stdout.log": {
+      "sha256": "7930fdcc6db7eb5f2c73245d52089af7bd9a381be40af5c04503fe83cb87065a",
+      "bytes": 31620
+    },
+    "native-cmake-08-http2-interrupted/logs/private-runtime-compile.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/private-runtime-compile.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/private-runtime-run.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/private-runtime-run.stdout.log": {
+      "sha256": "028eb0c15f4b6835d7800858e9c7ed6f24b2aaad12313e596e541b8b143a5c9d",
+      "bytes": 240
+    },
+    "native-cmake-08-http2-interrupted/logs/python-version.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/python-version.stdout.log": {
+      "sha256": "9d0ae83e540febd225949f3df4aba97c7a9f79fcf745d6c835780f52a57b50cf",
+      "bytes": 15
+    },
+    "native-cmake-08-http2-interrupted/logs/relocated-compiler-version.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/relocated-compiler-version.stdout.log": {
+      "sha256": "9dcc04263bda514e990402f6f92b7c0a338eb8c3e2aabea1d900c7b2c217d117",
+      "bytes": 103
+    },
+    "native-cmake-08-http2-interrupted/logs/relocated-vm-version.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/relocated-vm-version.stdout.log": {
+      "sha256": "ca09e419b2db24680f87623164b20ef90ed33917a2d37ed102e99d9e27a0fd2c",
+      "bytes": 100
+    },
+    "native-cmake-08-http2-interrupted/logs/source-0-build.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-0-build.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-0-run.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-0-run.stdout.log": {
+      "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "bytes": 3
+    },
+    "native-cmake-08-http2-interrupted/logs/source-1-build.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-1-build.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-1-run.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-1-run.stdout.log": {
+      "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "bytes": 3
+    },
+    "native-cmake-08-http2-interrupted/logs/source-2-build.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-2-build.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-2-run.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-2-run.stdout.log": {
+      "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "bytes": 3
+    },
+    "native-cmake-08-http2-interrupted/logs/source-3-build.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-3-build.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-3-run.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-3-run.stdout.log": {
+      "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "bytes": 3
+    },
+    "native-cmake-08-http2-interrupted/logs/source-4-build.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-4-build.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-4-run.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-4-run.stdout.log": {
+      "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "bytes": 3
+    },
+    "native-cmake-08-http2-interrupted/logs/source-5-build.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-5-build.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-5-run.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-5-run.stdout.log": {
+      "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "bytes": 3
+    },
+    "native-cmake-08-http2-interrupted/logs/source-6-build.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-6-build.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-6-run.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-6-run.stdout.log": {
+      "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "bytes": 3
+    },
+    "native-cmake-08-http2-interrupted/logs/source-7-build.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-7-build.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-7-run.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/source-7-run.stdout.log": {
+      "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "bytes": 3
+    },
+    "native-cmake-08-http2-interrupted/logs/stdlib-CMotiveAndObjective.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/stdlib-CMotiveAndObjective.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/stdlib-Sys.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/stdlib-Sys.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/stdlib-SysSTL.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/stdlib-SysSTL.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/suite-compiler-semantics.stderr.log": {
+      "sha256": "366d89203b850a67e0825d1650afc6dec3d8b57cb5a79e9b1f7ea2a98798fef4",
+      "bytes": 5092
+    },
+    "native-cmake-08-http2-interrupted/logs/suite-compiler-semantics.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/suite-driver-hardening.stderr.log": {
+      "sha256": "d3a9eee2be66dd763640e41c59db62a4602374cd091808a4e5dfb2b3be11d8ae",
+      "bytes": 2944
+    },
+    "native-cmake-08-http2-interrupted/logs/suite-driver-hardening.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/suite-exz-independent.stderr.log": {
+      "sha256": "9bb478de2d530e7ec46c2221fa6e202b55840d723800fadb353e4215ceb5b377",
+      "bytes": 756
+    },
+    "native-cmake-08-http2-interrupted/logs/suite-exz-independent.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/suite-integration.stderr.log": {
+      "sha256": "8628ada7a6baed9d092a8d6c05e6751eeccd7b7e1b91fcc6d96368790935fbae",
+      "bytes": 1158
+    },
+    "native-cmake-08-http2-interrupted/logs/suite-integration.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/suite-numeric-edges.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/suite-numeric-edges.stdout.log": {
+      "sha256": "d74b9f4093044334e974656e53f1dba93f675f3cf874f1c573e8693b35518412",
+      "bytes": 443
+    },
+    "native-cmake-08-http2-interrupted/logs/suite-original-language-replay.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/suite-original-language-replay.stdout.log": {
+      "sha256": "eb1e1dcae2f25d1e5c1dc0140c0c879f7efb0798c3c906b6575caf4ee1028566",
+      "bytes": 1483
+    },
+    "native-cmake-08-http2-interrupted/logs/suite-original-preprocessor-replay.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/suite-original-preprocessor-replay.stdout.log": {
+      "sha256": "c196fce079bbb007624721729f2c647f642794e980320fd49e7f4533a95d4487",
+      "bytes": 94
+    },
+    "native-cmake-08-http2-interrupted/logs/suite-original-semantic-probes.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/suite-original-semantic-probes.stdout.log": {
+      "sha256": "67cb2fd6c8f2160f818ce389b1adf4d67c4f82fb8a29082e7676259c8fe54b96",
+      "bytes": 190
+    },
+    "native-cmake-08-http2-interrupted/logs/suite-preprocessor.stderr.log": {
+      "sha256": "84cc9cb7f7cc89dafa45f064a3a855804e496c79dabd7f36805e44152e0ac58e",
+      "bytes": 1603
+    },
+    "native-cmake-08-http2-interrupted/logs/suite-preprocessor.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/verify.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-cmake-08-http2-interrupted/logs/verify.stdout.log": {
+      "sha256": "5b20010da1bd91f26a54bb8102f7373c44686df601b47e46a0b717ae3d08800c",
+      "bytes": 46
+    },
+    "native-cmake-08-http2-interrupted/native-Linux-x86_64-installation.json": {
+      "sha256": "9d33f6b0dccc789ce60d4ec01aa124b941c099e918531c5cbbf21e6044ac9966",
+      "bytes": 505127
+    },
+    "native-cmake-08-http2-interrupted/native-cmake-08-final.log": {
+      "sha256": "44076394fc0a5200915e1244d5ecf81fe65fdbff0c45392ee3f91254ef7ff5cb",
+      "bytes": 2681
+    },
+    "native-cmake-08-http2-interrupted/receipt-before-interruption.json": {
+      "sha256": "b693ded34af031239379cf79a122ca4090bb718ad30c34feee5af2ed046a57c0",
+      "bytes": 487755
+    },
+    "native-cmake-08-http2-interrupted/retained-tree.txt": {
+      "sha256": "b4ae17245ed7fb6bda2c7160a94be0af99909dfd8edbfc06279eba0d84e63e38",
+      "bytes": 168
+    },
+    "qualification-08-http2-failure/network-backend.log": {
+      "sha256": "55fa8600d5f422adbb5ceb368717e5ccf55385d983f4caa2403e3971987fbcbc",
+      "bytes": 751
+    },
+    "qualification-08-http2-failure/network-qualification.json": {
+      "sha256": "74352341b891487f97956e863cc8fa0c486ce3c67a375356fb2276cba4145226",
+      "bytes": 222352
+    },
+    "qualification-08-http2-failure/network-test_network_transfer.log": {
+      "sha256": "fe2cce39436e19420f89807de587db6cc1e3eca1cbadaa981b5adbdb9513ef71",
+      "bytes": 6217
+    },
+    "qualification-08-http2-failure/network_fixtures.py": {
+      "sha256": "c9cfc2dd64f31ebfdb7dd65555cf36ab30f7dd0be9060d7d794d33c29de8693f",
+      "bytes": 15782
+    },
+    "qualification-08-http2-failure/observed-failure.json": {
+      "sha256": "7bdaadde37c683b3e99f079768572e532d00433067cbf358d3db22e46f30a9c8",
+      "bytes": 760
+    },
+    "qualification-08-http2-failure/test_network_transfer.py": {
+      "sha256": "043af0684868e7d0ef61bb63df0fb1a552501dc8bee81d93436bd382db69c483",
+      "bytes": 17982
+    },
+    "qualification-08-interrupted-http2/interruption.json": {
+      "sha256": "d482cefa7bc54cbbd2c0bb95a89b7a25dadba4b1d02944a804ba4cd75abe51f1",
+      "bytes": 42472
+    },
+    "qualification-08-interrupted-http2/project/evidence/array-value-models.log": {
+      "sha256": "20ca4f72291dee6c1cde43c1abf57670dd396f2d212e0e674c24e00110708ca2",
+      "bytes": 581
+    },
+    "qualification-08-interrupted-http2/project/evidence/class-value-arrays.log": {
+      "sha256": "85c10516b4dbe59c16bb47c3b54cec2c66bd7e1970a07e1eeb64ac4c90571450",
+      "bytes": 7978
+    },
+    "qualification-08-interrupted-http2/project/evidence/compiler-semantics.log": {
+      "sha256": "4f6754634bd4484c4dcb6af03eaa2ff4f3cef7ea04358f4c657cbde7ed8bc50b",
+      "bytes": 5091
+    },
+    "qualification-08-interrupted-http2/project/evidence/distribution-tools.log": {
+      "sha256": "6742ecf0c68ef34e1f2035feb2c9e6a5b7a7419e98939ce6dc34d12c54b37f30",
+      "bytes": 2799
+    },
+    "qualification-08-interrupted-http2/project/evidence/driver-hardening.log": {
+      "sha256": "9fb41961860cd8327505b1562485f9ddfbd0d0e822786d6b56fe6646d5392b48",
+      "bytes": 2944
+    },
+    "qualification-08-interrupted-http2/project/evidence/exz-independent.log": {
+      "sha256": "033ce9470d434a993906e639c5b9fb0bfb0cdf2536990b2b1c930260d753074e",
+      "bytes": 756
+    },
+    "qualification-08-interrupted-http2/project/evidence/format-library.log": {
+      "sha256": "4b946e03394a61c44ec87d0a94d9b4d7c4564de9441ffbb0f2b4a217fcea853d",
+      "bytes": 3598
+    },
+    "qualification-08-interrupted-http2/project/evidence/formatted-output.log": {
+      "sha256": "99c7013c9694ecff0de6e867160ae307fd78d27e7b6e3f22df3a23d726a3164c",
+      "bytes": 6228
+    },
+    "qualification-08-interrupted-http2/project/evidence/integration-report.json": {
+      "sha256": "a80bafe49bc69e1e31f47a3046fa04c58dd96d13ced3025d8ea01c23955a9780",
+      "bytes": 6908
+    },
+    "qualification-08-interrupted-http2/project/evidence/integration.log": {
+      "sha256": "c36aeb8b15bee0f9745275ecc5246661829822b60fb3bc96aa25d3f26feb9559",
+      "bytes": 1158
+    },
+    "qualification-08-interrupted-http2/project/evidence/language-completion.log": {
+      "sha256": "d387568c43c2f6dac82c356a2e9c3a0c2a263553835c9cc5d4db79c16976e864",
+      "bytes": 158
+    },
+    "qualification-08-interrupted-http2/project/evidence/legacy-compatibility.log": {
+      "sha256": "1c3926aafcec4cecf4f4e0c750d3c99ac5a42faf8171b478216b42bb7b3f86d2",
+      "bytes": 117
+    },
+    "qualification-08-interrupted-http2/project/evidence/main-arguments.log": {
+      "sha256": "dd30800f9ba69edc3c025e9b811d64f100637b5070f7b6d5c76a0aea23a0a6c6",
+      "bytes": 1446
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-Linux-x86_64-installation.json": {
+      "sha256": "9d33f6b0dccc789ce60d4ec01aa124b941c099e918531c5cbbf21e6044ac9966",
+      "bytes": 505127
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-Linux-x86_64.json": {
+      "sha256": "4c6c302460e1859a42581c85806c5ffed70fca49494ef73f71fe2f1343caf38b",
+      "bytes": 6004
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-compiler-version.log": {
+      "sha256": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc",
+      "bytes": 231
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-lsan-clean.log": {
+      "sha256": "5281c6674b8748250196c56a964278da8f6fd293e6d898e112d987ef47202574",
+      "bytes": 14322
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-lsan-intentional-leak.log": {
+      "sha256": "12c51b9cb4a4caaebd56e5ec73fe901f314fd4c72006963317b9c1835324280a",
+      "bytes": 14322
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-lsan-probe-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-callback-fixture-0.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-callback-fixture-1.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-callback-fixture-2.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-callback-fixture-3.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-compiler-fuzz-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-compiler-fuzz.log": {
+      "sha256": "369be0a56c92054810e0b2f3093a6e44fb1627d1abec7ce5a8908b43b9d2e5a0",
+      "bytes": 85
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-embedding-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-embedding-lifetime-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-embedding-lifetime.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-embedding.log": {
+      "sha256": "a41c070f6374965b95de40a26c862c29d052a6d068f660d9b6f93908fb359424",
+      "bytes": 33
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-extended-bridge-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-extended-bridge.log": {
+      "sha256": "014c4768c9ae92672babe85cf44a79f7b646c1af005c273cdac0b6fd0c5d18eb",
+      "bytes": 54
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-exz-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-exz.log": {
+      "sha256": "96efcf5fb00a7242d718022db90670b09e10def555fe3b16c999c514edd37ed5",
+      "bytes": 37
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-format-bridge-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-format-bridge.log": {
+      "sha256": "37cbfaad5e0097852ce5d29e013b66557b90323999bc2820f78a79af2a46773e",
+      "bytes": 55
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-host-services-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-host-services.log": {
+      "sha256": "06f66938d295723d8a5bf28307e657c7512d41d2e4ad7ba125a11b3d708a9b2e",
+      "bytes": 43
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-platform-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-platform-process.log": {
+      "sha256": "459d548f5659ea7cbedeb5d2e9678fb4174ff67363c660e19a636183f10120d8",
+      "bytes": 154
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-platform.log": {
+      "sha256": "4fb3cfb407344189faee4a62b24c32064e092de66ff5adb44052a2c9778e46db",
+      "bytes": 32
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-preprocessor-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-ordinary-preprocessor.log": {
+      "sha256": "a747bc63ac4b857f1aa53f620889ad183f07845f179dde4148717413131edca0",
+      "bytes": 55
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-parrot-patches.log": {
+      "sha256": "b5bfaf9996d1b21358a7959031e43e0e20a09e01dc0359c794fa2770729f99ac",
+      "bytes": 417
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-parrot-sanitizer-build.log": {
+      "sha256": "4e4a948d2713d348d9357e50082c19a86bb8e814b07acf20ab947dd2799e4e23",
+      "bytes": 300210
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-parrot-sanitizer-configure.log": {
+      "sha256": "9c8d736f4e9e2cb34758eb5820633c759b76b0d0dd994a7fefb1334fa4f2d882",
+      "bytes": 5597
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components-parrot-sanitizer-symbols.log": {
+      "sha256": "b418fce83967af0125d8ef9d8adb90978063daf54dc96bc9689ced6e2a996883",
+      "bytes": 83137
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components.json": {
+      "sha256": "0bd2c8f1f24bb281c2ccbf5c7c40824e2019a82ecfcd87820bb152da0b36ea4a",
+      "bytes": 501
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-components.log": {
+      "sha256": "1a7248a4610e48078f6dbc4521114c933c01b1caa7ec391c66e77a0b5ac6f7a5",
+      "bytes": 214
+    },
+    "qualification-08-interrupted-http2/project/evidence/native-evidence.log": {
+      "sha256": "33b4c0133515c99836d4ddc12af561ee81cd0884f5d090e85f404cfcf8bd5f95",
+      "bytes": 5794
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-backend-asan-ubsan-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-backend-asan-ubsan.log": {
+      "sha256": "5b415d8d9938212558c1ffa4e38aeb41fda58d0f4b3c99367c0c9bd569a7c6c3",
+      "bytes": 37
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-backend-disabled-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-backend-disabled.log": {
+      "sha256": "01fb9739364681bf067821e641633f7aa7e5c9196c35ba4403b9b21cc0e9e663",
+      "bytes": 35
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-backend-ordinary-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-backend-ordinary.log": {
+      "sha256": "5b415d8d9938212558c1ffa4e38aeb41fda58d0f4b3c99367c0c9bd569a7c6c3",
+      "bytes": 37
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-backend.log": {
+      "sha256": "55fa8600d5f422adbb5ceb368717e5ccf55385d983f4caa2403e3971987fbcbc",
+      "bytes": 751
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-qualification.json": {
+      "sha256": "74352341b891487f97956e863cc8fa0c486ce3c67a375356fb2276cba4145226",
+      "bytes": 222352
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-resource-asan-ubsan-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-resource-asan-ubsan.log": {
+      "sha256": "d787533dfe8f03505785ecc71ee1c42c6402661bb6d78fd702033670d9d28873",
+      "bytes": 103
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-resource-ordinary-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-resource-ordinary.log": {
+      "sha256": "d787533dfe8f03505785ecc71ee1c42c6402661bb6d78fd702033670d9d28873",
+      "bytes": 103
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-resource-tsan-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-resource-tsan.log": {
+      "sha256": "d787533dfe8f03505785ecc71ee1c42c6402661bb6d78fd702033670d9d28873",
+      "bytes": 103
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-ssh-snmp-asan-ubsan.log": {
+      "sha256": "1205bdc005e5c2df8ec5f11172d0d669d37d4500809bb87b5c75dc99871d0bdd",
+      "bytes": 766
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-test_backend_services.log": {
+      "sha256": "866186c8c412e1e255b1db09584c2d685de0163424e985a467be9417f9749298",
+      "bytes": 108
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-test_database.log": {
+      "sha256": "27737242328542eefa9f3d90bc1adf84421f5457330578eb01792507b090897e",
+      "bytes": 243
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-test_network_transfer.log": {
+      "sha256": "fe2cce39436e19420f89807de587db6cc1e3eca1cbadaa981b5adbdb9513ef71",
+      "bytes": 6217
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-test_noncopyable.log": {
+      "sha256": "27363af50ca11b48324594df0bd4f44a7ed01ced7b96fe212cea2c140903e7ef",
+      "bytes": 2495
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-test_ssh_snmp.log": {
+      "sha256": "927b3103f9e25ed8dc7566e01a9c4d565324fd707e2e938b978a92bd8af587e9",
+      "bytes": 1382
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-test_tls_quic.log": {
+      "sha256": "6e36fe3c12bd897bf8a2b72fcdc4627e3849794fe7182dddef4ac050f7f51dca",
+      "bytes": 732
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-test_web_backend.log": {
+      "sha256": "2cd26ff15c6c9e2c763f0940509ea3662da8c05d46b9ee29f2b153867995545f",
+      "bytes": 114
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-web-asan-ubsan-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-web-asan-ubsan.log": {
+      "sha256": "81df6b3ebb01ebc01edb7da55088012d0ed95fe92f70730ed0c8d25d24f9da1b",
+      "bytes": 33
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-web-ordinary-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qualification-08-interrupted-http2/project/evidence/network-web-ordinary.log": {
+      "sha256": "81df6b3ebb01ebc01edb7da55088012d0ed95fe92f70730ed0c8d25d24f9da1b",
+      "bytes": 33
+    },
+    "qualification-08-interrupted-http2/project/evidence/numeric-edges.json": {
+      "sha256": "5401e3f36e4853d9aefddaf8555ab9a7a69a861032cd1bff31551cb9995f9128",
+      "bytes": 244827
+    },
+    "qualification-08-interrupted-http2/project/evidence/numeric-edges.log": {
+      "sha256": "d74b9f4093044334e974656e53f1dba93f675f3cf874f1c573e8693b35518412",
+      "bytes": 443
+    },
+    "qualification-08-interrupted-http2/project/evidence/original-conformance.json": {
+      "sha256": "fba88b11ca403bc122f3c8df9ec6e72d2a08e20f0af20049336801eaa1ad004e",
+      "bytes": 24211
+    },
+    "qualification-08-interrupted-http2/project/evidence/original-examples-inventory.json": {
+      "sha256": "9485a18954518d2e0d9564554229008deb362b4fa7d95fec97b82df5a33b086b",
+      "bytes": 264233
+    },
+    "qualification-08-interrupted-http2/project/evidence/original-examples-inventory.log": {
+      "sha256": "346f0bf803077f0c4c1402ee2788fc51b05cd22248430a9328bc7a9078b5060e",
+      "bytes": 3358
+    },
+    "qualification-08-interrupted-http2/project/evidence/original-language-replay.json": {
+      "sha256": "8465db2e897f5144d10cb0329e76176aa6debf0d0ad8d17507ed1a55618a2c2c",
+      "bytes": 70365
+    },
+    "qualification-08-interrupted-http2/project/evidence/original-language-replay.log": {
+      "sha256": "38112cb100ef77c76e6a4ac87bc3ade199d44de9fda006cde595edcb6aad9e4f",
+      "bytes": 1977
+    },
+    "qualification-08-interrupted-http2/project/evidence/original-preprocessor-replay.json": {
+      "sha256": "db372b9ca93303d92903164199167378dff6cfadef367c0b51a8d43dce11e9c0",
+      "bytes": 13476
+    },
+    "qualification-08-interrupted-http2/project/evidence/original-preprocessor-replay.log": {
+      "sha256": "c196fce079bbb007624721729f2c647f642794e980320fd49e7f4533a95d4487",
+      "bytes": 94
+    },
+    "qualification-08-interrupted-http2/project/evidence/original-semantic-probes.log": {
+      "sha256": "67cb2fd6c8f2160f818ce389b1adf4d67c4f82fb8a29082e7676259c8fe54b96",
+      "bytes": 190
+    },
+    "qualification-08-interrupted-http2/project/evidence/parrot-patches.log": {
+      "sha256": "2f0f017dcf45d2057dc16b1fa8556bfb75f0936c96ce157f3a8ac57e67fd9589",
+      "bytes": 1917
+    },
+    "qualification-08-interrupted-http2/project/evidence/preprocessor.log": {
+      "sha256": "a32373fe9ce9ab1054090f5c415ffb67d3b0697ce1a9a5f2678c98c10a7d8234",
+      "bytes": 1603
+    },
+    "qualification-08-interrupted-http2/project/evidence/release-evidence.log": {
+      "sha256": "430cc10625b6477c6ec6c7f564ad98ca97894159e5111c36b588c9686eabf740",
+      "bytes": 4724
+    },
+    "qualification-08-interrupted-http2/project/evidence/stdlib-replay-report.json": {
+      "sha256": "0d1b9f4ba4d649621aba9235a65aeaf9aa6f0b3ca2c912e0a74122027b09a8a5",
+      "bytes": 9975
+    },
+    "qualification-08-interrupted-http2/project/evidence/stdlib-replay.log": {
+      "sha256": "ae9f44ec5426f3ad18217ec08a190f73e51f9d70b49361ed1f1ad2d1c8976603",
+      "bytes": 1553
+    },
+    "qualification-08-interrupted-http2/project/evidence/sys-compatibility.log": {
+      "sha256": "5516ea3861ae1b74b8a1813ab9b21e162e18a398d857902b1431761cec42d70e",
+      "bytes": 1087
+    },
+    "qualification-08-interrupted-http2/project/evidence/sys-extended.log": {
+      "sha256": "2465a6c10f9a774bce03a5ccde6dc48aaed2cf1739950eada94c91e5b75a986d",
+      "bytes": 1206
+    },
+    "qualification-08-interrupted-http2/project/evidence/sys-stdlib.log": {
+      "sha256": "05214f97b2b47672399d2e71360af30cb79a9d37d6e0744de316c2fa031ece43",
+      "bytes": 2668
+    },
+    "qualification-08-interrupted-http2/project/evidence/sys-stl.log": {
+      "sha256": "85b692a31b9102bcbf2e1932680815de5135cdce600af0d07bde24ac39fe7a5f",
+      "bytes": 1284
+    },
+    "qualification-08-interrupted-http2/project/evidence/tls-quic-details.json": {
+      "sha256": "92e22b6a83e5e91efedf9e090e6faa55ec037eb1f6516a4b6e2499c101ae11a0",
+      "bytes": 6029
+    },
+    "qualification-08-interrupted-http2/project/evidence/tool-bytecode-images.json": {
+      "sha256": "5af6592f7411f5c7bf8aa4596dcbfda0073d9b596cac4788af9e4111b56c4eea",
+      "bytes": 7255
+    },
+    "qualification-08-interrupted-http2/project/evidence/tool-images.log": {
+      "sha256": "b12393bc06818688f9d5c996b1b9f7c05b33101ed001bb1d2f0240c0758d0fb4",
+      "bytes": 3436
+    },
+    "qualification-08-interrupted-http2/qualification-08-aggregate.log": {
+      "sha256": "676c18c8e63f4597b5a3a987385e3fa1b4eb266a0b90b52c7f11642e84d8a039",
+      "bytes": 631
+    },
+    "qualification-08-interrupted-http2/qualification-08-freeze.json": {
+      "sha256": "81db2689c0c117856bb5bd45bbec2764fa6be274518a43244ff13bb06f551aaa",
+      "bytes": 6261
+    },
+    "qualification-08-interrupted-http2/qualification-08-launch.json": {
+      "sha256": "eebd9bdcf847fa087834e173997aecf9de4d09b85eb9152ac8e6a9f7f390f73b",
+      "bytes": 726
+    }
+  }
+}

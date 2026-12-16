@@ -1,0 +1,144 @@
+--- a/compilers/imcc/reg_alloc.c
++++ b/compilers/imcc/reg_alloc.c
+@@ -65,7 +65,7 @@
+         __attribute__nonnull__(1)
+         FUNC_MODIFIES(*unit);
+ 
+-static void compute_one_du_chain(ARGMOD(SymReg *r), ARGIN(IMC_Unit *unit))
++static void record_du_chain_use(ARGMOD(SymReg *r), ARGIN(Instruction *ins))
+         __attribute__nonnull__(1)
+         __attribute__nonnull__(2)
+         FUNC_MODIFIES(*r);
+@@ -128,9 +128,9 @@
+     , PARROT_ASSERT_ARG(unit))
+ #define ASSERT_ARGS_compute_du_chain __attribute__unused__ int _ASSERT_ARGS_CHECK = (\
+        PARROT_ASSERT_ARG(unit))
+-#define ASSERT_ARGS_compute_one_du_chain __attribute__unused__ int _ASSERT_ARGS_CHECK = (\
++#define ASSERT_ARGS_record_du_chain_use __attribute__unused__ int _ASSERT_ARGS_CHECK = (\
+        PARROT_ASSERT_ARG(r) \
+-    , PARROT_ASSERT_ARG(unit))
++    , PARROT_ASSERT_ARG(ins))
+ #define ASSERT_ARGS_first_avail __attribute__unused__ int _ASSERT_ARGS_CHECK = (\
+        PARROT_ASSERT_ARG(imcc) \
+     , PARROT_ASSERT_ARG(unit))
+@@ -528,12 +528,37 @@
+             lastbranch = ins;
+     }
+ 
+-    /* Compute du-chains for all symbolics */
+-    for (i = 0; i < unit->n_symbols; i++) {
++    /* CMotive 2026-12-08: scan operands instead of every instruction for
++     * every register. PCC calls may implicitly use preceding argument and
++     * following result instructions, so preserve the reference logic there. */
++    for (i = 0; i < unit->n_symbols; ++i) {
+         SymReg * const r = unit->reglist[i];
+-        compute_one_du_chain(r, unit);
+-
+-        /* what is this used for? -lt */
++        r->first_ins = NULL;
++        r->last_ins = NULL;
++        r->use_count = 0;
++        r->lhs_use_count = 0;
++    }
++    for (ins = unit->instructions; ins; ins = ins->next) {
++        int operand;
++        if (ins->type & ITPCCSUB) {
++            for (i = 0; i < unit->n_symbols; ++i)
++                record_du_chain_use(unit->reglist[i], ins);
++            continue;
++        }
++        for (operand = 0; operand < ins->symreg_count; ++operand) {
++            SymReg * const r = ins->symregs[operand];
++            if (REG_NEEDS_ALLOC(r))
++                record_du_chain_use(r, ins);
++            if (r->set == 'K') {
++                SymReg *key;
++                for (key = r->nextkey; key; key = key->nextkey)
++                    if (key->reg && REG_NEEDS_ALLOC(key->reg))
++                        record_du_chain_use(key->reg, ins);
++            }
++        }
++    }
++    for (i = 0; i < unit->n_symbols; ++i) {
++        SymReg * const r = unit->reglist[i];
+         if (r->type == VTIDENTIFIER
+         &&  lastbranch
+         &&  r->last_ins
+@@ -544,50 +569,37 @@
+ 
+ /*
+ 
+-=item C<static void compute_one_du_chain(SymReg *r, IMC_Unit *unit)>
+-
+-Compute the DU-chain for one register within the compilation unit.
+-
+-=cut
+-
+-*/
+-
+-static void
+-compute_one_du_chain(ARGMOD(SymReg *r), ARGIN(IMC_Unit *unit))
+-{
+-    ASSERT_ARGS(compute_one_du_chain)
+-    Instruction * ins;
+-
+-    /* We cannot rely on computing the value of r->first when parsing,
+-     * since the situation can be changed at any time by the register
+-     * allocation algorithm */
+-    r->first_ins     = NULL;
+-    r->use_count     = 0;
+-    r->lhs_use_count = 0;
+-
+-    for (ins = unit->instructions; ins; ins = ins->next) {
+-        const int rw = instruction_writes(ins, r);
+-
+-        if (rw || instruction_reads(ins, r)) {
+-            if (!r->first_ins)
+-                r->first_ins = ins;
+-
+-            r->last_ins = ins;
+-
+-            if (rw)
+-                r->lhs_use_count++;
+-
++=item C<static void record_du_chain_use(SymReg *r, Instruction *ins)>
++
++Record one instruction's use of a register, counting repeated operands once.
++The existing read/write predicates remain the source of operand semantics.
++
++=cut
++
++*/
++
++static void
++record_du_chain_use(ARGMOD(SymReg *r), ARGIN(Instruction *ins))
++{
++    ASSERT_ARGS(record_du_chain_use)
++    int rw;
++    if (r->last_ins == ins)
++        return;
++    rw = instruction_writes(ins, r);
++    if (rw || instruction_reads(ins, r)) {
++        if (!r->first_ins)
++            r->first_ins = ins;
++        r->last_ins = ins;
++        if (rw)
++            r->lhs_use_count++;
++        r->use_count++;
++        if (r->reg) {
++            r->lhs_use_count++;
+             r->use_count++;
+-
+-            /* if this symbol is used in a different scope
+-             * assume usage */
+-            if (r->reg) {
+-                r->lhs_use_count++;
+-                r->use_count++;
+-            }
+         }
+     }
+ }
++
+ 
+ /*
+ 

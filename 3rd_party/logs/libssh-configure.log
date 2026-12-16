@@ -1,0 +1,312 @@
+-- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Performing Test REQUIRED_FLAGS_WERROR
+-- Performing Test REQUIRED_FLAGS_WERROR - Success
+-- Performing Test WITH_WPEDANTIC_FLAG
+-- Performing Test WITH_WPEDANTIC_FLAG - Success
+-- Performing Test WITH_WALL_FLAG
+-- Performing Test WITH_WALL_FLAG - Success
+-- Performing Test WITH_WSHADOW_FLAG
+-- Performing Test WITH_WSHADOW_FLAG - Success
+-- Performing Test WITH_WMISSING_PROTOTYPES_FLAG
+-- Performing Test WITH_WMISSING_PROTOTYPES_FLAG - Success
+-- Performing Test WITH_WCAST_ALIGN_FLAG
+-- Performing Test WITH_WCAST_ALIGN_FLAG - Success
+-- Performing Test WITH_WERROR_ADDRESS_FLAG
+-- Performing Test WITH_WERROR_ADDRESS_FLAG - Success
+-- Performing Test WITH_WSTRICT_PROTOTYPES_FLAG
+-- Performing Test WITH_WSTRICT_PROTOTYPES_FLAG - Success
+-- Performing Test WITH_WERROR_STRICT_PROTOTYPES_FLAG
+-- Performing Test WITH_WERROR_STRICT_PROTOTYPES_FLAG - Success
+-- Performing Test WITH_WWRITE_STRINGS_FLAG
+-- Performing Test WITH_WWRITE_STRINGS_FLAG - Success
+-- Performing Test WITH_WERROR_WRITE_STRINGS_FLAG
+-- Performing Test WITH_WERROR_WRITE_STRINGS_FLAG - Success
+-- Performing Test WITH_WERROR_IMPLICIT_FUNCTION_DECLARATION_FLAG
+-- Performing Test WITH_WERROR_IMPLICIT_FUNCTION_DECLARATION_FLAG - Success
+-- Performing Test WITH_WPOINTER_ARITH_FLAG
+-- Performing Test WITH_WPOINTER_ARITH_FLAG - Success
+-- Performing Test WITH_WERROR_POINTER_ARITH_FLAG
+-- Performing Test WITH_WERROR_POINTER_ARITH_FLAG - Success
+-- Performing Test WITH_WDECLARATION_AFTER_STATEMENT_FLAG
+-- Performing Test WITH_WDECLARATION_AFTER_STATEMENT_FLAG - Success
+-- Performing Test WITH_WERROR_DECLARATION_AFTER_STATEMENT_FLAG
+-- Performing Test WITH_WERROR_DECLARATION_AFTER_STATEMENT_FLAG - Success
+-- Performing Test WITH_WRETURN_TYPE_FLAG
+-- Performing Test WITH_WRETURN_TYPE_FLAG - Success
+-- Performing Test WITH_WERROR_RETURN_TYPE_FLAG
+-- Performing Test WITH_WERROR_RETURN_TYPE_FLAG - Success
+-- Performing Test WITH_WUNINITIALIZED_FLAG
+-- Performing Test WITH_WUNINITIALIZED_FLAG - Success
+-- Performing Test WITH_WERROR_UNINITIALIZED_FLAG
+-- Performing Test WITH_WERROR_UNINITIALIZED_FLAG - Success
+-- Performing Test WITH_WIMPLICIT_FALLTHROUGH_FLAG
+-- Performing Test WITH_WIMPLICIT_FALLTHROUGH_FLAG - Success
+-- Performing Test WITH_WERROR_STRICT_OVERFLOW_FLAG
+-- Performing Test WITH_WERROR_STRICT_OVERFLOW_FLAG - Success
+-- Performing Test WITH_WSTRICT_OVERFLOW_2_FLAG
+-- Performing Test WITH_WSTRICT_OVERFLOW_2_FLAG - Success
+-- Performing Test WITH_WNO_FORMAT_ZERO_LENGTH_FLAG
+-- Performing Test WITH_WNO_FORMAT_ZERO_LENGTH_FLAG - Success
+-- Performing Test WITH_WMISSING_FIELD_INITIALIZERS_FLAG
+-- Performing Test WITH_WMISSING_FIELD_INITIALIZERS_FLAG - Success
+-- Performing Test WITH_WSIGN_COMPARE_FLAG
+-- Performing Test WITH_WSIGN_COMPARE_FLAG - Success
+-- Performing Test WITH_WOLD_STYLE_DEFINITION_FLAG
+-- Performing Test WITH_WOLD_STYLE_DEFINITION_FLAG - Success
+-- Performing Test WITH_WERROR_OLD_STYLE_DEFINITION_FLAG
+-- Performing Test WITH_WERROR_OLD_STYLE_DEFINITION_FLAG - Success
+-- Performing Test WITH_WIMPLICIT_INT_FLAG
+-- Performing Test WITH_WIMPLICIT_INT_FLAG - Success
+-- Performing Test WITH_WERROR_IMPLICIT_INT_FLAG
+-- Performing Test WITH_WERROR_IMPLICIT_INT_FLAG - Success
+-- Performing Test WITH_WINT_CONVERSION_FLAG
+-- Performing Test WITH_WINT_CONVERSION_FLAG - Success
+-- Performing Test WITH_WERROR_INT_CONVERSION_FLAG
+-- Performing Test WITH_WERROR_INT_CONVERSION_FLAG - Success
+-- Performing Test WITH_WERROR_UNUSED_VARIABLE_FLAG
+-- Performing Test WITH_WERROR_UNUSED_VARIABLE_FLAG - Success
+-- Performing Test REQUIRED_FLAGS_WFORMAT
+-- Performing Test REQUIRED_FLAGS_WFORMAT - Success
+-- Performing Test WITH_WFORMAT_SECURITY_FLAG
+-- Performing Test WITH_WFORMAT_SECURITY_FLAG - Success
+-- Performing Test WITH_WERROR_FORMAT_SECURITY_FLAG
+-- Performing Test WITH_WERROR_FORMAT_SECURITY_FLAG - Success
+-- Performing Test WITH_FNO_COMMON_FLAG
+-- Performing Test WITH_FNO_COMMON_FLAG - Success
+-- Performing Test WITH_STACK_PROTECTOR_STRONG
+-- Performing Test WITH_STACK_PROTECTOR_STRONG - Success
+-- Performing Test WITH_STACK_CLASH_PROTECTION
+-- Performing Test WITH_STACK_CLASH_PROTECTION - Success
+-- Performing Test WITH_WNO_DEPRECATED_DECLARATIONS_FLAG
+-- Performing Test WITH_WNO_DEPRECATED_DECLARATIONS_FLAG - Success
+-- Found ZLIB: /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib/libz.so (found version "1.4")
+-- Found OpenSSL: /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib/libcrypto.so (found suitable version "3.5.10", minimum required is "1.1.1")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found Python: /usr/bin/python3.13 (found version "3.13.5") found components: Interpreter
+-- Could not find `abimap` in PATH. It can be found in PyPI as `abimap` (try `pip install abimap`)
+-- Could NOT find ABIMap (missing: ABIMAP_EXECUTABLE) (Required is at least version "0.4.0")
+-- Performing Test WITH_VISIBILITY_HIDDEN
+-- Performing Test WITH_VISIBILITY_HIDDEN - Success
+-- Looking for argp_parse
+-- Looking for argp_parse - found
+-- Looking for argp.h
+-- Looking for argp.h - found
+-- Looking for pty.h
+-- Looking for pty.h - found
+-- Looking for utmp.h
+-- Looking for utmp.h - found
+-- Looking for termios.h
+-- Looking for termios.h - found
+-- Looking for unistd.h
+-- Looking for unistd.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for util.h
+-- Looking for util.h - not found
+-- Looking for libutil.h
+-- Looking for libutil.h - not found
+-- Looking for sys/time.h
+-- Looking for sys/time.h - found
+-- Looking for sys/utime.h
+-- Looking for sys/utime.h - not found
+-- Looking for sys/param.h
+-- Looking for sys/param.h - found
+-- Looking for arpa/inet.h
+-- Looking for arpa/inet.h - found
+-- Looking for byteswap.h
+-- Looking for byteswap.h - found
+-- Looking for glob.h
+-- Looking for glob.h - found
+-- Looking for valgrind/valgrind.h
+-- Looking for valgrind/valgrind.h - not found
+-- Looking for ifaddrs.h
+-- Looking for ifaddrs.h - found
+-- Looking for openssl/des.h
+-- Looking for openssl/des.h - found
+-- Looking for openssl/aes.h
+-- Looking for openssl/aes.h - found
+-- Looking for openssl/ecdh.h
+-- Looking for openssl/ecdh.h - found
+-- Looking for openssl/ec.h
+-- Looking for openssl/ec.h - found
+-- Looking for openssl/ecdsa.h
+-- Looking for openssl/ecdsa.h - found
+-- Looking for EVP_KDF_CTX_new_id
+-- Looking for EVP_KDF_CTX_new_id - not found
+-- Looking for EVP_KDF_CTX_new
+-- Looking for EVP_KDF_CTX_new - found
+-- Looking for FIPS_mode
+-- Looking for FIPS_mode - not found
+-- Looking for RAND_priv_bytes
+-- Looking for RAND_priv_bytes - found
+-- Looking for EVP_chacha20
+-- Looking for EVP_chacha20 - found
+-- Looking for isblank
+-- Looking for isblank - found
+-- Looking for strncpy
+-- Looking for strncpy - found
+-- Looking for strndup
+-- Looking for strndup - found
+-- Looking for strtoull
+-- Looking for strtoull - found
+-- Looking for explicit_bzero
+-- Looking for explicit_bzero - found
+-- Looking for memset_explicit
+-- Looking for memset_explicit - not found
+-- Looking for memset_s
+-- Looking for memset_s - not found
+-- Performing Test HAVE_GLOB_GL_FLAGS_MEMBER
+-- Performing Test HAVE_GLOB_GL_FLAGS_MEMBER - Success
+-- Looking for glob
+-- Looking for glob - found
+-- Looking for vsnprintf
+-- Looking for vsnprintf - found
+-- Looking for snprintf
+-- Looking for snprintf - found
+-- Looking for poll
+-- Looking for poll - found
+-- Looking for select
+-- Looking for select - found
+-- Looking for getaddrinfo
+-- Looking for getaddrinfo - found
+-- Looking for ntohll
+-- Looking for ntohll - not found
+-- Looking for htonll
+-- Looking for htonll - not found
+-- Looking for clock_gettime in rt
+-- Looking for clock_gettime in rt - found
+-- Looking for forkpty in util
+-- Looking for forkpty in util - found
+-- Looking for cfmakeraw
+-- Looking for cfmakeraw - found
+-- Looking for __strtoull
+-- Looking for __strtoull - not found
+-- Performing Test HAVE_GCC_THREAD_LOCAL_STORAGE
+-- Performing Test HAVE_GCC_THREAD_LOCAL_STORAGE - Success
+-- Performing Test HAVE_MSC_THREAD_LOCAL_STORAGE
+-- Performing Test HAVE_MSC_THREAD_LOCAL_STORAGE - Failed
+-- Performing Test HAVE_CONSTRUCTOR_ATTRIBUTE
+-- Performing Test HAVE_CONSTRUCTOR_ATTRIBUTE - Success
+-- Performing Test HAVE_DESTRUCTOR_ATTRIBUTE
+-- Performing Test HAVE_DESTRUCTOR_ATTRIBUTE - Success
+-- Performing Test HAVE_FALLTHROUGH_ATTRIBUTE
+-- Performing Test HAVE_FALLTHROUGH_ATTRIBUTE - Success
+-- Performing Test HAVE_WEAK_ATTRIBUTE
+-- Performing Test HAVE_WEAK_ATTRIBUTE - Success
+-- Performing Test HAVE_UNUSED_ATTRIBUTE
+-- Performing Test HAVE_UNUSED_ATTRIBUTE - Success
+CMake Warning (policy) at ConfigureChecks.cmake:391 (check_c_source_compiles):
+  Policy CMP0219 is not set: Macro invocations preserve backslashes in
+  arguments.  Run "cmake --help-policy CMP0219" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+
+  Command "CHECK_C_SOURCE_COMPILES" called with arguments containing
+  backslashes.
+
+  Since the policy is not set, backslashes in the arguments:
+
+   "
+
+  #include <string.h>
+
+
+
+  int main(void)
+
+  {
+
+      char buf[] = "This is some content";
+
+
+
+      memset(buf, '\\0', sizeof(buf)); __asm__ volatile("" : : "g"(&buf) : "memory");
+
+
+
+      return 0;
+
+  }"
+
+  will be interpreted as escape sequences for compatibility.
+
+  Set the policy to NEW to instead pass
+
+   "
+
+  #include <string.h>
+
+
+
+  int main(void)
+
+  {
+
+      char buf[] = "This is some content";
+
+
+
+      memset(buf, '\\\\0', sizeof(buf)); __asm__ volatile("" : : "g"(&buf) : "memory");
+
+
+
+      return 0;
+
+  }"
+
+  so that argument parsing will preserve the original values.
+Call Stack (most recent call first):
+  CMakeLists.txt:99 (include)
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- Performing Test HAVE_GCC_VOLATILE_MEMORY_PROTECTION
+-- Performing Test HAVE_GCC_VOLATILE_MEMORY_PROTECTION - Success
+-- Performing Test HAVE_COMPILER__FUNC__
+-- Performing Test HAVE_COMPILER__FUNC__ - Success
+-- Performing Test HAVE_COMPILER__FUNCTION__
+-- Performing Test HAVE_COMPILER__FUNCTION__ - Success
+-- Performing Test HAVE_LD_VERSION_SCRIPT
+-- Performing Test HAVE_LD_VERSION_SCRIPT - Success
+-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+-- Threads_FOUND=TRUE
+-- ********************************************
+-- ********** libssh build options : **********
+-- Build type: Release
+-- Coverage: 
+-- zlib support: ON
+-- libgcrypt support: OFF
+-- libmbedTLS support: OFF
+-- libnacl support: OFF
+-- SFTP support: ON
+-- Server support : ON
+-- GSSAPI support : OFF
+-- GEX support : ON
+-- Support insecure none cipher and MAC : OFF
+-- Support exec : OFF
+-- Pcap debugging support : OFF
+-- Build shared library: ON
+-- Unit testing: OFF
+-- Client code testing: OFF
+-- Blowfish cipher support: 
+-- PKCS #11 URI support: OFF
+-- With PKCS #11 provider support: OFF
+-- With FIDO2/U2F support: OFF
+-- Server code testing: OFF
+-- Public API documentation generation
+-- Benchmarks: OFF
+-- Symbol versioning: ON
+-- Allow ABI break: OFF
+-- Release is final: 
+-- Global client config: /etc/ssh/ssh_config
+-- Global bind config: /etc/ssh/libssh_server_config
+-- ********************************************
+-- Configuring done (35.5s)
+-- Generating done (0.1s)
+-- Build files have been written to: /workspace/scratch/59e80f5ccddf/network-dependency-work/build/libssh

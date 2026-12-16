@@ -1,0 +1,35 @@
+#####CMotive
+Package Quickstart;
+
+I32 main argc : I32 argv : Char** () {
+    If (argc < 3 || argc > 4) {
+        Println("usage: http-fetch.exz URL OUTPUT [CA_FILE]");
+        Return 1;
+    }
+    client : Sys::Network::HTTPClient;
+    output : Sys::File::File;
+    chunk : Char[4096];
+    client.Limits(3000, 10000, 65536, 16384);
+    client.AddHeader("Accept", "application/json");
+    If (argc == 4) { client.CAFile(argv[3]); }
+
+    If (client.Get(argv[1]) != 0) {
+        Println(client.ErrorText());
+        Return 2;
+    }
+    If (client.Status() < 200 || client.Status() >= 300) {
+        Println(client.Status());
+        Return 3;
+    }
+    If (!output.open(argv[2], "wb")) { Return 4; }
+    offset : Int32 = 0;
+    While (offset < client.BodySize()) {
+        count : Int32 = client.ReadBody(chunk, offset, 4096);
+        If (count <= 0 || output.write(chunk, count) != count) { Return 5; }
+        offset += count;
+    }
+    If (output.close() != 0) { Return 6; }
+    Println(offset);
+    Return 0;
+}
+#####CMotive-End

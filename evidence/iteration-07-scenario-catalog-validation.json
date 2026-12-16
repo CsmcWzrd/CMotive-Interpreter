@@ -1,0 +1,353 @@
+{
+  "schema": "cmotive-scenario-catalog-validation-v1",
+  "status": "PASS",
+  "scope": "Static catalog structure, preservation, row equality, CSV roundtrip and existing reference paths; no compiler, VM or qualification execution is claimed.",
+  "completed_at_utc": "2026-12-11T06:34:07.730032+00:00",
+  "python_version": "3.12.16",
+  "input_files": {
+    "docs/TEST-SCENARIOS.md": "d408a5a28a965b9558538cfe845c51ed0a6ba266ecef6e1e5c83f64775712c31",
+    "docs/TEST-SCENARIOS.csv": "0b0ceddcfaff482a47f2a173da0e6ed5e21a64243e393d55d515bfde19ce973e",
+    "docs/FORMATTED-OUTPUT.md": "cd70d8a7f45f53ec40573da2c0994262200441a792a075f5d17bd3d70baf54a8",
+    "evidence/iteration-06-scenario-baseline.csv": "6587ec2f3334d7cb8ac355de8056e1dca937a75b9d7de321e4329a595303fd1a"
+  },
+  "baseline": {
+    "git_commit": "cfc0e6678338a0e5ff1cd52d940fc33893b68311",
+    "path": "docs/TEST-SCENARIOS.csv",
+    "retained_path": "evidence/iteration-06-scenario-baseline.csv",
+    "sha256": "6587ec2f3334d7cb8ac355de8056e1dca937a75b9d7de321e4329a595303fd1a",
+    "sha256_verified": true,
+    "rows": 322
+  },
+  "csv_headers": [
+    "section",
+    "id",
+    "setup_action",
+    "required_result",
+    "automation",
+    "status"
+  ],
+  "scenario_count": 382,
+  "unique_id_count": 382,
+  "section_count": 19,
+  "sections": {
+    "1. Source envelope, encodings and filenames": 14,
+    "2. Include resolution and preprocessing": 15,
+    "3. Scalar semantics and numeric boundaries": 23,
+    "4. Functions, overloads, defaults and qualifiers": 20,
+    "5. Objects, arrays, control flow and destruction": 29,
+    "6. Module interfaces and archive linking": 11,
+    "7. EXZ container, XZ compression and byte padding": 14,
+    "8. Actual command bytecode and terminal dispatch": 18,
+    "9. Host service boundary and native resource lifetime": 13,
+    "10. Sys library behavior and independent algorithms": 21,
+    "11. Tasks, locks and scheduling": 18,
+    "12. Public embedding, callbacks and VM cleanup": 18,
+    "13. Native process, filesystem and installed layout": 12,
+    "14. Pinned sources, packages, evidence and repeatability": 16,
+    "15. Performance, endurance and failure recovery": 7,
+    "16. Class-value arrays and ownership": 40,
+    "17. Historical source-form compatibility": 14,
+    "18. Native evidence and ABI transition": 19,
+    "19. Typed multi-argument formatted output": 60
+  },
+  "status_counts": {
+    "Automated": 355,
+    "Automated; FIFO support required": 1,
+    "Automated; symlink portion requires host support": 2,
+    "Automated; allocator-fill portion requires glibc": 1,
+    "Automated with verified native artifact roles; each native target needs its own run": 2,
+    "Known defect": 1,
+    "Manual/native": 8,
+    "Automated; threaded SDK required": 1,
+    "Automated current export regression; broad upstream execution is historical": 1,
+    "Automated upstream; execution scope determined by matching receipt": 1,
+    "Blocked": 1,
+    "Historical five-patch run; AF_UNIX subcase blocked": 1,
+    "Linux Make tests executed; CMake execution unavailable here": 1,
+    "Automated; native Windows still required": 1,
+    "Automated check in runner; target execution pending": 1,
+    "Automated; final receipt requires the frozen inputs": 1,
+    "Manual release review": 1,
+    "Executed measurement": 2
+  },
+  "canonical_rows_sha256": "f590fa0261172d22aeca715a9149a47f2e70d918420755f209139f9b2e8e4295",
+  "markdown_csv_rows_identical": true,
+  "csv_roundtrip_rows_identical": true,
+  "prior_322_rows_unchanged_in_order": true,
+  "added_scenario_count": 60,
+  "added_ids": [
+    "FMT-001",
+    "FMT-002",
+    "FMT-003",
+    "FMT-004",
+    "FMT-005",
+    "FMT-006",
+    "FMT-007",
+    "FMT-008",
+    "FMT-009",
+    "FMT-010",
+    "FMT-011",
+    "FMT-012",
+    "FMT-013",
+    "FMT-014",
+    "FMT-015",
+    "FMT-016",
+    "FMT-017",
+    "FMT-018",
+    "FMT-019",
+    "FMT-020",
+    "FMT-021",
+    "FMT-022",
+    "FMT-023",
+    "FMT-024",
+    "FMT-025",
+    "FMT-026",
+    "FMT-027",
+    "FMT-028",
+    "FMT-029",
+    "FMT-030",
+    "FMT-031",
+    "FMT-032",
+    "FMT-033",
+    "FMT-034",
+    "FMT-035",
+    "FMT-036",
+    "FMT-037",
+    "FMT-038",
+    "FMT-039",
+    "FMT-040",
+    "FMT-041",
+    "FMT-042",
+    "FMT-043",
+    "FMT-044",
+    "FMT-045",
+    "FMT-046",
+    "FMT-047",
+    "FMT-048",
+    "FMT-049",
+    "FMT-050",
+    "FMT-051",
+    "FMT-052",
+    "FMT-053",
+    "FMT-054",
+    "FMT-055",
+    "FMT-056",
+    "FMT-057",
+    "FMT-058",
+    "FMT-059",
+    "FMT-060"
+  ],
+  "automation_index_code_count": 45,
+  "automation_path_count": 52,
+  "automation_paths": [
+    "tests/fixtures/parrot_callback/",
+    "tests/inventory_original_examples.py",
+    "tests/replay_original_language.py",
+    "tests/replay_original_preprocessor.py",
+    "tests/test_array_value_models.py",
+    "tests/test_class_value_arrays.py",
+    "tests/test_compiler_fuzz.c",
+    "tests/test_compiler_semantics.py",
+    "tests/test_distribution_tools.py",
+    "tests/test_driver_hardening.py",
+    "tests/test_extended_bridge.c",
+    "tests/test_exz.c",
+    "tests/test_exz.py",
+    "tests/test_format_bridge.c",
+    "tests/test_format_library.py",
+    "tests/test_formatted_output.py",
+    "tests/test_host_services.c",
+    "tests/test_integration.py",
+    "tests/test_language_completion.py",
+    "tests/test_legacy_compatibility.py",
+    "tests/test_main_arguments.py",
+    "tests/test_native_evidence.py",
+    "tests/test_native_launch.py",
+    "tests/test_numeric_edges.py",
+    "tests/test_original_conformance.py",
+    "tests/test_parrot_alarm.c",
+    "tests/test_parrot_bridge.c",
+    "tests/test_parrot_bridge_stress.c",
+    "tests/test_parrot_callback.c",
+    "tests/test_parrot_integer_ops.py",
+    "tests/test_parrot_lifetime.c",
+    "tests/test_parrot_lifetime_paths.c",
+    "tests/test_parrot_offsets.c",
+    "tests/test_parrot_patches.py",
+    "tests/test_parrot_random.c",
+    "tests/test_platform.c",
+    "tests/test_preprocessor.py",
+    "tests/test_preprocessor_native.c",
+    "tests/test_release_evidence.py",
+    "tests/test_stdlib_models.py",
+    "tests/test_stdlib_replay.py",
+    "tests/test_sys_compatibility.py",
+    "tests/test_sys_extended.py",
+    "tests/test_sys_stdlib.py",
+    "tests/test_sys_stl.py",
+    "tests/test_tool_images.py",
+    "tools/check_clean_build.py",
+    "tools/native_evidence.py",
+    "tools/qualify_linux.py",
+    "tools/qualify_native.py",
+    "tools/qualify_race.py",
+    "tools/qualify_sanitized_commands.py"
+  ],
+  "new_scenario_automation_codes_resolve": true,
+  "relative_link_count": 35,
+  "relative_link_count_by_document": {
+    "docs/TEST-SCENARIOS.md": 1,
+    "docs/FORMATTED-OUTPUT.md": 34
+  },
+  "relative_links": [
+    {
+      "document": "docs/TEST-SCENARIOS.md",
+      "target": "FORMATTED-OUTPUT.md"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../PRODUCTION-READINESS.json"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../VERIFICATION.md"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../stdlib/include/Sys/IO.HMOT"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../stdlib/include/Sys/Stdio.HMOT"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_formatted_output.py"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../src/compiler.c"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_formatted_output.py"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_format_library.py"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_format_library.py"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_formatted_output.py"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../src/host_services.c"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_host_services.c"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_formatted_output.py"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_host_services.c"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../src/host_services.h"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_host_services.c"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../src/host_bridge.c"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_format_library.py"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_format_bridge.c"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_formatted_output.py"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_host_services.c"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../stdlib/include/Sys/IO.HMOT"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_format_library.py"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../src/compiler.c"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_formatted_output.py"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_sys_stdlib.py"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_format_library.py"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "EXZ-FORMAT.md"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "ORIGINAL-LANGUAGE-BOUNDARIES.md"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "PRODUCTION-FOLLOWUP.md"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_formatted_output.py"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_format_library.py"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_format_bridge.c"
+    },
+    {
+      "document": "docs/FORMATTED-OUTPUT.md",
+      "target": "../tests/test_host_services.c"
+    }
+  ],
+  "missing_reference_paths": [],
+  "reference_check_limits": "Automation index paths and relative Markdown target files were checked. Link anchors were not resolved. Historical free-text manual/upstream automation descriptions remain unchanged; no fixture-level execution result is inferred.",
+  "reproduction_cwd": "project root",
+  "reproduction_prerequisite": "Current documented project files and evidence/iteration-06-scenario-baseline.csv. No Git checkout or Git executable is required.",
+  "validation_command": [
+    "python3",
+    "-c",
+    "import csv, hashlib, io, json, platform, re\nfrom collections import Counter\nfrom datetime import datetime, timezone\nfrom pathlib import Path\n\nroot = Path.cwd()\nheaders = ['section', 'id', 'setup_action', 'required_result', 'automation', 'status']\nmd_path = Path('docs/TEST-SCENARIOS.md')\ncsv_path = Path('docs/TEST-SCENARIOS.csv')\nformat_path = Path('docs/FORMATTED-OUTPUT.md')\nmd_bytes = md_path.read_bytes()\ncsv_bytes = csv_path.read_bytes()\ntext = md_bytes.decode('utf-8')\nreader = csv.DictReader(io.StringIO(csv_bytes.decode('utf-8')))\nassert reader.fieldnames == headers, reader.fieldnames\nrows = list(reader)\nassert all(set(row) == set(headers) and all(value is not None for value in row.values()) for row in rows)\nsection = None\nmd_rows = []\nsection_headers = []\nfor line in text.splitlines():\n    match = re.match(r'^## (\\d+\\. .+)$', line)\n    if match:\n        section = match.group(1)\n        section_headers.append(section)\n    elif line.startswith('## '):\n        section = None\n    if re.match(r'^\\|\\s+[A-Z][A-Z0-9]*-\\d{3}\\s+\\|', line):\n        cells = [cell.strip() for cell in line.split('|')[1:-1]]\n        assert section and len(cells) == 5, (section, cells)\n        md_rows.append(dict(zip(headers, [section] + cells)))\nassert rows == md_rows, 'Markdown and CSV rows differ'\nids = [row['id'] for row in rows]\nassert len(rows) == 382 and len(set(ids)) == 382\nsections = Counter(row['section'] for row in rows)\nassert len(sections) == 19 and list(sections) == section_headers\nroundtrip = io.StringIO(newline='')\nwriter = csv.DictWriter(roundtrip, fieldnames=headers, lineterminator='\\n')\nwriter.writeheader()\nwriter.writerows(rows)\nassert list(csv.DictReader(io.StringIO(roundtrip.getvalue()))) == rows\nbaseline_commit = 'cfc0e6678338a0e5ff1cd52d940fc33893b68311'\nbaseline_path = Path('evidence/iteration-06-scenario-baseline.csv')\nbaseline_bytes = baseline_path.read_bytes()\nif hashlib.sha256(baseline_bytes).hexdigest() != '6587ec2f3334d7cb8ac355de8056e1dca937a75b9d7de321e4329a595303fd1a':\n    raise RuntimeError('Retained iteration-06 baseline digest mismatch')\nbaseline = list(csv.DictReader(io.StringIO(baseline_bytes.decode('utf-8'))))\nassert len(baseline) == 322\nassert rows[:len(baseline)] == baseline, 'Prior scenario rows changed or reordered'\nadded = rows[len(baseline):]\nassert [row['id'] for row in added] == ['FMT-%03d' % i for i in range(1, 61)]\nindex = text.split('## Automation index\\n', 1)[1].split('\\n## ', 1)[0]\ncodes = {}\nfor line in index.splitlines():\n    if re.match(r'^\\| [A-Z]+ \\|', line):\n        cells = [cell.strip() for cell in line.split('|')[1:-1]]\n        assert len(cells) == 3 and cells[0] not in codes\n        codes[cells[0]] = cells[1]\nautomation_paths = sorted(set(re.findall(r'`((?:tests|tools)/[^`]+)`', index)))\nassert len(automation_paths) == 52\nassert all((root / name).exists() for name in automation_paths)\nfor row in added:\n    assert all(code.strip() in codes for code in row['automation'].split(',')), row\nlinks = []\nfor path in (md_path, format_path):\n    for link in re.findall(r'\\]\\(([^)]+)\\)', path.read_text()):\n        target = link.split('#', 1)[0]\n        assert target and not re.match(r'^[a-zA-Z]+:', target), link\n        assert (path.parent / target).exists(), (str(path), link)\n        links.append({'document': str(path), 'target': link})\ncanonical_rows = json.dumps(rows, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()\ndef digest(data):\n    return hashlib.sha256(data).hexdigest()\nreceipt = {\n    'schema': 'cmotive-scenario-catalog-validation-v1',\n    'status': 'PASS',\n    'scope': 'Static catalog structure, preservation, row equality, CSV roundtrip and existing reference paths; no compiler, VM or qualification execution is claimed.',\n    'completed_at_utc': datetime.now(timezone.utc).isoformat(),\n    'python_version': platform.python_version(),\n    'input_files': {str(md_path): digest(md_bytes), str(csv_path): digest(csv_bytes), str(format_path): digest(format_path.read_bytes()), str(baseline_path): digest(baseline_bytes)},\n    'baseline': {'git_commit': baseline_commit, 'path': str(csv_path), 'retained_path': str(baseline_path), 'sha256': digest(baseline_bytes), 'sha256_verified': True, 'rows': len(baseline)},\n    'csv_headers': headers,\n    'scenario_count': len(rows),\n    'unique_id_count': len(set(ids)),\n    'section_count': len(sections),\n    'sections': dict(sections),\n    'status_counts': dict(Counter(row['status'] for row in rows)),\n    'canonical_rows_sha256': digest(canonical_rows),\n    'markdown_csv_rows_identical': True,\n    'csv_roundtrip_rows_identical': True,\n    'prior_322_rows_unchanged_in_order': True,\n    'added_scenario_count': len(added),\n    'added_ids': [row['id'] for row in added],\n    'automation_index_code_count': len(codes),\n    'automation_path_count': len(automation_paths),\n    'automation_paths': automation_paths,\n    'new_scenario_automation_codes_resolve': True,\n    'relative_link_count': len(links),\n    'relative_link_count_by_document': dict(Counter(item['document'] for item in links)),\n    'relative_links': links,\n    'missing_reference_paths': [],\n    'reference_check_limits': 'Automation index paths and relative Markdown target files were checked. Link anchors were not resolved. Historical free-text manual/upstream automation descriptions remain unchanged; no fixture-level execution result is inferred.',\n    'reproduction_cwd': 'project root',\n    'reproduction_prerequisite': 'Current documented project files and evidence/iteration-06-scenario-baseline.csv. No Git checkout or Git executable is required.'\n}\nprint(json.dumps(receipt, indent=2, ensure_ascii=False))\n"
+  ]
+}

@@ -1,0 +1,6 @@
+#####CMotive
+Class Item{Public{~Item(){Throw 9;}}};
+Void* Work p:Void*(){Println("work ran");Return Null;}
+I32 main(){Try{item:Item;Return 0;}Catch code:I32{If(code!=9){Return 1;}}
+Println("recovered");t:Void*=cmotive_sys_thread_start((Void*)Work,Null);cmotive_sys_thread_join(t);Return 0;}
+#####CMotive-End

@@ -1,0 +1,163 @@
+--- development-checkpoint/RETAIN-QUALIFICATION-EVIDENCE.py
++++ current/RETAIN-QUALIFICATION-EVIDENCE.py
+@@ -124,10 +124,38 @@
+     mode: int
+     # Each tuple binds a materialized file link to its original target text.
+     links: tuple = ()
++    root: Path | None = None
++
++
++def file_link_target(root, link, target):
++    """Resolve file-alias text without escaping or crossing directory links.
++
++    Autotools creates confined aliases such as .libs/libcurl.la ->
++    ../libcurl.la. Parent components are permitted only in this resolver;
++    archive member names and receipt paths remain canonical. Visit every
++    intermediate directory before processing a later parent component, rather
++    than normalizing away a directory symlink or a nonexistent directory.
++    """
++    if Path(target).is_absolute():
++        return root / relative_receipt_path(root, target)
++    parts = target.split("/")
++    current = link.parent
++    for index, part in enumerate(parts):
++        if part == "..":
++            plain_directory(root, current)
++            require(current != root, "file symlink target escapes the project: " + str(link))
++            current = current.parent
++        else:
++            member_name(part)
++            current /= part
++            if index < len(parts) - 1:
++                plain_directory(root, current)
++    member_name(current.relative_to(root).as_posix())
++    return current
+ 
+ 
+ def file_source(root, name):
+-    """Materialize only regular files or confined canonical file symlinks."""
++    """Materialize only regular files or confined checked file symlinks."""
+     path = root / member_name(name)
+     links = []
+     seen = set()
+@@ -135,23 +163,13 @@
+         plain_directory(root, path.parent)
+         before = path.lstat()
+         if stat.S_ISREG(before.st_mode):
+-            return Source(path, stat_identity(before), stat.S_IMODE(before.st_mode), tuple(links))
++            return Source(path, stat_identity(before), stat.S_IMODE(before.st_mode), tuple(links), root)
+         require(stat.S_ISLNK(before.st_mode), "non-regular input cannot be archived: " + str(path))
+         require(path not in seen, "symlink cycle: " + str(path))
+         seen.add(path)
+         target = os.readlink(path)
+-        # Deliberately strict: the generated Parrot library alias is a basename.
+-        # Reject noncanonical link text rather than normalize away traversal.
+-        require(".." not in PurePosixPath(target).parts,
+-                "noncanonical file symlink target: " + str(path))
+-        if Path(target).is_absolute():
+-            target_name = relative_receipt_path(root, target)
+-        else:
+-            member_name(target)
+-            target_name = (path.parent.relative_to(root) / target).as_posix()
+-            member_name(target_name)
+         links.append((path, target, stat_identity(before)))
+-        path = root / target_name
++        path = file_link_target(root, path, target)
+     raise RetentionError("file symlink chain is too deep: " + name)
+ 
+ 
+@@ -163,9 +181,14 @@
+ 
+ 
+ def ensure_unchanged(source):
++    if source.root is not None:
++        plain_directory(source.root, source.physical.parent)
+     require(stat_identity(source.physical.lstat()) == source.identity,
+             "input changed: " + str(source.physical))
+     for path, target, identity in source.links:
++        if source.root is not None:
++            plain_directory(source.root, path.parent)
++            file_link_target(source.root, path, target)
+         require(stat_identity(path.lstat()) == identity and os.readlink(path) == target,
+                 "file symlink changed: " + str(path))
+ 
+@@ -276,6 +299,14 @@
+         require(stored == report,
+                 "stored PRODUCTION-READINESS.json is not the current unmodified gate result; refresh it before retaining evidence")
+         receipts = {name: gate.read(name) for name in CURRENT_RECEIPTS}
++        # Native installation qualification is optional for a platform. Keep
++        # present receipts and their read closure without manufacturing an
++        # absent-platform requirement for a valid Linux Make qualification.
++        for target in sorted(set(gate.NATIVE_TARGETS.values())):
++            name = "native-" + target + "-installation.json"
++            value = gate.read(name)
++            if value:
++                receipts[name] = value
+     finally:
+         reads.active = False
+     reject_active_qualification(root)
+@@ -305,6 +336,18 @@
+     add(race.get("instrumented_runtime_tree"), "race: current or reused instrumented SDK")
+     network = receipts["network-qualification.json"]
+     add(network.get("work_directory"), "network/backend: retained registered native contract executables")
++    for name, receipt in sorted(receipts.items()):
++        if not name.startswith("native-") or not name.endswith("-installation.json"):
++            continue
++        value = receipt.get("work_directory")
++        if not value:
++            continue
++        directory = relative_receipt_path(root, value, build=True)
++        path = root / directory
++        # An unqualified optional receipt may name a missing work tree. The
++        # unchanged gate records that limitation; do not invent its contents.
++        if path.exists() or path.is_symlink():
++            add(directory, "native installation: " + name + " and its gate-read closure")
+     # A reused SDK selects only its exact subtree, not the old run's unrelated
+     # work/project directories. Its original receipt and logs live in evidence/.
+     return {name: sorted(set(reasons)) for name, reasons in sorted(selected.items())}
+@@ -413,8 +456,12 @@
+ Restore the regular file permission bits from ZIP external attributes before
+ executing retained binaries. Some generic ZIP extractors omit Unix modes.
+ Each member's original mode is also recorded in the retention manifest.
+-Only confined canonical file symlinks are materialized as regular bytes.
+-Directory links, escaping links and special filesystem objects are rejected.
++Only confined checked file symlinks are materialized as regular bytes. Generated
++Autotools aliases may contain parent components while remaining inside this
++project. Each intermediate directory is checked; directory links, escaping
++links, cycles and special filesystem objects are rejected. Original link text
++and identity are checked before and after copying. Member and receipt paths
++themselves never contain parent components.
+ No operating-system toolchain or system-library installation is bundled.
+ 
+ ## Read-only revalidation
+@@ -449,13 +496,18 @@
+ 
+ ## Retained build selection
+ 
+-Only these directories are selected from current accepted native-component,
+-sanitized-command, clean-build and race receipts:
++These directories are selected from current native-component, sanitized-command,
++clean-build, race and network receipts, and present optional native-installation
++receipts whose retained work trees are needed by the gate's read closure:
+ 
+ {trees}
+ 
+ A reused runtime contributes its exact SDK subtree, not an old run's unrelated
+-builds. Canonical input-manifest keys and the gate's actual file-read closure
++builds. Both fresh dependency builds retain their complete generated sources,
++build trees, installed shared libraries, original archives, logs and receipts.
++Optional native-platform receipts do not become mandatory qualification gates;
++missing optional work trees remain absent, as recorded by the unchanged gate.
++Canonical input-manifest keys and the gate's actual file-read closure
+ are included even when outside the usual source directories, such as
+ tests_generated. Failed/aborted unrelated build directories are not selected.
+ RETAIN-QUALIFICATION-EVIDENCE.py is preserved at the project root, outside the
+@@ -546,7 +598,7 @@
+                 "gate_read_files": sorted(name for name in required_reads if name not in absent),
+                 "gate_reads_of_absent_optional_files": absent,
+                 "current_receipt_sha256": {
+-                    "evidence/" + name: members["evidence/" + name]["sha256"] for name in CURRENT_RECEIPTS},
++                    "evidence/" + name: members["evidence/" + name]["sha256"] for name in receipts},
+                 "members": members,
+                 "manifest_self_hash": "excluded; the delivered ZIP has its own external SHA-256",
+                 "restoration": "Restore unchanged at original_project_root, or rerun qualification after relocation. No paths or hashes were rewritten.",

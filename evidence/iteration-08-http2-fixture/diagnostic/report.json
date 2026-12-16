@@ -1,0 +1,514 @@
+{
+  "scope": "isolated loopback diagnostic; not qualification or retries to promote a failure",
+  "frozen_input_sha256": {
+    "src/host_transfer.c": "b6228cb092f9f480859b01922b203b2c0e35a1c088e4d0e14955ec3e8239a660",
+    "tests/network_fixtures.py": "c9cfc2dd64f31ebfdb7dd65555cf36ab30f7dd0be9060d7d794d33c29de8693f",
+    "tests/test_network_transfer.py": "043af0684868e7d0ef61bb63df0fb1a552501dc8bee81d93436bd382db69c483",
+    "stdlib/include/Sys/Network.HMOT": "4d3dae0f7e9a858ba9e81e20569a8a05b700a7141a39d9f7bb01f664a519d90a",
+    "bin/CMotive": "5dd58037cae7cf5d82a7c1f31feede72edc90f75050ad1023db1c5df526f6174",
+    "bin/CMotiveBCC": "517fe634ced3ff17ac660abbdf13616ab6705562cf25a13451bdea04c68618d6",
+    "lib/libparrot.so.8.2.0": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+    "libexec/CMotive.exz": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e",
+    "libexec/CMotiveBCC.exz": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47",
+    "3rd_party/install/lib/libcurl.so.4": "d39246bfa28b4f7c77fe152b69ba913397ed08d1be41924a074b5de79e4eccc9",
+    "3rd_party/install/lib/libssl.so.3": "21787efc4fb467b078de49105db2d88a6b99f8e7f501f50c121e38ab471b92a1",
+    "3rd_party/install/lib/libcrypto.so.3": "70b17dc9a8aa5277163430cb4752fff5957a7272b1f3f85a040f11971431f70e",
+    "3rd_party/install/lib/libnghttp2.so.14": "0b330ee6a991ead2db6c95a232e042cc8a8977501d0b98d4b7db6aa744715501"
+  },
+  "compiler_command": [
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotiveBCC",
+    "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-http2-diagnostic/client.CMOT",
+    "-I",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/stdlib/include",
+    "-o",
+    "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-http2-diagnostic/client.exz"
+  ],
+  "client_source_sha256": "ccf49d8962b1d3cc049676985b207c735c3c7f5e8a3d2d17cb2a8f6f71c680a0",
+  "client_archive_sha256": "b4b1c9f3db2be5c1a6148818849a5c49313b58b0532dcce77e3576738c05d84d",
+  "harness_sha256": "d882f47d1d80dcb5fa9feb967587dc97bf40c9cc1598a05e012cd879b85d3f6e",
+  "h2_version": "4.4.1",
+  "h2_module": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/test-tools/h2/connection.py",
+  "rows": [
+    {
+      "label": "baseline-01",
+      "mode": "baseline",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+        "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-http2-diagnostic/client.exz",
+        "--",
+        "https://127.0.0.1:42043/h2",
+        "/tmp/cmotive-http2-local-cert-v5r5rzpd/ca.pem"
+      ],
+      "exit": 0,
+      "client": {
+        "result": "0",
+        "error_code": "0",
+        "error_text": "",
+        "negotiated_http": "2",
+        "status": "200",
+        "body_size": "7",
+        "body_count": "7",
+        "answer": "0"
+      },
+      "fixture_error": null,
+      "server_events": "baseline-01.server-events.json",
+      "request_headers": [
+        [
+          [
+            ":method",
+            "GET"
+          ],
+          [
+            ":scheme",
+            "https"
+          ],
+          [
+            ":authority",
+            "127.0.0.1:42043"
+          ],
+          [
+            ":path",
+            "/h2"
+          ],
+          [
+            "accept",
+            "*/*"
+          ]
+        ]
+      ],
+      "stdout_log": "baseline-01.stdout.log",
+      "stderr_log": "baseline-01.stderr.log",
+      "server_event_types": [
+        "RemoteSettingsChanged",
+        "WindowUpdated",
+        "RequestReceived",
+        "StreamEnded"
+      ],
+      "server_alpn": "h2"
+    },
+    {
+      "label": "baseline-02",
+      "mode": "baseline",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+        "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-http2-diagnostic/client.exz",
+        "--",
+        "https://127.0.0.1:39299/h2",
+        "/tmp/cmotive-http2-local-cert-v5r5rzpd/ca.pem"
+      ],
+      "exit": 1,
+      "client": {
+        "result": "-56",
+        "error_code": "56",
+        "error_text": "Failure when receiving data from the peer",
+        "negotiated_http": "0",
+        "status": "0",
+        "body_size": "0",
+        "answer": "1"
+      },
+      "fixture_error": null,
+      "server_events": "baseline-02.server-events.json",
+      "request_headers": [
+        [
+          [
+            ":method",
+            "GET"
+          ],
+          [
+            ":scheme",
+            "https"
+          ],
+          [
+            ":authority",
+            "127.0.0.1:39299"
+          ],
+          [
+            ":path",
+            "/h2"
+          ],
+          [
+            "accept",
+            "*/*"
+          ]
+        ]
+      ],
+      "stdout_log": "baseline-02.stdout.log",
+      "stderr_log": "baseline-02.stderr.log",
+      "server_event_types": [
+        "RemoteSettingsChanged",
+        "WindowUpdated",
+        "RequestReceived",
+        "StreamEnded"
+      ],
+      "server_alpn": "h2"
+    },
+    {
+      "label": "drain-01",
+      "mode": "drain",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+        "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-http2-diagnostic/client.exz",
+        "--",
+        "https://127.0.0.1:34949/h2",
+        "/tmp/cmotive-http2-local-cert-v5r5rzpd/ca.pem"
+      ],
+      "exit": 0,
+      "client": {
+        "result": "0",
+        "error_code": "0",
+        "error_text": "",
+        "negotiated_http": "2",
+        "status": "200",
+        "body_size": "7",
+        "body_count": "7",
+        "answer": "0"
+      },
+      "fixture_error": null,
+      "server_events": "drain-01.server-events.json",
+      "request_headers": [
+        [
+          [
+            ":method",
+            "GET"
+          ],
+          [
+            ":scheme",
+            "https"
+          ],
+          [
+            ":authority",
+            "127.0.0.1:34949"
+          ],
+          [
+            ":path",
+            "/h2"
+          ],
+          [
+            "accept",
+            "*/*"
+          ]
+        ]
+      ],
+      "stdout_log": "drain-01.stdout.log",
+      "stderr_log": "drain-01.stderr.log",
+      "server_event_types": [
+        "RemoteSettingsChanged",
+        "WindowUpdated",
+        "RequestReceived",
+        "StreamEnded",
+        "SettingsAcknowledged",
+        "ConnectionTerminated"
+      ],
+      "server_alpn": "h2"
+    },
+    {
+      "label": "drain-02",
+      "mode": "drain",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+        "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-http2-diagnostic/client.exz",
+        "--",
+        "https://127.0.0.1:35425/h2",
+        "/tmp/cmotive-http2-local-cert-v5r5rzpd/ca.pem"
+      ],
+      "exit": 0,
+      "client": {
+        "result": "0",
+        "error_code": "0",
+        "error_text": "",
+        "negotiated_http": "2",
+        "status": "200",
+        "body_size": "7",
+        "body_count": "7",
+        "answer": "0"
+      },
+      "fixture_error": null,
+      "server_events": "drain-02.server-events.json",
+      "request_headers": [
+        [
+          [
+            ":method",
+            "GET"
+          ],
+          [
+            ":scheme",
+            "https"
+          ],
+          [
+            ":authority",
+            "127.0.0.1:35425"
+          ],
+          [
+            ":path",
+            "/h2"
+          ],
+          [
+            "accept",
+            "*/*"
+          ]
+        ]
+      ],
+      "stdout_log": "drain-02.stdout.log",
+      "stderr_log": "drain-02.stderr.log",
+      "server_event_types": [
+        "RemoteSettingsChanged",
+        "WindowUpdated",
+        "RequestReceived",
+        "StreamEnded",
+        "SettingsAcknowledged",
+        "ConnectionTerminated"
+      ],
+      "server_alpn": "h2"
+    },
+    {
+      "label": "drain-03",
+      "mode": "drain",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+        "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-http2-diagnostic/client.exz",
+        "--",
+        "https://127.0.0.1:41769/h2",
+        "/tmp/cmotive-http2-local-cert-v5r5rzpd/ca.pem"
+      ],
+      "exit": 0,
+      "client": {
+        "result": "0",
+        "error_code": "0",
+        "error_text": "",
+        "negotiated_http": "2",
+        "status": "200",
+        "body_size": "7",
+        "body_count": "7",
+        "answer": "0"
+      },
+      "fixture_error": null,
+      "server_events": "drain-03.server-events.json",
+      "request_headers": [
+        [
+          [
+            ":method",
+            "GET"
+          ],
+          [
+            ":scheme",
+            "https"
+          ],
+          [
+            ":authority",
+            "127.0.0.1:41769"
+          ],
+          [
+            ":path",
+            "/h2"
+          ],
+          [
+            "accept",
+            "*/*"
+          ]
+        ]
+      ],
+      "stdout_log": "drain-03.stdout.log",
+      "stderr_log": "drain-03.stderr.log",
+      "server_event_types": [
+        "RemoteSettingsChanged",
+        "WindowUpdated",
+        "RequestReceived",
+        "StreamEnded",
+        "SettingsAcknowledged",
+        "ConnectionTerminated"
+      ],
+      "server_alpn": "h2"
+    },
+    {
+      "label": "drain-04",
+      "mode": "drain",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+        "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-http2-diagnostic/client.exz",
+        "--",
+        "https://127.0.0.1:36995/h2",
+        "/tmp/cmotive-http2-local-cert-v5r5rzpd/ca.pem"
+      ],
+      "exit": 0,
+      "client": {
+        "result": "0",
+        "error_code": "0",
+        "error_text": "",
+        "negotiated_http": "2",
+        "status": "200",
+        "body_size": "7",
+        "body_count": "7",
+        "answer": "0"
+      },
+      "fixture_error": null,
+      "server_events": "drain-04.server-events.json",
+      "request_headers": [
+        [
+          [
+            ":method",
+            "GET"
+          ],
+          [
+            ":scheme",
+            "https"
+          ],
+          [
+            ":authority",
+            "127.0.0.1:36995"
+          ],
+          [
+            ":path",
+            "/h2"
+          ],
+          [
+            "accept",
+            "*/*"
+          ]
+        ]
+      ],
+      "stdout_log": "drain-04.stdout.log",
+      "stderr_log": "drain-04.stderr.log",
+      "server_event_types": [
+        "RemoteSettingsChanged",
+        "WindowUpdated",
+        "RequestReceived",
+        "StreamEnded",
+        "SettingsAcknowledged",
+        "ConnectionTerminated"
+      ],
+      "server_alpn": "h2"
+    },
+    {
+      "label": "drain-05",
+      "mode": "drain",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+        "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-http2-diagnostic/client.exz",
+        "--",
+        "https://127.0.0.1:39925/h2",
+        "/tmp/cmotive-http2-local-cert-v5r5rzpd/ca.pem"
+      ],
+      "exit": 0,
+      "client": {
+        "result": "0",
+        "error_code": "0",
+        "error_text": "",
+        "negotiated_http": "2",
+        "status": "200",
+        "body_size": "7",
+        "body_count": "7",
+        "answer": "0"
+      },
+      "fixture_error": null,
+      "server_events": "drain-05.server-events.json",
+      "request_headers": [
+        [
+          [
+            ":method",
+            "GET"
+          ],
+          [
+            ":scheme",
+            "https"
+          ],
+          [
+            ":authority",
+            "127.0.0.1:39925"
+          ],
+          [
+            ":path",
+            "/h2"
+          ],
+          [
+            "accept",
+            "*/*"
+          ]
+        ]
+      ],
+      "stdout_log": "drain-05.stdout.log",
+      "stderr_log": "drain-05.stderr.log",
+      "server_event_types": [
+        "RemoteSettingsChanged",
+        "WindowUpdated",
+        "RequestReceived",
+        "StreamEnded",
+        "SettingsAcknowledged",
+        "ConnectionTerminated"
+      ],
+      "server_alpn": "h2"
+    },
+    {
+      "label": "drain-06",
+      "mode": "drain",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+        "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-http2-diagnostic/client.exz",
+        "--",
+        "https://127.0.0.1:43741/h2",
+        "/tmp/cmotive-http2-local-cert-v5r5rzpd/ca.pem"
+      ],
+      "exit": 0,
+      "client": {
+        "result": "0",
+        "error_code": "0",
+        "error_text": "",
+        "negotiated_http": "2",
+        "status": "200",
+        "body_size": "7",
+        "body_count": "7",
+        "answer": "0"
+      },
+      "fixture_error": null,
+      "server_events": "drain-06.server-events.json",
+      "request_headers": [
+        [
+          [
+            ":method",
+            "GET"
+          ],
+          [
+            ":scheme",
+            "https"
+          ],
+          [
+            ":authority",
+            "127.0.0.1:43741"
+          ],
+          [
+            ":path",
+            "/h2"
+          ],
+          [
+            "accept",
+            "*/*"
+          ]
+        ]
+      ],
+      "stdout_log": "drain-06.stdout.log",
+      "stderr_log": "drain-06.stderr.log",
+      "server_event_types": [
+        "RemoteSettingsChanged",
+        "WindowUpdated",
+        "RequestReceived",
+        "StreamEnded",
+        "SettingsAcknowledged",
+        "ConnectionTerminated"
+      ],
+      "server_alpn": "h2"
+    }
+  ],
+  "fixture_private_keys_retained": false,
+  "inputs_unchanged": true,
+  "summary": {
+    "baseline": {
+      "executions": 2,
+      "client_failures": 1,
+      "fixture_failures": 0
+    },
+    "drain": {
+      "executions": 6,
+      "client_failures": 0,
+      "fixture_failures": 0
+    }
+  }
+}

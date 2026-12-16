@@ -1,0 +1,8 @@
+#####CMotive
+Plugin Sys::IO;
+Class Text{Public{bytes:Char[4]="abc";Block}};
+FormatArguments Borrow(){owner:Text;values:FormatArguments;values.Add(owner.bytes);Return values;}
+I32 main(){values:FormatArguments=Borrow();handled:I32=0;
+Try{Printf("prefix=%s",&values);}Catchall{handled=1;}
+If(handled!=1){Return 95;}Println("expired-owner-rejected");Return 0;}
+#####CMotive-End

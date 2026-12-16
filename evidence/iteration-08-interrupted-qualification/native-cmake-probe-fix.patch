@@ -1,0 +1,11 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -43,7 +43,7 @@
+ include(CheckCSourceCompiles)
+ set(CMAKE_REQUIRED_INCLUDES "${PARROT_SOURCE_DIR}/include")
+ unset(CMOTIVE_PARROT_SDK_MATCHES CACHE)
+-check_c_source_compiles("#include <parrot/api.h>\n#if PARROT_MAJOR_VERSION != 8 || PARROT_MINOR_VERSION != 2\n#error unsupported Parrot version\n#endif\n_Static_assert(PTR_SIZE == sizeof(void *), \"Parrot SDK architecture mismatch\");\n_Static_assert(sizeof(Parrot_Int) == 8, \"Parrot INTVAL must be 64 bits\");\n_Static_assert(sizeof(Parrot_Float) == 8, \"Parrot FLOATVAL must be binary64\");\nint main(void) { return 0; }" CMOTIVE_PARROT_SDK_MATCHES)
++check_c_source_compiles("#define PARROT_IN_CORE 1\n#include <parrot/api.h>\n#if PARROT_MAJOR_VERSION != 8 || PARROT_MINOR_VERSION != 2\n#error unsupported Parrot version\n#endif\n_Static_assert(PTR_SIZE == sizeof(void *), \"Parrot SDK architecture mismatch\");\n_Static_assert(sizeof(Parrot_Int) == 8, \"Parrot INTVAL must be 64 bits\");\n_Static_assert(sizeof(Parrot_Float) == 8, \"Parrot FLOATVAL must be binary64\");\nint main(void) { return 0; }" CMOTIVE_PARROT_SDK_MATCHES)
+ unset(CMAKE_REQUIRED_INCLUDES)
+ if(NOT CMOTIVE_PARROT_SDK_MATCHES)
+     message(FATAL_ERROR "Parrot headers must be the supplied 8.2 SDK built for the selected native compiler and architecture")

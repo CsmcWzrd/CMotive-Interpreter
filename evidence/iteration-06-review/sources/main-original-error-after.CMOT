@@ -1,0 +1,6 @@
+#####CMotive
+Next:I32=0;Class Cell{Public{id:I32;x:I32;Cell(){id=++Next;}~Cell(){Println(id);}}};global:Cell[2];tls:ThreadStore Cell[2];
+Void* Work p:Void*(){Throw 3;Return Null;}
+I32 main(){tls[0].x=7;task:Void*=cmotive_sys_thread_start((Void*)Work,Null);
+cmotive_sys_error_raise("original main failure");Return 0;}
+#####CMotive-End

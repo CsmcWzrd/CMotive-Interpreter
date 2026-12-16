@@ -1,0 +1,40 @@
+{
+  "attempt_count": 1,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/workspace/scratch/59e80f5ccddf/recovery/sanitized-relocation-diagnostic/project/tests/test_tool_images.py"
+  ],
+  "cwd": "/workspace/scratch/59e80f5ccddf/recovery/sanitized-relocation-diagnostic/project",
+  "leak_detection_scope": "Independent native clean and intentional-leak probes were BLOCKED; this replay does not claim LeakSanitizer coverage",
+  "override_scrubbing_policy": [
+    "remove unrelated CMOTIVE_*; then set only CMOTIVE_TEST_SANITIZER_LIBRARIES",
+    "remove LD_* and DYLD_*",
+    "remove LSAN_OPTIONS and TSAN_OPTIONS",
+    "retain normal host PATH; individual relocation checks explicitly set PATH empty"
+  ],
+  "pin_provenance": "Initial interrupted sanitizer receipt did not persist pins. Reconstructed with untouched original helper and cc selector; exact path/hash equality checked against preserved pre-correction loader-chain objects.",
+  "pin_selection_compiler": "cc",
+  "pin_selection_function": "sanitizer_runtime_pins from the untouched original helper",
+  "pin_validation_basis": "Exact canonical path and SHA-256 equality with the ASan/UBSan objects in original-loader-chain.json",
+  "python_settings": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONUNBUFFERED": "1"
+  },
+  "required_cmotive_test_settings": {
+    "CMOTIVE_TEST_SANITIZER_LIBRARIES": {
+      "/usr/lib/x86_64-linux-gnu/libasan.so.8.0.0": "f5c57422d80671ced6cffe350f92c8ab9bec23fda9b155658aac630d2bc2a240",
+      "/usr/lib/x86_64-linux-gnu/libubsan.so.1.0.0": "c3912c88d4d1d3772d44c2a77fcda85ebf2790e6efc3602f9489a4e23f4899e2"
+    }
+  },
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:detect_stack_use_after_return=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "sanitizer_runtime_sha256": {
+    "/usr/lib/x86_64-linux-gnu/libasan.so.8.0.0": "f5c57422d80671ced6cffe350f92c8ab9bec23fda9b155658aac630d2bc2a240",
+    "/usr/lib/x86_64-linux-gnu/libubsan.so.1.0.0": "c3912c88d4d1d3772d44c2a77fcda85ebf2790e6efc3602f9489a4e23f4899e2"
+  },
+  "scope": "Only deliberate nonsecret diagnostic settings; no ambient environment values captured",
+  "unrelated_environment_keys_removed": []
+}

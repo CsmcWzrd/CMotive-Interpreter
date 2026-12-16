@@ -1,0 +1,87 @@
+--- a/tools/native_evidence.py
++++ b/tools/native_evidence.py
+@@ -122,6 +122,9 @@
+ SYSTEM_RUNTIME_LIBRARIES = frozenset({
+     "libc.so.6", "libm.so.6", "libdl.so.2", "libpthread.so.0", "librt.so.1",
+     "libresolv.so.2", "libgcc_s.so.1", "libstdc++.so.6", "liblzma.so.5",
++    # Parrot inherits -lcrypt from Perl; sanitizer links can retain this OS ABI
++    # even when ordinary --as-needed linking drops it. It is not libcrypto.
++    "libcrypt.so.1",
+     "ld-linux-x86-64.so.2", "ld-linux.so.2", "ld-linux-aarch64.so.1",
+     "ld-linux-armhf.so.3",
+ })
+@@ -294,8 +297,9 @@
+     """Measure private ELF resolution after relocation, with no loader overrides.
+ 
+     Receipts contain root-relative filenames and hashes, never ASLR addresses
+-    or the old SDK/build prefix. The OS C/C++ runtime and baseline liblzma ABI
+-    are allowed; SDK curl/SSH/SNMP/TLS/QUIC/zlib/SQLite may not fall back.
++    or the old SDK/build prefix. The OS C/C++ runtime and exact baseline
++    liblzma/libcrypt ABIs are allowed; SDK curl/SSH/SNMP/TLS/QUIC/zlib/SQLite
++    may not fall back.
+     """
+     root = Path(root).resolve()
+     sanitizer_inventory = _sanitizer_runtime_inventory(sanitizer_pins) if sanitizer_pins is not None else {}
+--- a/tests/test_native_evidence.py
++++ b/tests/test_native_evidence.py
+@@ -721,6 +721,60 @@
+             with self.assertRaisesRegex(ValueError, "supported sanitizer runtime"):
+                 native.audit_linux_runtime(base, [binary], [], sanitizer_pins={str(runtime): native.sha(runtime)})
+ 
++    def _audit_external_dependencies(self, needed, *, diagnostic=False):
++        base = self.fixture.work / "system ABI relocation"
++        binary = base / "bin/program"
++        names = list(needed) + (["libasan.so.8"] if diagnostic else [])
++        self.fixture.write(binary, dynamic_object_bytes(needed=names, soname=None,
++                                                       runpath="$ORIGIN/../lib"))
++        external, pins = [], None
++        for name in names:
++            path = self.fixture.work / "outside installation" / name
++            self.fixture.write(path, dynamic_object_bytes(soname=name))
++            external.append(name + " => " + str(path) + " (0x1)\n")
++            if name == "libasan.so.8":
++                pins = {str(path.resolve()): native.sha(path)}
++        real_dynamic, real_is_file = native.elf_dynamic, Path.is_file
++        def metadata(path):
++            result = real_dynamic(path)
++            if Path(path) == binary:
++                result["interpreter"] = "/lib64/ld-linux-x86-64.so.2"
++            return result
++        def regular_file(path):
++            return str(path) == "/lib64/ld-linux-x86-64.so.2" or real_is_file(path)
++        loaded = SimpleNamespace(returncode=0, stdout="".join(external), stderr="")
++        with mock.patch.object(native, "host_identity", return_value=self.fixture.host), \
++                mock.patch.object(native, "elf_dynamic", side_effect=metadata), \
++                mock.patch.object(Path, "is_file", regular_file), \
++                mock.patch.object(native.subprocess, "run", return_value=loaded):
++            return native.audit_linux_runtime(base, [binary], [], sanitizer_pins=pins)
++
++    def test_exact_system_libcrypt_abi_is_allowed_but_optional(self):
++        for diagnostic in (False, True):
++            with self.subTest(diagnostic=diagnostic):
++                report = self._audit_external_dependencies(("libcrypt.so.1",), diagnostic=diagnostic)
++                loaded = next(row for row in report["objects"][0]["loaded"] if row["name"] == "libcrypt.so.1")
++                self.assertEqual(loaded, {"name": "libcrypt.so.1", "system": True})
++                self.assertIn("libcrypt.so.1", report["system_allowlist"])
++        report = self._audit_external_dependencies(())
++        self.assertEqual(report["objects"][0]["loaded"], [])
++        self.assertNotIn("sanitizer_runtime_sha256", report)
++
++    def test_system_libcrypt_baseline_rejects_other_abis_and_all_private_providers(self):
++        providers = ("libssl.so.3", "libcrypto.so.3", "libcurl.so.4", "libssh.so.4",
++                     "libnetsnmp.so.45", "libnetsnmpagent.so.45", "libnetsnmphelpers.so.45",
++                     "libnetsnmpmibs.so.45", "libnetsnmptrapd.so.45", "libnghttp2.so.14",
++                     "libnghttp3.so.9", "libngtcp2.so.16", "libngtcp2_crypto_ossl.so.0",
++                     "libz.so.1", "libsqlite3.so.0")
++        for stems in native.PRIVATE_LIBRARY_STEMS.values():
++            for stem in stems:
++                self.assertTrue(any(name.startswith(stem + ".") for name in providers), stem)
++        for name in ("libcrypt.so", "libcrypt.so.2", *providers):
++            for diagnostic in (False, True):
++                with self.subTest(name=name, diagnostic=diagnostic), \
++                        self.assertRaisesRegex(ValueError, "fell back outside its installation: " + re.escape(name)):
++                    self._audit_external_dependencies((name,), diagnostic=diagnostic)
++
+ 
+ if __name__ == "__main__":
+     unittest.main(verbosity=2)

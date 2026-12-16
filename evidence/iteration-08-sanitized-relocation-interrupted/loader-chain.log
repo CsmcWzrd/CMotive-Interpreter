@@ -1,0 +1,328 @@
+$ /lib64/ld-linux-x86-64.so.2 --list /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/CMotiveBCC
+	linux-vdso.so.1 (0x00007fbdf4141000)
+	libasan.so.8 => /lib/x86_64-linux-gnu/libasan.so.8 (0x00007fbdf353a000)
+	libparrot.so.8.2.0 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../lib/libparrot.so.8.2.0 (0x00007fbdf1200000)
+	liblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x00007fbdf40e5000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fbdf3ff3000)
+	libcurl.so.4 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libcurl.so.4 (0x00007fbdf10fd000)
+	libssh.so.4 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libssh.so.4 (0x00007fbdf34a6000)
+	libnetsnmp.so.45 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libnetsnmp.so.45 (0x00007fbdf1033000)
+	libssl.so.3 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libssl.so.3 (0x00007fbdf0f21000)
+	libcrypto.so.3 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libcrypto.so.3 (0x00007fbdf0800000)
+	libz.so.1 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libz.so.1 (0x00007fbdf3fd0000)
+	libsqlite3.so.0 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libsqlite3.so.0 (0x00007fbdf06e8000)
+	libubsan.so.1 => /lib/x86_64-linux-gnu/libubsan.so.1 (0x00007fbdf00d5000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fbdefee1000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fbdf3fa1000)
+	libcrypt.so.1 => /lib/x86_64-linux-gnu/libcrypt.so.1 (0x00007fbdf346a000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fbdf4143000)
+	libnghttp3.so.9 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libnghttp3.so.9 (0x00007fbdf0ef3000)
+	libngtcp2_crypto_ossl.so.0 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libngtcp2_crypto_ossl.so.0 (0x00007fbdf3f94000)
+	libngtcp2.so.16 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libngtcp2.so.16 (0x00007fbdf0e99000)
+	libnghttp2.so.14 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libnghttp2.so.14 (0x00007fbdf0e67000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fbdefc7b000)
+
+$ readelf -d /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0
+
+Dynamic section at offset 0x31d28 contains 26 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000000e (SONAME)             Library soname: [libcrypt.so.1]
+ 0x000000000000000c (INIT)               0x2000
+ 0x000000000000000d (FINI)               0x17800
+ 0x0000000000000019 (INIT_ARRAY)         0x32a50
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x32a58
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x260
+ 0x0000000000000005 (STRTAB)             0x818
+ 0x0000000000000006 (SYMTAB)             0x338
+ 0x000000000000000a (STRSZ)              622 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x32f08
+ 0x0000000000000007 (RELA)               0xc18
+ 0x0000000000000008 (RELASZ)             1896 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffc (VERDEF)             0xaf0
+ 0x000000006ffffffd (VERDEFNUM)          5
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW
+ 0x000000006ffffffe (VERNEED)            0xb98
+ 0x000000006fffffff (VERNEEDNUM)         1
+ 0x000000006ffffff0 (VERSYM)             0xa86
+ 0x000000006ffffff9 (RELACOUNT)          53
+ 0x0000000000000000 (NULL)               0x0
+
+$ readelf -d /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/CMotiveBCC
+
+Dynamic section at offset 0x25ece0 contains 41 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libasan.so.8]
+ 0x0000000000000001 (NEEDED)             Shared library: [libparrot.so.8.2.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblzma.so.5]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcurl.so.4]
+ 0x0000000000000001 (NEEDED)             Shared library: [libssh.so.4]
+ 0x0000000000000001 (NEEDED)             Shared library: [libnetsnmp.so.45]
+ 0x0000000000000001 (NEEDED)             Shared library: [libssl.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcrypto.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libsqlite3.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libubsan.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/../lib:$ORIGIN/../3rd_party/install/lib]
+ 0x000000000000000c (INIT)               0x117000
+ 0x000000000000000d (FINI)               0x1fb350
+ 0x0000000000000020 (PREINIT_ARRAY)      0x259b38
+ 0x0000000000000021 (PREINIT_ARRAYSZ)    8 (bytes)
+ 0x0000000000000019 (INIT_ARRAY)         0x259b40
+ 0x000000000000001b (INIT_ARRAYSZ)       160 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x259be0
+ 0x000000000000001c (FINI_ARRAYSZ)       160 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x3e8
+ 0x0000000000000005 (STRTAB)             0x3020
+ 0x0000000000000006 (SYMTAB)             0x428
+ 0x000000000000000a (STRSZ)              7477 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000003 (PLTGOT)             0x25ffe8
+ 0x0000000000000002 (PLTRELSZ)           10896 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x114188
+ 0x0000000000000007 (RELA)               0x52a0
+ 0x0000000000000008 (RELASZ)             1109736 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffb (FLAGS_1)            Flags: PIE
+ 0x000000006ffffffe (VERNEED)            0x5100
+ 0x000000006fffffff (VERNEEDNUM)         7
+ 0x000000006ffffff0 (VERSYM)             0x4d56
+ 0x000000006ffffff9 (RELACOUNT)          46227
+ 0x0000000000000000 (NULL)               0x0
+
+$ readelf -d /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/CMotive
+
+Dynamic section at offset 0x25ece0 contains 41 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libasan.so.8]
+ 0x0000000000000001 (NEEDED)             Shared library: [libparrot.so.8.2.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblzma.so.5]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcurl.so.4]
+ 0x0000000000000001 (NEEDED)             Shared library: [libssh.so.4]
+ 0x0000000000000001 (NEEDED)             Shared library: [libnetsnmp.so.45]
+ 0x0000000000000001 (NEEDED)             Shared library: [libssl.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcrypto.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libsqlite3.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libubsan.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/../lib:$ORIGIN/../3rd_party/install/lib]
+ 0x000000000000000c (INIT)               0x117000
+ 0x000000000000000d (FINI)               0x1fb350
+ 0x0000000000000020 (PREINIT_ARRAY)      0x259b38
+ 0x0000000000000021 (PREINIT_ARRAYSZ)    8 (bytes)
+ 0x0000000000000019 (INIT_ARRAY)         0x259b40
+ 0x000000000000001b (INIT_ARRAYSZ)       160 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x259be0
+ 0x000000000000001c (FINI_ARRAYSZ)       160 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x3e8
+ 0x0000000000000005 (STRTAB)             0x3020
+ 0x0000000000000006 (SYMTAB)             0x428
+ 0x000000000000000a (STRSZ)              7477 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000003 (PLTGOT)             0x25ffe8
+ 0x0000000000000002 (PLTRELSZ)           10896 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x114188
+ 0x0000000000000007 (RELA)               0x52a0
+ 0x0000000000000008 (RELASZ)             1109736 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffb (FLAGS_1)            Flags: PIE
+ 0x000000006ffffffe (VERNEED)            0x5100
+ 0x000000006fffffff (VERNEEDNUM)         7
+ 0x000000006ffffff0 (VERSYM)             0x4d56
+ 0x000000006ffffff9 (RELACOUNT)          46227
+ 0x0000000000000000 (NULL)               0x0
+
+$ readelf -d /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/lib/libparrot.so.8.2.0
+
+Dynamic section at offset 0x13d9b80 contains 29 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libasan.so.8]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcrypt.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libubsan.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000000e (SONAME)             Library soname: [libparrot.so.8.2.0]
+ 0x000000000000000c (INIT)               0xbc8000
+ 0x000000000000000d (FINI)               0x127b134
+ 0x0000000000000019 (INIT_ARRAY)         0x13d4740
+ 0x000000000000001b (INIT_ARRAYSZ)       1768 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x13d4e28
+ 0x000000000000001c (FINI_ARRAYSZ)       1720 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x260
+ 0x0000000000000005 (STRTAB)             0xe160
+ 0x0000000000000006 (SYMTAB)             0x3438
+ 0x000000000000000a (STRSZ)              46494 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x13dafe8
+ 0x0000000000000002 (PLTRELSZ)           32928 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0xbbfbf8
+ 0x0000000000000007 (RELA)               0x1a600
+ 0x0000000000000008 (RELASZ)             12211704 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffe (VERNEED)            0x1a570
+ 0x000000006fffffff (VERNEEDNUM)         2
+ 0x000000006ffffff0 (VERSYM)             0x196fe
+ 0x000000006ffffff9 (RELACOUNT)          508736
+ 0x0000000000000000 (NULL)               0x0
+
+$ readelf -d /workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0
+
+Dynamic section at offset 0x471bd0 contains 26 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000000e (SONAME)             Library soname: [libparrot.so.8.2.0]
+ 0x000000000000000c (INIT)               0x139000
+ 0x000000000000000d (FINI)               0x32fc04
+ 0x0000000000000019 (INIT_ARRAY)         0x41e4b0
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x41e4b8
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x260
+ 0x0000000000000005 (STRTAB)             0xdc80
+ 0x0000000000000006 (SYMTAB)             0x3408
+ 0x000000000000000a (STRSZ)              45315 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x471fe8
+ 0x0000000000000002 (PLTRELSZ)           32040 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x1305d0
+ 0x0000000000000007 (RELA)               0x19c60
+ 0x0000000000000008 (RELASZ)             1141104 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffe (VERNEED)            0x19b90
+ 0x000000006fffffff (VERNEEDNUM)         2
+ 0x000000006ffffff0 (VERSYM)             0x18d84
+ 0x000000006ffffff9 (RELACOUNT)          47474
+ 0x0000000000000000 (NULL)               0x0
+
+$ readelf -d /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0
+
+Dynamic section at offset 0x31d28 contains 26 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000000e (SONAME)             Library soname: [libcrypt.so.1]
+ 0x000000000000000c (INIT)               0x2000
+ 0x000000000000000d (FINI)               0x17800
+ 0x0000000000000019 (INIT_ARRAY)         0x32a50
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x32a58
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x260
+ 0x0000000000000005 (STRTAB)             0x818
+ 0x0000000000000006 (SYMTAB)             0x338
+ 0x000000000000000a (STRSZ)              622 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x32f08
+ 0x0000000000000007 (RELA)               0xc18
+ 0x0000000000000008 (RELASZ)             1896 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffc (VERDEF)             0xaf0
+ 0x000000006ffffffd (VERDEFNUM)          5
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW
+ 0x000000006ffffffe (VERNEED)            0xb98
+ 0x000000006fffffff (VERNEEDNUM)         1
+ 0x000000006ffffff0 (VERSYM)             0xa86
+ 0x000000006ffffff9 (RELACOUNT)          53
+ 0x0000000000000000 (NULL)               0x0
+
+$ readelf -d /usr/lib/x86_64-linux-gnu/libasan.so.8.0.0
+
+Dynamic section at offset 0x18be60 contains 28 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x000000000000000e (SONAME)             Library soname: [libasan.so.8]
+ 0x000000000000000c (INIT)               0x36000
+ 0x000000000000000d (FINI)               0x14cf30
+ 0x0000000000000019 (INIT_ARRAY)         0x18ac00
+ 0x000000000000001b (INIT_ARRAYSZ)       24 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x18ac18
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x2d0
+ 0x0000000000000005 (STRTAB)             0x17780
+ 0x0000000000000006 (SYMTAB)             0x59c0
+ 0x000000000000000a (STRSZ)              66130 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x18dfe8
+ 0x0000000000000002 (PLTRELSZ)           16200 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x312a0
+ 0x0000000000000007 (RELA)               0x29278
+ 0x0000000000000008 (RELASZ)             32808 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000000000001e (FLAGS)              STATIC_TLS
+ 0x000000006ffffffe (VERNEED)            0x291a8
+ 0x000000006fffffff (VERNEEDNUM)         3
+ 0x000000006ffffff0 (VERSYM)             0x279d2
+ 0x000000006ffffff9 (RELACOUNT)          368
+ 0x0000000000000000 (NULL)               0x0
+
+$ readelf -d /usr/lib/x86_64-linux-gnu/libubsan.so.1.0.0
+
+Dynamic section at offset 0x6cce0 contains 28 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x000000000000000e (SONAME)             Library soname: [libubsan.so.1]
+ 0x000000000000000c (INIT)               0x7000
+ 0x000000000000000d (FINI)               0x521b0
+ 0x0000000000000019 (INIT_ARRAY)         0x6cb40
+ 0x000000000000001b (INIT_ARRAYSZ)       16 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x6cb50
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x2d0
+ 0x0000000000000005 (STRTAB)             0x1db0
+ 0x0000000000000006 (SYMTAB)             0x7d8
+ 0x000000000000000a (STRSZ)              6259 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x6dfe8
+ 0x0000000000000002 (PLTRELSZ)           2400 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x5f10
+ 0x0000000000000007 (RELA)               0x38e8
+ 0x0000000000000008 (RELASZ)             9768 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000000000001e (FLAGS)              STATIC_TLS
+ 0x000000006ffffffe (VERNEED)            0x37f8
+ 0x000000006fffffff (VERNEEDNUM)         3
+ 0x000000006ffffff0 (VERSYM)             0x3624
+ 0x000000006ffffff9 (RELACOUNT)          377
+ 0x0000000000000000 (NULL)               0x0
+
+$ nm -D /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/lib/libparrot.so.8.2.0 (filtered crypt symbols)
+
+
+$ nm -D /workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0 (filtered crypt symbols)
+
+
+FILE /workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master/Makefile
+C_LIBS           = -ldl -lm -lpthread -lcrypt -lrt
+LINK             = x86_64-linux-gnu-gcc
+LINKFLAGS        =  -fstack-protector-strong -L/usr/local/lib -Wl,-E  
+LDFLAGS          =  -fstack-protector-strong -L/usr/local/lib 
+LINKARGS         = $(LDFLAGS) $(LD_LOAD_FLAGS)   -ldl -lm -lpthread -lcrypt -lrt
+
+FILE /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-8cnn6mzs/instrumented/parrot-master/Makefile
+C_LIBS           = -ldl -lm -lpthread -lcrypt -lrt
+LINK             = cc
+LINKFLAGS        = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all  
+LDFLAGS          = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all 
+LINKARGS         = $(LDFLAGS) $(LD_LOAD_FLAGS)   -ldl -lm -lpthread -lcrypt -lrt

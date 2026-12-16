@@ -1,0 +1,309 @@
+{
+  "actual": {
+    "callback_decisions": [
+      0,
+      1
+    ],
+    "callback_ids": [
+      0,
+      1
+    ],
+    "command_order": [
+      {
+        "authenticated": false,
+        "command": "CAPABILITY",
+        "connection": 1,
+        "tls": false
+      },
+      {
+        "authenticated": false,
+        "command": "LOGIN",
+        "connection": 1,
+        "tls": false
+      },
+      {
+        "authenticated": true,
+        "command": "CAPABILITY",
+        "connection": 1,
+        "tls": false
+      },
+      {
+        "authenticated": false,
+        "command": "CAPABILITY",
+        "connection": 2,
+        "tls": false
+      },
+      {
+        "authenticated": false,
+        "command": "LOGIN",
+        "connection": 2,
+        "tls": false
+      }
+    ],
+    "native_result": {
+      "event": "result",
+      "exit_code": 42,
+      "pinned_conn_id": 0,
+      "reason": "enable-transfer",
+      "ssl_verify_result": -1,
+      "total_ms": 12
+    },
+    "stage_codes": [
+      0,
+      42
+    ]
+  },
+  "argv": [
+    "/workspace/scratch/59e80f5ccddf/recovery/imap-rev2-provider-proof/probe",
+    "imap://127.0.0.1:34939/",
+    "0",
+    "-",
+    "CAPABILITY"
+  ],
+  "classification": "future-design-native-public-API-proof",
+  "elapsed_seconds": 0.023148518999732914,
+  "environment": {
+    "LC_ALL": "C",
+    "LD_LIBRARY_PATH": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib",
+    "PATH": "/usr/bin:/bin"
+  },
+  "exit_code": 42,
+  "expected": {
+    "barrier": "CAPABILITY",
+    "code": 42,
+    "connections": 2,
+    "name": "reconnect-after-capability",
+    "stages": [
+      "CAPABILITY",
+      "ENABLE"
+    ]
+  },
+  "fixture_errors": [],
+  "name": "reconnect-after-capability",
+  "records": [
+    {
+      "event": "provider",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcurl.so.4",
+      "version": "libcurl/8.24.0 OpenSSL/3.5.10 zlib/1.4 libssh/0.12.2/openssl/zlib nghttp2/1.71.0 ngtcp2/1.26.0 nghttp3/1.18.0"
+    },
+    {
+      "event": "loaded_object",
+      "path": "linux-vdso.so.1"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcurl.so.4"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/lib/x86_64-linux-gnu/libc.so.6"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnghttp3.so.9"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libngtcp2_crypto_ossl.so.0"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libngtcp2.so.16"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnghttp2.so.14"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libssh.so.4"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libssl.so.3"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcrypto.so.3"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libz.so.1"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/lib64/ld-linux-x86-64.so.2"
+    },
+    {
+      "conn_id": 0,
+      "decision": 0,
+      "event": "callback",
+      "getinfo": 0,
+      "phase": "CAPABILITY",
+      "pinned_before": -1
+    },
+    {
+      "body_hex": "2a204341504142494c49545920494d4150347265763120494d415034726576320d0a",
+      "curl_code": 0,
+      "elapsed_ms": 4,
+      "error": "",
+      "event": "stage",
+      "header_hex": "2a204f4b2069736f6c6174656420494d41502064657369676e20666978747572650d0a2a204341504142494c49545920494d4150347265763120494d415034726576320d0a41303031204f4b206361706162696c69746965730d0a41303032204f4b2061757468656e746963617465640d0a2a204341504142494c49545920494d4150347265763120494d415034726576320d0a41303033204f4b206361706162696c69746965730d0a",
+      "phase": "CAPABILITY"
+    },
+    {
+      "event": "barrier",
+      "phase": "CAPABILITY"
+    },
+    {
+      "conn_id": 1,
+      "decision": 1,
+      "event": "callback",
+      "getinfo": 0,
+      "phase": "ENABLE",
+      "pinned_before": 0
+    },
+    {
+      "body_hex": "",
+      "curl_code": 42,
+      "elapsed_ms": 12,
+      "error": "operation aborted by pre-request callback",
+      "event": "stage",
+      "header_hex": "2a204f4b2069736f6c6174656420494d41502064657369676e20666978747572650d0a2a204341504142494c49545920494d4150347265763120494d415034726576320d0a42303031204f4b206361706162696c69746965730d0a42303032204f4b2061757468656e746963617465640d0a",
+      "phase": "ENABLE"
+    },
+    {
+      "event": "result",
+      "exit_code": 42,
+      "pinned_conn_id": 0,
+      "reason": "enable-transfer",
+      "ssl_verify_result": -1,
+      "total_ms": 12
+    }
+  ],
+  "status": "PASS",
+  "wire_events": [
+    {
+      "connection": 1,
+      "event": "accepted"
+    },
+    {
+      "connection": 1,
+      "event": "server-bytes",
+      "hex": "2a204f4b2069736f6c6174656420494d41502064657369676e20666978747572650d0a"
+    },
+    {
+      "args": [],
+      "authenticated": false,
+      "command": "CAPABILITY",
+      "connection": 1,
+      "enabled": false,
+      "event": "command",
+      "selected": false,
+      "tag": "A001",
+      "tls": false,
+      "wire_hex": "41303031204341504142494c4954590d0a"
+    },
+    {
+      "connection": 1,
+      "event": "server-bytes",
+      "hex": "2a204341504142494c49545920494d4150347265763120494d415034726576320d0a41303031204f4b206361706162696c69746965730d0a"
+    },
+    {
+      "args": [
+        "fixture",
+        "test-password"
+      ],
+      "authenticated": false,
+      "command": "LOGIN",
+      "connection": 1,
+      "enabled": false,
+      "event": "command",
+      "selected": false,
+      "tag": "A002",
+      "tls": false,
+      "wire_hex": "41303032204c4f47494e206669787475726520746573742d70617373776f72640d0a"
+    },
+    {
+      "connection": 1,
+      "event": "server-bytes",
+      "hex": "41303032204f4b2061757468656e746963617465640d0a"
+    },
+    {
+      "args": [],
+      "authenticated": true,
+      "command": "CAPABILITY",
+      "connection": 1,
+      "enabled": false,
+      "event": "command",
+      "selected": false,
+      "tag": "A003",
+      "tls": false,
+      "wire_hex": "41303033204341504142494c4954590d0a"
+    },
+    {
+      "connection": 1,
+      "event": "server-bytes",
+      "hex": "2a204341504142494c49545920494d4150347265763120494d415034726576320d0a41303033204f4b206361706162696c69746965730d0a"
+    },
+    {
+      "connection": 1,
+      "event": "forced-close-at-barrier",
+      "phase": "CAPABILITY"
+    },
+    {
+      "connection": 1,
+      "event": "client-eof"
+    },
+    {
+      "connection": 2,
+      "event": "accepted"
+    },
+    {
+      "connection": 2,
+      "event": "server-bytes",
+      "hex": "2a204f4b2069736f6c6174656420494d41502064657369676e20666978747572650d0a"
+    },
+    {
+      "args": [],
+      "authenticated": false,
+      "command": "CAPABILITY",
+      "connection": 2,
+      "enabled": false,
+      "event": "command",
+      "selected": false,
+      "tag": "B001",
+      "tls": false,
+      "wire_hex": "42303031204341504142494c4954590d0a"
+    },
+    {
+      "connection": 2,
+      "event": "server-bytes",
+      "hex": "2a204341504142494c49545920494d4150347265763120494d415034726576320d0a42303031204f4b206361706162696c69746965730d0a"
+    },
+    {
+      "args": [
+        "fixture",
+        "test-password"
+      ],
+      "authenticated": false,
+      "command": "LOGIN",
+      "connection": 2,
+      "enabled": false,
+      "event": "command",
+      "selected": false,
+      "tag": "B002",
+      "tls": false,
+      "wire_hex": "42303032204c4f47494e206669787475726520746573742d70617373776f72640d0a"
+    },
+    {
+      "connection": 2,
+      "event": "server-bytes",
+      "hex": "42303032204f4b2061757468656e746963617465640d0a"
+    },
+    {
+      "connection": 2,
+      "event": "client-eof"
+    }
+  ]
+}

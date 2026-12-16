@@ -1,0 +1,29 @@
+#####CMotive
+Package Example;
+
+I32
+main
+()
+{
+    values : I64[8];
+    vector : ArrayVectorI64;
+    If (vector.Bind(values, 8) != 0) { Return 1; }
+    vector.PushBack(30);
+    vector.PushBack(10);
+    vector.PushBack(20);
+    vector.Sort();
+    Println("Sorted values from interpreted CMotiveAndObjective:");
+    index : I64 = 0;
+    While (index < vector.Length()) {
+        Println(values[index]);
+        index++;
+    }
+    digest : Uchar[32];
+    input : Uchar[3] = {97,98,99};
+    sha : Sha256;
+    If (sha.Digest(input,3,digest,32) != 32) { Return 2; }
+    If (digest[0] != 186 || digest[31] != 173) { Return 3; }
+    Println("Interpreted SHA-256 check passed.");
+    Return 0;
+}
+#####CMotive-End

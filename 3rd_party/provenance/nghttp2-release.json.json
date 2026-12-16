@@ -1,0 +1,31 @@
+{
+  "name": "nghttp2-release.json",
+  "url": "https://api.github.com/repos/nghttp2/nghttp2/releases/tags/v1.71.0",
+  "command": [
+    "curl",
+    "--fail-with-body",
+    "--location",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "180",
+    "--proto",
+    "=https",
+    "--proto-redir",
+    "=https",
+    "--dump-header",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/logs/nghttp2-release.json.headers",
+    "--output",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/downloads/nghttp2-release.json",
+    "--write-out",
+    "%{http_code}",
+    "https://api.github.com/repos/nghttp2/nghttp2/releases/tags/v1.71.0"
+  ],
+  "exit_status": 22,
+  "http_status": "403",
+  "bytes": 279,
+  "sha256": "e1c5c1251443f476a0f0ec5d02ad351cd570ed0b21c8bd5b38131aa62bbc60cb",
+  "expected_sha256": null,
+  "digest_verified": null,
+  "elapsed_seconds": 6.26
+}

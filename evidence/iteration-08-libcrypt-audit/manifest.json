@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "scope": "Bounded retained evidence for the exact OS libcrypt ABI loader-policy correction",
+  "status": "FOCUSED_VERIFICATION_PASS",
+  "original_failure": {
+    "suite": "test_tool_images.py",
+    "tests": 26,
+    "errors": 5,
+    "seconds": 26.751,
+    "log": "original-sanitized-tool-images-failure.log"
+  },
+  "focused_verification": {
+    "command": [
+      "python3",
+      "-B",
+      "tests/test_native_evidence.py"
+    ],
+    "exit": 0,
+    "tests": 38,
+    "skips": 0,
+    "seconds": 5.028,
+    "runs": 1,
+    "log": "native-evidence.log"
+  },
+  "diagnosed_source_fingerprint": "98a6647dfeb06336483407203172a99eee3038c787c0e49b55a15f1f4921f29a",
+  "diagnosed_test_fingerprint": "2601905b6e49f3e8d1f32d23c636e99eb451c021ff1a34c15b5eac6610541dcf",
+  "full_qualification_claimed": false,
+  "files": {
+    "README.md": {
+      "bytes": 4776,
+      "sha256": "ab69e9e1a05b24f4f05bec83de05663abc090a21d735743f1b7bb6a3aadfa549",
+      "origin": "Written during evidence curation; no canonical source/test mutation"
+    },
+    "after/tests/test_native_evidence.py": {
+      "bytes": 45272,
+      "sha256": "cd344eea4fad835dcb64910c28bc6715f011ad83ee09038709490a191b0dcaab",
+      "origin": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-libcrypt-fix/after/tests/test_native_evidence.py"
+    },
+    "after/tools/native_evidence.py": {
+      "bytes": 80665,
+      "sha256": "aef196ae9d4bb6af48ab9a09aed00535cc4c6a8c64e1f6f14111b502b57e1388",
+      "origin": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-libcrypt-fix/after/tools/native_evidence.py"
+    },
+    "before/tests/test_native_evidence.py": {
+      "bytes": 41824,
+      "sha256": "f08a3e5e848b788b1e342cb599b155fa1019867bec37e716a51765375dcf547d",
+      "origin": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-libcrypt-fix/before/tests/test_native_evidence.py"
+    },
+    "before/tools/native_evidence.py": {
+      "bytes": 80468,
+      "sha256": "0cfc5f5f8711006e9188591049ea2d8f4a766d847851bbfea69badfc0b146d3e",
+      "origin": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-libcrypt-fix/before/tools/native_evidence.py"
+    },
+    "change.patch": {
+      "bytes": 5086,
+      "sha256": "ca8fcfb2585038d1d826028314ac8d4074603b311c04423362da488bb123b09e",
+      "origin": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-libcrypt-fix/change.patch"
+    },
+    "changes.json": {
+      "bytes": 434,
+      "sha256": "43905480492d8fcfa59b12c47ec8d41712c9ef946164fd06995c6196a3b1570d",
+      "origin": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-libcrypt-fix/changes.json"
+    },
+    "native-evidence.log": {
+      "bytes": 6129,
+      "sha256": "9233d3ca469ec2f7e235816ff8d8bf7bd7ab7db69cd44396ee4aa4e3d7f67d8e",
+      "origin": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-libcrypt-fix/native-evidence.log"
+    },
+    "original-sanitized-tool-images-failure.log": {
+      "bytes": 10919,
+      "sha256": "be3b8eddc6827c216c06cef5a62e741e7144f6944557923554b11a364c36b3b6",
+      "origin": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-sanitized-tool-images/sanitized-commands-test_tool_images.log"
+    },
+    "provenance.json": {
+      "bytes": 13127,
+      "sha256": "3af6af0abe1c9e58acd660d5a9cca50f833ff585dfab316f172c777733a21896",
+      "origin": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-libcrypt-provenance.json"
+    }
+  }
+}

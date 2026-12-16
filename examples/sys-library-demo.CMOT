@@ -1,0 +1,22 @@
+#####CMotive
+// Compile using --link stdlib/Sys.exz; this program includes no source headers.
+Package Demo;
+Class Shared {
+    Public { mutex : Mutex; value : Int = 0; Block }
+};
+Void* Worker userdata : Void* () {
+    shared : Shared* = (Shared*)userdata;
+    shared.mutex.lock(); shared.value += 21;
+    threading : Threading; threading.Yield();
+    shared.mutex.unlock(); Return Null;
+}
+Int32 main () {
+    shared : Shared; first : Thread; second : Thread;
+    first.Start((Void*)Worker,&shared); second.Start((Void*)Worker,&shared);
+    first.Join(); second.Join();
+    If (shared.value != 42) { Return 1; }
+    math : Math; If (math.sqrt(81.0) != 9.0) { Return 2; }
+    output : OStream; output.Write("linked Sys "); output.WriteInt(shared.value); output.Write("\n");
+    Return 0;
+}
+#####CMotive-End

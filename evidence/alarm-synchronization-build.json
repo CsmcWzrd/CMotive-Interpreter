@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "candidate": {
+    "work": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/alarm-qualification-zh_ofcwo",
+    "tree": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/alarm-qualification-zh_ofcwo/parrot-master",
+    "patch_sha256": "b06b2b33f47a2ac5c287a59f1a6af08239041fd5d64d0f22ccf433ea13543ee4",
+    "original_sha256": "c363bd541df93c9db2294197bfa93c0bb8a6ebee12d4739f2ad07066cf892832",
+    "patched_sha256": "dd869049f82fc90884075cf7a7afd2335fb9a7c1119ead9abf68133be64e3e05"
+  },
+  "commands": [
+    {
+      "name": "configure",
+      "command": [
+        "perl",
+        "Configure.pl",
+        "--nomanicheck",
+        "--without-gmp",
+        "--without-libffi",
+        "--without-icu",
+        "--without-gettext",
+        "--without-opengl",
+        "--without-readline",
+        "--without-pcre",
+        "--without-zlib",
+        "--cc=cc",
+        "--link=cc",
+        "--ld=cc",
+        "--ccflags=-O1 -g -fno-omit-frame-pointer -fsanitize=thread",
+        "--linkflags=-O1 -g -fno-omit-frame-pointer -fsanitize=thread",
+        "--ldflags=-O1 -g -fno-omit-frame-pointer -fsanitize=thread",
+        "--prefix=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/alarm-qualification-zh_ofcwo/install"
+      ],
+      "exit": 0,
+      "seconds": 5.78,
+      "log": "evidence/alarm-synchronization-configure.log",
+      "log_sha256": "2f327d46e736abff6fa3528f25d9f017e4b08446372a799eabd900d2a3261000"
+    },
+    {
+      "name": "build",
+      "command": [
+        "make",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 92.425,
+      "log": "evidence/alarm-synchronization-build.log",
+      "log_sha256": "545ca703a71d0f78a9576f824c7c2d79b4f067e3356f10e6474e09bdac39d8a2"
+    }
+  ],
+  "flags": "-O1 -g -fno-omit-frame-pointer -fsanitize=thread",
+  "environment": {
+    "TSAN_OPTIONS": "halt_on_error=1:exitcode=66:history_size=4"
+  },
+  "runtime_sha256": "a9f09e91f088af4b118e4324a636e315ebe881c138a2edb22c56da5f41a989e2"
+}

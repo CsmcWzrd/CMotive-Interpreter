@@ -1,0 +1,60 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_BACKEND_HMOT
+#define CMOTIVE_SYS_BACKEND_HMOT
+// Typed native providers behind interpreted classes. Boost Software License 1.0.
+Package Sys::Backend {
+
+Class Crypto {
+    Public {
+        Boolean Available () { Return cmotive_sys_backend_available(); }
+        Char* Version () { Return cmotive_sys_backend_crypto_version(); }
+        Int RandomBytes output : Void* count : Int () {
+            Return cmotive_sys_backend_crypto_random((Char*)output, count);
+        }
+        Char* Sha256 input : Void* count : Int () {
+            Return cmotive_sys_backend_crypto_sha256((Char*)input, count);
+        }
+        Char* Sha512 input : Void* count : Int () {
+            Return cmotive_sys_backend_crypto_sha512((Char*)input, count);
+        }
+        Char* HmacSha256 key : Void* key_bytes : Int input : Void* input_bytes : Int () {
+            Return cmotive_sys_backend_crypto_hmac_sha256((Char*)key, key_bytes, (Char*)input, input_bytes);
+        }
+        Char* HmacSha512 key : Void* key_bytes : Int input : Void* input_bytes : Int () {
+            Return cmotive_sys_backend_crypto_hmac_sha512((Char*)key, key_bytes, (Char*)input, input_bytes);
+        }
+        Boolean ConstantTimeEqual left : Void* left_bytes : Int right : Void* right_bytes : Int () {
+            Return cmotive_sys_backend_crypto_equal((Char*)left, left_bytes, (Char*)right, right_bytes);
+        }
+        Int Pbkdf2Sha256 password : Void* password_bytes : Int salt : Void* salt_bytes : Int
+        iterations : Int output : Void* output_bytes : Int () {
+            Return cmotive_sys_backend_crypto_pbkdf2_sha256((Char*)password, password_bytes,
+                (Char*)salt, salt_bytes, iterations, (Char*)output, output_bytes);
+        }
+    }
+};
+
+Class Compression {
+    Public {
+        Boolean Available () { Return cmotive_sys_backend_available(); }
+        Char* Version () { Return cmotive_sys_backend_compression_version(); }
+        Int ZlibBound input_bytes : Int () { Return cmotive_sys_backend_zlib_bound(input_bytes); }
+        Int GzipBound input_bytes : Int () { Return cmotive_sys_backend_gzip_bound(input_bytes); }
+        Int ZlibCompress input : Void* input_bytes : Int output : Void* level : Int () {
+            Return cmotive_sys_backend_zlib_compress((Char*)input, input_bytes, (Char*)output, level);
+        }
+        Int GzipCompress input : Void* input_bytes : Int output : Void* level : Int () {
+            Return cmotive_sys_backend_gzip_compress((Char*)input, input_bytes, (Char*)output, level);
+        }
+        Int ZlibDecompress input : Void* input_bytes : Int output : Void* max_output_bytes : Int () {
+            Return cmotive_sys_backend_zlib_decompress((Char*)input, input_bytes, (Char*)output, max_output_bytes);
+        }
+        Int GzipDecompress input : Void* input_bytes : Int output : Void* max_output_bytes : Int () {
+            Return cmotive_sys_backend_gzip_decompress((Char*)input, input_bytes, (Char*)output, max_output_bytes);
+        }
+    }
+};
+
+}
+#endif
+#####CMotive-End

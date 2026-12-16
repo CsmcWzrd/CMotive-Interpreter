@@ -1,0 +1,33 @@
+Test project /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/cmake-native-08-frozen
+      Start  1: platform
+      Start  2: native_launch
+ 1/14 Test  #1: platform .........................   Passed    0.01 sec
+      Start  3: parrot_integer_opcodes
+ 2/14 Test  #2: native_launch ....................   Passed    0.55 sec
+      Start  4: parrot_bridge
+ 3/14 Test  #4: parrot_bridge ....................   Passed    0.31 sec
+      Start  5: extended_bridge
+ 4/14 Test  #5: extended_bridge ..................   Passed    0.58 sec
+      Start  6: format_bridge
+ 5/14 Test  #3: parrot_integer_opcodes ...........   Passed    1.80 sec
+      Start  7: parrot_bridge_lifetime
+ 6/14 Test  #6: format_bridge ....................   Passed    2.71 sec
+      Start  8: parrot_lifetime_paths
+ 7/14 Test  #8: parrot_lifetime_paths ............   Passed    4.93 sec
+      Start  9: parrot_offsets
+ 8/14 Test  #9: parrot_offsets ...................   Passed    0.06 sec
+      Start 10: parrot_random
+ 9/14 Test #10: parrot_random ....................   Passed    0.06 sec
+      Start 11: parrot_alarm
+10/14 Test #11: parrot_alarm .....................   Passed    0.96 sec
+      Start 12: parrot_callback
+11/14 Test #12: parrot_callback ..................   Passed    0.24 sec
+      Start 13: exz
+12/14 Test  #7: parrot_bridge_lifetime ...........   Passed   11.61 sec
+      Start 14: compiler_fuzz
+13/14 Test #13: exz ..............................   Passed    5.90 sec
+14/14 Test #14: compiler_fuzz ....................   Passed   48.78 sec
+
+100% tests passed out of 14
+
+Total Test time (real) =  62.30 sec

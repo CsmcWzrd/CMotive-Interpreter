@@ -1,0 +1,78 @@
+--- a/tests/network_fixtures.py
++++ b/tests/network_fixtures.py
+@@ -239,18 +239,46 @@
+ 
+ def http2_handler(conn,peer):
+     import h2.config,h2.connection,h2.events
++    peer.h2_alpn=conn.selected_alpn_protocol();peer.h2_events=[];peer.h2_request_events=[]
++    peer.h2_response_stream=None;peer.h2_shutdown=None
++    if peer.h2_alpn!='h2':raise AssertionError('HTTP/2 fixture did not negotiate h2')
++    conn.suppress_ragged_eofs=False
++    deadline=time.monotonic()+8;received=0
++    def remaining_timeout():
++        remaining=deadline-time.monotonic()
++        if remaining<=0:raise AssertionError('HTTP/2 fixture lifecycle deadline')
++        conn.settimeout(remaining)
++    def finish_tls():
++        remaining_timeout();conn.unwrap().close();peer.h2_shutdown='close_notify'
+     protocol=h2.connection.H2Connection(config=h2.config.H2Configuration(client_side=False,header_encoding='utf-8'))
+     protocol.initiate_connection();conn.sendall(protocol.data_to_send())
+     while True:
++        remaining_timeout()
+         data=conn.recv(65536)
+-        if not data:return
++        if not data:
++            if peer.h2_response_stream is None:raise AssertionError('HTTP/2 EOF before response')
++            finish_tls();return
++        received+=len(data)
++        if received>65536:raise AssertionError('HTTP/2 fixture input/control byte limit')
+         events=protocol.receive_data(data)
+         for event in events:
+-            if isinstance(event,h2.events.RequestReceived):peer.transcript.append(event.headers)
++            peer.h2_events.append(type(event).__name__)
++            if isinstance(event,h2.events.RequestReceived):
++                if peer.transcript:raise AssertionError('HTTP/2 fixture expected one request')
++                peer.transcript.append(event.headers);peer.h2_request_events.append(('RequestReceived',event.stream_id))
+             if isinstance(event,h2.events.StreamEnded):
++                if peer.h2_response_stream is not None or peer.h2_request_events!=[('RequestReceived',event.stream_id)]:
++                    raise AssertionError('HTTP/2 fixture received an unexpected stream end')
++                peer.h2_request_events.append(('StreamEnded',event.stream_id))
+                 protocol.send_headers(event.stream_id,[(':status','200'),('content-length','7')])
+                 protocol.send_data(event.stream_id,b'h2-body',end_stream=True)
+-                conn.sendall(protocol.data_to_send());return
++                peer.h2_response_stream=event.stream_id
++            if isinstance(event,h2.events.ConnectionTerminated):
++                if peer.h2_response_stream is None or event.error_code:
++                    raise AssertionError('HTTP/2 connection terminated before a successful response')
++                # h2 is CLOSED after GOAWAY: finish TLS without parsing more
++                # HTTP/2 frames or generating another settings acknowledgement.
++                finish_tls();return
+         pending=protocol.data_to_send()
+         if pending:conn.sendall(pending)
+ 
+--- a/tests/test_network_transfer.py
++++ b/tests/test_network_transfer.py
+@@ -120,7 +120,22 @@
+         self.assertEqual(peer.transcript,[])
+     def test_http2_negotiated_without_fallback(self):
+         with Peer(http2_handler,tls=tls_context(self.certs,alpn=['h2'])) as peer:
+-            self.client('HTTPClient',f'client.CAFile({quote(self.certs["ca"])});client.HTTPVersion(2);If(client.Get("https://127.0.0.1:{peer.port}/h2")!=0||client.NegotiatedHTTP()!=2){{Return 1;}}'+self.verify_body(b'h2-body')+'client.Close();')
++            diagnostic='''Println("HTTP/2 failure: result, error code/text, status, negotiated version, body size");
++                Println(result);Println(client.ErrorCode());Println(client.ErrorText());
++                Println(client.Status());Println(client.NegotiatedHTTP());Println(client.BodySize());'''
++            body_check=self.verify_body(b'h2-body').replace('Return 41;',diagnostic+'Return 41;').replace('Return 42;',diagnostic+'Return 42;')
++            self.client('HTTPClient',f'''client.CAFile({quote(self.certs["ca"])});client.HTTPVersion(2);
++                result:Int32=client.Get("https://127.0.0.1:{peer.port}/h2");
++                If(result!=0||client.ErrorCode()!=0){{{diagnostic}Return 1;}}
++                If(client.NegotiatedHTTP()!=2){{{diagnostic}Return 2;}}
++                If(client.Status()!=200){{{diagnostic}Return 3;}}'''+body_check+'client.Close();')
++        self.assertEqual(peer.h2_alpn,'h2')
++        self.assertEqual(peer.transcript,[[(':method','GET'),(':scheme','https'),
++            (':authority',f'127.0.0.1:{peer.port}'),(':path','/h2'),('accept','*/*')]])
++        self.assertEqual(peer.h2_request_events,[('RequestReceived',1),('StreamEnded',1)])
++        self.assertEqual(peer.h2_response_stream,1)
++        self.assertIn('SettingsAcknowledged',peer.h2_events)
++        self.assertEqual(peer.h2_shutdown,'close_notify')
+     def test_http3_negotiated_without_fallback(self):
+         with HTTP3Peer(self.certs) as peer:
+             self.client('HTTPClient',f'client.CAFile({quote(self.certs["ca"])});client.HTTPVersion(3);If(client.Get("https://127.0.0.1:{peer.port}/h3")!=0||client.NegotiatedHTTP()!=3){{Return 1;}}'+self.verify_body(b'h3-body')+'client.Close();')

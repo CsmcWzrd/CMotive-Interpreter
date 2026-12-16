@@ -1,0 +1,52 @@
+#####CMotive
+Package Quickstart;
+
+Boolean InsertNote connection : Sys::Database::SQLiteConnection* title : Char* () {
+    insert : Sys::Database::SQLiteStatement;
+    If (!insert.Prepare(connection, "INSERT INTO notes(title) VALUES(?1)")) {
+        Return False;
+    }
+    If (!insert.BindText(1, title)) { Return False; }
+    Return insert.Step() == 0;
+}
+
+I32 main argc : I32 argv : Char** () {
+    If (argc != 3) {
+        Println("usage: sqlite-notes.exz DATABASE TITLE");
+        Return 1;
+    }
+    connection : Sys::Database::SQLiteConnection;
+    query : Sys::Database::SQLiteStatement;
+    If (!connection.OpenCreate(argv[1])) {
+        Println(connection.ErrorMessage()); Return 2;
+    }
+    If (!connection.Exec("CREATE TABLE IF NOT EXISTS notes(id INTEGER PRIMARY KEY, title TEXT UNIQUE NOT NULL)")) {
+        Println(connection.ErrorMessage()); Return 3;
+    }
+    If (!connection.Exec("BEGIN IMMEDIATE")) {
+        Println(connection.ErrorMessage()); Return 4;
+    }
+    If (!InsertNote(&connection, argv[2])) {
+        Println(connection.ErrorMessage());
+        connection.Exec("ROLLBACK");
+        Return 5;
+    }
+    If (!connection.Exec("COMMIT")) {
+        Println(connection.ErrorMessage());
+        connection.Exec("ROLLBACK");
+        Return 6;
+    }
+
+    If (!query.Prepare(&connection, "SELECT id,title FROM notes ORDER BY id", 100)) {
+        Println(connection.ErrorMessage()); Return 7;
+    }
+    state : Int = query.Step();
+    While (state == 1) {
+        Println(query.ColumnInt(0));
+        Println(query.ColumnText(1));
+        state = query.Step();
+    }
+    If (state != 0) { Println(query.ErrorMessage()); Return 8; }
+    Return 0;
+}
+#####CMotive-End

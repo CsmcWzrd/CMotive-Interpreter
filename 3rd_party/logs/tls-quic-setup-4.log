@@ -1,0 +1,20 @@
+/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/host_tls.c: In function ‘cm_tls_call’:
+/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/host_tls.c:201:14: warning: ‘deadline’ may be used uninitialized [-Wmaybe-uninitialized]
+  201 |         if (!cm_tls_retry(connection, status, deadline)) {
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/host_tls.c:73:13: note: ‘deadline’ was declared here
+   73 |     int64_t deadline;
+      |             ^~~~~~~~
+/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/host_tls.c:120:13: warning: ‘address_length’ may be used uninitialized [-Wmaybe-uninitialized]
+  120 |         if (bind(listener->fd, (struct sockaddr *)&address, address_length) < 0 || listen(listener->fd, 64) < 0)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/host_tls.c:72:15: note: ‘address_length’ was declared here
+   72 |     socklen_t address_length;
+      |               ^~~~~~~~~~~~~~
+/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/host_quic.c: In function ‘cm_quic_call’:
+/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/host_quic.c:163:20: warning: ‘address_length’ may be used uninitialized [-Wmaybe-uninitialized]
+  163 |         } else if (connect(object->fd, (struct sockaddr *)&address, address_length) < 0) goto creation_failure;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/host_quic.c:140:15: note: ‘address_length’ was declared here
+  140 |     socklen_t address_length;
+      |               ^~~~~~~~~~~~~~

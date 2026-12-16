@@ -1,0 +1,35 @@
+CMotive Parrot string-scanner initialization patch
+Date: 2026-12-07
+Source: supplied Parrot 8.2.0-devel archive (unchanged vendor ZIP)
+License: Artistic License 2.0, unchanged for these modified Parrot files.
+
+Reset the existing Flex scanner line and column setters immediately after
+creating a string-input buffer. Without this initialization, IMCC serializes
+allocator-dependent debug-line values into PBC. File-input handling and
+executable opcode generation are unchanged. Update both the lexer source
+and its supplied generated C counterpart so no Flex installation is needed.
+
+--- a/compilers/imcc/imcc.l
++++ b/compilers/imcc/imcc.l
+@@ -1357,6 +1357,9 @@
+     }
+     else {
+         yy_scan_string(source_c, yyscanner);
++        /* CMotive 2026-12-07: initialize string-input scanner coordinates. */
++        yyset_lineno(1, yyscanner);
++        yyset_column(0, yyscanner);
+         return PIO_INVALID_HANDLE;
+     }
+ }
+--- a/compilers/imcc/imclexer.c
++++ b/compilers/imcc/imclexer.c
+@@ -5113,6 +5113,9 @@
+     }
+     else {
+         yy_scan_string(source_c,yyscanner);
++        /* CMotive 2026-12-07: initialize string-input scanner coordinates. */
++        yyset_lineno(1, yyscanner);
++        yyset_column(0, yyscanner);
+         return PIO_INVALID_HANDLE;
+     }
+ }

@@ -1,0 +1,326 @@
+--- a/src/ops/math.ops
++++ b/src/ops/math.ops
+@@ -45,12 +45,9 @@
+ 
+ =cut
+ 
++/* CMotive 2026-12-08: integer register arithmetic uses defined word wrapping. */
+ inline op abs(inout INT)  {
+-#if defined(PARROT_HAS_LABS)
+-    $1 = labs((long)$1);
+-#else
+-    $1 = abs($1);
+-#endif
++    $1 = $1 < 0 ? (INTVAL)((UINTVAL)0 - (UINTVAL)$1) : $1;
+ }
+ 
+ inline op abs(inout NUM)  {
+@@ -62,11 +59,7 @@
+ }
+ 
+ inline op abs(out INT, in INT)  {
+-#if defined(PARROT_HAS_LABS)
+-    $1 = labs((long)$2);
+-#else
+-    $1 = abs($2);
+-#endif
++    $1 = $2 < 0 ? (INTVAL)((UINTVAL)0 - (UINTVAL)$2) : $2;
+ }
+ 
+ inline op abs(out NUM, in NUM)  {
+@@ -114,7 +107,7 @@
+ =cut
+ 
+ inline op add(inout INT, in INT)  {
+-    $1 += $2;
++    $1 = (INTVAL)((UINTVAL)$1 + (UINTVAL)$2);
+ }
+ 
+ inline op add(inout NUM, in NUM)  {
+@@ -134,7 +127,7 @@
+ }
+ 
+ inline op add(out INT, in INT, in INT)  {
+-    $1 = $2 + $3;
++    $1 = (INTVAL)((UINTVAL)$2 + (UINTVAL)$3);
+ }
+ 
+ inline op add(out NUM, in NUM, in NUM)  {
+@@ -166,7 +159,7 @@
+ =cut
+ 
+ inline op dec(inout INT)  {
+-    $1--;
++    $1 = (INTVAL)((UINTVAL)$1 - (UINTVAL)1);
+ }
+ 
+ inline op dec(inout NUM)  {
+@@ -504,7 +497,7 @@
+ =cut
+ 
+ inline op inc(inout INT)  {
+-    $1++;
++    $1 = (INTVAL)((UINTVAL)$1 + (UINTVAL)1);
+ }
+ 
+ inline op inc(inout NUM)  {
+@@ -642,7 +635,7 @@
+ =cut
+ 
+ inline op mul(inout INT, in INT)  {
+-    $1 *= $2;
++    $1 = (INTVAL)((UINTVAL)$1 * (UINTVAL)$2);
+ }
+ 
+ inline op mul(inout NUM, in NUM)  {
+@@ -662,7 +655,7 @@
+ }
+ 
+ inline op mul(out INT, in INT, in INT)  {
+-    $1 = $2 * $3;
++    $1 = (INTVAL)((UINTVAL)$2 * (UINTVAL)$3);
+ }
+ 
+ inline op mul(out NUM, in NUM, in NUM)  {
+@@ -702,7 +695,7 @@
+ =cut
+ 
+ inline op neg(inout INT)  {
+-    $1 = - $1;
++    $1 = (INTVAL)((UINTVAL)0 - (UINTVAL)$1);
+ }
+ 
+ inline op neg(inout NUM)  {
+@@ -714,7 +707,7 @@
+ }
+ 
+ inline op neg(out INT, in INT)  {
+-    $1 = - $2;
++    $1 = (INTVAL)((UINTVAL)0 - (UINTVAL)$2);
+ }
+ 
+ inline op neg(out NUM, in NUM)  {
+@@ -754,7 +747,7 @@
+ =cut
+ 
+ inline op sub(inout INT, in INT)  {
+-    $1 -= $2;
++    $1 = (INTVAL)((UINTVAL)$1 - (UINTVAL)$2);
+ }
+ 
+ inline op sub(inout NUM, in NUM)  {
+@@ -774,7 +767,7 @@
+ }
+ 
+ inline op sub(out INT, in INT, in INT)  {
+-    $1 = $2 - $3;
++    $1 = (INTVAL)((UINTVAL)$2 - (UINTVAL)$3);
+ }
+ 
+ inline op sub(out NUM, in NUM, in NUM)  {
+--- a/src/ops/core_ops.c
++++ b/src/ops/core_ops.c
+@@ -17344,11 +17344,17 @@
+ 
+ opcode_t *
+ Parrot_abs_i(opcode_t *cur_opcode, PARROT_INTERP) {
+-    #if defined(PARROT_HAS_LABS)
+-        IREG(1) = labs((long)IREG(1));
++    IREG(1) = IREG(1) < 0 ? (INTVAL)((UINTVAL)0 - (UINTVAL)IREG(1)) : IREG(1);
++    return cur_opcode + 2;
++}
++
++opcode_t *
++Parrot_abs_n(opcode_t *cur_opcode, PARROT_INTERP) {
++    #if defined(PARROT_HAS_FABSL) && NUMVAL_SIZE > 8
++        NREG(1) = fabsl((HUGEFLOATVAL)NREG(1));
+ 
+ #else
+-        IREG(1) = abs(IREG(1));
++        NREG(1) = fabs(NREG(1));
+ 
+ #endif
+ ;
+@@ -17356,28 +17362,8 @@
+ }
+ 
+ opcode_t *
+-Parrot_abs_n(opcode_t *cur_opcode, PARROT_INTERP) {
+-    #if defined(PARROT_HAS_FABSL) && NUMVAL_SIZE > 8
+-        NREG(1) = fabsl((HUGEFLOATVAL)NREG(1));
+-
+-#else
+-        NREG(1) = fabs(NREG(1));
+-
+-#endif
+-;
+-    return cur_opcode + 2;
+-}
+-
+-opcode_t *
+ Parrot_abs_i_i(opcode_t *cur_opcode, PARROT_INTERP) {
+-    #if defined(PARROT_HAS_LABS)
+-        IREG(1) = labs((long)IREG(2));
+-
+-#else
+-        IREG(1) = abs(IREG(2));
+-
+-#endif
+-;
++    IREG(1) = IREG(2) < 0 ? (INTVAL)((UINTVAL)0 - (UINTVAL)IREG(2)) : IREG(2);
+     return cur_opcode + 3;
+ }
+ 
+@@ -17409,13 +17395,13 @@
+ 
+ opcode_t *
+ Parrot_add_i_i(opcode_t *cur_opcode, PARROT_INTERP) {
+-    (IREG(1) += IREG(2));
++    IREG(1) = (INTVAL)((UINTVAL)IREG(1) + (UINTVAL)IREG(2));
+     return cur_opcode + 3;
+ }
+ 
+ opcode_t *
+ Parrot_add_i_ic(opcode_t *cur_opcode, PARROT_INTERP) {
+-    (IREG(1) += ICONST(2));
++    IREG(1) = (INTVAL)((UINTVAL)IREG(1) + (UINTVAL)ICONST(2));
+     return cur_opcode + 3;
+ }
+ 
+@@ -17463,19 +17449,19 @@
+ 
+ opcode_t *
+ Parrot_add_i_i_i(opcode_t *cur_opcode, PARROT_INTERP) {
+-    IREG(1) = (IREG(2) + IREG(3));
++    IREG(1) = (INTVAL)((UINTVAL)IREG(2) + (UINTVAL)IREG(3));
+     return cur_opcode + 4;
+ }
+ 
+ opcode_t *
+ Parrot_add_i_ic_i(opcode_t *cur_opcode, PARROT_INTERP) {
+-    IREG(1) = (ICONST(2) + IREG(3));
++    IREG(1) = (INTVAL)((UINTVAL)ICONST(2) + (UINTVAL)IREG(3));
+     return cur_opcode + 4;
+ }
+ 
+ opcode_t *
+ Parrot_add_i_i_ic(opcode_t *cur_opcode, PARROT_INTERP) {
+-    IREG(1) = (IREG(2) + ICONST(3));
++    IREG(1) = (INTVAL)((UINTVAL)IREG(2) + (UINTVAL)ICONST(3));
+     return cur_opcode + 4;
+ }
+ 
+@@ -17529,7 +17515,7 @@
+ 
+ opcode_t *
+ Parrot_dec_i(opcode_t *cur_opcode, PARROT_INTERP) {
+-    (IREG(1)--);
++    IREG(1) = (INTVAL)((UINTVAL)IREG(1) - (UINTVAL)1);
+     return cur_opcode + 2;
+ }
+ 
+@@ -18151,7 +18137,7 @@
+ 
+ opcode_t *
+ Parrot_inc_i(opcode_t *cur_opcode, PARROT_INTERP) {
+-    (IREG(1)++);
++    IREG(1) = (INTVAL)((UINTVAL)IREG(1) + (UINTVAL)1);
+     return cur_opcode + 2;
+ }
+ 
+@@ -18349,13 +18335,13 @@
+ 
+ opcode_t *
+ Parrot_mul_i_i(opcode_t *cur_opcode, PARROT_INTERP) {
+-    (IREG(1) *= IREG(2));
++    IREG(1) = (INTVAL)((UINTVAL)IREG(1) * (UINTVAL)IREG(2));
+     return cur_opcode + 3;
+ }
+ 
+ opcode_t *
+ Parrot_mul_i_ic(opcode_t *cur_opcode, PARROT_INTERP) {
+-    (IREG(1) *= ICONST(2));
++    IREG(1) = (INTVAL)((UINTVAL)IREG(1) * (UINTVAL)ICONST(2));
+     return cur_opcode + 3;
+ }
+ 
+@@ -18403,19 +18389,19 @@
+ 
+ opcode_t *
+ Parrot_mul_i_i_i(opcode_t *cur_opcode, PARROT_INTERP) {
+-    IREG(1) = (IREG(2) * IREG(3));
++    IREG(1) = (INTVAL)((UINTVAL)IREG(2) * (UINTVAL)IREG(3));
+     return cur_opcode + 4;
+ }
+ 
+ opcode_t *
+ Parrot_mul_i_ic_i(opcode_t *cur_opcode, PARROT_INTERP) {
+-    IREG(1) = (ICONST(2) * IREG(3));
++    IREG(1) = (INTVAL)((UINTVAL)ICONST(2) * (UINTVAL)IREG(3));
+     return cur_opcode + 4;
+ }
+ 
+ opcode_t *
+ Parrot_mul_i_i_ic(opcode_t *cur_opcode, PARROT_INTERP) {
+-    IREG(1) = (IREG(2) * ICONST(3));
++    IREG(1) = (INTVAL)((UINTVAL)IREG(2) * (UINTVAL)ICONST(3));
+     return cur_opcode + 4;
+ }
+ 
+@@ -18469,7 +18455,7 @@
+ 
+ opcode_t *
+ Parrot_neg_i(opcode_t *cur_opcode, PARROT_INTERP) {
+-    IREG(1) = (-IREG(1));
++    IREG(1) = (INTVAL)((UINTVAL)0 - (UINTVAL)IREG(1));
+     return cur_opcode + 2;
+ }
+ 
+@@ -18487,7 +18473,7 @@
+ 
+ opcode_t *
+ Parrot_neg_i_i(opcode_t *cur_opcode, PARROT_INTERP) {
+-    IREG(1) = (-IREG(2));
++    IREG(1) = (INTVAL)((UINTVAL)0 - (UINTVAL)IREG(2));
+     return cur_opcode + 3;
+ }
+ 
+@@ -18506,13 +18492,13 @@
+ 
+ opcode_t *
+ Parrot_sub_i_i(opcode_t *cur_opcode, PARROT_INTERP) {
+-    (IREG(1) -= IREG(2));
++    IREG(1) = (INTVAL)((UINTVAL)IREG(1) - (UINTVAL)IREG(2));
+     return cur_opcode + 3;
+ }
+ 
+ opcode_t *
+ Parrot_sub_i_ic(opcode_t *cur_opcode, PARROT_INTERP) {
+-    (IREG(1) -= ICONST(2));
++    IREG(1) = (INTVAL)((UINTVAL)IREG(1) - (UINTVAL)ICONST(2));
+     return cur_opcode + 3;
+ }
+ 
+@@ -18560,19 +18546,19 @@
+ 
+ opcode_t *
+ Parrot_sub_i_i_i(opcode_t *cur_opcode, PARROT_INTERP) {
+-    IREG(1) = (IREG(2) - IREG(3));
++    IREG(1) = (INTVAL)((UINTVAL)IREG(2) - (UINTVAL)IREG(3));
+     return cur_opcode + 4;
+ }
+ 
+ opcode_t *
+ Parrot_sub_i_ic_i(opcode_t *cur_opcode, PARROT_INTERP) {
+-    IREG(1) = (ICONST(2) - IREG(3));
++    IREG(1) = (INTVAL)((UINTVAL)ICONST(2) - (UINTVAL)IREG(3));
+     return cur_opcode + 4;
+ }
+ 
+ opcode_t *
+ Parrot_sub_i_i_ic(opcode_t *cur_opcode, PARROT_INTERP) {
+-    IREG(1) = (IREG(2) - ICONST(3));
++    IREG(1) = (INTVAL)((UINTVAL)IREG(2) - (UINTVAL)ICONST(3));
+     return cur_opcode + 4;
+ }
+ 

@@ -1,0 +1,137 @@
+{
+  "format": 1,
+  "scope": "Read-only provenance of sanitizer-only libcrypt runtime dependency; no rebuild or test rerun",
+  "source_fingerprint": "98a6647dfeb06336483407203172a99eee3038c787c0e49b55a15f1f4921f29a",
+  "test_fingerprint": "2601905b6e49f3e8d1f32d23c636e99eb451c021ff1a34c15b5eac6610541dcf",
+  "ordinary_parrot": {
+    "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0",
+    "sha256": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+    "needed": [
+      "libm.so.6",
+      "libc.so.6"
+    ],
+    "rpath": [],
+    "runpath": [],
+    "soname": "libparrot.so.8.2.0",
+    "interpreter": null
+  },
+  "instrumented_parrot": {
+    "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/lib/libparrot.so.8.2.0",
+    "sha256": "c3b0c1a1190906a881083d581df78a571efb87dd777fc92c956cef8ef1d49782",
+    "needed": [
+      "libasan.so.8",
+      "libm.so.6",
+      "libcrypt.so.1",
+      "libubsan.so.1",
+      "libc.so.6"
+    ],
+    "rpath": [],
+    "runpath": [],
+    "soname": "libparrot.so.8.2.0",
+    "interpreter": null
+  },
+  "ordinary_crypt_symbols": [],
+  "instrumented_crypt_symbols": [],
+  "system_libcrypt": {
+    "path": "/usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0",
+    "sha256": "436788729ab71d794a66954d62e930c723e624587f39beb2f4f86ff1000b1d29",
+    "needed": [
+      "libc.so.6"
+    ],
+    "rpath": [],
+    "runpath": [],
+    "soname": "libcrypt.so.1",
+    "interpreter": null
+  },
+  "os_package_notice": {
+    "path": "/usr/share/doc/libcrypt1/copyright",
+    "sha256": "5a5e7ca0e9f3f9679977e3a3e9ede45ad92885a3297ea78e766979f9866c5a16",
+    "identification": [
+      "This is the Debian GNU/Linux prepackaged version of libxcrypt.",
+      "",
+      "It has been packaged by Marco d'Itri <md@linux.it>.",
+      "",
+      "Original sources were obtained from:",
+      "https://github.com/besser82/libxcrypt",
+      "",
+      "On Debian systems the complete text of the licenses can be found in"
+    ]
+  },
+  "ordinary_link_settings": [
+    "C_LIBS           = -ldl -lm -lpthread -lcrypt -lrt",
+    "LINK             = x86_64-linux-gnu-gcc",
+    "LDFLAGS          =  -fstack-protector-strong -L/usr/local/lib ",
+    "LD_LOAD_FLAGS    = -shared -L/usr/local/lib -fstack-protector-strong -fPIC",
+    "LINKARGS         = $(LDFLAGS) $(LD_LOAD_FLAGS)   -ldl -lm -lpthread -lcrypt -lrt"
+  ],
+  "instrumented_link_settings": [
+    "C_LIBS           = -ldl -lm -lpthread -lcrypt -lrt",
+    "LINK             = cc",
+    "LDFLAGS          = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all ",
+    "LD_LOAD_FLAGS    = -shared -L/usr/local/lib -fstack-protector-strong -fPIC",
+    "LINKARGS         = $(LDFLAGS) $(LD_LOAD_FLAGS)   -ldl -lm -lpthread -lcrypt -lrt"
+  ],
+  "parrot_default_library_source": {
+    "path": "vendor/parrot-master/config/init/defaults.pm",
+    "statement": "libs => $Config{libs},"
+  },
+  "gcc_driver": "/usr/bin/x86_64-linux-gnu-gcc-14",
+  "gcc_link_spec": "%{!r:--build-id} %{!static|static-pie:--eh-frame-hdr} %{!mandroid|tno-android-ld:%{m16|m32|mx32:;:-m elf_x86_64}                    %{m16|m32:-m elf_i386}                    %{mx32:-m elf32_x86_64}   --hash-style=gnu   %{!fsanitize=*:--as-needed}   %{shared:-shared}   %{!shared:     %{!static:       %{!static-pie: \t%{rdynamic:-export-dynamic} \t%{m16|m32:-dynamic-linker %{muclibc:/lib/ld-uClibc.so.0;:%{mbionic:/system/bin/linker;:%{mmusl:/lib/ld-musl-i386.so.1;:/lib/ld-linux.so.2}}}} \t%{m16|m32|mx32:;:-dynamic-linker %{muclibc:/lib/ld64-uClibc.so.0;:%{mbionic:/system/bin/linker64;:%{mmusl:/lib/ld-musl-x86_64.so.1;:/lib64/ld-linux-x86-64.so.2}}}} \t%{mx32:-dynamic-linker %{muclibc:/lib/ldx32-uClibc.so.0;:%{mbionic:/system/bin/linkerx32;:%{mmusl:/lib/ld-musl-x32.so.1;:/libx32/ld-linux-x32.so.2}}}}}}     %{static:-static} %{static-pie:-static -pie --no-dynamic-linker -z text}};:%{m16|m32|mx32:;:-m elf_x86_64}                    %{m16|m32:-m elf_i386}                    %{mx32:-m elf32_x86_64}   --hash-style=gnu   %{!fsanitize=*:--as-needed}   %{shared:-shared}   %{!shared:     %{!static:       %{!static-pie: \t%{rdynamic:-export-dynamic} \t%{m16|m32:-dynamic-linker %{muclibc:/lib/ld-uClibc.so.0;:%{mbionic:/system/bin/linker;:%{mmusl:/lib/ld-musl-i386.so.1;:/lib/ld-linux.so.2}}}} \t%{m16|m32|mx32:;:-dynamic-linker %{muclibc:/lib/ld64-uClibc.so.0;:%{mbionic:/system/bin/linker64;:%{mmusl:/lib/ld-musl-x86_64.so.1;:/lib64/ld-linux-x86-64.so.2}}}} \t%{mx32:-dynamic-linker %{muclibc:/lib/ldx32-uClibc.so.0;:%{mbionic:/system/bin/linkerx32;:%{mmusl:/lib/ld-musl-x32.so.1;:/libx32/ld-linux-x32.so.2}}}}}}     %{static:-static} %{static-pie:-static -pie --no-dynamic-linker -z text}} %{shared: -Bsymbolic}}",
+  "as_needed_condition": "%{!fsanitize=*:--as-needed}",
+  "private_sdk_owners_requiring_libcrypt": [],
+  "system_allowlist_before": [
+    "ld-linux-aarch64.so.1",
+    "ld-linux-armhf.so.3",
+    "ld-linux-x86-64.so.2",
+    "ld-linux.so.2",
+    "libc.so.6",
+    "libdl.so.2",
+    "libgcc_s.so.1",
+    "liblzma.so.5",
+    "libm.so.6",
+    "libpthread.so.0",
+    "libresolv.so.2",
+    "librt.so.1",
+    "libstdc++.so.6"
+  ],
+  "loader_observations": [
+    {
+      "command": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive"
+      ],
+      "exit": 0,
+      "loader_environment_cleared": true,
+      "PATH": "",
+      "stdout": "\tlinux-vdso.so.1\n\tlibparrot.so.8.2.0 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../lib/libparrot.so.8.2.0\n\tliblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6\n\tlibcurl.so.4 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libcurl.so.4\n\tlibssh.so.4 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libssh.so.4\n\tlibnetsnmp.so.45 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libnetsnmp.so.45\n\tlibssl.so.3 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libssl.so.3\n\tlibcrypto.so.3 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libcrypto.so.3\n\tlibz.so.1 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libz.so.1\n\tlibsqlite3.so.0 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libsqlite3.so.0\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6\n\t/lib64/ld-linux-x86-64.so.2\n\tlibnghttp3.so.9 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libnghttp3.so.9\n\tlibngtcp2_crypto_ossl.so.0 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libngtcp2_crypto_ossl.so.0\n\tlibngtcp2.so.16 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libngtcp2.so.16\n\tlibnghttp2.so.14 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libnghttp2.so.14\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/CMotive"
+      ],
+      "exit": 0,
+      "loader_environment_cleared": true,
+      "PATH": "",
+      "stdout": "\tlinux-vdso.so.1\n\tlibasan.so.8 => /lib/x86_64-linux-gnu/libasan.so.8\n\tlibparrot.so.8.2.0 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../lib/libparrot.so.8.2.0\n\tliblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6\n\tlibcurl.so.4 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libcurl.so.4\n\tlibssh.so.4 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libssh.so.4\n\tlibnetsnmp.so.45 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libnetsnmp.so.45\n\tlibssl.so.3 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libssl.so.3\n\tlibcrypto.so.3 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libcrypto.so.3\n\tlibz.so.1 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libz.so.1\n\tlibsqlite3.so.0 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libsqlite3.so.0\n\tlibubsan.so.1 => /lib/x86_64-linux-gnu/libubsan.so.1\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1\n\tlibcrypt.so.1 => /lib/x86_64-linux-gnu/libcrypt.so.1\n\t/lib64/ld-linux-x86-64.so.2\n\tlibnghttp3.so.9 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libnghttp3.so.9\n\tlibngtcp2_crypto_ossl.so.0 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libngtcp2_crypto_ossl.so.0\n\tlibngtcp2.so.16 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libngtcp2.so.16\n\tlibnghttp2.so.14 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libnghttp2.so.14\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/CMotiveBCC"
+      ],
+      "exit": 0,
+      "loader_environment_cleared": true,
+      "PATH": "",
+      "stdout": "\tlinux-vdso.so.1\n\tlibasan.so.8 => /lib/x86_64-linux-gnu/libasan.so.8\n\tlibparrot.so.8.2.0 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../lib/libparrot.so.8.2.0\n\tliblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6\n\tlibcurl.so.4 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libcurl.so.4\n\tlibssh.so.4 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libssh.so.4\n\tlibnetsnmp.so.45 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libnetsnmp.so.45\n\tlibssl.so.3 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libssl.so.3\n\tlibcrypto.so.3 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libcrypto.so.3\n\tlibz.so.1 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libz.so.1\n\tlibsqlite3.so.0 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libsqlite3.so.0\n\tlibubsan.so.1 => /lib/x86_64-linux-gnu/libubsan.so.1\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1\n\tlibcrypt.so.1 => /lib/x86_64-linux-gnu/libcrypt.so.1\n\t/lib64/ld-linux-x86-64.so.2\n\tlibnghttp3.so.9 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libnghttp3.so.9\n\tlibngtcp2_crypto_ossl.so.0 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libngtcp2_crypto_ossl.so.0\n\tlibngtcp2.so.16 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libngtcp2.so.16\n\tlibnghttp2.so.14 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/../3rd_party/install/lib/libnghttp2.so.14\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6\n",
+      "stderr": ""
+    }
+  ],
+  "recommendation": "Add only exact libcrypt.so.1 to the documented OS-runtime ABI baseline. Preserve private-provider rejection and sanitizer pin validation; add explicit regressions for allowed system libcrypt.so.1 and rejected libcrypto.so.3/private/unknown alternate SONAMEs. No source, binary, or sanitizer instrumentation change is needed.",
+  "limitation": "Installed package database does not identify libcrypt1 here; ownership is evidenced by resolved OS path, SONAME/hash, local Debian libxcrypt notice, and direct Parrot DT_NEEDED. No upstream release version is inferred."
+}

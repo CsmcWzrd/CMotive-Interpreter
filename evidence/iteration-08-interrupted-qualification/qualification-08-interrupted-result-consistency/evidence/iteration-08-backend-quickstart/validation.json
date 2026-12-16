@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "scope": "focused documentation-example verification; not canonical release qualification",
+  "status": "PASS",
+  "started_utc": "2026-12-13T12:10:45.562532+00:00",
+  "root": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "compiler_interface_abi": 7,
+  "environment_removed_names": [
+    "ALL_PROXY",
+    "HTTPS_PROXY",
+    "HTTP_PROXY",
+    "SSL_CERT_FILE",
+    "all_proxy",
+    "http_proxy",
+    "https_proxy"
+  ],
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "NO_PROXY": "localhost,127.0.0.1,::1"
+  },
+  "fixtures": "ephemeral loopback HTTP/TLS, local generated CA/key, local SQLite database",
+  "private_keys_retained": false,
+  "compiled_examples": 5,
+  "verified_archives": 5,
+  "scenario_checks": 18,
+  "isolation_checks": 3,
+  "checks": [
+    {
+      "category": "isolation",
+      "name": "All five marked source files exactly match the header-free documentation blocks",
+      "status": "PASS"
+    },
+    {
+      "category": "isolation",
+      "name": "Relocated runtime contains commands, command/library EXZs and DSOs with no language/native headers",
+      "status": "PASS"
+    },
+    {
+      "category": "isolation",
+      "name": "Both commands resolve all expected private providers inside the header-free relocated runtime",
+      "status": "PASS"
+    },
+    {
+      "category": "archive",
+      "name": "http-fetch executable EXZ verification",
+      "status": "PASS"
+    },
+    {
+      "category": "archive",
+      "name": "sqlite-notes executable EXZ verification",
+      "status": "PASS"
+    },
+    {
+      "category": "archive",
+      "name": "form-json executable EXZ verification",
+      "status": "PASS"
+    },
+    {
+      "category": "archive",
+      "name": "crypto-tokens executable EXZ verification",
+      "status": "PASS"
+    },
+    {
+      "category": "archive",
+      "name": "gzip-roundtrip executable EXZ verification",
+      "status": "PASS"
+    },
+    {
+      "category": "scenario",
+      "name": "HTTP /ok binary-safe file output",
+      "status": "PASS"
+    },
+    {
+      "category": "scenario",
+      "name": "HTTP /binary binary-safe file output",
+      "status": "PASS"
+    },
+    {
+      "category": "scenario",
+      "name": "HTTP /empty binary-safe file output",
+      "status": "PASS"
+    },
+    {
+      "category": "scenario",
+      "name": "HTTP /missing rejected without output file",
+      "status": "PASS"
+    },
+    {
+      "category": "scenario",
+      "name": "HTTP /redirect rejected without output file",
+      "status": "PASS"
+    },
+    {
+      "category": "scenario",
+      "name": "HTTP /large rejected without output file",
+      "status": "PASS"
+    },
+    {
+      "category": "scenario",
+      "name": "HTTPS explicit CA verification",
+      "status": "PASS"
+    },
+    {
+      "category": "scenario",
+      "name": "HTTPS untrusted certificate rejected",
+      "status": "PASS"
+    },
+    {
+      "category": "scenario",
+      "name": "SQLite insert/read with positional text binding",
+      "status": "PASS"
+    },
+    {
+      "category": "scenario",
+      "name": "SQLite quote preserved as data",
+      "status": "PASS"
+    },
+    {
+      "category": "scenario",
+      "name": "SQLite duplicate constraint rolled back",
+      "status": "PASS"
+    },
+    {
+      "category": "scenario",
+      "name": "Form duplicate order and component encoding",
+      "status": "PASS"
+    },
+    {
+      "category": "scenario",
+      "name": "HTML attribute escaping",
+      "status": "PASS"
+    },
+    {
+      "category": "scenario",
+      "name": "JSON string encoding and full-document token count",
+      "status": "PASS"
+    },
+    {
+      "category": "scenario",
+      "name": "32-byte provider token encoded as unpadded Base64URL and decoded back",
+      "status": "PASS"
+    },
+    {
+      "category": "scenario",
+      "name": "SHA-256 known answer",
+      "status": "PASS"
+    },
+    {
+      "category": "scenario",
+      "name": "HMAC recomputation and constant-time equality in the CMotive program",
+      "status": "PASS"
+    },
+    {
+      "category": "scenario",
+      "name": "Gzip binary round-trip and independent Python decode",
+      "status": "PASS"
+    }
+  ],
+  "source_sha256": {
+    "http-fetch.CMOT": "1b802a2335c68a8cdb19e5de266d9e80892295e97350312cc2383a81ded2adf7",
+    "sqlite-notes.CMOT": "1e3899ab09e7ad24f14776732433e7047fff3eee433d34d3c6dfedfa628c596d",
+    "form-json.CMOT": "b6823acd8ab7d88d70275d504d82ec58e281bcece8a0ce3fd634b1a759dc9cd3",
+    "crypto-tokens.CMOT": "e9d142f523b99041e2942f047c416f88bc786b4a1eacf1a241489cdf6fcb6861",
+    "gzip-roundtrip.CMOT": "b98c8bbb06a264be9fc52921cd83cdf36bf7e6a73c6a7869848890e61a171590"
+  },
+  "document_sha256": "f905e141071577f3b9d3ef8e1d5cbd64532b89365d4c5414fb3247c829c9eab2",
+  "harness_sha256": "f4083df7bfa87e242b84f34a39791e9984fe7a1fa1214c31d2941be0169f01b9",
+  "temporary_runtime": "/tmp/cmotive-header-free-quickstart-et0ubqvx/runtime",
+  "runtime_manifest_sha256": "923c5839e286b7a0b76f5fea62784790d9c60fc29220909d519f5744e0b3ce4d",
+  "runtime_file_count": 51,
+  "binary_sha256": {
+    "CMotive": "5dd58037cae7cf5d82a7c1f31feede72edc90f75050ad1023db1c5df526f6174",
+    "CMotiveBCC": "517fe634ced3ff17ac660abbdf13616ab6705562cf25a13451bdea04c68618d6"
+  },
+  "stdlib_sha256": {
+    "CMotiveAndObjective.exz": "b98ed8bd76de303798ac4606df014cafc8ddc2295479c79d9630522682c78df6",
+    "Sys.exz": "add8c67954f18a8195eee2852fb2df0c7a712bcbe56d0a4fbac7158b951d11a9",
+    "SysSTL.exz": "1d05d27fc188ecb505859f90e3710a659229cb11d13f3ccf9f94c52727a2d8ca"
+  },
+  "resolved_private_libraries": {
+    "CMotive": {
+      "libparrot.so.8.2.0": "bin/../lib/libparrot.so.8.2.0",
+      "libcurl.so.4": "bin/../3rd_party/install/lib/libcurl.so.4",
+      "libssh.so.4": "bin/../3rd_party/install/lib/libssh.so.4",
+      "libnetsnmp.so.45": "bin/../3rd_party/install/lib/libnetsnmp.so.45",
+      "libssl.so.3": "bin/../3rd_party/install/lib/libssl.so.3",
+      "libcrypto.so.3": "bin/../3rd_party/install/lib/libcrypto.so.3",
+      "libz.so.1": "bin/../3rd_party/install/lib/libz.so.1",
+      "libsqlite3.so.0": "bin/../3rd_party/install/lib/libsqlite3.so.0",
+      "libnghttp3.so.9": "bin/../3rd_party/install/lib/libnghttp3.so.9",
+      "libngtcp2.so.16": "bin/../3rd_party/install/lib/libngtcp2.so.16",
+      "libnghttp2.so.14": "bin/../3rd_party/install/lib/libnghttp2.so.14"
+    },
+    "CMotiveBCC": {
+      "libparrot.so.8.2.0": "bin/../lib/libparrot.so.8.2.0",
+      "libcurl.so.4": "bin/../3rd_party/install/lib/libcurl.so.4",
+      "libssh.so.4": "bin/../3rd_party/install/lib/libssh.so.4",
+      "libnetsnmp.so.45": "bin/../3rd_party/install/lib/libnetsnmp.so.45",
+      "libssl.so.3": "bin/../3rd_party/install/lib/libssl.so.3",
+      "libcrypto.so.3": "bin/../3rd_party/install/lib/libcrypto.so.3",
+      "libz.so.1": "bin/../3rd_party/install/lib/libz.so.1",
+      "libsqlite3.so.0": "bin/../3rd_party/install/lib/libsqlite3.so.0",
+      "libnghttp3.so.9": "bin/../3rd_party/install/lib/libnghttp3.so.9",
+      "libngtcp2.so.16": "bin/../3rd_party/install/lib/libngtcp2.so.16",
+      "libnghttp2.so.14": "bin/../3rd_party/install/lib/libnghttp2.so.14"
+    }
+  },
+  "archive_sha256": {
+    "crypto-tokens.exz": "6c187136e58f9ac3a038a43918e25ea259cf42ae699b66cfab81ab9dcb9a0bbd",
+    "form-json.exz": "006077e167447b6a82c3ed2294df3cd5db396180bf49f9a9612fc5ce1aa818fd",
+    "gzip-roundtrip.exz": "4f162ada3fa25e1c348df5bd27e67fbb66b4bd11defd96d3b5b6e704499fdda2",
+    "http-fetch.exz": "33cffd53ee3e7312bae329f0ce737102e91522809b61410e916d2826def74376",
+    "sqlite-notes.exz": "47be7f12fd941d3b521f0641e21c36f1a29f96576c62e7583bfa088cfd701ea1"
+  },
+  "python_sqlite_version": "3.53.1",
+  "sqlite_oracle_rows": [
+    [
+      1,
+      "first note"
+    ],
+    [
+      2,
+      "O'Reilly"
+    ]
+  ],
+  "finished_utc": "2026-12-13T12:11:28.687826+00:00",
+  "total_checks": 26,
+  "commands": 26,
+  "command_ledger_sha256": "ea96b8cd985b3322b1f03ee6c372202563f7009b9901d4d1c52103e319fe0ef0"
+}

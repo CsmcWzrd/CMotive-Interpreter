@@ -1,0 +1,8 @@
+#####CMotive
+Next:I32=0;Destroyed:I32=0;
+Class Cell{Public{id:I32;Cell(){id=++Next;}~Cell(){Destroyed++;Println(id);Throw id;}}};
+Void* Work data:Void*(){cells:Cell[2];Return Null;}I32 main(){Try{task:Void*=cmotive_sys_thread_start((Void*)Work,Null);
+While(Destroyed<2){cmotive_sys_thread_yield();}
+Println("continued after terminal destructor failure");cmotive_sys_thread_join(task);
+Println("joined");}Catchall{Println("caught");Return 8;}Return 0;}
+#####CMotive-End

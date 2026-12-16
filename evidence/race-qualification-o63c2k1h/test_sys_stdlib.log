@@ -1,0 +1,101 @@
+test_all_sort_algorithms_against_independent_oracle (__main__.SysExecution.test_all_sort_algorithms_against_independent_oracle) ... ok
+test_borrowed_snapshots_and_owned_allocation_reuse (__main__.SysExecution.test_borrowed_snapshots_and_owned_allocation_reuse) ... ok
+test_destroy_held_managed_lock_is_rejected (__main__.SysExecution.test_destroy_held_managed_lock_is_rejected) ... ok
+test_detached_thread_drains_on_normal_return (__main__.SysExecution.test_detached_thread_drains_on_normal_return) ... ok
+test_exception_class_and_original_qualified_alias (__main__.SysExecution.test_exception_class_and_original_qualified_alias) ... ok
+test_file_filesystem_classes_and_binary_buffers (__main__.SysExecution.test_file_filesystem_classes_and_binary_buffers) ... ok
+test_header_free_linked_library_consumer_and_library_rejection (__main__.SysExecution.test_header_free_linked_library_consumer_and_library_rejection) ... ok
+test_includes_preserve_caller_package_and_archive_exports (__main__.SysExecution.test_includes_preserve_caller_package_and_archive_exports) ... ok
+test_io_classes_and_fluent_console (__main__.SysExecution.test_io_classes_and_fluent_console) ... ok
+test_lock_classes (__main__.SysExecution.test_lock_classes) ... ok
+test_locks_coordinate_managed_tasks (__main__.SysExecution.test_locks_coordinate_managed_tasks) ... FAIL
+test_logging_class (__main__.SysExecution.test_logging_class) ... ok
+test_managed_boundary_rejections (__main__.SysExecution.test_managed_boundary_rejections) ... ok
+test_math_class_functions_and_reference_outputs (__main__.SysExecution.test_math_class_functions_and_reference_outputs) ... ok
+test_network_socket_classes (__main__.SysExecution.test_network_socket_classes) ... ok
+test_search_rotation_unique_and_extreme_values (__main__.SysExecution.test_search_rotation_unique_and_extreme_values) ... ok
+test_stdio_compatibility_import_preserves_package (__main__.SysExecution.test_stdio_compatibility_import_preserves_package) ... ok
+test_string_classes_aliases_parser_and_memory (__main__.SysExecution.test_string_classes_aliases_parser_and_memory) ... ok
+test_thread_interleaving_shared_data_and_join (__main__.SysExecution.test_thread_interleaving_shared_data_and_join) ... ok
+test_thread_lifecycle_and_callback_failures (__main__.SysExecution.test_thread_lifecycle_and_callback_failures) ... ok
+test_typed_stream_formats_and_independent_stream_state (__main__.SysExecution.test_typed_stream_formats_and_independent_stream_state) ... ok
+test_wide_code_unit_classes (__main__.SysExecution.test_wide_code_unit_classes) ... ok
+
+======================================================================
+FAIL: test_locks_coordinate_managed_tasks (__main__.SysExecution.test_locks_coordinate_managed_tasks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/race-qualification-o63c2k1h/project/tests/test_sys_stdlib.py", line 242, in test_locks_coordinate_managed_tasks
+    self.run_cmotive('''Plugin Sys::Thread;
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/race-qualification-o63c2k1h/project/tests/test_sys_stdlib.py", line 43, in run_cmotive
+    self.assertEqual(ran.returncode, 0, ran.stdout + ran.stderr)
+AssertionError: 66 != 0 : ==================
+WARNING: ThreadSanitizer: data race (pid=1379)
+  Write of size 8 at 0x7f727433a7f8 by thread T2 (mutexes: write M0):
+    #0 Parrot_alarm_runloop src/alarm.c:194 (libparrot.so.8.2.0+0xc1a5d) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+
+  Previous read of size 8 at 0x7f727433a7f8 by main thread:
+    #0 Parrot_alarm_check src/alarm.c:223 (libparrot.so.8.2.0+0xc1ecf) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #1 Parrot_cx_check_scheduler src/scheduler.c:253 (libparrot.so.8.2.0+0x113b18) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #2 Parrot_branch_ic src/ops/core_ops.c:13760 (libparrot.so.8.2.0+0x5b927) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #3 runops_slow_core src/runcore/cores.c:628 (libparrot.so.8.2.0+0x10c5b5) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #4 runops_int src/runcore/main.c:220 (libparrot.so.8.2.0+0x10bce0) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #5 runops src/call/ops.c:123 (libparrot.so.8.2.0+0xe125e) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #6 Parrot_pcc_invoke_from_sig_object src/call/pcc.c:307 (libparrot.so.8.2.0+0xda787) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #7 Parrot_ext_call src/extend.c:164 (libparrot.so.8.2.0+0xbd2b9) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #8 Parrot_Task_invoke src/pmc/task.pmc:175 (libparrot.so.8.2.0+0x24d445) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #9 Parrot_pcc_invoke_from_sig_object src/call/pcc.c:299 (libparrot.so.8.2.0+0xda708) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #10 Parrot_ext_call src/extend.c:155 (libparrot.so.8.2.0+0xbd358) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #11 Parrot_cx_next_task src/scheduler.c:231 (libparrot.so.8.2.0+0x114166) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #12 Parrot_cx_outer_runloop src/scheduler.c:149 (libparrot.so.8.2.0+0x114223) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #13 Parrot_cx_begin_execution src/scheduler.c:109 (libparrot.so.8.2.0+0x114555) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #14 Parrot_pf_execute_bytecode_program src/packfile/api.c:2924 (libparrot.so.8.2.0+0x1239fd) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #15 Parrot_api_run_bytecode src/embed/bytecode.c:162 (libparrot.so.8.2.0+0xb4c29) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #16 cm_parrot_run_host /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/race-qualification-o63c2k1h/project/src/parrot_bridge.c:221 (CMotive+0x501e4) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #17 run_archive src/driver.c:266 (CMotive+0xe9d0) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #18 cm_driver_run src/driver.c:281 (CMotive+0xffb6) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #19 cm_tool_task_execute /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/race-qualification-o63c2k1h/project/src/tool_services.c:131 (CMotive+0x58bad) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #20 run_archive src/driver.c:267 (CMotive+0xea0c) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #21 cm_driver_run src/driver.c:281 (CMotive+0xffb6) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #22 cm_driver_launch src/driver.c:293 (CMotive+0x1011d) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #23 main src/driver.c:307 (CMotive+0x1028e) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+
+  Location is global 'alarm_serial' of size 8 at 0x7f727433a7f8 (libparrot.so.8.2.0+0x33a7f8)
+
+  Mutex M0 (0x7f727433a7c0) created at:
+    #0 pthread_mutex_init ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1315 (libtsan.so.2+0x5545f) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 Parrot_alarm_init src/alarm.c:69 (libparrot.so.8.2.0+0xc1d75) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #2 Parrot_cx_init_scheduler src/scheduler.c:73 (libparrot.so.8.2.0+0x11318d) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #3 Parrot_interp_initialize_interpreter src/interp/api.c:338 (libparrot.so.8.2.0+0xdefa4) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #4 Parrot_api_make_interpreter src/embed/api.c:156 (libparrot.so.8.2.0+0xb1385) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #5 start /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/race-qualification-o63c2k1h/project/src/parrot_bridge.c:59 (CMotive+0x4f318) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #6 cm_parrot_run_host /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/race-qualification-o63c2k1h/project/src/parrot_bridge.c:188 (CMotive+0x4fdac) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #7 run_archive src/driver.c:266 (CMotive+0xe9d0) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #8 cm_driver_run src/driver.c:281 (CMotive+0xffb6) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #9 cm_driver_launch src/driver.c:293 (CMotive+0x1011d) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #10 main src/driver.c:307 (CMotive+0x1028e) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+
+  Thread T2 (tid=1382, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 Parrot_alarm_init src/alarm.c:75 (libparrot.so.8.2.0+0xc1cf8) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #2 Parrot_cx_init_scheduler src/scheduler.c:73 (libparrot.so.8.2.0+0x11318d) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #3 Parrot_interp_initialize_interpreter src/interp/api.c:338 (libparrot.so.8.2.0+0xdefa4) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #4 Parrot_api_make_interpreter src/embed/api.c:156 (libparrot.so.8.2.0+0xb1385) (BuildId: 775fd48edced19c5bb20019cb93be0cb399441bb)
+    #5 start /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/race-qualification-o63c2k1h/project/src/parrot_bridge.c:59 (CMotive+0x4f318) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #6 cm_parrot_run_host /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/race-qualification-o63c2k1h/project/src/parrot_bridge.c:188 (CMotive+0x4fdac) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #7 run_archive src/driver.c:266 (CMotive+0xe9d0) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #8 cm_driver_run src/driver.c:281 (CMotive+0xffb6) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #9 cm_tool_task_execute /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/race-qualification-o63c2k1h/project/src/tool_services.c:131 (CMotive+0x58bad) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #10 run_archive src/driver.c:267 (CMotive+0xea0c) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #11 cm_driver_run src/driver.c:281 (CMotive+0xffb6) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #12 cm_driver_launch src/driver.c:293 (CMotive+0x1011d) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+    #13 main src/driver.c:307 (CMotive+0x1028e) (BuildId: cdc324fb07fd9dff3845c8113594aa21731fe4c4)
+
+SUMMARY: ThreadSanitizer: data race src/alarm.c:194 in Parrot_alarm_runloop
+==================
+
+
+----------------------------------------------------------------------
+Ran 22 tests in 62.046s
+
+FAILED (failures=1)

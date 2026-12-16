@@ -1,0 +1,175 @@
+#!/bin/sh
+
+# sh tools/dev/mk_native_pbc [--noconf]
+#
+# Generate/update t/native_pbc/*_*.pbc
+# This should only be run on known systems to regenerate the native pbcs.
+# You need at least a multilib 64bit intel and powerpc machine to generate all.
+# Good QEMU images for big-endian 64bit machines are PPC64 and MIPS64 from debian.
+# Use -m64 there.
+#
+# NOTE: Installing ccache speeds this process up considerably.
+
+# Supported versions:
+#  i386 32 bit opcode_t, 32 bit intval, 8 byte double (linux-gcc-ix86, freebsd-gcc, cygwin)
+#  i386 32 bit opcode_t, 32 bit intval, 12 byte long double (linux-gcc-ix86)
+#  big-endian 32 bit opcode_t, 32 bit intval (darwin-ppc, mips or arm)
+#  x86_64 8 byte double 64 bit opcode_t   (linux-gcc-x86_64, solaris-cc-64int)
+#  x86_64 16 byte long double 64 bit opcode_t (linux-gcc-x86_64, solaris-cc-64int)
+#  big-endian 64-bit 8 byte double       (ppc64, mips64, sparc64, irix or similar)
+#  big-endian 64-bit 16-byte long double (ppc64, mips64, sparc64, irix or similar)
+# Note:
+#  ppc32 --long-double on darwin not, this is a double-double format.
+# Not yet: (branch float)
+#  i386 32 bit opcode_t, 32 bit intval, 4-byte float --floatval=float
+#  big-endian 32 bit opcode_t, 4 byte intval, 4 byte single float
+#    (darwin or debian/ppc with --floatval="float")
+
+#tests:
+# t/native_pbc/testdata/integer.pasm
+# t/native_pbc/testdata/number.pasm
+# t/native_pbc/testdata/string.pasm
+
+# check 32/64 bit, endianess, hugefloat
+i_id=
+n_id=
+enable_long_double=
+conf=
+exe=
+
+byteorder=$(./parrot_config byteorder)
+ptrsize=$(./parrot_config ptrsize)
+intvalsize=$(./parrot_config intvalsize)
+# 4, 8, 12 or 16 on intel
+numvalsize=$(./parrot_config numvalsize)
+
+if [ "$(./parrot_config osname)" = "cygwin" ]; then
+    exe=.exe
+fi
+if [ "$ptrsize" = "4" ]
+then
+    if [ "$intvalsize" != "4" ]
+    then
+        echo "Sorry, unsupported perl - probably using use64bitint. ptrsize/intvalsize mismatch."
+	exit
+    fi
+    if [ "$byteorder" = "1234" ]
+    then
+        n_id=4_${numvalsize}_le
+	i_id=4_le
+        if [ "$numvalsize" = "8" ]
+	then
+            # try --floatval="long double" and see if that makes 12
+            enable_long_double=1
+            # force double on 2nd run not to default to long double
+            conf=" --floatval=double"
+        else if [ "$numvalsize" = "16" ]; then
+                 # well, intel uses 10 byte for its long double...
+                 n_id=4_12_le
+             fi
+        fi
+    else
+	i_id=4_be
+        n_id=4_${numvalsize}_be
+        if [ "$byteorder" = "4321" ]
+        then
+            echo "${n_id} PPC BE 32 bit opcode_t, 32 bit intval"
+        else
+            echo "${n_id} Sorry, unsupported perl - parrot ptrsize mismatch."
+            exit
+        fi
+    fi
+else
+    if [ "$ptrsize" = "8" ]
+    then
+        if [ "$byteorder" = "12345678" ]
+        then
+            n_id=8_${numvalsize}_le
+	    i_id=8_le
+            if [ "$numvalsize" = "8" ]
+            then
+                echo "${n_id} x86_64 double float 64 bit opcode_t, 8-byte double"
+                # try --floatval="long double" and see if that makes 16
+                enable_long_double=1
+                # force double on 2nd run not to default to long double
+                conf=" --floatval=double"
+            else
+                echo "${n_id} x86_64 64 bit opcode_t, 16-byte long double"
+            fi
+        else
+	    i_id=8_be
+            n_id=8_${numvalsize}_be
+            if [ "$numvalsize" = "8" ]
+            then
+                echo "${n_id} big-endian 64-bit"
+                # try --floatval="long double" and see if that makes 16
+                enable_long_double=1
+                # force double on 2nd run not to default to long double
+                conf=" --floatval=double"
+            else
+                echo "${n_id} ppc/BE 64 bit opcode_t, 16-byte long double"
+            fi
+        fi
+    else
+        echo "unsupported ptrsize $ptrsize"
+        exit 1
+    fi
+fi
+
+echo ""
+if [ "$1" != "--noconf" ]; then
+    make -s prog-clean
+    perl Configure.pl $conf --nomanicheck --without-icu --without-pcre --without-gmp --without-libffi
+fi
+tail myconfig
+make -s parrot parrot_config pbc_dump || exit 1
+
+for T in integer string
+do
+    ./parrot -o t/native_pbc/${T}_${i_id}.pbc t/native_pbc/testdata/${T}.pasm && \
+	echo "t/native_pbc/${T}_${i_id}.pbc updated"
+done
+for T in number
+do
+    ./parrot -o t/native_pbc/${T}_${n_id}.pbc t/native_pbc/testdata/${T}.pasm && \
+	echo "t/native_pbc/${T}_${n_id}.pbc updated"
+done
+
+# broken
+#make pbc_dump$exe
+#./pbc_dump -h t/native_pbc/number_${id}.pbc
+perl tools/dev/pbc_header.pl t/native_pbc/number_${n_id}.pbc
+
+perl t/harness t/native_pbc/integer.t t/native_pbc/number.t t/native_pbc/string.t
+
+if [ "$enable_long_double" = "1" ]; then
+    if [ "$1" = "--noconf" ]; then
+      echo "Hmm. You have no long double, and we want to try --floatval=long double"
+      echo "However for this you must reconfigure your parrot and you gave --noconf"
+      exit
+    fi
+    make -s prog-clean
+    perl Configure.pl --floatval="long double" --nomanicheck --without-icu --without-pcre --without-gmp --without-libffi
+    tail myconfig
+    make -s || exit 1
+    hugefloatvalsize=$(./parrot_config hugefloatvalsize)
+    numvalsize=$(./parrot_config numvalsize)
+    #if [ "hugefloatvalsize" = "12" ]; then echo "Only 12 byte long double. Sorry"; exit; fi
+    #if [ "numvalsize" = "12" ]; then echo "Only 12 byte double. Sorry"; exit; fi
+    if [ "${byteorder:0:2}" = "12" ]; then
+        M=${intvalsize}_${numvalsize}_le
+    else
+        M=${intvalsize}_${numvalsize}_be
+    fi
+    ./parrot -o t/native_pbc/number_${M}.pbc t/native_pbc/testdata/number.pasm \
+	&& echo "t/native_pbc/number_${M}.pbc updated"
+    make pbc_dump$exe
+    ./pbc_dump -h t/native_pbc/number_${M}.pbc
+
+    perl t/harness t/native_pbc/integer.t t/native_pbc/number.t t/native_pbc/string.t
+fi
+
+echo "You should run these commands to update the PBC files in your repo:"
+echo "cd t/native_pbc"
+echo "git add *.pbc"
+echo "git commit -m 'native_pbc platform updates'"

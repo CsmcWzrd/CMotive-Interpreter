@@ -1,0 +1,16 @@
+#####CMotive
+// Compile with --link stdlib/SysSTL.exz; no source headers are needed.
+Package Demo;
+I32 main () {
+    values : Vector<Int>;
+    values.PushBack(30); values.PushBack(10); values.PushBack(20);
+    values.Sort();
+    If (values.At(0) != 10 || values.At(1) != 20 || values.At(2) != 30) { Return 1; }
+    weights : Map<Char*,Double>;
+    key : Char[8] = "sample";
+    weights.Put(key,1.25); key[0] = 'X';
+    If (weights.At("sample") != 1.25 || weights.Contains(key)) { Return 2; }
+    Println("linked STL 3");
+    Return 0;
+}
+#####CMotive-End

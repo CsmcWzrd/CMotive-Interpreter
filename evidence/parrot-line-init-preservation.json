@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "members": [
+    {
+      "archive": "examples/classes.exz",
+      "member": "classes.EXZCMOT",
+      "metadata_identical": true,
+      "non_line_bytes_identical": true,
+      "all_differences_in_debug_lines": true,
+      "changed_bytes": 580,
+      "patched_debug_line_ranges": [
+        {
+          "minimum": 1,
+          "maximum": 299
+        }
+      ],
+      "non_line_sha256": "bbb36be5c5f847953218f1222a0a805b110f52a62e816ba2cd2b3d397639bce9"
+    },
+    {
+      "archive": "examples/linked.exz",
+      "member": "linked.EXZCMOT",
+      "metadata_identical": true,
+      "non_line_bytes_identical": true,
+      "all_differences_in_debug_lines": true,
+      "changed_bytes": 207,
+      "patched_debug_line_ranges": [
+        {
+          "minimum": 1,
+          "maximum": 231
+        }
+      ],
+      "non_line_sha256": "47faba742489cab712d81264568973b64887609af36f3eb57a7caa5d6b822da8"
+    },
+    {
+      "archive": "examples/linked.exz",
+      "member": "math.LIBCMOT",
+      "metadata_identical": true,
+      "non_line_bytes_identical": true,
+      "all_differences_in_debug_lines": true,
+      "changed_bytes": 432,
+      "patched_debug_line_ranges": [
+        {
+          "minimum": 1,
+          "maximum": 242
+        }
+      ],
+      "non_line_sha256": "4d68c670d94721eea29111f8e9db6ae5f59770d15a88c253fb8ca7e94493dce9"
+    },
+    {
+      "archive": "examples/math.exz",
+      "member": "math.LIBCMOT",
+      "metadata_identical": true,
+      "non_line_bytes_identical": true,
+      "all_differences_in_debug_lines": true,
+      "changed_bytes": 432,
+      "patched_debug_line_ranges": [
+        {
+          "minimum": 1,
+          "maximum": 242
+        }
+      ],
+      "non_line_sha256": "4d68c670d94721eea29111f8e9db6ae5f59770d15a88c253fb8ca7e94493dce9"
+    },
+    {
+      "archive": "examples/sample-example.exz",
+      "member": "CMotiveAndObjective.LIBCMOT",
+      "metadata_identical": true,
+      "non_line_bytes_identical": true,
+      "all_differences_in_debug_lines": true,
+      "changed_bytes": 176956,
+      "patched_debug_line_ranges": [
+        {
+          "minimum": 1,
+          "maximum": 43912
+        }
+      ],
+      "non_line_sha256": "1f76a5a38f533c2392c341c86800380d0e6a2f79c5d7ae1436c24dfb1ef665b4"
+    },
+    {
+      "archive": "examples/sample-example.exz",
+      "member": "sample-example.EXZCMOT",
+      "metadata_identical": true,
+      "non_line_bytes_identical": true,
+      "all_differences_in_debug_lines": true,
+      "changed_bytes": 1242,
+      "patched_debug_line_ranges": [
+        {
+          "minimum": 0,
+          "maximum": 559
+        }
+      ],
+      "non_line_sha256": "7d3082bce5cca6446533e8699ec719751b089a8d3d704c1af0373db57d492ab8"
+    },
+    {
+      "archive": "stdlib/CMotiveAndObjective.exz",
+      "member": "CMotiveAndObjective.LIBCMOT",
+      "metadata_identical": true,
+      "non_line_bytes_identical": true,
+      "all_differences_in_debug_lines": true,
+      "changed_bytes": 176956,
+      "patched_debug_line_ranges": [
+        {
+          "minimum": 1,
+          "maximum": 43912
+        }
+      ],
+      "non_line_sha256": "1f76a5a38f533c2392c341c86800380d0e6a2f79c5d7ae1436c24dfb1ef665b4"
+    }
+  ]
+}

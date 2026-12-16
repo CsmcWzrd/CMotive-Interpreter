@@ -1,0 +1,411 @@
+{
+  "status": "INTERRUPTED",
+  "reason": "Recovered SDK library came from a distinct retained source build, while canonical library stayed from original baseline. Strict native-component pairing guard rejected before tests; rebuild canonical SDK/runtime together instead of relaxing verification.",
+  "files": [
+    {
+      "path": "evidence/array-value-models.log",
+      "sha256": "b60d98d50661baf4c1c3057fa330b4e22d0a6c4bf7695ab9d4a484c0cb507a30",
+      "bytes": 581
+    },
+    {
+      "path": "evidence/class-value-arrays.log",
+      "sha256": "96526dec2878eb3c530857be2ddf9d75ad0724371cc4227d074d6c6034def46a",
+      "bytes": 7978
+    },
+    {
+      "path": "evidence/compiler-semantics.log",
+      "sha256": "64302294eeaf7233fe07f8a6b22692fa728ff5af8899ea2d8d119b58b92a5e34",
+      "bytes": 5091
+    },
+    {
+      "path": "evidence/distribution-tools.log",
+      "sha256": "9c811e8aedb5147ba756c73248b5b2ff19df0e85d390deaae10c5b3b0b59b85b",
+      "bytes": 2799
+    },
+    {
+      "path": "evidence/driver-hardening.log",
+      "sha256": "1543045237f94908ca73761cf1397c0b7b3d3bb3e55e181008ea39e100953bda",
+      "bytes": 2944
+    },
+    {
+      "path": "evidence/exz-independent.log",
+      "sha256": "7976e6374bc4fd971b539c85cde6314c581f2c59e7b2a7c5ca615f2a0aae9682",
+      "bytes": 756
+    },
+    {
+      "path": "evidence/format-library.log",
+      "sha256": "068be96eb72292007dcdc686859a721e8006c091cdc613895912fac4631d714d",
+      "bytes": 3598
+    },
+    {
+      "path": "evidence/formatted-output.log",
+      "sha256": "ff23055af0244f3277aa388d7dbd6a1ddaa5d8f18cb79ce7dbf73c0c7f03e235",
+      "bytes": 6228
+    },
+    {
+      "path": "evidence/integration-report.json",
+      "sha256": "6bc66227b2278454ffb22177fabfa787199a79bd27db2943d3caf284e15eed8a",
+      "bytes": 6908
+    },
+    {
+      "path": "evidence/integration.log",
+      "sha256": "f313e42efbb858c4a0b9acf2b01f4d7e1ac4f1293ddfe3e84aab12a6f915405d",
+      "bytes": 1158
+    },
+    {
+      "path": "evidence/iteration-08-retention-review/README.md",
+      "sha256": "ff955981df939ea2807514a5e1896c1bc8333e501b6b12290b774af287495721",
+      "bytes": 1578
+    },
+    {
+      "path": "evidence/iteration-08-retention-review/controls.json",
+      "sha256": "05b3201a6996358deb5b437a0bee8c35552ba6a613ec1fc841a0e464d9781839",
+      "bytes": 860
+    },
+    {
+      "path": "evidence/iteration-08-retention-review/controls.log",
+      "sha256": "7fb0bc0d1bb55f2d4d9ee074dcca5d084d5a067082b83077dcf4976908e04887",
+      "bytes": 2311
+    },
+    {
+      "path": "evidence/iteration-08-retention-review/generated-name-inventory.json",
+      "sha256": "6e68b54e4e1916944e28dc2f3993b96074702d28ab55c17e849f8985eb6c1ef9",
+      "bytes": 190
+    },
+    {
+      "path": "evidence/iteration-08-retention-review/identity-check.json",
+      "sha256": "c5238132f5f4f4840fa64d790e41d1c16c949d9faea30959e2fef65c23562296",
+      "bytes": 745
+    },
+    {
+      "path": "evidence/iteration-08-retention-review/retainer-from-checkpoint.diff",
+      "sha256": "dcf003e44c93d49a278eeb1ba8344cf229edd996c6a215799466177363713e79",
+      "bytes": 8506
+    },
+    {
+      "path": "evidence/iteration-08-retention-review/retention-readme-from-baseline.diff",
+      "sha256": "d250083826537bae470ed0eda89fc2efef823fdff4542c1185c2f30bb3f77ed7",
+      "bytes": 2526
+    },
+    {
+      "path": "evidence/iteration-08-retention-review/test_retention_controls.py",
+      "sha256": "01f64bc12e12ccf7b8655be2329b0a633cadae9dddcd04a0b354e3b9f1aa7cd4",
+      "bytes": 9147
+    },
+    {
+      "path": "evidence/iteration-08-scenario-catalog-validation.json",
+      "sha256": "83daf1ba80a16417697f0f65f022d1d934e9ddefa10792b07613fba36f9c34c2",
+      "bytes": 1366
+    },
+    {
+      "path": "evidence/language-completion.log",
+      "sha256": "1d67d161d99dcca2cbad0fff10ee7d315069bf95844bfcdd511c503efec07856",
+      "bytes": 158
+    },
+    {
+      "path": "evidence/legacy-compatibility.log",
+      "sha256": "3848f815775b175018e7dd97750701bd5400112a82ab23f93af4c18317d0ed2d",
+      "bytes": 117
+    },
+    {
+      "path": "evidence/main-arguments.log",
+      "sha256": "1658680147bb2aeeba45838500bf8cf803fd1c821b025055fd342033c265e216",
+      "bytes": 1446
+    },
+    {
+      "path": "evidence/native-Linux-x86_64-installation.json",
+      "sha256": "37920e849ea01de09e5a2eb9090b6ca3c29fe732987e68b282202f808e7c8632",
+      "bytes": 467283
+    },
+    {
+      "path": "evidence/native-Linux-x86_64.json",
+      "sha256": "e12356c1844c1cd4e873b9e92367d17c8ed54ab014bd55ddb55f00175dd8d932",
+      "bytes": 6004
+    },
+    {
+      "path": "evidence/native-components-compiler-version.log",
+      "sha256": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc",
+      "bytes": 231
+    },
+    {
+      "path": "evidence/native-components.json",
+      "sha256": "baaa7316709fe8d1c143a761a01f471fc1325de24799bf5599d76a0f9d823b6c",
+      "bytes": 1266
+    },
+    {
+      "path": "evidence/native-components.log",
+      "sha256": "ff6923ad4d4f1275a371c18978190d90da09b2e77ed68b22a1d81c0230c7b7e7",
+      "bytes": 110
+    },
+    {
+      "path": "evidence/native-evidence.log",
+      "sha256": "169610c7c1e5423ff1d26468cbc803eb78f03ed2a81cc2840432ac1001482bef",
+      "bytes": 5794
+    },
+    {
+      "path": "evidence/network-backend-asan-ubsan-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/network-backend-asan-ubsan.log",
+      "sha256": "5b415d8d9938212558c1ffa4e38aeb41fda58d0f4b3c99367c0c9bd569a7c6c3",
+      "bytes": 37
+    },
+    {
+      "path": "evidence/network-backend-disabled-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/network-backend-disabled.log",
+      "sha256": "01fb9739364681bf067821e641633f7aa7e5c9196c35ba4403b9b21cc0e9e663",
+      "bytes": 35
+    },
+    {
+      "path": "evidence/network-backend-ordinary-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/network-backend-ordinary.log",
+      "sha256": "5b415d8d9938212558c1ffa4e38aeb41fda58d0f4b3c99367c0c9bd569a7c6c3",
+      "bytes": 37
+    },
+    {
+      "path": "evidence/network-backend.log",
+      "sha256": "9666cbbbfaa0450e3789e534975062205d20714ea12a597df3b93c3c143b745f",
+      "bytes": 726
+    },
+    {
+      "path": "evidence/network-qualification.json",
+      "sha256": "503a047c4d5897b744b048e05366cbfa32a17b357bd924d82354f20abf4b2ec9",
+      "bytes": 222322
+    },
+    {
+      "path": "evidence/network-resource-asan-ubsan-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/network-resource-asan-ubsan.log",
+      "sha256": "d787533dfe8f03505785ecc71ee1c42c6402661bb6d78fd702033670d9d28873",
+      "bytes": 103
+    },
+    {
+      "path": "evidence/network-resource-ordinary-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/network-resource-ordinary.log",
+      "sha256": "d787533dfe8f03505785ecc71ee1c42c6402661bb6d78fd702033670d9d28873",
+      "bytes": 103
+    },
+    {
+      "path": "evidence/network-resource-tsan-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/network-resource-tsan.log",
+      "sha256": "d787533dfe8f03505785ecc71ee1c42c6402661bb6d78fd702033670d9d28873",
+      "bytes": 103
+    },
+    {
+      "path": "evidence/network-ssh-snmp-asan-ubsan.log",
+      "sha256": "2e3dc995f7b7036750098fc1dc20a3b587600636fcd037bdb7a6483e1d8da16e",
+      "bytes": 766
+    },
+    {
+      "path": "evidence/network-test_backend_services.log",
+      "sha256": "1f8b225ea9f679ac70d9517d94bfbd86342f136923b45895b0614cdc6d9266cc",
+      "bytes": 108
+    },
+    {
+      "path": "evidence/network-test_database.log",
+      "sha256": "5a0d486f97451457471e9a680871690c49422f35bb269a487b66639e04a40046",
+      "bytes": 244
+    },
+    {
+      "path": "evidence/network-test_network_transfer.log",
+      "sha256": "412b5e9b666e1cb1c11454d217130406d50884f0a8ad775df6c6b7eb8956f5ef",
+      "bytes": 4860
+    },
+    {
+      "path": "evidence/network-test_noncopyable.log",
+      "sha256": "cf233439ea3723083a7964827b1de6dfd23cc5987d4f68414e1f6176669f522f",
+      "bytes": 2496
+    },
+    {
+      "path": "evidence/network-test_ssh_snmp.log",
+      "sha256": "5454f904a11142f6e8a622ea148ea0a5a202c341c80c0572d7ac4ca956e78854",
+      "bytes": 1383
+    },
+    {
+      "path": "evidence/network-test_tls_quic.log",
+      "sha256": "aecf062684e1524f5d8815dd5c824d9bb491853a2fe56a6367cbfa14e2966f58",
+      "bytes": 732
+    },
+    {
+      "path": "evidence/network-test_web_backend.log",
+      "sha256": "23f123a9296ec12a94121cdeab53f5c5de7af3fa0ac46611bf0f460e309e8cc0",
+      "bytes": 114
+    },
+    {
+      "path": "evidence/network-web-asan-ubsan-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/network-web-asan-ubsan.log",
+      "sha256": "81df6b3ebb01ebc01edb7da55088012d0ed95fe92f70730ed0c8d25d24f9da1b",
+      "bytes": 33
+    },
+    {
+      "path": "evidence/network-web-ordinary-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/network-web-ordinary.log",
+      "sha256": "81df6b3ebb01ebc01edb7da55088012d0ed95fe92f70730ed0c8d25d24f9da1b",
+      "bytes": 33
+    },
+    {
+      "path": "evidence/numeric-edges.json",
+      "sha256": "5401e3f36e4853d9aefddaf8555ab9a7a69a861032cd1bff31551cb9995f9128",
+      "bytes": 244827
+    },
+    {
+      "path": "evidence/numeric-edges.log",
+      "sha256": "d74b9f4093044334e974656e53f1dba93f675f3cf874f1c573e8693b35518412",
+      "bytes": 443
+    },
+    {
+      "path": "evidence/original-conformance.json",
+      "sha256": "a1c64ee0557d55bc03c3094a3e28e03004990328238324b073668c3250dd9e09",
+      "bytes": 24210
+    },
+    {
+      "path": "evidence/original-examples-inventory.json",
+      "sha256": "9176c2224af5d8ffe96f332bcec01f75240a359e1ab732af4c13b0fad6871b43",
+      "bytes": 264236
+    },
+    {
+      "path": "evidence/original-examples-inventory.log",
+      "sha256": "8499d379e7ec11ca9375406645c426b77b2f168388d1983854de33ee015d5548",
+      "bytes": 3358
+    },
+    {
+      "path": "evidence/original-language-replay.json",
+      "sha256": "2658e2fd8e3f17aae8679d6d5b34ef68854b77436fbc2cbb0c2ef3d3d5e983d9",
+      "bytes": 70365
+    },
+    {
+      "path": "evidence/original-language-replay.log",
+      "sha256": "38112cb100ef77c76e6a4ac87bc3ade199d44de9fda006cde595edcb6aad9e4f",
+      "bytes": 1977
+    },
+    {
+      "path": "evidence/original-preprocessor-replay.json",
+      "sha256": "53120e0b0e5d6157b438d4131b65e41888a99f5dd629077219c672da68e9e62c",
+      "bytes": 13476
+    },
+    {
+      "path": "evidence/original-preprocessor-replay.log",
+      "sha256": "c196fce079bbb007624721729f2c647f642794e980320fd49e7f4533a95d4487",
+      "bytes": 94
+    },
+    {
+      "path": "evidence/original-semantic-probes.log",
+      "sha256": "67cb2fd6c8f2160f818ce389b1adf4d67c4f82fb8a29082e7676259c8fe54b96",
+      "bytes": 190
+    },
+    {
+      "path": "evidence/parrot-patches.log",
+      "sha256": "2711f1515a21aed73b7f4d91d84f93575e31eeaffcddd15bf13a8d66e0b3fc28",
+      "bytes": 1918
+    },
+    {
+      "path": "evidence/preprocessor.log",
+      "sha256": "d4e16e6630914e30d5587e7c230e7f481e2b8704ad8590f47d8b34a49a532d39",
+      "bytes": 1603
+    },
+    {
+      "path": "evidence/release-evidence.log",
+      "sha256": "30cf9b4d0de3435bf5426c39601b8c6a2609035322932b358677c5c764af7fc4",
+      "bytes": 4204
+    },
+    {
+      "path": "evidence/stdlib-models-report.json",
+      "sha256": "95df131859a6f05705676a42097078f7d0304c3ff6689b040e0b30c2e6b184ba",
+      "bytes": 9826
+    },
+    {
+      "path": "evidence/stdlib-models.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/stdlib-replay-report.json",
+      "sha256": "10a136e0a2c471cfc8f2bb3bac0e2c5e1f164e07a194baaa9c15fbf1ffb67556",
+      "bytes": 9973
+    },
+    {
+      "path": "evidence/stdlib-replay.log",
+      "sha256": "547c82bf3a7a56855f702f92170b8644161d7057fdd4696611f9352ef2d209d5",
+      "bytes": 353
+    },
+    {
+      "path": "evidence/sys-compatibility.log",
+      "sha256": "4733be2ab3fae671e796612fa9cbd177efbe0eefb018d77346c53b523bbc4ecf",
+      "bytes": 1087
+    },
+    {
+      "path": "evidence/sys-extended.log",
+      "sha256": "a3d5ec73ae6ab6ac6c492a18f87a7d3a820f413ed57582c29d133b78504c7b28",
+      "bytes": 1206
+    },
+    {
+      "path": "evidence/sys-stdlib.log",
+      "sha256": "52b2cf96b5fbda0af6150075d2f6e3dd331bb916479e24df41d52f58fb7587e8",
+      "bytes": 2668
+    },
+    {
+      "path": "evidence/sys-stl.log",
+      "sha256": "6bb669a4716c1e2b0a0134ac6b3e5d14ab4bf205ef1a98409eaf798c4ce51e93",
+      "bytes": 1284
+    },
+    {
+      "path": "evidence/tls-quic-details.json",
+      "sha256": "3d951f546f90162aeb652bb3387d350073daa6003626b94f9d4ca75dc88b6fd3",
+      "bytes": 6029
+    },
+    {
+      "path": "evidence/tool-bytecode-images.json",
+      "sha256": "5a3aebfc06a80d5901fb8218f048d64a09fcd5fcb6bde5a0b3b11f80552d2400",
+      "bytes": 7255
+    },
+    {
+      "path": "evidence/tool-images.log",
+      "sha256": "67ed6c3ab474fb7b1914b68b5c5d809fd8440c1812d9558d12b862ed60183277",
+      "bytes": 3436
+    },
+    {
+      "path": "lib/libparrot.so.8.2.0",
+      "sha256": "4555e0eef596830ceb833e7ad1c30a771491fd1d3f3e3ba7218615ed351ead34",
+      "bytes": 11163648
+    },
+    {
+      "path": "vendor/parrot-master/blib/lib/libparrot.so.8.2.0",
+      "sha256": "d7ccae05188f03967c45e462607d8baac0f083d64652188b294e4e22f96be107",
+      "bytes": 11163688
+    },
+    {
+      "path": "vendor/parrot-master/include/parrot/config.h",
+      "sha256": "4f8af4122fd7b446b52f5fc08fe5cb2331eedad29ec31462e2d3c7838a6b1034",
+      "bytes": 4819
+    }
+  ]
+}

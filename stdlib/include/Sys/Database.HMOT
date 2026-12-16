@@ -1,0 +1,97 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_DATABASE_HMOT
+#define CMOTIVE_SYS_DATABASE_HMOT
+// Bounded SQLite owner classes. Boost Software License 1.0.
+// Compiler-enforced single owners. Pass SQLiteConnection* to Prepare.
+// Handles are tagged VM capabilities, never native pointers.
+Package Sys::Database {
+
+Class SQLiteConnection NonCopyable {
+    Private { _handle : Void* = Null; Block }
+    Public {
+        ~SQLiteConnection () { This.Close(); }
+        Boolean Available () { Return cmotive_sys_db_available() != 0; }
+        Char* Version () { Return cmotive_sys_db_version(); }
+        Void* Handle () { Return _handle; }
+        Boolean IsOpen () {
+            If (_handle == Null) { Return False; }
+            Return cmotive_sys_db_connection_is_open(_handle) != 0;
+        }
+        // mode 0 = existing read-only; mode 1 = read/write and create.
+        Boolean Open path : Char* mode : Int () {
+            If (_handle == Null) { _handle = cmotive_sys_db_connection_new(); }
+            Return cmotive_sys_db_connection_open(_handle, path, mode) != 0;
+        }
+        Boolean OpenReadOnly path : Char* () { Return This.Open(path, 0); }
+        Boolean OpenCreate path : Char* () { Return This.Open(path, 1); }
+        Int Close () {
+            old : Void* = _handle; _handle = Null;
+            If (old == Null) { Return 0; }
+            Return cmotive_sys_db_connection_close(old);
+        }
+        Int ErrorCode () {
+            If (_handle == Null) { Return 0; }
+            Return cmotive_sys_db_connection_error_code(_handle);
+        }
+        Char* ErrorMessage () {
+            If (_handle == Null) { Return ""; }
+            Return cmotive_sys_db_connection_error_message(_handle);
+        }
+        Boolean BusyTimeout milliseconds : Int () { Return cmotive_sys_db_connection_busy_timeout(_handle, milliseconds) != 0; }
+        Boolean Exec sql : Char* () { Return cmotive_sys_db_connection_exec(_handle, sql) != 0; }
+        Int Changes () { Return cmotive_sys_db_connection_changes(_handle); }
+        Int LastInsertRowId () { Return cmotive_sys_db_connection_last_insert_rowid(_handle); }
+        Boolean AutoCommit () { Return cmotive_sys_db_connection_autocommit(_handle) != 0; }
+    }
+};
+
+Class SQLiteStatement NonCopyable {
+    Private { _handle : Void* = Null; Block }
+    Public {
+        ~SQLiteStatement () { This.Close(); }
+        Boolean IsOpen () {
+            If (_handle == Null) { Return False; }
+            Return cmotive_sys_db_statement_is_open(_handle) != 0;
+        }
+        Boolean Prepare connection : SQLiteConnection* sql : Char* () {
+            Return This.Prepare(connection, sql, 10000);
+        }
+        Boolean Prepare connection : SQLiteConnection* sql : Char* max_rows : Int () {
+            fresh : Void* = cmotive_sys_db_prepare(connection.Handle(), sql, max_rows);
+            If (fresh == Null) { Return False; }
+            This.Close(); _handle = fresh; Return True;
+        }
+        Int Close () {
+            old : Void* = _handle; _handle = Null;
+            If (old == Null) { Return 0; }
+            Return cmotive_sys_db_statement_close(old);
+        }
+        Int ErrorCode () { Return cmotive_sys_db_statement_error_code(_handle); }
+        Char* ErrorMessage () { Return cmotive_sys_db_statement_error_message(_handle); }
+        Int ParameterCount () { Return cmotive_sys_db_statement_parameter_count(_handle); }
+        Int ColumnCount () { Return cmotive_sys_db_statement_column_count(_handle); }
+        Char* ColumnName column : Int () { Return cmotive_sys_db_statement_column_name(_handle, column); }
+        Boolean BindNull parameter : Int () { Return cmotive_sys_db_statement_bind_null(_handle, parameter) != 0; }
+        Boolean BindInt parameter : Int value : Int () { Return cmotive_sys_db_statement_bind_int(_handle, parameter, value) != 0; }
+        Boolean BindDouble parameter : Int value : Double () { Return cmotive_sys_db_statement_bind_double(_handle, parameter, value) != 0; }
+        Boolean BindText parameter : Int value : Char* () { Return cmotive_sys_db_statement_bind_text(_handle, parameter, value) != 0; }
+        Boolean BindBlob parameter : Int value : Void* count : Int () { Return cmotive_sys_db_statement_bind_blob(_handle, parameter, (Char*)value, count) != 0; }
+        // Step returns 1 for a row, 0 for done, -1 for a recoverable SQLite error.
+        Int Step () { Return cmotive_sys_db_statement_step(_handle); }
+        Boolean Reset () { Return cmotive_sys_db_statement_reset(_handle) != 0; }
+        Boolean ClearBindings () { Return cmotive_sys_db_statement_clear_bindings(_handle) != 0; }
+        // Column types: 1 INTEGER, 2 FLOAT, 3 TEXT, 4 BLOB, 5 NULL.
+        Int ColumnType column : Int () { Return cmotive_sys_db_statement_column_type(_handle, column); }
+        Int ColumnInt column : Int () { Return cmotive_sys_db_statement_column_int(_handle, column); }
+        Double ColumnDouble column : Int () { Return cmotive_sys_db_statement_column_double(_handle, column); }
+        Char* ColumnText column : Int () { Return cmotive_sys_db_statement_column_text(_handle, column); }
+        Int ColumnBytes column : Int () { Return cmotive_sys_db_statement_column_bytes(_handle, column); }
+        Int CopyBlob column : Int offset : Int destination : Void* count : Int () {
+            Return cmotive_sys_db_statement_column_blob_copy(_handle, column, offset, (Char*)destination, count);
+        }
+    }
+};
+
+}
+#endif
+#####CMotive-End

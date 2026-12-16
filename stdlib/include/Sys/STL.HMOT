@@ -1,0 +1,293 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_STL_HMOT
+#define CMOTIVE_SYS_STL_HMOT
+// Managed generic containers. Boost Software License 1.0.
+// Source API names follow the supplied MIT-licensed CMotive frontend library.
+Package Sys::STL {
+
+Template T : Type
+Class Vector NonCopyable {
+Private {
+    _data : T* = Null; _count : Uint = 0; _capacity : Uint = 0; Block
+}
+Public {
+    handle : Void* = Null; Block
+    Vector () { handle = &This; }
+    ~Vector () { If (_data != Null) { Delete _data; } _data = Null; handle = Null; }
+    Void Reserve capacity : Uint () {
+        If (capacity <= _capacity) { Return; }
+        If (capacity > 1048576) { cmotive_sys_error_raise("vector capacity exceeds managed allocation limit"); Return; }
+        replacement : T* = New T[capacity]; index : Uint = 0;
+        While (index < _count) { replacement[index] = _data[index]; index++; }
+        If (_data != Null) { Delete _data; } _data = replacement; _capacity = capacity;
+    }
+    Void Assign count : Uint value : T () { This.Reserve(count); index : Uint = 0; While (index < count) { _data[index] = value; index++; } empty : T = Zero; While (index < _count) { _data[index] = empty; index++; } _count = count; }
+    T At index : Uint () { empty : T = Zero; If (index >= _count) { Return empty; } Return _data[index]; }
+    T Get index : Uint () { Return This.At(index); }
+    Void Set index : Uint value : T () { If (index < _count) { _data[index] = value; } }
+    T Front () { Return This.At(0); }
+    T Back () { If (_count == 0) { empty : T = Zero; Return empty; } Return _data[_count-1]; }
+    Void* Data () { Return _data; }
+    Boolean Empty () { Return _count == 0; }
+    Uint Size () { Return _count; }
+    Uint MaxSize () { Return 1048576; }
+    Uint Capacity () { Return _capacity; }
+    Void ShrinkToFit () {
+        If (_capacity == _count) { Return; }
+        If (_count == 0) { If (_data != Null) { Delete _data; } _data = Null; _capacity = 0; Return; }
+        replacement : T* = New T[_count]; index : Uint = 0;
+        While (index < _count) { replacement[index] = _data[index]; index++; }
+        Delete _data; _data = replacement; _capacity = _count;
+    }
+    Void Clear () { index : Uint = 0; empty : T = Zero; While (index < _count) { _data[index] = empty; index++; } _count = 0; }
+    Void Insert index : Uint value : T () {
+        If (_count == 1048576) { cmotive_sys_error_raise("vector size exceeds managed allocation limit"); Return; }
+        If (index > _count) { index = _count; }
+        If (_count == _capacity) { capacity : Uint = _capacity == 0 ? 8 : _capacity*2; If (capacity > 1048576) { capacity = 1048576; } This.Reserve(capacity); }
+        position : Uint = _count; While (position > index) { _data[position] = _data[position-1]; position--; }
+        _data[index] = value; _count++;
+    }
+    Void Emplace index : Uint value : T () { This.Insert(index,value); }
+    Void Erase index : Uint () {
+        If (index >= _count) { Return; } position : Uint = index;
+        While (position+1 < _count) { _data[position] = _data[position+1]; position++; }
+        _count--; empty : T = Zero; _data[_count] = empty;
+    }
+    Void PushBack value : T () { This.Insert(_count,value); }
+    Void EmplaceBack value : T () { This.PushBack(value); }
+    T PopBack () { value : T = This.Back(); If (_count > 0) { _count--; empty : T = Zero; _data[_count] = empty; } Return value; }
+    Void Resize count : Uint () { empty : T = Zero; This.ResizeFill(count,empty); }
+    Void ResizeFill count : Uint value : T () { This.Reserve(count); index : Uint = _count; While (index < count) { _data[index] = value; index++; } index = count; empty : T = Zero; While (index < _count) { _data[index] = empty; index++; } _count = count; }
+    Void Swap other : Vector<T>* () {
+        If (other == Null) { cmotive_sys_error_raise("cannot swap with a null vector"); Return; }
+        data : T* = _data; count : Uint = _count; capacity : Uint = _capacity;
+        _data = other._data; _count = other._count; _capacity = other._capacity;
+        other._data = data; other._count = count; other._capacity = capacity;
+    }
+    Void* Begin () { Return _data; }
+    Void* End () { If (_data == Null) { Return Null; } Return _data+_count; }
+    Void* CBegin () { Return This.Begin(); }
+    Void* CEnd () { Return This.End(); }
+    Void* RBegin () { If (_count == 0) { Return Null; } Return _data+(_count-1); }
+    Void* REnd () { Return Null; }
+    Void* RNext cursor : Void* () { If (cursor == Null || cursor == (Void*)_data) { Return Null; } Return ((T*)cursor)-1; }
+    Void Sort () {
+        If (_count < 2) { Return; }
+        start : Uint = _count/2; end : Uint = _count;
+        While (end > 1) {
+            If (start > 0) { start--; } Else { end--; value : T = _data[0]; _data[0] = _data[end]; _data[end] = value; }
+            node : Uint = start;
+            While (node < end/2) { child : Uint = node*2+1; If (child+1 < end && cmotive_lib_stl_key_compare(_data[child],_data[child+1]) < 0) { child++; }
+                If (cmotive_lib_stl_key_compare(_data[node],_data[child]) >= 0) { Break; } value : T = _data[node]; _data[node] = _data[child]; _data[child] = value; node = child; }
+        }
+    }
+    Void StableSort () {
+        If (_count < 2) { Return; } workspace : T* = New T[_count]; width : Uint = 1;
+        While (width < _count) {
+            base : Uint = 0; While (base < _count) {
+                middle : Uint = base+width; If (middle > _count) { middle = _count; } end : Uint = middle+width; If (end > _count) { end = _count; }
+                left : Uint = base; right : Uint = middle; output : Uint = base;
+                While (output < end) { If (left < middle && (right >= end || cmotive_lib_stl_key_compare(_data[left],_data[right]) <= 0)) { workspace[output] = _data[left]; left++; } Else { workspace[output] = _data[right]; right++; } output++; } base = end;
+            }
+            output : Uint = 0; While (output < _count) { _data[output] = workspace[output]; output++; }
+            If (width > _count/2) { Break; } width *= 2;
+        } Delete workspace;
+    }
+    Int BinarySearch value : T () {
+        low : Uint = 0; high : Uint = _count;
+        While (low < high) { middle : Uint = low+(high-low)/2; If (cmotive_lib_stl_key_compare(_data[middle],value) < 0) { low = middle+1; } Else { high = middle; } }
+        If (low < _count && cmotive_lib_stl_key_compare(_data[low],value) == 0) { Return (Int)low; } Return -1;
+    }
+    Int LinearSearch value : T () { index : Uint = 0; While (index < _count) { If (cmotive_lib_stl_key_compare(_data[index],value) == 0) { Return (Int)index; } index++; } Return -1; }
+    Boolean Contains value : T () { Return This.LinearSearch(value) >= 0; }
+}
+};
+
+// The supplied List/Dlist source used vector storage; preserve that API and
+// ownership behavior through the same typed implementation, without raw casts.
+Template T : Type Class List : Public Vector<T> { Public { List () { handle = &This; } } };
+Template T : Type Class Dlist : Public Vector<T> { Public { Dlist () { handle = &This; } } };
+
+Int32 cmotive_lib_stl_key_compare a : Char* b : Char* () {
+    index : Uint = 0; While (1) { x : Int32 = 0; y : Int32 = 0;
+        If (a != Null) { x = (Uchar)a[index]; } If (b != Null) { y = (Uchar)b[index]; }
+        If (x != y) { Return x-y; } If (x == 0) { Return 0; } index++;
+    } Return 0;
+}
+Char* cmotive_lib_stl_key_copy key : Char* () {
+    length : Uint = 0; If (key != Null) { While (key[length] != 0) { length++; } }
+    result : Char* = New Char[length+1]; index : Uint = 0;
+    While (index < length) { result[index] = key[index]; index++; } result[length] = 0; Return result;
+}
+Void cmotive_lib_stl_key_release key : Char* () { If (key != Null) { Delete key; } }
+Int32 cmotive_lib_stl_key_compare a : I8 b : I8 () {  Return a < b ? -1 : a > b ? 1 : 0; }
+I8 cmotive_lib_stl_key_copy key : I8 () { Return key; }
+Void cmotive_lib_stl_key_release key : I8 () { Return; }
+Int32 cmotive_lib_stl_key_compare a : I16 b : I16 () {  Return a < b ? -1 : a > b ? 1 : 0; }
+I16 cmotive_lib_stl_key_copy key : I16 () { Return key; }
+Void cmotive_lib_stl_key_release key : I16 () { Return; }
+Int32 cmotive_lib_stl_key_compare a : I32 b : I32 () {  Return a < b ? -1 : a > b ? 1 : 0; }
+I32 cmotive_lib_stl_key_copy key : I32 () { Return key; }
+Void cmotive_lib_stl_key_release key : I32 () { Return; }
+Int32 cmotive_lib_stl_key_compare a : I64 b : I64 () {  Return a < b ? -1 : a > b ? 1 : 0; }
+I64 cmotive_lib_stl_key_copy key : I64 () { Return key; }
+Void cmotive_lib_stl_key_release key : I64 () { Return; }
+Int32 cmotive_lib_stl_key_compare a : U8 b : U8 () {  Return a < b ? -1 : a > b ? 1 : 0; }
+U8 cmotive_lib_stl_key_copy key : U8 () { Return key; }
+Void cmotive_lib_stl_key_release key : U8 () { Return; }
+Int32 cmotive_lib_stl_key_compare a : U16 b : U16 () {  Return a < b ? -1 : a > b ? 1 : 0; }
+U16 cmotive_lib_stl_key_copy key : U16 () { Return key; }
+Void cmotive_lib_stl_key_release key : U16 () { Return; }
+Int32 cmotive_lib_stl_key_compare a : U32 b : U32 () {  Return a < b ? -1 : a > b ? 1 : 0; }
+U32 cmotive_lib_stl_key_copy key : U32 () { Return key; }
+Void cmotive_lib_stl_key_release key : U32 () { Return; }
+Int32 cmotive_lib_stl_key_compare a : U64 b : U64 () {  Return a < b ? -1 : a > b ? 1 : 0; }
+U64 cmotive_lib_stl_key_copy key : U64 () { Return key; }
+Void cmotive_lib_stl_key_release key : U64 () { Return; }
+Int32 cmotive_lib_stl_key_compare a : Boolean b : Boolean () {  Return a < b ? -1 : a > b ? 1 : 0; }
+Boolean cmotive_lib_stl_key_copy key : Boolean () { Return key; }
+Void cmotive_lib_stl_key_release key : Boolean () { Return; }
+Int32 cmotive_lib_stl_key_compare a : Float b : Float () { If (a != a || b != b) { cmotive_sys_error_raise("NaN is not an ordered container value"); Return 0; } Return a < b ? -1 : a > b ? 1 : 0; }
+Float cmotive_lib_stl_key_copy key : Float () { Return key; }
+Void cmotive_lib_stl_key_release key : Float () { Return; }
+Int32 cmotive_lib_stl_key_compare a : Double b : Double () { If (a != a || b != b) { cmotive_sys_error_raise("NaN is not an ordered container value"); Return 0; } Return a < b ? -1 : a > b ? 1 : 0; }
+Double cmotive_lib_stl_key_copy key : Double () { Return key; }
+Void cmotive_lib_stl_key_release key : Double () { Return; }
+Int32 cmotive_lib_stl_key_compare a : Ldouble b : Ldouble () { If (a != a || b != b) { cmotive_sys_error_raise("NaN is not an ordered container value"); Return 0; } Return a < b ? -1 : a > b ? 1 : 0; }
+Ldouble cmotive_lib_stl_key_copy key : Ldouble () { Return key; }
+Void cmotive_lib_stl_key_release key : Ldouble () { Return; }
+
+Template K : Type V : Type
+Class Map NonCopyable {
+Private {
+    _keys : K* = Null; _values : V* = Null; _count : Uint = 0; _capacity : Uint = 0; _multiple : Boolean = False; Block
+    Uint LowerIndex key : K () { low : Uint = 0; high : Uint = _count; While (low < high) { middle : Uint = low+(high-low)/2; If (cmotive_lib_stl_key_compare(_keys[middle],key) < 0) { low = middle+1; } Else { high = middle; } } Return low; }
+    Uint UpperIndex key : K () { low : Uint = 0; high : Uint = _count; While (low < high) { middle : Uint = low+(high-low)/2; If (cmotive_lib_stl_key_compare(_keys[middle],key) <= 0) { low = middle+1; } Else { high = middle; } } Return low; }
+}
+Public {
+    handle : Void* = Null; Block
+    Map () { handle = &This; }
+    ~Map () { This.Clear(); If (_keys != Null) { Delete _keys; Delete _values; } _keys = Null; _values = Null; handle = Null; }
+    Void SetMultiple enabled : Boolean () { If (_count != 0) { cmotive_sys_error_raise("duplicate policy can only change on an empty map"); Return; } _multiple = enabled; }
+    Void Reserve capacity : Uint () {
+        If (capacity <= _capacity) { Return; } If (capacity > 1048576) { cmotive_sys_error_raise("map capacity exceeds managed allocation limit"); Return; }
+        keys : K* = New K[capacity]; values : V* = New V[capacity]; index : Uint = 0;
+        While (index < _count) { keys[index] = _keys[index]; values[index] = _values[index]; index++; }
+        If (_keys != Null) { Delete _keys; Delete _values; } _keys = keys; _values = values; _capacity = capacity;
+    }
+    Uint Capacity () { Return _capacity; }
+    Uint Size () { Return _count; }
+    Boolean Empty () { Return _count == 0; }
+    Void Clear () { index : Uint = 0; emptyKey : K = Zero; emptyValue : V = Zero; While (index < _count) { cmotive_lib_stl_key_release(_keys[index]); _keys[index] = emptyKey; _values[index] = emptyValue; index++; } _count = 0; }
+    Void Put key : K value : V () {
+        cmotive_lib_stl_key_compare(key,key);
+        index : Uint = This.LowerIndex(key);
+        If (!_multiple && index < _count && cmotive_lib_stl_key_compare(_keys[index],key) == 0) { _values[index] = value; Return; }
+        If (_count == 1048576) { cmotive_sys_error_raise("map size exceeds managed allocation limit"); Return; }
+        If (_multiple) { index = This.UpperIndex(key); }
+        If (_count == _capacity) { capacity : Uint = _capacity == 0 ? 8 : _capacity*2; If (capacity > 1048576) { capacity = 1048576; } This.Reserve(capacity); }
+        owned : K = cmotive_lib_stl_key_copy(key); position : Uint = _count;
+        While (position > index) { _keys[position] = _keys[position-1]; _values[position] = _values[position-1]; position--; }
+        _keys[index] = owned; _values[index] = value; _count++;
+    }
+    Void Insert key : K value : V () { This.Put(key,value); }
+    Void InsertOrAssign key : K value : V () { This.Put(key,value); }
+    Void Emplace key : K value : V () { This.Put(key,value); }
+    V At key : K () { empty : V = Zero; Return This.Get(key,empty); }
+    V Get key : K fallback : V () { index : Uint = This.LowerIndex(key); If (index < _count && cmotive_lib_stl_key_compare(_keys[index],key) == 0) { Return _values[index]; } Return fallback; }
+    Boolean Contains key : K () { index : Uint = This.LowerIndex(key); Return index < _count && cmotive_lib_stl_key_compare(_keys[index],key) == 0; }
+    Uint Count key : K () { Return This.UpperIndex(key)-This.LowerIndex(key); }
+    Void Erase key : K () {
+        index : Uint = This.LowerIndex(key); If (index >= _count || cmotive_lib_stl_key_compare(_keys[index],key) != 0) { Return; }
+        cmotive_lib_stl_key_release(_keys[index]); While (index+1 < _count) { _keys[index] = _keys[index+1]; _values[index] = _values[index+1]; index++; }
+        _count--; emptyKey : K = Zero; emptyValue : V = Zero; _keys[_count] = emptyKey; _values[_count] = emptyValue;
+    }
+    Void Swap other : Map<K,V>* () {
+        If (other == Null) { cmotive_sys_error_raise("cannot swap with a null map"); Return; }
+        keys : K* = _keys; values : V* = _values; count : Uint = _count; capacity : Uint = _capacity; multiple : Boolean = _multiple;
+        _keys = other._keys; _values = other._values; _count = other._count; _capacity = other._capacity; _multiple = other._multiple;
+        other._keys = keys; other._values = values; other._count = count; other._capacity = capacity; other._multiple = multiple;
+    }
+    Void* Begin () { Return _values; }
+    Void* End () { If (_values == Null) { Return Null; } Return _values+_count; }
+    Void* Find key : K () { index : Uint = This.LowerIndex(key); If (index < _count && cmotive_lib_stl_key_compare(_keys[index],key) == 0) { Return _values+index; } Return Null; }
+    Void* LowerBound key : K () { If (_values == Null) { Return Null; } Return _values+This.LowerIndex(key); }
+    Void* UpperBound key : K () { If (_values == Null) { Return Null; } Return _values+This.UpperIndex(key); }
+    Void* EqualRange key : K () { Return This.LowerBound(key); }
+    K KeyAt index : Uint () { empty : K = Zero; If (index >= _count) { Return empty; } Return _keys[index]; }
+    V ValueAt index : Uint () { empty : V = Zero; If (index >= _count) { Return empty; } Return _values[index]; }
+}
+};
+Template K : Type V : Type Class Dict : Public Map<K,V> { Public { Dict () { handle = &This; } } };
+Template K : Type V : Type Class HashDict : Public Map<K,V> { Public { HashDict () { handle = &This; } } };
+Template K : Type V : Type Class MultiDict : Public Map<K,V> { Public { MultiDict () { handle = &This; This.SetMultiple(True); } } };
+Template K : Type V : Type Class MultiHashDict : Public Map<K,V> { Public { MultiHashDict () { handle = &This; This.SetMultiple(True); } } };
+
+// The supplied tree-family API stores a sorted unique sequence. These typed
+// facades retain that behavior; no B-tree or hash-table complexity is claimed.
+Template T : Type
+Class BinaryTree {
+Private { _values : Vector<T>; Block }
+Public {
+    handle : Void* = Null; Block
+    BinaryTree () { handle = &This; }
+    Void Insert value : T () { cmotive_lib_stl_key_compare(value,value); If (_values.BinarySearch(value) >= 0) { Return; } low : Uint = 0; high : Uint = _values.Size(); While (low < high) { middle : Uint = low+(high-low)/2; If (cmotive_lib_stl_key_compare(_values.At(middle),value) < 0) { low = middle+1; } Else { high = middle; } } _values.Insert(low,value); }
+    Void Erase value : T () { index : Int = _values.BinarySearch(value); If (index >= 0) { _values.Erase((Uint)index); } }
+    Boolean Contains value : T () { Return _values.BinarySearch(value) >= 0; }
+    Boolean Find value : T () { Return This.Contains(value); }
+    Void Clear () { _values.Clear(); }
+    Boolean Empty () { Return _values.Empty(); }
+    Uint Size () { Return _values.Size(); }
+    Uint Height () { size : Uint = _values.Size(); height : Uint = 0; power : Uint = 1; While (power < size+1) { power *= 2; height++; } Return height; }
+    T Min () { Return _values.Front(); }
+    T Max () { Return _values.Back(); }
+    Void* Begin () { Return _values.Begin(); }
+    Void* End () { Return _values.End(); }
+    Void* InOrderBegin () { Return This.Begin(); }
+    Void* InOrderEnd () { Return This.End(); }
+}
+};
+Template T : Type Class BinarySearchTree : Public BinaryTree<T> { Public { BinarySearchTree () { handle = &This; } } };
+Template T : Type Class BTree : Public BinaryTree<T> { Public { BTree () { handle = &This; } } };
+Template T : Type Class BPlusTree : Public BinaryTree<T> { Public { BPlusTree () { handle = &This; } } };
+
+// Managed replacements for the original compiler's concrete handle API.
+// Handles remain class references inside Void*, with VM type/lifetime checks.
+Void* VectorCreate () { Return New Vector<Int>(); }
+Int32 VectorPushI64 handle : Void* value : Int () {
+    If (handle == Null) { Return -1; }
+    vector : Vector<Int>* = (Vector<Int>*)handle; vector.PushBack(value); Return 0;
+}
+Void VectorSortI64 handle : Void* () {
+    If (handle != Null) { vector : Vector<Int>* = (Vector<Int>*)handle; vector.Sort(); }
+}
+Int VectorGetI64 handle : Void* index : Uint () {
+    If (handle == Null) { Return 0; }
+    vector : Vector<Int>* = (Vector<Int>*)handle; Return vector.At(index);
+}
+Void VectorDestroy handle : Void* () { If (handle != Null) { vector : Vector<Int>* = (Vector<Int>*)handle; Delete vector; } }
+Void* DictCreate () { Return New Dict<Char*,Int>(); }
+Int32 DictPutI64 handle : Void* key : Char* value : Int () {
+    If (handle == Null || key == Null) { Return -1; }
+    dictionary : Dict<Char*,Int>* = (Dict<Char*,Int>*)handle; dictionary.Put(key,value); Return 0;
+}
+Int DictGetI64 handle : Void* key : Char* fallback : Int () {
+    If (handle == Null || key == Null) { Return fallback; }
+    dictionary : Dict<Char*,Int>* = (Dict<Char*,Int>*)handle; Return dictionary.Get(key,fallback);
+}
+Void DictDestroy handle : Void* () { If (handle != Null) { dictionary : Dict<Char*,Int>* = (Dict<Char*,Int>*)handle; Delete dictionary; } }
+Void* BinarySearchTreeCreate () { Return New BinarySearchTree<Int>(); }
+Int32 BinarySearchTreeInsertI64 handle : Void* value : Int () {
+    If (handle == Null) { Return -1; }
+    tree : BinarySearchTree<Int>* = (BinarySearchTree<Int>*)handle;
+    If (tree.Contains(value)) { Return 1; } tree.Insert(value); Return 0;
+}
+Int32 BinarySearchTreeContainsI64 handle : Void* value : Int () {
+    If (handle == Null) { Return 0; }
+    tree : BinarySearchTree<Int>* = (BinarySearchTree<Int>*)handle; Return tree.Contains(value);
+}
+Void BinarySearchTreeDestroy handle : Void* () { If (handle != Null) { tree : BinarySearchTree<Int>* = (BinarySearchTree<Int>*)handle; Delete tree; } }
+
+}
+#endif
+#####CMotive-End

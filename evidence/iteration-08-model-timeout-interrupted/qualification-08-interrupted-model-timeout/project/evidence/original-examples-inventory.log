@@ -1,0 +1,51 @@
+Checked 20/165
+examples/030_extern_function_decorator.CMOT: INTENTIONAL_NATIVE_BOUNDARY: CMotiveBCC: <marked-original>/examples/030_extern_function_decorator.CMOT:332:1: unsupported declaration 'Extern'
+Checked 40/165
+Checked 60/165
+examples/079_overridable_function_decorator.CMOT: UNSUPPORTED_GRAMMAR_OR_API: CMotiveBCC: <marked-original>/examples/079_overridable_function_decorator.CMOT:333:1: Overridable requires a class method
+Checked 80/165
+examples/089_multiple_inheritance_metadata.CMOT: UNSUPPORTED_GRAMMAR_OR_API: CMotiveBCC: <marked-original>/examples/089_multiple_inheritance_metadata.CMOT:352:1: expected '{', found 'MultiBaseB'
+examples/091_pure_virtual_method.CMOT: STRICTER_SEMANTIC_VALIDATION: CMotiveBCC: <marked-original>/examples/091_pure_virtual_method.CMOT:349:25: cannot construct abstract class 'InterfaceItem'
+examples/096_bit_member.CMOT: UNSUPPORTED_GRAMMAR_OR_API: CMotiveBCC: <marked-original>/examples/096_bit_member.CMOT:337:24: expected ';', found '{'
+examples/103_template_function_scaffold.CMOT: UNSUPPORTED_GRAMMAR_OR_API: CMotiveBCC: <marked-original>/examples/103_template_function_scaffold.CMOT:334:1: Template argument requires a type name
+Checked 100/165
+examples/104_blend_declaration.CMOT: UNSUPPORTED_GRAMMAR_OR_API: CMotiveBCC: <marked-original>/examples/104_blend_declaration.CMOT:332:1: unsupported declaration 'Blend'
+examples/107_try_catch_typed.CMOT: UNSUPPORTED_GRAMMAR_OR_API: CMotiveBCC: <marked-original>/examples/107_try_catch_typed.CMOT:342:19: expected ':', found ')'
+examples/112_include_hmot_header.CMOT: INTENTIONAL_INCLUDE_POLICY: CMotiveBCC: <marked-original>/examples/112_include_hmot_header.CMOT: invalid interpreter include '../headers/ExamplePoint.HMOT'
+examples/114_include_template_header.CMOT: INTENTIONAL_INCLUDE_POLICY: CMotiveBCC: <marked-original>/examples/114_include_template_header.CMOT: invalid interpreter include '../headers/ExampleTemplate.HMOT'
+examples/113_include_hmtv_header.CMOT: INTENTIONAL_INCLUDE_POLICY: CMotiveBCC: <marked-original>/examples/113_include_hmtv_header.CMOT: invalid interpreter include '../headers/ExampleTiny.HMTV'
+examples/115_package_plugin_nested_name.CMOT: SOURCE_INVALID_OR_MISSING_FIXTURE: CMotiveBCC: <marked-original>/examples/115_package_plugin_nested_name.CMOT: marked interpreter Plugin 'Examples/Nested/Name' not found in allowed roots
+Checked 120/165
+Checked 140/165
+Checked 160/165
+examples/packages/plugins/example_plugin.CMOT: SOURCE_INVALID_OR_MISSING_FIXTURE: CMotiveBCC: <marked-original>/examples/packages/plugins/example_plugin.CMOT: marked interpreter Plugin 'Examples/Core' not found in allowed roots
+{
+  "total_sources": 165,
+  "accepted_check_only": 152,
+  "rejected_sources": 13,
+  "by_status": {
+    "ACCEPTED_CHECK_ONLY": 152,
+    "INTENTIONAL_INCLUDE_POLICY": 3,
+    "INTENTIONAL_NATIVE_BOUNDARY": 1,
+    "SOURCE_INVALID_OR_MISSING_FIXTURE": 2,
+    "STRICTER_SEMANTIC_VALIDATION": 1,
+    "UNSUPPORTED_GRAMMAR_OR_API": 6
+  },
+  "by_extension": {
+    ".CMOT": 158,
+    ".CMTV": 2,
+    ".HMOT": 3,
+    ".HMTV": 2
+  },
+  "by_mode": {
+    "executable": 158,
+    "library": 7
+  },
+  "all_original_bodies_preserved": true,
+  "rejected_by_original_support_assessment": {
+    "accepted_but_ignored_by_selfhost": 7,
+    "intentional_interpreter_path_policy": 3,
+    "old_validation_gap": 1,
+    "unresolved_supplied_fixture": 2
+  }
+}

@@ -1,0 +1,385 @@
+--- a/src/namespace.c
++++ b/src/namespace.c
+@@ -513,7 +513,7 @@
+ 
+ PARROT_EXPORT
+ PARROT_WARN_UNUSED_RESULT
+-PARROT_CANNOT_RETURN_NULL
++PARROT_CAN_RETURN_NULL
+ PMC *
+ Parrot_ns_get_global(PARROT_INTERP, ARGIN_NULLOK(PMC *ns), ARGIN_NULLOK(STRING *globalname))
+ {
+--- a/include/parrot/namespace.h
++++ b/include/parrot/namespace.h
+@@ -51,7 +51,7 @@
+ 
+ PARROT_EXPORT
+ PARROT_WARN_UNUSED_RESULT
+-PARROT_CANNOT_RETURN_NULL
++PARROT_CAN_RETURN_NULL
+ PMC * Parrot_ns_get_global(PARROT_INTERP,
+     ARGIN_NULLOK(PMC *ns),
+     ARGIN_NULLOK(STRING *globalname))
+--- a/src/packfile/api.c
++++ b/src/packfile/api.c
+@@ -1873,7 +1873,7 @@
+ 
+ PARROT_EXPORT
+ PARROT_IGNORABLE_RESULT
+-PARROT_CANNOT_RETURN_NULL
++PARROT_CAN_RETURN_NULL
+ PackFile_ByteCode *
+ Parrot_pf_switch_to_cs(PARROT_INTERP, ARGIN(PackFile_ByteCode *new_cs), int really)
+ {
+@@ -1922,7 +1922,7 @@
+ 
+ PARROT_EXPORT
+ PARROT_IGNORABLE_RESULT
+-PARROT_CANNOT_RETURN_NULL
++PARROT_CAN_RETURN_NULL
+ PARROT_DEPRECATED
+ PackFile_ByteCode *
+ Parrot_switch_to_cs(PARROT_INTERP, ARGIN(PackFile_ByteCode *new_cs), int really)
+--- a/include/parrot/packfile.h
++++ b/include/parrot/packfile.h
+@@ -754,7 +754,7 @@
+ 
+ PARROT_EXPORT
+ PARROT_IGNORABLE_RESULT
+-PARROT_CANNOT_RETURN_NULL
++PARROT_CAN_RETURN_NULL
+ PackFile_ByteCode * Parrot_pf_switch_to_cs(PARROT_INTERP,
+     ARGIN(PackFile_ByteCode *new_cs),
+     int really)
+@@ -790,7 +790,7 @@
+ 
+ PARROT_EXPORT
+ PARROT_IGNORABLE_RESULT
+-PARROT_CANNOT_RETURN_NULL
++PARROT_CAN_RETURN_NULL
+ PARROT_DEPRECATED
+ PackFile_ByteCode * Parrot_switch_to_cs(PARROT_INTERP,
+     ARGIN(PackFile_ByteCode *new_cs),
+--- a/compilers/imcc/pbc.c
++++ b/compilers/imcc/pbc.c
+@@ -122,7 +122,7 @@
+         FUNC_MODIFIES(* bc);
+ 
+ PARROT_WARN_UNUSED_RESULT
+-PARROT_CANNOT_RETURN_NULL
++PARROT_CAN_RETURN_NULL
+ static PMC* create_lexinfo(
+     ARGMOD(imc_info_t * imcc),
+     ARGMOD(IMC_Unit *unit),
+@@ -1356,7 +1356,7 @@
+ */
+ 
+ PARROT_WARN_UNUSED_RESULT
+-PARROT_CANNOT_RETURN_NULL
++PARROT_CAN_RETURN_NULL
+ static PMC*
+ create_lexinfo(ARGMOD(imc_info_t * imcc), ARGMOD(IMC_Unit *unit),
+         ARGIN(PMC *sub_pmc), int need_lex, ARGMOD(PackFile_ByteCode * bc))
+--- a/src/scheduler.c
++++ b/src/scheduler.c
+@@ -272,7 +272,7 @@
+ */
+ 
+ PARROT_EXPORT
+-PARROT_CANNOT_RETURN_NULL
++PARROT_CAN_RETURN_NULL
+ opcode_t*
+ Parrot_cx_run_scheduler(PARROT_INTERP, ARGIN(PMC *scheduler), ARGIN(opcode_t *next))
+ {
+--- a/include/parrot/scheduler.h
++++ b/include/parrot/scheduler.h
+@@ -32,7 +32,7 @@
+         __attribute__nonnull__(2);
+ 
+ PARROT_EXPORT
+-PARROT_CANNOT_RETURN_NULL
++PARROT_CAN_RETURN_NULL
+ opcode_t* Parrot_cx_run_scheduler(PARROT_INTERP,
+     ARGIN(PMC *scheduler),
+     ARGIN(opcode_t *next))
+--- a/src/hash.c
++++ b/src/hash.c
+@@ -300,10 +300,12 @@
+ 
+     if (s1->hashval != s2->hashval)
+         return 1;
+-    if (s1->encoding != s2->encoding)
++    if (s1->encoding != s2->encoding || s1->bufused != s2->bufused)
+         return 1;
+-    else
+-        return memcmp(s1->strstart, s2->strstart, s1->bufused);
++    /* CMotive 2026-12-08: empty strings may have null backing storage. */
++    if (!s1->bufused)
++        return 0;
++    return memcmp(s1->strstart, s2->strstart, s1->bufused);
+ }
+ 
+ 
+@@ -1345,7 +1347,8 @@
+         if (hashval == s2->hashval) {
+             if (s->encoding == s2->encoding) {
+                 if ((STRING_NN_byte_length(s) == STRING_byte_length(s2))
+-                && (memcmp(s->strstart, s2->strstart, STRING_NN_byte_length(s)) == 0))
++                && (!STRING_NN_byte_length(s)
++                    || memcmp(s->strstart, s2->strstart, STRING_NN_byte_length(s)) == 0))
+                     break;
+             }
+             else if (STRING_equal(interp, s, s2)) {
+--- a/src/call/context_accessors.c
++++ b/src/call/context_accessors.c
+@@ -274,7 +274,7 @@
+ 
+ PARROT_EXPORT
+ PARROT_PURE_FUNCTION
+-PARROT_CANNOT_RETURN_NULL
++PARROT_CAN_RETURN_NULL
+ PMC*
+ Parrot_pcc_get_lex_pad_func(SHIM_INTERP, ARGIN(const PMC *ctx))
+ {
+--- a/include/parrot/context.h
++++ b/include/parrot/context.h
+@@ -122,7 +122,7 @@
+ 
+ PARROT_EXPORT
+ PARROT_PURE_FUNCTION
+-PARROT_CANNOT_RETURN_NULL
++PARROT_CAN_RETURN_NULL
+ PMC* Parrot_pcc_get_lex_pad_func(PARROT_INTERP, ARGIN(const PMC *ctx))
+         __attribute__nonnull__(2);
+ 
+--- a/compilers/imcc/symreg.c
++++ b/compilers/imcc/symreg.c
+@@ -701,7 +701,7 @@
+ 
+ */
+ 
+-PARROT_CANNOT_RETURN_NULL
++PARROT_CAN_RETURN_NULL
+ PARROT_IGNORABLE_RESULT
+ SymReg *
+ mk_const_ident(ARGMOD(imc_info_t * imcc), ARGIN(const char *name), int t,
+--- a/compilers/imcc/symreg.h
++++ b/compilers/imcc/symreg.h
+@@ -309,7 +309,7 @@
+         __attribute__nonnull__(2)
+         FUNC_MODIFIES(* imcc);
+ 
+-PARROT_CANNOT_RETURN_NULL
++PARROT_CAN_RETURN_NULL
+ PARROT_IGNORABLE_RESULT
+ SymReg * mk_const_ident(
+     ARGMOD(imc_info_t * imcc),
+--- a/src/string/spf_vtable.c
++++ b/src/string/spf_vtable.c
+@@ -96,7 +96,7 @@
+         __attribute__nonnull__(3);
+ 
+ PARROT_WARN_UNUSED_RESULT
+-PARROT_CANNOT_RETURN_NULL
++PARROT_CAN_RETURN_NULL
+ static STRING * getstring_va(PARROT_INTERP,
+     INTVAL size,
+     ARGIN(SPRINTF_OBJ *obj))
+@@ -353,7 +353,7 @@
+ */
+ 
+ PARROT_WARN_UNUSED_RESULT
+-PARROT_CANNOT_RETURN_NULL
++PARROT_CAN_RETURN_NULL
+ static STRING *
+ getstring_va(PARROT_INTERP, INTVAL size, ARGIN(SPRINTF_OBJ *obj))
+ {
+--- a/src/string/api.c
++++ b/src/string/api.c
+@@ -1359,16 +1359,17 @@
+     dest->bufused = buf_size;
+ 
+     /* Copy begin of string */
+-    memcpy(dest->strstart, src->strstart, start_byte);
+-
+-    /* Copy the replacement in */
+-    memcpy(dest->strstart + start_byte, rep->strstart,
+-            rep->bufused);
++    if (start_byte)
++        memcpy(dest->strstart, src->strstart, start_byte);
++
++    /* Empty strings may have null backing storage. */
++    if (rep->bufused)
++        memcpy(dest->strstart + start_byte, rep->strstart, rep->bufused);
+ 
+     /* Copy the end of old string */
+-    memcpy(dest->strstart + start_byte + rep->bufused,
+-            src->strstart + end_byte,
+-            src->bufused - end_byte);
++    if (src->bufused != end_byte)
++        memcpy(dest->strstart + start_byte + rep->bufused,
++                src->strstart + end_byte, src->bufused - end_byte);
+ 
+     dest->strlen  = src->strlen - (end_char - start_char) + rep->strlen;
+     dest->hashval = 0;
+--- a/src/pmc/stringbuilder.pmc
++++ b/src/pmc/stringbuilder.pmc
+@@ -316,8 +316,9 @@
+         }
+ 
+         /* Tack s on the buffer */
+-        memcpy((void *)((char*)buffer->_bufstart),
+-                s->strstart, s->bufused);
++        if (s->bufused)
++            memcpy((void *)((char*)buffer->_bufstart),
++                    s->strstart, s->bufused);
+ 
+         /* Update buffer */
+         buffer->bufused  = s->bufused;
+--- a/src/utils.c
++++ b/src/utils.c
+@@ -232,15 +232,15 @@
+     unsigned int t;
+ 
+     /* 48 bit mul, one short at a time */
+-    t = X[0] * a[0] + c;
++    t = (unsigned int)X[0] * a[0] + c;
+     lo = t & 0xffff;
+     mid = (t >> 16) & 0xffff;
+ 
+-    t = X[1] * a[0] + X[0] * a[1] + mid;
++    t = (unsigned int)X[1] * a[0] + (unsigned int)X[0] * a[1] + mid;
+     mid = t & 0xffff;
+     hi = (t >> 16) & 0xffff;
+ 
+-    t = X[2] * a[0] + X[1] * a[1] + X[0] * a[2] + hi;
++    t = (unsigned int)X[2] * a[0] + (unsigned int)X[1] * a[1] + (unsigned int)X[0] * a[2] + hi;
+ 
+     X[0] = lo;
+     X[1] = mid;
+@@ -300,7 +300,11 @@
+     ASSERT_ARGS(_jrand48)
+     long ret;
+     next_rand(buf);
+-    ret = buf[2] << 16 | buf[1];
++    /* CMotive 2026-12-08: assemble the signed 32-bit result without
++     * signed left-shift overflow, on both 32-bit and 64-bit long hosts. */
++    ret = (long)(buf[2] & 0x7fff) * 65536L + buf[1];
++    if (buf[2] & 0x8000)
++        ret += (-2147483647L - 1L);
+     return ret;
+ }
+ 
+--- a/src/ops/bit.ops
++++ b/src/ops/bit.ops
+@@ -15,7 +15,7 @@
+   */
+ #define bit_shift_left(number, bits) \
+     ((bits) >= 8*INTVAL_SIZE     ? 0                    \
+-     : (bits) >= 0               ? (number) << (bits)   \
++     : (bits) >= 0               ? (INTVAL)((UINTVAL)(number) << (bits))   \
+      : (bits) > -8*INTVAL_SIZE   ? (number) >> -(bits)   \
+      : 0)
+ 
+--- a/src/ops/core_ops.c
++++ b/src/ops/core_ops.c
+@@ -57,7 +57,7 @@
+   */
+ #define bit_shift_left(number, bits) \
+     ((bits) >= 8*INTVAL_SIZE     ? 0                    \
+-     : (bits) >= 0               ? (number) << (bits)   \
++     : (bits) >= 0               ? (INTVAL)((UINTVAL)(number) << (bits))   \
+      : (bits) > -8*INTVAL_SIZE   ? (number) >> -(bits)   \
+      : 0)
+ 
+--- a/compilers/imcc/imc.c
++++ b/compilers/imcc/imc.c
+@@ -140,6 +140,23 @@
+ imc_cleanup(ARGMOD(imc_info_t * imcc), ARGIN_NULLOK(void *yyscanner))
+ {
+     ASSERT_ARGS(imc_cleanup)
++    /* CMotive 2026-12-08: failed parses never reach imc_compile_all_units.
++     * Release partially built units before discarding the parser state. */
++    IMC_Unit *unit = imcc->imc_units;
++    while (unit) {
++        IMC_Unit * const next_unit = unit->next;
++        Instruction *ins = unit->instructions;
++        while (ins) {
++            Instruction * const next_ins = ins->next;
++            free_ins(ins);
++            ins = next_ins;
++        }
++        imc_free_unit(imcc, unit);
++        unit = next_unit;
++    }
++    imcc->imc_units = NULL;
++    imcc->cur_unit = NULL;
++    imcc->last_unit = NULL;
+     IMCC_pop_parser_state(imcc, yyscanner);
+     clear_globals(imcc);
+     mem_sys_free(imcc->ghash.data);
+--- a/compilers/imcc/main.c
++++ b/compilers/imcc/main.c
+@@ -555,6 +555,7 @@
+ 
+     if (imcc->error_code) {
+         imcc_free_compile_state(imcc);
++        imc_cleanup(imcc, NULL);
+ 
+         /* XXX Parrot_pf_get_packfile_pmc registers PMC */
+         Parrot_pmc_gc_unregister(imcc->interp, packfilepmc);
+@@ -649,9 +650,9 @@
+         Parrot_hash_chash_destroy_values(imcc->interp, macros, imcc_destroy_macro_values);
+ 
+     imcc_free_compile_state(imcc);
++    imc_cleanup(imcc, NULL);
+     imcc_free_globals(imcc);
+ 
+-    imc_cleanup(imcc, NULL);
+     mem_sys_free(imcc);
+ }
+ 
+--- a/src/io/api.c
++++ b/src/io/api.c
+@@ -18,6 +18,7 @@
+ 
+ */
+ 
++#include <stdint.h>
+ #include "parrot/parrot.h"
+ #include "parrot/extend.h"
+ #include "io_private.h"
+@@ -1678,7 +1679,7 @@
+ 
+ =item C<PIOOFF_T Parrot_io_make_offset32(INTVAL hi, INTVAL lo)>
+ 
+-C<hi> is shifted 32 bytes to the left and C<or>ed together with C<lo>.
++C<hi> is shifted 32 bits to the left and C<or>ed together with C<lo>.
+ This allows 64-bit seeks with only 32-bit C<INTVALS>.
+ 
+ =cut
+@@ -1691,7 +1692,7 @@
+ Parrot_io_make_offset32(INTVAL hi, INTVAL lo)
+ {
+     ASSERT_ARGS(Parrot_io_make_offset32)
+-    return ((PIOOFF_T)hi << 31) | lo;
++    return (PIOOFF_T)(((uint64_t)(uint32_t)hi << 32) | (uint32_t)lo);
+ }
+ 
+ /*
+--- a/src/pmc/bytebuffer.pmc
++++ b/src/pmc/bytebuffer.pmc
+@@ -206,6 +206,13 @@
+         INTVAL new_length;
+         GET_ATTR_allocated_size(INTERP, SELF, allocated_size);
+         new_length = Parrot_str_byte_length(interp, new_string);
++        /* An empty string has no backing storage. Release any owned buffer
++         * before recording zero capacity, which is also the ownership flag. */
++        if (!new_length) {
++            STATICSELF.set_integer_native(0);
++            SET_ATTR_source(INTERP, SELF, new_string);
++            return;
++        }
+         if (allocated_size) {
+             unsigned char *content;
+             GET_ATTR_content(INTERP, SELF, content);

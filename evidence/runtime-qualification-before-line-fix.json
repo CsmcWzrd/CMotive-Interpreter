@@ -1,0 +1,236 @@
+{
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.64"
+  },
+  "runtime": "Parrot 8.2.0-devel",
+  "pbc_version": "13.1",
+  "native_embedding_checks": 86,
+  "native_platform_checks": 27,
+  "upstream_focused": {
+    "harness_status": "PASS",
+    "suites": 9,
+    "planned_cases": 507,
+    "skips": 32,
+    "expected_todo_failures": 13,
+    "runtime_sha256": "72ed89092923c65175be9f3f804e665ec44c96958735a41c4d34dc1748d0813d",
+    "runtime_scope": "Original recovered-source runtime build; same unmodified supplied source and configure flags, prior to final offline bootstrap. Not rerun in this receipt refresh."
+  },
+  "sanitizers": {
+    "platform_utilities": "ASan/UBSan PASS, detect_leaks=0",
+    "parrot_instrumented": false,
+    "lsan": "UNAVAILABLE: ptrace",
+    "native_embedding": "ASan/UBSan PASS 86 checks, detect_leaks=0"
+  },
+  "runtime_sha256": "1b9dc6e68c01be3af0edf2275eececd828637d8d258830c7b6298c69f1369ba4",
+  "runtime_size_bytes": 11169088,
+  "optional_integrations_disabled": [
+    "gmp",
+    "libffi",
+    "icu",
+    "gettext",
+    "opengl",
+    "readline",
+    "pcre",
+    "zlib"
+  ],
+  "native_hosts_qualified": [
+    "Linux x86_64"
+  ],
+  "native_hosts_pending": [
+    "Windows x86_64",
+    "Windows ARM64",
+    "macOS x86_64",
+    "macOS ARM64",
+    "Linux ARM32",
+    "Linux ARM64"
+  ],
+  "production_ready": false,
+  "limitations": [
+    "No complete hostile-PBC verifier or process sandbox",
+    "Legacy upstream TODOs and skipped BigInt tests",
+    "Only current Linux host exercised"
+  ],
+  "deterministic_pbc": "PASS in single-process smoke fixture across PIR filenames; NOT MET across independent native builds due upstream IMCC debug-line metadata",
+  "cmake_status": "SUPPLIED_NOT_EXECUTED: CMake unavailable",
+  "source_archive_sha256": "ed78ba952fcb80611c46eb83974ac4a37c7be415818344dd6dac2a43761aaa8f",
+  "source_archive_name": "parrot-master.zip",
+  "runtime_source_patched": false,
+  "pbc_profile": "PBC13.1, UUID type0 and UUID size0; optional UUID reader rejected before unpack",
+  "gcc_static_analyzer": {
+    "status": "PASS",
+    "flags": "-std=c11 -Wall -Wextra -Werror -fanalyzer",
+    "source_files": [
+      "src/platform.c",
+      "src/parrot_bridge.c"
+    ],
+    "scope": "adapter and platform units only; not upstream Parrot"
+  },
+  "native_source_sha256": {
+    "src/platform.c": "e8faf3f5ae41919a828d0d53372efcfb87423c9cb2e89db1b513b573bd4a0c23",
+    "src/platform.h": "0a0bc6b536321f518eb195de04a9f5f3b0ceb70f371c43bfce2088c8d9b52a72",
+    "src/parrot_bridge.c": "6e0fcc7a0b9e1cd2c5b834cd365cd8e5855f56fef39405753096f3b55e162ca2",
+    "src/parrot_bridge.h": "9916fa70136be4edaeb7f17b3cd55a30f9b1537e71a277481cdea2c94357e5ed",
+    "tests/test_platform.c": "545841e8afaf35e3e2ce4aa7281028b80dff0881e1530008b2646fdded95f5dd",
+    "tests/test_parrot_bridge.c": "2ff2f976314e43cb60bfda1be4a2ee894ea15ec278ccfc846aff4e43716472a3"
+  },
+  "limits": {
+    "max_modules": 128,
+    "max_pbc_bytes_per_module": 67108864,
+    "max_pbc_bytes_all_modules": 67108864,
+    "minimum_pbc_header_bytes": 32,
+    "supported_opcode_word_bytes": [
+      4,
+      8
+    ],
+    "supported_byte_order_values": [
+      0,
+      1
+    ],
+    "supported_float_format_values": [
+      0,
+      1,
+      2
+    ],
+    "supported_uuid_type": 0,
+    "supported_uuid_size": 0,
+    "compiler_generated_pir_read_limit_bytes": 67108864
+  },
+  "current_runtime_receipt": {
+    "status": "PASS",
+    "timestamp_utc": "2026-12-07T12:22:57.152405+00:00",
+    "runtime_unchanged": true,
+    "runtime_path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0",
+    "parrot_headers": "vendor/parrot-master/include",
+    "harnesses": [
+      {
+        "name": "parrot-bridge",
+        "compile_command": [
+          "cc",
+          "-std=c11",
+          "-O2",
+          "-g",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Isrc",
+          "-Ivendor/parrot-master/include",
+          "tests/test_parrot_bridge.c",
+          "src/parrot_bridge.c",
+          "src/platform.c",
+          "-Llib",
+          "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib",
+          "-l:libparrot.so.8.2.0",
+          "-o",
+          "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/parrot-bridge"
+        ],
+        "compile_exit": 0,
+        "run_command": [
+          "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/parrot-bridge",
+          "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/parrot-bridge-fixtures"
+        ],
+        "log": "evidence/parrot-bridge-test.log",
+        "run_exit": 0,
+        "summary": "PASS: 86 native embedding checks",
+        "executable_sha256": "b0eeb1515895aec997c9e75f2a09e90fec269c70dae58499dbd388387151101d",
+        "elapsed_seconds": 0.393,
+        "status": "PASS"
+      },
+      {
+        "name": "parrot-bridge-sanitized",
+        "compile_command": [
+          "cc",
+          "-std=c11",
+          "-O1",
+          "-g",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Isrc",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-Ivendor/parrot-master/include",
+          "tests/test_parrot_bridge.c",
+          "src/parrot_bridge.c",
+          "src/platform.c",
+          "-Llib",
+          "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib",
+          "-l:libparrot.so.8.2.0",
+          "-o",
+          "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/parrot-bridge-sanitized"
+        ],
+        "compile_exit": 0,
+        "run_command": [
+          "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/parrot-bridge-sanitized",
+          "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/parrot-bridge-sanitized-fixtures"
+        ],
+        "log": "evidence/parrot-bridge-sanitized-test.log",
+        "run_exit": 0,
+        "summary": "PASS: 86 native embedding checks",
+        "executable_sha256": "4f84d4d05934966d4c97635dcff35a0d2aa32b17d7cf42df1d761b573152bec4",
+        "elapsed_seconds": 0.428,
+        "status": "PASS"
+      },
+      {
+        "name": "platform",
+        "compile_command": [
+          "cc",
+          "-std=c11",
+          "-O2",
+          "-g",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Isrc",
+          "tests/test_platform.c",
+          "src/platform.c",
+          "-o",
+          "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/platform"
+        ],
+        "compile_exit": 0,
+        "run_command": [
+          "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/platform"
+        ],
+        "log": "evidence/platform-test.log",
+        "run_exit": 0,
+        "summary": "PASS: 27 native platform checks",
+        "executable_sha256": "77a324c1d10196a2e595ba8fc620183366424d9d37d2f51c58aad57f5cbb9990",
+        "elapsed_seconds": 0.268,
+        "status": "PASS"
+      },
+      {
+        "name": "platform-sanitized",
+        "compile_command": [
+          "cc",
+          "-std=c11",
+          "-O1",
+          "-g",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Isrc",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "tests/test_platform.c",
+          "src/platform.c",
+          "-o",
+          "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/platform-sanitized"
+        ],
+        "compile_exit": 0,
+        "run_command": [
+          "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/final-runtime-receipt/platform-sanitized"
+        ],
+        "log": "evidence/platform-sanitized-test.log",
+        "run_exit": 0,
+        "summary": "PASS: 27 native platform checks",
+        "executable_sha256": "a0c88e96d95a55f6273217bd053dbfed908100d1e01677caa4ebf1b7765f540b",
+        "elapsed_seconds": 0.223,
+        "status": "PASS"
+      }
+    ],
+    "sanitizer_scope": "Adapter/platform/test source instrumented; linked upstream Parrot not instrumented; LeakSanitizer disabled"
+  },
+  "cross_build_reproducibility": "NOT_MET: all five clean rebuilt EXZ archives differ only in debug-line arrays; all seven member occurrences have identical opcode/constant segments and CMotive interfaces",
+  "clean_source_build": "PASS_WITH_REPRODUCIBILITY_LIMITATION: evidence/clean-source-rebuild.json"
+}

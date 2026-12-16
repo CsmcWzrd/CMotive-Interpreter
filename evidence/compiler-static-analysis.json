@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "tool": "GCC -fanalyzer",
+  "compiler_version": "cc (Debian 14.2.0-19) 14.2.0",
+  "command": "cc -std=c11 -O0 -Wall -Wextra -Wpedantic -fanalyzer -Isrc -c src/compiler.c -o /tmp/cmotive-compiler-analyzed.o",
+  "exit_status": 0,
+  "diagnostics": 0,
+  "scope": "Compiler C source static analysis; not a proof of full language or VM correctness",
+  "sha256": {
+    "src/compiler.c": "390b188b0d4c9df99fda6440476e2bb24b5f0adec8c93ca7307270a793754478",
+    "src/compiler.h": "3347014b4c9de58049459513e74131f5135f219809dbe799b4b754c4943c10fe",
+    "evidence/compiler-static-analysis.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

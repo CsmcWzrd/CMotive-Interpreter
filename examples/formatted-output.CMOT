@@ -1,0 +1,19 @@
+#####CMotive
+// Header-free consumer: compile with --link stdlib/Sys.exz.
+Package FormattingDemo;
+
+Int32 main () {
+    values : Sys::IO::FormatArguments;
+    formatter : Sys::IO::Formatter;
+    values.Add("CMotive").Add((Int)-7);
+    values.Add((Uint)18446744073709551615).Add(1.25L);
+    formatter.Printf("%s | %d | %u | %.2Lf\n", &values);
+
+    values.Clear();
+    values.Add((Int)42).Add("ok");
+    buffer : Char[64];
+    formatter.Sprintf(buffer, "buffer %04d:%s\n", &values);
+    formatter.Print(buffer);
+    Return 0;
+}
+#####CMotive-End

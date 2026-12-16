@@ -1,0 +1,15 @@
+{
+  "inputs": [
+    {
+      "file": "tools/package_release.py",
+      "sha256": "d826748ba4b9ed325b113439be3b700612b959ac59c162604d02ec3ac2cf123a"
+    },
+    {
+      "file": "tests/test_distribution_tools.py",
+      "sha256": "2d78286c6fc9b3217685fa9bf7866dba14ec1e14d5c990a7aea8381cd9308135"
+    }
+  ],
+  "generated_files_selected_before_fix": [
+    "tests/fixtures/__pycache__/snmp_loopback_values.cpython-312.pyc"
+  ]
+}

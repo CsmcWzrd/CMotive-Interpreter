@@ -1,0 +1,59 @@
+{
+  "scope": "Synthetic negative receipt proof; no product or canonical-evidence execution",
+  "expected_rejection": true,
+  "cases": [
+    {
+      "kind": "sanitized",
+      "mutation": "missing",
+      "errors": [
+        "sanitized-commands.json: invalid diagnostic sanitizer runtime pins: Diagnostic sanitizer pins must name one to three exact runtimes"
+      ],
+      "accepted": false
+    },
+    {
+      "kind": "sanitized",
+      "mutation": "empty",
+      "errors": [
+        "sanitized-commands.json: invalid diagnostic sanitizer runtime pins: Diagnostic sanitizer pins must name one to three exact runtimes"
+      ],
+      "accepted": false
+    },
+    {
+      "kind": "sanitized",
+      "mutation": "nonexistent-file-with-plausible-digest",
+      "errors": [
+        "sanitized-commands.json: invalid diagnostic sanitizer runtime pins: Sanitizer runtime pin must be a canonical absolute regular file"
+      ],
+      "accepted": false
+    },
+    {
+      "kind": "race",
+      "mutation": "missing",
+      "errors": [
+        "race-qualification.json: invalid diagnostic sanitizer runtime pins: Diagnostic sanitizer pins must name one to three exact runtimes"
+      ],
+      "accepted": false
+    },
+    {
+      "kind": "race",
+      "mutation": "empty",
+      "errors": [
+        "race-qualification.json: invalid diagnostic sanitizer runtime pins: Diagnostic sanitizer pins must name one to three exact runtimes"
+      ],
+      "accepted": false
+    },
+    {
+      "kind": "race",
+      "mutation": "nonexistent-file-with-plausible-digest",
+      "errors": [
+        "race-qualification.json: invalid diagnostic sanitizer runtime pins: Sanitizer runtime pin must be a canonical absolute regular file"
+      ],
+      "accepted": false
+    }
+  ],
+  "all_fixture_files_including_raw_logs_and_artifacts_unchanged": true,
+  "only_mutated_receipt_key": "sanitizer_runtime_sha256",
+  "fixture_file_count": 463,
+  "release_gate_sha256": "4a7f843a0417bbd13109e3eb0416ab92baf387e2cdc89b7ce1d90246d3f5f37f",
+  "fixture_script_sha256": "342b35a9d51a57c1b025b6488db7561411b5a68a943bcce9f61330d281d25a48"
+}

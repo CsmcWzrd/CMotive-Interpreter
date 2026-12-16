@@ -1,0 +1,25 @@
+"make" depend && "make" _tests
+make[1]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/openssl-3.5.10'
+make[1]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/openssl-3.5.10'
+make[1]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/openssl-3.5.10'
+"make" run_tests
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/openssl-3.5.10'
+( SRCTOP=. \
+  BLDTOP=. \
+  PERL="/usr/bin/perl" \
+  FIPSKEY="f4556650ac31d35461610bac4ed81b1a181b2d8a43ea2854cbae22ca74560813" \
+  EXE_EXT= \
+  /usr/bin/perl ./test/run_tests.pl test_version test_sslapi test_quicapi test_quic_multistream test_quic_tserver )
+Test test_version found no match, skipping addition...
+00-prep_fipsmodule_cnf.t .. skipped: FIPS module config file only supported in a fips build
+Files=1, Tests=0,  1 wallclock secs ( 0.01 usr  0.00 sys +  0.24 cusr  0.15 csys =  0.40 CPU)
+Result: NOTESTS
+70-test_quic_multistream.t .. ok
+70-test_quic_tserver.t ...... ok
+75-test_quicapi.t ........... ok
+90-test_sslapi.t ............ ok
+All tests successful.
+Files=4, Tests=8, 25 wallclock secs ( 0.49 usr  0.02 sys + 13.53 cusr  1.96 csys = 16.00 CPU)
+Result: PASS
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/openssl-3.5.10'
+make[1]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/openssl-3.5.10'

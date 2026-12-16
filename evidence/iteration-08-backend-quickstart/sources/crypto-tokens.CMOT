@@ -1,0 +1,31 @@
+#####CMotive
+Package Quickstart;
+
+I32 main () {
+    crypto : Sys::Backend::Crypto;
+    encoding : CMotiveAndObjective::Base64Url;
+    If (!crypto.Available()) { Return 1; }
+
+    token : Uchar[32];
+    restored : Uchar[32];
+    printable : Uchar[44];
+    If (crypto.RandomBytes(token, 32) != 32) { Return 2; }
+    count : I64 = encoding.Encode(token, 32, printable, 43);
+    If (count != 43) { Return 3; }
+    printable[count] = 0;
+    If (encoding.Decode(printable, count, restored, 32) != 32) { Return 4; }
+    If (!crypto.ConstantTimeEqual(token, 32, restored, 32)) { Return 5; }
+    Println((Char*)printable);
+
+    message : Uchar[3] = {97, 98, 99};
+    Println(crypto.Sha256(message, 3));
+
+    key : Uchar[32];
+    If (crypto.RandomBytes(key, 32) != 32) { Return 6; }
+    mac : Char* = crypto.HmacSha256(key, 32, message, 3);
+    repeated : Char* = crypto.HmacSha256(key, 32, message, 3);
+    If (!crypto.ConstantTimeEqual(mac, 64, repeated, 64)) { Return 7; }
+    Println(mac);
+    Return 0;
+}
+#####CMotive-End

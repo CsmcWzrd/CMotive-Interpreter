@@ -1,0 +1,52 @@
+{
+  "attempt_count": 1,
+  "changed_protected_files": [],
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/workspace/scratch/59e80f5ccddf/recovery/sanitized-relocation-diagnostic/project/tests/test_tool_images.py"
+  ],
+  "complete_qualification_claimed": false,
+  "corrected_helper_sha256": "aef196ae9d4bb6af48ab9a09aed00535cc4c6a8c64e1f6f14111b502b57e1388",
+  "corrected_helper_unchanged": true,
+  "cwd": "/workspace/scratch/59e80f5ccddf/recovery/sanitized-relocation-diagnostic/project",
+  "diagnostic_runner_sha256": "3e537a7d65001a7b5043f8192f298b5a89d3af57fa0e716ebbc6a1b81eee584c",
+  "diagnostic_snapshot": "/workspace/scratch/59e80f5ccddf/recovery/sanitized-relocation-diagnostic/project",
+  "elapsed_seconds": 27.545,
+  "exit": 0,
+  "expected_test_count": 26,
+  "format": 1,
+  "initial_copy_identical": true,
+  "only_pre_execution_difference": [
+    "tools/native_evidence.py"
+  ],
+  "original_failure_log": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-interrupted-sanitized-relocation/project/evidence/sanitized-commands-test_tool_images.log",
+  "original_failure_log_sha256": "be3b8eddc6827c216c06cef5a62e741e7144f6944557923554b11a364c36b3b6",
+  "original_helper_sha256": "0cfc5f5f8711006e9188591049ea2d8f4a766d847851bbfea69badfc0b146d3e",
+  "original_snapshot": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project",
+  "original_snapshot_unchanged": true,
+  "pin_provenance": "Initial interrupted sanitizer receipt did not persist pins. Reconstructed with untouched original helper and cc selector; exact path/hash equality checked against preserved pre-correction loader-chain objects.",
+  "protected_files_unchanged": true,
+  "protected_original_file_count": 1274,
+  "raw_output_sha256": "3bd0b2e017beefbe125bd46f1c9dc2cdbe30dc2c7dc22c248a65ecb085bd2f2a",
+  "raw_test_counts": [
+    "26"
+  ],
+  "required_cmotive_test_settings": {
+    "CMOTIVE_TEST_SANITIZER_LIBRARIES": {
+      "/usr/lib/x86_64-linux-gnu/libasan.so.8.0.0": "f5c57422d80671ced6cffe350f92c8ab9bec23fda9b155658aac630d2bc2a240",
+      "/usr/lib/x86_64-linux-gnu/libubsan.so.1.0.0": "c3912c88d4d1d3772d44c2a77fcda85ebf2790e6efc3602f9489a4e23f4899e2"
+    }
+  },
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:detect_stack_use_after_return=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "sanitizer_runtime_sha256": {
+    "/usr/lib/x86_64-linux-gnu/libasan.so.8.0.0": "f5c57422d80671ced6cffe350f92c8ab9bec23fda9b155658aac630d2bc2a240",
+    "/usr/lib/x86_64-linux-gnu/libubsan.so.1.0.0": "c3912c88d4d1d3772d44c2a77fcda85ebf2790e6efc3602f9489a4e23f4899e2"
+  },
+  "scope": "One focused copied-snapshot sanitizer relocation diagnostic; not complete qualification",
+  "status": "PASS",
+  "unrelated_environment_keys_removed": []
+}

@@ -1,0 +1,32 @@
+#####CMotive
+Package Classes;
+
+Class
+Counter
+{
+Public
+{
+    value : I64 = 0; Block
+
+    I64
+    Add
+    increment : I64
+    ()
+    {
+        This.value += increment;
+        Return This.value;
+    }
+}
+};
+
+I32
+main
+()
+{
+    counter : Counter;
+    counter.Add(19);
+    result : I64 = counter.Add(23);
+    Println(result);
+    Return result == 42 ? 0 : 1;
+}
+#####CMotive-End

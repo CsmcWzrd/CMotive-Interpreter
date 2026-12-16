@@ -1,0 +1,31 @@
+test_all_32_values_render_and_overflow_preserves_collection (__main__.FormatLibrary.test_all_32_values_render_and_overflow_preserves_collection) ... ok
+test_all_free_and_class_overloads_are_ordinary_functions (__main__.FormatLibrary.test_all_free_and_class_overloads_are_ordinary_functions) ... ok
+test_borrowed_string_mutations_are_visible_at_render (__main__.FormatLibrary.test_borrowed_string_mutations_are_visible_at_render) ... ok
+test_capacity_failure_preserves_every_destination_byte (__main__.FormatLibrary.test_capacity_failure_preserves_every_destination_byte) ... ok
+test_clear_can_discard_an_expired_borrow (__main__.FormatLibrary.test_clear_can_discard_an_expired_borrow) ... ok
+test_clear_drops_values_and_can_reuse_with_other_types (__main__.FormatLibrary.test_clear_drops_values_and_can_reuse_with_other_types) ... ok
+test_const_collection_uses_read_only_overloads (__main__.FormatLibrary.test_const_collection_uses_read_only_overloads) ... ok
+test_copy_initialization_and_assignment_have_independent_records (__main__.FormatLibrary.test_copy_initialization_and_assignment_have_independent_records) ... ok
+test_deleted_borrowed_string_rejected_before_output (__main__.FormatLibrary.test_deleted_borrowed_string_rejected_before_output) ... ok
+test_destination_aliases_captured_string (__main__.FormatLibrary.test_destination_aliases_captured_string) ... ok
+test_destination_aliases_format (__main__.FormatLibrary.test_destination_aliases_format) ... ok
+test_dynamic_width_precision_and_checked_character (__main__.FormatLibrary.test_dynamic_width_precision_and_checked_character) ... ok
+test_embedded_nul_character_has_exact_byte_count (__main__.FormatLibrary.test_embedded_nul_character_has_exact_byte_count) ... ok
+test_empty_collection_literals_and_escaped_percent (__main__.FormatLibrary.test_empty_collection_literals_and_escaped_percent) ... ok
+test_exact_count_required_for_collection_output (__main__.FormatLibrary.test_exact_count_required_for_collection_output) ... ok
+test_expired_field_owner_rejected_before_output (__main__.FormatLibrary.test_expired_field_owner_rejected_before_output) ... ok
+test_failed_expect_values_preserves_previous_stream_format (__main__.FormatLibrary.test_failed_expect_values_preserves_previous_stream_format) ... ok
+test_header_free_exported_methods_and_callback_overload (__main__.FormatLibrary.test_header_free_exported_methods_and_callback_overload) ... ok
+test_late_type_failure_preserves_destination_and_emits_nothing (__main__.FormatLibrary.test_late_type_failure_preserves_destination_and_emits_nothing) ... ok
+test_mixed_scalar_string_values_and_exact_extended_integer (__main__.FormatLibrary.test_mixed_scalar_string_values_and_exact_extended_integer) ... ok
+test_mutated_format_is_revalidated_without_partial_output (__main__.FormatLibrary.test_mutated_format_is_revalidated_without_partial_output) ... ok
+test_null_and_deleted_collections_are_rejected (__main__.FormatLibrary.test_null_and_deleted_collections_are_rejected) ... ok
+test_numeric_capture_occurs_when_added (__main__.FormatLibrary.test_numeric_capture_occurs_when_added) ... ok
+test_small_integer_and_float_overload_resolution (__main__.FormatLibrary.test_small_integer_and_float_overload_resolution) ... ok
+test_stdio_qualified_forwarding_overloads (__main__.FormatLibrary.test_stdio_qualified_forwarding_overloads) ... ok
+test_stream_collection_state_and_stateless_write_format (__main__.FormatLibrary.test_stream_collection_state_and_stateless_write_format) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 18.950s
+
+OK

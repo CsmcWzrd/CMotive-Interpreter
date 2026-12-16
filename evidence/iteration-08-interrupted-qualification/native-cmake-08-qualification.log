@@ -1,0 +1,21 @@
+Frozen identities: a25b25e34a803645661749e5b0a52e8e1943bcf51957148e0de187d90a13fafb dbcad623116fe2b3c98a9fe39e23caf05e5633957a0150cc2fa6d7aa3121b16b
+Qualification CPU affinity: [7, 8]
+Initial configure: ['/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/tools/cmake/cmake/data/bin/cmake', '-S', '/workspace/scratch/59e80f5ccddf/cmotive-interpreter', '-B', '/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/cmake-native-08-frozen', '-DCMAKE_BUILD_TYPE=Release', '-DCMOTIVE_ENABLE_TESTS=ON', '-DCMOTIVE_ENABLE_NETWORK=ON', '-DCMOTIVE_ALLOW_LZMA_ABI_SHIM=ON', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON', '-DPARROT_SOURCE_DIR=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master', '-DPARROT_LIBRARY=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0', '-DPARROT_RUNTIME=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0', '-DCMOTIVE_NETWORK_PREFIX=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install']
+-- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found Perl: /usr/bin/perl (found version "5.40.1")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Performing Test CMOTIVE_PARROT_SDK_MATCHES
+-- Performing Test CMOTIVE_PARROT_SDK_MATCHES - Failed
+CMake Error at CMakeLists.txt:49 (message):
+  Parrot headers must be the supplied 8.2 SDK built for the selected native
+  compiler and architecture
+
+
+-- Configuring incomplete, errors occurred!

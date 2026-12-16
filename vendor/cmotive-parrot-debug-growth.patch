@@ -1,0 +1,14 @@
+--- a/src/packfile/api.c
++++ b/src/packfile/api.c
+@@ -1643,6 +1643,11 @@
+     if (cs->debugs) {
+         debug = cs->debugs;
+         debug->base.data = mem_gc_realloc_n_typed(interp, debug->base.data, size, opcode_t);
++        /* CMotive 2026-12-08: IMCC reserves an extra debug-line word.
++           Keep newly grown storage zeroed, including that serialized tail. */
++        if (size > debug->base.size)
++            memset(debug->base.data + debug->base.size, 0,
++                    (size - debug->base.size) * sizeof (opcode_t));
+     }
+     /* create one */
+     else {

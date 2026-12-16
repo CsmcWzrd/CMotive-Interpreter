@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "scope": "Fixture-only snapshot selector correction and bounded temporary import/recompile regression",
+  "canonical_edited_files": [
+    "tools/qualify_sanitized_commands.py"
+  ],
+  "files": {
+    "after/tools/qualify_sanitized_commands.py": {
+      "bytes": 13371,
+      "sha256": "5c0b45d15cb4c6397ef0a0f701742eabe67739c164c6c0f784f11d21a5eed0d5"
+    },
+    "before/tools/qualify_sanitized_commands.py": {
+      "bytes": 13223,
+      "sha256": "3e983b0e90d1ec27be752da94e226e413e3c83a1b89daf20c1c95a3f52548fdb"
+    },
+    "change.patch": {
+      "bytes": 985,
+      "sha256": "d7aa3773e1ac59d3d93efc681851738af7999e4bdf15239368defb9fb0f74920"
+    },
+    "check_fixture_selection.py": {
+      "bytes": 6660,
+      "sha256": "b7859c85062e6608c33576bf002e4c8ff615d10e856b39927710df5f77f08b48"
+    },
+    "failure-context.json": {
+      "bytes": 640,
+      "sha256": "dbaada702a677d9e0db81d7faa6cf16b3ad44f9c72924acd137780390d409420"
+    },
+    "regression-result.json": {
+      "bytes": 2476,
+      "sha256": "79878e1954382a40ccdbea25893cc05e715e6a1af6676d49edc6a84c0cf80114"
+    },
+    "regression.log": {
+      "bytes": 2476,
+      "sha256": "79878e1954382a40ccdbea25893cc05e715e6a1af6676d49edc6a84c0cf80114"
+    }
+  }
+}

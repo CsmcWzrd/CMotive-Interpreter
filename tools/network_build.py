@@ -1,0 +1,68 @@
+"""Shared network-profile inputs for builds and evidence; no downloads at runtime."""
+import hashlib
+from pathlib import Path
+import shutil
+
+EXTENSION_NAMES=('host_web','host_transfer','host_ssh','host_snmp','host_tls','host_quic','host_backend','host_database')
+LIBRARIES=('curl','ssh','netsnmp','ssl','crypto','z','sqlite3')
+
+
+def extension_sources(root):
+    root=Path(root)
+    return [f'src/{name}.c' for name in EXTENSION_NAMES if (root/'src'/f'{name}.c').is_file()]
+
+
+def sdk(root):
+    return Path(root)/'3rd_party/install'
+
+
+def compile_flags(root):
+    prefix=sdk(root)
+    if not (prefix/'include/curl/curl.h').is_file():
+        raise RuntimeError('Source-built private network SDK missing: '+str(prefix))
+    return ['-DCMOTIVE_HAVE_NETWORK=1','-I'+str(prefix/'include')]
+
+
+def link_flags(root, *, relative=False):
+    prefix=sdk(root)
+    runtime_path='$ORIGIN/../3rd_party/install/lib' if relative else str(prefix/'lib')
+    return ['-L'+str(prefix/'lib'),'-Wl,-rpath,'+runtime_path,*('-l'+name for name in LIBRARIES)]
+
+
+def source_inputs(root):
+    root=Path(root);base=root/'3rd_party';paths=[]
+    if base.is_dir():
+        paths += [p for p in base.iterdir() if p.is_file() and p.suffix in {'.json','.py','.sh','.txt','.md','.c'}]
+        for directory in ('downloads','licenses','test-downloads'):
+            paths += [p for p in (base/directory).rglob('*') if p.is_file()]
+    return sorted(set(paths))
+
+
+def sdk_inputs(root):
+    base=sdk(root)
+    return sorted(p for p in base.rglob('*') if p.is_file())
+
+
+def sdk_manifest(root):
+    root=Path(root)
+    return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sdk_inputs(root)}
+
+
+def stage_sdk(root,destination,*,test_tools=False):
+    """Copy the exact source-built SDK into an isolated component snapshot.
+
+    This is explicitly SDK reuse for instrumentation, not a clean-source build.
+    Dereference private symlinks into ordinary files for portable receipts.
+    """
+    root,destination=Path(root),Path(destination)
+    prefix=sdk(root)
+    if not prefix.is_dir():raise RuntimeError('Missing private network SDK')
+    shutil.copytree(prefix,sdk(destination),symlinks=False,dirs_exist_ok=True)
+    for p in source_inputs(root):
+        target=destination/p.relative_to(root);target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,target)
+    if test_tools:
+        peer=root/'3rd_party/test-tools'
+        if not peer.is_dir():raise RuntimeError('Pinned loopback peer dependencies missing')
+        shutil.copytree(peer,destination/'3rd_party/test-tools',symlinks=False,dirs_exist_ok=True,
+                        ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+    return sdk_manifest(destination)

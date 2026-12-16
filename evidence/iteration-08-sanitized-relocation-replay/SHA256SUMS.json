@@ -1,0 +1,68 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 3533,
+      "sha256": "f0647b181e0f247f4286699489c86500e77944743a05a84eb72d77d661f78a06"
+    },
+    "before-test_tool_images.log": {
+      "bytes": 10919,
+      "sha256": "be3b8eddc6827c216c06cef5a62e741e7144f6944557923554b11a364c36b3b6"
+    },
+    "corrected-native_evidence.py": {
+      "bytes": 80665,
+      "sha256": "aef196ae9d4bb6af48ab9a09aed00535cc4c6a8c64e1f6f14111b502b57e1388"
+    },
+    "diagnostic-after.json": {
+      "bytes": 300152,
+      "sha256": "446ec580bd3fb939c9e6c9fb9f88182e4d218b6bdbf1f3f255e050982b8e5590"
+    },
+    "diagnostic-before.json": {
+      "bytes": 300152,
+      "sha256": "eddeec81e33a3a1fb74f7cf5cf170861341837d1b887c75f08fd33f54850874c"
+    },
+    "environment-provenance.json": {
+      "bytes": 2255,
+      "sha256": "a91e039cc75a97b201412b75bac595a402bda546f78cbc479966487c2c9ed9da"
+    },
+    "helper.diff": {
+      "bytes": 1241,
+      "sha256": "fe1e4f67941c14ce1a63759a0d541fcbfa68ad7600e9aca2b6f517860d0a9996"
+    },
+    "original-after.json": {
+      "bytes": 300152,
+      "sha256": "3205afc7847bffd299193c82dc2b574e56bc1ea4d26c9acdd10ab23e2dccbaa9"
+    },
+    "original-before.json": {
+      "bytes": 300152,
+      "sha256": "3205afc7847bffd299193c82dc2b574e56bc1ea4d26c9acdd10ab23e2dccbaa9"
+    },
+    "original-loader-chain.json": {
+      "bytes": 5831,
+      "sha256": "fa2993267e786014967e740bd8d0719b4e658059936b57dda3f84412327547ad"
+    },
+    "original-native_evidence.py": {
+      "bytes": 80468,
+      "sha256": "0cfc5f5f8711006e9188591049ea2d8f4a766d847851bbfea69badfc0b146d3e"
+    },
+    "result.json": {
+      "bytes": 2857,
+      "sha256": "4ed821d843c7e06802b0131ae9d72e0818de9cc346a11c123244216e2848be12"
+    },
+    "retained-tree-references.json": {
+      "bytes": 1310,
+      "sha256": "b008229264b357091897a832145a45ee4d60591c92a22b603c5a6d8f01ac9f1a"
+    },
+    "run-sanitized-relocation-diagnostic.py": {
+      "bytes": 7904,
+      "sha256": "3e537a7d65001a7b5043f8192f298b5a89d3af57fa0e716ebbc6a1b81eee584c"
+    },
+    "test_tool_images.log": {
+      "bytes": 3436,
+      "sha256": "3bd0b2e017beefbe125bd46f1c9dc2cdbe30dc2c7dc22c248a65ecb085bd2f2a"
+    }
+  },
+  "format": 1,
+  "payload_bytes": 1401027,
+  "payload_file_count": 15,
+  "scope": "Bounded focused replay packet; manifest excludes itself"
+}

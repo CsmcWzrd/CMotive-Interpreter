@@ -1,0 +1,9 @@
+#####CMotive
+Class Item{Public{~Item(){Throw 9;}}};
+Class Resource{Public{value:Int=7;~Resource(){Println(value);}}};
+global:Resource;tls:ThreadStore Resource;
+Void* Work p:Void*(){Println("work ran");Return Null;}
+I32 main(){tls.value=11;Try{item:Item;Return 0;}Catch code:I32{If(code!=9){Return 1;}}
+If(global.value!=7||tls.value!=11){Return 2;}Println("recovered");
+t:Void*=cmotive_sys_thread_start((Void*)Work,Null);cmotive_sys_thread_join(t);Return 0;}
+#####CMotive-End

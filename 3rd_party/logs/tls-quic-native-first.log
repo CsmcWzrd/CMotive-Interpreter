@@ -1,0 +1,11 @@
+loaded OpenSSL 3.5.10 1 Dec 2026
+TLS roundtrip streams=1 parent-close=0 passed
+TLS rejected identity/ALPN case passed
+TLS rejected identity/ALPN case passed
+TLS rejected identity/ALPN case passed
+QUIC roundtrip streams=3 parent-close=0 passed
+QUIC roundtrip streams=1 parent-close=1 passed
+QUIC rejected identity/ALPN case passed
+QUIC rejected identity/ALPN case passed
+QUIC rejected identity/ALPN case passed
+TLS/QUIC native checks passed: 282; descriptors before=4 after=4

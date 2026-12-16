@@ -1,0 +1,21 @@
+/*
+  Copyright (C) 2009-2014, Parrot Foundation.
+
+*/
+
+#include <stdio.h>
+
+int
+main(int argc, char* argv[])
+{
+    printf("%.0f", -0.0);
+    return 0;
+}
+
+/*
+ * Local variables:
+ *   mode: c
+ *   c-file-style: "parrot"
+ * End:
+ * vim: expandtab shiftwidth=4 cinoptions='\:2=2' :
+ */

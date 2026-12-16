@@ -1,0 +1,90 @@
+make  all-recursive
+make[1]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0'
+Making all in lib
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/lib'
+Making all in includes
+make[3]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/lib/includes'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/lib/includes'
+make[3]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/lib'
+  CC       nghttp2_pq.lo
+  CC       nghttp2_map.lo
+  CC       nghttp2_queue.lo
+  CC       nghttp2_frame.lo
+  CC       nghttp2_buf.lo
+  CC       nghttp2_stream.lo
+  CC       nghttp2_outbound_item.lo
+  CC       nghttp2_session.lo
+  CC       nghttp2_submit.lo
+  CC       nghttp2_helper.lo
+  CC       nghttp2_alpn.lo
+  CC       nghttp2_hd.lo
+  CC       nghttp2_hd_huffman.lo
+  CC       nghttp2_hd_huffman_data.lo
+  CC       nghttp2_version.lo
+  CC       nghttp2_priority_spec.lo
+  CC       nghttp2_option.lo
+  CC       nghttp2_callbacks.lo
+  CC       nghttp2_mem.lo
+  CC       nghttp2_http.lo
+  CC       nghttp2_rcbuf.lo
+  CC       nghttp2_extpri.lo
+  CC       nghttp2_ratelim.lo
+  CC       nghttp2_time.lo
+  CC       nghttp2_debug.lo
+  CC       sfparse.lo
+  CCLD     libnghttp2.la
+make[3]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/lib'
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/lib'
+Making all in tests
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/tests'
+Making all in testdata
+make[3]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/tests/testdata'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/tests/testdata'
+make[3]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/tests'
+make[3]: Nothing to be done for 'all-am'.
+make[3]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/tests'
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/tests'
+Making all in third-party
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/third-party'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/third-party'
+Making all in src
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src'
+Making all in testdata
+make[3]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src/testdata'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src/testdata'
+make[3]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src'
+make[3]: Nothing to be done for 'all-am'.
+make[3]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src'
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src'
+Making all in bpf
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/bpf'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/bpf'
+Making all in examples
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/examples'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/examples'
+Making all in integration-tests
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/integration-tests'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/integration-tests'
+Making all in doc
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/doc'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/doc'
+Making all in contrib
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/contrib'
+rm -f nghttpx-init nghttpx-init.tmp
+sed -e 's|@bindir[@]|/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/bin|g' nghttpx.service.in > nghttpx.service
+sed -e 's|@bindir[@]|/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/bin|g' nghttpx-upstart.conf.in > nghttpx-upstart.conf
+sed -e 's|@bindir[@]|/workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/bin|g' nghttpx-init.in > nghttpx-init.tmp
+chmod +x nghttpx-init.tmp
+mv nghttpx-init.tmp nghttpx-init
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/contrib'
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0'
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0'
+make[1]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0'

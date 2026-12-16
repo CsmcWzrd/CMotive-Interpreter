@@ -1,0 +1,111 @@
+test_all_source_extensions (__main__.ToolImages.test_all_source_extensions) ... ok
+test_check_and_preprocess_have_no_archive_side_effect (__main__.ToolImages.test_check_and_preprocess_have_no_archive_side_effect) ... ok
+test_cli_rejects_native_flags_and_extra_inputs (__main__.ToolImages.test_cli_rejects_native_flags_and_extra_inputs) ... ok
+test_cli_requires_option_values (__main__.ToolImages.test_cli_requires_option_values) ... ok
+test_command_version_agrees_with_source_and_image_module_abi (__main__.ToolImages.test_command_version_agrees_with_source_and_image_module_abi) ... ok
+test_compile_and_execute_observable_program (__main__.ToolImages.test_compile_and_execute_observable_program) ... ok
+test_damaged_image_is_rejected_before_any_request (__main__.ToolImages.test_damaged_image_is_rejected_before_any_request) ... ERROR
+test_diagnostic_pir_is_created_only_at_requested_path (__main__.ToolImages.test_diagnostic_pir_is_created_only_at_requested_path) ... ok
+test_direct_compiler_and_runtime_images (__main__.ToolImages.test_direct_compiler_and_runtime_images) ... ok
+test_images_contain_real_bytecode_and_padded_members (__main__.ToolImages.test_images_contain_real_bytecode_and_padded_members) ... ok
+test_include_option_limit_is_enforced_by_bytecode (__main__.ToolImages.test_include_option_limit_is_enforced_by_bytecode) ... ok
+test_inspect_and_verify_do_not_run_program (__main__.ToolImages.test_inspect_and_verify_do_not_run_program) ... ok
+test_invalid_source_preserves_old_output_before_loading_links (__main__.ToolImages.test_invalid_source_preserves_old_output_before_loading_links) ... ok
+test_library_warns_and_cannot_be_executed (__main__.ToolImages.test_library_warns_and_cannot_be_executed) ... ok
+test_missing_image_never_falls_back_to_native_parser (__main__.ToolImages.test_missing_image_never_falls_back_to_native_parser) ... ERROR
+test_nested_command_limit_returns_to_host (__main__.ToolImages.test_nested_command_limit_returns_to_host) ... ok
+test_nonzero_program_status_survives_staged_dispatch (__main__.ToolImages.test_nonzero_program_status_survives_staged_dispatch) ... ok
+test_relocation_audit_rejects_missing_private_crypto_and_system_fallback (__main__.ToolImages.test_relocation_audit_rejects_missing_private_crypto_and_system_fallback) ... ERROR
+test_relocation_executes_private_protocol_crypto_compression_and_database (__main__.ToolImages.test_relocation_executes_private_protocol_crypto_compression_and_database) ... ERROR
+test_relocation_without_path_or_loader_environment (__main__.ToolImages.test_relocation_without_path_or_loader_environment) ... ERROR
+test_runtime_failure_after_host_callback_returns_diagnostic (__main__.ToolImages.test_runtime_failure_after_host_callback_returns_diagnostic) ... ok
+test_separate_library_linking_and_source_markers (__main__.ToolImages.test_separate_library_linking_and_source_markers) ... ok
+test_tool_images_rebuild_reproducibly (__main__.ToolImages.test_tool_images_rebuild_reproducibly) ... ok
+test_unicode_paths_and_both_include_spellings (__main__.ToolImages.test_unicode_paths_and_both_include_spellings) ... ok
+test_unknown_runtime_options_and_nonexistent_archives (__main__.ToolImages.test_unknown_runtime_options_and_nonexistent_archives) ... ok
+test_versions_and_help_run_both_images (__main__.ToolImages.test_versions_and_help_run_both_images) ... ok
+
+======================================================================
+ERROR: test_damaged_image_is_rejected_before_any_request (__main__.ToolImages.test_damaged_image_is_rejected_before_any_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tests/test_tool_images.py", line 338, in test_damaged_image_is_rejected_before_any_request
+    installation = self.relocate()
+                   ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tests/test_tool_images.py", line 293, in relocate
+    return relocate_commands(self.directory/'relocated café К')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tests/native_tools.py", line 235, in relocate_commands
+    evidence.audit_linux_runtime(destination, [copied['compiler'], copied['vm']], sanitizer_pins=sanitizer_pins)
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tools/native_evidence.py", line 364, in audit_linux_runtime
+    raise ValueError("Private SDK dependency fell back outside its installation: " + name)
+ValueError: Private SDK dependency fell back outside its installation: libcrypt.so.1
+
+======================================================================
+ERROR: test_missing_image_never_falls_back_to_native_parser (__main__.ToolImages.test_missing_image_never_falls_back_to_native_parser)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tests/test_tool_images.py", line 329, in test_missing_image_never_falls_back_to_native_parser
+    installation = self.relocate()
+                   ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tests/test_tool_images.py", line 293, in relocate
+    return relocate_commands(self.directory/'relocated café К')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tests/native_tools.py", line 235, in relocate_commands
+    evidence.audit_linux_runtime(destination, [copied['compiler'], copied['vm']], sanitizer_pins=sanitizer_pins)
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tools/native_evidence.py", line 364, in audit_linux_runtime
+    raise ValueError("Private SDK dependency fell back outside its installation: " + name)
+ValueError: Private SDK dependency fell back outside its installation: libcrypt.so.1
+
+======================================================================
+ERROR: test_relocation_audit_rejects_missing_private_crypto_and_system_fallback (__main__.ToolImages.test_relocation_audit_rejects_missing_private_crypto_and_system_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tests/test_tool_images.py", line 317, in test_relocation_audit_rejects_missing_private_crypto_and_system_fallback
+    installation = self.relocate()
+                   ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tests/test_tool_images.py", line 293, in relocate
+    return relocate_commands(self.directory/'relocated café К')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tests/native_tools.py", line 235, in relocate_commands
+    evidence.audit_linux_runtime(destination, [copied['compiler'], copied['vm']], sanitizer_pins=sanitizer_pins)
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tools/native_evidence.py", line 364, in audit_linux_runtime
+    raise ValueError("Private SDK dependency fell back outside its installation: " + name)
+ValueError: Private SDK dependency fell back outside its installation: libcrypt.so.1
+
+======================================================================
+ERROR: test_relocation_executes_private_protocol_crypto_compression_and_database (__main__.ToolImages.test_relocation_executes_private_protocol_crypto_compression_and_database)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tests/test_tool_images.py", line 304, in test_relocation_executes_private_protocol_crypto_compression_and_database
+    installation = self.relocate()
+                   ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tests/test_tool_images.py", line 293, in relocate
+    return relocate_commands(self.directory/'relocated café К')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tests/native_tools.py", line 235, in relocate_commands
+    evidence.audit_linux_runtime(destination, [copied['compiler'], copied['vm']], sanitizer_pins=sanitizer_pins)
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tools/native_evidence.py", line 364, in audit_linux_runtime
+    raise ValueError("Private SDK dependency fell back outside its installation: " + name)
+ValueError: Private SDK dependency fell back outside its installation: libcrypt.so.1
+
+======================================================================
+ERROR: test_relocation_without_path_or_loader_environment (__main__.ToolImages.test_relocation_without_path_or_loader_environment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tests/test_tool_images.py", line 296, in test_relocation_without_path_or_loader_environment
+    installation = self.relocate()
+                   ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tests/test_tool_images.py", line 293, in relocate
+    return relocate_commands(self.directory/'relocated café К')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tests/native_tools.py", line 235, in relocate_commands
+    evidence.audit_linux_runtime(destination, [copied['compiler'], copied['vm']], sanitizer_pins=sanitizer_pins)
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/tools/native_evidence.py", line 364, in audit_linux_runtime
+    raise ValueError("Private SDK dependency fell back outside its installation: " + name)
+ValueError: Private SDK dependency fell back outside its installation: libcrypt.so.1
+
+----------------------------------------------------------------------
+Ran 26 tests in 26.751s
+
+FAILED (errors=5)

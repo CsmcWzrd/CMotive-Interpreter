@@ -1,0 +1,33 @@
+#####CMotive
+Plugin Sys::Network;
+I32 main argc : I32 argv : Char** () {
+    If (argc != 3) { Return 90; }
+    client : HTTPClient;
+    client.CAFile(argv[2]); client.HTTPVersion(2);
+    rc : Int = client.Get(argv[1]);
+    Println("result"); Println(rc);
+    Println("error_code"); Println(client.ErrorCode());
+    Println("error_text"); Println(client.ErrorText());
+    Println("negotiated_http"); Println(client.NegotiatedHTTP());
+    Println("status"); Println(client.Status());
+    Println("body_size"); Println(client.BodySize());
+    answer : Int = 0;
+    If (rc != 0) { answer = 1; }
+    Else If (client.NegotiatedHTTP() != 2) { answer = 2; }
+    Else If (client.Status() != 200) { answer = 3; }
+    Else If (client.BodySize() != 7) { answer = 41; }
+    Else {
+        buffer : Char[9]; buffer[7] = 77;
+        count : Int = client.ReadBody(buffer,0,7);
+        Println("body_count"); Println(count);
+        Println("body_bytes");
+        For (i : Int = 0; i < 7; i++) { Println(buffer[i]); }
+        If (count != 7 || buffer[0] != 104 || buffer[1] != 50 || buffer[2] != 45 ||
+            buffer[3] != 98 || buffer[4] != 111 || buffer[5] != 100 ||
+            buffer[6] != 121 || buffer[7] != 77) { answer = 42; }
+    }
+    Println("answer"); Println(answer);
+    client.Close();
+    Return answer;
+}
+#####CMotive-End

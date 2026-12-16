@@ -1,0 +1,19 @@
+test_completed_five_patch_prefix_requires_alarm_patch_and_upgrades (__main__.ParrotPatches.test_completed_five_patch_prefix_requires_alarm_patch_and_upgrades) ... ok
+test_completed_prefix_is_accepted (__main__.ParrotPatches.test_completed_prefix_is_accepted) ... ok
+test_completed_seven_patch_prefix_upgrades_only_debug_growth (__main__.ParrotPatches.test_completed_seven_patch_prefix_upgrades_only_debug_growth) ... ok
+test_completed_six_patch_prefix_upgrades_empty_export_and_debug_growth (__main__.ParrotPatches.test_completed_six_patch_prefix_upgrades_empty_export_and_debug_growth) ... ok
+test_missing_target_is_rejected_before_any_write (__main__.ParrotPatches.test_missing_target_is_rejected_before_any_write) ... ok
+test_modified_manifest_is_rejected (__main__.ParrotPatches.test_modified_manifest_is_rejected) ... ok
+test_modified_original_archive_is_rejected (__main__.ParrotPatches.test_modified_original_archive_is_rejected) ... ok
+test_modified_patch_is_rejected_before_any_source_write (__main__.ParrotPatches.test_modified_patch_is_rejected_before_any_source_write) ... ok
+test_partial_patch_is_rejected (__main__.ParrotPatches.test_partial_patch_is_rejected) ... ok
+test_partially_applied_final_chained_patch_is_rejected (__main__.ParrotPatches.test_partially_applied_final_chained_patch_is_rejected) ... ok
+test_pristine_application_and_idempotence (__main__.ParrotPatches.test_pristine_application_and_idempotence) ... ok
+test_read_only_sdk_verification_requires_final_sources (__main__.ParrotPatches.test_read_only_sdk_verification_requires_final_sources) ... ok
+test_symlink_target_is_rejected (__main__.ParrotPatches.test_symlink_target_is_rejected) ... ok
+test_unknown_late_source_is_rejected_before_any_write (__main__.ParrotPatches.test_unknown_late_source_is_rejected_before_any_write) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 21.318s
+
+OK

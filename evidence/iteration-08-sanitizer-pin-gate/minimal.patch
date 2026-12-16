@@ -1,0 +1,196 @@
+--- a/tools/release_gate.py
++++ b/tools/release_gate.py
+@@ -399,11 +399,23 @@
+     return errors
+ 
+ 
++def sanitizer_pin_errors(report, expected_sonames, label):
++    """Validate retained detector inventory; loader observation is a separate audit."""
++    try:
++        inventory = platform_evidence._sanitizer_runtime_inventory(report.get('sanitizer_runtime_sha256'))
++    except (OSError, ValueError) as error:
++        return [label + ': invalid diagnostic sanitizer runtime pins: ' + str(error)]
++    if set(inventory) != set(expected_sonames):
++        return [label + ': diagnostic sanitizer runtime pins require exactly ' + ', '.join(sorted(expected_sonames))]
++    return []
++
++
+ def sanitized_command_errors(report, source_id, test_id, binaries, components):
+     label = 'sanitized-commands.json'
+     errors = []
+     if report.get('status') != 'PASS':
+         errors.append(label + ': absent or not PASS')
++    errors += sanitizer_pin_errors(report, ('libasan.so.8', 'libubsan.so.1'), label)
+     if report.get('source_fingerprint') != source_id or report.get('test_fingerprint') != test_id or report.get('binary_sha256') != binaries:
+         errors.append(label + ': stale canonical implementation, test or binary identity')
+     errors += network_snapshot_errors(report, label)
+@@ -593,6 +605,7 @@
+         errors.append(label + ': an observed runtime race remains in the receipt')
+     if report.get('status') != 'PASS' or report.get('detector_available') is not True or report.get('whole_vm_instrumented') is not True:
+         errors.append(label + ': complete instrumented execution is absent or not PASS')
++    errors += sanitizer_pin_errors(report, ('libtsan.so.2',), label)
+     if report.get('source_fingerprint') != source_id or report.get('test_fingerprint') != test_id or report.get('binary_sha256') != binaries:
+         errors.append(label + ': stale canonical identities')
+     errors += network_snapshot_errors(report, label)
+--- a/tests/test_release_evidence.py
++++ b/tests/test_release_evidence.py
+@@ -9,6 +9,7 @@
+ import importlib.util
+ import json
+ from pathlib import Path
++import struct
+ import tempfile
+ import unittest
+ from unittest.mock import patch
+@@ -21,6 +22,23 @@
+ 
+ def digest(data):
+     return hashlib.sha256(data).hexdigest()
++
++
++def sanitizer_object_bytes(soname, *, machine=62):
++    """ELF metadata only; synthetic detector files are never executed or loaded."""
++    data = bytearray(1024)
++    data[:7] = b'\x7fELF\x02\x01\x01'
++    struct.pack_into('<HHI', data, 16, 3, machine, 1)
++    struct.pack_into('<Q', data, 32, 64)
++    struct.pack_into('<HHH', data, 52, 64, 56, 2)
++    strings = b'\0' + soname.encode('ascii') + b'\0'
++    fields = ((14, 1), (5, 0x400200), (10, len(strings)), (0, 0))
++    struct.pack_into('<IIQQQQQQ', data, 64, 1, 5, 0, 0x400000, 0, len(data), len(data), 4096)
++    struct.pack_into('<IIQQQQQQ', data, 120, 2, 6, 256, 0x400100, 0, 16 * len(fields), 16 * len(fields), 8)
++    for index, field in enumerate(fields):
++        struct.pack_into('<qQ', data, 256 + index * 16, *field)
++    data[512:512 + len(strings)] = strings
++    return bytes(data)
+ 
+ 
+ class ReleaseEvidence(unittest.TestCase):
+@@ -31,6 +49,10 @@
+         root_patch = patch.object(gate, 'ROOT', self.root)
+         root_patch.start()
+         self.addCleanup(root_patch.stop)
++        host_patch = patch.object(gate.platform_evidence, 'host_identity', return_value={
++            'system': 'Linux', 'architecture': 'x86_64', 'pointer_bytes': 8})
++        host_patch.start()
++        self.addCleanup(host_patch.stop)
+         self.source = digest(b'qualified implementation')
+         self.tests = digest(b'qualified tests')
+         inputs = ['tools/qualify_network.py', 'tools/network_build.py', 'tools/qualify_sanitized_commands.py', 'tools/qualify_race.py', 'tools/release_gate.py', 'tools/check_clean_build.py',
+@@ -45,6 +67,11 @@
+         self.write('examples/example.exz', b'example EXZ bytes')
+         self.sdk_fixture = {name:self.write(name, ('pinned ' + name).encode()) for name in ('3rd_party/install/include/curl/curl.h','3rd_party/install/lib/libcurl.so.4')}
+         self.peer_fixture = {name:self.write(name, b'independent peer') for name in ('3rd_party/test-tools/h2/__init__.py',)}
++        self.detector_files = {}
++        for soname in ('libasan.so.8', 'libubsan.so.1', 'libtsan.so.2'):
++            relative = 'system-runtimes/' + soname
++            self.write(relative, sanitizer_object_bytes(soname))
++            self.detector_files[soname] = self.root / relative
+         self.native = self.native_receipt()
+         self.sanitized = self.sanitized_receipt()
+         self.clean = self.clean_receipt()
+@@ -69,6 +96,9 @@
+         return {'status': 'PASS', 'source_fingerprint': self.source, 'test_fingerprint': self.tests,
+                 'binary_sha256': dict(self.binaries), 'host': {'system': 'Linux', 'machine': 'x86_64'},
+                 'build_identity_unchanged': True, 'test_identity_unchanged': True}
++
++    def detector_pins(self, *sonames):
++        return {str(self.detector_files[name].resolve()): gate.sha(self.detector_files[name]) for name in sonames}
+ 
+     def native_receipt(self):
+         report = self.common()
+@@ -109,6 +139,7 @@
+         report = self.common()
+         snapshot = 'build/sanitized/project'
+         report.update(snapshot_directory=snapshot, snapshot_input_sha256={**self.inputs, **self.sdk_fixture, **self.peer_fixture},
++                      sanitizer_runtime_sha256=self.detector_pins('libasan.so.8', 'libubsan.so.1'),
+                       network_sdk_sha256=dict(self.sdk_fixture), peer_tool_sha256=dict(self.peer_fixture),
+                       runtime_sha256=self.native['instrumented_runtime_sha256'],
+                       runtime_source=self.native['instrumented_runtime_tree'],
+@@ -190,6 +221,7 @@
+         work, tree = 'build/race', 'build/race-sdk'
+         snapshot = work + '/project'
+         report.update(detector_available=True, whole_vm_instrumented=True,
++                      sanitizer_runtime_sha256=self.detector_pins('libtsan.so.2'),
+                       snapshot_directory=snapshot, snapshot_input_sha256={**self.inputs, **self.sdk_fixture, **self.peer_fixture},
+                       network_sdk_sha256=dict(self.sdk_fixture), peer_tool_sha256=dict(self.peer_fixture),
+                       snapshot_identity_unchanged=True, canonical_inputs_match_snapshot=True,
+@@ -440,6 +472,78 @@
+             with self.subTest(kind=kind):
+                 self.assertEqual(self.errors(kind, getattr(self, kind)), [])
+ 
++    def test_detector_pins_cannot_be_missing_malformed_or_hash_mismatched(self):
++        for kind in ('sanitized', 'race'):
++            original = getattr(self, kind)
++            pin = next(iter(original['sanitizer_runtime_sha256']))
++            mutations = {'missing': None, 'empty': {}, 'list': [], 'string': 'not a map',
++                         'null': None, 'malformed-hash': {pin: 'bad'},
++                         'wrong-hash': {pin: '0' * 64}, 'non-string-hash': {pin: 1},
++                         'missing-file': {str(self.root / 'absent.so'): '0' * 64}}
++            for name, value in mutations.items():
++                with self.subTest(kind=kind, mutation=name):
++                    changed = copy.deepcopy(original)
++                    if name == 'missing': changed.pop('sanitizer_runtime_sha256')
++                    else: changed['sanitizer_runtime_sha256'] = value
++                    errors = self.errors(kind, changed)
++                    self.assertTrue(any('sanitizer runtime pins' in error for error in errors))
++
++    def test_detector_pins_require_the_exact_supported_detector_set(self):
++        sets = {
++            'sanitized': [('libasan.so.8',), ('libubsan.so.1',), ('libtsan.so.2',),
++                          ('libasan.so.8', 'libubsan.so.1', 'libtsan.so.2')],
++            'race': [('libasan.so.8',), ('libasan.so.8', 'libubsan.so.1'),
++                     ('libtsan.so.2', 'libasan.so.8')],
++        }
++        for kind, selections in sets.items():
++            for selection in selections:
++                with self.subTest(kind=kind, selection=selection):
++                    changed = copy.deepcopy(getattr(self, kind))
++                    changed['sanitizer_runtime_sha256'] = self.detector_pins(*selection)
++                    errors = self.errors(kind, changed)
++                    self.assertTrue(any('pins require exactly' in error for error in errors))
++
++    def test_detector_pin_paths_and_duplicate_sonames_are_rejected(self):
++        for kind in ('sanitized', 'race'):
++            original = getattr(self, kind)
++            pin, expected = next(iter(original['sanitizer_runtime_sha256'].items()))
++            path = Path(pin)
++            for name, replacement in (
++                    ('relative', path.relative_to(self.root).as_posix()),
++                    ('noncanonical', str(path.parent / '..' / 'system-runtimes' / path.name))):
++                with self.subTest(kind=kind, mutation=name):
++                    changed = copy.deepcopy(original)
++                    changed['sanitizer_runtime_sha256'].pop(pin)
++                    changed['sanitizer_runtime_sha256'][replacement] = expected
++                    self.rejects(kind, changed, 'detector pins require canonical absolute regular files')
++            duplicate = self.root / ('duplicate-' + kind + '.so')
++            duplicate.write_bytes(path.read_bytes())
++            changed = copy.deepcopy(original)
++            changed['sanitizer_runtime_sha256'][str(duplicate)] = expected
++            self.rejects(kind, changed, 'two paths cannot declare the same detector SONAME')
++
++    def test_detector_runtime_file_hash_target_and_provider_are_rechecked(self):
++        for kind in ('sanitized', 'race'):
++            original = getattr(self, kind)
++            pin = next(iter(original['sanitizer_runtime_sha256']))
++            path = Path(pin)
++            data = path.read_bytes()
++            soname = gate.platform_evidence.elf_dynamic(path)['soname']
++            mutations = (
++                ('changed-file', data + b'changed', False),
++                ('wrong-native-target', sanitizer_object_bytes(soname, machine=183), True),
++                ('private-provider', sanitizer_object_bytes('libcrypto.so.3'), True),
++            )
++            for name, replacement, update_digest in mutations:
++                with self.subTest(kind=kind, mutation=name):
++                    try:
++                        path.write_bytes(replacement)
++                        changed = copy.deepcopy(original)
++                        if update_digest: changed['sanitizer_runtime_sha256'][pin] = gate.sha(path)
++                        self.rejects(kind, changed, 'retained detector identity cannot be replaced')
++                    finally:
++                        path.write_bytes(data)
++
+     def test_missing_duplicate_or_unsupported_components_are_rejected(self):
+         for mutation in ('missing', 'duplicate', 'blocked', 'uninstrumented'):
+             with self.subTest(mutation=mutation):

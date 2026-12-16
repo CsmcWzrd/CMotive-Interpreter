@@ -1,0 +1,44 @@
+--- restored-baseline/QUALIFICATION-EVIDENCE-README.md
++++ current/QUALIFICATION-EVIDENCE-README.md
+@@ -22,8 +22,12 @@
+ Restore the regular file permission bits from ZIP external attributes before
+ executing retained binaries. Some generic ZIP extractors omit Unix modes.
+ Each member's original mode is also recorded in the retention manifest.
+-Only confined canonical file symlinks are materialized as regular bytes.
+-Directory links, escaping links and special filesystem objects are rejected.
++Only confined checked file symlinks are materialized as regular bytes. Generated
++Autotools aliases may contain parent components while remaining inside this
++project. Every intermediate directory is checked; directory links, escaping
++links, cycles and special filesystem objects are rejected. Original link text
++and stat identity are checked before and after copying. Archive member names
++and receipt paths themselves cannot contain parent components.
+ No operating-system toolchain or system-library installation is bundled.
+ 
+ ## Read-only revalidation
+@@ -58,8 +62,10 @@
+ 
+ ## Retained build selection
+ 
+-Only these directories are selected from current accepted native-component,
+-sanitized-command, clean-build and race receipts:
++The following list describes the previously restored qualification baseline.
++The retention helper regenerates this section from the current accepted
++receipts when it publishes a new evidence archive; this working copy does not
++assert completion of the new dependency rebuilds or native installation run.
+ 
+ - build/clean-build-ep11dwgz/first
+ - build/clean-build-ep11dwgz/second
+@@ -71,7 +77,12 @@
+ - build/sanitized-commands-p7l0aui8/project
+ 
+ A reused runtime contributes its exact SDK subtree, not an old run's unrelated
+-builds. Canonical input-manifest keys and the gate's actual file-read closure
++builds. The current helper also selects network/backend native-contract work
++and present optional native-installation receipt trees. Optional native-platform
++receipts remain optional; missing work trees are not fabricated. Both new fresh
++dependency builds retain their complete generated sources, build trees,
++installed shared libraries, original archives, logs and receipts.
++Canonical input-manifest keys and the gate's actual file-read closure
+ are included even when outside the usual source directories, such as
+ tests_generated. Failed/aborted unrelated build directories are not selected.
+ RETAIN-QUALIFICATION-EVIDENCE.py is preserved at the project root, outside the

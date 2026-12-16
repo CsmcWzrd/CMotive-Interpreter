@@ -1,0 +1,14 @@
+--- a/src/string/api.c
++++ b/src/string/api.c
+@@ -2454,7 +2454,10 @@
+ 
+     p = (char*)mem_internal_allocate(len + trail);
+ 
+-    memcpy(p, s->strstart, len);
++    /* CMotive 2026-12-08: an empty string can have no backing buffer.
++       Its allocated export still needs the complete encoding terminator. */
++    if (len)
++        memcpy(p, s->strstart, len);
+     memset(p + len, 0, trail);
+ 
+     return p;

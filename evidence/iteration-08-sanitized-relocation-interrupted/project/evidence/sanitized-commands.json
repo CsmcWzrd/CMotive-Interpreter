@@ -1,0 +1,22 @@
+{
+  "status": "RUNNING",
+  "scope": "isolated full-command, bytecode-image and Sys/STL ASan/UBSan execution",
+  "commands": [],
+  "suites": [],
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "build_identity_unchanged": false,
+  "source_identity_unchanged": false,
+  "test_identity_unchanged": false,
+  "binary_identity_unchanged": false,
+  "canonical_inputs_match_snapshot": false,
+  "snapshot_identity_unchanged": false,
+  "artifact_identity_unchanged": false,
+  "limitations": [
+    "LeakSanitizer availability is reported by native-components.json; disabled here when the host probe is blocked.",
+    "An isolated snapshot PASS does not qualify later canonical source changes.",
+    "No other host or race-detector result is implied."
+  ]
+}

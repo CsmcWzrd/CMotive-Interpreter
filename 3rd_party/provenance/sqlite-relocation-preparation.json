@@ -1,0 +1,20 @@
+{
+  "commands": [
+    [
+      "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/tools/patchelf/patchelf-0.19.3.0.data/scripts/patchelf",
+      "--set-rpath",
+      "$ORIGIN",
+      "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libsqlite3.so.3.55.0"
+    ],
+    [
+      "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/tools/patchelf/patchelf-0.19.3.0.data/scripts/patchelf",
+      "--set-rpath",
+      "$ORIGIN/../lib",
+      "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/build/cmotive-network-probe.with-sqlite"
+    ]
+  ],
+  "existing_dependency_dso_unchanged": true,
+  "probe_exit": 0,
+  "probe_stdout": "curl=8.24.0\ncurl_tls=OpenSSL/3.5.10\ncurl_http2=1\ncurl_http3=1\ncurl_protocols=dict,file,ftp,ftps,gopher,gophers,http,https,imap,imaps,mqtt,mqtts,pop3,pop3s,rtsp,scp,sftp,smtp,smtps,telnet,tftp,ws,wss\nopenssl_compiled=OpenSSL 3.5.10 1 Dec 2026\nopenssl_loaded=OpenSSL 3.5.10 1 Dec 2026\nlibssh=0.12.2/openssl/zlib\nnghttp2=1.71.0\nnghttp3=1.18.0\nngtcp2=1.26.0\nnet_snmp=5.9.5.2\nzlib=1.4\nsqlite_compiled=3.55.0\nsqlite_loaded=3.55.0\nsqlite_source_id=2026-12-07 14:18:39 c63252be05c68d554991a6c822b67595ea358916c16f2c27d1c611000e56a985\nsqlite_threadsafe=1\nsqlite_omit_load_extension=1\nopenssl_quic_context=available\n",
+  "sqlite_soname_aliases_regular_files": true
+}

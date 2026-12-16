@@ -1,0 +1,220 @@
+{
+  "format": 1,
+  "base_archive": "parrot-source-8.2.0.zip",
+  "base_sha256": "ed78ba952fcb80611c46eb83974ac4a37c7be415818344dd6dac2a43761aaa8f",
+  "patches": [
+    {
+      "file": "cmotive-parrot-line-init.patch",
+      "sha256": "130b5ec309d4607f6b371156ecbbd8f34d8e7fe86da38f15a024de26e0dd9bdb",
+      "files": [
+        {
+          "path": "compilers/imcc/imclexer.c",
+          "original_sha256": "05fb23c311af121e33f05628f98a5439175848d1ff1db00d4e6f976f469a086b",
+          "patched_sha256": "ea8dce16054a9d79758aece8be9af88779cfda5a1096b80e55eb7ca84477faea"
+        },
+        {
+          "path": "compilers/imcc/imcc.l",
+          "original_sha256": "7db7985c0f0848eaac3b1d3814dc4d4f38ef7e72c195823ff634d72762ea7c27",
+          "patched_sha256": "aedc2b5a270c3cbea205133c476b6a3276369911482f4f14548e0dcabe4b7933"
+        }
+      ]
+    },
+    {
+      "file": "cmotive-parrot-api-state.patch",
+      "sha256": "43be0ad51e4aa347280b97a9cefc860cdc2456bb6d4357691d256cf035f0a176",
+      "files": [
+        {
+          "path": "src/embed/embed_private.h",
+          "original_sha256": "57358aef70a41ee570cdf9c3c715ead620211f44cc104c71c15b035820308bad",
+          "patched_sha256": "c4ebad8531c2833d5858dd6c179c2bc5f8aacadd6b1abfc09018c016be58eb1c"
+        },
+        {
+          "path": "src/embed/strings.c",
+          "original_sha256": "a177053c0472bd8a57d0bed79ba0eb1bbbac89e36882562ebcd6dd35b4f10164",
+          "patched_sha256": "6f401603a9b14f56e3f88458be343c3690c18b94d543dea7eabe5a337b60a42a"
+        },
+        {
+          "path": "compilers/imcc/api.c",
+          "original_sha256": "e671808955de418d852e54195dba19188c49e154541b53ae6048f102f0cf5ca9",
+          "patched_sha256": "01eff24d96e0795b5339082163ea450ba247e9adfb72bd02ac2fc83a2aaf0f17"
+        }
+      ]
+    },
+    {
+      "file": "cmotive-parrot-runtime-correctness.patch",
+      "sha256": "264d73aa7a876196b0ea5a3a4131ea1dfb46bf5c83510d330484f891db7e81d4",
+      "files": [
+        {
+          "path": "src/namespace.c",
+          "original_sha256": "7f30f443cdaf631df5576d28eac17bc6bfd123bf0403c33658fd01f2f5c78f4e",
+          "patched_sha256": "963d6c5a16c5c0929068a84ce927bd1637c9ea22ef37b04672375b438fcd7d81"
+        },
+        {
+          "path": "include/parrot/namespace.h",
+          "original_sha256": "2bedf31bbbb0bfe095c17a46da2c19e95ea994daab6db366674317dd2ac7f914",
+          "patched_sha256": "1acf1e7053326107e146c2662cc1439afee72fbc91feed759269fc508ae20332"
+        },
+        {
+          "path": "src/packfile/api.c",
+          "original_sha256": "5845fa7b4091ea2b4237dd396d7f672899bdf994a5558f81337eccfd63c091b9",
+          "patched_sha256": "3e44bd0c00f23ded6938b262c1db403e5d9dc913647406aecd9f37074b961626"
+        },
+        {
+          "path": "include/parrot/packfile.h",
+          "original_sha256": "d6abc4204c9a6706f365c0704b3a2a3e9130a494cf9d639f4909eb806c0dad6f",
+          "patched_sha256": "536da41b21ab5ec8ad7cc4e949bb53f7a1f6d6793689ef63c0f6a8aeca3cd4eb"
+        },
+        {
+          "path": "compilers/imcc/pbc.c",
+          "original_sha256": "b6eadc6e9cf8723ee3fac4f90dc6c1267407e5f6cd3fe65bde8af57464b27282",
+          "patched_sha256": "da3b748d7c4a27675c2680fb19d5bee36a29c0ad4ae5aa1202ae0d5b17eac592"
+        },
+        {
+          "path": "src/scheduler.c",
+          "original_sha256": "5ea4509e168ed0d3a346d95ce8042ba2a817ab7b4523e91f5a6ac1697590c102",
+          "patched_sha256": "186316be42ee88ede21afd4a8baad8fb3532a78b8bd309a6379eb6b44ff1f1d7"
+        },
+        {
+          "path": "include/parrot/scheduler.h",
+          "original_sha256": "0f5f55e64d13f5d3bc84fa8d967f47677fe931bf987f11f84f6b4307b9b6e7c9",
+          "patched_sha256": "6e6b17d3566373c224bb5b7962c10edc066a6bc7e5b69d8a3a76add4605fb082"
+        },
+        {
+          "path": "src/hash.c",
+          "original_sha256": "0c822578c755eba35cd153ea63e0834f2c5c414ce86226877075d0147deb98b5",
+          "patched_sha256": "02984006d23a26e0f37ec5dbb41b8229cc49402268794acc4c8fff6ce59552b9"
+        },
+        {
+          "path": "src/call/context_accessors.c",
+          "original_sha256": "4b093b5a92ec212206a9d3c7b5004f9b95592e60b5edf5e3d9723af7bac77054",
+          "patched_sha256": "2279407696f0a896bc8a58bb65c25b65264d3ddc85cd756b43b9feae194ae6ca"
+        },
+        {
+          "path": "include/parrot/context.h",
+          "original_sha256": "2df709a376f63681731d8a1b80a12348921580ca148a2edead8292b81d03952c",
+          "patched_sha256": "6dc91202b2e20ee4dbd472336b090e21ab05d28f5d7247a30631ead4942c4dec"
+        },
+        {
+          "path": "compilers/imcc/symreg.c",
+          "original_sha256": "4e58c1a92e9f7f12bb1e77b0fcc4b762cd55006cf28139c779e89781a45c9f94",
+          "patched_sha256": "a0e4e1153e96b360a22fb6127448b355a5bc48fa3a2fe2b32b3511be183bee65"
+        },
+        {
+          "path": "compilers/imcc/symreg.h",
+          "original_sha256": "b409c8520ea6f9bd9cbe5ec21fc762906156a2cafec7a3be64048b727858e370",
+          "patched_sha256": "c99c7079a6e5b16826912f0b14a9d51bcfd657c91639419c869813411839b923"
+        },
+        {
+          "path": "src/string/spf_vtable.c",
+          "original_sha256": "f68432e7c28f53d0eb0ba2558ea57512dc2857a2e011b13464245bd88bfbd723",
+          "patched_sha256": "2516f6bb7bc0e4bcb0622cbefacf14cffe34bc3e841407143bf19ab7378e4c8e"
+        },
+        {
+          "path": "src/string/api.c",
+          "original_sha256": "39615fb04b5f86b805ccaae907e563b1f7117b104e6c00f6474c4f806803414f",
+          "patched_sha256": "db45a1ee88b7d233881c7ddc83365da3b7dd8deb2b35a62c881ae1750064c162"
+        },
+        {
+          "path": "src/pmc/stringbuilder.pmc",
+          "original_sha256": "7b8db340fbf4fa7cbfa29eb6d0f86ccd4af38fbf1673cd47556129e4aba75ab1",
+          "patched_sha256": "9bb61465da1e87809c4178c1ecfa4a330cc8e30e53a649ce2e7c955720f38600"
+        },
+        {
+          "path": "src/utils.c",
+          "original_sha256": "8b703c93300810513e153923f1eef361d9b382601fa714e4b8a56acaaaf57b72",
+          "patched_sha256": "07c140210f1d6370a2f9680c532470673e80ed147c3069fb8746749b31f1f9af"
+        },
+        {
+          "path": "src/ops/bit.ops",
+          "original_sha256": "47cf8bce79d5bcaff80041a5d40910f05bd88ebdc00148a54926a436f916d2b7",
+          "patched_sha256": "b5f62b4d22c45432162df63fe8aa14a958bc546b82cf0460806527b1803c5e63"
+        },
+        {
+          "path": "src/ops/core_ops.c",
+          "original_sha256": "82c2e2a7b960e581984665045a84b0a12c67a641c9478bf50f425d42a8300c7e",
+          "patched_sha256": "3804e44fa0f918119293ec2c077fae2e0c1eb856ac758cf4b1565b1a2282c1ab"
+        },
+        {
+          "path": "compilers/imcc/imc.c",
+          "original_sha256": "5bcdf589c380684dafe3fce4746baa485cb581c4833b261a7aa6344527e543c3",
+          "patched_sha256": "021889ce5b838a46ad25cf3d94f6423ddac65109d67cdd9e376efebdba779c5d"
+        },
+        {
+          "path": "compilers/imcc/main.c",
+          "original_sha256": "69e5134ad6f6f94fcd482141caaae87d354ff080a6a947665b68f10fe9d75beb",
+          "patched_sha256": "6267c65ee036206180193afef1dfd4b64273041108f19049f1ae0c5329a39a7a"
+        },
+        {
+          "path": "src/io/api.c",
+          "original_sha256": "4a025cf8fb7eb79435e18dedef0129e4d2dd2a6668c440157f1e889a63e10a25",
+          "patched_sha256": "e3e5c3a5107560c71a271d603e3025ed3e9034d6701b62cb3a4b7749d818d336"
+        },
+        {
+          "path": "src/pmc/bytebuffer.pmc",
+          "original_sha256": "c4fcb3cce90916060daab8be272f1be58bcd39d9ea0be80da3fa0a8d3e27ffd9",
+          "patched_sha256": "f4860a41d572de44203598aa01ab3ee3c58bc959ec86dbdc137ea9d7e7d9bdff"
+        }
+      ]
+    },
+    {
+      "file": "cmotive-parrot-imcc-performance.patch",
+      "sha256": "99c7c650358941c74985d3ef711078e6ba6372e612964c235fd0ed0143b2e158",
+      "files": [
+        {
+          "path": "compilers/imcc/reg_alloc.c",
+          "original_sha256": "2e78051b32dac497a89fb7aa217a0f2356ab5dc8be390d671a25719e8b09ac3b",
+          "patched_sha256": "cf91f0ccbc0e4b0741f5f7510cde7489b1f297c8661cb3d2a4de68723450564d"
+        }
+      ]
+    },
+    {
+      "file": "cmotive-parrot-integer-arithmetic.patch",
+      "sha256": "2682754730126b86e788989aeb6c01dc1cdb5b92aa60d63e017f978bb0bd4ea2",
+      "files": [
+        {
+          "path": "src/ops/math.ops",
+          "original_sha256": "a552abb0cbb6578b753eea1bad01f85ef48a892fdfd505bbee89e8f24378462c",
+          "patched_sha256": "4cc5966710e3319f3caa0082f06f591300030771c1231baf6097c0b146c83085"
+        },
+        {
+          "path": "src/ops/core_ops.c",
+          "original_sha256": "3804e44fa0f918119293ec2c077fae2e0c1eb856ac758cf4b1565b1a2282c1ab",
+          "patched_sha256": "82cdec60622b91b6389527e0af454e7362e955c93428e99b6aaaac50776f5f64"
+        }
+      ]
+    },
+    {
+      "file": "cmotive-parrot-alarm-synchronization.patch",
+      "sha256": "b06b2b33f47a2ac5c287a59f1a6af08239041fd5d64d0f22ccf433ea13543ee4",
+      "files": [
+        {
+          "path": "src/alarm.c",
+          "original_sha256": "c363bd541df93c9db2294197bfa93c0bb8a6ebee12d4739f2ad07066cf892832",
+          "patched_sha256": "dd869049f82fc90884075cf7a7afd2335fb9a7c1119ead9abf68133be64e3e05"
+        }
+      ]
+    },
+    {
+      "file": "cmotive-parrot-empty-string-export.patch",
+      "sha256": "937f92403616289ff5b0cdefd8efa6cf384e06663ad26a5c0bf04436cf42a61b",
+      "files": [
+        {
+          "path": "src/string/api.c",
+          "original_sha256": "db45a1ee88b7d233881c7ddc83365da3b7dd8deb2b35a62c881ae1750064c162",
+          "patched_sha256": "f454117df9378334246ad5b37c6d4b3044b126c90c0828b0b6978d6b1a9d9d36"
+        }
+      ]
+    },
+    {
+      "file": "cmotive-parrot-debug-growth.patch",
+      "sha256": "33cd0d5474c2100438ad15bfe975ac4ebc2753c8a2fbf4b4dcfc4da383a3ca6a",
+      "files": [
+        {
+          "path": "src/packfile/api.c",
+          "original_sha256": "3e44bd0c00f23ded6938b262c1db403e5d9dc913647406aecd9f37074b961626",
+          "patched_sha256": "e1cda3e831b9bee510f3137d24f945f600785d1196e21f663183d4cab4ac33e4"
+        }
+      ]
+    }
+  ]
+}

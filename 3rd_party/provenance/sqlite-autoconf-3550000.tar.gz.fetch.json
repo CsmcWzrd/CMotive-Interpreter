@@ -1,0 +1,26 @@
+{
+  "name": "sqlite-autoconf-3550000.tar.gz",
+  "url": "https://www.sqlite.org/2026/sqlite-autoconf-3550000.tar.gz",
+  "command": [
+    "curl",
+    "--fail-with-body",
+    "--location",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "120",
+    "--proto",
+    "=https",
+    "--proto-redir",
+    "=https",
+    "--dump-header",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/provenance/sqlite-autoconf-3550000.tar.gz.headers",
+    "--output",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/downloads/sqlite-autoconf-3550000.tar.gz",
+    "https://www.sqlite.org/2026/sqlite-autoconf-3550000.tar.gz"
+  ],
+  "exit_status": 0,
+  "bytes": 3418982,
+  "sha256": "1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8",
+  "sha3_256": "21ba795069fe2197759d1622c281c299e1953c6640c327bc5604e2b0a8367a27"
+}

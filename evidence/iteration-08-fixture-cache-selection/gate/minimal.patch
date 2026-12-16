@@ -1,0 +1,79 @@
+--- a/tools/release_gate.py
++++ b/tools/release_gate.py
+@@ -89,7 +89,9 @@
+ 
+ def test_fingerprint():
+     paths = [p for p in (ROOT/'tests').glob('*') if p.is_file() and p.suffix in {'.py', '.c'}]
+-    paths += [p for p in (ROOT/'tests/fixtures').rglob('*') if p.is_file()]
++    fixtures = ROOT/'tests/fixtures'
++    paths += [p for p in fixtures.rglob('*') if p.is_file() and p.suffix not in {'.pyc', '.pyo'}
++              and '__pycache__' not in p.relative_to(fixtures).parts[:-1]]
+     paths += [ROOT/name for name in ('stdlib/api-baseline.json', 'tools/qualify_linux.py',
+               'tools/release_gate.py', 'tools/package_release.py',
+               'tools/check_distribution.py', 'tools/build_examples.sh',
+--- a/tests/test_release_evidence.py
++++ b/tests/test_release_evidence.py
+@@ -9,6 +9,7 @@
+ import importlib.util
+ import json
+ from pathlib import Path
++import py_compile
+ import struct
+ import tempfile
+ import unittest
+@@ -739,6 +740,55 @@
+         expected = digest(b'src/Z.c\0upper\0src/a.c\0lower\0')
+         self.assertEqual(gate.fingerprint([lower, upper, lower]), expected)
+ 
++    def test_fixture_cache_generation_does_not_change_test_identity(self):
++        # Fill the gate's fixed inputs with synthetic bytes, never canonical evidence.
++        fixed = ('stdlib/api-baseline.json', 'tools/qualify_linux.py', 'tools/release_gate.py',
++                 'tools/package_release.py', 'tools/check_distribution.py', 'tools/build_examples.sh',
++                 'tools/qualify_native.py', 'tools/test_host_services.sh', 'tools/qualify_native_components.py',
++                 'tools/qualify_sanitized_commands.py', 'tools/check_clean_build.py', 'tools/qualify_race.py',
++                 'tools/native_evidence.py', 'tools/qualification_preflight.py', 'tools/network_build.py',
++                 'tools/qualify_network.py')
++        for name in fixed:
++            if not (self.root/name).is_file():
++                self.write(name, ('synthetic input '+name+'\n').encode())
++        preserved = {
++            'python/snmp_loopback_values.py': b'VALUE = 1\n',
++            'native/helper.c': b'int fixture_value = 1;\n',
++            'language/example.CMOT': b'fixture source bytes\n',
++            'wire/reply.bin': b'\x00\xff\r\n',
++            'ordinary/__pycache__': b'a data file, not a cache directory',
++            '__pycache__-notes/value.dat': b'ordinary directory data',
++            'almost__pycache__/value.dat': b'ordinary directory data',
++            'wire/capture.PYC': b'case-sensitive arbitrary data',
++            'wire/capture.pyc.txt': b'ordinary text data',
++        }
++        for name, data in preserved.items():
++            self.write('tests/fixtures/'+name, data)
++        baseline = gate.test_fingerprint()
++        source = self.root/'tests/fixtures/python/snmp_loopback_values.py'
++        generated = Path(py_compile.compile(str(source), doraise=True))
++        self.assertTrue(generated.is_file())
++        self.assertEqual(gate.test_fingerprint(), baseline, 'an actual generated cache is not a test input')
++        caches = [generated]
++        for name in ('legacy.pyc', 'legacy.pyo', 'nested/__pycache__/extra.dat'):
++            self.write('tests/fixtures/'+name, b'generated cache bytes')
++            caches.append(self.root/'tests/fixtures'/name)
++            self.assertEqual(gate.test_fingerprint(), baseline, name)
++        for path in caches:
++            with self.subTest(cache=path.relative_to(self.root).as_posix()):
++                path.write_bytes(b'different generated cache bytes')
++                self.assertEqual(gate.test_fingerprint(), baseline)
++        for name, data in preserved.items():
++            with self.subTest(preserved_fixture=name):
++                path = self.root/'tests/fixtures'/name
++                path.write_bytes(data+b'\x01')
++                self.assertNotEqual(gate.test_fingerprint(), baseline, 'source and data changes must invalidate identity')
++                path.write_bytes(data)
++                self.assertEqual(gate.test_fingerprint(), baseline)
++        for path in caches:
++            path.unlink()
++        self.assertEqual(gate.test_fingerprint(), baseline, 'cache removal is not a test change')
++
+ 
+ if __name__ == '__main__':
+     unittest.main(verbosity=2)

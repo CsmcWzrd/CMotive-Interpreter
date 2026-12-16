@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "scope": "Catalog consistency and method references only; not product execution evidence",
+  "scenarios": 510,
+  "sections": 27,
+  "network_backend_ownership_method_references": 113,
+  "status_counts": {
+    "Automated": 478,
+    "Automated; FIFO support required": 1,
+    "Automated; symlink portion requires host support": 2,
+    "Automated; allocator-fill portion requires glibc": 1,
+    "Automated with verified native artifact roles; each native target needs its own run": 2,
+    "Known defect": 1,
+    "Manual/native": 12,
+    "Automated; threaded SDK required": 1,
+    "Automated current export regression; broad upstream execution is historical": 1,
+    "Automated upstream; execution scope determined by matching receipt": 1,
+    "Blocked": 2,
+    "Historical five-patch run; AF_UNIX subcase blocked": 1,
+    "Automated; final native receipt required": 1,
+    "Automated; native Windows still required": 1,
+    "Automated check in runner; target execution pending": 1,
+    "Automated; final receipt requires the frozen inputs": 1,
+    "Manual release review": 1,
+    "Executed measurement": 2
+  },
+  "sha256": {
+    "docs/TEST-SCENARIOS.csv": "fb96addc3909f64343c4a13c099357a64b654c26a53af916ac760abaec2d58cf",
+    "docs/TEST-SCENARIOS.md": "0337fe57fa6bf0fef4d5e8930f8ced529a05e1ecfc4fa09a8725a1fed3af5032"
+  }
+}

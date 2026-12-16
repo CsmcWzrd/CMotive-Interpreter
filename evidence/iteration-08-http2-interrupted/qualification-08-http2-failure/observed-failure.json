@@ -1,0 +1,17 @@
+{
+  "scope": "Observed current aggregate failure; no retry or correction performed",
+  "aggregate_session": 52416,
+  "failing_method": "NetworkTransfer.test_http2_negotiated_without_fallback",
+  "suite_tests": 48,
+  "suite_failures": 1,
+  "vm_exit": 1,
+  "vm_stdout": "",
+  "vm_stderr": "",
+  "assertion": "Get(...) != 0 || NegotiatedHTTP() != 2",
+  "original_log": "evidence/network-test_network_transfer.log",
+  "identities": {
+    "evidence/network-test_network_transfer.log": "fe2cce39436e19420f89807de587db6cc1e3eca1cbadaa981b5adbdb9513ef71",
+    "tests/test_network_transfer.py": "043af0684868e7d0ef61bb63df0fb1a552501dc8bee81d93436bd382db69c483",
+    "tests/network_fixtures.py": "c9cfc2dd64f31ebfdb7dd65555cf36ab30f7dd0be9060d7d794d33c29de8693f"
+  }
+}

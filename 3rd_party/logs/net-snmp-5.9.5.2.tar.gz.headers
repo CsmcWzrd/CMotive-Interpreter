@@ -1,0 +1,56 @@
+HTTP/1.1 200 OK
+date: Sun, 13 Dec 2026 11:00:51 GMT
+
+HTTP/2 302 
+date: Sun, 13 Dec 2026 11:00:51 GMT
+content-type: text/html; charset=UTF-8
+content-length: 651
+location: https://downloads.sourceforge.net/project/net-snmp/net-snmp/5.9.5.2/net-snmp-5.9.5.2.tar.gz?ts=gAAAAABrHnrjIkp0eCPET6Mj16qcKrZChH4Mhhg6p7gVcpHHJO0LXuB1vXx2eAdn2zhGOLI5aIVgUGKQ-QRB_NHrG-Uh9q8S4w%3D%3D&use_mirror=onboardcloud&r=
+server: envoy
+cache-control: no-cache
+pragma: no-cache
+cross-origin-opener-policy: same-origin
+permissions-policy: geolocation=(), microphone=(), camera=(), payment=(), document-domain=(), display-capture=(), autoplay=(), bluetooth=(), identity-credentials-get=(), otp-credentials=(), publickey-credentials-create=(), publickey-credentials-get=(), usb=(), accelerometer=(), ambient-light-sensor=(), captured-surface-control=(), compute-pressure=(), gamepad=(), hid=(), idle-detection=(), local-fonts=(), magnetometer=(), midi=(), screen-wake-lock=(), serial=(), speaker-selection=(), window-management=(), xr-spatial-tracking=(), local-network=(), local-network-access=(), loopback-network=()
+x-frame-options: SAMEORIGIN
+content-security-policy: form-action https://sourceforge.net lists.sourceforge.net aistudio.google.com; fenced-frame-src https:; upgrade-insecure-requests; frame-ancestors 'self'; script-src-attr 'none' 'report-sample'; frame-src 'self' a.fsdn.com *.google.com http://c.sf-syn.com http://b.sf-syn.com *.googletagmanager.com *.doubleclick.net *.gstatic.com *.recaptcha.net recaptcha.net *.youtube.com www.youtube-nocookie.com *.consentmanager.net player.twitch.tv *.crsspxl.com http://*.pro-market.net app.hubspot.com; object-src 'none'; script-src 'self' *.licdn.com a.fsdn.com *.google.com http://c.sf-syn.com http://b.sf-syn.com *.cloudflareinsights.com *.google-analytics.com *.tiny.cloud *.recaptcha.net recaptcha.net *.gstatic.com *.googletagservices.com *.googlesyndication.com *.doubleclick.net *.googletagmanager.com *.consentmanager.net *.microsofttranslator.com translate.googleapis.com translate.google.cn *.gstatic.cn *.adnxs.com *.bing.com *.slashdotmedia.com *.crsspxl.com http://*.pro-market.net ml314.com j.6sc.co *.hs-scripts.com js.hsadspixel.net js.hs-analytics.net js.hs-banner.com js.hscollectedforms.net js.usemessages.com 'unsafe-inline' 'unsafe-eval'
+x-content-type-options: nosniff
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+set-cookie: VISITOR=8e7bd55b-6f48-4bc0-bc5a-bc2a509250e6; Max-Age=315360000; Path=/; expires=Wed, 10-Dec-2036 11:00:51 GMT; secure; HttpOnly
+set-cookie: __cf_bm=5GmZ9mficUL9BbWVbylw7Y2bO_tj1yJM910C9zfXrP8-1797159651.6177068-1.0.1.1-CGrO5pkPKGvbF4pHVdVzspJMUTtgQ6xtjS1x7aw81XVftzn5yLHxirVCAFbROuapqiXlzjDTtF9BhjM1N0xZsM2uG_r_31Busjsd3RyolhrXQ76_hrPn.KxHLTXYVBAn; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=sourceforge.net; Expires=Sun, 13 Dec 2026 11:30:51 GMT
+cf-cache-status: DYNAMIC
+cf-ray: a69477ae9bf5f6da-MSP
+alt-svc: h3=":443"; ma=86400
+x-envoy-upstream-service-time: 130
+
+HTTP/1.1 200 OK
+date: Sun, 13 Dec 2026 11:00:57 GMT
+
+HTTP/2 302 
+date: Sun, 13 Dec 2026 11:00:57 GMT
+content-type: text/html; charset=UTF-8
+content-length: 537
+location: https://onboardcloud.dl.sourceforge.net/project/net-snmp/net-snmp/5.9.5.2/net-snmp-5.9.5.2.tar.gz?viasf=1&fid=72fdc3464149bd51&e=1797246057&st=iuW4oSKSTKGMkyryDc3CEg
+server: envoy
+content-security-policy: upgrade-insecure-requests
+set-cookie: sf_mirror_attempt=net-snmp:onboardcloud:net-snmp/5.9.5.2/net-snmp-5.9.5.2.tar.gz; Max-Age=120; Path=/; expires=Sun, 13-Dec-2026 11:02:57 GMT; secure
+set-cookie: __cf_bm=Ye12v8spP.gKB0vxqynfA0Me8nsgm6yYnzc4SppR6jw-1797159657.6743643-1.0.1.1-N9GSCag5n8HdU.jRfQ2R3Nzmgeg.GMqeCejdaRy6c2ajp869DeJlBECb503xMiRqvSZwnciPMtXvX4fFhnsPlIeGpp44lL_y9DamHb0C5uqOwGzxLgMXj.mIALcLnSmw; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=sourceforge.net; Expires=Sun, 13 Dec 2026 11:30:57 GMT
+content-disposition: attachment; filename="net-snmp-5.9.5.2.tar.gz"
+cf-cache-status: DYNAMIC
+cf-ray: a69477d47a1423db-MSP
+alt-svc: h3=":443"; ma=86400
+x-envoy-upstream-service-time: 128
+
+HTTP/1.1 200 OK
+date: Sun, 13 Dec 2026 11:01:03 GMT
+
+HTTP/2 200 
+server: envoy
+date: Sun, 13 Dec 2026 11:01:06 GMT
+content-type: application/x-gzip
+content-length: 6826866
+last-modified: Tue, 23 Dec 2025 17:16:10 GMT
+etag: "694ace5a-682b72"
+x-cache-status: HIT
+accept-ranges: bytes
+x-envoy-upstream-service-time: 3398
+

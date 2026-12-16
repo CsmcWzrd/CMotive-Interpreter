@@ -1,0 +1,7 @@
+#####CMotive
+Trace:Int=0;
+Int Value n:Int(){Trace=Trace*10+n;Return n;}
+I32 main(){handled:I32=0;
+Try{cmotive_sys_io_format_values("prefix=%d/%q",Value(2),Value(3));}Catchall{handled=1;}
+If(handled!=1||Trace!=23){Return 92;}Println(Trace);Return 0;}
+#####CMotive-End

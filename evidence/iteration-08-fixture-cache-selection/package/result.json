@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "scope": "source-package fixture cache selection only",
+  "files": [
+    {
+      "file": "tools/package_release.py",
+      "before_sha256": "d826748ba4b9ed325b113439be3b700612b959ac59c162604d02ec3ac2cf123a",
+      "after_sha256": "f427ac705ef2a09b4a38d344dc664f26bcc367f8f9e08f6788a9ad122b049842"
+    },
+    {
+      "file": "tests/test_distribution_tools.py",
+      "before_sha256": "2d78286c6fc9b3217685fa9bf7866dba14ec1e14d5c990a7aea8381cd9308135",
+      "after_sha256": "9640dcc25f0d961dae07ac8ddeb570fcd6fb187258f5432c5e417b4b264a7c46"
+    }
+  ],
+  "focused_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_distribution_tools.py",
+    "-v"
+  ],
+  "methods": 17,
+  "failures": 0,
+  "skips": 0,
+  "unittest_seconds": 1.013,
+  "focused_runs": 1,
+  "new_regression_retained_fixture_cases": 7,
+  "all_preexisting_test_functions_ast_unchanged": true,
+  "source_package_identity_cache_invariant": true,
+  "source_and_arbitrary_fixture_data_changes_alter_package": true,
+  "product_execution": false,
+  "log_sha256": "78de22fa27b420c2c1111cc61cbb3087cb5713e5d585a1e7802e16538219b532"
+}

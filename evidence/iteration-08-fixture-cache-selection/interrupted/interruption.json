@@ -1,0 +1,1799 @@
+{
+  "format": 1,
+  "status": "INTERRUPTED_AFTER_CONFIRMED_FAILURE",
+  "scope": "Partial canonical aggregate only; no complete aggregate qualification claim",
+  "session_id": 91655,
+  "stop_method": "write_stdin control-C",
+  "tool_exit_code": 130,
+  "reason": "Sanitizer final immutable-input check rejected one regenerated fixture .pyc cache; all22 suite commands passed",
+  "completed_aggregate_jobs": [
+    "integration: PASS",
+    "driver-hardening: PASS",
+    "preprocessor: PASS",
+    "compiler-semantics: PASS",
+    "exz-independent: PASS",
+    "original-preprocessor-replay: PASS",
+    "original-semantic-probes: PASS",
+    "numeric-edges: PASS",
+    "original-examples-inventory: PASS",
+    "distribution-tools: PASS",
+    "release-evidence: PASS",
+    "tool-images: PASS",
+    "original-language-replay: PASS",
+    "class-value-arrays: PASS",
+    "language-completion: PASS",
+    "legacy-compatibility: PASS",
+    "array-value-models: PASS",
+    "formatted-output: PASS",
+    "format-library: PASS",
+    "native-evidence: PASS",
+    "sys-stdlib: PASS",
+    "sys-stl: PASS",
+    "sys-compatibility: PASS",
+    "sys-extended: PASS",
+    "main-arguments: PASS",
+    "parrot-patches: PASS",
+    "network-backend: PASS",
+    "stdlib-replay: PASS",
+    "native-components: PASS",
+    "stdlib-models: PASS",
+    "sanitized-commands: FAIL"
+  ],
+  "sanitized_receipt_status": "FAIL",
+  "sanitized_error": "snapshot source/test inputs changed during execution",
+  "sanitized_suite_count": 22,
+  "sanitized_passed_suites": 22,
+  "sanitized_identity_flags": {
+    "build_identity_unchanged": true,
+    "source_identity_unchanged": true,
+    "test_identity_unchanged": true,
+    "binary_identity_unchanged": true,
+    "canonical_inputs_match_snapshot": true,
+    "snapshot_identity_unchanged": false,
+    "artifact_identity_unchanged": true
+  },
+  "native_status": "PASS",
+  "native_component_count": 32,
+  "clean_build_status": "RUNNING",
+  "clean_build_progress": "first: building Parrot, native commands, bytecode images and libraries from source\n",
+  "clean_bootstrap_progress": "Applied cmotive-parrot-line-init.patch\nApplied cmotive-parrot-api-state.patch\nApplied cmotive-parrot-runtime-correctness.patch\nApplied cmotive-parrot-imcc-performance.patch\nApplied cmotive-parrot-integer-arithmetic.patch\nApplied cmotive-parrot-alarm-synchronization.patch\nApplied cmotive-parrot-empty-string-export.patch\nApplied cmotive-parrot-debug-growth.patch\nValidated original archive and all 30 source targets.\n",
+  "provider_build_logs_present": false,
+  "frozen_identities_match_after_interrupt": {
+    "source_fingerprint": true,
+    "test_fingerprint": true,
+    "binary_sha256": true
+  },
+  "copied_receipt_log_helper_count": 213,
+  "copied_receipt_log_helper_bytes": 2307545,
+  "explicit_raw_reference_count": 155,
+  "retained_original_trees": [
+    {
+      "path": "build/native-components-fmauh6_g",
+      "inventory": "native-components-fmauh6_g-inventory.json",
+      "file_count": 3310,
+      "regular_bytes": 311865519
+    },
+    {
+      "path": "build/sanitized-commands-sb05ip57",
+      "inventory": "sanitized-commands-sb05ip57-inventory.json",
+      "file_count": 2014,
+      "regular_bytes": 308514463
+    },
+    {
+      "path": "build/clean-build-p3extrwx",
+      "inventory": "clean-build-p3extrwx-inventory.json",
+      "file_count": 2841,
+      "regular_bytes": 143688512
+    }
+  ],
+  "files": [
+    {
+      "path": "project/evidence/array-value-models.log",
+      "source": "evidence/array-value-models.log",
+      "sha256": "6c8d13f5a31f4d10ba98d5caaf10c9ac36df07512db147344f8b7fc17c9da419",
+      "bytes": 581,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168157728264931
+    },
+    {
+      "path": "project/evidence/class-value-arrays.log",
+      "source": "evidence/class-value-arrays.log",
+      "sha256": "e671a89e4638837d1615d215a7469e679fcb6149add470b2eb835fa9ccd0c3f6",
+      "bytes": 7978,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168147896755004
+    },
+    {
+      "path": "project/evidence/clean-build-compiler-version.log",
+      "source": "evidence/clean-build-compiler-version.log",
+      "sha256": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc",
+      "bytes": 231,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169720905430519
+    },
+    {
+      "path": "project/evidence/clean-build-first-bootstrap.log",
+      "source": "evidence/clean-build-first-bootstrap.log",
+      "sha256": "b5bfaf9996d1b21358a7959031e43e0e20a09e01dc0359c794fa2770729f99ac",
+      "bytes": 417,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169721849843089
+    },
+    {
+      "path": "project/evidence/clean-build-loader-version.log",
+      "source": "evidence/clean-build-loader-version.log",
+      "sha256": "b80bba6a0cfe404bd050e61eb35a29580016a9c998478bca378c0d056308135c",
+      "bytes": 287,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169720933889034
+    },
+    {
+      "path": "project/evidence/clean-build-make-version.log",
+      "source": "evidence/clean-build-make-version.log",
+      "sha256": "cb84250d994234272d0a465014ce2931be76e9e0cb114b9bffa078c3c211e8eb",
+      "bytes": 300,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169720928807680
+    },
+    {
+      "path": "project/evidence/clean-build-perl-version.log",
+      "source": "evidence/clean-build-perl-version.log",
+      "sha256": "3ef322064a9597ba36f9159d8bc6e6a88d115f0204fd9479f3b2ba59efd20ba0",
+      "bytes": 8,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169720909890239
+    },
+    {
+      "path": "project/evidence/clean-build-reproducibility.json",
+      "source": "evidence/clean-build-reproducibility.json",
+      "sha256": "baf14c3352e084aa1230863abda54ec19915aff6f4aafb010de0efd3600736cf",
+      "bytes": 53111,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169721062650620
+    },
+    {
+      "path": "project/evidence/clean-build.log",
+      "source": "evidence/clean-build.log",
+      "sha256": "419c4310fade94e9fa70705e6e3aa1c18bbb41e055e9b62b88169166e2069100",
+      "bytes": 83,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169721069882213
+    },
+    {
+      "path": "project/evidence/compiler-semantics.log",
+      "source": "evidence/compiler-semantics.log",
+      "sha256": "dc61aa8a65cdf991244cb5e58eddc2c55ff31279c2cd2bd07b748036beb98b2f",
+      "bytes": 5091,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168074356513729
+    },
+    {
+      "path": "project/evidence/distribution-tools.log",
+      "source": "evidence/distribution-tools.log",
+      "sha256": "ad681cbac66d252e33b7262d69668c9f4df5db83bf6f43ca7863a1ef626b43c5",
+      "bytes": 2799,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168102255082748
+    },
+    {
+      "path": "project/evidence/driver-hardening.log",
+      "source": "evidence/driver-hardening.log",
+      "sha256": "dd59119eb5982c4f7a16fa0b2de85f3c30c035ffbb4987eff6ad3921ec7a5fef",
+      "bytes": 2944,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168070432712565
+    },
+    {
+      "path": "project/evidence/exz-independent.log",
+      "source": "evidence/exz-independent.log",
+      "sha256": "0b718fe9d98bb14272b97d1218c39f6f735f176682ff60185ff0fd1699901b59",
+      "bytes": 756,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168074800491007
+    },
+    {
+      "path": "project/evidence/format-library.log",
+      "source": "evidence/format-library.log",
+      "sha256": "ca0df549ab91244ee9afbf9195759adfcf9a8c0b6a4c7500c83320fbf39d1370",
+      "bytes": 3598,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168187562795902
+    },
+    {
+      "path": "project/evidence/formatted-output.log",
+      "source": "evidence/formatted-output.log",
+      "sha256": "0109d76ac362a81e30831f3c2f5ee2192e95c06df7b46f450da9eaa1f034d333",
+      "bytes": 6228,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168173947478841
+    },
+    {
+      "path": "project/evidence/integration-report.json",
+      "source": "evidence/integration-report.json",
+      "sha256": "a279a7aa1ddf1eb507efd3f5563714a91df54a6b87c3dc0d776474f69a563b8a",
+      "bytes": 6908,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168066723272328
+    },
+    {
+      "path": "project/evidence/integration.log",
+      "source": "evidence/integration.log",
+      "sha256": "ade06a3de46b00c96691627e9c8fd599ea99ed4415c6d7b9810e77866c668b88",
+      "bytes": 1158,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168065720951207
+    },
+    {
+      "path": "project/evidence/language-completion.log",
+      "source": "evidence/language-completion.log",
+      "sha256": "a1eb598d267f69b571814b3fd9f2f60be5d5282e85d1d5cd1d8e8b5c462c44bd",
+      "bytes": 158,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168151976549114
+    },
+    {
+      "path": "project/evidence/legacy-compatibility.log",
+      "source": "evidence/legacy-compatibility.log",
+      "sha256": "3c5db7074831120b76b5d49d3ad2cdc7655d2b466073c5c635319ab5b66346d6",
+      "bytes": 117,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168155892353960
+    },
+    {
+      "path": "project/evidence/main-arguments.log",
+      "source": "evidence/main-arguments.log",
+      "sha256": "33560e75b067b3f1f9620ed986e007c4700e875ac051401f0f583f6529aa6744",
+      "bytes": 1446,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168297621315418
+    },
+    {
+      "path": "project/evidence/native-Linux-x86_64.json",
+      "source": "evidence/native-Linux-x86_64.json",
+      "sha256": "150602ef5db2d60255920e3e5db400715ac5f58911fab445403b00b8e4b03974",
+      "bytes": 6004,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168046389378225
+    },
+    {
+      "path": "project/evidence/native-components-compiler-version.log",
+      "source": "evidence/native-components-compiler-version.log",
+      "sha256": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc",
+      "bytes": 231,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168309809433600
+    },
+    {
+      "path": "project/evidence/native-components-lsan-clean.log",
+      "source": "evidence/native-components-lsan-clean.log",
+      "sha256": "36b119056a7f506e5858a1ac6b761aa6c1a5d4d6548d17273cb86bd9ae713d78",
+      "bytes": 14322,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168310608667950
+    },
+    {
+      "path": "project/evidence/native-components-lsan-intentional-leak.log",
+      "source": "evidence/native-components-lsan-intentional-leak.log",
+      "sha256": "98f8059bd6c9cda9a2244787264745fcf9f4cb2144cf93c2618ab10c6ed0575e",
+      "bytes": 14322,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168310628795617
+    },
+    {
+      "path": "project/evidence/native-components-lsan-probe-build.log",
+      "source": "evidence/native-components-lsan-probe-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168310416677558
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-alarm-build.log",
+      "source": "evidence/native-components-ordinary-alarm-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168662843007496
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-alarm.log",
+      "source": "evidence/native-components-ordinary-alarm.log",
+      "sha256": "296d6da6df3cfb483fd4a0ee30a59b2a0dd80e2836ac7b496e7ee2809d09d081",
+      "bytes": 88,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168663394979794
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-callback-build.log",
+      "source": "evidence/native-components-ordinary-callback-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168661987050442
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-callback-fixture-0.log",
+      "source": "evidence/native-components-ordinary-callback-fixture-0.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168548792743528
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-callback-fixture-1.log",
+      "source": "evidence/native-components-ordinary-callback-fixture-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168548832741528
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-callback-fixture-2.log",
+      "source": "evidence/native-components-ordinary-callback-fixture-2.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168548864739929
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-callback-fixture-3.log",
+      "source": "evidence/native-components-ordinary-callback-fixture-3.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168548928736729
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-callback.log",
+      "source": "evidence/native-components-ordinary-callback.log",
+      "sha256": "0f2080dad7a263e059a77f5b204fcfbfd85f76d9a81d7cc23ec29aaef8542231",
+      "bytes": 102,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168662803009502
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-compiler-fuzz-build.log",
+      "source": "evidence/native-components-ordinary-compiler-fuzz-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168552244569629
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-compiler-fuzz.log",
+      "source": "evidence/native-components-ordinary-compiler-fuzz.log",
+      "sha256": "369be0a56c92054810e0b2f3093a6e44fb1627d1abec7ce5a8908b43b9d2e5a0",
+      "bytes": 85,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168571867583223
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-embedding-build.log",
+      "source": "evidence/native-components-ordinary-embedding-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168623384986648
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-embedding-lifetime-build.log",
+      "source": "evidence/native-components-ordinary-embedding-lifetime-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168633412482536
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-embedding-lifetime.log",
+      "source": "evidence/native-components-ordinary-embedding-lifetime.log",
+      "sha256": "fa04f0eba3de2a57e4d2de91bb5278a73c9ede3fdcc2fc9fa3e79b790a239c2d",
+      "bytes": 1342,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168646915805903
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-embedding.log",
+      "source": "evidence/native-components-ordinary-embedding.log",
+      "sha256": "a41c070f6374965b95de40a26c862c29d052a6d068f660d9b6f93908fb359424",
+      "bytes": 33,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168633400483139
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-extended-bridge-build.log",
+      "source": "evidence/native-components-ordinary-extended-bridge-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168593950468761
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-extended-bridge.log",
+      "source": "evidence/native-components-ordinary-extended-bridge.log",
+      "sha256": "014c4768c9ae92672babe85cf44a79f7b646c1af005c273cdac0b6fd0c5d18eb",
+      "bytes": 54,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168610953612046
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-exz-build.log",
+      "source": "evidence/native-components-ordinary-exz-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168548948735729
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-exz.log",
+      "source": "evidence/native-components-ordinary-exz.log",
+      "sha256": "96efcf5fb00a7242d718022db90670b09e10def555fe3b16c999c514edd37ed5",
+      "bytes": 37,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168550740645574
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-format-bridge-build.log",
+      "source": "evidence/native-components-ordinary-format-bridge-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168610997609831
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-format-bridge.log",
+      "source": "evidence/native-components-ordinary-format-bridge.log",
+      "sha256": "37cbfaad5e0097852ce5d29e013b66557b90323999bc2820f78a79af2a46773e",
+      "bytes": 55,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168623372987252
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-host-services-build.log",
+      "source": "evidence/native-components-ordinary-host-services-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168575811384851
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-host-services.log",
+      "source": "evidence/native-components-ordinary-host-services.log",
+      "sha256": "06f66938d295723d8a5bf28307e657c7512d41d2e4ad7ba125a11b3d708a9b2e",
+      "bytes": 43,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168593942469165
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-integer-opcodes.log",
+      "source": "evidence/native-components-ordinary-integer-opcodes.log",
+      "sha256": "66e4bf00669a952d74157a8b986c99e4fa140f6908814cfaac3abcaa7aa08b36",
+      "bytes": 49,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168664058946471
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-lifetime-paths-build.log",
+      "source": "evidence/native-components-ordinary-lifetime-paths-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168646967803305
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-lifetime-paths.log",
+      "source": "evidence/native-components-ordinary-lifetime-paths.log",
+      "sha256": "77628ebf18ce4dc016eb09542f2dc125031ceffb8058e7596817a5561bf0a830",
+      "bytes": 1223,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168661551072302
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-master-lifetime-build.log",
+      "source": "evidence/native-components-ordinary-master-lifetime-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168661591070297
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-master-lifetime.log",
+      "source": "evidence/native-components-ordinary-master-lifetime.log",
+      "sha256": "0384fe3896dfc3b5afaa77abd800123f9607cbeae54f301bfb0f6ec77c9aedf7",
+      "bytes": 97,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168661963051645
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-offsets-build.log",
+      "source": "evidence/native-components-ordinary-offsets-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168663446977184
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-offsets.log",
+      "source": "evidence/native-components-ordinary-offsets.log",
+      "sha256": "f3c3cfe74b9751b208492a8967d3421b2f1d466b4749ec15a7e6bcd9caf7378b",
+      "bytes": 37,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168663636288508
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-platform-build.log",
+      "source": "evidence/native-components-ordinary-platform-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168550792642949
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-platform-process.log",
+      "source": "evidence/native-components-ordinary-platform-process.log",
+      "sha256": "459d548f5659ea7cbedeb5d2e9678fb4174ff67363c660e19a636183f10120d8",
+      "bytes": 154,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168552224570639
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-platform.log",
+      "source": "evidence/native-components-ordinary-platform.log",
+      "sha256": "4fb3cfb407344189faee4a62b24c32064e092de66ff5adb44052a2c9778e46db",
+      "bytes": 32,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168552081303787
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-preprocessor-build.log",
+      "source": "evidence/native-components-ordinary-preprocessor-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168571915580812
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-preprocessor.log",
+      "source": "evidence/native-components-ordinary-preprocessor.log",
+      "sha256": "a747bc63ac4b857f1aa53f620889ad183f07845f179dde4148717413131edca0",
+      "bytes": 55,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168575795385656
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-random-build.log",
+      "source": "evidence/native-components-ordinary-random-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168663636288508
+    },
+    {
+      "path": "project/evidence/native-components-ordinary-random.log",
+      "source": "evidence/native-components-ordinary-random.log",
+      "sha256": "7526d64f29eadbb6520763de6b05f6fe6766256318e1fc0268a0b64c76e19983",
+      "bytes": 47,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168663866956107
+    },
+    {
+      "path": "project/evidence/native-components-parrot-patches.log",
+      "source": "evidence/native-components-parrot-patches.log",
+      "sha256": "b5bfaf9996d1b21358a7959031e43e0e20a09e01dc0359c794fa2770729f99ac",
+      "bytes": 417,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168312784559186
+    },
+    {
+      "path": "project/evidence/native-components-parrot-sanitizer-build.log",
+      "source": "evidence/native-components-parrot-sanitizer-build.log",
+      "sha256": "dd98d5794db3a8341696a30676f5f54b056601f3bf9cd1e3a19a74da8bd66da3",
+      "bytes": 300210,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168548104777928
+    },
+    {
+      "path": "project/evidence/native-components-parrot-sanitizer-configure.log",
+      "source": "evidence/native-components-parrot-sanitizer-configure.log",
+      "sha256": "9c8d736f4e9e2cb34758eb5820633c759b76b0d0dd994a7fefb1334fa4f2d882",
+      "bytes": 5597,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168334779796468
+    },
+    {
+      "path": "project/evidence/native-components-parrot-sanitizer-symbols.log",
+      "source": "evidence/native-components-parrot-sanitizer-symbols.log",
+      "sha256": "b418fce83967af0125d8ef9d8adb90978063daf54dc96bc9689ced6e2a996883",
+      "bytes": 83137,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168548628751729
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-alarm-build.log",
+      "source": "evidence/native-components-sanitized-alarm-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168768389713883
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-alarm.log",
+      "source": "evidence/native-components-sanitized-alarm.log",
+      "sha256": "81be1526488aa21283e7d47144920ffbca5a29c8a08b36daeab685555a545fcd",
+      "bytes": 88,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168769529656787
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-callback-build.log",
+      "source": "evidence/native-components-sanitized-callback-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168767533756755
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-callback-fixture-0.log",
+      "source": "evidence/native-components-sanitized-callback-fixture-0.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168664102944263
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-callback-fixture-1.log",
+      "source": "evidence/native-components-sanitized-callback-fixture-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168664222938241
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-callback-fixture-2.log",
+      "source": "evidence/native-components-sanitized-callback-fixture-2.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168664350931818
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-callback-fixture-3.log",
+      "source": "evidence/native-components-sanitized-callback-fixture-3.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168664414928605
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-callback.log",
+      "source": "evidence/native-components-sanitized-callback.log",
+      "sha256": "0f2080dad7a263e059a77f5b204fcfbfd85f76d9a81d7cc23ec29aaef8542231",
+      "bytes": 102,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168768333716687
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-compiler-fuzz-build.log",
+      "source": "evidence/native-components-sanitized-compiler-fuzz-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168668222737503
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-compiler-fuzz.log",
+      "source": "evidence/native-components-sanitized-compiler-fuzz.log",
+      "sha256": "369be0a56c92054810e0b2f3093a6e44fb1627d1abec7ce5a8908b43b9d2e5a0",
+      "bytes": 85,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168684237933699
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-embedding-build.log",
+      "source": "evidence/native-components-sanitized-embedding-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168720432117139
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-embedding-lifetime-build.log",
+      "source": "evidence/native-components-sanitized-embedding-lifetime-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168733619455719
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-embedding-lifetime.log",
+      "source": "evidence/native-components-sanitized-embedding-lifetime.log",
+      "sha256": "7ea7576c33ee6837cadf9b3c278f8272a0ce5df19f1b496ebaedf9488a2f939d",
+      "bytes": 1354,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168752834493842
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-embedding.log",
+      "source": "evidence/native-components-sanitized-embedding.log",
+      "sha256": "a41c070f6374965b95de40a26c862c29d052a6d068f660d9b6f93908fb359424",
+      "bytes": 33,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168733579457725
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-extended-bridge-build.log",
+      "source": "evidence/native-components-sanitized-extended-bridge-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168697481269635
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-extended-bridge.log",
+      "source": "evidence/native-components-sanitized-extended-bridge.log",
+      "sha256": "014c4768c9ae92672babe85cf44a79f7b646c1af005c273cdac0b6fd0c5d18eb",
+      "bytes": 54,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168706464818818
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-exz-build.log",
+      "source": "evidence/native-components-sanitized-exz-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168664538922384
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-exz.log",
+      "source": "evidence/native-components-sanitized-exz.log",
+      "sha256": "96efcf5fb00a7242d718022db90670b09e10def555fe3b16c999c514edd37ed5",
+      "bytes": 37,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168667642766610
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-format-bridge-build.log",
+      "source": "evidence/native-components-sanitized-format-bridge-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168706516816208
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-format-bridge.log",
+      "source": "evidence/native-components-sanitized-format-bridge.log",
+      "sha256": "37cbfaad5e0097852ce5d29e013b66557b90323999bc2820f78a79af2a46773e",
+      "bytes": 55,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168720400118745
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-host-services-build.log",
+      "source": "evidence/native-components-sanitized-host-services-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168686589815704
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-host-services.log",
+      "source": "evidence/native-components-sanitized-host-services.log",
+      "sha256": "06f66938d295723d8a5bf28307e657c7512d41d2e4ad7ba125a11b3d708a9b2e",
+      "bytes": 43,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168697433272042
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-integer-opcodes.log",
+      "source": "evidence/native-components-sanitized-integer-opcodes.log",
+      "sha256": "66e4bf00669a952d74157a8b986c99e4fa140f6908814cfaac3abcaa7aa08b36",
+      "bytes": 49,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168770909587671
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-lifetime-paths-build.log",
+      "source": "evidence/native-components-sanitized-lifetime-paths-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168752890491035
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-lifetime-paths.log",
+      "source": "evidence/native-components-sanitized-lifetime-paths.log",
+      "sha256": "04620763431fb75f752a28a00ab1fba5b0c237753ad6d29f6e4bd182cc537acd",
+      "bytes": 383,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168766625802259
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-master-lifetime-build.log",
+      "source": "evidence/native-components-sanitized-master-lifetime-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168766689799050
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-master-lifetime.log",
+      "source": "evidence/native-components-sanitized-master-lifetime.log",
+      "sha256": "df1fb3ecd0c0fca0b8a7f4f537a791990f11ddf62a9549f225a0ccead4de2d26",
+      "bytes": 109,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168767489758959
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-offsets-build.log",
+      "source": "evidence/native-components-sanitized-offsets-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168769585653981
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-offsets.log",
+      "source": "evidence/native-components-sanitized-offsets.log",
+      "sha256": "f3c3cfe74b9751b208492a8967d3421b2f1d466b4749ec15a7e6bcd9caf7378b",
+      "bytes": 37,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168769941636152
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-platform-build.log",
+      "source": "evidence/native-components-sanitized-platform-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168667686764402
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-platform-process.log",
+      "source": "evidence/native-components-sanitized-platform-process.log",
+      "sha256": "459d548f5659ea7cbedeb5d2e9678fb4174ff67363c660e19a636183f10120d8",
+      "bytes": 154,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168668194738909
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-platform.log",
+      "source": "evidence/native-components-sanitized-platform.log",
+      "sha256": "4fb3cfb407344189faee4a62b24c32064e092de66ff5adb44052a2c9778e46db",
+      "bytes": 32,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168668092688417
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-preprocessor-build.log",
+      "source": "evidence/native-components-sanitized-preprocessor-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168684305930286
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-preprocessor.log",
+      "source": "evidence/native-components-sanitized-preprocessor.log",
+      "sha256": "a747bc63ac4b857f1aa53f620889ad183f07845f179dde4148717413131edca0",
+      "bytes": 55,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168686549817708
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-random-build.log",
+      "source": "evidence/native-components-sanitized-random-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168769965634950
+    },
+    {
+      "path": "project/evidence/native-components-sanitized-random.log",
+      "source": "evidence/native-components-sanitized-random.log",
+      "sha256": "7526d64f29eadbb6520763de6b05f6fe6766256318e1fc0268a0b64c76e19983",
+      "bytes": 47,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168770245620927
+    },
+    {
+      "path": "project/evidence/native-components.json",
+      "source": "evidence/native-components.json",
+      "sha256": "41dfcc954baf62ae775c12452ba5389985e5ec655fe2c59f91cb62d89213bd0d",
+      "bytes": 90886,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168771557555216
+    },
+    {
+      "path": "project/evidence/native-components.log",
+      "source": "evidence/native-components.log",
+      "sha256": "4a57b563f26e9d8438117385e995068de2f2500df5008696955b7ff481698590",
+      "bytes": 986,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168771569554615
+    },
+    {
+      "path": "project/evidence/native-evidence.log",
+      "source": "evidence/native-evidence.log",
+      "sha256": "4ce15b390ac6ca11914a3901a3a274dfb0ef9144b625f41ff2367ae3b2e40bd0",
+      "bytes": 6130,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168201478086668
+    },
+    {
+      "path": "project/evidence/network-backend-asan-ubsan-build.log",
+      "source": "evidence/network-backend-asan-ubsan-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168223992956393
+    },
+    {
+      "path": "project/evidence/network-backend-asan-ubsan.log",
+      "source": "evidence/network-backend-asan-ubsan.log",
+      "sha256": "5b415d8d9938212558c1ffa4e38aeb41fda58d0f4b3c99367c0c9bd569a7c6c3",
+      "bytes": 37,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168239708167267
+    },
+    {
+      "path": "project/evidence/network-backend-disabled-build.log",
+      "source": "evidence/network-backend-disabled-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168239760164654
+    },
+    {
+      "path": "project/evidence/network-backend-disabled.log",
+      "source": "evidence/network-backend-disabled.log",
+      "sha256": "01fb9739364681bf067821e641633f7aa7e5c9196c35ba4403b9b21cc0e9e663",
+      "bytes": 35,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168243767963339
+    },
+    {
+      "path": "project/evidence/network-backend-ordinary-build.log",
+      "source": "evidence/network-backend-ordinary-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168216205346359
+    },
+    {
+      "path": "project/evidence/network-backend-ordinary.log",
+      "source": "evidence/network-backend-ordinary.log",
+      "sha256": "5b415d8d9938212558c1ffa4e38aeb41fda58d0f4b3c99367c0c9bd569a7c6c3",
+      "bytes": 37,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168223980956998
+    },
+    {
+      "path": "project/evidence/network-backend.log",
+      "source": "evidence/network-backend.log",
+      "sha256": "89ae95fa5ec19d118278ffe5d423ce300c8a5bbfb79849c8d49b1a4f9e3935ab",
+      "bytes": 727,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168404839947830
+    },
+    {
+      "path": "project/evidence/network-qualification.json",
+      "source": "evidence/network-qualification.json",
+      "sha256": "0cc16e1256baacca871f2ce22a45b1d8b524533e5895c4fddd9c85c7a45d5fab",
+      "bytes": 222320,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168404835124631
+    },
+    {
+      "path": "project/evidence/network-resource-asan-ubsan-build.log",
+      "source": "evidence/network-resource-asan-ubsan-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168176939331574
+    },
+    {
+      "path": "project/evidence/network-resource-asan-ubsan.log",
+      "source": "evidence/network-resource-asan-ubsan.log",
+      "sha256": "d787533dfe8f03505785ecc71ee1c42c6402661bb6d78fd702033670d9d28873",
+      "bytes": 103,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168181939082906
+    },
+    {
+      "path": "project/evidence/network-resource-ordinary-build.log",
+      "source": "evidence/network-resource-ordinary-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168175435405602
+    },
+    {
+      "path": "project/evidence/network-resource-ordinary.log",
+      "source": "evidence/network-resource-ordinary.log",
+      "sha256": "d787533dfe8f03505785ecc71ee1c42c6402661bb6d78fd702033670d9d28873",
+      "bytes": 103,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168176939331574
+    },
+    {
+      "path": "project/evidence/network-resource-tsan-build.log",
+      "source": "evidence/network-resource-tsan-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168181963081706
+    },
+    {
+      "path": "project/evidence/network-resource-tsan.log",
+      "source": "evidence/network-resource-tsan.log",
+      "sha256": "d787533dfe8f03505785ecc71ee1c42c6402661bb6d78fd702033670d9d28873",
+      "bytes": 103,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168185282915547
+    },
+    {
+      "path": "project/evidence/network-ssh-snmp-asan-ubsan.log",
+      "source": "evidence/network-ssh-snmp-asan-ubsan.log",
+      "sha256": "1554d208a62ee81e9009d8623ebf4652bf18b1be7dfa2acd25c5190eccdd0b38",
+      "bytes": 766,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168257135310089
+    },
+    {
+      "path": "project/evidence/network-test_backend_services.log",
+      "source": "evidence/network-test_backend_services.log",
+      "sha256": "b9878548d160aebf18bab3b91c4fb04b3468f5e839e858dc0e2f1b0b985a2a98",
+      "bytes": 108,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168303361029638
+    },
+    {
+      "path": "project/evidence/network-test_database.log",
+      "source": "evidence/network-test_database.log",
+      "sha256": "25d16228231e3dc0a85242fbc8d66b090eaa427da0f7f34a86d3b5ca72e89c12",
+      "bytes": 243,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168403116034370
+    },
+    {
+      "path": "project/evidence/network-test_network_transfer.log",
+      "source": "evidence/network-test_network_transfer.log",
+      "sha256": "c5c175d9e1ad74ec1b7cafda1dd0aab0b36c0c1330e5b91c292c5c63762d2eb7",
+      "bytes": 4860,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168314136491866
+    },
+    {
+      "path": "project/evidence/network-test_noncopyable.log",
+      "source": "evidence/network-test_noncopyable.log",
+      "sha256": "d835be622d8bf4a0cf99ca78776a4a74344db8a053d7330eb4d7debcc078c618",
+      "bytes": 2495,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168335035445478
+    },
+    {
+      "path": "project/evidence/network-test_ssh_snmp.log",
+      "source": "evidence/network-test_ssh_snmp.log",
+      "sha256": "097967a58c07cb7f932ad1a4903d37e4da9ef8a68a4c48f40d68677032253595",
+      "bytes": 1382,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168313588519153
+    },
+    {
+      "path": "project/evidence/network-test_tls_quic.log",
+      "source": "evidence/network-test_tls_quic.log",
+      "sha256": "83566dbfa1a447fbbe3e3271c14e3add102a7588d6861a18f6604f2708a30df3",
+      "bytes": 732,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168328265067424
+    },
+    {
+      "path": "project/evidence/network-test_web_backend.log",
+      "source": "evidence/network-test_web_backend.log",
+      "sha256": "4b74f503f0bc5f70e91217236bbc66134ef47ce139cc0bb2170b5291e4b59c36",
+      "bytes": 114,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168285833902417
+    },
+    {
+      "path": "project/evidence/network-web-asan-ubsan-build.log",
+      "source": "evidence/network-web-asan-ubsan-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168195627563208
+    },
+    {
+      "path": "project/evidence/network-web-asan-ubsan.log",
+      "source": "evidence/network-web-asan-ubsan.log",
+      "sha256": "81df6b3ebb01ebc01edb7da55088012d0ed95fe92f70730ed0c8d25d24f9da1b",
+      "bytes": 33,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168216169348173
+    },
+    {
+      "path": "project/evidence/network-web-ordinary-build.log",
+      "source": "evidence/network-web-ordinary-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168185286915347
+    },
+    {
+      "path": "project/evidence/network-web-ordinary.log",
+      "source": "evidence/network-web-ordinary.log",
+      "sha256": "81df6b3ebb01ebc01edb7da55088012d0ed95fe92f70730ed0c8d25d24f9da1b",
+      "bytes": 33,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168195614383693
+    },
+    {
+      "path": "project/evidence/numeric-edges.json",
+      "source": "evidence/numeric-edges.json",
+      "sha256": "5401e3f36e4853d9aefddaf8555ab9a7a69a861032cd1bff31551cb9995f9128",
+      "bytes": 244827,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168096513215007
+    },
+    {
+      "path": "project/evidence/numeric-edges.log",
+      "source": "evidence/numeric-edges.log",
+      "sha256": "d74b9f4093044334e974656e53f1dba93f675f3cf874f1c573e8693b35518412",
+      "bytes": 443,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168096513215007
+    },
+    {
+      "path": "project/evidence/original-conformance.json",
+      "source": "evidence/original-conformance.json",
+      "sha256": "f5372f2b178c1756248bb295058570427ccf2a544780565a91dd8221dcb524db",
+      "bytes": 24211,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168089892927167
+    },
+    {
+      "path": "project/evidence/original-examples-inventory.json",
+      "source": "evidence/original-examples-inventory.json",
+      "sha256": "a9a7283cb0132e9b6e9ae2cfaf4cc9da055fbb545c374f1b16dbd1dae24ff368",
+      "bytes": 264220,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168100471173770
+    },
+    {
+      "path": "project/evidence/original-examples-inventory.log",
+      "source": "evidence/original-examples-inventory.log",
+      "sha256": "ef43d3499fae5cf33899db061c747ad94104bec5b4a7e907082bc020e5259f21",
+      "bytes": 3358,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168100487385667
+    },
+    {
+      "path": "project/evidence/original-language-replay.json",
+      "source": "evidence/original-language-replay.json",
+      "sha256": "a6a1d445a7a16660cd339c61b7061a6c85082d43d50c082278f1f4eaa08eb059",
+      "bytes": 70364,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168124645922515
+    },
+    {
+      "path": "project/evidence/original-language-replay.log",
+      "source": "evidence/original-language-replay.log",
+      "sha256": "38112cb100ef77c76e6a4ac87bc3ade199d44de9fda006cde595edcb6aad9e4f",
+      "bytes": 1977,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168124657921897
+    },
+    {
+      "path": "project/evidence/original-preprocessor-replay.json",
+      "source": "evidence/original-preprocessor-replay.json",
+      "sha256": "46132886183e0112bf48b22a45b52bcc176c5cd6304c1989bca40f8185a7cb51",
+      "bytes": 13475,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168083094849840
+    },
+    {
+      "path": "project/evidence/original-preprocessor-replay.log",
+      "source": "evidence/original-preprocessor-replay.log",
+      "sha256": "c196fce079bbb007624721729f2c647f642794e980320fd49e7f4533a95d4487",
+      "bytes": 94,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168082591558129
+    },
+    {
+      "path": "project/evidence/original-semantic-probes.log",
+      "source": "evidence/original-semantic-probes.log",
+      "sha256": "67cb2fd6c8f2160f818ce389b1adf4d67c4f82fb8a29082e7676259c8fe54b96",
+      "bytes": 190,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168089899712840
+    },
+    {
+      "path": "project/evidence/parrot-patches.log",
+      "source": "evidence/parrot-patches.log",
+      "sha256": "b9b07492ebfd493b82c395a055ec9531eafd7a046c49a2d5ea454e080a4427cf",
+      "bytes": 1917,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168305584918884
+    },
+    {
+      "path": "project/evidence/preprocessor.log",
+      "source": "evidence/preprocessor.log",
+      "sha256": "2317879535101ffa0632ca672c8e82406381325dcd3f49e58aa470b6f3332861",
+      "bytes": 1603,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168072737126674
+    },
+    {
+      "path": "project/evidence/release-evidence.log",
+      "source": "evidence/release-evidence.log",
+      "sha256": "2bea0b84d90f3e0d0349eb1b2ac10138c009927fda9a3242ffff1fd871b5a481",
+      "bytes": 5361,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168106738853940
+    },
+    {
+      "path": "project/evidence/sanitized-commands-build-compiler.log",
+      "source": "evidence/sanitized-commands-build-compiler.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169046151746953
+    },
+    {
+      "path": "project/evidence/sanitized-commands-build-exz.log",
+      "source": "evidence/sanitized-commands-build-exz.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169046151746953
+    },
+    {
+      "path": "project/evidence/sanitized-commands-build-host_backend.log",
+      "source": "evidence/sanitized-commands-build-host_backend.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169046151746953
+    },
+    {
+      "path": "project/evidence/sanitized-commands-build-host_bridge.log",
+      "source": "evidence/sanitized-commands-build-host_bridge.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169046151746953
+    },
+    {
+      "path": "project/evidence/sanitized-commands-build-host_database.log",
+      "source": "evidence/sanitized-commands-build-host_database.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169046775715586
+    },
+    {
+      "path": "project/evidence/sanitized-commands-build-host_quic.log",
+      "source": "evidence/sanitized-commands-build-host_quic.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169047283690051
+    },
+    {
+      "path": "project/evidence/sanitized-commands-build-host_services.log",
+      "source": "evidence/sanitized-commands-build-host_services.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169047323688040
+    },
+    {
+      "path": "project/evidence/sanitized-commands-build-host_snmp.log",
+      "source": "evidence/sanitized-commands-build-host_snmp.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169048223642800
+    },
+    {
+      "path": "project/evidence/sanitized-commands-build-host_ssh.log",
+      "source": "evidence/sanitized-commands-build-host_ssh.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169048947606352
+    },
+    {
+      "path": "project/evidence/sanitized-commands-build-host_tls.log",
+      "source": "evidence/sanitized-commands-build-host_tls.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169049019602711
+    },
+    {
+      "path": "project/evidence/sanitized-commands-build-host_transfer.log",
+      "source": "evidence/sanitized-commands-build-host_transfer.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169049775564479
+    },
+    {
+      "path": "project/evidence/sanitized-commands-build-host_web.log",
+      "source": "evidence/sanitized-commands-build-host_web.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169049923556995
+    },
+    {
+      "path": "project/evidence/sanitized-commands-build-parrot_bridge.log",
+      "source": "evidence/sanitized-commands-build-parrot_bridge.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169050107547690
+    },
+    {
+      "path": "project/evidence/sanitized-commands-build-platform.log",
+      "source": "evidence/sanitized-commands-build-platform.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169050627521393
+    },
+    {
+      "path": "project/evidence/sanitized-commands-build-preprocess.log",
+      "source": "evidence/sanitized-commands-build-preprocess.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169050647520381
+    },
+    {
+      "path": "project/evidence/sanitized-commands-build-source.log",
+      "source": "evidence/sanitized-commands-build-source.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169050855509863
+    },
+    {
+      "path": "project/evidence/sanitized-commands-build-tool_images.log",
+      "source": "evidence/sanitized-commands-build-tool_images.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169051103497321
+    },
+    {
+      "path": "project/evidence/sanitized-commands-build-tool_services.log",
+      "source": "evidence/sanitized-commands-build-tool_services.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169051247490039
+    },
+    {
+      "path": "project/evidence/sanitized-commands-library-CMotiveAndObjective.log",
+      "source": "evidence/sanitized-commands-library-CMotiveAndObjective.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169059859053440
+    },
+    {
+      "path": "project/evidence/sanitized-commands-library-Sys.log",
+      "source": "evidence/sanitized-commands-library-Sys.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169063602862772
+    },
+    {
+      "path": "project/evidence/sanitized-commands-library-SysSTL.log",
+      "source": "evidence/sanitized-commands-library-SysSTL.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169068618609088
+    },
+    {
+      "path": "project/evidence/sanitized-commands-link-CMotive.log",
+      "source": "evidence/sanitized-commands-link-CMotive.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169055807259437
+    },
+    {
+      "path": "project/evidence/sanitized-commands-link-CMotiveBCC.log",
+      "source": "evidence/sanitized-commands-link-CMotiveBCC.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169056927202755
+    },
+    {
+      "path": "project/evidence/sanitized-commands-link-build-tool-images.log",
+      "source": "evidence/sanitized-commands-link-build-tool-images.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169058451125144
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_array_value_models.log",
+      "source": "evidence/sanitized-commands-test_array_value_models.log",
+      "sha256": "32f9298ea00da2d15ab0bdd0be400a133d9d2071ebeec72a53fc58242f882269",
+      "bytes": 581,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169294791247161
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_backend_services.log",
+      "source": "evidence/sanitized-commands-test_backend_services.log",
+      "sha256": "48ff56e1d1e29a38f610e2ace631d836603580a1aab2c3b1cf09daccefdc0364",
+      "bytes": 108,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169557762075022
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_class_value_arrays.log",
+      "source": "evidence/sanitized-commands-test_class_value_arrays.log",
+      "sha256": "21d334d3925c425bbf96dc12bf38e48c8007a53179fb46865fd356223fc68ae5",
+      "bytes": 7978,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169280867944244
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_compiler_semantics.log",
+      "source": "evidence/sanitized-commands-test_compiler_semantics.log",
+      "sha256": "b779be18ee86438f7d432f94f6f2302bd4d76da69e0d1ce593d75ee4e7d3504b",
+      "bytes": 5092,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169127831620566
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_database.log",
+      "source": "evidence/sanitized-commands-test_database.log",
+      "sha256": "8648743a37801e05358bb662429a6a89f41a565532c60f6e394a790bdb725915",
+      "bytes": 243,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169706078633261
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_driver_hardening.log",
+      "source": "evidence/sanitized-commands-test_driver_hardening.log",
+      "sha256": "2c3d8fe9f185b9134e243a3efc453326382a1f65013046af18de98ff0d8f5bcf",
+      "bytes": 2944,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169232602363722
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_format_library.log",
+      "source": "evidence/sanitized-commands-test_format_library.log",
+      "sha256": "43fea424300413da3fae5d77ba8fe9c9ee5077215ed4d6e4094ca050c72bee97",
+      "bytes": 3598,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169355560198255
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_formatted_output.log",
+      "source": "evidence/sanitized-commands-test_formatted_output.log",
+      "sha256": "2a8e0977745a90c05fd8eb99db34cfbb6b23b569cd04ea1c346ca65261dcf906",
+      "bytes": 6228,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169326861640221
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_integration.log",
+      "source": "evidence/sanitized-commands-test_integration.log",
+      "sha256": "b95e90c8558c56643008e07987ba938b6336a50f50f1007429948fddeeec7fdf",
+      "bytes": 1158,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169115564238729
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_language_completion.log",
+      "source": "evidence/sanitized-commands-test_language_completion.log",
+      "sha256": "d2fcfc56b722e6efbd3c0009dfcc0c5d5b70d644a258573302e5b2edd1912306",
+      "bytes": 158,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169182944849144
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_legacy_compatibility.log",
+      "source": "evidence/sanitized-commands-test_legacy_compatibility.log",
+      "sha256": "90cacf4ca29a3a32490b39a50dd67a2e8aca02ccc04199150961cafc876a1e8b",
+      "bytes": 117,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169290919440767
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_main_arguments.log",
+      "source": "evidence/sanitized-commands-test_main_arguments.log",
+      "sha256": "6a246e38165981c569537f09b142dc8b4761d66798a312375870cc7c1ab8ff6d",
+      "bytes": 1446,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169191644412196
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_network_transfer.log",
+      "source": "evidence/sanitized-commands-test_network_transfer.log",
+      "sha256": "fcd1bdc240f1b224aa8ee3e4f267a73522f124e0a6242f5cda79be1c28a4b39b",
+      "bytes": 4860,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169592972307983
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_noncopyable.log",
+      "source": "evidence/sanitized-commands-test_noncopyable.log",
+      "sha256": "4220fff29cdf1ed936c1ec89baff6c798e46cbcf87ca95fd065852ce231602b8",
+      "bytes": 2496,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169716502110853
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_ssh_snmp.log",
+      "source": "evidence/sanitized-commands-test_ssh_snmp.log",
+      "sha256": "a90a0bc5a41a87820ae1de1b0f095dd9f24a2994b92faf1dedaa16dcb3471175",
+      "bytes": 1383,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169603779765866
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_sys_compatibility.log",
+      "source": "evidence/sanitized-commands-test_sys_compatibility.log",
+      "sha256": "feb16b241e28469d100c989b4395a1777ece1156734372dec4b75ce2dfa38d4e",
+      "bytes": 1087,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169373067319340
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_sys_extended.log",
+      "source": "evidence/sanitized-commands-test_sys_extended.log",
+      "sha256": "88068ecdac6c632bd595f25282ae8d837c042cd116951ce5d376ba1323a43cc4",
+      "bytes": 1206,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169381662888225
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_sys_stdlib.log",
+      "source": "evidence/sanitized-commands-test_sys_stdlib.log",
+      "sha256": "f36511d5d3c7f72f78891f1c8d887b9c73b14eaab18978f9893430d5536be3c4",
+      "bytes": 2668,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169445099723033
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_sys_stl.log",
+      "source": "evidence/sanitized-commands-test_sys_stl.log",
+      "sha256": "c5ef8613308946604fe42ec035547c464c9255902ec4f4653eee60f40df14f7e",
+      "bytes": 1284,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169477466101009
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_tls_quic.log",
+      "source": "evidence/sanitized-commands-test_tls_quic.log",
+      "sha256": "a82bddddef024ced71961dfeac71e40789f14c70806f517d17a05aca9232c497",
+      "bytes": 732,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169615739167426
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_tool_images.log",
+      "source": "evidence/sanitized-commands-test_tool_images.log",
+      "sha256": "50bc0b25149931149c503eb7b7682ed4da996f71534aa915122e0c9c0f89566e",
+      "bytes": 3436,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169094329304221
+    },
+    {
+      "path": "project/evidence/sanitized-commands-test_web_backend.log",
+      "source": "evidence/sanitized-commands-test_web_backend.log",
+      "sha256": "4fd8178a265a2dec8e918aa22c7b74f31683cf1ccb868bec298d127366a368f5",
+      "bytes": 114,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169511360403450
+    },
+    {
+      "path": "project/evidence/sanitized-commands-tool-images.log",
+      "source": "evidence/sanitized-commands-tool-images.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169059687062199
+    },
+    {
+      "path": "project/evidence/sanitized-commands.json",
+      "source": "evidence/sanitized-commands.json",
+      "sha256": "2fd02f4398df26813abf30d7aa19ac3bc05baf782bd1f1a062577f5b8227f3a8",
+      "bytes": 483965,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169719371542281
+    },
+    {
+      "path": "project/evidence/sanitized-commands.log",
+      "source": "evidence/sanitized-commands.log",
+      "sha256": "c7d6e54e88fc6cef646693645bac57c756ea55291687dc2f5672fc988a645af0",
+      "bytes": 814,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169719381966882
+    },
+    {
+      "path": "project/evidence/stdlib-models-report.json",
+      "source": "evidence/stdlib-models-report.json",
+      "sha256": "fc8a4cc0d03c2ceb015a79399d324c582cb240cd5aea567dd6be7609b9a95c4c",
+      "bytes": 9884,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169041991962533
+    },
+    {
+      "path": "project/evidence/stdlib-models.log",
+      "source": "evidence/stdlib-models.log",
+      "sha256": "1cf5c3a2241761c690cc8c6b0a3dfa6e6e25e054fb3ca2a3c114201a1eaf69ae",
+      "bytes": 497,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797169042003961907
+    },
+    {
+      "path": "project/evidence/stdlib-replay-report.json",
+      "source": "evidence/stdlib-replay-report.json",
+      "sha256": "87808ab5328e6b8e0f67ca06fcb3c2e8c98a4b1cb0eff4e356aa64ef92da0de4",
+      "bytes": 10029,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168660241961536
+    },
+    {
+      "path": "project/evidence/stdlib-replay.log",
+      "source": "evidence/stdlib-replay.log",
+      "sha256": "7f95813440857a7786718bd248ecbdbf3138e917a3b3d57001a73ac2d3992cc5",
+      "bytes": 3103,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168660241961536
+    },
+    {
+      "path": "project/evidence/sys-compatibility.log",
+      "source": "evidence/sys-compatibility.log",
+      "sha256": "36305c8c8c2b8d8329906f8e365338687673f4e432773dfba955c741e116c2fe",
+      "bytes": 1087,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168288381775748
+    },
+    {
+      "path": "project/evidence/sys-extended.log",
+      "source": "evidence/sys-extended.log",
+      "sha256": "be589702626fd1c8a4280e9883d8de0181f6730541433db0d1ce66152f81adfd",
+      "bytes": 1206,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168293725509710
+    },
+    {
+      "path": "project/evidence/sys-stdlib.log",
+      "source": "evidence/sys-stdlib.log",
+      "sha256": "f22d8bbc5049ada209f08a7283bb952d6ee51a6e8c0c5739fb149360de1eeeca",
+      "bytes": 2668,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168241124096141
+    },
+    {
+      "path": "project/evidence/sys-stl.log",
+      "source": "evidence/sys-stl.log",
+      "sha256": "affa75bc731c590ea07458121378c19fdd2e531a3e9334bc1caf91a4e33698ea",
+      "bytes": 1284,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168271838602905
+    },
+    {
+      "path": "project/evidence/tls-quic-details.json",
+      "source": "evidence/tls-quic-details.json",
+      "sha256": "7ee117fa421745b48f082c43d842a882b0a3cca68ce1449e1cff2ac46c62571b",
+      "bytes": 6029,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168328265067424
+    },
+    {
+      "path": "project/evidence/tool-bytecode-images.json",
+      "source": "evidence/tool-bytecode-images.json",
+      "sha256": "0adc6b7689d5de7025ce910d598ff9d7499c4b3e5e9b70488bb4f9a5b6e98bdb",
+      "bytes": 7255,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168121847373270
+    },
+    {
+      "path": "project/evidence/tool-images.log",
+      "source": "evidence/tool-images.log",
+      "sha256": "6e31dd720079c4429201dc342369b65ad81e5d0f8c9dfa6fa4f5040323343736",
+      "bytes": 3436,
+      "reason": "top-level file modified during interrupted run",
+      "source_mtime_ns": 1797168121246097370
+    },
+    {
+      "path": "project/tests/fixtures/snmp_loopback_values.py",
+      "source": "tests/fixtures/snmp_loopback_values.py",
+      "sha256": "e857c3e14b5a9ffbb4ab647692ceece50472d6dad22a588a3e9e593f287de2da",
+      "bytes": 5998,
+      "reason": "exact pre-correction selection helper or fixture/test source",
+      "source_mtime_ns": 1797161165775000789
+    },
+    {
+      "path": "project/tests/test_ssh_snmp.py",
+      "source": "tests/test_ssh_snmp.py",
+      "sha256": "8a877c8f8736deaa71b1a42a0b5e65125dde69c24e9681d41d9074caffadb02f",
+      "bytes": 14679,
+      "reason": "exact pre-correction selection helper or fixture/test source",
+      "source_mtime_ns": 1797162324592877055
+    },
+    {
+      "path": "project/tools/check_clean_build.py",
+      "source": "tools/check_clean_build.py",
+      "sha256": "0ec24a9e98160054a575f0d0a7d55a6577b756153b333775c8f2415e904f8e0b",
+      "bytes": 21897,
+      "reason": "exact pre-correction selection helper or fixture/test source",
+      "source_mtime_ns": 1797161772784568258
+    },
+    {
+      "path": "project/tools/native_evidence.py",
+      "source": "tools/native_evidence.py",
+      "sha256": "aef196ae9d4bb6af48ab9a09aed00535cc4c6a8c64e1f6f14111b502b57e1388",
+      "bytes": 80665,
+      "reason": "exact pre-correction selection helper or fixture/test source",
+      "source_mtime_ns": 1797167697847323574
+    },
+    {
+      "path": "project/tools/qualify_race.py",
+      "source": "tools/qualify_race.py",
+      "sha256": "bd2b1be5758fb62791df583bbb5ec3a3644c6e03cd91749c46c86e2aa83d1872",
+      "bytes": 23728,
+      "reason": "exact pre-correction selection helper or fixture/test source",
+      "source_mtime_ns": 1797162580807985583
+    },
+    {
+      "path": "project/tools/qualify_sanitized_commands.py",
+      "source": "tools/qualify_sanitized_commands.py",
+      "sha256": "3e983b0e90d1ec27be752da94e226e413e3c83a1b89daf20c1c95a3f52548fdb",
+      "bytes": 13223,
+      "reason": "exact pre-correction selection helper or fixture/test source",
+      "source_mtime_ns": 1797162580084021992
+    },
+    {
+      "path": "project/tools/release_gate.py",
+      "source": "tools/release_gate.py",
+      "sha256": "4a7f843a0417bbd13109e3eb0416ab92baf387e2cdc89b7ce1d90246d3f5f37f",
+      "bytes": 68850,
+      "reason": "exact pre-correction selection helper or fixture/test source",
+      "source_mtime_ns": 1797167804757959628
+    },
+    {
+      "path": "qualification-08-aggregate.log",
+      "source": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-aggregate.log",
+      "sha256": "eefff222848089ba674d70c1300b1cb642ee9efde42b9a485673b6e73c0abd40",
+      "bytes": 720,
+      "reason": "canonical launch/freeze/aggregate log"
+    },
+    {
+      "path": "qualification-08-freeze.json",
+      "source": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-freeze.json",
+      "sha256": "e62892e7c68dc0fadca4449e226615cf98f181d6094cbbd3d2ef7454bbb35067",
+      "bytes": 7525,
+      "reason": "canonical launch/freeze/aggregate log"
+    },
+    {
+      "path": "qualification-08-launch.json",
+      "source": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-launch.json",
+      "sha256": "3dd252ece6532529dc1e3a960adc755d433b565227dcae5e515b0a79064b8e1b",
+      "bytes": 1124,
+      "reason": "canonical launch/freeze/aggregate log"
+    }
+  ],
+  "recorded_unix_seconds": 1797169853.0345027,
+  "notes": [
+    "Original FAIL and RUNNING statuses are preserved verbatim.",
+    "No source/test/build edits or retries were performed.",
+    "Both generated cache byte streams and unchanged Python fixture source are preserved.",
+    "Complete native/sanitized/partial-clean trees remain intact; no recursive duplication."
+  ]
+}

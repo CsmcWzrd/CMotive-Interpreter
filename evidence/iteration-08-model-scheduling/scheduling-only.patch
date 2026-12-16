@@ -1,0 +1,21 @@
+--- before/tools/qualify_linux.py
++++ after/tools/qualify_linux.py
+@@ -94,7 +94,6 @@
+         ('parrot-patches', [sys.executable, 'tests/test_parrot_patches.py']),
+         ('native-components', [sys.executable, 'tools/qualify_native_components.py']),
+         ('stdlib-replay', [sys.executable, 'tests/test_stdlib_replay.py']),
+-        ('stdlib-models', [sys.executable, 'tests/test_stdlib_models.py']),
+     ]
+     # Each suite uses separate temporary/generated files. Two workers bound
+     # CPU and memory pressure while keeping the longer reference replay useful.
+@@ -104,6 +103,10 @@
+         futures = [workers.submit(run, name, args) for name, args in jobs]
+         for future in as_completed(futures):
+             results.append(future.result())
++    # Large generated model programs keep their existing per-command deadlines.
++    # Compile them after native instrumentation work has finished so the two
++    # CPU-intensive workloads do not compete within this qualification run.
++    results.append(run('stdlib-models', [sys.executable, 'tests/test_stdlib_models.py']))
+     # This runner consumes the fully instrumented SDK produced and pinned by
+     # native-components. Keep that dependency sequential, not a parallel job.
+     results.append(run('sanitized-commands', [sys.executable, 'tools/qualify_sanitized_commands.py']))

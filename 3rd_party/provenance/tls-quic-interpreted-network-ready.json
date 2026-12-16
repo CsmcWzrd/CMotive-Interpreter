@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-12-13T11:28:37.072841+00:00",
+  "command": [
+    "python3",
+    "tests/test_tls_quic.py",
+    "TLSQUIC.test_interpreted_tls_classes",
+    "TLSQUIC.test_interpreted_quic_classes"
+  ],
+  "cwd": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter",
+  "sdk": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install",
+  "exit_status": 0,
+  "tests_passed": 2,
+  "duration_seconds": 5.021,
+  "result_log": "logs/tls-quic-interpreted-network-ready.log",
+  "scope": "Interpreted owning-class client compilation to .exz and execution over actual TLS and QUIC binary loopback exchanges against native fixture; prior native 382-check plain and ASan/UBSan results retained separately.",
+  "profile_resolution": "Parent corrected an ambient NETWORK environment collision by switching the build toggle to CMOTIVE_NETWORK; these tests used the verified enabled binary.",
+  "file_sha256": {
+    "bin/CMotive": "64175c5ce837605c7105795c0ba4ff18439ca1610135afcb9259dd450c69c742",
+    "bin/CMotiveBCC": "27baa3bc205e34c4e249d0e0ab3c7cb1da907ed636a6de221ecea302c9859d17",
+    "src/host_tls.c": "444c9d9a24cd090e620d51bc85f09766c698b5783dcf0a375e8576aa47517353",
+    "src/host_quic.c": "b46bd2bc9e1366c602b91a59517594b0fe572c611a2d107757a23cf189bb4ef2",
+    "src/tls_quic_internal.h": "5714d3573509dca2e8d78675e460df8ba592a95fb84b453e9d908a1457c96c92",
+    "stdlib/include/Sys/TLS.HMOT": "4b0c721485f27ef3a39604c29200cc6dc962dd6456ebd20b101ac38bbf1a0473",
+    "stdlib/include/Sys/QUIC.HMOT": "45e182b2f41c46cd2043ce4dc877bfc1e5b747369c6d2878960c96a5f9da6b80",
+    "tests/test_tls_quic.c": "8c4b0ede8123afd0ddfa07d151bbf6b180ef71e1666e9a29a10a677a99ea60ab",
+    "tests/test_tls_quic.py": "83127966f6194cd14995bb5d6140c305bae9664469f776833fdf64810dd5a5ba"
+  },
+  "vm_loader": "\tlinux-vdso.so.1 (0x00007f3672add000)\n\tlibparrot.so.8.2.0 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../lib/libparrot.so.8.2.0 (0x00007f3672400000)\n\tliblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x00007f36729de000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f36728ee000)\n\tlibcurl.so.4 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libcurl.so.4 (0x00007f36722fd000)\n\tlibssh.so.4 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libssh.so.4 (0x00007f3672269000)\n\tlibnetsnmp.so.45 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libnetsnmp.so.45 (0x00007f367219f000)\n\tlibssl.so.3 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libssl.so.3 (0x00007f367208d000)\n\tlibcrypto.so.3 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libcrypto.so.3 (0x00007f3671a00000)\n\tlibz.so.1 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libz.so.1 (0x00007f36728cb000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f367180c000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f3672adf000)\n\tlibnghttp3.so.9 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libnghttp3.so.9 (0x00007f367205f000)\n\tlibngtcp2_crypto_ossl.so.0 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libngtcp2_crypto_ossl.so.0 (0x00007f36728bc000)\n\tlibngtcp2.so.16 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libngtcp2.so.16 (0x00007f36717b2000)\n\tlibnghttp2.so.14 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/../3rd_party/install/lib/libnghttp2.so.14 (0x00007f3671780000)\n"
+}

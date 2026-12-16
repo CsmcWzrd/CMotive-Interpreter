@@ -1,0 +1,334 @@
+--- a/docs/STANDARD-LIBRARY-SCOPE.md
++++ b/docs/STANDARD-LIBRARY-SCOPE.md
+@@ -1,7 +1,7 @@
+ # Standard-library migration scope
+ 
+-The 0.7.0-dev interpreter distributes three real bytecode libraries under module
+-ABI 6:
++The 0.8.0-dev interpreter distributes three real bytecode libraries under module
++ABI 7:
+ 
+ | Archive | Migrated CMotive source and executed role |
+ | --- | --- |
+@@ -17,8 +17,9 @@
+ warns and stops before its initialization code can run.
+ 
+ Tool images, all three libraries and their consumers must use the same module
+-ABI. Rebuild ABI 5 and earlier archives for ABI 6; this does not change EXZ
+-container format 2, XZ compression or the required 4096-byte member padding.
++ABI. Rebuild ABI 6 and earlier archives for ABI 7; older module ABIs are rejected.
++This does not change EXZ container format 2, XZ compression or the required
++4096-byte member padding.
+ 
+ The complete core public API is exercised by the combined stateless replay and
+ stateful model suites. Sys and SysSTL have independent execution, boundary,
+@@ -27,7 +28,9 @@
+ receipts. Method coverage does not establish every input combination or every
+ possible generic type.
+ 
+-## Typed formatted output in ABI 6
++## Typed formatted output
++
++The typed output interface introduced in ABI 6 remains available in ABI 7.
+ 
+ `Sys::IO::FormatArguments` is an ordinary managed class with a fixed collection
+ of typed records, exported class metadata and actual library bytecode. It
+@@ -94,10 +97,12 @@
+ 
+ The language's supported class-value, array and callback forms determine valid
+ generic arguments. Owned class-value arrays introduced in ABI 5 remain available
+-in ABI 6 with explicit construction, cloning, assignment and destruction
+-semantics; whole-array address-of, multidimensional declarations and array
+-exception payloads remain
+-outside the profile. Managed tasks preserve shared state and lifecycle APIs with
++in ABI 7 with explicit construction and destruction semantics. Cloning and
++assignment require copyable values; the ABI 7
++[NonCopyable ownership contract](NONCOPYABLE.md) also applies to containing classes
++and class-value arrays. Whole-array address-of, multidimensional declarations and
++array exception payloads remain outside the
++profile. Managed tasks preserve shared state and lifecycle APIs with
+ cooperative scheduling, which differs from simultaneous native OS-thread
+ callbacks. Extended precision requires the explicitly qualified binary80 host
+ profile. These boundaries are documented and tested; they are not hidden behind
+--- a/docs/SUPPORTED-LANGUAGE.md
++++ b/docs/SUPPORTED-LANGUAGE.md
+@@ -1,6 +1,6 @@
+ # Implemented interpreter language and explicit boundaries
+ 
+-This document describes the 0.7.0-dev interpreter compiler and module ABI 6.
++This document describes the 0.8.0-dev interpreter compiler and module ABI 7.
+ Support means that the compiler emits executable Parrot bytecode for a construct;
+ it does not mean that every program accepted by the historical native frontend
+ is accepted. The original-source replay, compiler semantic tests and
+@@ -169,15 +169,22 @@
+ strings use their host-service release operation and are not compiler-owned New
+ allocations.
+ 
+-Class value initialization and by-value arguments copy values. Scalar fields and
+-fixed arrays receive independent storage; embedded class values are copied
+-recursively. Pointer fields retain their referenced object/allocation. Assignment
++For copyable classes, value initialization and by-value arguments copy values.
++Scalar fields and fixed arrays receive independent storage; embedded class values
++are copied recursively. Pointer fields retain their referenced object/allocation. Assignment
+ copies into the existing destination object, so an existing reference to that
+ object remains valid. An explicit base value receives the base portion of a
+ derived value. Default copying does not invent a deep-copy policy for resources
+-held behind pointer fields; a resource-owning API must specify such a policy.
++held behind pointer fields. Resource-owning library classes use `NonCopyable`.
+ A type with immutable fields cannot be assigned through the generated mutable
+ assignment operation.
++
++ABI 7's `NonCopyable` class modifier rejects copying an existing owner,
++assignment, passing an existing owner by value and returning it by copy. The
++restriction propagates through base classes, value fields and class-value arrays.
++Fresh exact-class construction and fresh factory-result ownership transfer remain
++available. Borrow an existing owner through a typed pointer; see
++[NONCOPYABLE.md](NONCOPYABLE.md) for the full contract and exported-interface rules.
+ 
+ Normal scope exit, Return, Break and Continue destroy initialized automatic class
+ values in reverse order. Exceptions destroy values whose scopes are exited.
+@@ -231,13 +238,15 @@
+ constructors and field initializers while preserving the metadata needed for
+ checked access and eventual destruction.
+ 
+-Copy initialization, by-value arguments and returns, and Getall snapshots clone
+-each element into independent storage. Assignment and Setall write into the
+-existing destination elements, so references to an element, its fields and its
+-embedded buffers continue to refer to the assigned destination. Pointer members
++For copyable element classes, copy initialization, by-value arguments and returns,
++and Getall snapshots clone each element into independent storage. Assignment and
++Setall write into the existing destination elements, so references to an element,
++its fields and its embedded buffers continue to refer to the assigned destination. Pointer members
+ still preserve pointer semantics. A failing assignment provides a basic exception
+ guarantee: completed updates remain valid, but assignment is not transactional.
+ Const validation and recursive class-layout checks include class-array elements.
++NonCopyable restrictions also include these elements; an operation requiring a
++copy of an existing owner is rejected.
+ 
+ An array decays to a bounded `T*`; indexing, signed offsets, dereference, element
+ address-of, base-class views and virtual calls use the same live element identity.
+@@ -254,7 +263,7 @@
+ to an incompatible representation. The focused class-array suite and independent
+ Python state model exercise in-unit and separately compiled class helpers.
+ 
+-### Templates and ABI 6 metadata
++### Templates and ABI 7 metadata
+ 
+ A template declaration retains its type-parameter names, package and generic token
+ body. Each explicit specialization receives a canonical type key and a stable
+@@ -264,20 +273,22 @@
+ normal token, allocation and nesting limits also apply. Implicit template argument
+ deduction is not implemented.
+ 
+-ABI 6 interfaces include typed overload identity, canonical Const/Enum/Fptr type
++ABI 7 interfaces include typed overload identity, canonical Const/Enum/Fptr type
+ information, virtual declarations, Block fields, default argument expressions,
+ Operation and Hit declarations, Dynamic record identity, task-local global
+-storage, class-value array layout/lifetime helpers and generic template bodies.
++storage, class-value array layout/lifetime helpers, generic template bodies and
++explicit/effective NonCopyable class flags.
+ An imported generic body is instantiated by the consuming compiler; executed
+ concrete code remains PBC. If an archive already exports the same concrete
+ specialization, the consumer reuses
+ that declaration and bytecode instead of generating a duplicate class. A
+ library containing only uninstantiated templates has a harmless bytecode anchor and
+-its generic interface. ABI 6 adds typed formatting tags and generated collection
+-lifetime helpers used by the updated compiler, bridge and Sys API. ABI 5 and
+-earlier interfaces, and native interfaces, are not interchangeable with these
+-modules. Rebuild the tool images, libraries and consumer archives together when
+-the module ABI changes; the EXZ container format remains version 2.
++its generic interface. ABI 6 introduced the typed formatting tags and generated
++collection lifetime helpers retained by the current compiler, bridge and Sys API.
++ABI 6 and earlier interfaces, and native interfaces, are not interchangeable with
++these modules. The runtime rejects older module ABIs. Rebuild the tool images,
++libraries and consumer archives together for ABI 7; the EXZ container format
++remains version 2.
+ 
+ ### Dynamic records, storage and dispatch
+ 
+@@ -353,7 +364,8 @@
+ cin chains are available without a Plugin declaration. Explicit local, field,
+ global or function declarations with those names take precedence. An implicit
+ output chain evaluates its format and values once in source order and retains
+-the format pointer. Zero or multiple values use ABI 6's strict typed formatter.
++the format pointer. Zero or multiple values use the strict typed formatter
++introduced in ABI 6.
+ Exactly one value retains the legacy one-conversion path: default output for an
+ empty format, literal prefix/suffix, escaped percent, fixed width/precision and
+ a format shorter than 240 bytes. A literal-only legacy format may ignore that
+@@ -425,7 +437,7 @@
+ The original implementation audit in `ORIGINAL-LANGUAGE-BOUNDARIES.md` separates
+ unimplemented historical grammar from actual source and execution-profile
+ differences. Complete supplied-test replay is not exhaustive language parity.
+-The additional ABI 6 output coverage does not remove the
++The output extension introduced in ABI 6 does not remove the
+ `ORIGINAL_LANGUAGE_PARITY` release blocker: bounded managed output/input and
+ cooperative task scheduling still differ from the historical native profile.
+ 
+--- a/docs/FORMATTED-OUTPUT.md
++++ b/docs/FORMATTED-OUTPUT.md
+@@ -1,8 +1,9 @@
+-# Typed formatted output in CMotive interpreter 0.7
+-
+-This document describes the implemented 0.7.0-dev / module ABI 6 output
+-interface. It covers the implicit console syntax, ordinary `Sys::IO` classes,
+-exported library overloads, and the checked compiler/VM boundary. It does not
++# Typed formatted output in CMotive interpreter 0.8
++
++This document describes the implemented 0.8.0-dev / module ABI 7 output
++interface, introduced in 0.7 / ABI 6 and retained in this edition. It covers the
++implicit console syntax, ordinary `Sys::IO` classes, exported library overloads,
++and the checked compiler/VM boundary. It does not
+ claim complete native variadic compatibility or production promotion. The
+ current decision and executed scope remain in
+ [PRODUCTION-READINESS.json](../PRODUCTION-READINESS.json) and
+@@ -244,8 +245,8 @@
+ - Bare `cout.write(a, b)` without a matching format does not guess how to join
+   its values. It fails the new exact-consumption check.
+ 
+-This compatibility split is intentional for 0.7. It does not make ordinary
+-declared methods variadic. [Compiler routing](../src/compiler.c),
++This compatibility split was introduced in 0.7 and remains in 0.8. It does not
++make ordinary declared methods variadic. [Compiler routing](../src/compiler.c),
+ [legacy compatibility controls](../tests/test_formatted_output.py),
+ [ordinary Sys tests](../tests/test_sys_stdlib.py).
+ 
+@@ -276,8 +277,9 @@
+ This prints `42:linked` followed by a newline. Overload selection follows the
+ declared Fptr signature, including the Const collection parameter. Imported
+ Formatter/OStream methods and qualified Stdio forwarding overloads are also
+-tested without source headers. ABI 6 libraries and their consumers must be
+-rebuilt together; old module ABIs are rejected.
++tested without source headers. The current tool images, libraries and their
++consumers must use ABI 7. Rebuild ABI 6 and earlier archives together; older
++module ABIs are rejected. EXZ container format 2 remains unchanged.
+ [Header-free execution](../tests/test_format_library.py),
+ [ABI contract](EXZ-FORMAT.md).
+ 
+@@ -307,7 +309,7 @@
+ [test_host_services.c](../tests/test_host_services.c). Candidate focused runs
+ are diagnostic evidence; final integrated execution must use the current
+ compiler, VM, host services, command images, libraries and test identities.
+-The source-order regression introduced during this batch remains part of that
+-required final rerun. Consult the current verification/readiness reports for
+-the executed aggregate, sanitizer, race, distribution and native-platform
++The source-order regression introduced during the historical 0.7 batch remains
++part of current qualification. Consult the current verification/readiness reports
++for the executed aggregate, sanitizer, race, distribution and native-platform
+ decisions. This API document itself is not a successful qualification receipt.
+--- a/docs/SYS-STDLIB.md
++++ b/docs/SYS-STDLIB.md
+@@ -16,8 +16,8 @@
+ is rejected before its initialization code executes. EXZ uses XZ compression and
+ the same 4096-byte padding and verification rules as the core library.
+ 
+-This API description follows 0.7.0-dev / module ABI 6. Tool images, libraries and
+-consumer archives must be rebuilt together; ABI 5 and earlier modules cannot be
++This API description follows 0.8.0-dev / module ABI 7. Tool images, libraries and
++consumer archives must be rebuilt together; ABI 6 and earlier modules cannot be
+ mixed with this runtime. EXZ container format 2 remains unchanged. The current
+ build's qualification outcomes belong to [VERIFICATION.md](../VERIFICATION.md)
+ and its receipts, not to this API description.
+@@ -56,6 +56,14 @@
+ | `Sys::Wide` | `Wide16String`, `Wide32String`; checked 16/32-bit code-unit length, comparison, copy, concatenate and search |
+ | `Sys::Math` | `Math`, `MathExtended` and original functional APIs; Double math, Float32 variants, exact Ldouble math, classification, checked integer helpers, reference outputs |
+ | `Sys::Net` | `Socket`, `Net`; TCP/UDP, IPv4/IPv6, raw/ICMP creation, managed send/receive, bind/connect/listen/accept, timeouts and nonblocking mode |
++| `Sys::Network` | `Network`, `HTTPClient`, `SMTPClient`, `POP3Client`, `IMAPClient`, `TelnetClient`; bounded HTTP/1.x, HTTP/2 and HTTP/3 transfers, mail clients and Telnet exchange. IMAP covers selected retrieval/command operations, not complete IMAP4rev2 conformance. [API and limits](NETWORK-CLIENTS.md). |
++| `Sys::SSH` | `Session`, `Channel`; SSHv2 server verification, password/key authentication and bounded channel I/O. [API and limits](SSH-SNMP.md#sshv2-api). |
++| `Sys::SNMP` | `Client`, `Response`; numeric-OID SNMPv1/v2c and v3 SHA-256/AES-128 authPriv requests, typed values and retained responses. [API and limits](SSH-SNMP.md#snmp-api). |
++| `Sys::TLS` | `TLSConnection`, `TLSListener`; verified TLS 1.2/1.3 connections, server listeners and bounded binary I/O; obsolete SSL is excluded. [Transport contract](TLS-QUIC.md). |
++| `Sys::QUIC` | `QUICConnection`, `QUICListener`, `QUICStream`; native QUIC connections/listeners and explicit bidirectional or unidirectional streams, separate from HTTP/3 framing. [Transport contract](TLS-QUIC.md#quic-streams). |
++| `Sys::Web` | `Web`, `FormFields`, `HttpHeaders`; strict URL/form codecs, ordered duplicate fields, HTML escaping, validated headers, cookies and deterministic MIME/status helpers. [API and limits](WEB-BACKEND.md). |
++| `Sys::Backend` | `Crypto`, `Compression`; secure random bytes, SHA-256/SHA-512, HMAC, PBKDF2-HMAC-SHA256, constant-time equality and bounded zlib/gzip compression. [API and limits](BACKEND-SERVICES.md). |
++| `Sys::Database` | `SQLiteConnection`, `SQLiteStatement`; bounded embedded-SQLite subset with one prepared SQL statement, typed bindings, row access and explicit SQL transactions; native extension loading is unavailable. [API and limits](DATABASE.md). |
+ | `Sys::Thread` | `Thread`, `Threading`; managed callback start/join/detach/current/yield, plus OS sleep services |
+ | `Sys::Locks` | `Mutex`, `RecursiveMutex`, `RwLock`, `SpinLock`, `ConditionVariable`, `Semaphore`; scheduler-aware synchronization and timed waits |
+ | `Sys::Logging` | `Logger` and original functional APIs; level filtering and diagnostic-stream output |
+@@ -76,18 +84,21 @@
+ 
+ ## Managed host boundary
+ 
+-`src/host_intrinsics.def` is the shared compiler/runtime descriptor registry.
+-`src/host_services.h` defines the VM-independent C boundary. The compiler checks
++`src/host_intrinsics.def` is the shared compiler/runtime descriptor registry. It
++includes the Web, transfer, SSH, SNMP, TLS, QUIC, Backend and Database extension
++descriptor files. `src/host_services.h` defines the VM-independent C boundary;
++`src/host_extensions.h` supplies the shared context-bound resource, returned-string
++and error helpers used by those extension dispatchers. The compiler checks
+ arguments before emitting a call to the registered Parrot bridge, which validates
+ the runtime values again.
+ 
+ Scalar arguments are signed 64-bit integers, binary64 numbers, or exact extended
+ precision values carried by the `l` descriptor. Existing fixed operations can
+ also carry a Uint64 bit pattern in the integer carrier when the descriptor's
+-operation explicitly requires unsigned interpretation. ABI 6's typed formatting
+-tail distinguishes signed and unsigned values with explicit `I64` and `U64` tags;
+-it does not reinterpret a high unsigned value as negative. Strings are bounded,
+-NUL-terminated managed Char arrays.
++operation explicitly requires unsigned interpretation. The typed formatting
++tail introduced in ABI 6 distinguishes signed and unsigned values with explicit
++`I64` and `U64` tags; it does not reinterpret a high unsigned value as negative.
++Strings are bounded, NUL-terminated managed Char arrays.
+ Byte buffers are snapshots of managed Char/Uchar allocations, with write-back only
+ for explicitly mutable parameters. Reference outputs address one checked managed
+ numeric cell. Native handles are registry identifiers inside tagged managed
+@@ -105,6 +116,13 @@
+ it never carries a native memory address. A socket identifier is usable only in
+ the interpreter context that created it.
+ 
++Resource-owning classes use ABI 7's `NonCopyable` contract. Existing owners cannot
++be copied, assigned, passed by value or returned by copy; use typed pointers to
++borrow them. Fresh exact-class construction and factory-result ownership transfer
++remain available. The restriction propagates through owning value fields, arrays
++and bases; see [NONCOPYABLE.md](NONCOPYABLE.md). Ordinary copyable values, including
++`FormatArguments`, retain their documented value-copy behavior.
++
+ ### String ownership
+ 
+ `CString.Duplicate`, `Trim`, `ToUpper`, `ToLower` and the corresponding allocating
+@@ -123,7 +141,8 @@
+ 
+ ### Formatting and input
+ 
+-ABI 6 adds ordinary managed collection overloads alongside the original API.
++ABI 6 introduced ordinary managed collection overloads alongside the original API;
++ABI 7 retains them.
+ `FormatArguments` captures up to 32 values through `Add(Int)`, `Add(Uint)`,
+ `Add(Double)`, `Add(Ldouble)` and `Add(Char*)`. `Add` returns the collection
+ pointer for chaining. `Count`, `Capacity`, `Empty` and `Clear` expose its bounded
+@@ -200,9 +219,9 @@
+ partial or overflowing value. ReadString cannot write past its managed allocation;
+ an oversized token is consumed and reports failure. Input `Expect` accepts the
+ supported string/integer/floating conversion selectors; it cannot authorize an
+-unbounded native format operation. ABI 6 does not add native variadic Scanf or
+-arbitrary multi-destination input. Character case/classification helpers use
+-portable ASCII rules; Wide methods operate on code units rather than Unicode
++unbounded native format operation. This interface does not add native variadic
++Scanf or arbitrary multi-destination input. Character case/classification helpers
++use portable ASCII rules; Wide methods operate on code units rather than Unicode
+ normalization or locale collation.
+ 
+ ### Extended precision
+--- a/docs/SSH-SNMP.md
++++ b/docs/SSH-SNMP.md
+@@ -23,7 +23,19 @@
+ 
+ Ordinary protocol/transport failure returns `False`, `Null`, or `-1`, according to the method. `cmotive_sys_error_last()` exposes the saved platform error number. A successful operation does not automatically clear an earlier error. Invalid argument ranges, malformed OIDs, wrong resource types, and stale capabilities raise a runtime error before continuing. Do not interpret a stale `LastError` after a successful return as a failure of that operation.
+ 
+-Each owner class has a destructor and `Close()`. Calling `Close()` again on the same owner is harmless because the owner clears its field first. Copying an open owner by value is unsupported: it aliases the capability without transferring ownership, and subsequent use of the copied owner can raise a stale-handle error. Pass `Session`, `Channel`, `Client`, and `Response` by reference. Closing one interpreter cleans up all remaining resources. Returned text is an independent managed string snapshot; binary data is copied into an explicitly bounded CMotive buffer.
++Each owner class has a destructor and `Close()`. Calling `Close()` again on the
++same owner is harmless because the owner clears its field first. `Session`,
++`Channel`, `Client` and `Response` are `NonCopyable`: the ABI 7 compiler rejects
++copying an existing owner, assignment, passing an existing owner by value and
++returning it by copy. This also applies through enclosing values and arrays,
++before opening a resource and after closing it. Fresh exact-class construction
++and fresh factory-result ownership transfer remain available. Pass existing
++owners by typed pointer; see [NONCOPYABLE.md](NONCOPYABLE.md).
++
++Explicit misuse of a closed, stale or wrong-kind raw capability still fails
++host validation. Closing one interpreter cleans up all remaining resources.
++Returned text is an independent managed string snapshot; binary data is copied
++into an explicitly bounded CMotive buffer.
+ 
+ ## SSHv2 API
+ 

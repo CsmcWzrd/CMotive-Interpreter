@@ -1,0 +1,370 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_ALGORITHMS_HMOT
+#define CMOTIVE_SYS_ALGORITHMS_HMOT
+Package Sys::Algorithms {
+// Sorting/searching executes entirely as CMotive bytecode over managed Int arrays.
+Void cmotive_lib_algorithms_quick_range data : Int* low : Int high : Int () {
+    While (low < high) {
+        pivot : Int = data[low + (high-low)/2]; left : Int = low; i : Int = low; right : Int = high;
+        While (i <= right) {
+            If (data[i] < pivot) { tmp : Int = data[left]; data[left] = data[i]; data[i] = tmp; left++; i++; }
+            Elif (data[i] > pivot) { tmp : Int = data[right]; data[right] = data[i]; data[i] = tmp; right--; }
+            Else { i++; }
+        }
+        If (left-low < high-right) { If (low < left-1) { cmotive_lib_algorithms_quick_range(data, low, left-1); } low = right+1; }
+        Else { If (right+1 < high) { cmotive_lib_algorithms_quick_range(data, right+1, high); } high = left-1; }
+    }
+}
+Void cmotive_lib_algorithms_sort_quick_i64 data : Int* n : Uint () {
+    If (data == Null || n < 2) { Return; }
+    cmotive_lib_algorithms_quick_range(data, 0, (Int)n-1);
+}
+Void cmotive_lib_algorithms_sort_heap_i64 data : Int* n : Uint () {
+    If (data == Null || n < 2) { Return; }
+    start : Uint = n/2; end : Uint = n;
+    While (end > 1) {
+        If (start > 0) { start--; } Else { end--; tmp : Int = data[0]; data[0] = data[end]; data[end] = tmp; }
+        node : Uint = start;
+        While (node < end/2) {
+            child : Uint = 2*node+1;
+            If (child+1 < end && data[child] < data[child+1]) { child++; }
+            If (data[node] >= data[child]) { Break; }
+            tmp : Int = data[node]; data[node] = data[child]; data[child] = tmp; node = child;
+        }
+    }
+}
+Void cmotive_lib_algorithms_sort_merge_i64 data : Int* n : Uint () {
+    If (data == Null || n < 2) { Return; }
+    workspace : Int* = New Int[n]; width : Uint = 1;
+    While (width < n) {
+        base : Uint = 0;
+        While (base < n) {
+            mid : Uint = base+width; If (mid > n) { mid = n; }
+            end : Uint = mid+width; If (end > n) { end = n; }
+            i : Uint = base; j : Uint = mid; k : Uint = base;
+            While (k < end) { If (i < mid && (j >= end || data[i] <= data[j])) { workspace[k] = data[i]; i++; } Else { workspace[k] = data[j]; j++; } k++; }
+            base = end;
+        }
+        k : Uint = 0; While (k < n) { data[k] = workspace[k]; k++; }
+        If (width > n/2) { Break; } width *= 2;
+    }
+    Delete workspace;
+}
+Void cmotive_lib_algorithms_sort_insertion_i64 data : Int* n : Uint () {
+    If (data == Null) { Return; } i : Uint = 1;
+    While (i < n) { value : Int = data[i]; j : Uint = i; While (j > 0 && data[j-1] > value) { data[j] = data[j-1]; j--; } data[j] = value; i++; }
+}
+Void cmotive_lib_algorithms_sort_selection_i64 data : Int* n : Uint () {
+    If (data == Null) { Return; } i : Uint = 0;
+    While (i < n) { best : Uint = i; j : Uint = i+1; While (j < n) { If (data[j] < data[best]) { best = j; } j++; } tmp : Int = data[i]; data[i] = data[best]; data[best] = tmp; i++; }
+}
+Void cmotive_lib_algorithms_sort_bubble_i64 data : Int* n : Uint () {
+    If (data == Null) { Return; } end : Uint = n;
+    While (end > 1) { changed : Boolean = False; j : Uint = 1; While (j < end) { If (data[j-1] > data[j]) { tmp : Int = data[j-1]; data[j-1] = data[j]; data[j] = tmp; changed = True; } j++; } If (!changed) { Return; } end--; }
+}
+Void cmotive_lib_algorithms_sort_shell_i64 data : Int* n : Uint () {
+    If (data == Null) { Return; } gap : Uint = n/2;
+    While (gap > 0) { i : Uint = gap; While (i < n) { value : Int = data[i]; j : Uint = i; While (j >= gap && data[j-gap] > value) { data[j] = data[j-gap]; j -= gap; } data[j] = value; i++; } gap /= 2; }
+}
+Void cmotive_lib_algorithms_sort_comb_i64 data : Int* n : Uint () {
+    If (data == Null || n < 2) { Return; } gap : Uint = n; changed : Boolean = True;
+    While (gap > 1 || changed) { gap = (gap*10)/13; If (gap < 1) { gap = 1; } changed = False; i : Uint = 0;
+        While (i+gap < n) { If (data[i] > data[i+gap]) { tmp : Int = data[i]; data[i] = data[i+gap]; data[i+gap] = tmp; changed = True; } i++; }
+    }
+}
+Void cmotive_lib_algorithms_sort_gnome_i64 data : Int* n : Uint () {
+    If (data == Null) { Return; } i : Uint = 1;
+    While (i < n) { If (i == 0 || data[i-1] <= data[i]) { i++; } Else { tmp : Int = data[i]; data[i] = data[i-1]; data[i-1] = tmp; i--; } }
+}
+Void cmotive_lib_algorithms_radix_range data : Int* low : Int high : Int bit : Int32 () {
+    If (low >= high || bit < 0) { Return; }
+    left : Int = low; right : Int = high;
+    While (left <= right) {
+        While (left <= right && ((((Uint)data[left] ^ 0x8000000000000000) >> bit) & 1) == 0) { left++; }
+        While (left <= right && ((((Uint)data[right] ^ 0x8000000000000000) >> bit) & 1) != 0) { right--; }
+        If (left < right) { tmp : Int = data[left]; data[left] = data[right]; data[right] = tmp; left++; right--; }
+    }
+    cmotive_lib_algorithms_radix_range(data,low,right,bit-1);
+    cmotive_lib_algorithms_radix_range(data,left,high,bit-1);
+}
+Void cmotive_lib_algorithms_sort_radix_i64 data : Int* n : Uint () {
+    If (data == Null || n < 2) { Return; } cmotive_lib_algorithms_radix_range(data,0,(Int)n-1,63);
+}
+Void cmotive_lib_algorithms_sort_counting_i64 data : Int* n : Uint () {
+    If (data == Null || n < 2) { Return; }
+    smallest : Int = data[0]; largest : Int = data[0]; i : Uint = 1;
+    While (i < n) { If (data[i] < smallest) { smallest = data[i]; } If (data[i] > largest) { largest = data[i]; } i++; }
+    difference : Uint = (Uint)largest-(Uint)smallest;
+    If (difference >= 1048576) { cmotive_lib_algorithms_sort_heap_i64(data,n); Return; }
+    span : Uint = difference+1; counts : Uint* = New Uint[span]; i = 0;
+    While (i < n) { counts[(Uint)data[i]-(Uint)smallest]++; i++; }
+    bucket : Uint = 0; i = 0; While (bucket < span) { While (counts[bucket] > 0) { data[i] = (Int)((Uint)smallest+bucket); counts[bucket]--; i++; } bucket++; }
+    Delete counts;
+}
+Int cmotive_lib_algorithms_binary_range data : Int* low : Uint high : Uint needle : Int () {
+    While (low < high) { mid : Uint = low+(high-low)/2; If (data[mid] < needle) { low = mid+1; } Else { high = mid; } } Return (Int)low;
+}
+Int cmotive_lib_algorithms_binary_search_i64 data : Int* n : Uint needle : Int () {
+    If (data == Null) { Return -1; } index : Int = cmotive_lib_algorithms_binary_range(data,0,n,needle);
+    If ((Uint)index < n && data[index] == needle) { Return index; } Return -1;
+}
+Int cmotive_lib_algorithms_linear_search_i64 data : Int* n : Uint needle : Int () {
+    If (data == Null) { Return -1; } i : Uint = 0; While (i < n) { If (data[i] == needle) { Return (Int)i; } i++; } Return -1;
+}
+Int cmotive_lib_algorithms_jump_search_i64 data : Int* n : Uint needle : Int () {
+    If (data == Null || n == 0) { Return -1; } step : Uint = 1;
+    While ((step+1)*(step+1) <= n) { step++; }
+    low : Uint = 0; high : Uint = step; If (high > n) { high = n; }
+    While (high < n && data[high-1] < needle) { low = high; high += step; If (high > n) { high = n; } }
+    While (low < high) { If (data[low] == needle) { Return (Int)low; } If (data[low] > needle) { Return -1; } low++; } Return -1;
+}
+Int cmotive_lib_algorithms_exponential_search_i64 data : Int* n : Uint needle : Int () {
+    If (data == Null || n == 0) { Return -1; } bound : Uint = 1;
+    While (bound < n && data[bound] < needle) { bound *= 2; }
+    high : Uint = bound+1; If (high > n) { high = n; }
+    index : Int = cmotive_lib_algorithms_binary_range(data,bound/2,high,needle);
+    If ((Uint)index < n && data[index] == needle) { Return index; } Return -1;
+}
+Int cmotive_lib_algorithms_interpolation_search_i64 data : Int* n : Uint needle : Int () {
+    If (data == Null || n == 0) { Return -1; } low : Uint = 0; high : Uint = n-1;
+    While (low <= high && needle >= data[low] && needle <= data[high]) {
+        If (data[low] == needle) { Return (Int)low; }
+        If (data[low] == data[high]) { Return -1; }
+        denominator : Double = (Double)data[high]-(Double)data[low];
+        If (denominator <= 0) { Return cmotive_lib_algorithms_binary_search_i64(data,n,needle); }
+        fraction : Double = ((Double)needle-(Double)data[low])/denominator;
+        estimate : Double = fraction*(Double)(high-low);
+        offset : Uint = (Uint)estimate; If (offset > high-low) { offset = high-low; }
+        middle : Uint = low+offset;
+        If (data[middle] == needle) { Return (Int)middle; }
+        If (data[middle] < needle) { low = middle+1; }
+        Else { If (middle == 0) { Return -1; } high = middle-1; }
+    } Return -1;
+}
+Int32 cmotive_lib_algorithms_is_sorted_i64 data : Int* n : Uint () {
+    If (data == Null) { Return n == 0; } i : Uint = 1; While (i < n) { If (data[i-1] > data[i]) { Return 0; } i++; } Return 1;
+}
+Void cmotive_lib_algorithms_reverse_i64 data : Int* n : Uint () {
+    If (data == Null || n < 2) { Return; } i : Uint = 0; j : Uint = n-1;
+    While (i < j) { tmp : Int = data[i]; data[i] = data[j]; data[j] = tmp; i++; j--; }
+}
+Void cmotive_lib_algorithms_rotate_left_i64 data : Int* n : Uint by : Uint () {
+    If (data == Null || n == 0) { Return; } by %= n;
+    cmotive_lib_algorithms_reverse_i64(data,by); cmotive_lib_algorithms_reverse_i64(data+by,n-by); cmotive_lib_algorithms_reverse_i64(data,n);
+}
+Uint cmotive_lib_algorithms_unique_i64 data : Int* n : Uint () {
+    If (data == Null || n == 0) { Return 0; } output : Uint = 1; i : Uint = 1;
+    While (i < n) { If (data[i] != data[output-1]) { data[output] = data[i]; output++; } i++; } Return output;
+}
+Int cmotive_lib_algorithms_min_i64 a : Int b : Int () { Return a < b ? a : b; }
+Int cmotive_lib_algorithms_max_i64 a : Int b : Int () { Return a > b ? a : b; }
+Int32 cmotive_lib_algorithms_compare_i32 a : Int32 b : Int32 () { Return a < b ? -1 : a > b ? 1 : 0; }
+
+
+Class
+Algorithms
+{
+    Public
+    {
+        Void
+        QuickSort
+        data : Int*
+        count : Uint
+        ()
+        {
+            cmotive_lib_algorithms_sort_quick_i64(data, count);
+        }
+        Void
+        HeapSort
+        data : Int*
+        count : Uint
+        ()
+        {
+            cmotive_lib_algorithms_sort_heap_i64(data, count);
+        }
+        Void
+        MergeSort
+        data : Int*
+        count : Uint
+        ()
+        {
+            cmotive_lib_algorithms_sort_merge_i64(data, count);
+        }
+        Void
+        InsertionSort
+        data : Int*
+        count : Uint
+        ()
+        {
+            cmotive_lib_algorithms_sort_insertion_i64(data, count);
+        }
+        Void
+        SelectionSort
+        data : Int*
+        count : Uint
+        ()
+        {
+            cmotive_lib_algorithms_sort_selection_i64(data, count);
+        }
+        Void
+        BubbleSort
+        data : Int*
+        count : Uint
+        ()
+        {
+            cmotive_lib_algorithms_sort_bubble_i64(data, count);
+        }
+        Void
+        ShellSort
+        data : Int*
+        count : Uint
+        ()
+        {
+            cmotive_lib_algorithms_sort_shell_i64(data, count);
+        }
+        Void
+        CombSort
+        data : Int*
+        count : Uint
+        ()
+        {
+            cmotive_lib_algorithms_sort_comb_i64(data, count);
+        }
+        Void
+        GnomeSort
+        data : Int*
+        count : Uint
+        ()
+        {
+            cmotive_lib_algorithms_sort_gnome_i64(data, count);
+        }
+        Void
+        RadixSort
+        data : Int*
+        count : Uint
+        ()
+        {
+            cmotive_lib_algorithms_sort_radix_i64(data, count);
+        }
+        Void
+        CountingSort
+        data : Int*
+        count : Uint
+        ()
+        {
+            cmotive_lib_algorithms_sort_counting_i64(data, count);
+        }
+        Int
+        BinarySearch
+        data : Int*
+        count : Uint
+        value : Int
+        ()
+        {
+            Return cmotive_lib_algorithms_binary_search_i64(data, count, value);
+        }
+        Int
+        LinearSearch
+        data : Int*
+        count : Uint
+        value : Int
+        ()
+        {
+            Return cmotive_lib_algorithms_linear_search_i64(data, count, value);
+        }
+        Int
+        JumpSearch
+        data : Int*
+        count : Uint
+        value : Int
+        ()
+        {
+            Return cmotive_lib_algorithms_jump_search_i64(data, count, value);
+        }
+        Int
+        ExponentialSearch
+        data : Int*
+        count : Uint
+        value : Int
+        ()
+        {
+            Return cmotive_lib_algorithms_exponential_search_i64(data, count, value);
+        }
+        Int
+        InterpolationSearch
+        data : Int*
+        count : Uint
+        value : Int
+        ()
+        {
+            Return cmotive_lib_algorithms_interpolation_search_i64(data, count, value);
+        }
+        Boolean
+        IsSorted
+        data : Int*
+        count : Uint
+        ()
+        {
+            Return cmotive_lib_algorithms_is_sorted_i64(data, count);
+        }
+        Void
+        Reverse
+        data : Int*
+        count : Uint
+        ()
+        {
+            cmotive_lib_algorithms_reverse_i64(data, count);
+        }
+        Void
+        RotateLeft
+        data : Int*
+        count : Uint
+        by : Uint
+        ()
+        {
+            cmotive_lib_algorithms_rotate_left_i64(data, count, by);
+        }
+        Uint
+        Unique
+        data : Int*
+        count : Uint
+        ()
+        {
+            Return cmotive_lib_algorithms_unique_i64(data, count);
+        }
+        Int
+        Min
+        a : Int
+        b : Int
+        ()
+        {
+            Return cmotive_lib_algorithms_min_i64(a, b);
+        }
+        Int
+        Max
+        a : Int
+        b : Int
+        ()
+        {
+            Return cmotive_lib_algorithms_max_i64(a, b);
+        }
+        Int32
+        Compare
+        a : Int32
+        b : Int32
+        ()
+        {
+            Return cmotive_lib_algorithms_compare_i32(a, b);
+        }
+    }
+};
+
+
+// Package-level compatibility names from the original compiler lowering table.
+Int MinI64 a : Int b : Int () { Return cmotive_lib_algorithms_min_i64(a,b); }
+Int MaxI64 a : Int b : Int () { Return cmotive_lib_algorithms_max_i64(a,b); }
+Int32 CompareI32 a : Int32 b : Int32 () { Return cmotive_lib_algorithms_compare_i32(a,b); }
+
+}
+#endif
+#####CMotive-End

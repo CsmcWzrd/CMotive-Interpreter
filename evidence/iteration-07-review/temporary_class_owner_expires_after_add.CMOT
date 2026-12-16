@@ -1,0 +1,8 @@
+#####CMotive
+Plugin Sys::IO;
+Class Text{Public{bytes:Char[4]="abc";Block}};
+Text Make(){owner:Text;Return owner;}
+I32 main(){values:FormatArguments;values.Add(Make().bytes);handled:I32=0;
+Try{Printf("prefix=%s",&values);}Catchall{handled=1;}
+If(handled!=1){Return 96;}Println("temporary-owner-rejected");Return 0;}
+#####CMotive-End

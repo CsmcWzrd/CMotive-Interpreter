@@ -1,0 +1,14 @@
+rm -f /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib/libz.a
+cp libz.a /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib
+chmod 644 /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib/libz.a
+cp libz.so.1.4 /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib
+chmod 755 /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib/libz.so.1.4
+rm -f /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/share/man/man3/zlib.3
+cp zlib.3 /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/share/man/man3
+chmod 644 /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/share/man/man3/zlib.3
+rm -f /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib/pkgconfig/zlib.pc
+cp zlib.pc /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib/pkgconfig
+chmod 644 /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/lib/pkgconfig/zlib.pc
+rm -f /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/include/zlib.h /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/include/zconf.h
+cp zlib.h zconf.h /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/include
+chmod 644 /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/include/zlib.h /workspace/scratch/59e80f5ccddf/network-dependency-work/prefix/include/zconf.h

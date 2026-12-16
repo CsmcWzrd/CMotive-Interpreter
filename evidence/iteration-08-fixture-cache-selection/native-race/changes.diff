@@ -1,0 +1,61 @@
+--- before/tools/native_evidence.py
++++ after/tools/native_evidence.py
+@@ -610,7 +610,8 @@
+     paths += [path for path in (root / "tests").glob("*")
+               if path.is_file() and path.suffix in {".py", ".c"}]
+     paths += [path for path in (root / "tests/fixtures").rglob("*")
+-              if path.is_file() and path.suffix != ".pyc" and "__pycache__" not in path.parts]
++              if path.is_file() and path.suffix not in {".pyc", ".pyo"}
++              and "__pycache__" not in path.relative_to(root / "tests/fixtures").parts[:-1]]
+     paths += [path for path in (root / "vendor").glob("*")
+               if path.is_file() and path.suffix in {".zip", ".patch", ".json"}]
+     paths += [root / name for name in ("Makefile", "CMakeLists.txt", "CMakePresets.json", "LICENSE")]
+--- before/tools/qualify_race.py
++++ after/tools/qualify_race.py
+@@ -178,7 +178,9 @@
+         for directory in ('src', 'stdlib', 'tools', 'examples'):
+             paths += [p for p in (ROOT / directory).rglob('*') if p.is_file() and p.suffix not in {'.exz', '.pyc'} and '__pycache__' not in p.parts]
+         paths += [p for p in (ROOT / 'tests').glob('*') if p.is_file() and p.suffix in {'.py', '.c'}]
+-        paths += [p for p in (ROOT / 'tests/fixtures').rglob('*') if p.is_file() and p.suffix != '.pyc' and '__pycache__' not in p.parts]
++        paths += [p for p in (ROOT / 'tests/fixtures').rglob('*')
++                  if p.is_file() and p.suffix not in {'.pyc', '.pyo'}
++                  and '__pycache__' not in p.relative_to(ROOT / 'tests/fixtures').parts[:-1]]
+         paths += [p for p in (ROOT / 'vendor').glob('*') if p.is_file() and p.suffix in {'.zip', '.patch', '.json'}]
+         paths += [ROOT / name for name in ('Makefile', 'CMakeLists.txt', 'CMakePresets.json', 'LICENSE')]
+         inputs = {}
+--- before/tests/test_native_evidence.py
++++ after/tests/test_native_evidence.py
+@@ -649,6 +649,33 @@
+         self.assertTrue(set(expected).issubset(paths))
+         self.assertFalse(set(excluded) & paths)
+ 
++    def test_fixture_cache_exclusion_preserves_literal_names_and_binary_inputs(self):
++        expected = {"peer.py", "data.bin", "upper.PYC", "upper.PYO", "literal/__pycache__",
++                    "__pycache__-data/value.bin", "prefix__pycache__/value.bin",
++                    "__PYCACHE__/value.bin", "nested/peer.py", "nested/cache.pyc.bin"}
++        excluded = {"peer.pyc", "peer.pyo", "nested/peer.pyc", "nested/peer.pyo",
++                    "nested/__pycache__/peer.py", "nested/__pycache__/deep/data.bin",
++                    "other/__pycache__/upper.PYC"}
++        for location in ("fixture-selection", "ancestor/__pycache__/project"):
++            with self.subTest(location=location):
++                root = self.fixture.work / location
++                fixtures = root / "tests/fixtures"
++                for relative in expected | excluded:
++                    self.fixture.write(fixtures / relative, b"\x00\xff binary fixture\n")
++                before = {path.relative_to(fixtures).as_posix(): native.sha(path)
++                          for path in native.input_files(root)}
++                self.assertEqual(set(before), expected)
++                for relative in excluded:
++                    self.fixture.write(fixtures / relative, b"regenerated cache\n")
++                after = {path.relative_to(fixtures).as_posix(): native.sha(path)
++                         for path in native.input_files(root)}
++                self.assertEqual(after, before)
++                self.fixture.write(fixtures / "data.bin", b"\x00\x80 changed binary fixture\n")
++                changed = {path.relative_to(fixtures).as_posix(): native.sha(path)
++                           for path in native.input_files(root)}
++                self.assertEqual(set(changed), expected)
++                self.assertNotEqual(changed["data.bin"], before["data.bin"])
++
+     def test_explicit_native_tls_selection_cannot_hide_a_missing_case(self):
+         changed = copy.deepcopy(self.fixture.report)
+         row = next(item for item in changed["commands"] if item["name"] == "suite-tls-quic")

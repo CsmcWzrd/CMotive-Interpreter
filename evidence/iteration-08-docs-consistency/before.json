@@ -1,0 +1,21 @@
+{
+  "scope": "Before authorized live-guide corrections; fifth SSH/SNMP ownership guide captured immediately before its separately authorized edit; no product execution",
+  "source_fingerprint": "98a6647dfeb06336483407203172a99eee3038c787c0e49b55a15f1f4921f29a",
+  "test_fingerprint": "eae378863f73398234392d1aea0550bb9091af1e3e45b48a02c3fbb661e54571",
+  "docs_sha256": {
+    "docs/STANDARD-LIBRARY-SCOPE.md": "f21ed20b13c9a946a502f1c31ab38996f2fcc52d08849235c67b2593c66caaa9",
+    "docs/SUPPORTED-LANGUAGE.md": "801b06af2b6eac5b5b7574f1580e1243492cdc374e72f0a731ac7e63a58954c7",
+    "docs/FORMATTED-OUTPUT.md": "cd70d8a7f45f53ec40573da2c0994262200441a792a075f5d17bd3d70baf54a8",
+    "docs/SYS-STDLIB.md": "ec49d532db7ef26f43bbafdd797c828a37b35809affb171a790271f305ab62ad",
+    "docs/SSH-SNMP.md": "52ada38bc9edd5af223b6e9d55dda6e7968131de7209a8d2b444f30bd375dbe8"
+  },
+  "protected_sha256": {
+    "evidence/iteration-08-scenario-catalog-validation.json": "1fae6214353a0f06aa61cf97771b5447d07f2c01ab28c5488549a8aeb0932be9",
+    "docs/TEST-SCENARIOS.md": "0337fe57fa6bf0fef4d5e8930f8ced529a05e1ecfc4fa09a8725a1fed3af5032",
+    "docs/TEST-SCENARIOS.csv": "fb96addc3909f64343c4a13c099357a64b654c26a53af916ac760abaec2d58cf",
+    "tools/release_gate.py": "e07b1d57bbb4087da2af8a3b663fead8df3d6fa12ed021efc3534fca3b5a9c3c",
+    "tools/qualify_network.py": "3eb7676e8bed6b8f5c6b68dabadd115b4241e083caa1b43f86c558b7dac5b887",
+    "Makefile": "a4c88017993db83b0297aeebe395bcd6acddefafa7b42fa2e329a998fc4b4ef2",
+    "CMakeLists.txt": "aedbdd6e6664f39974efb635eb40030626fe8ba99f07b8327b29309c5261ae29"
+  }
+}

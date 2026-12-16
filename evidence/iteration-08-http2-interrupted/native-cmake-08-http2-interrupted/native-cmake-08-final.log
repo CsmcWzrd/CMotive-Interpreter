@@ -1,0 +1,26 @@
+Final frozen source/test identities: 98a6647dfeb06336483407203172a99eee3038c787c0e49b55a15f1f4921f29a 2b1b8017dbb06f628d9cad1baca27e7c12ab1c1ffe554316ab77ac5b437be2d5
+Parrot runtime: lib/libparrot.so.8.2.0 00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a
+Parrot runtime: vendor/parrot-master/blib/lib/libparrot.so.8.2.0 00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a
+Required native commands: 82 required suites: 33
+Qualification CPU affinity: [7, 8]
+Fresh final configure: ['/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/tools/cmake/cmake/data/bin/cmake', '-S', '/workspace/scratch/59e80f5ccddf/cmotive-interpreter', '-B', '/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/cmake-native-08-final', '-DCMAKE_BUILD_TYPE=Release', '-DCMOTIVE_ENABLE_TESTS=ON', '-DCMOTIVE_ENABLE_NETWORK=ON', '-DCMOTIVE_ALLOW_LZMA_ABI_SHIM=ON', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON', '-DPARROT_SOURCE_DIR=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master', '-DPARROT_LIBRARY=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0', '-DPARROT_RUNTIME=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0', '-DCMOTIVE_NETWORK_PREFIX=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install']
+-- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found Perl: /usr/bin/perl (found version "5.40.1")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Performing Test CMOTIVE_PARROT_SDK_MATCHES
+-- Performing Test CMOTIVE_PARROT_SDK_MATCHES - Success
+-- Parrot source: /workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master
+-- Parrot link library: /workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0
+-- Parrot runtime: /workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0
+-- Using liblzma ABI shim: ON
+-- Configuring done (2.5s)
+-- Generating done (0.1s)
+-- Build files have been written to: /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/cmake-native-08-final
+Native qualifier: ['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3', '-B', 'tools/qualify_native.py', '--build-dir', '/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/cmake-native-08-final', '--configuration', 'Release', '--output', '/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/native-Linux-x86_64-installation.json']

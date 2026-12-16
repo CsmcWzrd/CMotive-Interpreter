@@ -1,0 +1,36 @@
+{
+  "status": "FAIL",
+  "scope": "Linux native components; full Parrot ASan/UBSan",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.64"
+  },
+  "commands": [
+    {
+      "name": "compiler-version",
+      "command": [
+        "cc",
+        "--version"
+      ],
+      "exit": 0,
+      "seconds": 0.01,
+      "log": "evidence/native-components-compiler-version.log",
+      "log_sha256": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc"
+    }
+  ],
+  "components": [],
+  "blocked_checks": [],
+  "limitations": [
+    "Retained-allocation counters do not replace LeakSanitizer.",
+    "This suite does not establish race freedom or native support on other hosts.",
+    "The separate broad upstream suite includes its own skips, TODOs and host blocks."
+  ],
+  "source_fingerprint": "98a6647dfeb06336483407203172a99eee3038c787c0e49b55a15f1f4921f29a",
+  "test_fingerprint": "dbcad623116fe2b3c98a9fe39e23caf05e5633957a0150cc2fa6d7aa3121b16b",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "work_directory": "build/native-components-0pks6yyj",
+  "patch_manifest_sha256": "d0a72848b42985ab0598396585157af3272100b248661242b7eb842fa880ffe7",
+  "error": "canonical runtime differs from its SDK build",
+  "elapsed_seconds": 2.178
+}

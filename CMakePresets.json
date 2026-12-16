@@ -1,0 +1,154 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "native-base",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/native/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMOTIVE_ENABLE_TESTS": "ON"
+      }
+    },
+    {
+      "name": "linux-native",
+      "displayName": "Native Linux release",
+      "inherits": "native-base",
+      "generator": "Unix Makefiles",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      },
+      "cacheVariables": {
+        "CMOTIVE_ALLOW_LZMA_ABI_SHIM": "ON"
+      }
+    },
+    {
+      "name": "macos-native",
+      "displayName": "Native macOS release",
+      "inherits": "native-base",
+      "generator": "Unix Makefiles",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "CMAKE_PREFIX_PATH": "$env{CMOTIVE_LZMA_SDK}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}"
+      }
+    },
+    {
+      "name": "windows-vs2022-x64",
+      "displayName": "Native Windows x64 / Visual Studio 2022",
+      "inherits": "native-base",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "CMAKE_PREFIX_PATH": "$env{CMOTIVE_LZMA_SDK}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}"
+      }
+    },
+    {
+      "name": "linux-asan-ubsan",
+      "displayName": "Native Linux instrumented CMotive (instrument Parrot separately)",
+      "inherits": "linux-native",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMOTIVE_ENABLE_SANITIZERS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "linux-native",
+      "configurePreset": "linux-native",
+      "configuration": "Release",
+      "jobs": 4
+    },
+    {
+      "name": "macos-native",
+      "configurePreset": "macos-native",
+      "configuration": "Release",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2022-x64",
+      "configurePreset": "windows-vs2022-x64",
+      "configuration": "Release",
+      "jobs": 4
+    },
+    {
+      "name": "linux-asan-ubsan",
+      "configurePreset": "linux-asan-ubsan",
+      "configuration": "Debug",
+      "jobs": 4
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "linux-native",
+      "configurePreset": "linux-native",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    },
+    {
+      "name": "macos-native",
+      "configurePreset": "macos-native",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    },
+    {
+      "name": "windows-vs2022-x64",
+      "configurePreset": "windows-vs2022-x64",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    },
+    {
+      "name": "linux-asan-ubsan",
+      "configurePreset": "linux-asan-ubsan",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    }
+  ]
+}

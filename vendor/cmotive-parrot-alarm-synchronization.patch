@@ -1,0 +1,23 @@
+--- a/src/alarm.c
++++ b/src/alarm.c
+@@ -220,9 +220,18 @@
+     ASSERT_ARGS(Parrot_alarm_check)
+ 
+ #ifdef PARROT_HAS_THREADS
+-    if (*last_serial == alarm_serial)
++    UINTVAL serial;
++
++    /* CMotive 2026-12-08: the alarm worker updates this counter under
++       alarm_lock. Volatile alone cannot synchronize this reader. Capture
++       one locked snapshot so comparison and acknowledgement agree. */
++    LOCK(alarm_lock);
++    serial = alarm_serial;
++    UNLOCK(alarm_lock);
++
++    if (*last_serial == serial)
+         return 0;
+-    *last_serial = alarm_serial;
++    *last_serial = serial;
+     return 1;
+ #else
+     return (alarm_set_to <= Parrot_floatval_time());

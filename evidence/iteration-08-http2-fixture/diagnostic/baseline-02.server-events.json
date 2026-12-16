@@ -1,0 +1,90 @@
+[
+  {
+    "offset_ns": 1107623,
+    "kind": "vm_start"
+  },
+  {
+    "offset_ns": 37896987,
+    "kind": "tls_ready",
+    "alpn": "h2",
+    "tls_version": "TLSv1.3"
+  },
+  {
+    "offset_ns": 38549956,
+    "kind": "sendall",
+    "bytes": 51,
+    "hex": "00002a04000000000000010000100000020000000000040000ffff000500004000000800000000000300000064000600010000"
+  },
+  {
+    "offset_ns": 38612387,
+    "kind": "recv",
+    "bytes": 98,
+    "hex": "505249202a20485454502f322e300d0a0d0a534d0d0a0d0a0000120400000000000003000000640004000100000002000000000000040800000000003e7f00010000190105000000018287418b089d5c0b8170dc65f13eff04032f683253032a2f2a"
+  },
+  {
+    "offset_ns": 39597889,
+    "kind": "h2_event",
+    "event_type": "RemoteSettingsChanged",
+    "representation": "<RemoteSettingsChanged changed_settings:{ChangedSetting(setting=3, original_value=None, new_value=100), ChangedSetting(setting=4, original_value=65535, new_value=65536), ChangedSetting(setting=2, original_value=1, new_value=0)}>"
+  },
+  {
+    "offset_ns": 39601183,
+    "kind": "h2_event",
+    "event_type": "WindowUpdated",
+    "representation": "<WindowUpdated stream_id:0, delta:1048510465>"
+  },
+  {
+    "offset_ns": 39607199,
+    "kind": "h2_event",
+    "event_type": "RequestReceived",
+    "representation": "<RequestReceived stream_id:1, headers:[(':method', 'GET'), (':scheme', 'https'), (':authority', '127.0.0.1:39299'), (':path', '/h2'), ('accept', '*/*')]>"
+  },
+  {
+    "offset_ns": 39609047,
+    "kind": "h2_event",
+    "event_type": "StreamEnded",
+    "representation": "<StreamEnded stream_id:1>"
+  },
+  {
+    "offset_ns": 39614663,
+    "kind": "send_headers",
+    "stream_id": 1,
+    "headers": [
+      [
+        ":status",
+        "200"
+      ],
+      [
+        "content-length",
+        "7"
+      ]
+    ],
+    "options": {}
+  },
+  {
+    "offset_ns": 39722219,
+    "kind": "send_data",
+    "stream_id": 1,
+    "bytes": 7,
+    "hex": "68322d626f6479",
+    "options": {
+      "end_stream": true
+    }
+  },
+  {
+    "offset_ns": 39756701,
+    "kind": "sendall",
+    "bytes": 38,
+    "hex": "000000040100000000000004010400000001885c817700000700010000000168322d626f6479"
+  },
+  {
+    "offset_ns": 39787368,
+    "kind": "handler_return",
+    "decrypted_pending": 0
+  },
+  {
+    "offset_ns": 46837599,
+    "kind": "vm_exit",
+    "exit": 1
+  }
+]

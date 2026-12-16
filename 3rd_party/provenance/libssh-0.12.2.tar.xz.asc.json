@@ -1,0 +1,31 @@
+{
+  "name": "libssh-0.12.2.tar.xz.asc",
+  "url": "https://www.libssh.org/files/0.12/libssh-0.12.2.tar.xz.asc",
+  "command": [
+    "curl",
+    "--fail-with-body",
+    "--location",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "180",
+    "--proto",
+    "=https",
+    "--proto-redir",
+    "=https",
+    "--dump-header",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/logs/libssh-0.12.2.tar.xz.asc.headers",
+    "--output",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/downloads/libssh-0.12.2.tar.xz.asc",
+    "--write-out",
+    "%{http_code}",
+    "https://www.libssh.org/files/0.12/libssh-0.12.2.tar.xz.asc"
+  ],
+  "exit_status": 0,
+  "http_status": "200",
+  "bytes": 833,
+  "sha256": "f9f3708372d86771bd0b1db96d0e3adfb2b51075cd14b849e3747f3ac406c713",
+  "expected_sha256": null,
+  "digest_verified": null,
+  "elapsed_seconds": 5.11
+}

@@ -1,0 +1,43 @@
+{
+  "scope": "One isolated exact-input compilation and one execution of its ArrayVectorI64 independent model; not full-suite or release qualification",
+  "isolated_command_exit_code": 0,
+  "isolated_compile_completed_within_original_90_seconds": true,
+  "wall_seconds": 44.924042110999835,
+  "cpu_seconds": 44.763101,
+  "peak_rss_kib": 111760,
+  "source_fingerprint": "98a6647dfeb06336483407203172a99eee3038c787c0e49b55a15f1f4921f29a",
+  "test_fingerprint": "eae378863f73398234392d1aea0550bb9091af1e3e45b48a02c3fbb661e54571",
+  "canonical_binaries_unchanged": true,
+  "additional_compiler_phase_runs": 0,
+  "compiled_program_execution_runs": 1,
+  "timeout_policy_changed": false,
+  "source_or_test_changed": false,
+  "cause_assessment": "Exact input succeeds below the existing budget when aggregate/native qualification is stopped. The original failed run has no retained CPU/RSS timing, so contention is plausible but not proven; no deterministic compiler failure was reproduced.",
+  "minimal_proposal": "Serialize expensive native and aggregate qualification, retaining the existing 90-second model compiler budget. Do not relabel the interrupted failed receipt as a pass.",
+  "static_review": {
+    "files": {
+      "src/compiler.c": "1285e855b67f3cb402e3d2f6f099d65331828f105fedabfe89c3152cbe4636b0"
+    },
+    "functions": [
+      "visit_class",
+      "validate_classes",
+      "require_class_copy",
+      "convert"
+    ],
+    "finding": "visit_class uses one visited-state array, returns immediately for state 2, and propagates the NonCopyable flag during the existing base/value-field DFS. require_class_copy tests one flag. Class lookups remain linear in declaration count; no new unbounded propagation recursion is apparent. This is static review, not profiling."
+  },
+  "model_execution": {
+    "status": "PASS",
+    "exit_code": 0,
+    "timed_out": false,
+    "generated_model_assertions": 598,
+    "wall_seconds": 0.21913390699955926,
+    "user_cpu_seconds": 0.08542899999999999,
+    "system_cpu_seconds": 0.07908599999999999,
+    "peak_rss_kib": 31556,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "canonical_binaries_unchanged": true,
+    "source_and_exz_unchanged": true
+  }
+}

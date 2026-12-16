@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python3",
+    "tests/test_noncopyable.py"
+  ],
+  "exit_status": 0,
+  "elapsed_seconds": 2.241,
+  "log": "/workspace/scratch/59e80f5ccddf/network-dependency-work/noncopyable/corrected-suite.log",
+  "identities": {
+    "src/compiler.c": "1285e855b67f3cb402e3d2f6f099d65331828f105fedabfe89c3152cbe4636b0",
+    "src/version.h": "b5a32bc550ee8eb94d0f88c87e098733e99c88930209ac2ded3ac1ffb14a4c00",
+    "tests/test_noncopyable.py": "214a315ecafe1b0c739cc3dfb66bab3c9ca49172795dc5366d4cbdb831d13208",
+    "bin/CMotiveBCC": "517fe634ced3ff17ac660abbdf13616ab6705562cf25a13451bdea04c68618d6",
+    "bin/CMotive": "5dd58037cae7cf5d82a7c1f31feede72edc90f75050ad1023db1c5df526f6174",
+    "stdlib/Sys.exz": "ccf8c2104e68a8d08895bbb7bd0213cbd0d3423b02215bd151b0cd90417b495f"
+  }
+}

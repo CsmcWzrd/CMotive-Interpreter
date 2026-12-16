@@ -1,0 +1,4 @@
+#####CMotive
+Next:I32=0;Class Earlier{Public{~Earlier(){Println("continued after terminal failure");}}};
+Class Cell{Public{id:I32;x:I32;Cell(){id=++Next;}~Cell(){Println(id);Throw id;}}};I32 main(){early:Earlier;bad:Cell[2];Return 0;}
+#####CMotive-End

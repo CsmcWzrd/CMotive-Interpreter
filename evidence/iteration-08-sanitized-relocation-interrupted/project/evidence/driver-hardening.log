@@ -1,0 +1,26 @@
+test_adjacent_module_abis_rejected_before_initialization_or_link_output (__main__.DriverHardening.test_adjacent_module_abis_rejected_before_initialization_or_link_output) ... ok
+test_combined_link_interface_limit_counts_newlines_and_terminator (__main__.DriverHardening.test_combined_link_interface_limit_counts_newlines_and_terminator) ... ok
+test_comment_directives_do_not_read_files (__main__.DriverHardening.test_comment_directives_do_not_read_files) ... ok
+test_dependencies_initialize_before_users (__main__.DriverHardening.test_dependencies_initialize_before_users) ... ok
+test_diagnostic_pir_refuses_existing_aliases (__main__.DriverHardening.test_diagnostic_pir_refuses_existing_aliases) ... ok
+test_duplicate_and_diamond_dependencies_initialize_once (__main__.DriverHardening.test_duplicate_and_diamond_dependencies_initialize_once) ... ok
+test_fifo_source_archive_and_include_do_not_hang (__main__.DriverHardening.test_fifo_source_archive_and_include_do_not_hang) ... ok
+test_include_cycles_escape_and_deduplication (__main__.DriverHardening.test_include_cycles_escape_and_deduplication) ... ok
+test_invalid_included_source_and_valid_mixed_extensions (__main__.DriverHardening.test_invalid_included_source_and_valid_mixed_extensions) ... ok
+test_invalid_marker_and_encoding_matrix (__main__.DriverHardening.test_invalid_marker_and_encoding_matrix) ... ok
+test_library_rejection_precedes_observable_initialization (__main__.DriverHardening.test_library_rejection_precedes_observable_initialization) ... ok
+test_library_run_link_kind_and_metadata_collisions (__main__.DriverHardening.test_library_run_link_kind_and_metadata_collisions) ... ok
+test_malformed_archives_and_limits (__main__.DriverHardening.test_malformed_archives_and_limits) ... ok
+test_markers_precede_link_processing (__main__.DriverHardening.test_markers_precede_link_processing) ... ok
+test_module_dependency_cycles_rejected_before_execution (__main__.DriverHardening.test_module_dependency_cycles_rejected_before_execution) ... ok
+test_native_extensions_and_options_rejected (__main__.DriverHardening.test_native_extensions_and_options_rejected) ... ok
+test_pragma_and_parser_depth_fail_closed (__main__.DriverHardening.test_pragma_and_parser_depth_fail_closed) ... ok
+test_recursive_types_and_undeclared_types_rejected (__main__.DriverHardening.test_recursive_types_and_undeclared_types_rejected) ... ok
+test_rehashed_metadata_invalid_symbols_and_function_bodies (__main__.DriverHardening.test_rehashed_metadata_invalid_symbols_and_function_bodies) ... ok
+test_repeated_compilation_is_reproducible_across_allocator_patterns (__main__.DriverHardening.test_repeated_compilation_is_reproducible_across_allocator_patterns) ... ok
+test_source_extensions_and_case_sensitive_envelopes (__main__.DriverHardening.test_source_extensions_and_case_sensitive_envelopes) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 22.070s
+
+OK

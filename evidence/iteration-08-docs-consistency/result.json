@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "scope": "Focused documentation metadata, unchanged examples, catalog consistency and protected-file identity checks only; not product execution or release qualification",
+  "product_runs": 0,
+  "command": [
+    "python3",
+    "-B",
+    "evidence/iteration-08-docs-consistency/validate_docs.py"
+  ],
+  "working_directory": "project root",
+  "docs": {
+    "docs/STANDARD-LIBRARY-SCOPE.md": {
+      "before_sha256": "f21ed20b13c9a946a502f1c31ab38996f2fcc52d08849235c67b2593c66caaa9",
+      "after_sha256": "abe5a590191857f04cb56f49d1fdd303958bbf677631b12f5511cf23fae866c9",
+      "unchanged_example_blocks": 0
+    },
+    "docs/SUPPORTED-LANGUAGE.md": {
+      "before_sha256": "801b06af2b6eac5b5b7574f1580e1243492cdc374e72f0a731ac7e63a58954c7",
+      "after_sha256": "99723192d7c57f4ae53323b3a5c5570a062b6e4d8d927b1d4e5916e79fe67a9a",
+      "unchanged_example_blocks": 0
+    },
+    "docs/FORMATTED-OUTPUT.md": {
+      "before_sha256": "cd70d8a7f45f53ec40573da2c0994262200441a792a075f5d17bd3d70baf54a8",
+      "after_sha256": "554e512a835bc906603f73fd121416d89ef9fcc1cd972de62f3d36d7251894ad",
+      "unchanged_example_blocks": 5
+    },
+    "docs/SYS-STDLIB.md": {
+      "before_sha256": "ec49d532db7ef26f43bbafdd797c828a37b35809affb171a790271f305ab62ad",
+      "after_sha256": "1d1d55cd983756429087a5000948af04868fbd904ff1342e7b317bfaa3585838",
+      "unchanged_example_blocks": 1
+    },
+    "docs/SSH-SNMP.md": {
+      "before_sha256": "52ada38bc9edd5af223b6e9d55dda6e7968131de7209a8d2b444f30bd375dbe8",
+      "after_sha256": "1a1be7ca2bfb5394b0b7d2901fa91aad755d73aa45d7fd99695b0fecd09a37f9",
+      "unchanged_example_blocks": 3
+    }
+  },
+  "sys_inventory_namespaces": [
+    "Network",
+    "SSH",
+    "SNMP",
+    "TLS",
+    "QUIC",
+    "Web",
+    "Backend",
+    "Database"
+  ],
+  "sys_inventory_class_names_verified_against_headers": true,
+  "source_fingerprint_before": "98a6647dfeb06336483407203172a99eee3038c787c0e49b55a15f1f4921f29a",
+  "source_fingerprint_after": "98a6647dfeb06336483407203172a99eee3038c787c0e49b55a15f1f4921f29a",
+  "test_fingerprint_before": "eae378863f73398234392d1aea0550bb9091af1e3e45b48a02c3fbb661e54571",
+  "test_fingerprint_after": "eae378863f73398234392d1aea0550bb9091af1e3e45b48a02c3fbb661e54571",
+  "source_and_tests_unchanged": true,
+  "protected_files_unchanged": true,
+  "protected_sha256": {
+    "evidence/iteration-08-scenario-catalog-validation.json": "1fae6214353a0f06aa61cf97771b5447d07f2c01ab28c5488549a8aeb0932be9",
+    "docs/TEST-SCENARIOS.md": "0337fe57fa6bf0fef4d5e8930f8ced529a05e1ecfc4fa09a8725a1fed3af5032",
+    "docs/TEST-SCENARIOS.csv": "fb96addc3909f64343c4a13c099357a64b654c26a53af916ac760abaec2d58cf",
+    "tools/release_gate.py": "e07b1d57bbb4087da2af8a3b663fead8df3d6fa12ed021efc3534fca3b5a9c3c",
+    "tools/qualify_network.py": "3eb7676e8bed6b8f5c6b68dabadd115b4241e083caa1b43f86c558b7dac5b887",
+    "Makefile": "a4c88017993db83b0297aeebe395bcd6acddefafa7b42fa2e329a998fc4b4ef2",
+    "CMakeLists.txt": "aedbdd6e6664f39974efb635eb40030626fe8ba99f07b8327b29309c5261ae29"
+  },
+  "catalog_current_check_log_sha256": "3ef466b49e9950dae64f58535ce25ad3a2b8bd4444139a15e5ebe264f4de7256",
+  "catalog_current_check_harness_sha256": "29a2450a695933b3f5f4ff3cd2a7e055cc51140d409e3bd67495e8538dbf90c4",
+  "catalog_rows": 510,
+  "catalog_sections": 27,
+  "catalog_current_method_references": 113,
+  "catalog_original_receipt_unchanged": true,
+  "historical_scope_preserved": "ABI 6 formatting origin, the real 0.7 buffering failure and historical source-order regression are explicit; no historical execution counts were relabeled as 0.8 results",
+  "docs_patch_sha256": "fa8f4e637620f1239b1aa5e58df30954d059300154487160a791d1ea09efeeac",
+  "validation_harness_sha256": "41eda92f0bed296c86302ec21cfb577b7cfee5171a2a6397d72d15df21794ee7"
+}

@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python3",
+    "tests/test_noncopyable.py"
+  ],
+  "exit_status": 1,
+  "elapsed_seconds": 3.453,
+  "log": "evidence/iteration-08-owner-copy/noncopyable-suite/suite.log",
+  "scope": "NonCopyable compiler, actual owner wrappers, ordinary value regression, fresh ownership transfer and header-free library semantics",
+  "identities": {
+    "src/compiler.c": "1285e855b67f3cb402e3d2f6f099d65331828f105fedabfe89c3152cbe4636b0",
+    "src/version.h": "b5a32bc550ee8eb94d0f88c87e098733e99c88930209ac2ded3ac1ffb14a4c00",
+    "tests/test_noncopyable.py": "abbb1c7f45e4c40093a3bfb25cc7a8e0e09a48247cc43f719efd850a27819695",
+    "bin/CMotiveBCC": "517fe634ced3ff17ac660abbdf13616ab6705562cf25a13451bdea04c68618d6",
+    "bin/CMotive": "5dd58037cae7cf5d82a7c1f31feede72edc90f75050ad1023db1c5df526f6174",
+    "stdlib/Sys.exz": "add8c67954f18a8195eee2852fb2df0c7a712bcbe56d0a4fbac7158b951d11a9",
+    "stdlib/SysSTL.exz": "1d05d27fc188ecb505859f90e3710a659229cb11d13f3ccf9f94c52727a2d8ca"
+  }
+}

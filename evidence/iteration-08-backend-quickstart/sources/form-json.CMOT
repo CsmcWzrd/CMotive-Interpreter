@@ -1,0 +1,40 @@
+#####CMotive
+Package Quickstart;
+
+I32 main () {
+    fields : Sys::Web::FormFields;
+    web : Sys::Web::Web;
+    text : Sys::String::CString;
+    strings : CMotiveAndObjective::JsonString;
+    tokens : CMotiveAndObjective::JsonTokens;
+    fields.Parse("name=Ada+%26+%22Bob%22&tag=web&tag=sqlite", 16, 4096);
+    Println(fields.Encode());
+    tag : Int = fields.Find("tag", 0);
+    While (tag >= 0) {
+        Println(fields.ValueAt(tag));
+        tag = fields.Find("tag", tag + 1);
+    }
+
+    name : Char* = fields.GetFirst("name");
+    If (name == Null) { Return 1; }
+    Println(web.EscapeAttribute(name));
+    text.Set(name);
+    encoded : Uchar[256];
+    length : I64 = strings.Encode((Uchar*)name, text.Length(), encoded, 255);
+    If (length < 0) { Return 2; }
+    encoded[length] = 0;
+    Println((Char*)encoded);
+
+    document : Char* = "{\"name\":\"CMotive\",\"count\":2}";
+    text.Set(document);
+    types : I32[16];
+    starts : I64[16];
+    lengths : I64[16];
+    workspace : I32[16];
+    count : I64 = tokens.Tokenize((Uchar*)document, text.Length(),
+        types, starts, lengths, 16, workspace, 16);
+    If (count < 0) { Return 3; }
+    Println(count);
+    Return 0;
+}
+#####CMotive-End

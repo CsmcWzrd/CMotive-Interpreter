@@ -1,0 +1,30 @@
+test_actual_http_owner_copy_rejected_without_overwriting_output (__main__.NonCopyable.test_actual_http_owner_copy_rejected_without_overwriting_output) ... ok
+test_class_array_copy_assignment_elements_and_value_parameters_rejected (__main__.NonCopyable.test_class_array_copy_assignment_elements_and_value_parameters_rejected) ... ok
+test_default_construction_of_containing_and_derived_values_allowed (__main__.NonCopyable.test_default_construction_of_containing_and_derived_values_allowed) ... ok
+test_existing_value_arguments_and_return_copy_rejected (__main__.NonCopyable.test_existing_value_arguments_and_return_copy_rejected) ... ok
+test_fresh_construction_arrays_factories_and_pointer_lifetimes (__main__.NonCopyable.test_fresh_construction_arrays_factories_and_pointer_lifetimes) ... ok
+test_fresh_value_argument_transfers_one_owner (__main__.NonCopyable.test_fresh_value_argument_transfers_one_owner) ... FAIL
+test_header_free_export_import_preserves_explicit_and_effective_flags (__main__.NonCopyable.test_header_free_export_import_preserves_explicit_and_effective_flags) ... ok
+test_header_free_sys_http_owner_copy_rejected (__main__.NonCopyable.test_header_free_sys_http_owner_copy_rejected) ... ok
+test_inheritance_composition_nested_arrays_and_dynamic_fields_propagate (__main__.NonCopyable.test_inheritance_composition_nested_arrays_and_dynamic_fields_propagate) ... ok
+test_ordinary_value_copy_and_const_copy_initialization_unchanged (__main__.NonCopyable.test_ordinary_value_copy_and_const_copy_initialization_unchanged) ... ok
+test_pointer_fields_remain_copyable_borrowed_references (__main__.NonCopyable.test_pointer_fields_remain_copyable_borrowed_references) ... ok
+test_public_snapshot_and_setters_cannot_copy_owned_fields (__main__.NonCopyable.test_public_snapshot_and_setters_cannot_copy_owned_fields) ... ok
+test_scalar_copy_assignment_self_assignment_and_casts_rejected (__main__.NonCopyable.test_scalar_copy_assignment_self_assignment_and_casts_rejected) ... ok
+test_template_value_containers_and_noncopyable_templates (__main__.NonCopyable.test_template_value_containers_and_noncopyable_templates) ... ok
+
+======================================================================
+FAIL: test_fresh_value_argument_transfers_one_owner (__main__.NonCopyable.test_fresh_value_argument_transfers_one_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_noncopyable.py", line 87, in test_fresh_value_argument_transfers_one_owner
+    self.run_source("""
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_noncopyable.py", line 42, in run_source
+    self.assertEqual(built.returncode, 0, built.stdout + built.stderr)
+AssertionError: 1 != 0 : CMotiveBCC: /tmp/cmotive-noncopyable-6xr0c95h/case_1.CMOT:8:50: no declaration for function 'Consume' with 1 arguments
+
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.850s
+
+FAILED (failures=1)

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "run_proof.py"
+  ],
+  "cwd": "/workspace/scratch/59e80f5ccddf/recovery/imap-rev2-provider-proof",
+  "exit_code": 1,
+  "tool_session_id": 4972,
+  "stdout": "stable-dual: PASS\nrev2-only: PASS\nmissing-enabled-confirmation: PASS\nreconnect-after-capability: PASS\nreconnect-after-enable: PASS\nverified-starttls-auth-order: UNEXPECTED\n{\"status\": \"UNEXPECTED_STOPPED\", \"cases\": 6, \"elapsed_seconds\": 2.471538744999634, \"inputs_unchanged\": true}\n",
+  "scope": "One isolated future-design proof; stopped on first unexpected result; no rerun."
+}

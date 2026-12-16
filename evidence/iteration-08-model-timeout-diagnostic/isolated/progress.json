@@ -1,0 +1,113 @@
+{
+  "process_id": 6,
+  "samples": [
+    {
+      "elapsed_seconds": 10.004055,
+      "stat": "6 (CMotiveBCC) R 5 6 6 0 -1 4194304 11274 0 0 0 966 32 0 0 20 0 2 0 766137 69902336 11940 18446744073709551615 94793764556800 94793764913101 140736641343904 0 0 0 0 0 0 0 0 0 17 1 0 0 0 0 0 94793765043408 94793765072112 94794149339136 140736641349999 140736641350360 140736641350360 140736641355701 0\n",
+      "status": "Name:\tCMotiveBCC\nUmask:\t0022\nState:\tR (running)\nTgid:\t6\nNgid:\t0\nPid:\t6\nPPid:\t5\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t \nNStgid:\t6\nNSpid:\t6\nNSpgid:\t6\nNSsid:\t6\nKthread:\t0\nVmPeak:\t  107016 kB\nVmSize:\t   68264 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   47920 kB\nVmRSS:\t   47920 kB\nRssAnon:\t   39452 kB\nRssFile:\t    8468 kB\nRssShmem:\t       0 kB\nVmData:\t   47604 kB\nVmStk:\t     232 kB\nVmExe:\t     348 kB\nVmLib:\t   11412 kB\nVmPTE:\t     152 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t2\nSigQ:\t0/39792\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000100000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\talways enabled\nCpus_allowed:\t1ff\nCpus_allowed_list:\t0-8\nMems_allowed:\t00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t8\nnonvoluntary_ctxt_switches:\t58\n",
+      "wchan": "0",
+      "mapped_files": [
+        "/usr/lib/locale/C.utf8/LC_CTYPE",
+        "/usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache",
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.1",
+        "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcrypto.so.3",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcurl.so.4",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnetsnmp.so.45",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnghttp2.so.14",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnghttp3.so.9",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libngtcp2.so.16",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libngtcp2_crypto_ossl.so.0",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libsqlite3.so.0",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libssh.so.4",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libssl.so.3",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libz.so.1",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotiveBCC",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0"
+      ]
+    },
+    {
+      "elapsed_seconds": 20.005324,
+      "stat": "6 (CMotiveBCC) R 5 6 6 0 -1 4194304 12471 0 0 0 1956 37 0 0 20 0 2 0 766137 75001856 13092 18446744073709551615 94793764556800 94793764913101 140736641343904 0 0 0 0 0 0 0 0 0 17 1 0 0 0 0 0 94793765043408 94793765072112 94794149339136 140736641349999 140736641350360 140736641350360 140736641355701 0\n",
+      "status": "Name:\tCMotiveBCC\nUmask:\t0022\nState:\tR (running)\nTgid:\t6\nNgid:\t0\nPid:\t6\nPPid:\t5\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t \nNStgid:\t6\nNSpid:\t6\nNSpgid:\t6\nNSsid:\t6\nKthread:\t0\nVmPeak:\t  107016 kB\nVmSize:\t   73244 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   52708 kB\nVmRSS:\t   52708 kB\nRssAnon:\t   44240 kB\nRssFile:\t    8468 kB\nRssShmem:\t       0 kB\nVmData:\t   52560 kB\nVmStk:\t     256 kB\nVmExe:\t     348 kB\nVmLib:\t   11412 kB\nVmPTE:\t     164 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t2\nSigQ:\t0/39792\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000100000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\talways enabled\nCpus_allowed:\t1ff\nCpus_allowed_list:\t0-8\nMems_allowed:\t00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t8\nnonvoluntary_ctxt_switches:\t153\n",
+      "wchan": "0",
+      "mapped_files": [
+        "/usr/lib/locale/C.utf8/LC_CTYPE",
+        "/usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache",
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.1",
+        "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcrypto.so.3",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcurl.so.4",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnetsnmp.so.45",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnghttp2.so.14",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnghttp3.so.9",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libngtcp2.so.16",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libngtcp2_crypto_ossl.so.0",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libsqlite3.so.0",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libssh.so.4",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libssl.so.3",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libz.so.1",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotiveBCC",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0"
+      ]
+    },
+    {
+      "elapsed_seconds": 30.015395,
+      "stat": "6 (CMotiveBCC) R 5 6 6 0 -1 4194304 12471 0 0 0 2949 41 0 0 20 0 2 0 766137 75001856 13092 18446744073709551615 94793764556800 94793764913101 140736641343904 0 0 0 0 0 0 0 0 0 17 1 0 0 0 0 0 94793765043408 94793765072112 94794149339136 140736641349999 140736641350360 140736641350360 140736641355701 0\n",
+      "status": "Name:\tCMotiveBCC\nUmask:\t0022\nState:\tR (running)\nTgid:\t6\nNgid:\t0\nPid:\t6\nPPid:\t5\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t \nNStgid:\t6\nNSpid:\t6\nNSpgid:\t6\nNSsid:\t6\nKthread:\t0\nVmPeak:\t  107016 kB\nVmSize:\t   73244 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   52708 kB\nVmRSS:\t   52708 kB\nRssAnon:\t   44240 kB\nRssFile:\t    8468 kB\nRssShmem:\t       0 kB\nVmData:\t   52560 kB\nVmStk:\t     256 kB\nVmExe:\t     348 kB\nVmLib:\t   11412 kB\nVmPTE:\t     164 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t2\nSigQ:\t0/39792\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000100000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\talways enabled\nCpus_allowed:\t1ff\nCpus_allowed_list:\t0-8\nMems_allowed:\t00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t8\nnonvoluntary_ctxt_switches:\t281\n",
+      "wchan": "0",
+      "mapped_files": [
+        "/usr/lib/locale/C.utf8/LC_CTYPE",
+        "/usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache",
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.1",
+        "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcrypto.so.3",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcurl.so.4",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnetsnmp.so.45",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnghttp2.so.14",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnghttp3.so.9",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libngtcp2.so.16",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libngtcp2_crypto_ossl.so.0",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libsqlite3.so.0",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libssh.so.4",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libssl.so.3",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libz.so.1",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotiveBCC",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0"
+      ]
+    },
+    {
+      "elapsed_seconds": 40.016995,
+      "stat": "6 (CMotiveBCC) R 5 6 6 0 -1 4194304 16555 0 0 0 3933 53 0 0 20 0 1 0 766137 161038336 16036 18446744073709551615 94793764556800 94793764913101 140736641343904 0 0 0 0 0 0 0 0 0 17 1 0 0 0 0 0 94793765043408 94793765072112 94794149339136 140736641349999 140736641350360 140736641350360 140736641355701 0\n",
+      "status": "Name:\tCMotiveBCC\nUmask:\t0022\nState:\tR (running)\nTgid:\t6\nNgid:\t0\nPid:\t6\nPPid:\t5\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t \nNStgid:\t6\nNSpid:\t6\nNSpgid:\t6\nNSsid:\t6\nKthread:\t0\nVmPeak:\t  157264 kB\nVmSize:\t  157264 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   64448 kB\nVmRSS:\t   64448 kB\nRssAnon:\t   55948 kB\nRssFile:\t    8500 kB\nRssShmem:\t       0 kB\nVmData:\t  136580 kB\nVmStk:\t     256 kB\nVmExe:\t     348 kB\nVmLib:\t   11412 kB\nVmPTE:\t     212 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/39792\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000100000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\talways enabled\nCpus_allowed:\t1ff\nCpus_allowed_list:\t0-8\nMems_allowed:\t00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t12\nnonvoluntary_ctxt_switches:\t375\n",
+      "wchan": "0",
+      "mapped_files": [
+        "/usr/lib/locale/C.utf8/LC_CTYPE",
+        "/usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache",
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.1",
+        "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcrypto.so.3",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcurl.so.4",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnetsnmp.so.45",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnghttp2.so.14",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnghttp3.so.9",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libngtcp2.so.16",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libngtcp2_crypto_ossl.so.0",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libsqlite3.so.0",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libssh.so.4",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libssl.so.3",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libz.so.1",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotiveBCC",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0"
+      ]
+    }
+  ]
+}

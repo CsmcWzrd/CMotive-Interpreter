@@ -1,0 +1,31 @@
+{
+  "name": "nghttp3-release.json",
+  "url": "https://api.github.com/repos/ngtcp2/nghttp3/releases/tags/v1.18.0",
+  "command": [
+    "curl",
+    "--fail-with-body",
+    "--location",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "180",
+    "--proto",
+    "=https",
+    "--proto-redir",
+    "=https",
+    "--dump-header",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/logs/nghttp3-release.json.headers",
+    "--output",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/downloads/nghttp3-release.json",
+    "--write-out",
+    "%{http_code}",
+    "https://api.github.com/repos/ngtcp2/nghttp3/releases/tags/v1.18.0"
+  ],
+  "exit_status": 0,
+  "http_status": "200",
+  "bytes": 17125,
+  "sha256": "2b21057b255cabdec74ecbf7968808c091376d0facaed0645dacae29d8fe4930",
+  "expected_sha256": null,
+  "digest_verified": null,
+  "elapsed_seconds": 5.97
+}

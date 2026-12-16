@@ -1,0 +1,32 @@
+{
+  "interrupted": {
+    "source": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-interrupted-fixture-cache",
+    "retained_file_count": 221,
+    "bytes": 4367512,
+    "copy_sha256_verified": true
+  },
+  "producer": {
+    "source": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-fixture-cache-producer",
+    "retained_file_count": 8,
+    "bytes": 41073,
+    "copy_sha256_verified": true
+  },
+  "gate": {
+    "source": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-fixture-cache-filter-gate",
+    "retained_file_count": 12,
+    "bytes": 268002,
+    "copy_sha256_verified": true
+  },
+  "package": {
+    "source": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-fixture-cache-package",
+    "retained_file_count": 11,
+    "bytes": 75821,
+    "copy_sha256_verified": true
+  },
+  "native-race": {
+    "source": "/workspace/scratch/59e80f5ccddf/recovery/fixture-cache-selection-alignment",
+    "retained_file_count": 17,
+    "bytes": 321864,
+    "copy_sha256_verified": true
+  }
+}

@@ -1,0 +1,96 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_SNMP_HMOT
+#define CMOTIVE_SYS_SNMP_HMOT
+Package Sys::SNMP {
+
+Boolean Available () { Return cmotive_sys_snmp_available() != 0; }
+Char* Version () { Return cmotive_sys_snmp_version(); }
+
+// Numeric ASN.1 result tags are intentionally preserved.
+Int IntegerType () { Return 2; }
+Int OctetStringType () { Return 4; }
+Int ObjectIdentifierType () { Return 6; }
+Int Counter32Type () { Return 65; }
+Int Gauge32Type () { Return 66; }
+Int TimeTicksType () { Return 67; }
+Int Counter64Type () { Return 70; }
+
+Class Client NonCopyable {
+    Private { _handle : Void* = Null; Block }
+    Public {
+        ~Client () { This.Close(); }
+        Boolean OpenCommunity address : Char* port : Int version : Int community : Char* timeoutMs : Int retries : Int () {
+            This.Close();
+            _handle = cmotive_sys_snmp_open_community(address,port,version,community,timeoutMs,retries);
+            Return _handle != Null;
+        }
+        // USM authPriv uses HMAC-SHA-256 and AES-128. No silent downgrade.
+        Boolean OpenUSM address : Char* port : Int user : Char* authPassphrase : Char* privacyPassphrase : Char* timeoutMs : Int retries : Int () {
+            This.Close();
+            _handle = cmotive_sys_snmp_open_usm(address,port,user,authPassphrase,privacyPassphrase,timeoutMs,retries);
+            Return _handle != Null;
+        }
+        Void* Handle () { Return _handle; }
+        Int Close () {
+            old : Void* = _handle; _handle = Null;
+            If (old == Null) { Return 0; }
+            Return cmotive_sys_snmp_close(old);
+        }
+    }
+};
+
+// Responses own independent snapshots and can outlive their Client.
+// Do not copy an open Client or Response owner; use its methods by reference.
+Class Response NonCopyable {
+    Private { _handle : Void* = Null; Block }
+    Public {
+        ~Response () { This.Close(); }
+        Boolean Get client : Client* oid : Char* () {
+            This.Close(); _handle = cmotive_sys_snmp_get(client.Handle(),oid);
+            Return _handle != Null;
+        }
+        Boolean GetNext client : Client* oid : Char* () {
+            This.Close(); _handle = cmotive_sys_snmp_get_next(client.Handle(),oid);
+            Return _handle != Null;
+        }
+        Boolean GetBulk client : Client* oid : Char* maxRepetitions : Int () {
+            This.Close(); _handle = cmotive_sys_snmp_get_bulk(client.Handle(),oid,maxRepetitions);
+            Return _handle != Null;
+        }
+        Boolean SetInteger client : Client* oid : Char* value : Int () {
+            This.Close(); _handle = cmotive_sys_snmp_set_integer(client.Handle(),oid,value);
+            Return _handle != Null;
+        }
+        Boolean SetUnsigned client : Client* oid : Char* type : Int value : Int () {
+            This.Close(); _handle = cmotive_sys_snmp_set_unsigned(client.Handle(),oid,type,value);
+            Return _handle != Null;
+        }
+        Boolean SetBytes client : Client* oid : Char* value : Char* count : Int () {
+            This.Close(); _handle = cmotive_sys_snmp_set_bytes(client.Handle(),oid,value,count);
+            Return _handle != Null;
+        }
+        Boolean SetOID client : Client* oid : Char* value : Char* () {
+            This.Close(); _handle = cmotive_sys_snmp_set_oid(client.Handle(),oid,value);
+            Return _handle != Null;
+        }
+        Int Count () { Return cmotive_sys_snmp_result_count(_handle); }
+        Int Status () { Return cmotive_sys_snmp_result_status(_handle); }
+        Int ErrorIndex () { Return cmotive_sys_snmp_result_error_index(_handle); }
+        Char* OID index : Int () { Return cmotive_sys_snmp_result_oid(_handle,index); }
+        Int Type index : Int () { Return cmotive_sys_snmp_result_type(_handle,index); }
+        Int Integer index : Int () { Return cmotive_sys_snmp_result_integer(_handle,index); }
+        Char* Text index : Int () { Return cmotive_sys_snmp_result_text(_handle,index); }
+        Int Size index : Int () { Return cmotive_sys_snmp_result_size(_handle,index); }
+        Int Bytes index : Int destination : Char* () {
+            Return cmotive_sys_snmp_result_bytes(_handle,index,destination);
+        }
+        Int Close () {
+            old : Void* = _handle; _handle = Null;
+            If (old == Null) { Return 0; }
+            Return cmotive_sys_snmp_result_close(old);
+        }
+    }
+};
+}
+#endif
+#####CMotive-End

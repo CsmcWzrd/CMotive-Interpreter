@@ -1,0 +1,5 @@
+#####CMotive
+text:Char[8]="old";Trace:Int=0;
+Int Mutate(){text[0]='n';text[1]='e';text[2]='w';Trace++;Return 7;}
+I32 main(){cmotive_sys_io_format_values("%s/%d\n",text,Mutate());Return Trace==1?0:94;}
+#####CMotive-End

@@ -1,0 +1,9 @@
+#####CMotive
+I32 main(){
+values:Sys::IO::FormatArguments[2];selected:Sys::IO::FormatArguments*=&values[0];selected++;
+selected.Add((Int)-7).Add("selected");
+If(Sys::IO::Printf("%d/%s\n",selected)!=12){Return 97;}
+If(values[0].Count()!=0||values[1].Count()!=2){Return 98;}
+handled:I32=0;Try{cmotive_sys_io_format_arguments("",selected+1);}Catchall{handled=1;}
+Return handled==1?0:99;}
+#####CMotive-End

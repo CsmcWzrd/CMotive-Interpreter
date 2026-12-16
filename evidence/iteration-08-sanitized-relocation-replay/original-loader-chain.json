@@ -1,0 +1,206 @@
+{
+  "status": "OBSERVED",
+  "scope": "Read-only ELF metadata and loader-list inspection; no test rerun",
+  "chain": [
+    "instrumented CMotive/CMotiveBCC",
+    "private instrumented libparrot.so.8.2.0",
+    "system libcrypt.so.1"
+  ],
+  "libcrypt": {
+    "loader_path": "/lib/x86_64-linux-gnu/libcrypt.so.1",
+    "canonical_path": "/usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0",
+    "sha256": "436788729ab71d794a66954d62e930c723e624587f39beb2f4f86ff1000b1d29",
+    "soname": "libcrypt.so.1"
+  },
+  "objects": [
+    {
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/CMotiveBCC",
+      "sha256": "fe570f527d548166a48761b2607abbb96c311b80fa810d4aa9b60f21080641b0",
+      "needed": [
+        "libasan.so.8",
+        "libparrot.so.8.2.0",
+        "liblzma.so.5",
+        "libm.so.6",
+        "libcurl.so.4",
+        "libssh.so.4",
+        "libnetsnmp.so.45",
+        "libssl.so.3",
+        "libcrypto.so.3",
+        "libz.so.1",
+        "libsqlite3.so.0",
+        "libubsan.so.1",
+        "libc.so.6"
+      ],
+      "soname": null
+    },
+    {
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/CMotive",
+      "sha256": "350816f102f8dfc3faf71d5ef3b87304adae2255c0b113d8ace51d380a8160a6",
+      "needed": [
+        "libasan.so.8",
+        "libparrot.so.8.2.0",
+        "liblzma.so.5",
+        "libm.so.6",
+        "libcurl.so.4",
+        "libssh.so.4",
+        "libnetsnmp.so.45",
+        "libssl.so.3",
+        "libcrypto.so.3",
+        "libz.so.1",
+        "libsqlite3.so.0",
+        "libubsan.so.1",
+        "libc.so.6"
+      ],
+      "soname": null
+    },
+    {
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/lib/libparrot.so.8.2.0",
+      "sha256": "c3b0c1a1190906a881083d581df78a571efb87dd777fc92c956cef8ef1d49782",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libcrypt.so.1",
+        "libubsan.so.1",
+        "libc.so.6"
+      ],
+      "soname": "libparrot.so.8.2.0"
+    },
+    {
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0",
+      "sha256": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+      "needed": [
+        "libm.so.6",
+        "libc.so.6"
+      ],
+      "soname": "libparrot.so.8.2.0"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0",
+      "sha256": "436788729ab71d794a66954d62e930c723e624587f39beb2f4f86ff1000b1d29",
+      "needed": [
+        "libc.so.6"
+      ],
+      "soname": "libcrypt.so.1"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libasan.so.8.0.0",
+      "sha256": "f5c57422d80671ced6cffe350f92c8ab9bec23fda9b155658aac630d2bc2a240",
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soname": "libasan.so.8"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libubsan.so.1.0.0",
+      "sha256": "c3912c88d4d1d3772d44c2a77fcda85ebf2790e6efc3602f9489a4e23f4899e2",
+      "needed": [
+        "libstdc++.so.6",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "soname": "libubsan.so.1"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/CMotiveBCC"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "readelf",
+        "-d",
+        "/usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "readelf",
+        "-d",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/CMotiveBCC"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "readelf",
+        "-d",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/bin/CMotive"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "readelf",
+        "-d",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/lib/libparrot.so.8.2.0"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "readelf",
+        "-d",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "readelf",
+        "-d",
+        "/usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "readelf",
+        "-d",
+        "/usr/lib/x86_64-linux-gnu/libasan.so.8.0.0"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "readelf",
+        "-d",
+        "/usr/lib/x86_64-linux-gnu/libubsan.so.1.0.0"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "nm",
+        "-D",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project/lib/libparrot.so.8.2.0"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "nm",
+        "-D",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0"
+      ],
+      "exit": 0
+    }
+  ],
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:detect_stack_use_after_return=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "environment_basis": "Exact native receipt plus frozen qualifier branch for BLOCKED independent LSan probes; no ambient environment was captured",
+  "loader_overrides_removed": true,
+  "loader_PATH": "",
+  "native_work_directory": "build/native-components-8cnn6mzs",
+  "native_runtime_tree": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-8cnn6mzs/instrumented/parrot-master",
+  "sanitized_snapshot_directory": "build/sanitized-commands-dfbpdoc9/project"
+}

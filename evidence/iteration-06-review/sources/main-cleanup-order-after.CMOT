@@ -1,0 +1,3 @@
+#####CMotive
+Next:I32=0;Class Cell{Public{id:I32;x:I32;Cell(){id=++Next;}~Cell(){Println(id);}}};global:Cell[2];tls:ThreadStore Cell[2];I32 main(){tls[0].x=7;local:Cell[2];Throw 9;Return 0;}
+#####CMotive-End

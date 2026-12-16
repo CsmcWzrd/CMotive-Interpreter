@@ -1,0 +1,173 @@
+{
+  "argv": [
+    "/workspace/scratch/59e80f5ccddf/recovery/imap-rev2-provider-proof/probe",
+    "imap://127.0.0.1:37821/",
+    "1",
+    "/workspace/scratch/59e80f5ccddf/recovery/imap-rev2-provider-proof/cmotive-imap-design-fixture-m6ka8rvq/ca.pem",
+    "-"
+  ],
+  "classification": "future-design-native-public-API-proof",
+  "elapsed_seconds": 0.10844576800081995,
+  "environment": {
+    "LC_ALL": "C",
+    "LD_LIBRARY_PATH": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib",
+    "PATH": "/usr/bin:/bin"
+  },
+  "error": "Traceback (most recent call last):\n  File \"/workspace/scratch/59e80f5ccddf/recovery/imap-rev2-provider-proof/run_proof.py\", line 343, in run_case\n    row['actual'] = check_case(case, records, fixture, code)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/59e80f5ccddf/recovery/imap-rev2-provider-proof/run_proof.py\", line 249, in check_case\n    assert code == case['code'], ('exit', code, case['code'])\n           ^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('exit', 67, 0)\n",
+  "expected": {
+    "code": 0,
+    "connections": 1,
+    "name": "verified-starttls-auth-order",
+    "stages": [
+      "CAPABILITY",
+      "ENABLE",
+      "FETCH"
+    ],
+    "tls": true
+  },
+  "fixture_errors": [
+    "Traceback (most recent call last):\n  File \"/workspace/scratch/59e80f5ccddf/recovery/imap-rev2-provider-proof/run_proof.py\", line 144, in run\n    self.conversation(conn, cid)\n  File \"/workspace/scratch/59e80f5ccddf/recovery/imap-rev2-provider-proof/run_proof.py\", line 157, in conversation\n    line = self.line(conn, cid)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/59e80f5ccddf/recovery/imap-rev2-provider-proof/run_proof.py\", line 119, in line\n    part = conn.recv(1)\n           ^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/ssl.py\", line 1261, in recv\n    return self.read(buflen)\n           ^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/ssl.py\", line 1134, in read\n    return self._sslobj.read(len)\n           ^^^^^^^^^^^^^^^^^^^^^^\nssl.SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:2581)\n"
+  ],
+  "name": "verified-starttls-auth-order",
+  "records": [
+    {
+      "event": "provider",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcurl.so.4",
+      "version": "libcurl/8.24.0 OpenSSL/3.5.10 zlib/1.4 libssh/0.12.2/openssl/zlib nghttp2/1.71.0 ngtcp2/1.26.0 nghttp3/1.18.0"
+    },
+    {
+      "event": "loaded_object",
+      "path": "linux-vdso.so.1"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcurl.so.4"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/lib/x86_64-linux-gnu/libc.so.6"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnghttp3.so.9"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libngtcp2_crypto_ossl.so.0"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libngtcp2.so.16"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnghttp2.so.14"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libssh.so.4"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libssl.so.3"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcrypto.so.3"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libz.so.1"
+    },
+    {
+      "event": "loaded_object",
+      "path": "/lib64/ld-linux-x86-64.so.2"
+    },
+    {
+      "body_hex": "",
+      "curl_code": 67,
+      "elapsed_ms": 95,
+      "error": "",
+      "event": "stage",
+      "header_hex": "2a204f4b2069736f6c6174656420494d41502064657369676e20666978747572650d0a2a204341504142494c49545920494d4150347265763120494d41503472657632205354415254544c53204c4f47494e44495341424c45440d0a41303031204f4b206361706162696c69746965730d0a41303032204f4b20626567696e20544c530d0a2a204341504142494c49545920494d4150347265763120494d415034726576320d0a41303033204f4b206361706162696c69746965730d0a",
+      "phase": "CAPABILITY"
+    },
+    {
+      "event": "result",
+      "exit_code": 67,
+      "pinned_conn_id": -1,
+      "reason": "capability-transfer",
+      "ssl_verify_result": -1,
+      "total_ms": 95
+    }
+  ],
+  "status": "UNEXPECTED",
+  "wire_events": [
+    {
+      "connection": 1,
+      "event": "accepted"
+    },
+    {
+      "connection": 1,
+      "event": "server-bytes",
+      "hex": "2a204f4b2069736f6c6174656420494d41502064657369676e20666978747572650d0a"
+    },
+    {
+      "args": [],
+      "authenticated": false,
+      "command": "CAPABILITY",
+      "connection": 1,
+      "enabled": false,
+      "event": "command",
+      "selected": false,
+      "tag": "A001",
+      "tls": false,
+      "wire_hex": "41303031204341504142494c4954590d0a"
+    },
+    {
+      "connection": 1,
+      "event": "server-bytes",
+      "hex": "2a204341504142494c49545920494d4150347265763120494d41503472657632205354415254544c53204c4f47494e44495341424c45440d0a41303031204f4b206361706162696c69746965730d0a"
+    },
+    {
+      "args": [],
+      "authenticated": false,
+      "command": "STARTTLS",
+      "connection": 1,
+      "enabled": false,
+      "event": "command",
+      "selected": false,
+      "tag": "A002",
+      "tls": false,
+      "wire_hex": "41303032205354415254544c530d0a"
+    },
+    {
+      "connection": 1,
+      "event": "server-bytes",
+      "hex": "41303032204f4b20626567696e20544c530d0a"
+    },
+    {
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "connection": 1,
+      "event": "tls-established",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "args": [],
+      "authenticated": false,
+      "command": "CAPABILITY",
+      "connection": 1,
+      "enabled": false,
+      "event": "command",
+      "selected": false,
+      "tag": "A003",
+      "tls": true,
+      "wire_hex": "41303033204341504142494c4954590d0a"
+    },
+    {
+      "connection": 1,
+      "event": "server-bytes",
+      "hex": "2a204341504142494c49545920494d4150347265763120494d415034726576320d0a41303033204f4b206361706162696c69746965730d0a"
+    }
+  ]
+}

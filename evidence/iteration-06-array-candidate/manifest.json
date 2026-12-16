@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "classification": "isolated ABI 4 candidate verification; not canonical ABI 5 qualification",
+  "candidate": {
+    "branch": "class_arrays",
+    "commit": "fdbfa7d1eb5c5589a6b60c4fedd16ec8a99ad6d8",
+    "module_abi": 4,
+    "compiler_source_sha256": "4e237dd7caba48c87d4718418144b27cb2b346278276c4282c4d292341a5a418",
+    "abi_note": "The isolated branch retained the ABI 4 metadata identifier for candidate testing. Canonical integration uses ABI 5 and requires its own rebuilt artifacts and qualification.",
+    "binaries": [
+      {
+        "path": "bin/CMotive",
+        "sha256": "5f0c033cd3886eabecfddac9e980fc5a03b3dfda3c2299876059cd77167bf725",
+        "size_bytes": 1359200
+      },
+      {
+        "path": "bin/CMotiveBCC",
+        "sha256": "5cdcde8cc8b71fd2a21a9ffadfd6b68d6170f8357c7f5fc679789e3a53d675e9",
+        "size_bytes": 1359192
+      }
+    ],
+    "test_inputs": [
+      {
+        "path": "tests/test_class_value_arrays.py",
+        "sha256": "b1f9e7eba92935ef35049713e0f24944207f319193dc408ed4e6786c87251984",
+        "size_bytes": 30355
+      },
+      {
+        "path": "tests/test_language_completion.py",
+        "sha256": "ce355a2a4359b7f58970c3c20973b77429486ff4e84cad4e8c65782ff8c4201f",
+        "size_bytes": 41062
+      },
+      {
+        "path": "tests/test_compiler_fuzz.c",
+        "sha256": "5994b66cbd2b2af51be25a51c598f7d95ab16a1e293445466ff972782c8a717f",
+        "size_bytes": 7513
+      }
+    ]
+  },
+  "canonical_integration": {
+    "commit": "82c4a98ba68712ee0dbfe11bed9dff95d47943ca",
+    "module_abi": 5,
+    "compiler_source_sha256": "8904b7830903dbfbfe83cf09e773f526b190c75e2788b07aa45bcd913007f5ca",
+    "qualification": "Separate merged-source qualification; no canonical PASS is asserted by this candidate manifest."
+  },
+  "results": {
+    "focused": {
+      "status": "PASS",
+      "test_groups": 52,
+      "log": "cmotive-shutdown-tests.log",
+      "scope": "Actual candidate compiler and VM: class arrays, offsets, lifetimes, tasks, shutdown and cross-archive cases."
+    },
+    "language": {
+      "status": "PASS",
+      "test_groups": 58,
+      "log": "cmotive-shutdown-language.log",
+      "scope": "Existing language-completion regression suite against isolated candidate binaries."
+    },
+    "compiler_fuzz": {
+      "status": "PASS",
+      "cases": 1513,
+      "accepted": 71,
+      "rejected": 1442,
+      "invariants": 6318,
+      "log": "cmotive-shutdown-fuzz.log",
+      "scope": "Standalone native compiler mutation and boundary harness; this is not a VM, host-service, container or release qualification result.",
+      "sanitizers": [
+        "AddressSanitizer",
+        "UndefinedBehaviorSanitizer"
+      ],
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0:quarantine_size_mb=16:allocator_may_return_null=1",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "executable_sha256": "3d7fcc36228657d176c09d9e37a869db6da76b259e37929cc62b8bb21746cbba"
+    },
+    "build": {
+      "status": "PASS",
+      "observed_exit_code": 0,
+      "log": "cmotive-shutdown-build.log",
+      "command": "make PARROT_SRC=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master -j4"
+    }
+  },
+  "artifacts": [
+    {
+      "file": "cmotive-shutdown-tests.log",
+      "sha256": "d1720784e67c3692fff1ad6a4a7684c4c2c08dc5a92fc0646b6c5005706463bc",
+      "size_bytes": 7977
+    },
+    {
+      "file": "cmotive-shutdown-language.log",
+      "sha256": "1ede4b849dbf6322abe16ddce69b210093eb20e7346d475c51cd026b2f5d90fe",
+      "size_bytes": 157
+    },
+    {
+      "file": "cmotive-shutdown-fuzz.log",
+      "sha256": "369be0a56c92054810e0b2f3093a6e44fb1627d1abec7ce5a8908b43b9d2e5a0",
+      "size_bytes": 85
+    },
+    {
+      "file": "cmotive-shutdown-build.log",
+      "sha256": "72ff733c4e7b6c58bb12b7ec2cc675d334a577cce03f4bafd7917d9fae9dea0b",
+      "size_bytes": 1549
+    }
+  ]
+}

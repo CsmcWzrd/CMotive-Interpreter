@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "scope": "AST extraction of the actual fixture list comprehension only; no race qualifier, compiler, VM, or sanitizer process executed",
+  "case_count": 2,
+  "cases": [
+    {
+      "location": "ordinary/project",
+      "corrected_status": "PASS",
+      "selected": [
+        "__PYCACHE__/value.bin",
+        "__pycache__-data/value.bin",
+        "data.bin",
+        "literal/__pycache__",
+        "nested/cache.pyc.bin",
+        "nested/peer.py",
+        "peer.py",
+        "prefix__pycache__/value.bin",
+        "upper.PYC",
+        "upper.PYO"
+      ],
+      "excluded": [
+        "nested/__pycache__/deep/data.bin",
+        "nested/__pycache__/peer.py",
+        "nested/peer.pyc",
+        "nested/peer.pyo",
+        "other/__pycache__/upper.PYC",
+        "peer.pyc",
+        "peer.pyo"
+      ],
+      "historical_missing_inputs": [
+        "literal/__pycache__"
+      ],
+      "historical_extra_inputs": [
+        "nested/peer.pyo",
+        "peer.pyo"
+      ],
+      "cache_byte_regeneration_changes_selection": false
+    },
+    {
+      "location": "ancestor/__pycache__/project",
+      "corrected_status": "PASS",
+      "selected": [
+        "__PYCACHE__/value.bin",
+        "__pycache__-data/value.bin",
+        "data.bin",
+        "literal/__pycache__",
+        "nested/cache.pyc.bin",
+        "nested/peer.py",
+        "peer.py",
+        "prefix__pycache__/value.bin",
+        "upper.PYC",
+        "upper.PYO"
+      ],
+      "excluded": [
+        "nested/__pycache__/deep/data.bin",
+        "nested/__pycache__/peer.py",
+        "nested/peer.pyc",
+        "nested/peer.pyo",
+        "other/__pycache__/upper.PYC",
+        "peer.pyc",
+        "peer.pyo"
+      ],
+      "historical_missing_inputs": [
+        "__PYCACHE__/value.bin",
+        "__pycache__-data/value.bin",
+        "data.bin",
+        "literal/__pycache__",
+        "nested/cache.pyc.bin",
+        "nested/peer.py",
+        "peer.py",
+        "prefix__pycache__/value.bin",
+        "upper.PYC",
+        "upper.PYO"
+      ],
+      "historical_extra_inputs": [],
+      "cache_byte_regeneration_changes_selection": false
+    }
+  ],
+  "before_selector": "[p for p in (ROOT / 'tests/fixtures').rglob('*') if p.is_file() and p.suffix != '.pyc' and '__pycache__' not in p.parts]",
+  "corrected_selector": "[p for p in (ROOT / 'tests/fixtures').rglob('*')\n                  if p.is_file() and p.suffix not in {'.pyc', '.pyo'}\n                  and '__pycache__' not in p.relative_to(ROOT / 'tests/fixtures').parts[:-1]]",
+  "before_sha256": "bd2b1be5758fb62791df583bbb5ec3a3644c6e03cd91749c46c86e2aa83d1872",
+  "corrected_sha256": "0e009603cf3427fe7c2831b2cb78517967ab5aae0700e9a885a4f158d4bcfaf8",
+  "source_unchanged_during_check": true
+}

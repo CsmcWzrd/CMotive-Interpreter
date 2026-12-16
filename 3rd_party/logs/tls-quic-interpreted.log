@@ -1,0 +1,39 @@
+test_interpreted_tls_classes (__main__.TLSQUIC.test_interpreted_tls_classes) ... FAIL
+test_interpreted_quic_classes (__main__.TLSQUIC.test_interpreted_quic_classes) ... FAIL
+
+======================================================================
+FAIL: test_interpreted_tls_classes (__main__.TLSQUIC.test_interpreted_tls_classes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_tls_quic.py", line 182, in test_interpreted_tls_classes
+    self.interpreted_client(False)
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_tls_quic.py", line 174, in interpreted_client
+    result = self.run_command([str(command_path("vm")), str(archive)], timeout=30)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_tls_quic.py", line 67, in run_command
+    raise AssertionError(f"Command failed ({result.returncode}): {command!r}\n{result.stdout}\n{result.stderr}")
+AssertionError: Command failed (1): ['/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive', '/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/generated/tls-quic-fzk7hld_/tls.exz']
+
+CMotive: TLS transport is unavailable in this build/platform
+
+
+======================================================================
+FAIL: test_interpreted_quic_classes (__main__.TLSQUIC.test_interpreted_quic_classes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_tls_quic.py", line 185, in test_interpreted_quic_classes
+    self.interpreted_client(True)
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_tls_quic.py", line 174, in interpreted_client
+    result = self.run_command([str(command_path("vm")), str(archive)], timeout=30)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_tls_quic.py", line 67, in run_command
+    raise AssertionError(f"Command failed ({result.returncode}): {command!r}\n{result.stdout}\n{result.stderr}")
+AssertionError: Command failed (1): ['/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive', '/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/generated/tls-quic-fzk7hld_/quic.exz']
+
+CMotive: QUIC transport is unavailable in this build/platform
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 10.460s
+
+FAILED (failures=2)

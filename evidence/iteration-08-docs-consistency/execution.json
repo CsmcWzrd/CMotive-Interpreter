@@ -1,0 +1,24 @@
+{
+  "scope": "Focused documentation/catalog checks only; no product execution",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "evidence/iteration-08-scenario-catalog-current-check.py"
+      ],
+      "exit_code": 0,
+      "raw_log": "evidence/iteration-08-scenario-catalog-current-check.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "evidence/iteration-08-docs-consistency/validate_docs.py"
+      ],
+      "exit_code": 0,
+      "raw_log": "evidence/iteration-08-docs-consistency/validation.log"
+    }
+  ],
+  "product_runs": 0
+}

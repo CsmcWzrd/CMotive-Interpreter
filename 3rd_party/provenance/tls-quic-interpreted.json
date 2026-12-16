@@ -1,0 +1,57 @@
+[
+  {
+    "openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "prefix": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install"
+  },
+  {
+    "fixture": "native",
+    "build_command": [
+      "cc",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-DCMOTIVE_HAVE_NETWORK=1",
+      "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src",
+      "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/include",
+      "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_tls_quic.c",
+      "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/host_tls.c",
+      "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/host_quic.c",
+      "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/host_services.c",
+      "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/platform.c",
+      "-L/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib",
+      "-Wl,--gc-sections",
+      "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib",
+      "-lssl",
+      "-lcrypto",
+      "-lm",
+      "-pthread",
+      "-o",
+      "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/generated/tls-quic-fzk7hld_/test-tls-quic-native"
+    ],
+    "loader": "\tlinux-vdso.so.1 (0x00007f6937965000)\n\tlibssl.so.3 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libssl.so.3 (0x00007f6937838000)\n\tlibcrypto.so.3 => /workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcrypto.so.3 (0x00007f6937000000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f6937725000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f6936e0c000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f6937967000)\n"
+  },
+  {
+    "failed_command": [
+      "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+      "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/generated/tls-quic-fzk7hld_/tls.exz"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "CMotive: TLS transport is unavailable in this build/platform\n"
+  },
+  {
+    "failed_command": [
+      "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+      "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/generated/tls-quic-fzk7hld_/quic.exz"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "CMotive: QUIC transport is unavailable in this build/platform\n"
+  }
+]

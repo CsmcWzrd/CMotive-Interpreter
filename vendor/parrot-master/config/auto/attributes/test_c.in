@@ -1,0 +1,60 @@
+/*
+Copyright (C) 2007-2015, Parrot Foundation.
+
+figure out if the compiler supports attributes.
+see parrot/compiler.h for attribute value definitions.
+*/
+
+#include <stdio.h>
+#include <stdlib.h>
+#include "parrot/compiler.h"
+
+__attribute__malloc__
+__attribute__noreturn__
+__attribute__warn_unused_result__
+__attribute__deprecated__
+__attribute__returns_nonnull__
+__attribute__no_address_safety_analysis__
+void *
+dummyfunc(const char *my_format, ...)
+    __attribute__format__(1, 2)
+    __attribute__nonnull__(1)
+    ;
+
+__attribute__const__
+int
+constfunc(int x);
+
+
+__attribute__pure__
+int
+purefunc(int x);
+
+
+PARROT_HOT
+int
+hotfunc(int x);
+
+
+PARROT_COLD
+int
+coldfunc(int x);
+
+
+static int
+useless(SHIM(int x)) { return 0; }
+
+
+/* as long as the file compiles, everything is okay */
+int
+main()
+{
+    return EXIT_SUCCESS;
+}
+
+/*
+ * Local variables:
+ *   c-file-style: "parrot"
+ * End:
+ * vim: expandtab shiftwidth=4 cinoptions='\:2=2' :
+ */

@@ -1,0 +1,33 @@
+{
+  "scope": "Storage estimate only, derived from existing comparable artifacts; no new source-build success, fresh qualification, or final ZIP measurement is asserted",
+  "compression_method": "Per-member raw DEFLATE level 9, matching ZIP payload compression; ZIP headers and retention manifest are extra",
+  "comparison_measurement": "size-projection.json",
+  "one_dependency_build_estimate": {
+    "files": 32929,
+    "raw_bytes": 1699670228,
+    "deflate9_payload_bytes": 643853805
+  },
+  "two_complete_clean_build_estimate": {
+    "files": 72606,
+    "raw_bytes": 3701426862,
+    "deflate9_payload_bytes": 1372021938
+  },
+  "additional_scope": [
+    "Canonical configured ordinary Parrot SDK (~128 MB observed) is newly retained.",
+    "Native CMake installation work grew from the measured partial 308 MB snapshot to approximately 749 MB during review.",
+    "New race and sanitized-command snapshots each stage the full private SDK, pinned archives/licenses and loopback peers; prior retained builds did not include these (~225 MB additional raw bytes per snapshot).",
+    "Current canonical source/tests remain frozen, but pending binaries, logs and qualification work trees are still being generated."
+  ],
+  "projected_complete_retention_payload_range_bytes": [
+    5900000000,
+    6700000000
+  ],
+  "projected_final_zip_range_bytes": [
+    2500000000,
+    3000000000
+  ],
+  "zip64_already_enabled": true,
+  "free_bytes_at_planning": 13040787456,
+  "capacity_note": "Completing pending build trees plus staging a 2.5-3.0 GB ZIP should fit the observed free space. A simultaneous additional full extracted copy of all retained evidence can be tight; remeasure before allocating it. The helper verifies every ZIP member by streaming and does not require a second extracted tree. Preserve all current receipt-selected trees and canonical SDK/runtime artifacts.",
+  "no_cleanup_performed": true
+}

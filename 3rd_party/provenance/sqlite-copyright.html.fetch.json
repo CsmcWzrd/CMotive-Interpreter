@@ -1,0 +1,26 @@
+{
+  "name": "sqlite-copyright.html",
+  "url": "https://www.sqlite.org/copyright.html",
+  "command": [
+    "curl",
+    "--fail-with-body",
+    "--location",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "120",
+    "--proto",
+    "=https",
+    "--proto-redir",
+    "=https",
+    "--dump-header",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/provenance/sqlite-copyright.html.headers",
+    "--output",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/provenance/sqlite-copyright.html",
+    "https://www.sqlite.org/copyright.html"
+  ],
+  "exit_status": 0,
+  "bytes": 8351,
+  "sha256": "44ca9f793055c8e32fc65f65a4f5bcf813a33f5bdaaa084067dd617a4ed3cc70",
+  "sha3_256": "d8b533c7311898cc942b99bad1f9a23592409acf88f932284aa199006363a802"
+}

@@ -1,0 +1,28 @@
+#####CMotive
+Package Quickstart;
+
+I32 main argc : I32 argv : Char** () {
+    If (argc != 2) {
+        Println("usage: gzip-roundtrip.exz OUTPUT.gz");
+        Return 1;
+    }
+    compression : Sys::Backend::Compression;
+    output : Sys::File::File;
+    data : Uchar[8] = {72, 101, 108, 108, 111, 0, 255, 10};
+    compressed : Uchar[128];
+    restored : Uchar[8];
+    If (compression.GzipBound(8) > 128) { Return 2; }
+    encoded : Int = compression.GzipCompress(data, 8, compressed, 6);
+    decoded : Int = compression.GzipDecompress(compressed, encoded, restored, 8);
+    If (decoded != 8) { Return 3; }
+    For (i : Int = 0; i < 8; i++) {
+        If (restored[i] != data[i]) { Return 4; }
+    }
+    If (!output.open(argv[1], "wb")) { Return 5; }
+    If (output.write(compressed, encoded) != encoded) { Return 6; }
+    If (output.close() != 0) { Return 7; }
+    Println(encoded);
+    Println(decoded);
+    Return 0;
+}
+#####CMotive-End

@@ -1,0 +1,53 @@
+{
+  "scope": "Focused synthetic sanitizer-pin gate regression evidence; excludes this inventory",
+  "files": {
+    "README.md": {
+      "sha256": "125dc9fca6d6a2828c015d8f64cf74008e3f31a6b0583a40418f3bcd20441bac",
+      "bytes": 3922
+    },
+    "after/tests/test_release_evidence.py": {
+      "sha256": "342b35a9d51a57c1b025b6488db7561411b5a68a943bcce9f61330d281d25a48",
+      "bytes": 52033
+    },
+    "after/tools/release_gate.py": {
+      "sha256": "4a7f843a0417bbd13109e3eb0416ab92baf387e2cdc89b7ce1d90246d3f5f37f",
+      "bytes": 68850
+    },
+    "after-counterexample.json": {
+      "sha256": "8fa804a50eae75a1b6c5066b94e494e6331cfda98bc045ef1bab29a1d8f35ed9",
+      "bytes": 2103
+    },
+    "before/tests/test_release_evidence.py": {
+      "sha256": "3bd985452beb439ae822217e3d1beb7dfdcf9d32f22290c8a3e22a4f1a5b7759",
+      "bytes": 46060
+    },
+    "before/tools/release_gate.py": {
+      "sha256": "e07b1d57bbb4087da2af8a3b663fead8df3d6fa12ed021efc3534fca3b5a9c3c",
+      "bytes": 68122
+    },
+    "before-counterexample.json": {
+      "sha256": "eb62e9ab91851cc8b39edac86752960c34081d056495a0a87462d6f0534136eb",
+      "bytes": 1204
+    },
+    "before-identities.json": {
+      "sha256": "3bae5255de672f5a48e17bea93b27635e4ec880061f73c2f709b5d86bfb15eaa",
+      "bytes": 202
+    },
+    "counterexample.py": {
+      "sha256": "15c5fcbb0aa1fd7e1d1a4385bb7ba3e05e5d790d798e32145c4b525e2bf424d1",
+      "bytes": 2494
+    },
+    "focused-release-evidence.log": {
+      "sha256": "778a36f5774e9ced250dc718ee896c9644d5109434d3010a3ad405168475a3a1",
+      "bytes": 5361
+    },
+    "minimal.patch": {
+      "sha256": "2ee013547ea541b47080308d50d0d1514c52cc831397e689815afc8ceb05c79e",
+      "bytes": 11105
+    },
+    "result.json": {
+      "sha256": "d30546f4a2dbb24551012a3a4b0aeb020dfbb1227aba9106175d2e23d21fb617",
+      "bytes": 7967
+    }
+  }
+}

@@ -1,0 +1,10 @@
+#####CMotive
+I32
+main
+()
+{
+    result : I64 = ExampleMath::Triangle(10);
+    Println(result);
+    Return result == 55 ? 0 : 1;
+}
+#####CMotive-End

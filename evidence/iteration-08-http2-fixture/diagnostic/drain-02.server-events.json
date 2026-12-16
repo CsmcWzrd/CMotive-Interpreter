@@ -1,0 +1,120 @@
+[
+  {
+    "offset_ns": 1064536,
+    "kind": "vm_start"
+  },
+  {
+    "offset_ns": 39479102,
+    "kind": "tls_ready",
+    "alpn": "h2",
+    "tls_version": "TLSv1.3"
+  },
+  {
+    "offset_ns": 39682901,
+    "kind": "sendall",
+    "bytes": 51,
+    "hex": "00002a04000000000000010000100000020000000000040000ffff000500004000000800000000000300000064000600010000"
+  },
+  {
+    "offset_ns": 39733746,
+    "kind": "recv",
+    "bytes": 98,
+    "hex": "505249202a20485454502f322e300d0a0d0a534d0d0a0d0a0000120400000000000003000000640004000100000002000000000000040800000000003e7f00010000190105000000018287418b089d5c0b8170dc65b684df04032f683253032a2f2a"
+  },
+  {
+    "offset_ns": 40063125,
+    "kind": "h2_event",
+    "event_type": "RemoteSettingsChanged",
+    "representation": "<RemoteSettingsChanged changed_settings:{ChangedSetting(setting=3, original_value=None, new_value=100), ChangedSetting(setting=4, original_value=65535, new_value=65536), ChangedSetting(setting=2, original_value=1, new_value=0)}>"
+  },
+  {
+    "offset_ns": 40065373,
+    "kind": "h2_event",
+    "event_type": "WindowUpdated",
+    "representation": "<WindowUpdated stream_id:0, delta:1048510465>"
+  },
+  {
+    "offset_ns": 40070163,
+    "kind": "h2_event",
+    "event_type": "RequestReceived",
+    "representation": "<RequestReceived stream_id:1, headers:[(':method', 'GET'), (':scheme', 'https'), (':authority', '127.0.0.1:35425'), (':path', '/h2'), ('accept', '*/*')]>"
+  },
+  {
+    "offset_ns": 40071599,
+    "kind": "h2_event",
+    "event_type": "StreamEnded",
+    "representation": "<StreamEnded stream_id:1>"
+  },
+  {
+    "offset_ns": 40077833,
+    "kind": "send_headers",
+    "stream_id": 1,
+    "headers": [
+      [
+        ":status",
+        "200"
+      ],
+      [
+        "content-length",
+        "7"
+      ]
+    ],
+    "options": {}
+  },
+  {
+    "offset_ns": 40157645,
+    "kind": "send_data",
+    "stream_id": 1,
+    "bytes": 7,
+    "hex": "68322d626f6479",
+    "options": {
+      "end_stream": true
+    }
+  },
+  {
+    "offset_ns": 40189193,
+    "kind": "sendall",
+    "bytes": 38,
+    "hex": "000000040100000000000004010400000001885c817700000700010000000168322d626f6479"
+  },
+  {
+    "offset_ns": 40237810,
+    "kind": "recv",
+    "bytes": 13,
+    "hex": "000004080000000001009f0001"
+  },
+  {
+    "offset_ns": 40267719,
+    "kind": "recv",
+    "bytes": 9,
+    "hex": "000000040100000000"
+  },
+  {
+    "offset_ns": 40292204,
+    "kind": "h2_event",
+    "event_type": "SettingsAcknowledged",
+    "representation": "<SettingsAcknowledged changed_settings:{}>"
+  },
+  {
+    "offset_ns": 44680321,
+    "kind": "recv",
+    "bytes": 26,
+    "hex": "000011070000000000000000000000000073687574646f776e00"
+  },
+  {
+    "offset_ns": 44792208,
+    "kind": "h2_event",
+    "event_type": "ConnectionTerminated",
+    "representation": "<ConnectionTerminated error_code:0, last_stream_id:0, additional_data:73687574646f776e00>"
+  },
+  {
+    "offset_ns": 44801920,
+    "kind": "handler_return",
+    "decrypted_pending": 0
+  },
+  {
+    "offset_ns": 59137036,
+    "kind": "vm_exit",
+    "exit": 0
+  }
+]

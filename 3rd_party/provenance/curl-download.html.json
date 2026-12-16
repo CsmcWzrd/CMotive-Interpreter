@@ -1,0 +1,31 @@
+{
+  "name": "curl-download.html",
+  "url": "https://curl.se/download.html",
+  "command": [
+    "curl",
+    "--fail-with-body",
+    "--location",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "180",
+    "--proto",
+    "=https",
+    "--proto-redir",
+    "=https",
+    "--dump-header",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/logs/curl-download.html.headers",
+    "--output",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/downloads/curl-download.html",
+    "--write-out",
+    "%{http_code}",
+    "https://curl.se/download.html"
+  ],
+  "exit_status": 0,
+  "http_status": "200",
+  "bytes": 76988,
+  "sha256": "0b4764184a7d8a377b861386a926e9a82871b2aca5573249037e5b7583ee3599",
+  "expected_sha256": null,
+  "digest_verified": null,
+  "elapsed_seconds": 8.9
+}

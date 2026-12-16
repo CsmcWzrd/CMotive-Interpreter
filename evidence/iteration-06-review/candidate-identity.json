@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "kind": "independent-review-final-candidate-identity",
+  "release_qualification": false,
+  "candidate_directory": "/workspace/scratch/59e80f5ccddf/worktrees/class_arrays",
+  "candidate_commit": "fdbfa7d1eb5c5589a6b60c4fedd16ec8a99ad6d8",
+  "preceding_fix_commits": {
+    "unsigned_offset": "b79f6035b195ca3e11c288ad9126dfa5df6cf480",
+    "task_terminal_filter": "2bb3e7415059e882d64270a8a318abacf7d6a96b",
+    "class_array_baseline": "77d4277b576d8dd64bfc949adee38b1d6bc4ae3d"
+  },
+  "canonical_final_fix_cherry_pick": "82c4a98ba68712ee0dbfe11bed9dff95d47943ca",
+  "candidate_version_output": "CMotiveBCC 0.5.0-dev; Parrot 8.2.0-devel / PBC 13.1 (Artistic License 2.0); EXZ format 2; module ABI 4\n",
+  "artifact_sha256": {
+    "src/compiler.c": "4e237dd7caba48c87d4718418144b27cb2b346278276c4282c4d292341a5a418",
+    "bin/CMotiveBCC": "5cdcde8cc8b71fd2a21a9ffadfd6b68d6170f8357c7f5fc679789e3a53d675e9",
+    "bin/CMotive": "5f0c033cd3886eabecfddac9e980fc5a03b3dfda3c2299876059cd77167bf725",
+    "lib/libparrot.so.8.2.0": "eccb26c474937ca92713145b2d5e93adbc861260b579d01c631523b23c45da42",
+    "libexec/CMotiveBCC.exz": "37f373f98b0984e64dc83c4e6d3512da7512a897714064c57312c6d9c25c5ece",
+    "libexec/CMotive.exz": "bd9ea7e2bb5ac86b5dae59444b572415cc229ddf69a159c8f5987a099b264f57"
+  },
+  "scope": "Identity measured after final candidate probes and rechecked while preparing this bundle. It does not identify earlier intermediate binaries or the separately rebuilt canonical ABI 5 commands."
+}

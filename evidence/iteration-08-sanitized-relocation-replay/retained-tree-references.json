@@ -1,0 +1,21 @@
+{
+  "focused_replay_snapshot": {
+    "absolute_path": "/workspace/scratch/59e80f5ccddf/recovery/sanitized-relocation-diagnostic/project",
+    "after_inventory": "diagnostic-after.json",
+    "before_inventory": "diagnostic-before.json"
+  },
+  "native_component_tree": {
+    "absolute_path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/native-components-8cnn6mzs",
+    "inventory_packet": "evidence/iteration-08-sanitized-relocation-interrupted/native-components-8cnn6mzs-inventory.json",
+    "project_relative_path": "build/native-components-8cnn6mzs"
+  },
+  "original_failure_packet": "evidence/iteration-08-sanitized-relocation-interrupted",
+  "original_sanitized_snapshot": {
+    "absolute_path": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-dfbpdoc9/project",
+    "after_inventory": "original-after.json",
+    "before_inventory": "original-before.json",
+    "project_relative_path": "build/sanitized-commands-dfbpdoc9/project"
+  },
+  "scope": "References to retained original files; complete runtime trees are not duplicated in this bounded packet",
+  "warning": "Inventory hashes identify retained artifacts but do not replace the artifact bytes. Recovery/snapshot paths are workspace references, not a claim that those trees are embedded in this packet."
+}

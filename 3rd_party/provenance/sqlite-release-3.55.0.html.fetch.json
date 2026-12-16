@@ -1,0 +1,26 @@
+{
+  "name": "sqlite-release-3.55.0.html",
+  "url": "https://www.sqlite.org/releaselog/3_55_0.html",
+  "command": [
+    "curl",
+    "--fail-with-body",
+    "--location",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "120",
+    "--proto",
+    "=https",
+    "--proto-redir",
+    "=https",
+    "--dump-header",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/provenance/sqlite-release-3.55.0.html.headers",
+    "--output",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/provenance/sqlite-release-3.55.0.html",
+    "https://www.sqlite.org/releaselog/3_55_0.html"
+  ],
+  "exit_status": 0,
+  "bytes": 10283,
+  "sha256": "9dbff96344f52be1d38d12f7f17b8efbb071bc1cd22ffd40ad1b7ffedfbca129",
+  "sha3_256": "b7344bf03c6dc799647209bdc3a96421ee75e7093969e70f5b14af4b998944b2"
+}

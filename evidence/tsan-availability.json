@@ -1,0 +1,275 @@
+{
+  "format": 1,
+  "status": "PASS",
+  "scope": "ThreadSanitizer availability: independent synchronized and intentionally racy pthread programs; no whole-VM race qualification",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.64",
+    "libc": [
+      "glibc",
+      "2.41"
+    ]
+  },
+  "work_directory": "build/tsan-availability-nvky9fky",
+  "completed_race_checks": 1,
+  "completed_clean_checks": 1,
+  "whole_vm_checks": 0,
+  "commands": [
+    {
+      "name": "compiler-version",
+      "command": [
+        "/usr/bin/cc",
+        "--version"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.0021,
+      "log": "evidence/tsan-availability-compiler-version.log",
+      "log_sha256": "1ae2c803b53a0dba9accaa9151484140e74a20b3015d7e13480f497987a0d45e",
+      "stdout": "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "build-clean",
+      "command": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=thread",
+        "-pthread",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/clean.c",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/clean"
+      ],
+      "exit": 1,
+      "timed_out": false,
+      "seconds": 0.0996,
+      "log": "evidence/tsan-availability-build-clean.log",
+      "log_sha256": "faba60eba7da9316fb9f361a51d43a195bf7175dff9147c9d17afdf22ca42c45",
+      "stdout": "",
+      "stderr": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/clean.c: In function \u2018main\u2019:\n/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/clean.c:27:5: error: this \u2018if\u2019 clause does not guard... [-Werror=misleading-indentation]\n   27 |     if(counter!=400000)return 14; if(pthread_mutex_destroy(&lock))return 15;\n      |     ^~\n/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/clean.c:27:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the \u2018if\u2019\n   27 |     if(counter!=400000)return 14; if(pthread_mutex_destroy(&lock))return 15;\n      |                                   ^~\ncc1: all warnings being treated as errors\n"
+    },
+    {
+      "name": "build-intentional-race",
+      "command": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=thread",
+        "-pthread",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race.c",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.1649,
+      "log": "evidence/tsan-availability-build-intentional-race.log",
+      "log_sha256": "3cadabec897fd961a14ae0f164fbcc2d872da835fd7c259079ac6fab44594c72",
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "run-intentional-race",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race"
+      ],
+      "exit": 66,
+      "timed_out": false,
+      "seconds": 0.1042,
+      "log": "evidence/tsan-availability-run-intentional-race.log",
+      "log_sha256": "e7ff482fa251eb86ae84af4d6785e35f8da972d03acd925e9126e85fa5a2b0d4",
+      "stdout": "",
+      "stderr": "==================\nWARNING: ThreadSanitizer: data race (pid=14)\n  Read of size 4 at 0x565015a610c0 by thread T2:\n    #0 worker /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race.c:14 (intentional-race+0x123a) (BuildId: c4cea10e82fd2675e0314e28402c82ddfe6ebcf1)\n\n  Previous write of size 4 at 0x565015a610c0 by thread T1:\n    #0 worker /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race.c:14 (intentional-race+0x124b) (BuildId: c4cea10e82fd2675e0314e28402c82ddfe6ebcf1)\n\n  Location is global 'counter' of size 4 at 0x565015a610c0 (intentional-race+0x40c0)\n\n  Thread T2 (tid=17, running) created by main thread at:\n    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)\n    #1 main /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race.c:23 (intentional-race+0x12ed) (BuildId: c4cea10e82fd2675e0314e28402c82ddfe6ebcf1)\n\n  Thread T1 (tid=16, running) created by main thread at:\n    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)\n    #1 main /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race.c:23 (intentional-race+0x12cb) (BuildId: c4cea10e82fd2675e0314e28402c82ddfe6ebcf1)\n\nSUMMARY: ThreadSanitizer: data race /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race.c:14 in worker\n==================\n"
+    },
+    {
+      "name": "build-clean-qualified",
+      "command": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=thread",
+        "-pthread",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/clean-qualified.c",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/clean-qualified"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.086,
+      "log": "evidence/tsan-availability-build-clean-qualified.log",
+      "log_sha256": "3cadabec897fd961a14ae0f164fbcc2d872da835fd7c259079ac6fab44594c72",
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "run-clean-qualified",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/clean-qualified"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.2287,
+      "log": "evidence/tsan-availability-run-clean-qualified.log",
+      "log_sha256": "0cfaa43d583d0f461ba9fe142213360b64b3386e56f02806e04ee72889189345",
+      "stdout": "counter=400000\n",
+      "stderr": ""
+    }
+  ],
+  "probes": [
+    {
+      "name": "clean",
+      "source": "build/tsan-availability-nvky9fky/clean-qualified.c",
+      "source_sha256": "e1942acd463dbc4f33e9c0c4504693befde81d69488280567b9d2a08e172652f",
+      "status": "PASS",
+      "compile": {
+        "name": "build-clean-qualified",
+        "command": [
+          "/usr/bin/cc",
+          "-std=c11",
+          "-O1",
+          "-g",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=thread",
+          "-pthread",
+          "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/clean-qualified.c",
+          "-o",
+          "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/clean-qualified"
+        ],
+        "exit": 0,
+        "timed_out": false,
+        "seconds": 0.086,
+        "log": "evidence/tsan-availability-build-clean-qualified.log",
+        "log_sha256": "3cadabec897fd961a14ae0f164fbcc2d872da835fd7c259079ac6fab44594c72",
+        "stdout": "",
+        "stderr": ""
+      },
+      "binary": "build/tsan-availability-nvky9fky/clean-qualified",
+      "binary_sha256": "1900b24c5246615e9b1ede3c871dfd33d19f4b6be151962586cbc84fe09aaf16",
+      "run": {
+        "name": "run-clean-qualified",
+        "command": [
+          "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/clean-qualified"
+        ],
+        "exit": 0,
+        "timed_out": false,
+        "seconds": 0.2287,
+        "log": "evidence/tsan-availability-run-clean-qualified.log",
+        "log_sha256": "0cfaa43d583d0f461ba9fe142213360b64b3386e56f02806e04ee72889189345",
+        "stdout": "counter=400000\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "intentional-race",
+      "source": "build/tsan-availability-nvky9fky/intentional-race.c",
+      "source_sha256": "7aeb73dcb0f4da648e3a7ba2744ec70b5f43bbdbde8f86e88d89e80ca1500ee9",
+      "status": "DETECTED_EXPECTED_RACE",
+      "compile": {
+        "name": "build-intentional-race",
+        "command": [
+          "/usr/bin/cc",
+          "-std=c11",
+          "-O1",
+          "-g",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=thread",
+          "-pthread",
+          "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race.c",
+          "-o",
+          "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race"
+        ],
+        "exit": 0,
+        "timed_out": false,
+        "seconds": 0.1649,
+        "log": "evidence/tsan-availability-build-intentional-race.log",
+        "log_sha256": "3cadabec897fd961a14ae0f164fbcc2d872da835fd7c259079ac6fab44594c72",
+        "stdout": "",
+        "stderr": ""
+      },
+      "binary_sha256": "fad4c1304798c2febbe2e72e6e7de643da9330fcafda13969bb82a9926803a30",
+      "binary": "build/tsan-availability-nvky9fky/intentional-race",
+      "run": {
+        "name": "run-intentional-race",
+        "command": [
+          "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race"
+        ],
+        "exit": 66,
+        "timed_out": false,
+        "seconds": 0.1042,
+        "log": "evidence/tsan-availability-run-intentional-race.log",
+        "log_sha256": "e7ff482fa251eb86ae84af4d6785e35f8da972d03acd925e9126e85fa5a2b0d4",
+        "stdout": "",
+        "stderr": "==================\nWARNING: ThreadSanitizer: data race (pid=14)\n  Read of size 4 at 0x565015a610c0 by thread T2:\n    #0 worker /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race.c:14 (intentional-race+0x123a) (BuildId: c4cea10e82fd2675e0314e28402c82ddfe6ebcf1)\n\n  Previous write of size 4 at 0x565015a610c0 by thread T1:\n    #0 worker /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race.c:14 (intentional-race+0x124b) (BuildId: c4cea10e82fd2675e0314e28402c82ddfe6ebcf1)\n\n  Location is global 'counter' of size 4 at 0x565015a610c0 (intentional-race+0x40c0)\n\n  Thread T2 (tid=17, running) created by main thread at:\n    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)\n    #1 main /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race.c:23 (intentional-race+0x12ed) (BuildId: c4cea10e82fd2675e0314e28402c82ddfe6ebcf1)\n\n  Thread T1 (tid=16, running) created by main thread at:\n    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)\n    #1 main /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race.c:23 (intentional-race+0x12cb) (BuildId: c4cea10e82fd2675e0314e28402c82ddfe6ebcf1)\n\nSUMMARY: ThreadSanitizer: data race /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/intentional-race.c:14 in worker\n==================\n"
+      }
+    }
+  ],
+  "compiler": {
+    "path": "/usr/bin/cc",
+    "real_path": "/usr/bin/x86_64-linux-gnu-gcc-14",
+    "binary_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+    "version": "cc (Debian 14.2.0-19) 14.2.0"
+  },
+  "sanitizer_environment": {
+    "TSAN_OPTIONS": "halt_on_error=1:exitcode=66:history_size=4"
+  },
+  "source_identity_unchanged": true,
+  "binary_identity_unchanged": true,
+  "preparation_attempts": [
+    {
+      "name": "clean",
+      "source": "build/tsan-availability-nvky9fky/clean.c",
+      "source_sha256": "2d6ca2ec699d9b267da92475f1277a5f4089ed0e458f6b773a8fea7324a95b07",
+      "status": "BUILD_UNAVAILABLE",
+      "compile": {
+        "name": "build-clean",
+        "command": [
+          "/usr/bin/cc",
+          "-std=c11",
+          "-O1",
+          "-g",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=thread",
+          "-pthread",
+          "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/clean.c",
+          "-o",
+          "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/clean"
+        ],
+        "exit": 1,
+        "timed_out": false,
+        "seconds": 0.0996,
+        "log": "evidence/tsan-availability-build-clean.log",
+        "log_sha256": "faba60eba7da9316fb9f361a51d43a195bf7175dff9147c9d17afdf22ca42c45",
+        "stdout": "",
+        "stderr": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/clean.c: In function \u2018main\u2019:\n/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/clean.c:27:5: error: this \u2018if\u2019 clause does not guard... [-Werror=misleading-indentation]\n   27 |     if(counter!=400000)return 14; if(pthread_mutex_destroy(&lock))return 15;\n      |     ^~\n/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/tsan-availability-nvky9fky/clean.c:27:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the \u2018if\u2019\n   27 |     if(counter!=400000)return 14; if(pthread_mutex_destroy(&lock))return 15;\n      |                                   ^~\ncc1: all warnings being treated as errors\n"
+      }
+    }
+  ],
+  "reason": "A synchronized pthread program completed400000 protected increments with no ThreadSanitizer warning; the separate intentionally racy program produced the expected data-race report and exit66. This establishes detector availability only.",
+  "preparation_note": "The first clean-probe source had an adjacent-if formatting warning under -Werror; its source and failed build log are retained. The corrected source was independently rebuilt and executed."
+}

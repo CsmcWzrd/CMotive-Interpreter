@@ -1,0 +1,24 @@
+--- original/tools/native_evidence.py
++++ corrected/tools/native_evidence.py
+@@ -122,6 +122,9 @@
+ SYSTEM_RUNTIME_LIBRARIES = frozenset({
+     "libc.so.6", "libm.so.6", "libdl.so.2", "libpthread.so.0", "librt.so.1",
+     "libresolv.so.2", "libgcc_s.so.1", "libstdc++.so.6", "liblzma.so.5",
++    # Parrot inherits -lcrypt from Perl; sanitizer links can retain this OS ABI
++    # even when ordinary --as-needed linking drops it. It is not libcrypto.
++    "libcrypt.so.1",
+     "ld-linux-x86-64.so.2", "ld-linux.so.2", "ld-linux-aarch64.so.1",
+     "ld-linux-armhf.so.3",
+ })
+@@ -294,8 +297,9 @@
+     """Measure private ELF resolution after relocation, with no loader overrides.
+ 
+     Receipts contain root-relative filenames and hashes, never ASLR addresses
+-    or the old SDK/build prefix. The OS C/C++ runtime and baseline liblzma ABI
+-    are allowed; SDK curl/SSH/SNMP/TLS/QUIC/zlib/SQLite may not fall back.
++    or the old SDK/build prefix. The OS C/C++ runtime and exact baseline
++    liblzma/libcrypt ABIs are allowed; SDK curl/SSH/SNMP/TLS/QUIC/zlib/SQLite
++    may not fall back.
+     """
+     root = Path(root).resolve()
+     sanitizer_inventory = _sanitizer_runtime_inventory(sanitizer_pins) if sanitizer_pins is not None else {}

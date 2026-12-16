@@ -1,0 +1,12 @@
+#####CMotive
+Package ExampleMath;
+
+I64
+Triangle
+number : I64
+()
+{
+    If (number < 0) { Return -1; }
+    Return number * (number + 1) / 2;
+}
+#####CMotive-End

@@ -1,0 +1,8 @@
+compile-valid before=77397 after=77397 delta=0
+compile-invalid before=81493 after=81493 delta=0
+compile-existing before=81493 after=81493 delta=0
+run-exit0 before=85590 after=85590 delta=0
+run-exit7 before=85590 after=85590 delta=0
+run-return before=85590 after=85590 delta=0
+run-error before=85590 after=85590 delta=0
+PASS: seven compile/run/error paths, 36 complete lifetimes each

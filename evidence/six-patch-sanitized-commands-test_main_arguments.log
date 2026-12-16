@@ -1,0 +1,157 @@
+test_all_source_extensions_and_integer_count_aliases (__main__.FormalMain.test_all_source_extensions_and_integer_count_aliases) ... ok
+test_argument_storage_cannot_be_deleted_as_new (__main__.FormalMain.test_argument_storage_cannot_be_deleted_as_new) ... ok
+test_invalid_main_signatures_preserve_existing_output (__main__.FormalMain.test_invalid_main_signatures_preserve_existing_output) ... ok
+test_large_argument_and_many_empty_arguments (__main__.FormalMain.test_large_argument_and_many_empty_arguments) ... FAIL
+test_managed_argument_mutation_and_pointer_aliases (__main__.FormalMain.test_managed_argument_mutation_and_pointer_aliases) ... ok
+test_nested_runtime_image_preserves_application_argv0 (__main__.FormalMain.test_nested_runtime_image_preserves_application_argv0) ... ok
+test_no_argument_main_is_compatible (__main__.FormalMain.test_no_argument_main_is_compatible) ... FAIL
+test_program_name_count_and_null_sentinel (__main__.FormalMain.test_program_name_count_and_null_sentinel) ... ok
+test_unicode_empty_quotes_spaces_and_option_values (__main__.FormalMain.test_unicode_empty_quotes_spaces_and_option_values) ... FAIL
+test_utf8_bytes_and_signed_char_values (__main__.FormalMain.test_utf8_bytes_and_signed_char_values) ... ok
+test_vector_and_string_bounds_are_checked (__main__.FormalMain.test_vector_and_string_bounds_are_checked) ... 
+  test_vector_and_string_bounds_are_checked (__main__.FormalMain.test_vector_and_string_bounds_are_checked) (expression='argv[1][1]') ... FAIL
+
+======================================================================
+FAIL: test_large_argument_and_many_empty_arguments (__main__.FormalMain.test_large_argument_and_many_empty_arguments)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/tests/test_main_arguments.py", line 117, in test_large_argument_and_many_empty_arguments
+    self.execute(archive, ['a'*65536, *(['']*1024)])
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/tests/test_main_arguments.py", line 46, in execute
+    self.assertEqual(result.returncode, code, result.stderr)
+AssertionError: 1 != 0 : src/string/api.c:2457:5: runtime error: null pointer passed as argument 2, which is declared to never be null
+    #0 0x7f83471d61ee in Parrot_str_to_encoded_cstring src/string/api.c:2457
+    #1 0x7f83471d62ca in Parrot_str_to_cstring src/string/api.c:2403
+    #2 0x7f8347318f08 in Parrot_api_string_export_ascii src/embed/strings.c:47
+    #3 0x55b1e8391c03 in cm_pmc_text /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/host_bridge.c:87
+    #4 0x55b1e83c3a1c in strings_field /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/tool_services.c:62
+    #5 0x55b1e83c55d4 in run /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/tool_services.c:102
+    #6 0x55b1e83c55d4 in cm_tool_dispatch /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/tool_services.c:149
+    #7 0x55b1e83928f5 in gateway /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/host_bridge.c:369
+    #8 0x7f83473a2a4f in pcf_void_PMC src/nci/core_thunks.c:623
+    #9 0x7f83474f33f0 in Parrot_NCI_invoke src/pmc/nci.pmc:273
+    #10 0x7f8347247fe6 in Parrot_invokecc_p src/ops/core_ops.c:13920
+    #11 0x7f8347408f19 in runops_slow_core src/runcore/cores.c:628
+    #12 0x7f834740718d in runops_int src/runcore/main.c:220
+    #13 0x7f834738194a in runops src/call/ops.c:123
+    #14 0x7f834737126c in Parrot_pcc_invoke_from_sig_object src/call/pcc.c:307
+    #15 0x7f834732e46c in Parrot_ext_call src/extend.c:164
+    #16 0x7f83477e30a7 in Parrot_Task_invoke src/pmc/task.pmc:175
+    #17 0x7f8347371015 in Parrot_pcc_invoke_from_sig_object src/call/pcc.c:299
+    #18 0x7f834732e617 in Parrot_ext_call src/extend.c:155
+    #19 0x7f834741eaf1 in Parrot_cx_next_task src/scheduler.c:231
+    #20 0x7f834741ed76 in Parrot_cx_outer_runloop src/scheduler.c:149
+    #21 0x7f834741f849 in Parrot_cx_begin_execution src/scheduler.c:109
+    #22 0x7f83474490d6 in Parrot_pf_execute_bytecode_program src/packfile/api.c:2924
+    #23 0x7f83473172d1 in Parrot_api_run_bytecode src/embed/bytecode.c:162
+    #24 0x55b1e83b121e in cm_parrot_run_host /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/parrot_bridge.c:221
+    #25 0x55b1e832136b in run_archive /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/driver.c:266
+    #26 0x55b1e832553e in cm_driver_run /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/driver.c:281
+    #27 0x55b1e83259ab in cm_driver_launch /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/driver.c:293
+    #28 0x55b1e8325c26 in main /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/driver.c:307
+    #29 0x7f8345e22ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #30 0x7f8345e22d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #31 0x55b1e831d1c0 in _start (/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/bin/CMotive+0xc91c0) (BuildId: 6decdba32c4f7abb5d6d036053fa095185997af5)
+
+
+
+======================================================================
+FAIL: test_no_argument_main_is_compatible (__main__.FormalMain.test_no_argument_main_is_compatible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/tests/test_main_arguments.py", line 53, in test_no_argument_main_is_compatible
+    self.execute(archive, ['', '--help', 'μ'], code=7, output='42\n')
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/tests/test_main_arguments.py", line 46, in execute
+    self.assertEqual(result.returncode, code, result.stderr)
+AssertionError: 1 != 7 : src/string/api.c:2457:5: runtime error: null pointer passed as argument 2, which is declared to never be null
+    #0 0x7f8fd4fd61ee in Parrot_str_to_encoded_cstring src/string/api.c:2457
+    #1 0x7f8fd4fd62ca in Parrot_str_to_cstring src/string/api.c:2403
+    #2 0x7f8fd5118f08 in Parrot_api_string_export_ascii src/embed/strings.c:47
+    #3 0x55e71e863c03 in cm_pmc_text /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/host_bridge.c:87
+    #4 0x55e71e895a1c in strings_field /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/tool_services.c:62
+    #5 0x55e71e8975d4 in run /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/tool_services.c:102
+    #6 0x55e71e8975d4 in cm_tool_dispatch /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/tool_services.c:149
+    #7 0x55e71e8648f5 in gateway /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/host_bridge.c:369
+    #8 0x7f8fd51a2a4f in pcf_void_PMC src/nci/core_thunks.c:623
+    #9 0x7f8fd52f33f0 in Parrot_NCI_invoke src/pmc/nci.pmc:273
+    #10 0x7f8fd5047fe6 in Parrot_invokecc_p src/ops/core_ops.c:13920
+    #11 0x7f8fd5208f19 in runops_slow_core src/runcore/cores.c:628
+    #12 0x7f8fd520718d in runops_int src/runcore/main.c:220
+    #13 0x7f8fd518194a in runops src/call/ops.c:123
+    #14 0x7f8fd517126c in Parrot_pcc_invoke_from_sig_object src/call/pcc.c:307
+    #15 0x7f8fd512e46c in Parrot_ext_call src/extend.c:164
+    #16 0x7f8fd55e30a7 in Parrot_Task_invoke src/pmc/task.pmc:175
+    #17 0x7f8fd5171015 in Parrot_pcc_invoke_from_sig_object src/call/pcc.c:299
+    #18 0x7f8fd512e617 in Parrot_ext_call src/extend.c:155
+    #19 0x7f8fd521eaf1 in Parrot_cx_next_task src/scheduler.c:231
+    #20 0x7f8fd521ed76 in Parrot_cx_outer_runloop src/scheduler.c:149
+    #21 0x7f8fd521f849 in Parrot_cx_begin_execution src/scheduler.c:109
+    #22 0x7f8fd52490d6 in Parrot_pf_execute_bytecode_program src/packfile/api.c:2924
+    #23 0x7f8fd51172d1 in Parrot_api_run_bytecode src/embed/bytecode.c:162
+    #24 0x55e71e88321e in cm_parrot_run_host /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/parrot_bridge.c:221
+    #25 0x55e71e7f336b in run_archive /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/driver.c:266
+    #26 0x55e71e7f753e in cm_driver_run /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/driver.c:281
+    #27 0x55e71e7f79ab in cm_driver_launch /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/driver.c:293
+    #28 0x55e71e7f7c26 in main /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/driver.c:307
+    #29 0x7f8fd3b01ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #30 0x7f8fd3b01d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #31 0x55e71e7ef1c0 in _start (/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/bin/CMotive+0xc91c0) (BuildId: 6decdba32c4f7abb5d6d036053fa095185997af5)
+
+
+
+======================================================================
+FAIL: test_unicode_empty_quotes_spaces_and_option_values (__main__.FormalMain.test_unicode_empty_quotes_spaces_and_option_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/tests/test_main_arguments.py", line 69, in test_unicode_empty_quotes_spaces_and_option_values
+    self.execute(archive, ['--', *arguments],
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/tests/test_main_arguments.py", line 46, in execute
+    self.assertEqual(result.returncode, code, result.stderr)
+AssertionError: 1 != 0 : src/string/api.c:2457:5: runtime error: null pointer passed as argument 2, which is declared to never be null
+    #0 0x7f714bdd61ee in Parrot_str_to_encoded_cstring src/string/api.c:2457
+    #1 0x7f714bdd62ca in Parrot_str_to_cstring src/string/api.c:2403
+    #2 0x7f714bf18f08 in Parrot_api_string_export_ascii src/embed/strings.c:47
+    #3 0x556cd52ffc03 in cm_pmc_text /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/host_bridge.c:87
+    #4 0x556cd5331a1c in strings_field /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/tool_services.c:62
+    #5 0x556cd53335d4 in run /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/tool_services.c:102
+    #6 0x556cd53335d4 in cm_tool_dispatch /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/tool_services.c:149
+    #7 0x556cd53008f5 in gateway /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/host_bridge.c:369
+    #8 0x7f714bfa2a4f in pcf_void_PMC src/nci/core_thunks.c:623
+    #9 0x7f714c0f33f0 in Parrot_NCI_invoke src/pmc/nci.pmc:273
+    #10 0x7f714be47fe6 in Parrot_invokecc_p src/ops/core_ops.c:13920
+    #11 0x7f714c008f19 in runops_slow_core src/runcore/cores.c:628
+    #12 0x7f714c00718d in runops_int src/runcore/main.c:220
+    #13 0x7f714bf8194a in runops src/call/ops.c:123
+    #14 0x7f714bf7126c in Parrot_pcc_invoke_from_sig_object src/call/pcc.c:307
+    #15 0x7f714bf2e46c in Parrot_ext_call src/extend.c:164
+    #16 0x7f714c3e30a7 in Parrot_Task_invoke src/pmc/task.pmc:175
+    #17 0x7f714bf71015 in Parrot_pcc_invoke_from_sig_object src/call/pcc.c:299
+    #18 0x7f714bf2e617 in Parrot_ext_call src/extend.c:155
+    #19 0x7f714c01eaf1 in Parrot_cx_next_task src/scheduler.c:231
+    #20 0x7f714c01ed76 in Parrot_cx_outer_runloop src/scheduler.c:149
+    #21 0x7f714c01f849 in Parrot_cx_begin_execution src/scheduler.c:109
+    #22 0x7f714c0490d6 in Parrot_pf_execute_bytecode_program src/packfile/api.c:2924
+    #23 0x7f714bf172d1 in Parrot_api_run_bytecode src/embed/bytecode.c:162
+    #24 0x556cd531f21e in cm_parrot_run_host /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/parrot_bridge.c:221
+    #25 0x556cd528f36b in run_archive /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/driver.c:266
+    #26 0x556cd529353e in cm_driver_run /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/driver.c:281
+    #27 0x556cd52939ab in cm_driver_launch /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/driver.c:293
+    #28 0x556cd5293c26 in main /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/driver.c:307
+    #29 0x7f714aa22ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #30 0x7f714aa22d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #31 0x556cd528b1c0 in _start (/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/bin/CMotive+0xc91c0) (BuildId: 6decdba32c4f7abb5d6d036053fa095185997af5)
+
+
+
+======================================================================
+FAIL: test_vector_and_string_bounds_are_checked (__main__.FormalMain.test_vector_and_string_bounds_are_checked) (expression='argv[1][1]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/tests/test_main_arguments.py", line 102, in test_vector_and_string_bounds_are_checked
+    self.assertIn('out of bounds', result.stderr)
+AssertionError: 'out of bounds' not found in 'src/string/api.c:2457:5: runtime error: null pointer passed as argument 2, which is declared to never be null\n    #0 0x7f4921fd61ee in Parrot_str_to_encoded_cstring src/string/api.c:2457\n    #1 0x7f4921fd62ca in Parrot_str_to_cstring src/string/api.c:2403\n    #2 0x7f4922118f08 in Parrot_api_string_export_ascii src/embed/strings.c:47\n    #3 0x5637ccdb0c03 in cm_pmc_text /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/host_bridge.c:87\n    #4 0x5637ccde2a1c in strings_field /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/tool_services.c:62\n    #5 0x5637ccde45d4 in run /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/tool_services.c:102\n    #6 0x5637ccde45d4 in cm_tool_dispatch /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/tool_services.c:149\n    #7 0x5637ccdb18f5 in gateway /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/host_bridge.c:369\n    #8 0x7f49221a2a4f in pcf_void_PMC src/nci/core_thunks.c:623\n    #9 0x7f49222f33f0 in Parrot_NCI_invoke src/pmc/nci.pmc:273\n    #10 0x7f4922047fe6 in Parrot_invokecc_p src/ops/core_ops.c:13920\n    #11 0x7f4922208f19 in runops_slow_core src/runcore/cores.c:628\n    #12 0x7f492220718d in runops_int src/runcore/main.c:220\n    #13 0x7f492218194a in runops src/call/ops.c:123\n    #14 0x7f492217126c in Parrot_pcc_invoke_from_sig_object src/call/pcc.c:307\n    #15 0x7f492212e46c in Parrot_ext_call src/extend.c:164\n    #16 0x7f49225e30a7 in Parrot_Task_invoke src/pmc/task.pmc:175\n    #17 0x7f4922171015 in Parrot_pcc_invoke_from_sig_object src/call/pcc.c:299\n    #18 0x7f492212e617 in Parrot_ext_call src/extend.c:155\n    #19 0x7f492221eaf1 in Parrot_cx_next_task src/scheduler.c:231\n    #20 0x7f492221ed76 in Parrot_cx_outer_runloop src/scheduler.c:149\n    #21 0x7f492221f849 in Parrot_cx_begin_execution src/scheduler.c:109\n    #22 0x7f49222490d6 in Parrot_pf_execute_bytecode_program src/packfile/api.c:2924\n    #23 0x7f49221172d1 in Parrot_api_run_bytecode src/embed/bytecode.c:162\n    #24 0x5637ccdd021e in cm_parrot_run_host /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/parrot_bridge.c:221\n    #25 0x5637ccd4036b in run_archive /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/driver.c:266\n    #26 0x5637ccd4453e in cm_driver_run /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/driver.c:281\n    #27 0x5637ccd449ab in cm_driver_launch /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/driver.c:293\n    #28 0x5637ccd44c26 in main /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/src/driver.c:307\n    #29 0x7f4920c22ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)\n    #30 0x7f4920c22d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)\n    #31 0x5637ccd3c1c0 in _start (/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/sanitized-commands-u1vu5fa2/project/bin/CMotive+0xc91c0) (BuildId: 6decdba32c4f7abb5d6d036053fa095185997af5)\n\n'
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.757s
+
+FAILED (failures=4)

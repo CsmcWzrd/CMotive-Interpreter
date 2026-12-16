@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Fetch pinned upstream archives explicitly, then build the network SDK offline.
+
+No runtime component performs downloads. Ordinary HTTPS, certificate checks and
+the caller's existing network policy are preserved. This recipe targets the
+qualified Linux x86-64 toolchain profile only.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import subprocess
+import sys
+import time
+import zipfile
+
+BASE = Path(__file__).resolve().parent
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def artifact(item, online):
+    target = BASE / "downloads" / item["filename"]
+    if target.is_file():
+        if sha256(target) != item["sha256"]:
+            raise SystemExit("Cached artifact SHA256 mismatch: " + str(target))
+        return target
+    if not online:
+        raise SystemExit("Offline source archive missing: " + str(target) + "; run build.py --fetch while network access is available")
+    partial = target.with_name(target.name + ".partial")
+    headers = BASE / "provenance" / (target.name + ".headers")
+    stderr = BASE / "provenance" / (target.name + ".download.log")
+    command = ["curl", "--fail-with-body", "--location", "--connect-timeout", "15", "--max-time", "240",
+               "--proto", "=https", "--proto-redir", "=https", "--dump-header", str(headers),
+               "--output", str(partial), item["url"]]
+    with stderr.open("wb") as log:
+        result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
+    measured = sha256(partial) if partial.exists() else None
+    receipt = {"command": command, "url": item["url"], "expected_sha256": item["sha256"],
+               "sha256": measured, "exit_status": result.returncode,
+               "digest_verified": measured == item["sha256"]}
+    (BASE / "provenance" / (target.name + ".fetch.json")).write_text(json.dumps(receipt, indent=2) + "\n")
+    if result.returncode or measured != item["sha256"]:
+        raise SystemExit("Upstream fetch or SHA256 verification failed; retained receipt: " + str(stderr))
+    partial.replace(target)
+    return target
+
+
+def prepare_tools(lock, online):
+    for item in lock["build_tools"]:
+        archive = artifact(item, online)
+        name = "cmake" if archive.name.startswith("cmake-") else "patchelf"
+        destination = BASE / "tools" / name
+        destination.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(archive) as package:
+            for member in package.namelist():
+                if member.startswith("/") or ".." in Path(member).parts:
+                    raise SystemExit("Unsafe path in verified build-tool wheel")
+            package.extractall(destination)
+        if name == "cmake":
+            for executable in (destination / "cmake/data/bin").iterdir():
+                executable.chmod(0o755)
+        else:
+            matches = [path for path in destination.rglob("patchelf") if path.is_file()]
+            if len(matches) != 1:
+                raise SystemExit("Unexpected patchelf wheel layout")
+            matches[0].chmod(0o755)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fetch", action="store_true", help="allow exact pinned HTTPS source/build-tool downloads")
+    parser.add_argument("--fetch-only", action="store_true", help="retrieve and verify artifacts without compiling")
+    parser.add_argument("--audit-sdk", type=Path, help="audit a supplied SDK, recording prebuilt-SDK mode without claiming a fresh build")
+    args = parser.parse_args()
+    if platform.system() != "Linux" or platform.machine().lower() not in ("x86_64", "amd64"):
+        raise SystemExit("This recipe is qualified for Linux x86-64 only; provide a separately built and qualified SDK for another target")
+    for name in ("downloads", "sources", "build", "install", "licenses", "provenance", "logs"):
+        (BASE / name).mkdir(exist_ok=True)
+    lock = json.loads((BASE / "lock.json").read_text())
+    if args.audit_sdk:
+        report = {"mode": "prebuilt-sdk", "sdk": str(args.audit_sdk.resolve()),
+                  "fresh_source_build_performed": False, "qualification_limit": "Audit confirms this SDK's observed loader and capability state only"}
+        (BASE / "provenance/prebuilt-sdk-mode.json").write_text(json.dumps(report, indent=2) + "\n")
+        return subprocess.run([sys.executable, str(BASE / "relocate.py"), "--prefix", str(args.audit_sdk), "--audit-only"]).returncode
+    started = time.time()
+    online = args.fetch or args.fetch_only
+    for item in lock["libraries"]:
+        archive = artifact(item, online)
+        # The native recipe consumes the successful fetch receipt for ng*.
+        receipt = {**item, "name": item["filename"], "bytes": archive.stat().st_size,
+                   "exit_status": 0, "digest_verified": True, "cache_sha256_verified": True}
+        (BASE / "provenance" / (item["filename"] + ".json")).write_text(json.dumps(receipt, indent=2) + "\n")
+    for item in lock.get("build_tool_sources", []):
+        artifact(item, online)
+    prepare_tools(lock, online)
+    if args.fetch_only:
+        print("All locked archives and build tools are present and SHA256-verified")
+        return 0
+    for name in lock["build_order"]:
+        result = subprocess.run([sys.executable, str(BASE / "build_native.py"), name])
+        if result.returncode:
+            return result.returncode
+    probe_command = ["cc", "-std=c11", "-D_DEFAULT_SOURCE", "-Wall", "-Wextra", "-Werror",
+                     "-I"+str(BASE / "install/include"), str(BASE / "runtime-feature-probe.c"),
+                     "-L"+str(BASE / "install/lib"), "-lnetsnmp", "-lssh", "-lngtcp2", "-lnghttp3",
+                     "-lnghttp2", "-lcurl", "-lssl", "-lcrypto", "-lz", "-lsqlite3", "-lm", "-pthread",
+                     "-o", str(BASE / "install/bin/cmotive-network-probe")]
+    with (BASE / "logs/runtime-feature-probe-build.log").open("wb") as log:
+        probe_result = subprocess.run(probe_command, stdout=log, stderr=subprocess.STDOUT)
+    (BASE / "provenance/runtime-feature-probe-build.json").write_text(
+        json.dumps({"command": probe_command, "exit_status": probe_result.returncode}, indent=2) + "\n")
+    if probe_result.returncode:
+        return probe_result.returncode
+    result = subprocess.run([sys.executable, str(BASE / "relocate.py")])
+    receipt = {"mode": "source-build", "fresh_source_build_commands_executed": True,
+               "target": platform.platform(), "elapsed_seconds": round(time.time() - started, 2),
+               "recipe_sha256": sha256(BASE / "build_native.py"), "lock_sha256": sha256(BASE / "lock.json"),
+               "exit_status": result.returncode, "libraries": lock["libraries"],
+               "qualification_limit": "A native dependency build does not by itself qualify CMotive or another OS/architecture"}
+    (BASE / "provenance/source-build.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    return result.returncode
+
+
+if __name__ == "__main__":
+    sys.exit(main())

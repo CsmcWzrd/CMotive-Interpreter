@@ -1,0 +1,209 @@
+{
+  "scope": "independent focused lifetime/evaluation review; not complete release qualification",
+  "created_at_utc": "2026-12-11T06:11:43.447848+00:00",
+  "before": {
+    "src/compiler.c": "b9e6bd557f22a1d35b3a705dada53c72d633fc35935b4aa48b2766011585059a",
+    "src/host_services.c": "93fa21f06eb48595e5919a96ad3bd640f370fdd33ba9fcbd23b58d21ea6d0a39",
+    "src/host_bridge.c": "42d1353e29b10ac2fc1a60a8afdf1e5bd5f0b1662785bdc32a6fcdcc4c51a921",
+    "bin/CMotive": "8d2d3a9e9d64e6b8a0e08a27d62b65a9a79953bdbb407c7347484197396bdbf4",
+    "bin/CMotiveBCC": "01bdcbfc564320b10bc7e84f4397ba40d741cb894aa0d7e2d0dcd33153b33806",
+    "stdlib/Sys.exz": "d0e3b7cfb3d257487851890135995e85e6f90de8948790458804eeab6f342481"
+  },
+  "after": {
+    "src/compiler.c": "b9e6bd557f22a1d35b3a705dada53c72d633fc35935b4aa48b2766011585059a",
+    "src/host_services.c": "93fa21f06eb48595e5919a96ad3bd640f370fdd33ba9fcbd23b58d21ea6d0a39",
+    "src/host_bridge.c": "42d1353e29b10ac2fc1a60a8afdf1e5bd5f0b1662785bdc32a6fcdcc4c51a921",
+    "bin/CMotive": "8d2d3a9e9d64e6b8a0e08a27d62b65a9a79953bdbb407c7347484197396bdbf4",
+    "bin/CMotiveBCC": "01bdcbfc564320b10bc7e84f4397ba40d741cb894aa0d7e2d0dcd33153b33806",
+    "stdlib/Sys.exz": "d0e3b7cfb3d257487851890135995e85e6f90de8948790458804eeab6f342481"
+  },
+  "product_unchanged": true,
+  "cases": [
+    {
+      "name": "later_argument_deletes_earlier_string",
+      "source": "evidence/iteration-07-review/later_argument_deletes_earlier_string.CMOT",
+      "source_sha256": "812024c6257ee217c8489507ce84c4ebf7d324ad3899808aabeb62aa21279731",
+      "compile_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotiveBCC",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/later_argument_deletes_earlier_string.CMOT",
+        "-I",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/stdlib/include",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/later_argument_deletes_earlier_string.exz"
+      ],
+      "compile_status": 0,
+      "expected_stdout": "caught-after-evaluation\n",
+      "status": "PASS",
+      "run_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/later_argument_deletes_earlier_string.exz"
+      ],
+      "run_status": 0,
+      "actual_stdout": "caught-after-evaluation\n",
+      "actual_stderr": ""
+    },
+    {
+      "name": "direct_invalid_format_evaluates_arguments",
+      "source": "evidence/iteration-07-review/direct_invalid_format_evaluates_arguments.CMOT",
+      "source_sha256": "93b9dfd2aacd027b6e04a489aa04ed263e73d5326eafa94066337a3cc39ce834",
+      "compile_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotiveBCC",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/direct_invalid_format_evaluates_arguments.CMOT",
+        "-I",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/stdlib/include",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/direct_invalid_format_evaluates_arguments.exz"
+      ],
+      "compile_status": 0,
+      "expected_stdout": "23\n",
+      "status": "PASS",
+      "run_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/direct_invalid_format_evaluates_arguments.exz"
+      ],
+      "run_status": 0,
+      "actual_stdout": "23\n",
+      "actual_stderr": ""
+    },
+    {
+      "name": "expect_rejection_precedes_write_arguments",
+      "source": "evidence/iteration-07-review/expect_rejection_precedes_write_arguments.CMOT",
+      "source_sha256": "3e4ae980f54d7c50c47b2bb0c2e752cb32ce31532d073644316ea89300753145",
+      "compile_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotiveBCC",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/expect_rejection_precedes_write_arguments.CMOT",
+        "-I",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/stdlib/include",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/expect_rejection_precedes_write_arguments.exz"
+      ],
+      "compile_status": 0,
+      "expected_stdout": "0\n",
+      "status": "PASS",
+      "run_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/expect_rejection_precedes_write_arguments.exz"
+      ],
+      "run_status": 0,
+      "actual_stdout": "0\n",
+      "actual_stderr": ""
+    },
+    {
+      "name": "later_argument_mutates_borrowed_string",
+      "source": "evidence/iteration-07-review/later_argument_mutates_borrowed_string.CMOT",
+      "source_sha256": "00b2ebaee687c0562ce320811e9c474ad8be47f2bbadf67cde3412464c5afe52",
+      "compile_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotiveBCC",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/later_argument_mutates_borrowed_string.CMOT",
+        "-I",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/stdlib/include",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/later_argument_mutates_borrowed_string.exz"
+      ],
+      "compile_status": 0,
+      "expected_stdout": "new/7\n",
+      "status": "PASS",
+      "run_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/later_argument_mutates_borrowed_string.exz"
+      ],
+      "run_status": 0,
+      "actual_stdout": "new/7\n",
+      "actual_stderr": ""
+    },
+    {
+      "name": "returned_collection_rejects_expired_class_owner",
+      "source": "evidence/iteration-07-review/returned_collection_rejects_expired_class_owner.CMOT",
+      "source_sha256": "eb89dd9a0ab85ab3f3c83c47430a2cd81e8d712608e9c8663ef9caf77ebd4087",
+      "compile_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotiveBCC",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/returned_collection_rejects_expired_class_owner.CMOT",
+        "-I",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/stdlib/include",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/returned_collection_rejects_expired_class_owner.exz"
+      ],
+      "compile_status": 0,
+      "expected_stdout": "expired-owner-rejected\n",
+      "status": "PASS",
+      "run_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/returned_collection_rejects_expired_class_owner.exz"
+      ],
+      "run_status": 0,
+      "actual_stdout": "expired-owner-rejected\n",
+      "actual_stderr": ""
+    },
+    {
+      "name": "temporary_class_owner_expires_after_add",
+      "source": "evidence/iteration-07-review/temporary_class_owner_expires_after_add.CMOT",
+      "source_sha256": "d573db2591512999a7654c2ed0008947fa6190c30f0f620b4eb9d452a6aaa92e",
+      "compile_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotiveBCC",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/temporary_class_owner_expires_after_add.CMOT",
+        "-I",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/stdlib/include",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/temporary_class_owner_expires_after_add.exz"
+      ],
+      "compile_status": 0,
+      "expected_stdout": "temporary-owner-rejected\n",
+      "status": "PASS",
+      "run_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/temporary_class_owner_expires_after_add.exz"
+      ],
+      "run_status": 0,
+      "actual_stdout": "temporary-owner-rejected\n",
+      "actual_stderr": ""
+    },
+    {
+      "name": "header_free_collection_array_pointer_offset",
+      "source": "evidence/iteration-07-review/header_free_collection_array_pointer_offset.CMOT",
+      "source_sha256": "6420333930c9271909a773ce806d939ddb0af9bcd8d88cb4e6f9d0e0358e4556",
+      "compile_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotiveBCC",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/header_free_collection_array_pointer_offset.CMOT",
+        "-I",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/stdlib/include",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/header_free_collection_array_pointer_offset.exz",
+        "--link",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/stdlib/Sys.exz"
+      ],
+      "compile_status": 0,
+      "expected_stdout": "-7/selected\n",
+      "status": "PASS",
+      "run_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/header_free_collection_array_pointer_offset.exz"
+      ],
+      "run_status": 0,
+      "actual_stdout": "-7/selected\n",
+      "actual_stderr": ""
+    },
+    {
+      "name": "copied_collection_keeps_string_borrow_semantics",
+      "source": "evidence/iteration-07-review/copied_collection_keeps_string_borrow_semantics.CMOT",
+      "source_sha256": "b1cb18a1509db4550187e87783d63d7321c659c532365843a2956861b65b989f",
+      "compile_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotiveBCC",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/copied_collection_keeps_string_borrow_semantics.CMOT",
+        "-I",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/stdlib/include",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/copied_collection_keeps_string_borrow_semantics.exz"
+      ],
+      "compile_status": 0,
+      "expected_stdout": "new/7\n",
+      "status": "PASS",
+      "run_command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/iteration-07-review/copied_collection_keeps_string_borrow_semantics.exz"
+      ],
+      "run_status": 0,
+      "actual_stdout": "new/7\n",
+      "actual_stderr": ""
+    }
+  ]
+}

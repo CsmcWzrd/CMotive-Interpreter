@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "source_adaptation": "Mandatory exact interpreter marker envelopes only",
+  "original_archive": "vendor/cmotive-frontend-0.3.0-source.zip",
+  "original_archive_sha256": "555e81bf59f4b99d80765d01cb7dbb35797ddd35507076297dfa1364843a8c0f",
+  "compiler_sha256": "33e50e4d69faa096818b242f1240ee0ae57228ccf97696e277e5590794218a24",
+  "runtime_sha256": "ccdf65013f980cca386607edbc00eba7ad55ce4bc3374452a7d153a825341e48",
+  "source_sha256": {
+    "src/source.c": "76bb6a119a16d9f5a0e6c00a357ea9025586e6ef14c398eae9b9d293f708ac12",
+    "src/preprocess.c": "95398716c6dbc45c29559f672806892cbe95397c90726d078c8a5141a172eb04",
+    "src/preprocess.h": "fa9821f68debab46d725a02d1a93cd4becdb80135a74c6bc2fdce69c27118785"
+  },
+  "passing_programs": 22,
+  "passing_original_assertion_markers": 176,
+  "programs_blocked_by_native_sys_io_adapter": 2,
+  "cases": [
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_01.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_02.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_03.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_04.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_05.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_06.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_07.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_08.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_09.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_10.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_11.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_12.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_13.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_14.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_15.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_16.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_17.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_18.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_19.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_20.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_21.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_22.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_23.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 1,
+      "result": "UNSUPPORTED_SYS_IO_ADAPTER",
+      "diagnostic": "CMotiveBCC: <temporary-source>/pp_23.CMOT: marked interpreter Plugin 'Sys/IO' not found in allowed roots\n"
+    },
+    {
+      "file": "cmotive-0.3.0-selfhost/quality-assurance/cases/preprocessor/pp_24.CMOT",
+      "assertion_markers": 8,
+      "compile_exit": 1,
+      "result": "UNSUPPORTED_SYS_IO_ADAPTER",
+      "diagnostic": "CMotiveBCC: <temporary-source>/pp_24.CMOT: marked interpreter Plugin 'Sys/IO' not found in allowed roots\n"
+    }
+  ]
+}

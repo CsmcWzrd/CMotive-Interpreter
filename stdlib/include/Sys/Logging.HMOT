@@ -1,0 +1,134 @@
+#####CMotive
+#ifndef CMOTIVE_SYS_LOGGING_HMOT
+#define CMOTIVE_SYS_LOGGING_HMOT
+Package Sys::Logging {
+
+I32
+setLevel
+level : I32
+()
+{
+    Return cmotive_sys_logging_set_level(level);
+}
+
+I32
+trace
+message : Char*
+()
+{
+    Return cmotive_sys_logging_trace(message);
+}
+
+I32
+debug
+message : Char*
+()
+{
+    Return cmotive_sys_logging_debug(message);
+}
+
+I32
+info
+message : Char*
+()
+{
+    Return cmotive_sys_logging_info(message);
+}
+
+I32
+warn
+message : Char*
+()
+{
+    Return cmotive_sys_logging_warn(message);
+}
+
+I32
+error
+message : Char*
+()
+{
+    Return cmotive_sys_logging_error(message);
+}
+
+I32
+fatal
+message : Char*
+()
+{
+    Return cmotive_sys_logging_fatal(message);
+}
+
+Class Logger { Public {
+I32
+setLevel
+level : I32
+()
+{
+    Return cmotive_sys_logging_set_level(level);
+}
+
+I32
+trace
+message : Char*
+()
+{
+    Return cmotive_sys_logging_trace(message);
+}
+
+I32
+debug
+message : Char*
+()
+{
+    Return cmotive_sys_logging_debug(message);
+}
+
+I32
+info
+message : Char*
+()
+{
+    Return cmotive_sys_logging_info(message);
+}
+
+I32
+warn
+message : Char*
+()
+{
+    Return cmotive_sys_logging_warn(message);
+}
+
+I32
+error
+message : Char*
+()
+{
+    Return cmotive_sys_logging_error(message);
+}
+
+I32
+fatal
+message : Char*
+()
+{
+    Return cmotive_sys_logging_fatal(message);
+}
+
+} };
+
+
+// Original compiler compatibility aliases, including the snake-case spelling.
+Int32 set_level level : Int32 () { Return cmotive_sys_logging_set_level(level); }
+Int32 SetLevel level : Int32 () { Return cmotive_sys_logging_set_level(level); }
+Int32 Trace message : Char* () { Return cmotive_sys_logging_trace(message); }
+Int32 Debug message : Char* () { Return cmotive_sys_logging_debug(message); }
+Int32 Info message : Char* () { Return cmotive_sys_logging_info(message); }
+Int32 Warn message : Char* () { Return cmotive_sys_logging_warn(message); }
+Int32 Error message : Char* () { Return cmotive_sys_logging_error(message); }
+Int32 Fatal message : Char* () { Return cmotive_sys_logging_fatal(message); }
+
+}
+#endif
+#####CMotive-End

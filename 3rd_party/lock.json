@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-13",
+  "target": "linux-x86_64",
+  "libraries": [
+    {
+      "name": "openssl",
+      "version": "3.5.10",
+      "filename": "openssl-3.5.10.tar.gz",
+      "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
+      "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+      "license": "Apache-2.0",
+      "verification": "Upstream .sha256 matched",
+      "linkage": "shared",
+      "source_build_required": true
+    },
+    {
+      "name": "curl",
+      "version": "8.24.0",
+      "filename": "curl-8.24.0.tar.xz",
+      "url": "https://curl.se/download/curl-8.24.0.tar.xz",
+      "sha256": "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174",
+      "license": "curl license (MIT/X derivative)",
+      "verification": "OpenPGP signature verified, pinned upstream fingerprint",
+      "linkage": "shared",
+      "source_build_required": true
+    },
+    {
+      "name": "nghttp2",
+      "version": "1.71.0",
+      "filename": "nghttp2-1.71.0.tar.xz",
+      "url": "https://github.com/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.xz",
+      "sha256": "c0f55121d88650e4b9227aec28cebaf664d2417ca60fe70be0f8d38829f52116",
+      "license": "MIT",
+      "verification": "HTTPS release archive with locally recorded digest; GitHub release metadata returned HTTP403",
+      "linkage": "shared",
+      "source_build_required": true
+    },
+    {
+      "name": "nghttp3",
+      "version": "1.18.0",
+      "filename": "nghttp3-1.18.0.tar.xz",
+      "url": "https://github.com/ngtcp2/nghttp3/releases/download/v1.18.0/nghttp3-1.18.0.tar.xz",
+      "sha256": "aad782c23d3f01bd4bb52c8bac7a553b631ef8115fd1612703df6183449fef19",
+      "license": "MIT",
+      "verification": "GitHub upstream release asset SHA256 matched",
+      "linkage": "shared",
+      "source_build_required": true
+    },
+    {
+      "name": "ngtcp2",
+      "version": "1.26.0",
+      "filename": "ngtcp2-1.26.0.tar.xz",
+      "url": "https://github.com/ngtcp2/ngtcp2/releases/download/v1.26.0/ngtcp2-1.26.0.tar.xz",
+      "sha256": "7804aa0fa1c39942ba322a90805824c37231f7675b08d0c3cc4332858a7b085e",
+      "license": "MIT",
+      "verification": "GitHub upstream release asset SHA256 matched",
+      "linkage": "shared",
+      "source_build_required": true
+    },
+    {
+      "name": "libssh",
+      "version": "0.12.2",
+      "filename": "libssh-0.12.2.tar.xz",
+      "url": "https://www.libssh.org/files/0.12/libssh-0.12.2.tar.xz",
+      "sha256": "49560f677d96e3706a904ac2de1116e25f3680937d51e5c92198fcba4a1c1e9f",
+      "license": "LGPL-2.1-or-later with upstream OpenSSL linking exception",
+      "verification": "HTTPS upstream archive with locally recorded digest; detached signature retained",
+      "linkage": "shared",
+      "source_build_required": true
+    },
+    {
+      "name": "net-snmp",
+      "version": "5.9.5.2",
+      "filename": "net-snmp-5.9.5.2.tar.gz",
+      "url": "https://sourceforge.net/projects/net-snmp/files/net-snmp/5.9.5.2/net-snmp-5.9.5.2.tar.gz/download",
+      "sha256": "16707719f833184a4b72835dac359ae188123b06b5e42817c00790d7dc1384bf",
+      "license": "Multiple permissive licenses; upstream COPYING retained",
+      "verification": "Published SourceForge SHA256 matched",
+      "linkage": "shared",
+      "source_build_required": true
+    },
+    {
+      "name": "zlib",
+      "version": "1.4",
+      "filename": "zlib-1.4.tar.xz",
+      "url": "https://zlib.net/zlib-1.4.tar.xz",
+      "sha256": "4f11c512053d7bab8d9e9b89bde3575add3e4c50a383b42ef6cb837035fc5a7c",
+      "license": "Zlib",
+      "verification": "Published SHA256 on https://zlib.net/ matched",
+      "linkage": "shared",
+      "source_build_required": true
+    },
+    {
+      "name": "sqlite",
+      "version": "3.55.0",
+      "filename": "sqlite-autoconf-3550000.tar.gz",
+      "url": "https://www.sqlite.org/2026/sqlite-autoconf-3550000.tar.gz",
+      "sha256": "1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8",
+      "sha3_256": "21ba795069fe2197759d1622c281c299e1953c6640c327bc5604e2b0a8367a27",
+      "license": "Public domain; separate bundled build-tool licenses retained",
+      "verification": "Archive SHA3-256 matched official download page; sqlite3.c SHA3-256 matched official release log; SHA256 pinned locally",
+      "source_id": "2026-12-07 14:18:39 c63252be05c68d554991a6c822b67595ea358916c16f2c27d1c611000e56a985",
+      "amalgamation_sha3_256": "0ec0baba5c3f7d2a1b50193495f90d4336bf218d7d10ee29af0c7dedf16d3156",
+      "linkage": "shared",
+      "source_build_required": true
+    }
+  ],
+  "build_tools": [
+    {
+      "filename": "cmake-4.5.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/5c/ca/22ec0453672516eea31f2fc245505b7aef435e5b4b9d76a08b846fafc0c9/cmake-4.5.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "05f9049726eea26e73392069898c454035e0e27b81a0b17bbaab92250e38fe08",
+      "verification": "PyPI SHA256 matched",
+      "purpose": "Build tool only; not a source-built network library"
+    },
+    {
+      "filename": "patchelf-0.19.3.0-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.musllinux_1_1_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/b3/d8/b261671a4064a145ae8129c5585ac79d121d852055043d03b66ee0aa4653/patchelf-0.19.3.0-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.musllinux_1_1_x86_64.whl",
+      "sha256": "1668a30fcc414debbb1604cd0a361b2f28a33a0ff6e74a74bc71766ee746e21f",
+      "verification": "PyPI SHA256 matched",
+      "purpose": "Build tool only; not a source-built network library"
+    }
+  ],
+  "build_order": [
+    "openssl",
+    "zlib",
+    "nghttp2",
+    "nghttp3",
+    "ngtcp2",
+    "libssh",
+    "net-snmp",
+    "curl",
+    "sqlite"
+  ],
+  "build_tool_sources": [
+    {
+      "filename": "patchelf-0.19.3.0.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/7c/99/1f5174c64fc0ed2e6e7da7ef59ae4d36ec694256ef93aa2c08231cbe1dbc/patchelf-0.19.3.0.tar.gz",
+      "sha256": "568ede62875dc8e30ee0eb2920da5d39e6aebb43216c48d7362f80384217fee8",
+      "purpose": "Corresponding source for redistributed GPL patchelf build tool"
+    }
+  ]
+}

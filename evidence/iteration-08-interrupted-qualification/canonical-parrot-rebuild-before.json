@@ -1,0 +1,21 @@
+{
+  "reason": "Rebuild exact canonical ordinary SDK/runtime pair after recovered distinct-build mismatch.",
+  "old_sdk_library_sha256": "d7ccae05188f03967c45e462607d8baac0f083d64652188b294e4e22f96be107",
+  "old_canonical_runtime_sha256": "4555e0eef596830ceb833e7ad1c30a771491fd1d3f3e3ba7218615ed351ead34",
+  "exz_sha256": {
+    "libexec/CMotiveBCC.exz": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47",
+    "libexec/CMotive.exz": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e",
+    "stdlib/CMotiveAndObjective.exz": "b98ed8bd76de303798ac4606df014cafc8ddc2295479c79d9630522682c78df6",
+    "stdlib/SysSTL.exz": "1d05d27fc188ecb505859f90e3710a659229cb11d13f3ccf9f94c52727a2d8ca",
+    "stdlib/Sys.exz": "add8c67954f18a8195eee2852fb2df0c7a712bcbe56d0a4fbac7158b951d11a9",
+    "examples/sys-library-demo.exz": "0697662306e652ad0bdf1a0c392166f064d735949bf282618fbda2163cf1e991",
+    "examples/formatted-output.exz": "a7c5f7e13164b4afce003cfd60565730a39d5889cf7d4eb6c6b17b17b72c9b78",
+    "examples/math.exz": "0b00cfd8e9fc8467b844ae618a00829f9d48711acd7cb9067b27de58abea9387",
+    "examples/sample-example.exz": "bf28f5ab1dc6d978065d4e45f2371033fcc290c321db445df30bee2023f02408",
+    "examples/linked.exz": "687f17da80b559abace67562b8f6c805b95164e982630aa2705e3ad903e7be1c",
+    "examples/stl-library-demo.exz": "dd5da3bcec5cb5a073070ae98518fec4e16c1c9f932f727281035524ac2bd691",
+    "examples/classes.exz": "197da4e6c61d99e5b06a91e1efe0ce25d9896d3a76861e76e7c90a8287a54dd6"
+  },
+  "archive_sha256": "ed78ba952fcb80611c46eb83974ac4a37c7be415818344dd6dac2a43761aaa8f",
+  "retained_old_sdk": "/workspace/scratch/59e80f5ccddf/recovery/restored-parrot-sdk-before-canonical-rebuild"
+}

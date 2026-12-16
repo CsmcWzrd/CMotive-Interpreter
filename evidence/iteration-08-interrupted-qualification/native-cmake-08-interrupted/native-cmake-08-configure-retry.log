@@ -1,0 +1,10 @@
+Scoped SDK probe configure: ['/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/tools/cmake/cmake/data/bin/cmake', '-S', '/workspace/scratch/59e80f5ccddf/cmotive-interpreter', '-B', '/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/cmake-native-08-frozen', '-DCMAKE_BUILD_TYPE=Release', '-DCMOTIVE_ENABLE_TESTS=ON', '-DCMOTIVE_ENABLE_NETWORK=ON', '-DCMOTIVE_ALLOW_LZMA_ABI_SHIM=ON', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON', '-DPARROT_SOURCE_DIR=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master', '-DPARROT_LIBRARY=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0', '-DPARROT_RUNTIME=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0', '-DCMOTIVE_NETWORK_PREFIX=/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install']
+-- Performing Test CMOTIVE_PARROT_SDK_MATCHES
+-- Performing Test CMOTIVE_PARROT_SDK_MATCHES - Success
+-- Parrot source: /workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master
+-- Parrot link library: /workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0
+-- Parrot runtime: /workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0
+-- Using liblzma ABI shim: ON
+-- Configuring done (5.5s)
+-- Generating done (0.2s)
+-- Build files have been written to: /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/cmake-native-08-frozen

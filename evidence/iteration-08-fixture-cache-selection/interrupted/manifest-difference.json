@@ -1,0 +1,18 @@
+{
+  "scope": "Read-only post-interruption comparison against the sanitizer input manifest",
+  "manifest_entries": 1839,
+  "differences": [
+    {
+      "path": "tests/fixtures/__pycache__/snmp_loopback_values.cpython-312.pyc",
+      "expected": "9cc8f5900e4df6536eb5a30d836839be7e361973aecd83d72683ba789963f0a8",
+      "snapshot_actual": "297b362f6fb3e4b88b91dda695b19cb63380568854491269ca3a4e1c57b05cbb",
+      "canonical_actual": "9cc8f5900e4df6536eb5a30d836839be7e361973aecd83d72683ba789963f0a8"
+    }
+  ],
+  "fixture_source_path": "tests/fixtures/snmp_loopback_values.py",
+  "fixture_source_sha256": "e857c3e14b5a9ffbb4ab647692ceece50472d6dad22a588a3e9e593f287de2da",
+  "fixture_source_unchanged": true,
+  "before_bytes_file": "fixture-cache-before.bin",
+  "after_bytes_file": "fixture-cache-after.bin",
+  "no_cache_executed_by_diagnostic": true
+}

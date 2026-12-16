@@ -1,0 +1,9 @@
+{
+  "scope": "historical isolated synthetic receipt validation, observed before the fix; canonical files unchanged",
+  "method": "ReleaseEvidence temporary mocked ROOT; keep JSON PASS/exit 0, replace one suite log with a failure summary and its matching log hash",
+  "replacement_log": "Ran 1 test in 0.1s\n\nFAILED (failures=1)\n",
+  "baseline_errors": [],
+  "contradictory_failed_unittest_log_errors": [],
+  "failure_log_was_accepted": true,
+  "observation_source": "original tool execution transcript, retained here after the accepted fix"
+}

@@ -1,0 +1,596 @@
+{
+  "version": "0.8.0-dev",
+  "requested_iteration_slots": 50,
+  "production_ready": false,
+  "interpretation": "This is the retained 50-item implementation/qualification ledger, not 50 claimed production releases. Item evidence describes its recorded historical scope; only fresh matching generated readiness evidence qualifies the current implementation. New network/backend work is recorded as additional packets rather than fabricated extra numbered iterations.",
+  "status_counts": {
+    "implemented_tested": 42,
+    "partial": 5,
+    "not_qualified": 3
+  },
+  "items": [
+    {
+      "number": 1,
+      "workstream": "Supplied archive audit",
+      "status": "implemented_tested",
+      "result": "All five ZIP archives checked; newer source baseline selected without altering originals.",
+      "evidence": [
+        "evidence/input-archive-audit.json"
+      ]
+    },
+    {
+      "number": 2,
+      "workstream": "License and provenance",
+      "status": "implemented_tested",
+      "result": "Artistic 2.0 Parrot retained separately from Boost additions and MIT frontend.",
+      "evidence": [
+        "THIRD-PARTY-NOTICES.md",
+        "docs/LICENSE-REVIEW.md"
+      ]
+    },
+    {
+      "number": 3,
+      "workstream": "Interpreter isolation",
+      "status": "implemented_tested",
+      "result": "New C project; native CMotive objects and link flags rejected.",
+      "evidence": [
+        "tests/test_driver_hardening.py"
+      ]
+    },
+    {
+      "number": 4,
+      "workstream": "Native compiler and VM host commands",
+      "status": "implemented_tested",
+      "result": "C engine commands bootstrap into real interpreted CMotive/CMotiveBCC command images, then stage compiler/runtime services through the checked gateway.",
+      "evidence": [
+        "src/driver.c",
+        "src/tool_images.c",
+        "src/tool_services.c",
+        "tests/test_tool_images.py"
+      ]
+    },
+    {
+      "number": 5,
+      "workstream": "Original standard-library source retention",
+      "status": "implemented_tested",
+      "result": "43 marked headers, original class methods and algorithms; per-file provenance.",
+      "evidence": [
+        "stdlib/SOURCE-PROVENANCE.json"
+      ]
+    },
+    {
+      "number": 6,
+      "workstream": "Four source/header extensions",
+      "status": "implemented_tested",
+      "result": "CMOT, CMTV, HMOT and HMTV accepted with case-insensitive extensions.",
+      "evidence": [
+        "tests/test_driver_hardening.py"
+      ]
+    },
+    {
+      "number": 7,
+      "workstream": "Exact source envelopes",
+      "status": "implemented_tested",
+      "result": "Case-sensitive first/last markers; failures occur before bytecode backend and preserve prior output.",
+      "evidence": [
+        "docs/SOURCE-CONTRACT.md",
+        "tests/test_driver_hardening.py"
+      ]
+    },
+    {
+      "number": 8,
+      "workstream": "Encoding and bounded source input",
+      "status": "implemented_tested",
+      "result": "Strict UTF-8, LF/CRLF, NUL/BOM/isolated-CR rejection; bounded regular-file input.",
+      "evidence": [
+        "src/source.c",
+        "tests/test_preprocessor_native.c"
+      ]
+    },
+    {
+      "number": 9,
+      "workstream": "Interpreter header inclusion",
+      "status": "implemented_tested",
+      "result": "Contained include roots, marked headers, guards, pragma once and cycle handling.",
+      "evidence": [
+        "tests/test_preprocessor.py"
+      ]
+    },
+    {
+      "number": 10,
+      "workstream": "Preprocessor and raw literals",
+      "status": "implemented_tested",
+      "result": "Replace, macros, checked conditionals, Plugswitch, line splicing and Contains; real marked Plugin files.",
+      "evidence": [
+        "docs/PREPROCESSOR.md",
+        "evidence/original-preprocessor-replay.json"
+      ]
+    },
+    {
+      "number": 11,
+      "workstream": "C lexer/parser and PIR emission",
+      "status": "implemented_tested",
+      "result": "Native declaration/token model and bounded expression parser; actual Parrot PIR output.",
+      "evidence": [
+        "src/compiler.c",
+        "evidence/compiler-fuzz.json"
+      ]
+    },
+    {
+      "number": 12,
+      "workstream": "Scalar type rules",
+      "status": "implemented_tested",
+      "result": "Fixed-width signed/unsigned stores, promotions, type-checked calls and diagnostics.",
+      "evidence": [
+        "tests/test_numeric_edges.py"
+      ]
+    },
+    {
+      "number": 13,
+      "workstream": "Numeric semantics and boundary traps",
+      "status": "implemented_tested",
+      "result": "Signed/unsigned integer oracles, exact Double constants, direct binary32 literal/arithmetic rounding, numeric suffixes and true qualified binary80 Ldouble.",
+      "evidence": [
+        "tests/test_numeric_edges.py",
+        "tests/test_language_completion.py",
+        "tests/test_sys_extended.py"
+      ]
+    },
+    {
+      "number": 14,
+      "workstream": "Control flow",
+      "status": "implemented_tested",
+      "result": "If/Elif/Else, loops, short circuit, conditional expression, break/continue.",
+      "evidence": [
+        "tests/test_compiler_semantics.py",
+        "tests/test_integration.py"
+      ]
+    },
+    {
+      "number": 15,
+      "workstream": "Functions and packages",
+      "status": "implemented_tested",
+      "result": "Typed overloads/defaults, canonical package identities, functions/Fptr, formal argc/argv, historical decorators, Dynamic/Type aliases and dollar-prefixed local-class methods.",
+      "evidence": [
+        "tests/test_language_completion.py",
+        "tests/test_main_arguments.py",
+        "docs/SUPPORTED-LANGUAGE.md",
+        "tests/test_legacy_compatibility.py"
+      ]
+    },
+    {
+      "number": 16,
+      "workstream": "Class data and methods",
+      "status": "implemented_tested",
+      "result": "Class data/method access, generated accessors, value copying/assignment, flat nested declarations and imported class metadata execute; class-value array ownership is implemented in ABI 5.",
+      "evidence": [
+        "tests/test_compiler_semantics.py",
+        "tests/test_language_completion.py",
+        "tests/test_class_value_arrays.py",
+        "tests/test_legacy_compatibility.py"
+      ]
+    },
+    {
+      "number": 17,
+      "workstream": "Inheritance and dispatch",
+      "status": "implemented_tested",
+      "result": "Public single inheritance, virtual/pure dispatch and constructor/destructor phase dispatch, including linked archives.",
+      "evidence": [
+        "tests/test_language_completion.py"
+      ]
+    },
+    {
+      "number": 18,
+      "workstream": "Managed lifetime",
+      "status": "implemented_tested",
+      "result": "Scope/full-expression/global/task-local ownership, initialized-prefix array cleanup and checked New/Delete. Ordinary uncaught main errors drain tasks and clean main-task/globals; terminal exits bypass later user cleanup and canceled Return restores recoverable state.",
+      "evidence": [
+        "tests/test_language_completion.py",
+        "tests/test_compiler_semantics.py",
+        "tests/test_class_value_arrays.py",
+        "docs/ITERATION-06-REVIEW.md"
+      ]
+    },
+    {
+      "number": 19,
+      "workstream": "Managed arrays and references",
+      "status": "implemented_tested",
+      "result": "Typed cells and bounded primitive/reference/class-value arrays, owned dynamic arrays, managed element/base aliases, checked deletion/stale access and unsigned-offset range validation.",
+      "evidence": [
+        "docs/SUPPORTED-LANGUAGE.md",
+        "tests/test_compiler_semantics.py",
+        "tests/test_class_value_arrays.py",
+        "tests/test_array_value_models.py"
+      ]
+    },
+    {
+      "number": 20,
+      "workstream": "Full original grammar parity",
+      "status": "partial",
+      "result": "All supplied language QA and semantic probes replay in the established profile. Five audited source-form gaps are implemented; 0.7 adds typed multiple-conversion output and managed argument collections. Complete original execution parity stays partial for simultaneous native tasks, unrestricted variadic formatting/input and documented grammar restrictions. Check-only example acceptance is not execution.",
+      "evidence": [
+        "evidence/original-language-replay.json",
+        "evidence/original-conformance.json",
+        "evidence/original-examples-inventory.json",
+        "docs/ORIGINAL-LANGUAGE-BOUNDARIES.md",
+        "tests/test_class_value_arrays.py",
+        "tests/test_legacy_compatibility.py",
+        "docs/PRODUCTION-FOLLOWUP.md",
+        "docs/FORMATTED-OUTPUT.md",
+        "tests/test_formatted_output.py",
+        "tests/test_format_library.py"
+      ]
+    },
+    {
+      "number": 21,
+      "workstream": "Legacy Sys and broader library services",
+      "status": "partial",
+      "result": "Sys and SysSTL are real interpreted libraries with typed OS services, algorithms, generics, compatibility functions, typed FormatArguments output and cooperative tasks. The supplied core's deferred 174-module Phobos port is not claimed complete.",
+      "evidence": [
+        "docs/SYS-STDLIB.md",
+        "docs/STANDARD-LIBRARY-SCOPE.md",
+        "tests/test_sys_stdlib.py",
+        "tests/test_sys_stl.py",
+        "tests/test_sys_compatibility.py",
+        "tests/test_sys_extended.py",
+        "docs/FORMATTED-OUTPUT.md"
+      ]
+    },
+    {
+      "number": 22,
+      "workstream": "Versioned EXZ archive layout",
+      "status": "implemented_tested",
+      "result": "EXZ format 2 with compiler-interface ABI 5; real Parrot 8.2/PBC 13.1, typed exports/defaults/templates/class-array helpers and strict previous/future ABI rejection.",
+      "evidence": [
+        "docs/EXZ-FORMAT.md",
+        "tests/test_exz.py",
+        "tests/test_tool_images.py"
+      ]
+    },
+    {
+      "number": 23,
+      "workstream": "Native XZ compression",
+      "status": "implemented_tested",
+      "result": "LZMA2/CRC64 via system liblzma, checked single stream and decoder cap.",
+      "evidence": [
+        "tests/test_exz.py"
+      ]
+    },
+    {
+      "number": 24,
+      "workstream": "4096-byte zero padding",
+      "status": "implemented_tested",
+      "result": "Every archive header, metadata/payload extent and physical file padded and independently validated.",
+      "evidence": [
+        "tests/test_exz.c",
+        "tests/test_exz.py"
+      ]
+    },
+    {
+      "number": 25,
+      "workstream": "Corruption and structural validation",
+      "status": "implemented_tested",
+      "result": "SHA-256, reserved bytes, bounds, member names, duplicates, trailing data and malformed XZ tests.",
+      "evidence": [
+        "tests/test_exz.c"
+      ]
+    },
+    {
+      "number": 26,
+      "workstream": "Executable/library separation",
+      "status": "implemented_tested",
+      "result": "Exactly one EXZCMOT for executable; library-only execution warns and exits before library initialization.",
+      "evidence": [
+        "tests/test_driver_hardening.py"
+      ]
+    },
+    {
+      "number": 27,
+      "workstream": "Offline Parrot source build",
+      "status": "implemented_tested",
+      "result": "Pinned original Parrot ZIP plus eight reconstructible patches; portable exact-hash Perl installer and offline native build.",
+      "evidence": [
+        "vendor/parrot-runtime-patches.json",
+        "tools/apply_parrot_patches.pl",
+        "tools/build_parrot.sh",
+        "tests/test_parrot_patches.py"
+      ]
+    },
+    {
+      "number": 28,
+      "workstream": "Embedded bytecode compilation",
+      "status": "implemented_tested",
+      "result": "Actual IMCC compilation and PBC serialization, no Python/external Parrot process in user commands.",
+      "evidence": [
+        "src/parrot_bridge.c",
+        "tests/test_parrot_bridge.c"
+      ]
+    },
+    {
+      "number": 29,
+      "workstream": "VM entry and exit handling",
+      "status": "implemented_tested",
+      "result": "Real cmotive_entry execution, staged command service outcomes, nested image limit, callback/API-error recovery, exact status propagation and full VM teardown.",
+      "evidence": [
+        "tests/test_tool_images.py",
+        "tests/test_extended_bridge.c",
+        "tests/test_parrot_callback.c"
+      ]
+    },
+    {
+      "number": 30,
+      "workstream": "Separately compiled libraries",
+      "status": "implemented_tested",
+      "result": "Executable/library classification, separately compiled actual PBC, typed ABI 5 interfaces, imported class-array helpers and aggregate core/Sys/STL consumers.",
+      "evidence": [
+        "tests/test_integration.py",
+        "tests/test_sys_compatibility.py",
+        "tests/test_sys_stl.py",
+        "tests/test_class_value_arrays.py"
+      ]
+    },
+    {
+      "number": 31,
+      "workstream": "Imported class/type interfaces",
+      "status": "implemented_tested",
+      "result": "Canonical class/type/Enum/Fptr and overload identities, virtual/default metadata, generic specialization reuse, class-value arrays and legacy declaration forms execute across independently compiled modules.",
+      "evidence": [
+        "tests/test_language_completion.py",
+        "tests/test_sys_stl.py",
+        "tests/test_class_value_arrays.py",
+        "tests/test_legacy_compatibility.py"
+      ]
+    },
+    {
+      "number": 32,
+      "workstream": "Dependency initialization order",
+      "status": "implemented_tested",
+      "result": "Dependency-topological initialization, missing/duplicate/cyclic import rejection and linked initializer failure handling.",
+      "evidence": [
+        "tests/test_driver_hardening.py",
+        "tests/test_language_completion.py"
+      ]
+    },
+    {
+      "number": 33,
+      "workstream": "Class-based core library EXZ migration",
+      "status": "implemented_tested",
+      "result": "All 43 core headers and 227 public methods compiled into CMotiveAndObjective.exz.",
+      "evidence": [
+        "stdlib/api-baseline.json",
+        "stdlib/CMotiveAndObjective.CMOT"
+      ]
+    },
+    {
+      "number": 34,
+      "workstream": "Independent stateless library replay",
+      "status": "implemented_tested",
+      "result": "111 public methods replay verified baseline vectors through actual bytecode.",
+      "evidence": [
+        "evidence/stdlib-replay-report.json",
+        "tests/fixtures/baseline-oracle-report.json"
+      ]
+    },
+    {
+      "number": 35,
+      "workstream": "Independent stateful library models",
+      "status": "implemented_tested",
+      "result": "116 remaining public methods exercised against container/CSV/PCG models; union covers all 227.",
+      "evidence": [
+        "evidence/stdlib-models-report.json"
+      ]
+    },
+    {
+      "number": 36,
+      "workstream": "Compiler and launcher as EXZ tool images",
+      "status": "implemented_tested",
+      "result": "Both libexec command images contain actual executable PBC and dispatch real compile/run actions. Missing/corrupt image fails without native argument-parser fallback; C remains the engine.",
+      "evidence": [
+        "src/tool_images.c",
+        "tests/test_tool_images.py",
+        "evidence/tool-bytecode-images.json"
+      ]
+    },
+    {
+      "number": 37,
+      "workstream": "Native-edition input rejection",
+      "status": "implemented_tested",
+      "result": "No native CMotive ABI objects/shared libraries, NativeInclude or native linking path.",
+      "evidence": [
+        "tests/test_driver_hardening.py"
+      ]
+    },
+    {
+      "number": 38,
+      "workstream": "Safe output and private temporaries",
+      "status": "implemented_tested",
+      "result": "Atomic archive replacement, exclusive diagnostic writes, private temporary paths, failure cleanup.",
+      "evidence": [
+        "tests/test_platform.c",
+        "tests/test_driver_hardening.py"
+      ]
+    },
+    {
+      "number": 39,
+      "workstream": "Fail-closed unsupported syntax",
+      "status": "implemented_tested",
+      "result": "Explicit supported-profile checks reject unsupported forms; the broader original-source audit preserves actual rejection categories instead of treating ignored syntax as completed semantics.",
+      "evidence": [
+        "docs/SUPPORTED-LANGUAGE.md",
+        "docs/ORIGINAL-LANGUAGE-BOUNDARIES.md",
+        "docs/ORIGINAL-EXAMPLE-INVENTORY.md"
+      ]
+    },
+    {
+      "number": 40,
+      "workstream": "Diagnostics and debug artifacts",
+      "status": "partial",
+      "result": "Actionable source/compiler/archive/runtime diagnostics, bounded parse failures and optional PIR output exist; a complete source-level debugger is not qualified.",
+      "evidence": [
+        "docs/SOURCE-CONTRACT.md",
+        "tests/test_driver_hardening.py",
+        "tests/test_compiler_semantics.py"
+      ]
+    },
+    {
+      "number": 41,
+      "workstream": "Resource limits",
+      "status": "implemented_tested",
+      "result": "Bounded source/metadata/XZ/arrays/host resources; aggregate-interface limit counts member separators and final terminator without unsigned wrap.",
+      "evidence": [
+        "tests/test_driver_hardening.py",
+        "tests/test_host_services.c",
+        "tests/test_exz.c"
+      ]
+    },
+    {
+      "number": 42,
+      "workstream": "Mutation and sanitizer robustness",
+      "status": "implemented_tested",
+      "result": "Deterministic mutation corpora plus 15 ordinary and15 full-runtime ASan/UBSan component results; 13 full-command sanitizer suites pass. Actual blocked LSan controls remain separate and claim zero completed leak checks.",
+      "evidence": [
+        "tools/qualify_native_components.py",
+        "tools/qualify_sanitized_commands.py",
+        "evidence/native-components.json",
+        "evidence/sanitized-commands.json"
+      ]
+    },
+    {
+      "number": 43,
+      "workstream": "Deterministic archive construction",
+      "status": "implemented_tested",
+      "result": "Deterministic EXZ image/library/example construction, multi-function compilation across allocator fill patterns and two independent offline source rebuilds compared against canonical archives. Native debug ELF byte reproducibility is not claimed.",
+      "evidence": [
+        "tools/check_clean_build.py",
+        "evidence/clean-build-reproducibility.json"
+      ]
+    },
+    {
+      "number": 44,
+      "workstream": "Upstream runtime regression",
+      "status": "partial",
+      "result": "Broad instrumented upstream run retains the independently reproduced AF_UNIX host restriction and upstream skips/TODOs; focused callback/offset/RNG/integer/lifetime paths rerun against all eight patches. Known upstream Task.wait path is avoided.",
+      "evidence": [
+        "docs/NATIVE-RUNTIME-QUALIFICATION.md",
+        "evidence/parrot-upstream-five-patch-sanitizer.json",
+        "evidence/native-components.json"
+      ]
+    },
+    {
+      "number": 45,
+      "workstream": "Performance and lifetime/race qualification",
+      "status": "partial",
+      "result": "Measured compiler scaling, full-destruction lifecycle stress, allocation plateau checks and current full-runtime TSan execution (8 components, 9 interpreted suites) pass the recorded scope. Complete leak qualification remains blocked by host thread-suspension permissions; zero completed leak checks.",
+      "evidence": [
+        "docs/NATIVE-RUNTIME-QUALIFICATION.md",
+        "evidence/native-components.json",
+        "evidence/race-qualification.json",
+        "evidence/qualification-preflight-06.json"
+      ]
+    },
+    {
+      "number": 46,
+      "workstream": "Native Windows qualification",
+      "status": "not_qualified",
+      "result": "Native Windows x86_64/ARM64 CMake/CTest/install/relocation workflow and strict retained-evidence verifier are supplied but unexecuted on those hosts. Required numeric profiles and Windows-equivalent blocking-input tests remain acceptance work.",
+      "evidence": [
+        "CMakePresets.json",
+        "tools/build_native.ps1",
+        "tools/qualify_native.py",
+        "tools/native_evidence.py",
+        "docs/NATIVE-EVIDENCE.md"
+      ]
+    },
+    {
+      "number": 47,
+      "workstream": "Native Linux x86-64 qualification",
+      "status": "implemented_tested",
+      "result": "Canonical Linux x86_64 commands/libraries pass the current implementation suite, sanitizer paths and reproducible rebuild checks; other hosts are not inferred.",
+      "evidence": [
+        "evidence/native-Linux-x86_64.json"
+      ]
+    },
+    {
+      "number": 48,
+      "workstream": "Native macOS and ARM qualification",
+      "status": "not_qualified",
+      "result": "macOS x86_64/ARM64 and Linux ARM32/ARM64 require real native SDK/runtime execution, compatible extended-precision implementation and retained proof. Synthetic native-header tests and actual Linux fixture loading do not qualify those hosts.",
+      "evidence": [
+        "docs/NATIVE-RUNTIME-QUALIFICATION.md",
+        "tools/qualify_native.py",
+        "tools/native_evidence.py",
+        "docs/NATIVE-EVIDENCE.md"
+      ]
+    },
+    {
+      "number": 49,
+      "workstream": "Documentation and reproducible distribution",
+      "status": "implemented_tested",
+      "result": "322 scenarios in 18 sections with CSV export, complete source/runtime packages, independent ZIP/EXZ validation, fresh build-bound receipts and relocated empty-PATH compile/run checks.",
+      "evidence": [
+        "docs/TEST-SCENARIOS.md",
+        "docs/EVIDENCE-INDEX.md",
+        "tests/test_release_evidence.py",
+        "tools/check_distribution.py",
+        "evidence/distribution-check.json",
+        "docs/TEST-SCENARIOS.csv",
+        "evidence/iteration-06-scenario-catalog-validation.json"
+      ]
+    },
+    {
+      "number": 50,
+      "workstream": "Production promotion",
+      "status": "not_qualified",
+      "result": "Production promotion remains closed for task/format execution-profile differences, unavailable native-target qualification and incomplete leak checking. Fresh current Linux evidence and a completed workstream ledger cannot manufacture missing production acceptance.",
+      "evidence": [
+        "PRODUCTION-READINESS.json",
+        "tools/release_gate.py",
+        "VERIFICATION.md",
+        "docs/PRODUCTION-FOLLOWUP.md"
+      ]
+    }
+  ],
+  "current_batch": {
+    "source_fingerprint": "67008114880a66fcf1c41e5eb147df43a16f78d8a9616c8d8fccc6f005891164",
+    "test_fingerprint": "0e1bd247f18397755637542c92491922f67c818d1d9bdea0f44bd5911aed2750",
+    "module_abi": 5,
+    "linux_jobs_passed": 29,
+    "ordinary_components_passed": 15,
+    "asan_ubsan_components_passed": 15,
+    "asan_ubsan_command_suites_passed": 13,
+    "tsan_components_passed": 7,
+    "tsan_interpreted_suites_passed": 7,
+    "byte_identical_exz_count": 11,
+    "scenario_ids": 322,
+    "remaining_blockers": [
+      "ORIGINAL_LANGUAGE_PARITY",
+      "NATIVE_PLATFORM_QUALIFICATION",
+      "LEAK_QUALIFICATION"
+    ]
+  },
+  "module_abi": 7,
+  "current_packet_status": "CANONICAL_QUALIFICATION_PENDING",
+  "prior_qualified_version": "0.7.0-dev",
+  "additional_packets": [
+    {
+      "id": "2026-12-13-network-backend-ownership",
+      "version": "0.8.0-dev",
+      "status": "implemented_focused_tests_passed_aggregate_pending",
+      "module_abi": 7,
+      "work": [
+        "nine pinned source-built private shared dependencies",
+        "HTTP/1.1+2+3, SMTP, POP3, explicit IMAP subset, Telnet",
+        "SSHv2, SNMPv1/v2c/v3, verified TLS and QUIC streams",
+        "web encoding/forms/headers/cookies, provider cryptography, zlib/gzip and SQLite",
+        "typed context-owned resources and compiler-enforced NonCopyable owners",
+        "dependency-aware release evidence, source rebuilds, relocation and extended test catalog"
+      ],
+      "evidence": [
+        "evidence/network-qualification.json",
+        "PRODUCTION-READINESS.json",
+        "docs/TEST-SCENARIOS.md"
+      ],
+      "production_ready": false
+    }
+  ]
+}

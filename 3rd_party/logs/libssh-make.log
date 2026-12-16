@@ -1,0 +1,153 @@
+[  1%] Building C object src/CMakeFiles/ssh.dir/base64.c.o
+[  2%] Building C object src/CMakeFiles/ssh.dir/agent.c.o
+[  4%] Building C object src/CMakeFiles/ssh.dir/auth.c.o
+[  5%] Building C object src/CMakeFiles/ssh.dir/bignum.c.o
+[  6%] Building C object src/CMakeFiles/ssh.dir/buffer.c.o
+[  8%] Building C object src/CMakeFiles/ssh.dir/callbacks.c.o
+[  9%] Building C object src/CMakeFiles/ssh.dir/channels.c.o
+[ 10%] Building C object src/CMakeFiles/ssh.dir/client.c.o
+[ 12%] Building C object src/CMakeFiles/ssh.dir/config.c.o
+[ 13%] Building C object src/CMakeFiles/ssh.dir/connect.c.o
+[ 15%] Building C object src/CMakeFiles/ssh.dir/connector.c.o
+[ 16%] Building C object src/CMakeFiles/ssh.dir/crypto_common.c.o
+[ 17%] Building C object src/CMakeFiles/ssh.dir/curve25519.c.o
+[ 19%] Building C object src/CMakeFiles/ssh.dir/sntrup761.c.o
+[ 20%] Building C object src/CMakeFiles/ssh.dir/dh.c.o
+[ 21%] Building C object src/CMakeFiles/ssh.dir/ecdh.c.o
+[ 23%] Building C object src/CMakeFiles/ssh.dir/error.c.o
+[ 24%] Building C object src/CMakeFiles/ssh.dir/getpass.c.o
+[ 26%] Building C object src/CMakeFiles/ssh.dir/gzip.c.o
+[ 27%] Building C object src/CMakeFiles/ssh.dir/hybrid_mlkem.c.o
+[ 28%] Building C object src/CMakeFiles/ssh.dir/init.c.o
+[ 30%] Building C object src/CMakeFiles/ssh.dir/kdf.c.o
+[ 31%] Building C object src/CMakeFiles/ssh.dir/kex.c.o
+[ 32%] Building C object src/CMakeFiles/ssh.dir/known_hosts.c.o
+[ 34%] Building C object src/CMakeFiles/ssh.dir/knownhosts.c.o
+[ 35%] Building C object src/CMakeFiles/ssh.dir/legacy.c.o
+[ 36%] Building C object src/CMakeFiles/ssh.dir/log.c.o
+[ 38%] Building C object src/CMakeFiles/ssh.dir/match.c.o
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/legacy.c: In function ‘ssh_userauth_privatekey_file’:
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/legacy.c:130:3: warning: ‘publickey_from_file’ is deprecated [-Wdeprecated-declarations]
+  130 |   pubkey = publickey_from_file(session, pubkeyfile, &type);
+      |   ^~~~~~
+In file included from /workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/include/libssh/libssh.h:1016,
+                 from /workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/include/libssh/priv.h:195,
+                 from /workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/legacy.c:32:
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/include/libssh/legacy.h:101:38: note: declared here
+  101 | SSH_DEPRECATED LIBSSH_API ssh_string publickey_from_file(ssh_session session, const char *filename,
+      |                                      ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/legacy.c:134:5: warning: ‘privatekey_from_file’ is deprecated [-Wdeprecated-declarations]
+  134 |     privkey = privatekey_from_file(session, filename, 0, passphrase);
+      |     ^~~~~~~
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/include/libssh/legacy.h:96:43: note: declared here
+   96 | SSH_DEPRECATED LIBSSH_API ssh_private_key privatekey_from_file(ssh_session session, const char *filename,
+      |                                           ^~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/legacy.c:137:5: warning: ‘privatekey_from_file’ is deprecated [-Wdeprecated-declarations]
+  137 |     privkey = privatekey_from_file(session, filename, type, passphrase);
+      |     ^~~~~~~
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/include/libssh/legacy.h:96:43: note: declared here
+   96 | SSH_DEPRECATED LIBSSH_API ssh_private_key privatekey_from_file(ssh_session session, const char *filename,
+      |                                           ^~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/legacy.c:144:3: warning: ‘privatekey_free’ is deprecated [-Wdeprecated-declarations]
+  144 |   privatekey_free(privkey);
+      |   ^~~~~~~~~~~~~~~
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/include/libssh/legacy.h:95:32: note: declared here
+   95 | SSH_DEPRECATED LIBSSH_API void privatekey_free(ssh_private_key prv);
+      |                                ^~~~~~~~~~~~~~~
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/legacy.c: In function ‘channel_get_exit_status’:
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/legacy.c:198:3: warning: ‘ssh_channel_get_exit_status’ is deprecated [-Wdeprecated-declarations]
+  198 |   return ssh_channel_get_exit_status(channel);
+      |   ^~~~~~
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/include/libssh/libssh.h:485:31: note: declared here
+  485 | SSH_DEPRECATED LIBSSH_API int ssh_channel_get_exit_status(ssh_channel channel);
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/legacy.c: In function ‘channel_select’:
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/legacy.c:296:3: warning: ‘ssh_channel_select’ is deprecated [-Wdeprecated-declarations]
+  296 |   return ssh_channel_select(readchans, writechans, exceptchans, timeout);
+      |   ^~~~~~
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/include/libssh/libssh.h:598:31: note: declared here
+  598 | SSH_DEPRECATED LIBSSH_API int ssh_channel_select(ssh_channel *readchans, ssh_channel *writechans, ssh_channel *exceptchans, struct
+      |                               ^~~~~~~~~~~~~~~~~~
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/legacy.c: In function ‘ssh_try_publickey_from_file’:
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/legacy.c:730:5: warning: ‘publickey_from_file’ is deprecated [-Wdeprecated-declarations]
+  730 |     pubkey_string = publickey_from_file(session, pubkey_file, &pubkey_type);
+      |     ^~~~~~~~~~~~~
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/legacy.c:494:12: note: declared here
+  494 | ssh_string publickey_from_file(ssh_session session, const char *filename,
+      |            ^~~~~~~~~~~~~~~~~~~
+[ 39%] Building C object src/CMakeFiles/ssh.dir/messages.c.o
+[ 41%] Building C object src/CMakeFiles/ssh.dir/misc.c.o
+[ 42%] Building C object src/CMakeFiles/ssh.dir/mlkem.c.o
+[ 43%] Building C object src/CMakeFiles/ssh.dir/options.c.o
+[ 45%] Building C object src/CMakeFiles/ssh.dir/packet.c.o
+[ 46%] Building C object src/CMakeFiles/ssh.dir/packet_cb.c.o
+[ 47%] Building C object src/CMakeFiles/ssh.dir/packet_crypt.c.o
+[ 49%] Building C object src/CMakeFiles/ssh.dir/pcap.c.o
+[ 50%] Building C object src/CMakeFiles/ssh.dir/pki.c.o
+[ 52%] Building C object src/CMakeFiles/ssh.dir/pki_context.c.o
+[ 53%] Building C object src/CMakeFiles/ssh.dir/pki_container_openssh.c.o
+[ 54%] Building C object src/CMakeFiles/ssh.dir/poll.c.o
+[ 56%] Building C object src/CMakeFiles/ssh.dir/session.c.o
+[ 57%] Building C object src/CMakeFiles/ssh.dir/scp.c.o
+[ 58%] Building C object src/CMakeFiles/ssh.dir/socket.c.o
+[ 60%] Building C object src/CMakeFiles/ssh.dir/string.c.o
+[ 61%] Building C object src/CMakeFiles/ssh.dir/threads.c.o
+[ 63%] Building C object src/CMakeFiles/ssh.dir/ttyopts.c.o
+[ 64%] Building C object src/CMakeFiles/ssh.dir/wrapper.c.o
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/scp.c: In function ‘ssh_scp_new’:
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/scp.c:111:5: warning: ‘ssh_scp_free’ is deprecated [-Wdeprecated-declarations]
+  111 |     ssh_scp_free(scp);
+      |     ^~~~~~~~~~~~
+In file included from /workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/include/libssh/priv.h:195,
+                 from /workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/scp.c:30:
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/include/libssh/libssh.h:604:32: note: declared here
+  604 | SSH_DEPRECATED LIBSSH_API void ssh_scp_free(ssh_scp scp);
+      |                                ^~~~~~~~~~~~
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/scp.c: In function ‘ssh_scp_free’:
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/scp.c:315:9: warning: ‘ssh_scp_close’ is deprecated [-Wdeprecated-declarations]
+  315 |         ssh_scp_close(scp);
+      |         ^~~~~~~~~~~~~
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/scp.c:261:5: note: declared here
+  261 | int ssh_scp_close(ssh_scp scp)
+      |     ^~~~~~~~~~~~~
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/scp.c: In function ‘ssh_scp_push_file’:
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/scp.c:589:5: warning: ‘ssh_scp_push_file64’ is deprecated [-Wdeprecated-declarations]
+  589 |     return ssh_scp_push_file64(scp, filename, (uint64_t) size, mode);
+      |     ^~~~~~
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/scp.c:484:5: note: declared here
+  484 | int ssh_scp_push_file64(ssh_scp scp, const char *filename, uint64_t size,
+      |     ^~~~~~~~~~~~~~~~~~~
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/scp.c: In function ‘ssh_scp_read’:
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/scp.c:1051:9: warning: ‘ssh_scp_accept_request’ is deprecated [-Wdeprecated-declarations]
+ 1051 |         rc = ssh_scp_accept_request(scp);
+      |         ^~
+/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/libssh-0.12.2/src/scp.c:997:5: note: declared here
+  997 | int ssh_scp_accept_request(ssh_scp scp)
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+[ 65%] Building C object src/CMakeFiles/ssh.dir/external/bcrypt_pbkdf.c.o
+[ 67%] Building C object src/CMakeFiles/ssh.dir/external/blowfish.c.o
+[ 68%] Building C object src/CMakeFiles/ssh.dir/config_parser.c.o
+[ 69%] Building C object src/CMakeFiles/ssh.dir/token.c.o
+[ 71%] Building C object src/CMakeFiles/ssh.dir/pki_ed25519_common.c.o
+[ 72%] Building C object src/CMakeFiles/ssh.dir/threads/noop.c.o
+[ 73%] Building C object src/CMakeFiles/ssh.dir/threads/pthread.c.o
+[ 75%] Building C object src/CMakeFiles/ssh.dir/threads/libcrypto.c.o
+[ 76%] Building C object src/CMakeFiles/ssh.dir/pki_crypto.c.o
+[ 78%] Building C object src/CMakeFiles/ssh.dir/ecdh_crypto.c.o
+[ 79%] Building C object src/CMakeFiles/ssh.dir/curve25519_crypto.c.o
+[ 80%] Building C object src/CMakeFiles/ssh.dir/getrandom_crypto.c.o
+[ 82%] Building C object src/CMakeFiles/ssh.dir/md_crypto.c.o
+[ 83%] Building C object src/CMakeFiles/ssh.dir/libcrypto.c.o
+[ 84%] Building C object src/CMakeFiles/ssh.dir/dh_crypto.c.o
+[ 86%] Building C object src/CMakeFiles/ssh.dir/external/sntrup761.c.o
+[ 87%] Building C object src/CMakeFiles/ssh.dir/mlkem_crypto.c.o
+[ 89%] Building C object src/CMakeFiles/ssh.dir/sftp.c.o
+[ 90%] Building C object src/CMakeFiles/ssh.dir/sftp_common.c.o
+[ 91%] Building C object src/CMakeFiles/ssh.dir/sftp_aio.c.o
+[ 93%] Building C object src/CMakeFiles/ssh.dir/sftpserver.c.o
+[ 94%] Building C object src/CMakeFiles/ssh.dir/server.c.o
+[ 95%] Building C object src/CMakeFiles/ssh.dir/bind.c.o
+[ 97%] Building C object src/CMakeFiles/ssh.dir/bind_config.c.o
+[ 98%] Building C object src/CMakeFiles/ssh.dir/dh-gex.c.o
+[100%] Linking C shared library ../lib/libssh.so
+[100%] Built target ssh

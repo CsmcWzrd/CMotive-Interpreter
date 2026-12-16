@@ -1,0 +1,746 @@
+{
+  "format": 1,
+  "kind": "independent-candidate-review-observations",
+  "release_qualification": false,
+  "working_directory": "/workspace/scratch/59e80f5ccddf/worktrees/class_arrays",
+  "provenance": "Sources reconstructed from recorded tool-call input literals. Execution exit codes, stdout and stderr transcribed from captured tool outputs. Original temporary directories were automatically deleted. These are not retained original raw subprocess log files.",
+  "original_timestamps_retained": false,
+  "commands": {
+    "compile": [
+      "<candidate>/bin/CMotiveBCC",
+      "<temporary-source>",
+      "-o",
+      "<temporary-output.exz>"
+    ],
+    "execute": [
+      "<candidate>/bin/CMotive",
+      "<temporary-output.exz>"
+    ],
+    "compile_timeout_seconds": 30,
+    "execution_timeout_seconds": 20
+  },
+  "scope_notes": [
+    "All recorded programs were compiled and executed during the independent review; writing this bundle did not rerun them.",
+    "Each source contains the recorded mandatory case-sensitive first/last lines. Source hashes identify the reconstructed files saved now.",
+    "Different before/after cases may differ in formatting or probe details; no byte-identical pair is claimed unless the saved source bytes establish it.",
+    "Only records with stage final-candidate are associated with the complete final artifact identity. Earlier snapshots lack contemporaneous binary hashes.",
+    "Candidate commands reported module ABI 4. Parent canonical integration uses ABI 5 and requires its own qualification receipts.",
+    "No supplied stdlib archive was linked into these private probes. This does not establish cross-module or distribution qualification.",
+    "Exit 1 and exit 70 are expected in negative/terminal probes and are recorded as observed behavior, not a generic production PASS."
+  ],
+  "records": [
+    {
+      "id": "terminal-worker-before",
+      "finding": "terminal-propagation",
+      "stage": "before-task-filter",
+      "outcome": "defect-observed",
+      "source": {
+        "path": "sources/terminal-worker-before.CMOT",
+        "sha256": "994babbb7ddaaf879b99119c1d9cf05713a92bd4eb4b590b4245b6956f3bba3f",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Before task handler filtering in 2bb3e74; original binary hashes were not retained.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 70,
+        "stdout": "2\n1\ncontinued after terminal destructor failure\n",
+        "stderr": "destructor threw during exception unwinding\n"
+      }
+    },
+    {
+      "id": "terminal-worker-after",
+      "finding": "terminal-propagation",
+      "stage": "after-task-filter",
+      "outcome": "closure-observed",
+      "source": {
+        "path": "sources/terminal-worker-after.CMOT",
+        "sha256": "594ba9ce58398c6fd194c7fe7eadf88b220587ab774a5afe8875d5c3444bbb21",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Rebuilt candidate containing the task handler fix committed as 2bb3e74; no contemporaneous binary hashes retained.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 70,
+        "stdout": "2\n1\n",
+        "stderr": "destructor threw during exception unwinding\n"
+      }
+    },
+    {
+      "id": "terminal-worker-tls-after",
+      "finding": "terminal-propagation",
+      "stage": "after-task-filter",
+      "outcome": "closure-observed",
+      "source": {
+        "path": "sources/terminal-worker-tls-after.CMOT",
+        "sha256": "5628b51fc916cdfea6eee7529de505eb2e586941567d2f826658c3f61ab47ede",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Rebuilt candidate containing the task handler fix committed as 2bb3e74; no contemporaneous binary hashes retained.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 70,
+        "stdout": "2\n1\n",
+        "stderr": "destructor threw during exception unwinding\n"
+      }
+    },
+    {
+      "id": "terminal-earlier-owner-before",
+      "finding": "terminal-propagation",
+      "stage": "before-central-filter",
+      "outcome": "defect-observed",
+      "source": {
+        "path": "sources/terminal-earlier-owner-before.CMOT",
+        "sha256": "362ba8af0ee90abbec2fdb489ba5614be0aa3334e2301cb05c470d6197bc8a75",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Intermediate shutdown candidate before all generated lifetime handlers excluded CONTROL_EXIT; no exact revision/hash retained.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 70,
+        "stdout": "2\n1\nearlier destructor continued after terminal failure\n",
+        "stderr": "destructor threw during exception unwinding\n"
+      }
+    },
+    {
+      "id": "terminal-earlier-owner-after",
+      "finding": "terminal-propagation",
+      "stage": "after-central-filter",
+      "outcome": "closure-observed",
+      "source": {
+        "path": "sources/terminal-earlier-owner-after.CMOT",
+        "sha256": "7f1189496418b8fb4950216b75f4962eaefee56e2d5257279b5ff6517ffaf615",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Candidate after centralized ordinary-only handler filtering, during implementation later committed as fdbfa7d; not individually hash-bound.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 70,
+        "stdout": "2\n1\n",
+        "stderr": "destructor threw during exception unwinding\n"
+      }
+    },
+    {
+      "id": "terminal-global-owner-after",
+      "finding": "terminal-propagation",
+      "stage": "after-central-filter",
+      "outcome": "closure-observed",
+      "source": {
+        "path": "sources/terminal-global-owner-after.CMOT",
+        "sha256": "060dcd40af9b24ca4f0fec1fd616180d533c0d99a8f79251a3906465f5f85a84",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Candidate after centralized ordinary-only handler filtering, during implementation later committed as fdbfa7d; not individually hash-bound.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 70,
+        "stdout": "2\n1\n",
+        "stderr": "destructor threw during exception unwinding\n"
+      }
+    },
+    {
+      "id": "terminal-main-tls-owner-after",
+      "finding": "terminal-propagation",
+      "stage": "after-central-filter",
+      "outcome": "closure-observed",
+      "source": {
+        "path": "sources/terminal-main-tls-owner-after.CMOT",
+        "sha256": "7babf3ca42e3902c77fc96fdd251a035a67fee317ef80c0b46a81d4ea132673f",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Candidate after centralized ordinary-only handler filtering, during implementation later committed as fdbfa7d; not individually hash-bound.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 70,
+        "stdout": "2\n1\n",
+        "stderr": "destructor threw during exception unwinding\n"
+      }
+    },
+    {
+      "id": "terminal-outer-function-after",
+      "finding": "terminal-propagation",
+      "stage": "after-central-filter",
+      "outcome": "closure-observed",
+      "source": {
+        "path": "sources/terminal-outer-function-after.CMOT",
+        "sha256": "e4be01048b7115ebd0ce94e85cea856b5b5caa4d344fb676818e819d7c1b4335",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Candidate after centralized ordinary-only handler filtering, during implementation later committed as fdbfa7d; not individually hash-bound.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 70,
+        "stdout": "2\n1\n",
+        "stderr": "destructor threw during exception unwinding\n"
+      }
+    },
+    {
+      "id": "u64-class-index-before",
+      "finding": "unsigned-offset",
+      "stage": "before-offset-guard",
+      "outcome": "defect-observed",
+      "source": {
+        "path": "sources/u64-class-index-before.CMOT",
+        "sha256": "806d3f539b54ac9f332be587af0c11b80e0cf2cf2d93cfb4120799d684c0683f",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Candidate before b79f603; original binary hashes were not retained.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 0,
+        "stdout": "42\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "u64-class-add-before",
+      "finding": "unsigned-offset",
+      "stage": "before-offset-guard",
+      "outcome": "defect-observed",
+      "source": {
+        "path": "sources/u64-class-add-before.CMOT",
+        "sha256": "d5092e48a6896a838441d2e0410b243f70666fa3820db2bc37c5e46699123b79",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Candidate before b79f603; original binary hashes were not retained.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 0,
+        "stdout": "42\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "u64-primitive-index-before",
+      "finding": "unsigned-offset",
+      "stage": "before-offset-guard",
+      "outcome": "defect-observed",
+      "source": {
+        "path": "sources/u64-primitive-index-before.CMOT",
+        "sha256": "e200c6987d7a1edc2c418a74d7c6ae4ba0a17ab8f190741d430f09015f679589",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Candidate before b79f603; original binary hashes were not retained.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 0,
+        "stdout": "42\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "u64-read-after",
+      "finding": "unsigned-offset",
+      "stage": "after-offset-guard",
+      "outcome": "closure-observed",
+      "source": {
+        "path": "sources/u64-read-after.CMOT",
+        "sha256": "806d3f539b54ac9f332be587af0c11b80e0cf2cf2d93cfb4120799d684c0683f",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Rebuilt b79f603 offset candidate, before subsequent shutdown edits; original binary hashes were not retained.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "CMotive: unsigned offset outside managed allocation\n"
+      }
+    },
+    {
+      "id": "u64-store-after",
+      "finding": "unsigned-offset",
+      "stage": "after-offset-guard",
+      "outcome": "closure-observed",
+      "source": {
+        "path": "sources/u64-store-after.CMOT",
+        "sha256": "666275fd0b1e5793f4e0632902e3df2607402caeeed32ffa3eea7d737dd4db64",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Rebuilt b79f603 offset candidate, before subsequent shutdown edits; original binary hashes were not retained.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "CMotive: unsigned offset outside managed allocation\n"
+      }
+    },
+    {
+      "id": "u64-address-after",
+      "finding": "unsigned-offset",
+      "stage": "after-offset-guard",
+      "outcome": "closure-observed",
+      "source": {
+        "path": "sources/u64-address-after.CMOT",
+        "sha256": "74d5636f218ed6b1ce29ce6d2ea514ff8458296873325235bc3a9b5b93e2ca83",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Rebuilt b79f603 offset candidate, before subsequent shutdown edits; original binary hashes were not retained.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "CMotive: unsigned offset outside managed allocation\n"
+      }
+    },
+    {
+      "id": "u64-plus-after",
+      "finding": "unsigned-offset",
+      "stage": "after-offset-guard",
+      "outcome": "closure-observed",
+      "source": {
+        "path": "sources/u64-plus-after.CMOT",
+        "sha256": "d5092e48a6896a838441d2e0410b243f70666fa3820db2bc37c5e46699123b79",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Rebuilt b79f603 offset candidate, before subsequent shutdown edits; original binary hashes were not retained.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "CMotive: unsigned offset outside managed allocation\n"
+      }
+    },
+    {
+      "id": "u64-minus-after",
+      "finding": "unsigned-offset",
+      "stage": "after-offset-guard",
+      "outcome": "closure-observed",
+      "source": {
+        "path": "sources/u64-minus-after.CMOT",
+        "sha256": "e16429a2d371219f8b05d36be5fb53f3846279c8e97901f101e9ba30d6b76a13",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Rebuilt b79f603 offset candidate, before subsequent shutdown edits; original binary hashes were not retained.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "CMotive: unsigned offset outside managed allocation\n"
+      }
+    },
+    {
+      "id": "u64-compound-after",
+      "finding": "unsigned-offset",
+      "stage": "after-offset-guard",
+      "outcome": "closure-observed",
+      "source": {
+        "path": "sources/u64-compound-after.CMOT",
+        "sha256": "d3ded5af03f0c3e402df24838d1b131a39d82afb7d1e0706c384f32c8b47e29c",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Rebuilt b79f603 offset candidate, before subsequent shutdown edits; original binary hashes were not retained.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "CMotive: unsigned offset outside managed allocation\n"
+      }
+    },
+    {
+      "id": "u64-primitive-after",
+      "finding": "unsigned-offset",
+      "stage": "after-offset-guard",
+      "outcome": "closure-observed",
+      "source": {
+        "path": "sources/u64-primitive-after.CMOT",
+        "sha256": "e200c6987d7a1edc2c418a74d7c6ae4ba0a17ab8f190741d430f09015f679589",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Rebuilt b79f603 offset candidate, before subsequent shutdown edits; original binary hashes were not retained.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "CMotive: unsigned offset outside managed allocation\n"
+      }
+    },
+    {
+      "id": "signed-offset-control-after",
+      "finding": "unsigned-offset",
+      "stage": "after-offset-guard",
+      "outcome": "control-observed",
+      "source": {
+        "path": "sources/signed-offset-control-after.CMOT",
+        "sha256": "9ae52580c8d2674744bd564dd88511709d7691e91efba76e85dbe9afe6e7b9f8",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Rebuilt b79f603 offset candidate; valid signed negative and small unsigned offsets remain usable.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "main-global-before",
+      "finding": "uncaught-main-cleanup",
+      "stage": "before-main-shutdown",
+      "outcome": "defect-observed",
+      "source": {
+        "path": "sources/main-global-before.CMOT",
+        "sha256": "951f60395d21610da0c77e952c407391f3d2dcc275132a486c21f78b5de15bc6",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Before guarded main shutdown implementation; exact source/binary snapshot not retained.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "CMotive: CMotive user exception\n"
+      }
+    },
+    {
+      "id": "main-tls-before",
+      "finding": "uncaught-main-cleanup",
+      "stage": "before-main-shutdown",
+      "outcome": "defect-observed",
+      "source": {
+        "path": "sources/main-tls-before.CMOT",
+        "sha256": "8c94bd02d32ff140013919152eec1caff6f4f48e255b9367996d7ce98a5415d3",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Before guarded main shutdown implementation; exact source/binary snapshot not retained.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "CMotive: CMotive user exception\n"
+      }
+    },
+    {
+      "id": "main-global-after",
+      "finding": "uncaught-main-cleanup",
+      "stage": "after-main-shutdown",
+      "outcome": "closure-observed",
+      "source": {
+        "path": "sources/main-global-after.CMOT",
+        "sha256": "4e3f13830d54b30e599cacb3bfae60ddc51bb4f415911881f206fb595284688f",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Rebuilt intermediate shutdown candidate later committed as fdbfa7d; not individually hash-bound.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 1,
+        "stdout": "2\n1\n",
+        "stderr": "CMotive: CMotive user exception\n"
+      }
+    },
+    {
+      "id": "main-tls-after",
+      "finding": "uncaught-main-cleanup",
+      "stage": "after-main-shutdown",
+      "outcome": "closure-observed",
+      "source": {
+        "path": "sources/main-tls-after.CMOT",
+        "sha256": "ff30dd6450d5f2624e99a65bf44d358a7301a92fd00bf822caa94c323b839732",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Rebuilt intermediate shutdown candidate later committed as fdbfa7d; not individually hash-bound.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 1,
+        "stdout": "2\n1\n",
+        "stderr": "CMotive: CMotive user exception\n"
+      }
+    },
+    {
+      "id": "main-cleanup-order-after",
+      "finding": "uncaught-main-cleanup",
+      "stage": "after-main-shutdown",
+      "outcome": "closure-observed",
+      "source": {
+        "path": "sources/main-cleanup-order-after.CMOT",
+        "sha256": "a21929a05167fb6702630cb85fa19ec4e60052c2af5d2bb70d53538773bdb8cd",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Rebuilt intermediate shutdown candidate later committed as fdbfa7d; not individually hash-bound.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 1,
+        "stdout": "6\n5\n4\n3\n2\n1\n",
+        "stderr": "CMotive: CMotive user exception\n"
+      }
+    },
+    {
+      "id": "main-original-error-after",
+      "finding": "uncaught-main-cleanup",
+      "stage": "after-main-shutdown",
+      "outcome": "closure-observed",
+      "source": {
+        "path": "sources/main-original-error-after.CMOT",
+        "sha256": "369f238ceaca78bd425ae5d8dee6edf36aed8a1baba52a019db61e68f9841f8c",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Rebuilt intermediate shutdown candidate later committed as fdbfa7d; not individually hash-bound.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 1,
+        "stdout": "4\n3\n2\n1\n",
+        "stderr": "CMotive: original main failure\n"
+      }
+    },
+    {
+      "id": "main-global-double-diagnostic-before",
+      "finding": "terminal-propagation",
+      "stage": "before-central-filter",
+      "outcome": "defect-observed",
+      "source": {
+        "path": "sources/main-global-double-diagnostic-before.CMOT",
+        "sha256": "94e530581dc194888fe92511ff08694b610654c29b979fc61d7da62d52930749",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Intermediate shutdown candidate; terminal failure was caught again and diagnosed twice.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 70,
+        "stdout": "42\n42\n",
+        "stderr": "destructor threw during exception unwinding\ndestructor threw during exception unwinding\n"
+      }
+    },
+    {
+      "id": "main-tls-double-diagnostic-before",
+      "finding": "terminal-propagation",
+      "stage": "before-central-filter",
+      "outcome": "defect-observed",
+      "source": {
+        "path": "sources/main-tls-double-diagnostic-before.CMOT",
+        "sha256": "d44ffcf3c593787ae9292608fa90a78389a4be4b520994352c74186f92c62a17",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Intermediate shutdown candidate; terminal failure was caught again and diagnosed twice.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 70,
+        "stdout": "42\n42\n",
+        "stderr": "destructor threw during exception unwinding\ndestructor threw during exception unwinding\n"
+      }
+    },
+    {
+      "id": "canceled-return-before",
+      "finding": "canceled-return-recovery",
+      "stage": "before-return-rollback",
+      "outcome": "defect-observed",
+      "source": {
+        "path": "sources/canceled-return-before.CMOT",
+        "sha256": "b5a528eca68dcf0cbb72a605f1101d58291a18eec84f46bfb3e0c96c5affe831",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Introduced intermediate main-shutdown regression before restoring the closing flag on canceled Return.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 1,
+        "stdout": "recovered\n",
+        "stderr": "CMotive: cannot start a task during lifetime teardown\n"
+      }
+    },
+    {
+      "id": "canceled-return-after",
+      "finding": "canceled-return-recovery",
+      "stage": "final-candidate",
+      "outcome": "closure-observed",
+      "source": {
+        "path": "sources/canceled-return-after.CMOT",
+        "sha256": "b4d238b7bd2b4854c22beb2f8b8b9a301ab7bbdf9544da46886d11f900521cab",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Final candidate fdbfa7d1eb5c5589a6b60c4fedd16ec8a99ad6d8; artifacts identified in candidate-identity.json.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 0,
+        "stdout": "recovered\nwork ran\n11\n7\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "actual-cleanup-guard-final",
+      "finding": "canceled-return-recovery",
+      "stage": "final-candidate",
+      "outcome": "control-observed",
+      "source": {
+        "path": "sources/actual-cleanup-guard-final.CMOT",
+        "sha256": "96d47f1a9c99c6d9e67ed91e953cbcaa075eb62087274204adf832b2be7257e6",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Final candidate fdbfa7d1eb5c5589a6b60c4fedd16ec8a99ad6d8; genuine exit cleanup still prohibits new task starts.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 0,
+        "stdout": "blocked during cleanup\n",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "terminal-control-final",
+      "finding": "terminal-propagation",
+      "stage": "final-candidate",
+      "outcome": "closure-observed",
+      "source": {
+        "path": "sources/terminal-control-final.CMOT",
+        "sha256": "9af3891ed411651c7ad215138e498bab258dcd1f89cdce2882361de0ce5915a4",
+        "provenance": "Reconstructed from the exact recorded source-body literal and the recorded mandatory-marker wrapper; hash calculated when this review bundle was written."
+      },
+      "revision_note": "Final candidate fdbfa7d1eb5c5589a6b60c4fedd16ec8a99ad6d8; terminal exit still bypasses cleanup rollback and outer destructors.",
+      "compile": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": null,
+        "stdout_note": "Successful compiler stdout was not printed by the original probe harness; it is not reconstructed."
+      },
+      "execution": {
+        "exit_code": 70,
+        "stdout": "2\n1\n",
+        "stderr": "destructor threw during exception unwinding\n"
+      }
+    }
+  ]
+}

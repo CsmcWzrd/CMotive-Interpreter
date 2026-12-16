@@ -1,0 +1,12 @@
+{
+  "status": "INTERRUPTED_AFTER_TEST_FIXTURE_FAILURE",
+  "reason": "The semantic rejection helper assumed output absence after a prior successful compile. Product preserved the existing archive as required. Batch stopped before correcting the helper and restarting with fresh test identity. No completed qualification PASS is claimed.",
+  "files": {
+    "iteration-06-qualification-console.log": "0ff1a8bc0c9b762ecaf045eb626451a37fab5d7c054f449b0feb83db7fac48d7",
+    "compiler-semantics.log": "8e00a30ad4e763a0990242f92ede991f15f617e908a0bdd040be606209d336a4",
+    "native-Linux-x86_64.json": "6b20562aeb20ee891733e5a727c06fdb803d3c081b19d462212afd967d53c608",
+    "native-components.json": "0bd2c8f1f24bb281c2ccbf5c7c40824e2019a82ecfcd87820bb152da0b36ea4a",
+    "test_compiler_semantics.py": "4cfcee1a451bb6bea1b8392e164edcde55f59b564e5583da06b98ea0e5fceb14",
+    "iteration-06-freeze.json": "86836a3d120a81021c5a85b563f24a49d80400a3ee9dd12b2911d58aeb359104"
+  }
+}

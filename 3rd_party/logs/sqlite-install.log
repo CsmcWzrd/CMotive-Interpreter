@@ -1,0 +1,10 @@
+if [ x != "x" ] && [ -f "" ]; then \
+	/usr/bin/install  "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib"; \
+fi
+/usr/bin/install libsqlite3.so "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib"
+Setting up libsqlite3.so version symlinks...
+lrwxrwxrwx 1 agent agent      20 Dec 13 17:03 libsqlite3.so -> libsqlite3.so.3.55.0
+lrwxrwxrwx 1 agent agent      20 Dec 13 17:03 libsqlite3.so.0 -> libsqlite3.so.3.55.0
+-rwxr-xr-x 1 agent agent 1225872 Dec 13 17:03 libsqlite3.so.3.55.0
+/usr/bin/install -m 0644 /workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/sources/sqlite-autoconf-3550000/sqlite3.h /workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/sources/sqlite-autoconf-3550000/sqlite3ext.h "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/include"
+/usr/bin/install -m 0644 sqlite3.pc "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/pkgconfig"

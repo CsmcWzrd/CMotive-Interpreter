@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "tools/qualify_linux.py"
+  ],
+  "cwd": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter",
+  "log": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-aggregate.log",
+  "freeze_file": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-freeze.json",
+  "prelaunch_frozen_identities_match": true,
+  "canonical_sdk_runtime_sha256": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+  "previous_log_preserved": "/workspace/scratch/59e80f5ccddf/recovery/qualification-08-aggregate-before-relaunch-94ef3a1a.log",
+  "started_unix_seconds": 1797164547.4109285,
+  "scope": "Canonical aggregate launch; no result is claimed until the runner completes"
+}

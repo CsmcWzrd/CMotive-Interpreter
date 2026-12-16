@@ -1,0 +1,128 @@
+{
+  "automatic_test_repeats": 0,
+  "build_argv": [
+    "/usr/bin/x86_64-linux-gnu-gcc-14",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/include",
+    "/workspace/scratch/59e80f5ccddf/recovery/imap-rev2-provider-proof/probe.c",
+    "-L/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib",
+    "-Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib",
+    "-lcurl",
+    "-ldl",
+    "-o",
+    "/workspace/scratch/59e80f5ccddf/recovery/imap-rev2-provider-proof/probe"
+  ],
+  "build_environment": {
+    "LC_ALL": "C",
+    "LD_LIBRARY_PATH": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib",
+    "PATH": "/usr/bin:/bin"
+  },
+  "case_limit": 6,
+  "case_total_limit_seconds": 10,
+  "cases": [
+    {
+      "name": "stable-dual",
+      "receipt": "stable-dual.json",
+      "status": "PASS"
+    },
+    {
+      "name": "rev2-only",
+      "receipt": "rev2-only.json",
+      "status": "PASS"
+    },
+    {
+      "name": "missing-enabled-confirmation",
+      "receipt": "missing-enabled-confirmation.json",
+      "status": "PASS"
+    },
+    {
+      "name": "reconnect-after-capability",
+      "receipt": "reconnect-after-capability.json",
+      "status": "PASS"
+    },
+    {
+      "name": "reconnect-after-enable",
+      "receipt": "reconnect-after-enable.json",
+      "status": "PASS"
+    },
+    {
+      "name": "verified-starttls-auth-order",
+      "receipt": "verified-starttls-auth-order.json",
+      "status": "UNEXPECTED"
+    }
+  ],
+  "classification": "isolated-future-design-proof-not-canonical-qualification",
+  "compile_exit_code": 0,
+  "compiler_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+  "elapsed_seconds": 2.471538744999634,
+  "error": "Traceback (most recent call last):\n  File \"/workspace/scratch/59e80f5ccddf/recovery/imap-rev2-provider-proof/run_proof.py\", line 399, in main\n    raise AssertionError('first unexpected case result; no later cases executed')\nAssertionError: first unexpected case result; no later cases executed\n",
+  "harness_sha256": "745b79886f7dac53e17b8758f4ef4c955368dd4e04874eaae5c3e95d123a7639",
+  "identities_after": {
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcurl.so": "d39246bfa28b4f7c77fe152b69ba913397ed08d1be41924a074b5de79e4eccc9",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcurl.so.4": "d39246bfa28b4f7c77fe152b69ba913397ed08d1be41924a074b5de79e4eccc9",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcurl.so.4.8.0": "d39246bfa28b4f7c77fe152b69ba913397ed08d1be41924a074b5de79e4eccc9",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/lock.json": "f8dd0250fccf86211cf96d184c81f2c189f6fb37c70fdbb824ef4ad4226b338a",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive": "5dd58037cae7cf5d82a7c1f31feede72edc90f75050ad1023db1c5df526f6174",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotiveBCC": "517fe634ced3ff17ac660abbdf13616ab6705562cf25a13451bdea04c68618d6",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/host_transfer.c": "b6228cb092f9f480859b01922b203b2c0e35a1c088e4d0e14955ec3e8239a660",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/transfer_intrinsics.def": "8305dde43a4e889a5798f40c97370e995325383a805b9a1370a1520d176dde1d",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/stdlib/Sys.exz": "add8c67954f18a8195eee2852fb2df0c7a712bcbe56d0a4fbac7158b951d11a9",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/stdlib/include/Sys/Network.HMOT": "4d3dae0f7e9a858ba9e81e20569a8a05b700a7141a39d9f7bb01f664a519d90a",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/network_fixtures.py": "a9e07aa1147f58a72fbe84259fdaccd846c2bfa2245dd8037b77371805d4f094",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_network_transfer.py": "c05941fc5aec21f6e4a670dbca3e8e063ef91ee4512f488a24f406071d54aad9",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/curl-8.24.0/lib/api.c": "699ec9a41a0e29155a2271503679ff95360986edf63e028b549ddc125a1afa4c",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/curl-8.24.0/lib/easy.c": "4e38d79c31fb079776ce6fd210ad907c4f7cb9a6091840e3bf268bd19ff32503",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/curl-8.24.0/lib/getinfo.c": "9967188a224ca2b87dc2feb0c32a2ad41a823859bea6fd85911628667b46403d",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/curl-8.24.0/lib/imap.c": "724f1ffe4f4b047fddcd39acd2e0016cd117bca82190236171f3601506337b68",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/curl-8.24.0/lib/multi.c": "6c5069dc9e57599e43f7a70fdeae77ac02c41f6b5093ef5a47c79c01e45e43f3",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/curl-8.24.0/lib/pingpong.c": "d00b74f137bb4b31ffe3a58d39c19292f7a2459ddf3d164d3674f5029770a4ef"
+  },
+  "identities_before": {
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcurl.so": "d39246bfa28b4f7c77fe152b69ba913397ed08d1be41924a074b5de79e4eccc9",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcurl.so.4": "d39246bfa28b4f7c77fe152b69ba913397ed08d1be41924a074b5de79e4eccc9",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcurl.so.4.8.0": "d39246bfa28b4f7c77fe152b69ba913397ed08d1be41924a074b5de79e4eccc9",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/lock.json": "f8dd0250fccf86211cf96d184c81f2c189f6fb37c70fdbb824ef4ad4226b338a",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive": "5dd58037cae7cf5d82a7c1f31feede72edc90f75050ad1023db1c5df526f6174",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotiveBCC": "517fe634ced3ff17ac660abbdf13616ab6705562cf25a13451bdea04c68618d6",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/lib/libparrot.so.8.2.0": "00354b2a1eb42a459ede35de8e16501d80ca285f4db6831e19b24202f293b18a",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/host_transfer.c": "b6228cb092f9f480859b01922b203b2c0e35a1c088e4d0e14955ec3e8239a660",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/src/transfer_intrinsics.def": "8305dde43a4e889a5798f40c97370e995325383a805b9a1370a1520d176dde1d",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/stdlib/Sys.exz": "add8c67954f18a8195eee2852fb2df0c7a712bcbe56d0a4fbac7158b951d11a9",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/stdlib/include/Sys/Network.HMOT": "4d3dae0f7e9a858ba9e81e20569a8a05b700a7141a39d9f7bb01f664a519d90a",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/network_fixtures.py": "a9e07aa1147f58a72fbe84259fdaccd846c2bfa2245dd8037b77371805d4f094",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_network_transfer.py": "c05941fc5aec21f6e4a670dbca3e8e063ef91ee4512f488a24f406071d54aad9",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/curl-8.24.0/lib/api.c": "699ec9a41a0e29155a2271503679ff95360986edf63e028b549ddc125a1afa4c",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/curl-8.24.0/lib/easy.c": "4e38d79c31fb079776ce6fd210ad907c4f7cb9a6091840e3bf268bd19ff32503",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/curl-8.24.0/lib/getinfo.c": "9967188a224ca2b87dc2feb0c32a2ad41a823859bea6fd85911628667b46403d",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/curl-8.24.0/lib/imap.c": "724f1ffe4f4b047fddcd39acd2e0016cd117bca82190236171f3601506337b68",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/curl-8.24.0/lib/multi.c": "6c5069dc9e57599e43f7a70fdeae77ac02c41f6b5093ef5a47c79c01e45e43f3",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/curl-8.24.0/lib/pingpong.c": "d00b74f137bb4b31ffe3a58d39c19292f7a2459ddf3d164d3674f5029770a4ef"
+  },
+  "inspected_inputs_unchanged": true,
+  "logical_C_deadline_ms": 5000,
+  "loopback_only": true,
+  "observed_loaded_file_sha256": {
+    "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": "c66a84daaeb6dc9e981282f22685037ba36914860f749c45dff6ab4273f4ffde",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcrypto.so.3": "70b17dc9a8aa5277163430cb4752fff5957a7272b1f3f85a040f11971431f70e",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcurl.so.4": "d39246bfa28b4f7c77fe152b69ba913397ed08d1be41924a074b5de79e4eccc9",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnghttp2.so.14": "0b330ee6a991ead2db6c95a232e042cc8a8977501d0b98d4b7db6aa744715501",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnghttp3.so.9": "8f4cbbfb43b7bb7cd5cd9613f37425e69f6df733a6ea900b1583ed084ea718fb",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libngtcp2.so.16": "e6b37d8d4f0f7d5e1ce139b4fd4a96f19b325fc36b2b24b9eb15e4026d5a5536",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libngtcp2_crypto_ossl.so.0": "ab089cfa5f6f6271d669778e7d7de3e089344f95408689aabe1ecbaaae80663d",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libssh.so.4": "7f1758af6b095ed1266eaee76a2a39ae594cbcfea6369e86b7e9699d1ef361f6",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libssl.so.3": "21787efc4fb467b078de49105db2d88a6b99f8e7f501f50c121e38ab471b92a1",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libz.so.1": "55f35a15f4ce0d6ba585ad18fd84b8b634e286c1f72a034647665bfd2f3cefe5"
+  },
+  "per_case_subprocess_limit_seconds": 7,
+  "probe_sha256": "5f3fd02afe25aab5f576764f2411cc6c7b37604cb5f3ffa784814af158b2388c",
+  "schema": 1,
+  "source_sha256": "6606c2810a925a6e2081b918db1173b5772fe2b68451e9c737c16713a1342884",
+  "status": "UNEXPECTED_STOPPED",
+  "whole_proof_limit_seconds": 120
+}

@@ -1,0 +1,46 @@
+test_branch_scope_does_not_leak_declarations (__main__.CompilerSemantics.test_branch_scope_does_not_leak_declarations) ... ok
+test_c_remainder_and_unsigned_division (__main__.CompilerSemantics.test_c_remainder_and_unsigned_division) ... ok
+test_character_array_capacity_includes_nul (__main__.CompilerSemantics.test_character_array_capacity_includes_nul) ... ok
+test_character_array_escapes_and_embedded_nul (__main__.CompilerSemantics.test_character_array_escapes_and_embedded_nul) ... ok
+test_character_arrays_store_utf8_bytes_and_zero_fill (__main__.CompilerSemantics.test_character_arrays_store_utf8_bytes_and_zero_fill) ... ok
+test_conditional_uses_common_numeric_type (__main__.CompilerSemantics.test_conditional_uses_common_numeric_type) ... ok
+test_contains_character_arrays_keep_original_text (__main__.CompilerSemantics.test_contains_character_arrays_keep_original_text) ... ok
+test_diagnostic_intrinsic_cannot_be_silently_shadowed (__main__.CompilerSemantics.test_diagnostic_intrinsic_cannot_be_silently_shadowed) ... ok
+test_double_unsigned64_conversions (__main__.CompilerSemantics.test_double_unsigned64_conversions) ... ok
+test_duplicate_globals_rejected (__main__.CompilerSemantics.test_duplicate_globals_rejected) ... ok
+test_embedded_object_cycle_is_rejected (__main__.CompilerSemantics.test_embedded_object_cycle_is_rejected) ... ok
+test_fractional_boolean_and_truncation (__main__.CompilerSemantics.test_fractional_boolean_and_truncation) ... ok
+test_global_and_field_character_array_initializers (__main__.CompilerSemantics.test_global_and_field_character_array_initializers) ... ok
+test_globals_and_scope_destructor (__main__.CompilerSemantics.test_globals_and_scope_destructor) ... ok
+test_inheritance_cycle_is_rejected (__main__.CompilerSemantics.test_inheritance_cycle_is_rejected) ... ok
+test_internal_class_metadata_names_are_reserved (__main__.CompilerSemantics.test_internal_class_metadata_names_are_reserved) ... ok
+test_linked_library_global_initializes (__main__.CompilerSemantics.test_linked_library_global_initializes) ... ok
+test_loop_break_continue_and_destructors (__main__.CompilerSemantics.test_loop_break_continue_and_destructors) ... ok
+test_mangled_symbol_collisions_are_rejected (__main__.CompilerSemantics.test_mangled_symbol_collisions_are_rejected) ... ok
+test_narrow_binary_integer_promotion (__main__.CompilerSemantics.test_narrow_binary_integer_promotion) ... ok
+test_narrow_unary_integer_promotion (__main__.CompilerSemantics.test_narrow_unary_integer_promotion) ... ok
+test_native_integer_aliases_are_64_bits (__main__.CompilerSemantics.test_native_integer_aliases_are_64_bits) ... ok
+test_nonrepresentable_floating_casts_raise_errors (__main__.CompilerSemantics.test_nonrepresentable_floating_casts_raise_errors) ... ok
+test_object_address_and_dereference (__main__.CompilerSemantics.test_object_address_and_dereference) ... ok
+test_original_inheritance_grammar_and_lifecycle (__main__.CompilerSemantics.test_original_inheritance_grammar_and_lifecycle) ... ok
+test_pointer_element_width_mismatch_is_rejected (__main__.CompilerSemantics.test_pointer_element_width_mismatch_is_rejected) ... ok
+test_pointer_to_pointer (__main__.CompilerSemantics.test_pointer_to_pointer) ... ok
+test_private_access_retained_across_library_interface (__main__.CompilerSemantics.test_private_access_retained_across_library_interface) ... ok
+test_private_field_is_rejected (__main__.CompilerSemantics.test_private_field_is_rejected) ... ok
+test_private_method_is_rejected (__main__.CompilerSemantics.test_private_method_is_rejected) ... ok
+test_recursive_calls_and_scalar_references (__main__.CompilerSemantics.test_recursive_calls_and_scalar_references) ... ok
+test_right_associative_nesting_is_bounded (__main__.CompilerSemantics.test_right_associative_nesting_is_bounded) ... ok
+test_short_circuit_avoids_side_effects (__main__.CompilerSemantics.test_short_circuit_avoids_side_effects) ... ok
+test_signed_unsigned_reference_aliases_preserve_bits (__main__.CompilerSemantics.test_signed_unsigned_reference_aliases_preserve_bits) ... ok
+test_unimplemented_class_and_void_arrays_are_rejected (__main__.CompilerSemantics.test_unimplemented_class_and_void_arrays_are_rejected) ... ok
+test_unknown_type_and_call_are_rejected (__main__.CompilerSemantics.test_unknown_type_and_call_are_rejected) ... ok
+test_unrelated_class_pointer_assignment_is_rejected (__main__.CompilerSemantics.test_unrelated_class_pointer_assignment_is_rejected) ... ok
+test_unsigned_64_printing (__main__.CompilerSemantics.test_unsigned_64_printing) ... ok
+test_unsupported_class_value_copy_is_rejected (__main__.CompilerSemantics.test_unsupported_class_value_copy_is_rejected) ... ok
+test_void_expression_cannot_be_used_as_value (__main__.CompilerSemantics.test_void_expression_cannot_be_used_as_value) ... ok
+test_zero_bypasses_field_and_constructor_initialization (__main__.CompilerSemantics.test_zero_bypasses_field_and_constructor_initialization) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 0.798s
+
+OK

@@ -1,0 +1,5 @@
+#####CMotive
+Void* Work p:Void*(){Println("unexpected task");Return Null;}
+Class Item{Public{~Item(){Try{t:Void*=cmotive_sys_thread_start((Void*)Work,Null);}Catchall{Println("blocked during cleanup");}}}};
+I32 main(){item:Item;Return 0;}
+#####CMotive-End

@@ -1,0 +1,24 @@
+/*
+Copyright (C) 2003-2012, Parrot Foundation.
+
+test to check if compiler supports inline
+*/
+
+#include <stdio.h>
+
+inline void f(void) {
+    puts("inline");
+}
+
+int
+main() {
+    f();
+    return 0;
+}
+
+/*
+ * Local variables:
+ *   c-file-style: "parrot"
+ * End:
+ * vim: expandtab shiftwidth=4 cinoptions='\:2=2' :
+ */

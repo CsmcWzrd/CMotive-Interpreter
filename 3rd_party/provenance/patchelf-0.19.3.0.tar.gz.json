@@ -1,0 +1,31 @@
+{
+  "name": "patchelf-0.19.3.0.tar.gz",
+  "url": "https://files.pythonhosted.org/packages/7c/99/1f5174c64fc0ed2e6e7da7ef59ae4d36ec694256ef93aa2c08231cbe1dbc/patchelf-0.19.3.0.tar.gz",
+  "command": [
+    "curl",
+    "--fail-with-body",
+    "--location",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "180",
+    "--proto",
+    "=https",
+    "--proto-redir",
+    "=https",
+    "--dump-header",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/logs/patchelf-0.19.3.0.tar.gz.headers",
+    "--output",
+    "/workspace/scratch/59e80f5ccddf/network-dependency-work/downloads/patchelf-0.19.3.0.tar.gz",
+    "--write-out",
+    "%{http_code}",
+    "https://files.pythonhosted.org/packages/7c/99/1f5174c64fc0ed2e6e7da7ef59ae4d36ec694256ef93aa2c08231cbe1dbc/patchelf-0.19.3.0.tar.gz"
+  ],
+  "exit_status": 0,
+  "http_status": "200",
+  "bytes": 380620,
+  "sha256": "568ede62875dc8e30ee0eb2920da5d39e6aebb43216c48d7362f80384217fee8",
+  "expected_sha256": "568ede62875dc8e30ee0eb2920da5d39e6aebb43216c48d7362f80384217fee8",
+  "digest_verified": true,
+  "elapsed_seconds": 6.18
+}

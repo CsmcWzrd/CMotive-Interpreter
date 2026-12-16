@@ -1,0 +1,122 @@
+Making check in lib
+make[1]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/lib'
+Making check in includes
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/lib/includes'
+make[2]: Nothing to be done for 'check'.
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/lib/includes'
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/lib'
+make[2]: Nothing to be done for 'check-am'.
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/lib'
+make[1]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/lib'
+Making check in tests
+make[1]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/tests'
+Making check in testdata
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/tests/testdata'
+make[2]: Nothing to be done for 'check'.
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/tests/testdata'
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/tests'
+make  main failmalloc
+make[3]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/tests'
+  CC       main.o
+  CC       nghttp2_pq_test.o
+  CC       nghttp2_map_test.o
+  CC       nghttp2_queue_test.o
+  CC       nghttp2_test_helper.o
+  CC       nghttp2_frame_test.o
+  CC       nghttp2_stream_test.o
+  CC       nghttp2_session_test.o
+  CC       nghttp2_hd_test.o
+  CC       nghttp2_alpn_test.o
+  CC       nghttp2_helper_test.o
+  CC       nghttp2_buf_test.o
+  CC       nghttp2_http_test.o
+  CC       nghttp2_extpri_test.o
+  CC       nghttp2_ratelim_test.o
+  CC       failmalloc.o
+  CC       failmalloc_test.o
+  CC       malloc_wrapper.o
+  CC       munit/munit.o
+  CCLD     failmalloc
+  CCLD     main
+make[3]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/tests'
+make  check-TESTS
+make[3]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/tests'
+make[4]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/tests'
+PASS: failmalloc
+PASS: main
+============================================================================
+Testsuite summary for nghttp2 1.71.0
+============================================================================
+# TOTAL: 2
+# PASS:  2
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[4]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/tests'
+make[3]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/tests'
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/tests'
+make[1]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/tests'
+Making check in third-party
+make[1]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/third-party'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/third-party'
+Making check in src
+make[1]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src'
+Making check in testdata
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src/testdata'
+make[2]: Nothing to be done for 'check'.
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src/testdata'
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src'
+make  
+make[3]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src'
+Making all in testdata
+make[4]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src/testdata'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src/testdata'
+make[4]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src'
+make[4]: Nothing to be done for 'all-am'.
+make[4]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src'
+make[3]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src'
+make  check-TESTS
+make[3]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src'
+make[4]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src'
+============================================================================
+Testsuite summary for nghttp2 1.71.0
+============================================================================
+# TOTAL: 0
+# PASS:  0
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[4]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src'
+make[3]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src'
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src'
+make[1]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/src'
+Making check in bpf
+make[1]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/bpf'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/bpf'
+Making check in examples
+make[1]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/examples'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/examples'
+Making check in integration-tests
+make[1]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/integration-tests'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/integration-tests'
+Making check in doc
+make[1]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/doc'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/doc'
+Making check in contrib
+make[1]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/contrib'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0/contrib'
+make[1]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0'
+make[1]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp2-1.71.0'

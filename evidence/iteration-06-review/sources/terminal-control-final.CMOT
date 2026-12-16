@@ -1,0 +1,6 @@
+#####CMotive
+Next:I32=0;
+Class Earlier{Public{~Earlier(){Println("unexpected continuation");}}};
+Class Cell{Public{id:I32;Cell(){id=++Next;}~Cell(){Println(id);Throw id;}}};
+I32 main(){early:Earlier;bad:Cell[2];Return 0;}
+#####CMotive-End

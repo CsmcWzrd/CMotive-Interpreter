@@ -1,0 +1,6 @@
+#####CMotive
+Plugin Sys::IO;
+I32 main(){text:Char[8]="old";a:FormatArguments;a.Add(text).Add((Int)7);
+b:FormatArguments=a;a.Clear();text[0]='n';text[1]='e';text[2]='w';
+Printf("%s/%d\n",&b);Return a.Count()==0&&b.Count()==2?0:100;}
+#####CMotive-End

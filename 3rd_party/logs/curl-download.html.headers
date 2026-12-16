@@ -1,0 +1,32 @@
+HTTP/1.1 200 OK
+date: Sun, 13 Dec 2026 11:00:28 GMT
+
+HTTP/2 200 
+server: envoy
+content-type: text/html
+last-modified: Sun, 13 Dec 2026 03:05:03 GMT
+etag: "12cbc-6627b31044808"
+cache-control: max-age=60
+expires: Sun, 13 Dec 2026 03:14:36 GMT
+content-security-policy: upgrade-insecure-requests; default-src 'none'; base-uri 'none'; img-src 'self'; style-src 'unsafe-inline' 'self'; form-action 'self'; frame-ancestors 'none'; require-trusted-types-for 'script';
+cross-origin-embedder-policy: require-corp
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), ambient-light-sensor=(), aria-notify=(), autoplay=(), bluetooth=(), camera=(), captured-surface-control=(), ch-ua-high-entropy-values=(), compute-pressure=(), cross-origin-isolated=(), deferred-fetch=(), deferred-fetch-minimal=(), display-capture=(), encrypted-media=(), fullscreen=(), gamepad=(), geolocation=(), gyroscope=(), hid=(), identity-credentials-get=(), idle-detection=(), language-detector=(), local-fonts=(), magnetometer=(), microphone=(), midi=(), on-device-speech-recognition=(), otp-credentials=(), payment=(), picture-in-picture=(), private-state-token-issuance=(), private-state-token-redemption=(), publickey-credentials-create=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), speaker-selection=(), storage-access=(), summarizer=(), translator=(), usb=(), web-share=(), window-management=(), xr-spatial-tracking=()
+referrer-policy: strict-origin
+x-content-type-options: nosniff
+x-frame-options: deny
+strict-transport-security: max-age=31536000
+via: 1.1 varnish, 1.1 varnish
+accept-ranges: bytes
+age: 25
+date: Sun, 13 Dec 2026 11:00:29 GMT
+x-served-by: cache-bma-essb1270051-BMA, cache-msp11823-MSP
+x-cache: HIT, MISS
+x-cache-hits: 19, 0
+x-timer: S1797159629.887754,VS0,VE369
+vary: Accept-Encoding
+alt-svc: h3=":443";ma=86400,h3-29=":443";ma=86400,h3-27=":443";ma=86400
+content-length: 76988
+x-envoy-upstream-service-time: 407
+

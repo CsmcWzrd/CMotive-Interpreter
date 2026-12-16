@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "exit": 0,
+  "elapsed_seconds": 2.885,
+  "runtime_sha256": "20abe700867721ef568b951f470901231e9fc60e5ee06213ab52a705b24acee4",
+  "runtime_unchanged": true,
+  "argv": [
+    "perl",
+    "t/harness",
+    "t/src/embed.t",
+    "t/src/embed/api.t",
+    "t/src/embed/strings.t",
+    "t/src/embed/pmc.t",
+    "t/op/arithmetics.t",
+    "t/pmc/class.t",
+    "t/pmc/object.t",
+    "t/pmc/integer.t",
+    "t/pmc/string.t"
+  ],
+  "cwd": "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/vendor/parrot-master",
+  "log": "evidence/parrot-upstream-focused.log"
+}

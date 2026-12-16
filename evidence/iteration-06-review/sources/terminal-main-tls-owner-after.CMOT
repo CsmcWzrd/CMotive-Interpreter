@@ -1,0 +1,4 @@
+#####CMotive
+Next:I32=0;Class Earlier{Public{~Earlier(){Println("continued after terminal failure");}}};
+Class Cell{Public{id:I32;x:I32;Cell(){id=++Next;}~Cell(){Println(id);Throw id;}}};early:ThreadStore Earlier;bad:ThreadStore Cell[2];I32 main(){p:Earlier*=&early;bad[0].x=7;Throw 9;Return 0;}
+#####CMotive-End

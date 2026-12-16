@@ -1,0 +1,484 @@
+{
+  "format": 1,
+  "status": "BLOCKED",
+  "scope": "Independent detector and installed-tool preflight; no product qualification",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.64",
+    "python": "3.12.16"
+  },
+  "work_directory": "build/qualification-preflight-06/run-z9d4ybhd",
+  "commands": [
+    {
+      "name": "compiler-version",
+      "command": [
+        "/usr/bin/cc",
+        "--version"
+      ],
+      "cwd": "build/qualification-preflight-06/run-z9d4ybhd",
+      "environment_overrides": {},
+      "exit": 0,
+      "seconds": 0.002,
+      "log": "evidence/qualification-preflight-06-run-z9d4ybhd-compiler-version.log",
+      "log_sha256": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc"
+    },
+    {
+      "name": "ordinary-build",
+      "command": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O0",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/qualification-preflight-06/run-z9d4ybhd/leak_probe.c",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/qualification-preflight-06/run-z9d4ybhd/leak_probe_ordinary"
+      ],
+      "cwd": "build/qualification-preflight-06/run-z9d4ybhd",
+      "environment_overrides": {},
+      "exit": 0,
+      "seconds": 0.114,
+      "log": "evidence/qualification-preflight-06-run-z9d4ybhd-ordinary-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-clean",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/qualification-preflight-06/run-z9d4ybhd/leak_probe_ordinary",
+        "clean"
+      ],
+      "cwd": "build/qualification-preflight-06/run-z9d4ybhd",
+      "environment_overrides": {},
+      "exit": 0,
+      "seconds": 0.002,
+      "log": "evidence/qualification-preflight-06-run-z9d4ybhd-ordinary-clean.log",
+      "log_sha256": "57e06f34b7b938ce04670e7afe69bb2c51c1f9d89f8565aba57103210f6308d8"
+    },
+    {
+      "name": "ordinary-leak",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/qualification-preflight-06/run-z9d4ybhd/leak_probe_ordinary",
+        "leak"
+      ],
+      "cwd": "build/qualification-preflight-06/run-z9d4ybhd",
+      "environment_overrides": {},
+      "exit": 0,
+      "seconds": 0.002,
+      "log": "evidence/qualification-preflight-06-run-z9d4ybhd-ordinary-leak.log",
+      "log_sha256": "427e64776f09d61d434df4850b809e9c753f2e51ce62e45011eda361d3f771a7"
+    },
+    {
+      "name": "standalone-build",
+      "command": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O0",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=leak",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/qualification-preflight-06/run-z9d4ybhd/leak_probe.c",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/qualification-preflight-06/run-z9d4ybhd/leak_probe_standalone"
+      ],
+      "cwd": "build/qualification-preflight-06/run-z9d4ybhd",
+      "environment_overrides": {},
+      "exit": 0,
+      "seconds": 0.064,
+      "log": "evidence/qualification-preflight-06-run-z9d4ybhd-standalone-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "standalone-clean",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/qualification-preflight-06/run-z9d4ybhd/leak_probe_standalone",
+        "clean"
+      ],
+      "cwd": "build/qualification-preflight-06/run-z9d4ybhd",
+      "environment_overrides": {
+        "ASAN_OPTIONS": "detect_leaks=1:detect_stack_use_after_return=0",
+        "LSAN_OPTIONS": "exitcode=23:verbosity=1:log_threads=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "exit": 23,
+      "seconds": 0.008,
+      "log": "evidence/qualification-preflight-06-run-z9d4ybhd-standalone-clean.log",
+      "log_sha256": "a39bf604eb153c75dd11ce6b894827d888d1219baeb96c33efdfd786a50e77d4"
+    },
+    {
+      "name": "standalone-leak",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/qualification-preflight-06/run-z9d4ybhd/leak_probe_standalone",
+        "leak"
+      ],
+      "cwd": "build/qualification-preflight-06/run-z9d4ybhd",
+      "environment_overrides": {
+        "ASAN_OPTIONS": "detect_leaks=1:detect_stack_use_after_return=0",
+        "LSAN_OPTIONS": "exitcode=23:verbosity=1:log_threads=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "exit": 23,
+      "seconds": 0.004,
+      "log": "evidence/qualification-preflight-06-run-z9d4ybhd-standalone-leak.log",
+      "log_sha256": "ce8c3ba9f36ea9b1ad80422f7a606af3520fa831dd2d87b8c68313eb2114c7b0"
+    },
+    {
+      "name": "address-undefined-build",
+      "command": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O0",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/qualification-preflight-06/run-z9d4ybhd/leak_probe.c",
+        "-o",
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/qualification-preflight-06/run-z9d4ybhd/leak_probe_address-undefined"
+      ],
+      "cwd": "build/qualification-preflight-06/run-z9d4ybhd",
+      "environment_overrides": {},
+      "exit": 0,
+      "seconds": 0.166,
+      "log": "evidence/qualification-preflight-06-run-z9d4ybhd-address-undefined-build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "address-undefined-clean",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/qualification-preflight-06/run-z9d4ybhd/leak_probe_address-undefined",
+        "clean"
+      ],
+      "cwd": "build/qualification-preflight-06/run-z9d4ybhd",
+      "environment_overrides": {
+        "ASAN_OPTIONS": "detect_leaks=1:detect_stack_use_after_return=0",
+        "LSAN_OPTIONS": "exitcode=23:verbosity=1:log_threads=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "exit": 23,
+      "seconds": 0.016,
+      "log": "evidence/qualification-preflight-06-run-z9d4ybhd-address-undefined-clean.log",
+      "log_sha256": "a90133bc9b2b27b85456fa86e488e50b0e23da57f98ee427c2adc0e3810884c7"
+    },
+    {
+      "name": "address-undefined-leak",
+      "command": [
+        "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/qualification-preflight-06/run-z9d4ybhd/leak_probe_address-undefined",
+        "leak"
+      ],
+      "cwd": "build/qualification-preflight-06/run-z9d4ybhd",
+      "environment_overrides": {
+        "ASAN_OPTIONS": "detect_leaks=1:detect_stack_use_after_return=0",
+        "LSAN_OPTIONS": "exitcode=23:verbosity=1:log_threads=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "exit": 23,
+      "seconds": 0.016,
+      "log": "evidence/qualification-preflight-06-run-z9d4ybhd-address-undefined-leak.log",
+      "log_sha256": "3a10aa457ae436c123cdc44b2c664be040dde431c2c1aa8e0d1c85c3f2a8d5d9"
+    }
+  ],
+  "leak_sanitizer": {
+    "ordinary": {
+      "status": "PASS",
+      "reason": "Uninstrumented allocation/release and leak controls executed",
+      "binary_sha256": "0678225796d52a0fe5954a4778c494b5dcd6344d620be5c671b58928d54b47ab",
+      "checks": [
+        {
+          "name": "ordinary-clean",
+          "command": [
+            "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/qualification-preflight-06/run-z9d4ybhd/leak_probe_ordinary",
+            "clean"
+          ],
+          "cwd": "build/qualification-preflight-06/run-z9d4ybhd",
+          "environment_overrides": {},
+          "exit": 0,
+          "seconds": 0.002,
+          "log": "evidence/qualification-preflight-06-run-z9d4ybhd-ordinary-clean.log",
+          "log_sha256": "57e06f34b7b938ce04670e7afe69bb2c51c1f9d89f8565aba57103210f6308d8"
+        },
+        {
+          "name": "ordinary-leak",
+          "command": [
+            "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/qualification-preflight-06/run-z9d4ybhd/leak_probe_ordinary",
+            "leak"
+          ],
+          "cwd": "build/qualification-preflight-06/run-z9d4ybhd",
+          "environment_overrides": {},
+          "exit": 0,
+          "seconds": 0.002,
+          "log": "evidence/qualification-preflight-06-run-z9d4ybhd-ordinary-leak.log",
+          "log_sha256": "427e64776f09d61d434df4850b809e9c753f2e51ce62e45011eda361d3f771a7"
+        }
+      ],
+      "diagnostics": [
+        [],
+        []
+      ],
+      "claimed_leak_checks": 0
+    },
+    "standalone": {
+      "status": "BLOCKED",
+      "reason": "Both clean and intentional-leak probes fail detector thread suspension",
+      "binary_sha256": "a09f7ebc99abece9945c6e1fdebbef730e32b692f1f19a283b801c26f6288a01",
+      "checks": [
+        {
+          "name": "standalone-clean",
+          "command": [
+            "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/qualification-preflight-06/run-z9d4ybhd/leak_probe_standalone",
+            "clean"
+          ],
+          "cwd": "build/qualification-preflight-06/run-z9d4ybhd",
+          "environment_overrides": {
+            "ASAN_OPTIONS": "detect_leaks=1:detect_stack_use_after_return=0",
+            "LSAN_OPTIONS": "exitcode=23:verbosity=1:log_threads=1",
+            "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+          },
+          "exit": 23,
+          "seconds": 0.008,
+          "log": "evidence/qualification-preflight-06-run-z9d4ybhd-standalone-clean.log",
+          "log_sha256": "a39bf604eb153c75dd11ce6b894827d888d1219baeb96c33efdfd786a50e77d4"
+        },
+        {
+          "name": "standalone-leak",
+          "command": [
+            "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/qualification-preflight-06/run-z9d4ybhd/leak_probe_standalone",
+            "leak"
+          ],
+          "cwd": "build/qualification-preflight-06/run-z9d4ybhd",
+          "environment_overrides": {
+            "ASAN_OPTIONS": "detect_leaks=1:detect_stack_use_after_return=0",
+            "LSAN_OPTIONS": "exitcode=23:verbosity=1:log_threads=1",
+            "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+          },
+          "exit": 23,
+          "seconds": 0.004,
+          "log": "evidence/qualification-preflight-06-run-z9d4ybhd-standalone-leak.log",
+          "log_sha256": "ce8c3ba9f36ea9b1ad80422f7a606af3520fa831dd2d87b8c68313eb2114c7b0"
+        }
+      ],
+      "diagnostics": [
+        [
+          "==18==LeakSanitizer: checking for leaks==19==Could not attach to thread 18 (errno 1).",
+          "==19==Failed suspending threads.",
+          "==18==LeakSanitizer has encountered a fatal error.",
+          "==18==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)"
+        ],
+        [
+          "==20==LeakSanitizer: checking for leaks==21==Could not attach to thread 20 (errno 1).",
+          "==21==Failed suspending threads.",
+          "==20==LeakSanitizer has encountered a fatal error.",
+          "==20==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)"
+        ]
+      ],
+      "claimed_leak_checks": 0
+    },
+    "address-undefined": {
+      "status": "BLOCKED",
+      "reason": "Both clean and intentional-leak probes fail detector thread suspension",
+      "binary_sha256": "202ba0c392f80b4559c4ce242b424aa8678f21bdb5a834aec819474ec49a09b6",
+      "checks": [
+        {
+          "name": "address-undefined-clean",
+          "command": [
+            "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/qualification-preflight-06/run-z9d4ybhd/leak_probe_address-undefined",
+            "clean"
+          ],
+          "cwd": "build/qualification-preflight-06/run-z9d4ybhd",
+          "environment_overrides": {
+            "ASAN_OPTIONS": "detect_leaks=1:detect_stack_use_after_return=0",
+            "LSAN_OPTIONS": "exitcode=23:verbosity=1:log_threads=1",
+            "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+          },
+          "exit": 23,
+          "seconds": 0.016,
+          "log": "evidence/qualification-preflight-06-run-z9d4ybhd-address-undefined-clean.log",
+          "log_sha256": "a90133bc9b2b27b85456fa86e488e50b0e23da57f98ee427c2adc0e3810884c7"
+        },
+        {
+          "name": "address-undefined-leak",
+          "command": [
+            "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/qualification-preflight-06/run-z9d4ybhd/leak_probe_address-undefined",
+            "leak"
+          ],
+          "cwd": "build/qualification-preflight-06/run-z9d4ybhd",
+          "environment_overrides": {
+            "ASAN_OPTIONS": "detect_leaks=1:detect_stack_use_after_return=0",
+            "LSAN_OPTIONS": "exitcode=23:verbosity=1:log_threads=1",
+            "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+          },
+          "exit": 23,
+          "seconds": 0.016,
+          "log": "evidence/qualification-preflight-06-run-z9d4ybhd-address-undefined-leak.log",
+          "log_sha256": "3a10aa457ae436c123cdc44b2c664be040dde431c2c1aa8e0d1c85c3f2a8d5d9"
+        }
+      ],
+      "diagnostics": [
+        [
+          "==27==LeakSanitizer: checking for leaks==28==Could not attach to thread 27 (errno 1).",
+          "==28==Failed suspending threads.",
+          "==27==LeakSanitizer has encountered a fatal error.",
+          "==27==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)"
+        ],
+        [
+          "==29==LeakSanitizer: checking for leaks==30==Could not attach to thread 29 (errno 1).",
+          "==30==Failed suspending threads.",
+          "==29==LeakSanitizer has encountered a fatal error.",
+          "==29==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)"
+        ]
+      ],
+      "claimed_leak_checks": 0
+    }
+  },
+  "script_sha256": "3f8ad941fb87f06500e7bade284236bc718b747998d15180aa984e0296f85869",
+  "qualified_product_targets": [],
+  "limitations": [
+    "Tool discovery and independent C probes do not establish CMotive or Parrot correctness.",
+    "A blocked leak checker contributes zero successful leak-detection checks.",
+    "No host restriction, detector suppression, privilege, or remote resource is changed.",
+    "Cross compilers and configuration files do not establish native platform qualification."
+  ],
+  "cleared_environment_keys": [
+    "ASAN_OPTIONS",
+    "DYLD_INSERT_LIBRARIES",
+    "LD_LIBRARY_PATH",
+    "LD_PRELOAD",
+    "LSAN_OPTIONS",
+    "TSAN_OPTIONS",
+    "UBSAN_OPTIONS"
+  ],
+  "host_context": {
+    "TracerPid": "0",
+    "NoNewPrivs": "1",
+    "Seccomp": "2",
+    "Seccomp_filters": "1"
+  },
+  "inventory": {
+    "tools": {
+      "cc": {
+        "on_path": "/usr/bin/cc",
+        "additional_paths": []
+      },
+      "gcc": {
+        "on_path": "/usr/bin/gcc",
+        "additional_paths": []
+      },
+      "clang": {
+        "on_path": null,
+        "additional_paths": []
+      },
+      "clang++": {
+        "on_path": null,
+        "additional_paths": []
+      },
+      "cmake": {
+        "on_path": null,
+        "additional_paths": []
+      },
+      "ctest": {
+        "on_path": null,
+        "additional_paths": []
+      },
+      "ninja": {
+        "on_path": null,
+        "additional_paths": []
+      },
+      "make": {
+        "on_path": "/usr/bin/make",
+        "additional_paths": []
+      },
+      "perl": {
+        "on_path": "/usr/bin/perl",
+        "additional_paths": []
+      },
+      "pkg-config": {
+        "on_path": "/usr/bin/pkg-config",
+        "additional_paths": []
+      },
+      "ld": {
+        "on_path": "/usr/bin/ld",
+        "additional_paths": [
+          "/usr/lib/compat-ld/ld"
+        ]
+      },
+      "ld.lld": {
+        "on_path": null,
+        "additional_paths": []
+      },
+      "llvm-symbolizer": {
+        "on_path": null,
+        "additional_paths": []
+      },
+      "gdb": {
+        "on_path": null,
+        "additional_paths": []
+      },
+      "valgrind": {
+        "on_path": null,
+        "additional_paths": []
+      },
+      "cl": {
+        "on_path": null,
+        "additional_paths": []
+      },
+      "clang-cl": {
+        "on_path": null,
+        "additional_paths": []
+      },
+      "xcrun": {
+        "on_path": null,
+        "additional_paths": []
+      },
+      "otool": {
+        "on_path": null,
+        "additional_paths": []
+      },
+      "x86_64-w64-mingw32-gcc": {
+        "on_path": null,
+        "additional_paths": []
+      },
+      "aarch64-linux-gnu-gcc": {
+        "on_path": null,
+        "additional_paths": []
+      }
+    },
+    "searched_roots": [
+      "/usr/local",
+      "/usr/lib",
+      "/opt"
+    ],
+    "search_errors": [],
+    "scope": "PATH plus ordinary installed files under the listed roots; no remote discovery"
+  },
+  "compiler": {
+    "path": "/usr/bin/cc",
+    "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+    "version": "cc (Debian 14.2.0-19) 14.2.0"
+  },
+  "probe_source": {
+    "path": "build/qualification-preflight-06/run-z9d4ybhd/leak_probe.c",
+    "sha256": "9b78154df93458c7af04b09f884e4517aa6cce201f762afc16fdbcb6b5f523ef"
+  },
+  "native_cmake": {
+    "status": "BLOCKED",
+    "reason": "CMake and/or CTest were absent from PATH and inspected installed locations",
+    "qualified_targets": []
+  },
+  "next_steps": [
+    "Run this same preflight on an authorized native host where both leak oracles complete.",
+    "Use the existing native CMake build and installation qualification only after actual tools and SDKs are available.",
+    "Keep unavailable leak and foreign-platform checks blocked in release evidence."
+  ],
+  "reproducer": {
+    "path": "build/qualification-preflight-06/run-z9d4ybhd/REPRODUCE.txt",
+    "sha256": "6664cfe446cd5fd1c6cb938d16642fc99c3449dc568446a26cfec055b507d597"
+  },
+  "seconds": 0.628,
+  "script_identity_unchanged": true
+}

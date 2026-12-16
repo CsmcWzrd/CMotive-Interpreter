@@ -1,0 +1,81 @@
+{
+  "scope": "Exact original failure and two bounded diagnostic commands; excludes this inventory file",
+  "files": {
+    "ArrayVectorI64.CMOT": {
+      "sha256": "c797b975694981c5b9f9dafbd7c8d0f231a3d01e0bf144502f78afd8772b107c",
+      "bytes": 46763
+    },
+    "README.md": {
+      "sha256": "703f5fed0ccb1d58383092fd289d2cdc19fb21d152ef1714a1ada02dc92fe79d",
+      "bytes": 4744
+    },
+    "isolated/ArrayVectorI64.CMOT": {
+      "sha256": "c797b975694981c5b9f9dafbd7c8d0f231a3d01e0bf144502f78afd8772b107c",
+      "bytes": 46763
+    },
+    "isolated/ArrayVectorI64.exz": {
+      "sha256": "24c251fadd50dc5ead6acbd297c1f4915a837c78094e952875123f8066bf9789",
+      "bytes": 233472
+    },
+    "isolated/assessment.json": {
+      "sha256": "44fd59d2040137549981cb1f3f32a0182d5d9c668d9717ab36d91bccada78afc",
+      "bytes": 2198
+    },
+    "isolated/model-result.json": {
+      "sha256": "1da906705b11c7fe8e67a8e988f0600a8fda98651b0c61efe36118dc82e0e5fc",
+      "bytes": 7039
+    },
+    "isolated/model-runner.log": {
+      "sha256": "aaa54165d2980192900ce66d8ebdafbfc3a2fd8abd7adaeaacda39f1f6eed355",
+      "bytes": 370
+    },
+    "isolated/model-stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "isolated/model-stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "isolated/progress.json": {
+      "sha256": "46f3c28527081be23fcb30b79fc0067909d844e457f43cabcf6577407070e28b",
+      "bytes": 13213
+    },
+    "isolated/result.json": {
+      "sha256": "7bf1ba1da552f35a327e926b80304da036e1a7e919a0d1fbe0b6ecfc0a977541",
+      "bytes": 23010
+    },
+    "isolated/run_isolated.py": {
+      "sha256": "b2fd06512cbe39db93c290c237e845569dc7a161c40cdc78599e0e59b968726f",
+      "bytes": 6172
+    },
+    "isolated/run_model.py": {
+      "sha256": "a1abe84bbe1473b6e60272a4c695cb7b3dbaea5737b81738330a79924f97620f",
+      "bytes": 3663
+    },
+    "isolated/runner.log": {
+      "sha256": "0e7b52a681994174feeac0a796cd7636b7bffabebb4ebeeae9704c3a95d235e6",
+      "bytes": 412
+    },
+    "isolated/stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "isolated/stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "stdlib-models-report.json": {
+      "sha256": "f32837bbe6c38ec8d61112fb9e204c65c7c20940986f92f96d0f6ee20cd0de29",
+      "bytes": 9990
+    },
+    "stdlib-models.log": {
+      "sha256": "9af04875d79321befa755a9fe2b919048ffba76c6ddcd54008b78acaae0202f5",
+      "bytes": 55
+    },
+    "test_stdlib_models.py": {
+      "sha256": "8874a70a15649e1bf1bc2f706c9bb135237feee1ca007fc98f9196d0f9c95e7b",
+      "bytes": 14851
+    }
+  }
+}

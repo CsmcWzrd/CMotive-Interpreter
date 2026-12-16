@@ -1,0 +1,4 @@
+cc -c /workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/sources/sqlite-autoconf-3550000/sqlite3.c -o sqlite3.o -O2 -DSQLITE_DQS=0 -DSQLITE_DEFAULT_FOREIGN_KEYS=1 -DSQLITE_TRUSTED_SCHEMA=0  -I. -fPIC  -DSQLITE_ENABLE_API_ARMOR=1 -DSQLITE_ENABLE_MATH_FUNCTIONS -DSQLITE_ENABLE_PERCENTILE -DSQLITE_HAVE_ZLIB=1 -DSQLITE_OMIT_LOAD_EXTENSION=1 -DSQLITE_OMIT_SHARED_CACHE -DSQLITE_THREADSAFE=1
+cc -o libsqlite3.so  sqlite3.o -shared \
+	 -Wl,-rpath,/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib  -lm  -lz    \
+	 -Wl,-soname,libsqlite3.so.0

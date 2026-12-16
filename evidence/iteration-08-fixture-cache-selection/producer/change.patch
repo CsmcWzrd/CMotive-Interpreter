@@ -1,0 +1,13 @@
+--- a/tools/qualify_sanitized_commands.py
++++ b/tools/qualify_sanitized_commands.py
+@@ -117,7 +117,9 @@
+         for directory in ("src", "stdlib", "tools", "examples"):
+             paths += [p for p in (ROOT / directory).rglob("*") if p.is_file() and p.suffix not in {".exz", ".pyc"} and "__pycache__" not in p.parts]
+         paths += [p for p in (ROOT / "tests").glob("*") if p.is_file() and p.suffix in {".py", ".c"}]
+-        paths += [p for p in (ROOT / "tests/fixtures").rglob("*") if p.is_file()]
++        paths += [p for p in (ROOT / "tests/fixtures").rglob("*")
++                  if p.is_file() and p.suffix not in {".pyc", ".pyo"}
++                  and "__pycache__" not in p.relative_to(ROOT / "tests/fixtures").parts[:-1]]
+         paths += [p for p in (ROOT / "vendor").glob("*") if p.is_file() and p.suffix in {".zip", ".patch", ".json"}]
+         paths += [ROOT / name for name in ("Makefile", "CMakeLists.txt", "CMakePresets.json", "LICENSE")]
+         hashes = {}

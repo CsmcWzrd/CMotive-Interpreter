@@ -1,0 +1,24 @@
+Isolated fully instrumented commands, images and libraries built
+test_tool_images.py: PASS
+test_integration.py: PASS
+test_compiler_semantics.py: PASS
+test_language_completion.py: PASS
+test_main_arguments.py: PASS
+test_driver_hardening.py: PASS
+test_class_value_arrays.py: PASS
+test_legacy_compatibility.py: PASS
+test_array_value_models.py: PASS
+test_formatted_output.py: PASS
+test_format_library.py: PASS
+test_sys_compatibility.py: PASS
+test_sys_extended.py: PASS
+test_sys_stdlib.py: PASS
+test_sys_stl.py: PASS
+test_web_backend.py: PASS
+test_backend_services.py: PASS
+test_network_transfer.py: PASS
+test_ssh_snmp.py: PASS
+test_tls_quic.py: PASS
+test_database.py: PASS
+test_noncopyable.py: PASS
+Sanitized command snapshot: FAIL (/workspace/scratch/59e80f5ccddf/cmotive-interpreter/evidence/sanitized-commands.json)

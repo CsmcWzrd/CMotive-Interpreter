@@ -1,0 +1,20 @@
+==================
+WARNING: ThreadSanitizer: data race (pid=20)
+  Read of size 4 at 0x55e9d3a140c0 by thread T1:
+    #0 worker /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/race-qualification-mafe80p3/probes/intentional-race.c:14 (intentional-race+0x123a) (BuildId: 69f9d0ed85e309c2ed4dff91e6f40350ab635d19)
+
+  Previous write of size 4 at 0x55e9d3a140c0 by thread T2:
+    #0 worker /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/race-qualification-mafe80p3/probes/intentional-race.c:14 (intentional-race+0x124b) (BuildId: 69f9d0ed85e309c2ed4dff91e6f40350ab635d19)
+
+  Location is global 'counter' of size 4 at 0x55e9d3a140c0 (intentional-race+0x40c0)
+
+  Thread T1 (tid=22, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/race-qualification-mafe80p3/probes/intentional-race.c:23 (intentional-race+0x12cb) (BuildId: 69f9d0ed85e309c2ed4dff91e6f40350ab635d19)
+
+  Thread T2 (tid=23, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 main /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/race-qualification-mafe80p3/probes/intentional-race.c:24 (intentional-race+0x12ed) (BuildId: 69f9d0ed85e309c2ed4dff91e6f40350ab635d19)
+
+SUMMARY: ThreadSanitizer: data race /workspace/scratch/59e80f5ccddf/cmotive-interpreter/build/race-qualification-mafe80p3/probes/intentional-race.c:14 in worker
+==================

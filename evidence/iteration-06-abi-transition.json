@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "scope": "Version0.6 ABI5 runtime rejects actual retained ABI4 executable before program output",
+  "version": "CMotive 0.6.0-dev; Parrot 8.2.0-devel / PBC 13.1 (Artistic License 2.0); EXZ format 2; module ABI 5",
+  "command": [
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive",
+    "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/examples/classes.exz"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "CMotive: module metadata requires one supported compiler version, engine and source digest\n",
+  "compiler_source_sha256": "0787fd3856a9234d8045be7aeaab0dd25f0a924a29685b6bd2948c4b4855312d",
+  "version_header_sha256": "86bf54066d417cc4f0c4d3986995468f9052138c44382846e263e700f8a65018",
+  "runtime_command_sha256": "3aa8e2a5feb159a2b3138ab984e3380a87a8432ba075a8dd74ae27698a6837a5",
+  "old_archive_sha256": "e9af687efffc517f5d5668cfefea92efab8454ba1907d16af5cd63903fa1be93"
+}

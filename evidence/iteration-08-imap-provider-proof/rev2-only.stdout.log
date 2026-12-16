@@ -1,0 +1,18 @@
+{"event":"provider","version":"libcurl/8.24.0 OpenSSL/3.5.10 zlib/1.4 libssh/0.12.2/openssl/zlib nghttp2/1.71.0 ngtcp2/1.26.0 nghttp3/1.18.0","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcurl.so.4"}
+{"event":"loaded_object","path":"linux-vdso.so.1"}
+{"event":"loaded_object","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcurl.so.4"}
+{"event":"loaded_object","path":"/lib/x86_64-linux-gnu/libc.so.6"}
+{"event":"loaded_object","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnghttp3.so.9"}
+{"event":"loaded_object","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libngtcp2_crypto_ossl.so.0"}
+{"event":"loaded_object","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libngtcp2.so.16"}
+{"event":"loaded_object","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnghttp2.so.14"}
+{"event":"loaded_object","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libssh.so.4"}
+{"event":"loaded_object","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libssl.so.3"}
+{"event":"loaded_object","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcrypto.so.3"}
+{"event":"loaded_object","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libz.so.1"}
+{"event":"loaded_object","path":"/lib64/ld-linux-x86-64.so.2"}
+{"event":"callback","phase":"CAPABILITY","conn_id":0,"pinned_before":-1,"getinfo":0,"decision":0}
+{"event":"stage","phase":"CAPABILITY","curl_code":0,"elapsed_ms":6,"header_hex":"2a204f4b2069736f6c6174656420494d41502064657369676e20666978747572650d0a2a204341504142494c49545920494d415034726576320d0a41303031204f4b206361706162696c69746965730d0a41303032204f4b2061757468656e746963617465640d0a2a204341504142494c49545920494d415034726576320d0a41303033204f4b206361706162696c69746965730d0a","body_hex":"2a204341504142494c49545920494d415034726576320d0a","error":""}
+{"event":"callback","phase":"FETCH","conn_id":0,"pinned_before":0,"getinfo":0,"decision":0}
+{"event":"stage","phase":"FETCH","curl_code":0,"elapsed_ms":10,"header_hex":"2a20464c41475320285c5365656e290d0a2a204f4b205b5045524d414e454e54464c41475320285c5365656e295d207065726d616e656e740d0a2a2031204558495354530d0a2a204f4b205b55494456414c49444954592034325d2076616c69640d0a2a204f4b205b5549444e45585420385d206e6578740d0a2a204c49535420282920222f2220494e424f580d0a41303034204f4b205b524541442d57524954455d2073656c65637465640d0a2a20312046455443482028554944203720424f44595b5d207b31327d0d0a290d0a41303035204f4b20666574636865640d0a","body_hex":"70726f6f662d626f64790d0a","error":""}
+{"event":"result","exit_code":0,"reason":"complete","pinned_conn_id":0,"ssl_verify_result":-1,"total_ms":17}

@@ -1,0 +1,7 @@
+#####CMotive
+owned:Char*;Trace:Int=0;
+Int Release(){Delete owned;Trace++;Return 7;}
+I32 main(){owned=New Char[4];owned[0]='x';owned[1]=0;handled:I32=0;
+Try{cmotive_sys_io_format_values("prefix=%s/%d",owned,Release());}Catchall{handled=1;}
+If(handled!=1||Trace!=1){Return 91;}Println("caught-after-evaluation");Return 0;}
+#####CMotive-End

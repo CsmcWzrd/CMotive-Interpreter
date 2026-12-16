@@ -1,0 +1,181 @@
+--- a/tools/release_gate.py
++++ b/tools/release_gate.py
+@@ -755,6 +755,42 @@
+     return errors
+ 
+ 
++def network_unittest_result_errors(text, count, skipped, label, *, allow_strict_lsan_skip=False):
++    """Require one completed raw unittest result matching its receipt metadata.
++
++    JSON PASS/exit fields cannot override a failed, partial or ambiguous log.
++    The only permitted skip is the explicitly named TLS leak-detector method.
++    """
++    prefix = label + ': raw unittest result '
++    errors = []
++    if (type(count) is not int or type(skipped) is not int or count < 1 or
++            skipped < 0 or skipped >= count or skipped > int(allow_strict_lsan_skip)):
++        return [prefix + 'has invalid executed/skip counts']
++    lines = text.splitlines()
++    summaries = [line for line in lines if re.match(r'^Ran\b', line)]
++    summary = re.fullmatch(r'Ran ([1-9][0-9]*) tests? in [0-9]+(?:\.[0-9]+)?s', summaries[0]) if len(summaries) == 1 else None
++    if summary is None or int(summary[1]) != count:
++        errors.append(prefix + 'lacks one complete matching nonzero test-count summary')
++    expected = 'OK' if not skipped else 'OK (skipped=1)'
++    terminals = [line for line in lines if re.match(r'^(?:OK|FAILED)\b', line)]
++    nonempty = [line for line in lines if line.strip()]
++    if terminals != [expected] or not nonempty or nonempty[-1] != expected:
++        errors.append(prefix + 'lacks one exact terminal success summary')
++    if (summary is not None and terminals == [expected] and
++            [line for line in lines[lines.index(summaries[0]) + 1:] if line.strip()] != [expected]):
++        errors.append(prefix + 'contains unexpected output after its test-count summary')
++    if re.search(r'(?m)^(?:FAILED\b|FAIL:|ERROR:|Traceback \(most recent call last\):)', text):
++        errors.append(prefix + 'contains a failure or error diagnostic')
++    skip_rows = [line for line in lines if re.search(r'\.\.\. skipped\b', line)]
++    expected_skip = (
++        "test_native_strict_leak_sanitizer (__main__.TLSQUIC.test_native_strict_leak_sanitizer) ... skipped "
++        "'strict LSan is a separate explicit gate; this environment previously rejected its ptrace-based detector'"
++    )
++    if skip_rows != ([expected_skip] if skipped else []):
++        errors.append(prefix + 'does not identify only the permitted strict-LSan skip')
++    return errors
++
++
+ def network_receipt_errors(report, source_id=None, test_id=None, binaries=None):
+     errors = []
+     source_id = source_fingerprint() if source_id is None else source_id
+@@ -794,16 +830,11 @@
+             log = safe_report_path(row.get('log'))
+             if log is None or sha(log) != row.get('log_sha256'):
+                 errors.append('network/backend log changed: ' + str(row.get('name')))
+-            elif type(count) is int:
+-                text = log.read_text(errors='replace')
+-                observed = re.findall(r'^Ran (\d+) tests? in ', text, re.MULTILINE)
+-                if not observed or int(observed[-1]) != count:
+-                    errors.append('network/backend executed test count differs: ' + str(row.get('name')))
+-                observed_skips = re.findall(r'^OK \(skipped=(\d+)\)', text, re.MULTILINE)
+-                if (int(observed_skips[-1]) if observed_skips else 0) != skipped:
+-                    errors.append('network/backend executed skip count differs: ' + str(row.get('name')))
+-                if skipped and 'strict LSan is a separate explicit gate' not in text:
+-                    errors.append('network/backend skipped a test outside the documented strict-LSan gate')
++            else:
++                errors += network_unittest_result_errors(
++                    log.read_text(errors='replace'), count, skipped,
++                    'network/backend ' + str(row.get('name')),
++                    allow_strict_lsan_skip=row.get('name') == 'test_tls_quic')
+             methods += count if type(count) is int else 0
+             skips += skipped if type(skipped) is int else 0
+         if report.get('test_methods') != methods or report.get('skipped_methods') != skips or report.get('passed_methods') != methods - skips:
+@@ -854,8 +885,11 @@
+                 row.get('checks') != 825 or row.get('expected_checks') != 825 or
+                 row.get('group_checks') != [17,267,340,201] or log is None or sha(log) != row.get('log_sha256')):
+             errors.append('SSH/SNMP native sanitizer scope or retained log differs')
+-        elif [int(value) for value in re.findall(r'\b(\d+) SSH/SNMP checks passed\b', log.read_text(errors='replace'))] != [17,267,340,201]:
+-            errors.append('SSH/SNMP native sanitizer assertions did not complete')
++        else:
++            text = log.read_text(errors='replace')
++            if [int(value) for value in re.findall(r'\b(\d+) SSH/SNMP checks passed\b', text)] != [17,267,340,201]:
++                errors.append('SSH/SNMP native sanitizer assertions did not complete')
++            errors += network_unittest_result_errors(text, 4, 0, 'SSH/SNMP native sanitizer')
+         env = row.get('environment', {})
+         command = row.get('command', [])
+         if (not isinstance(command, list) or len(command) != 4 or not isinstance(command[0], str) or
+--- a/tests/test_release_evidence.py
++++ b/tests/test_release_evidence.py
+@@ -320,6 +320,97 @@
+         self.write('tests/test_web_backend.py', b'import unittest\nclass Fixture(unittest.TestCase):\n    def test_case(self): pass\n    def test_omitted(self): pass\n')
+         self.rejects('network', self.network, 'every declared test method must be executed')
+ 
++    def test_network_raw_failure_logs_override_pass_metadata_for_every_suite(self):
++        # Exercise each integration point, not just the shared parser. These
++        # contradictory receipts remain entirely inside the mocked ROOT.
++        for index, original in enumerate(self.network['suites']):
++            with self.subTest(suite=original['name']):
++                path = self.root / original['log']
++                saved = path.read_bytes()
++                try:
++                    report = copy.deepcopy(self.network)
++                    row = report['suites'][index]
++                    row['log_sha256'] = self.write(row['log'], b'Ran 1 test in 0.1s\n\nFAILED (failures=1)\n')
++                    errors = self.errors('network', report)
++                    self.assertTrue(any(original['name'] + ': raw unittest result ' in error for error in errors), errors)
++                finally:
++                    path.write_bytes(saved)
++
++    def test_network_and_protocol_raw_results_require_one_complete_success_summary(self):
++        for section in ('suites', 'protocol_sanitizers'):
++            original = self.network[section][0]
++            path = self.root / original['log']
++            saved = path.read_bytes()
++            prefix = saved[:saved.index(b'Ran ')].decode()
++            count = original['test_methods']
++            summary = f'Ran {count} tests in 0.1s\n'
++            invalid = {
++                'missing-count': 'OK\n',
++                'missing-result': summary,
++                'zero-count': 'Ran 0 tests in 0.1s\n\nOK\n',
++                'partial-count': f'Ran {count} tests in \n\nOK\n',
++                'wrong-count': f'Ran {count + 1} tests in 0.1s\n\nOK\n',
++                'duplicate-count': summary + summary + '\nOK\n',
++                'duplicate-result': summary + '\nOK\nOK\n',
++                'failure': summary + '\nFAILED (failures=1)\n',
++                'error': summary + '\nFAILED (errors=1)\n',
++                'hidden-error': 'ERROR: test_case (__main__.Fixture.test_case)\n' + summary + '\nOK\n',
++                'hidden-failure': 'FAIL: test_case (__main__.Fixture.test_case)\n' + summary + '\nOK\n',
++                'traceback-before-success': 'Traceback (most recent call last):\n' + summary + '\nOK\n',
++                'retry-mixed-results': summary + '\nFAILED (errors=1)\n' + summary + '\nOK\n',
++                'expected-failure': summary + '\nOK (expected failures=1)\n',
++                'unreported-skip': summary + '\nOK (skipped=1)\n',
++                'wrong-order': 'OK\n' + summary,
++                'output-after-result': summary + '\nOK\nunfinished output\n',
++            }
++            try:
++                for name, text in invalid.items():
++                    with self.subTest(section=section, defect=name):
++                        report = copy.deepcopy(self.network)
++                        row = report[section][0]
++                        row['log_sha256'] = self.write(row['log'], (prefix + text).encode())
++                        errors = self.errors('network', report)
++                        self.assertTrue(any(': raw unittest result ' in error for error in errors), errors)
++            finally:
++                path.write_bytes(saved)
++
++    def test_network_tls_skip_is_bound_to_the_named_leak_detector_method(self):
++        report = copy.deepcopy(self.network)
++        row = next(item for item in report['suites'] if item['name'] == 'test_tls_quic')
++        self.write('tests/test_tls_quic.py', b'import unittest\nclass TLSQUIC(unittest.TestCase):\n'
++                   b'    def test_native_binary_streams_lifetimes_and_rejections(self): pass\n'
++                   b'    def test_native_strict_leak_sanitizer(self): pass\n')
++        row.update(test_methods=2, skipped_methods=1)
++        report.update(test_methods=8, skipped_methods=1, passed_methods=7)
++        skip = (
++            "test_native_strict_leak_sanitizer (__main__.TLSQUIC.test_native_strict_leak_sanitizer) ... skipped "
++            "'strict LSan is a separate explicit gate; this environment previously rejected its ptrace-based detector'\n"
++        )
++        summary = '\nRan 2 tests in 0.1s\n\nOK (skipped=1)\n'
++        row['log_sha256'] = self.write(row['log'], (skip + summary).encode())
++        self.assertEqual(self.errors('network', report), [])
++        invalid = {
++            'interpreted-tls-skip': skip.replace('test_native_strict_leak_sanitizer', 'test_interpreted_tls_classes'),
++            'interpreted-quic-skip': skip.replace('test_native_strict_leak_sanitizer', 'test_interpreted_quic_classes'),
++            'wrong-class': skip.replace('.TLSQUIC.', '.OtherFixture.'),
++            'wrong-reason': skip.replace('strict LSan is a separate explicit gate', 'fixture is unavailable'),
++            'missing-verbose-row': '',
++            'duplicate-skip-row': skip + skip,
++        }
++        for name, text in invalid.items():
++            with self.subTest(defect=name):
++                row['log_sha256'] = self.write(row['log'], (text + summary).encode())
++                errors = self.errors('network', report)
++                self.assertTrue(any(': raw unittest result ' in error for error in errors), errors)
++        # A log's count cannot turn a completely skipped execution into proof.
++        self.write('tests/test_tls_quic.py', b'import unittest\nclass TLSQUIC(unittest.TestCase):\n'
++                   b'    def test_native_strict_leak_sanitizer(self): pass\n')
++        row.update(test_methods=1, skipped_methods=1)
++        report.update(test_methods=7, skipped_methods=1, passed_methods=6)
++        row['log_sha256'] = self.write(row['log'], (skip + '\nRan 1 test in 0.1s\n\nOK (skipped=1)\n').encode())
++        errors = self.errors('network', report)
++        self.assertTrue(any(': raw unittest result ' in error for error in errors), errors)
++
+     def test_protocol_native_sanitizer_results_cannot_be_omitted_or_substituted(self):
+         for key, value in (('checks', 824), ('group_checks', [17,267,340]), ('test_methods', 3), ('environment', {})):
+             with self.subTest(key=key):

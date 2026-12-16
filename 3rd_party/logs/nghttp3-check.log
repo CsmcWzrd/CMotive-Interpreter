@@ -1,0 +1,56 @@
+Making check in lib
+make[1]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0/lib'
+Making check in includes
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0/lib/includes'
+make[2]: Nothing to be done for 'check'.
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0/lib/includes'
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0/lib'
+make[2]: Nothing to be done for 'check-am'.
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0/lib'
+make[1]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0/lib'
+Making check in tests
+make[1]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0/tests'
+make  main
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0/tests'
+  CC       main.o
+  CC       nghttp3_qpack_test.o
+  CC       nghttp3_conn_test.o
+  CC       nghttp3_stream_test.o
+  CC       nghttp3_tnode_test.o
+  CC       nghttp3_http_test.o
+  CC       nghttp3_conv_test.o
+  CC       nghttp3_settings_test.o
+  CC       nghttp3_callbacks_test.o
+  CC       nghttp3_str_test.o
+  CC       nghttp3_test_helper.o
+  CC       munit/munit.o
+  CCLD     main
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0/tests'
+make  check-TESTS
+make[2]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0/tests'
+make[3]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0/tests'
+PASS: main
+============================================================================
+Testsuite summary for nghttp3 1.18.0
+============================================================================
+# TOTAL: 1
+# PASS:  1
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[3]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0/tests'
+make[2]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0/tests'
+make[1]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0/tests'
+Making check in doc
+make[1]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0/doc'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0/doc'
+Making check in examples
+make[1]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0/examples'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0/examples'
+make[1]: Entering directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0'
+make[1]: Leaving directory '/workspace/scratch/59e80f5ccddf/network-dependency-work/sources/nghttp3-1.18.0'

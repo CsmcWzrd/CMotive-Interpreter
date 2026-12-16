@@ -1,0 +1,23 @@
+test_native_binary_streams_lifetimes_and_rejections (__main__.TLSQUIC.test_native_binary_streams_lifetimes_and_rejections) ... ok
+test_native_address_undefined_and_leak_sanitizers (__main__.TLSQUIC.test_native_address_undefined_and_leak_sanitizers) ... FAIL
+
+======================================================================
+FAIL: test_native_address_undefined_and_leak_sanitizers (__main__.TLSQUIC.test_native_address_undefined_and_leak_sanitizers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_tls_quic.py", line 110, in test_native_address_undefined_and_leak_sanitizers
+    result = self.run_command([str(binary), str(self.directory)], environment=environment)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_tls_quic.py", line 64, in run_command
+    raise AssertionError(f"Command failed ({result.returncode}): {command!r}\n{result.stdout}\n{result.stderr}")
+AssertionError: Command failed (1): ['/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/generated/tls-quic-oqofwu92/test-tls-quic-sanitized', '/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/generated/tls-quic-oqofwu92']
+
+==62==LeakSanitizer has encountered a fatal error.
+==62==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==62==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 25.178s
+
+FAILED (failures=1)

@@ -1,0 +1,12 @@
+/* Verified TLS transport registry. Boost Software License 1.0. */
+CM_HOST_OP("cmotive_sys_tls_connect", "sisssi", 'h')
+CM_HOST_OP("cmotive_sys_tls_listen", "sisss", 'h')
+CM_HOST_OP("cmotive_sys_tls_accept", "hi", 'h')
+CM_HOST_OP("cmotive_sys_tls_local_port", "h", 'i')
+CM_HOST_OP("cmotive_sys_tls_read", "hBii", 'i')
+CM_HOST_OP("cmotive_sys_tls_write", "hbii", 'i')
+CM_HOST_OP("cmotive_sys_tls_version", "h", 's')
+CM_HOST_OP("cmotive_sys_tls_alpn", "h", 's')
+CM_HOST_OP("cmotive_sys_tls_shutdown", "hi", 'i')
+CM_HOST_OP("cmotive_sys_tls_close", "h", 'i')
+CM_HOST_OP("cmotive_sys_tls_listener_close", "h", 'i')

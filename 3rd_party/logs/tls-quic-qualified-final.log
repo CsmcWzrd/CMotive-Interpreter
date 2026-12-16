@@ -1,0 +1,42 @@
+test_interpreted_quic_classes (__main__.TLSQUIC.test_interpreted_quic_classes) ... FAIL
+test_interpreted_tls_classes (__main__.TLSQUIC.test_interpreted_tls_classes) ... FAIL
+test_native_address_and_undefined_sanitizers (__main__.TLSQUIC.test_native_address_and_undefined_sanitizers) ... ok
+test_native_binary_streams_lifetimes_and_rejections (__main__.TLSQUIC.test_native_binary_streams_lifetimes_and_rejections) ... ok
+test_native_strict_leak_sanitizer (__main__.TLSQUIC.test_native_strict_leak_sanitizer) ... skipped 'strict LSan is a separate explicit gate; this environment previously rejected its ptrace-based detector'
+
+======================================================================
+FAIL: test_interpreted_quic_classes (__main__.TLSQUIC.test_interpreted_quic_classes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_tls_quic.py", line 185, in test_interpreted_quic_classes
+    self.interpreted_client(True)
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_tls_quic.py", line 174, in interpreted_client
+    result = self.run_command([str(command_path("vm")), str(archive)], timeout=30)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_tls_quic.py", line 67, in run_command
+    raise AssertionError(f"Command failed ({result.returncode}): {command!r}\n{result.stdout}\n{result.stderr}")
+AssertionError: Command failed (1): ['/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive', '/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/generated/tls-quic-m82ugj8d/quic.exz']
+
+CMotive: QUIC transport is unavailable in this build/platform
+
+
+======================================================================
+FAIL: test_interpreted_tls_classes (__main__.TLSQUIC.test_interpreted_tls_classes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_tls_quic.py", line 182, in test_interpreted_tls_classes
+    self.interpreted_client(False)
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_tls_quic.py", line 174, in interpreted_client
+    result = self.run_command([str(command_path("vm")), str(archive)], timeout=30)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/test_tls_quic.py", line 67, in run_command
+    raise AssertionError(f"Command failed ({result.returncode}): {command!r}\n{result.stdout}\n{result.stderr}")
+AssertionError: Command failed (1): ['/workspace/scratch/59e80f5ccddf/cmotive-interpreter/bin/CMotive', '/workspace/scratch/59e80f5ccddf/cmotive-interpreter/tests/generated/tls-quic-m82ugj8d/tls.exz']
+
+CMotive: TLS transport is unavailable in this build/platform
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 16.094s
+
+FAILED (failures=2, skipped=1)

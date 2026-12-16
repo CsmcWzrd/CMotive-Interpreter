@@ -1,0 +1,15 @@
+{"event":"provider","version":"libcurl/8.24.0 OpenSSL/3.5.10 zlib/1.4 libssh/0.12.2/openssl/zlib nghttp2/1.71.0 ngtcp2/1.26.0 nghttp3/1.18.0","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcurl.so.4"}
+{"event":"loaded_object","path":"linux-vdso.so.1"}
+{"event":"loaded_object","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcurl.so.4"}
+{"event":"loaded_object","path":"/lib/x86_64-linux-gnu/libc.so.6"}
+{"event":"loaded_object","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnghttp3.so.9"}
+{"event":"loaded_object","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libngtcp2_crypto_ossl.so.0"}
+{"event":"loaded_object","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libngtcp2.so.16"}
+{"event":"loaded_object","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libnghttp2.so.14"}
+{"event":"loaded_object","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libssh.so.4"}
+{"event":"loaded_object","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libssl.so.3"}
+{"event":"loaded_object","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libcrypto.so.3"}
+{"event":"loaded_object","path":"/workspace/scratch/59e80f5ccddf/cmotive-interpreter/3rd_party/install/lib/libz.so.1"}
+{"event":"loaded_object","path":"/lib64/ld-linux-x86-64.so.2"}
+{"event":"stage","phase":"CAPABILITY","curl_code":67,"elapsed_ms":95,"header_hex":"2a204f4b2069736f6c6174656420494d41502064657369676e20666978747572650d0a2a204341504142494c49545920494d4150347265763120494d41503472657632205354415254544c53204c4f47494e44495341424c45440d0a41303031204f4b206361706162696c69746965730d0a41303032204f4b20626567696e20544c530d0a2a204341504142494c49545920494d4150347265763120494d415034726576320d0a41303033204f4b206361706162696c69746965730d0a","body_hex":"","error":""}
+{"event":"result","exit_code":67,"reason":"capability-transfer","pinned_conn_id":-1,"ssl_verify_result":-1,"total_ms":95}
