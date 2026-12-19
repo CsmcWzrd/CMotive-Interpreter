@@ -21,7 +21,7 @@ import time
 from qualify_native import save_receipt
 from qualify_native_components import SANITIZER_FLAGS, verify_patch_targets
 from release_gate import source_fingerprint, test_fingerprint, current_binary_hashes
-from native_evidence import sanitizer_runtime_pins
+from native_evidence import windows_layout_inputs, sanitizer_runtime_pins
 import network_build
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -122,6 +122,7 @@ def main():
                   and "__pycache__" not in p.relative_to(ROOT / "tests/fixtures").parts[:-1]]
         paths += [p for p in (ROOT / "vendor").glob("*") if p.is_file() and p.suffix in {".zip", ".patch", ".json"}]
         paths += [ROOT / name for name in ("Makefile", "CMakeLists.txt", "CMakePresets.json", "LICENSE")]
+        paths += windows_layout_inputs(ROOT)
         hashes = {}
         for path in sorted(set(paths)):
             relative = path.relative_to(ROOT)

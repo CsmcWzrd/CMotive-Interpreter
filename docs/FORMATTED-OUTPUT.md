@@ -1,7 +1,7 @@
-# Typed formatted output in CMotive interpreter 0.8
+# Typed formatted output in CMotive interpreter 0.9
 
-This document describes the implemented 0.8.0-dev / module ABI 7 output
-interface, introduced in 0.7 / ABI 6 and retained in this edition. It covers the
+This document describes the 0.9.1-dev / module ABI 7 output interface,
+introduced in 0.7 / ABI 6 and extended with numbered typed operands. It covers the
 implicit console syntax, ordinary `Sys::IO` classes, exported library overloads,
 and the checked compiler/VM boundary. It does not
 claim complete native variadic compatibility or production promotion. The
@@ -164,6 +164,47 @@ Even a negative dynamic precision does not make an otherwise unsupported
 character precision valid. [Dynamic-field tests](../tests/test_formatted_output.py),
 [native edge tests](../tests/test_host_services.c).
 
+## Numbered typed operands
+
+Typed requests can select an argument by its one-based position, using `%n$`
+before the flags and conversion. `%2$s:%1$d:%1$d` with the values `7, "ready"`
+produces `ready:7:7`. A selected value can be reused; its source expression is
+still evaluated only once in the normal source order. `%%` consumes no value.
+
+Dynamic fields use `*n$`. For example, `%3$*1$.*2$f` with `8, 2, 1.25` produces
+four spaces followed by `1.25`. A negative numbered width and a negative
+numbered precision retain the same behavior as sequential dynamic fields.
+`%1$*1$d` can use the same signed integer as width and value. Every use must
+satisfy its own conversion's type requirement: one value cannot satisfy both
+`%1$d` and `%1$u`, or a floating conversion and an integer width.
+
+When a request uses numbered operands, every value conversion and every star
+field in that request must be numbered. Mixing `%1$d` with `%d`, or `%1$*d`
+with an unnumbered width, is a checked error. Positions must be from 1 through
+32. Every supplied slot must be referenced at least once, with no gaps through
+the highest referenced position; `%2$d` alone is therefore rejected even when
+two values are available. Syntax validation at `ExpectValues` enforces selector
+ranges, numbering mode and gaps. It also rejects inherently incompatible uses
+of one slot, such as `%1$d/%1$s` or `%1$*1$f`, before storing the format. A
+character conversion can share a signed or unsigned integer slot when its
+other uses have a compatible kind. Rendering rechecks those rules and
+additionally verifies the actual slot count, kinds and value ranges.
+
+This selection syntax applies to typed intrinsics, `FormatArguments`, package
+and class formatting overloads, `ExpectValues`/`WriteFormat`, and header-free
+consumers of `Sys.exz`. The exactly-one-value implicit `cout` route and the
+legacy scalar stream overloads retain their existing formats and do not gain
+numbered-operand support.
+
+The selection form is described in the
+[GNU C Library output-conversion syntax](https://sourceware.org/glibc/manual/latest/html_node/Output-Conversion-Syntax.html).
+CMotive keeps its own bounded values, checked types and exact-used-slot rules;
+no numbered format or user argument list is forwarded as native varargs.
+[Native cases](../tests/test_host_services.c),
+[interpreted cases](../tests/test_formatted_output.py), and
+[compiled-library cases](../tests/test_format_library.py) cover reordering,
+reuse, field selection, type errors, failure atomicity and the existing limits.
+
 ## Bounds and complete-request validation
 
 The new typed request has these limits:
@@ -172,7 +213,7 @@ The new typed request has these limits:
 | --- | --- |
 | Format text | At most **4096 bytes**, excluding its terminating NUL. |
 | Typed values | At most **32 slots total**, including dynamic width and precision slots. The format and destination parameters are not value slots. |
-| Conversions | At most 32; star operands can reduce how many conversions fit within the slot limit. |
+| Conversions | At most 32, including repeated numbered conversions. Star operands use typed slots; numbered operands may reuse a slot. |
 | Rendered payload | Less than **1 MiB**: at most 1,048,575 bytes, with one additional byte available for the staging terminator. |
 | Destination | Must contain the complete payload and final NUL within its remaining managed capacity. |
 
@@ -286,8 +327,9 @@ module ABIs are rejected. EXZ container format 2 remains unchanged.
 ## Boundaries still excluded
 
 The output parser rejects `%n`, `%p`, native wide-string/character conversions,
-positional forms such as `%2$d`, locale grouping flags, unknown extensions and
-malformed/unterminated conversions. Non-string pointers, callbacks, opaque
+mixed numbered/sequential forms, invalid or skipped argument positions, locale
+grouping flags, unknown extensions and malformed/unterminated conversions.
+Non-string pointers, callbacks, opaque
 handles and arbitrary class values cannot become typed scalar output arguments.
 The new API does not accept or expose native addresses, a native `va_list`, or
 unvalidated C varargs.

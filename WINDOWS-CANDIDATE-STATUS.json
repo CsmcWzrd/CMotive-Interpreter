@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "status": "SOURCE_CANDIDATE_NOT_GA",
+  "production_ready": false,
+  "base_archive": {
+    "filename": "CMotive-Interpreter-0.9.1-dev-Integration-Checkpoint.zip",
+    "library_file_id": "libfile_5d5191a846488191a796ad0a032362ea",
+    "sha256": "84cfd9d89cc21e79c08a09a1c15ba0f3c3e333777ba7a5ba43b2616dbdb27fa8",
+    "source_fingerprint": "4e4e49298f3bbc8d2a7329d910c40ff1d2073602ba0fdee430c079fdb2918e09",
+    "test_fingerprint": "72037bc0a5835c08c48aa2e8fc7eb992ff3ecf5028c192d70298d353756475c8"
+  },
+  "windows": {
+    "platforms": [
+      "Win32",
+      "x64",
+      "ARM",
+      "ARM64"
+    ],
+    "configuration_count": 16,
+    "native_builds_executed": 0,
+    "cross_builds_executed": 0,
+    "qualification": "NOT_EXECUTED",
+    "limited_profile": "network providers disabled; target SDK required",
+    "host_independent_tests": 13,
+    "host_independent_tests_passed": 13
+  },
+  "linux_core_regression": {
+    "configured": true,
+    "built": true,
+    "ctest_passed": 14,
+    "ctest_total": 14,
+    "commands_and_stdlib_images_generated": true,
+    "full_qualification": false,
+    "note": "Initial configuration failed because the isolated candidate omitted the pinned Parrot source ZIP; second run included it and succeeded. Both logs retained."
+  },
+  "remaining_gates": [
+    "Full fresh TSan suite not complete (original run interrupted after 15 interpreted suites).",
+    "Full Linux 38-suite aggregate, clean builds, installed/relocated native profile and archive-specific validation still pending for current source.",
+    "Windows full provider portability, target SDK builds, true Ldouble and all native tests; macOS and ARM qualification.",
+    "Leak qualification remains blocked; full IMAP/MIME/network and language/library parity, native callbacks/debugging pending."
+  ],
+  "historical_evidence_note": "Prior qualification artifacts are not copied into this source-only candidate; the exact base and partial evidence are retained separately."
+}

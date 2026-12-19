@@ -1,0 +1,16 @@
+-- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found Perl: /usr/bin/perl (found version "5.40.1")
+CMake Error at CMakeLists.txt:57 (message):
+  The native SDK must use every pinned Parrot patch.  Apply the patches and
+  rebuild it first.  CMotive Parrot patch validation: cannot read
+  /workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/tools/../vendor/parrot-source-8.2.0.zip:
+  No such file or directory
+
+
+
+-- Configuring incomplete, errors occurred!

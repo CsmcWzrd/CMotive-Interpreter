@@ -10,8 +10,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT.parent/'deliverables'
-VERSION = '0.9.0-dev'
-STAMP = (2026, 12, 15, 0, 0, 0)
+VERSION = '0.9.1-dev'
+STAMP = (2026, 12, 16, 0, 0, 0)
 
 
 def member_path(name):
@@ -161,9 +161,10 @@ def main():
         source += [str(p.relative_to(ROOT)) for p in (ROOT/directory).rglob('*') if p.is_file() and '__pycache__' not in p.parts]
     source += [str(p.relative_to(ROOT)) for p in (ROOT/'tests').glob('*') if p.is_file() and p.suffix in ['.c','.py']]
     source += fixture_source_members()
-    from native_evidence import phase2_product_inputs, phase2_test_inputs
+    from native_evidence import phase2_product_inputs, phase2_test_inputs, windows_layout_inputs
     phase2_source = [str(p.relative_to(ROOT)) for p in phase2_product_inputs(ROOT)]
     source += phase2_source
+    source += [p.relative_to(ROOT).as_posix() for p in windows_layout_inputs(ROOT)]
     source += [str(p.relative_to(ROOT)) for p in phase2_test_inputs(ROOT)]
     source += [str(p.relative_to(ROOT)) for p in (ROOT/'vendor').glob('*.zip')]
     source += [str(p.relative_to(ROOT)) for p in (ROOT/'vendor').glob('*.patch')]

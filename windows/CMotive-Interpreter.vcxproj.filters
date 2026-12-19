@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <ItemGroup>
+    <Filter Include="Build and SDK">
+      <UniqueIdentifier>{450142F7-1BE6-5260-BB0D-E516A503EC67}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Headers">
+      <UniqueIdentifier>{CF3F7E0C-5EAB-5EA7-BBC2-2564DDA5EF7A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Intrinsic Tables">
+      <UniqueIdentifier>{32BC0754-FE2B-5F58-BA3D-4CDBC2E8295E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{2A6CB462-EADF-58AF-8993-4BAFD23955EC}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\src\compiler.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\driver.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\exz.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\host_backend.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\host_bridge.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\host_database.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\host_quic.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\host_regex.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\host_services.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\host_snmp.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\host_ssh.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\host_tls.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\host_transfer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\host_unicode.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\host_web.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\host_xml.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\parrot_bridge.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\platform.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\preprocess.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\source.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\tool_images.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\tool_services.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\src\compiler.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\driver.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\exz.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\host_bridge.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\host_extensions.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\host_services.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\parrot_bridge.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\platform.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\preprocess.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\source.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\tls_quic_internal.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\tool_images.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\tool_services.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\version.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\src\backend_intrinsics.def">
+      <Filter>Intrinsic Tables</Filter>
+    </None>
+    <None Include="..\src\database_intrinsics.def">
+      <Filter>Intrinsic Tables</Filter>
+    </None>
+    <None Include="..\src\host_intrinsics.def">
+      <Filter>Intrinsic Tables</Filter>
+    </None>
+    <None Include="..\src\quic_intrinsics.def">
+      <Filter>Intrinsic Tables</Filter>
+    </None>
+    <None Include="..\src\regex_intrinsics.def">
+      <Filter>Intrinsic Tables</Filter>
+    </None>
+    <None Include="..\src\snmp_intrinsics.def">
+      <Filter>Intrinsic Tables</Filter>
+    </None>
+    <None Include="..\src\ssh_intrinsics.def">
+      <Filter>Intrinsic Tables</Filter>
+    </None>
+    <None Include="..\src\tls_intrinsics.def">
+      <Filter>Intrinsic Tables</Filter>
+    </None>
+    <None Include="..\src\transfer_intrinsics.def">
+      <Filter>Intrinsic Tables</Filter>
+    </None>
+    <None Include="..\src\unicode_intrinsics.def">
+      <Filter>Intrinsic Tables</Filter>
+    </None>
+    <None Include="..\src\web_intrinsics.def">
+      <Filter>Intrinsic Tables</Filter>
+    </None>
+    <None Include="..\src\xml_intrinsics.def">
+      <Filter>Intrinsic Tables</Filter>
+    </None>
+    <None Include="..\tools\windows_vs2022.py">
+      <Filter>Build and SDK</Filter>
+    </None>
+    <None Include="..\tools\build_native.ps1">
+      <Filter>Build and SDK</Filter>
+    </None>
+    <None Include="..\CMakeLists.txt">
+      <Filter>Build and SDK</Filter>
+    </None>
+    <None Include="..\CMakePresets.json">
+      <Filter>Build and SDK</Filter>
+    </None>
+    <None Include="..\README.md">
+      <Filter>Build and SDK</Filter>
+    </None>
+    <None Include="..\windows\README.md">
+      <Filter>Build and SDK</Filter>
+    </None>
+    <None Include="..\windows\sdk\SDK.template.json">
+      <Filter>Build and SDK</Filter>
+    </None>
+  </ItemGroup>
+</Project>

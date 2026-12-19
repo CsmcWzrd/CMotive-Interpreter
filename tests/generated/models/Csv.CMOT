@@ -1,0 +1,15 @@
+#####CMotive
+I32 main () { o : Csv; out : I64 = 918;
+data : Uchar[8] = {97,44,34,98,44,99,34,10}; field : Uchar[8]; rowEnd : I32=0;
+If ((o.Bind(data,8)) != (0)) { Println("Csv check 1"); Return 1; }
+If ((o.Next(field,8,&rowEnd)) != (1)) { Println("Csv check 2"); Return 1; }
+If ((field[0]) != (97)) { Println("Csv check 3"); Return 1; }
+If ((rowEnd) != (0)) { Println("Csv check 4"); Return 1; }
+If ((o.Next(field,8,&rowEnd)) != (3)) { Println("Csv check 5"); Return 1; }
+If ((field[0]) != (98)) { Println("Csv check 6"); Return 1; }
+If ((field[1]) != (44)) { Println("Csv check 7"); Return 1; }
+If ((field[2]) != (99)) { Println("Csv check 8"); Return 1; }
+If ((rowEnd) != (1)) { Println("Csv check 9"); Return 1; }
+If ((o.Next(field,8,&rowEnd)) != (-4)) { Println("Csv check 10"); Return 1; }
+Return 0; }
+#####CMotive-End

@@ -404,20 +404,60 @@ typedef struct output_format {
     output_conversion conversions[CM_HOST_MAX_FORMAT_ARGS];
     size_t count,literal_bytes;
 } output_format;
+typedef struct output_arguments {
+    size_t next;
+    int mode;
+    unsigned char used[CM_HOST_MAX_FORMAT_ARGS];
+    unsigned char compatible_kinds[CM_HOST_MAX_FORMAT_ARGS];
+} output_arguments;
+enum output_kind_mask {
+    OUTPUT_SIGNED=1u, OUTPUT_UNSIGNED=2u, OUTPUT_NUMBER=4u,
+    OUTPUT_EXTENDED=8u, OUTPUT_STRING=16u
+};
 
 /* The typed argument vector is a language value protocol. No user format or
  * untyped argument list ever reaches a native variadic function. Each validated
  * conversion below is normalized and rendered with one statically chosen C
  * argument type, and no external output happens until all conversions succeed. */
 static int output_argument(const cm_host_value *values,size_t count,int syntax_only,
-                           size_t *next,const cm_host_value **value,
+                           output_arguments *arguments,unsigned requested,unsigned required_kinds,
+                           size_t *selected,
+                           const cm_host_value **value,
                            char *error,size_t capacity) {
-    if(*next>=CM_HOST_MAX_FORMAT_ARGS)
+    int mode=requested?2:1;
+    size_t index=requested?(size_t)requested-1u:arguments->next;
+    if(arguments->mode&&arguments->mode!=mode)
+        return fail(error,capacity,"formatted output cannot mix numbered and sequential arguments");
+    if(index>=CM_HOST_MAX_FORMAT_ARGS)
         return fail(error,capacity,"formatted output exceeds the %u typed argument limit",CM_HOST_MAX_FORMAT_ARGS);
-    if(!syntax_only&&*next>=count)
+    if(!syntax_only&&index>=count)
         return fail(error,capacity,"formatted output has fewer values than its format requires");
-    *value=syntax_only?NULL:&values[*next];
-    ++*next;return 1;
+    if(arguments->compatible_kinds[index]&&
+       !(arguments->compatible_kinds[index]&required_kinds))
+        return fail(error,capacity,"numbered formatted output reuses one position with incompatible types");
+    arguments->mode=mode;arguments->used[index]=1;
+    arguments->compatible_kinds[index]=(unsigned char)(arguments->compatible_kinds[index]?
+        arguments->compatible_kinds[index]&required_kinds:required_kinds);
+    if(index>=arguments->next)arguments->next=index+1u;
+    if(selected)*selected=index;
+    *value=syntax_only?NULL:&values[index];
+    return 1;
+}
+/* Look ahead without consuming an ordinary decimal width. Numbered selectors
+ * are bounded independently of field widths, including syntax-only checks. */
+static int output_position(const char *format,size_t *position,unsigned *argument,
+                           char *error,size_t capacity) {
+    size_t at=*position;unsigned number=0;int excess=0;
+    *argument=0;
+    while(format[at]>='0'&&format[at]<='9') {
+        unsigned digit=(unsigned)(format[at++]-'0');
+        if(number>(CM_HOST_MAX_FORMAT_ARGS-digit)/10u)excess=1;
+        else if(!excess)number=number*10u+digit;
+    }
+    if(at==*position||format[at]!='$')return 1;
+    if(excess||!number)
+        return fail(error,capacity,"formatted output argument position must be from 1 to %u",CM_HOST_MAX_FORMAT_ARGS);
+    *position=at+1u;*argument=number;return 1;
 }
 static int output_decimal(const char *format,size_t *position,unsigned *value,
                           char *error,size_t capacity) {
@@ -432,19 +472,22 @@ static int output_decimal(const char *format,size_t *position,unsigned *value,
 }
 static int parse_output_format(const char *format,const cm_host_value *values,size_t count,
                                int syntax_only,output_format *parsed,char *error,size_t capacity) {
-    size_t position=0,next=0;
+    size_t position=0,index;
+    output_arguments arguments={0};
     memset(parsed,0,sizeof(*parsed));
     if(strlen(format)>CM_HOST_MAX_FORMAT_LENGTH)
         return fail(error,capacity,"formatted output format exceeds %u bytes",CM_HOST_MAX_FORMAT_LENGTH);
     while(format[position]) {
         output_conversion *conversion;const cm_host_value *value;
-        unsigned width=0,precision=0;size_t at=0;int has_width=0,has_precision=0,precision_specified=0,length=0;
+        unsigned width=0,precision=0,value_position=0,field_position=0,required_kinds=0;
+        size_t at=0;int has_width=0,has_precision=0,precision_specified=0,length=0;
         int left=0,plus=0,space=0,alternate=0,zero=0;char code;
         if(format[position]!='%'){parsed->literal_bytes++;position++;continue;}
         if(format[position+1]=='%'){parsed->literal_bytes++;position+=2;continue;}
         if(parsed->count>=CM_HOST_MAX_FORMAT_ARGS)
             return fail(error,capacity,"formatted output exceeds the typed conversion limit");
         conversion=&parsed->conversions[parsed->count];conversion->start=position++;
+        if(!output_position(format,&position,&value_position,error,capacity))return 0;
         while(format[position]&&strchr("-+ #0",format[position])) {
             switch(format[position++]) {
             case '-':left=1;break;case '+':plus=1;break;case ' ':space=1;break;
@@ -453,7 +496,8 @@ static int parse_output_format(const char *format,const cm_host_value *values,si
         }
         if(format[position]=='*') {
             has_width=1;position++;
-            if(!output_argument(values,count,syntax_only,&next,&value,error,capacity))return 0;
+            if(!output_position(format,&position,&field_position,error,capacity)||
+               !output_argument(values,count,syntax_only,&arguments,field_position,OUTPUT_SIGNED,NULL,&value,error,capacity))return 0;
             if(value) {
                 if(value->kind!=CM_HOST_INTEGER)
                     return fail(error,capacity,"dynamic format width requires a signed integer");
@@ -470,7 +514,8 @@ static int parse_output_format(const char *format,const cm_host_value *values,si
             has_precision=precision_specified=1;position++;
             if(format[position]=='*') {
                 position++;
-                if(!output_argument(values,count,syntax_only,&next,&value,error,capacity))return 0;
+                if(!output_position(format,&position,&field_position,error,capacity)||
+                   !output_argument(values,count,syntax_only,&arguments,field_position,OUTPUT_SIGNED,NULL,&value,error,capacity))return 0;
                 if(value) {
                     if(value->kind!=CM_HOST_INTEGER)
                         return fail(error,capacity,"dynamic format precision requires a signed integer");
@@ -486,20 +531,24 @@ static int parse_output_format(const char *format,const cm_host_value *values,si
         code=format[position];
         if(!code)return fail(error,capacity,"unterminated formatted output conversion");
         if(code=='s') {
+            required_kinds=OUTPUT_STRING;
             if(length)return fail(error,capacity,"wide native string formats are unavailable; use a managed Char string");
             if(plus||space||alternate||zero)return fail(error,capacity,"formatted output flag is invalid for string conversion");
         }else if(code=='c') {
+            required_kinds=OUTPUT_SIGNED|OUTPUT_UNSIGNED;
             if(length||precision_specified)return fail(error,capacity,"character format has an unsupported length or precision");
             if(plus||space||alternate||zero)return fail(error,capacity,"formatted output flag is invalid for character conversion");
         }else if(strchr("diuoxX",code)) {
+            required_kinds=strchr("di",code)?OUTPUT_SIGNED:OUTPUT_UNSIGNED;
             if(length=='L')return fail(error,capacity,"integer format has an invalid length modifier");
             if((plus||space)&&!strchr("di",code))return fail(error,capacity,"signed format flag is invalid for unsigned conversion");
             if(alternate&&!strchr("oxX",code))return fail(error,capacity,"alternate format flag is invalid for decimal conversion");
         }else if(strchr("fFeEgGaA",code)) {
+            required_kinds=OUTPUT_NUMBER|OUTPUT_EXTENDED;
             if(length&&length!='l'&&length!='L')return fail(error,capacity,"floating format has an invalid length modifier");
         }else return fail(error,capacity,"unsupported formatted output conversion");
-        conversion->argument=next;conversion->code=code;
-        if(!output_argument(values,count,syntax_only,&next,&value,error,capacity))return 0;
+        conversion->code=code;
+        if(!output_argument(values,count,syntax_only,&arguments,value_position,required_kinds,&conversion->argument,&value,error,capacity))return 0;
         conversion->kind=value?value->kind:CM_HOST_VOID;
         if(value) {
             if(code=='s'&&value->kind!=CM_HOST_STRING)
@@ -527,7 +576,9 @@ static int parse_output_format(const char *format,const cm_host_value *values,si
         conversion->normalized[at++]=code;conversion->normalized[at]=0;
         conversion->end=++position;parsed->count++;
     }
-    if(!syntax_only&&next!=count)return fail(error,capacity,"formatted output has more values than its format consumes");
+    for(index=0;index<arguments.next;index++)if(!arguments.used[index])
+        return fail(error,capacity,"numbered formatted output must use every argument position without gaps");
+    if(!syntax_only&&arguments.next!=count)return fail(error,capacity,"formatted output has more values than its format consumes");
     return 1;
 }
 static int render_output_conversion(char *destination,size_t capacity,

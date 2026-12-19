@@ -1,0 +1,55 @@
+#####CMotive
+I32 main () { o : DListI64; out : I64 = 918;
+cursor : Void* = Null;
+If ((o.Length()) != (0)) { Println("DListI64 check 1"); Return 1; }
+If ((o.PushBack(10)) != (0)) { Println("DListI64 check 2"); Return 1; }
+If ((o.PushBack(20)) != (0)) { Println("DListI64 check 3"); Return 1; }
+If ((o.PushBack(30)) != (0)) { Println("DListI64 check 4"); Return 1; }
+If ((o.PushBack(40)) != (0)) { Println("DListI64 check 5"); Return 1; }
+If ((o.PushFront(5)) != (0)) { Println("DListI64 check 6"); Return 1; }
+If ((o.Front(&out)) != (0)) { Println("DListI64 check 7"); Return 1; }
+If ((out) != (5)) { Println("DListI64 check 8"); Return 1; }
+If ((o.Back(&out)) != (0)) { Println("DListI64 check 9"); Return 1; }
+If ((out) != (40)) { Println("DListI64 check 10"); Return 1; }
+If ((o.At(0,&out)) != (0)) { Println("DListI64 check 11"); Return 1; }
+If ((out) != (5)) { Println("DListI64 check 12"); Return 1; }
+If ((o.At(1,&out)) != (0)) { Println("DListI64 check 13"); Return 1; }
+If ((out) != (10)) { Println("DListI64 check 14"); Return 1; }
+If ((o.At(2,&out)) != (0)) { Println("DListI64 check 15"); Return 1; }
+If ((out) != (20)) { Println("DListI64 check 16"); Return 1; }
+If ((o.At(3,&out)) != (0)) { Println("DListI64 check 17"); Return 1; }
+If ((out) != (30)) { Println("DListI64 check 18"); Return 1; }
+If ((o.At(4,&out)) != (0)) { Println("DListI64 check 19"); Return 1; }
+If ((out) != (40)) { Println("DListI64 check 20"); Return 1; }
+If ((o.RemoveFirst(20)) != (0)) { Println("DListI64 check 21"); Return 1; }
+If ((o.RemoveFirst(999)) != (-1)) { Println("DListI64 check 22"); Return 1; }
+If ((o.PopFront(&out)) != (0)) { Println("DListI64 check 23"); Return 1; }
+If ((out) != (5)) { Println("DListI64 check 24"); Return 1; }
+If ((o.PopBack(&out)) != (0)) { Println("DListI64 check 25"); Return 1; }
+If ((out) != (40)) { Println("DListI64 check 26"); Return 1; }
+If ((o.Length()) != (2)) { Println("DListI64 check 27"); Return 1; }
+cursor=o.Begin();
+If ((cursor != Null) != (1)) { Println("DListI64 check 28"); Return 1; }
+If ((o.Read(cursor,&out)) != (0)) { Println("DListI64 check 29"); Return 1; }
+If ((out) != (10)) { Println("DListI64 check 30"); Return 1; }
+cursor=o.Next(cursor);
+If ((cursor != Null) != (1)) { Println("DListI64 check 31"); Return 1; }
+If ((o.Read(cursor,&out)) != (0)) { Println("DListI64 check 32"); Return 1; }
+If ((out) != (30)) { Println("DListI64 check 33"); Return 1; }
+cursor=o.Next(cursor);
+If ((cursor == Null) != (1)) { Println("DListI64 check 34"); Return 1; }
+cursor=o.Last();
+If ((o.Read(cursor,&out)) != (0)) { Println("DListI64 check 35"); Return 1; }
+If ((out) != (30)) { Println("DListI64 check 36"); Return 1; }
+cursor=o.Previous(cursor);
+If ((o.Read(cursor,&out)) != (0)) { Println("DListI64 check 37"); Return 1; }
+If ((out) != (10)) { Println("DListI64 check 38"); Return 1; }
+cursor=o.Previous(cursor);
+If ((cursor == Null) != (1)) { Println("DListI64 check 39"); Return 1; }
+o.Clear();
+If ((o.Length()) != (0)) { Println("DListI64 check 40"); Return 1; }
+If ((o.Read(Null,&out)) != (-1)) { Println("DListI64 check 41"); Return 1; }
+If ((o.Front(&out)) != (-1)) { Println("DListI64 check 42"); Return 1; }
+If ((o.Back(&out)) != (-1)) { Println("DListI64 check 43"); Return 1; }
+Return 0; }
+#####CMotive-End

@@ -1,6 +1,6 @@
 #ifndef CMOTIVE_VERSION_H
 #define CMOTIVE_VERSION_H
-#define CMOTIVE_VERSION "0.9.0-dev"
+#define CMOTIVE_VERSION "0.9.1-dev"
 #define CMOTIVE_MODULE_ABI 7
 #define CMOTIVE_STRINGIFY_VALUE(value) #value
 #define CMOTIVE_STRINGIFY(value) CMOTIVE_STRINGIFY_VALUE(value)

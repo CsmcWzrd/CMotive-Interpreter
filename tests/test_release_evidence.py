@@ -1230,6 +1230,172 @@ class ReleaseEvidence(unittest.TestCase):
                     errors = self.errors('clean', report)
                     self.assertTrue(any('private dependenc' in error for error in errors), errors)
 
+    def clean_loader_record(self, report, build_name='first', binary='bin/CMotive'):
+        build = next(item for item in report['builds'] if item['name'] == build_name)
+        row = next(item for item in build['loader_resolution'] if item['binary'] == binary)
+        command = next(item for item in report['commands']
+                       if item['name'] == build_name + '-loader-' + Path(binary).name)
+        return build, row, command
+
+    def bind_clean_loader_text(self, report, text, build_name='first', binary='bin/CMotive'):
+        _, row, command = self.clean_loader_record(report, build_name, binary)
+        changed = self.log('clean-loader-observation-' + build_name + '-' + Path(binary).name, text)
+        row.update(changed)
+        command.update(changed)
+        return row, command
+
+    def replace_clean_loader_path(self, report, raw_path, soname='libcurl.so.4'):
+        _, row, _ = self.clean_loader_record(report)
+        text = (self.root / row['log']).read_text()
+        original = soname + ' => ' + str(self.root / row['private_network_sonames'][soname]) + ' '
+        self.assertEqual(text.count(original), 1)
+        return self.bind_clean_loader_text(report, text.replace(original, soname + ' => ' + str(raw_path) + ' ', 1))
+
+    def test_clean_loader_accepts_normalized_and_origin_parent_paths(self):
+        self.assertEqual(self.errors('clean', self.clean), [])
+        report = copy.deepcopy(self.clean)
+        observations = 0
+        for build in report['builds']:
+            for row in build['loader_resolution']:
+                if not row['binary'].startswith('bin/'):
+                    continue
+                text = (self.root / row['log']).read_text()
+                for soname, relative in row['private_network_sonames'].items():
+                    raw = self.root / build['directory'] / 'bin/../3rd_party/install/lib' / Path(relative).name
+                    self.assertIn('..', raw.parts)
+                    self.assertEqual(raw.resolve(strict=True), self.root / relative)
+                    text = text.replace(soname + ' => ' + str(self.root / relative) + ' ',
+                                        soname + ' => ' + str(raw) + ' ')
+                    observations += 1
+                self.bind_clean_loader_text(report, ''.join('\t' + line for line in text.splitlines(keepends=True)),
+                                            build['name'], row['binary'])
+        self.assertEqual(observations, 90)
+        self.assertEqual(self.errors('clean', report), [])
+
+    def test_clean_loader_rejects_paths_outside_its_exact_sdk(self):
+        temporary = tempfile.TemporaryDirectory(prefix='cmotive-external-loader-unit-')
+        self.addCleanup(temporary.cleanup)
+        external = Path(temporary.name) / 'libcurl.so.4'
+        first = self.root / self.clean['builds'][0]['directory']
+        external.write_bytes((first / '3rd_party/install/lib/libcurl.so.4').read_bytes())
+        prefix_lookalike = first / '3rd_party/install/lib-other/libcurl.so.4'
+        prefix_lookalike.parent.mkdir()
+        prefix_lookalike.write_bytes(external.read_bytes())
+        cases = {
+            'canonical-sdk': first / 'bin/../../../../3rd_party/install/lib/libcurl.so.4',
+            'sibling-sdk': first / 'bin/../../second/3rd_party/install/lib/libcurl.so.4',
+            'prefix-lookalike': prefix_lookalike,
+            'outside-project': external,
+        }
+        for name, raw in cases.items():
+            with self.subTest(path=name):
+                self.assertTrue(raw.resolve(strict=True).is_file())
+                report = copy.deepcopy(self.clean)
+                self.replace_clean_loader_path(report, raw)
+                errors = self.errors('clean', report)
+                self.assertTrue(any('duplicate or external private dependency in loader output' in error for error in errors), errors)
+
+    def test_clean_loader_rejects_symlink_escapes_dangling_and_loops(self):
+        first = self.root / self.clean['builds'][0]['directory']
+        for name, target in (
+                ('canonical', self.root / '3rd_party/install/lib/libcurl.so.4'),
+                ('sibling', self.root / self.clean['builds'][1]['directory'] / '3rd_party/install/lib/libcurl.so.4'),
+                ('dangling', first / '3rd_party/install/lib/missing-libcurl.so.4'),
+                ('loop', None)):
+            with self.subTest(link=name):
+                link = first / 'bin' / ('loader-observation-' + name)
+                link.symlink_to(link.name if target is None else target)
+                report = copy.deepcopy(self.clean)
+                self.replace_clean_loader_path(report, link)
+                errors = self.errors('clean', report)
+                self.assertTrue(any('duplicate or external private dependency in loader output' in error for error in errors), errors)
+
+    def test_clean_loader_requires_absolute_existing_regular_files(self):
+        first = self.root / self.clean['builds'][0]['directory']
+        cases = {
+            'project-relative': self.clean['builds'][0]['directory'] + '/3rd_party/install/lib/libcurl.so.4',
+            'basename-only': 'libcurl.so.4',
+            'directory': str(first / '3rd_party/install/lib'),
+            'missing': str(first / '3rd_party/install/lib/missing-libcurl.so.4'),
+            'nul-byte': str(first / '3rd_party/install/lib/libcurl.so.4') + '\0',
+        }
+        for name, raw in cases.items():
+            with self.subTest(path=name):
+                report = copy.deepcopy(self.clean)
+                self.replace_clean_loader_path(report, raw)
+                errors = self.errors('clean', report)
+                self.assertTrue(any('duplicate or external private dependency in loader output' in error for error in errors), errors)
+
+    def test_clean_loader_rejects_duplicate_sonames_after_normalization(self):
+        for spelling in ('normalized', 'parent-segment'):
+            with self.subTest(spelling=spelling):
+                report = copy.deepcopy(self.clean)
+                build, row, _ = self.clean_loader_record(report)
+                raw = self.root / row['private_network_sonames']['libcurl.so.4']
+                if spelling == 'parent-segment':
+                    raw = self.root / build['directory'] / 'bin/../3rd_party/install/lib/libcurl.so.4'
+                text = (self.root / row['log']).read_text() + 'libcurl.so.4 => ' + str(raw) + ' (0x12345678)\n'
+                self.bind_clean_loader_text(report, text)
+                errors = self.errors('clean', report)
+                self.assertTrue(any('duplicate or external private dependency in loader output' in error for error in errors), errors)
+
+    def test_clean_loader_keeps_inventory_and_hash_checks_after_normalization(self):
+        for defect in ('different-private-file', 'unexpected-soname', 'wrong-recorded-hash'):
+            with self.subTest(defect=defect):
+                report = copy.deepcopy(self.clean)
+                build, row, _ = self.clean_loader_record(report)
+                raw = self.root / build['directory'] / 'bin/../3rd_party/install/lib/libcurl.so.4'
+                self.replace_clean_loader_path(report, raw)
+                self.assertEqual(self.errors('clean', report), [])
+                if defect == 'different-private-file':
+                    text = (self.root / row['log']).read_text().replace(str(raw), str(raw.with_name('libssl.so.3')))
+                    self.bind_clean_loader_text(report, text)
+                elif defect == 'unexpected-soname':
+                    text = (self.root / row['log']).read_text() + 'libcurl.so.999 => ' + str(raw) + ' (0x12345678)\n'
+                    self.bind_clean_loader_text(report, text)
+                else:
+                    relative = row['private_network_sonames']['libcurl.so.4']
+                    row['private_network_sha256'][relative] = '0' * 64
+                errors = self.errors('clean', report)
+                expected = ('changed or invalid input' if defect == 'wrong-recorded-hash' else
+                            'private dependency inventory differs from the executed loader output')
+                self.assertTrue(any(expected in error for error in errors), errors)
+
+    def test_clean_loader_authenticates_log_and_command_before_resolution(self):
+        for defect in ('stale-log', 'command-hash', 'command-path', 'failed-command', 'failed-status'):
+            with self.subTest(defect=defect):
+                report = copy.deepcopy(self.clean)
+                build, _, _ = self.clean_loader_record(report)
+                raw = self.root / build['directory'] / 'bin/../3rd_party/install/lib/libcurl.so.4'
+                row, command = self.replace_clean_loader_path(report, raw)
+                if defect == 'stale-log':
+                    path = self.root / row['log']
+                    path.write_text(path.read_text() + '\n')
+                elif defect == 'command-hash':
+                    command['log_sha256'] = '0' * 64
+                elif defect == 'command-path':
+                    command.update(self.log('another-loader-command', (self.root / row['log']).read_text()))
+                elif defect == 'failed-command':
+                    command.update(exit=1, status='FAIL')
+                else:
+                    command['status'] = 'FAIL'
+                resolve = Path.resolve
+                def guarded_resolve(path, *args, **kwargs):
+                    if str(path) == str(raw):
+                        raise AssertionError('unbound raw loader observation was resolved')
+                    return resolve(path, *args, **kwargs)
+                with patch.object(Path, 'resolve', guarded_resolve):
+                    self.assertTrue(self.errors('clean', report))
+
+    def test_clean_loader_does_not_relax_generic_receipt_path_guards(self):
+        relative = self.clean['builds'][0]['directory'] + '/bin/../3rd_party/install/lib/libcurl.so.4'
+        raw = self.root / relative
+        self.assertTrue(raw.resolve(strict=True).is_file())
+        self.assertIsNone(gate.retained_path(str(raw)))
+        self.assertIsNone(gate.retained_path(relative))
+        self.assertIsNone(gate.safe_report_path(relative))
+        self.assertIsNone(gate.safe_report_path(str(raw)))
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

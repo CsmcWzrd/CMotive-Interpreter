@@ -291,6 +291,45 @@ Return s32==-2147483648?0:6;}
 ''')
 
 
+    def test_indexed_access_preserves_relative_offsets_and_pointer_elements(self):
+        self.run_source('''Calls:I32=0;
+I32 Index(){Calls++;Return 1;}
+I32 main(){
+values:I32[3]={10,20,30}; end:I32*=&values[3];
+If(end!=values+3 || end[-3]!=10 || end[-1]!=30){Return 1;}
+end[-3]=40; end[-1]+=2; values[Index()]++;
+If(Calls!=1 || values[0]!=40 || values[1]!=21 || values[2]!=32){Return 2;}
+refs:I32*[3]={&values[0],Null,&values[2]}; tail:I32**=refs+3;
+If(tail[-2]!=Null || *tail[-3]!=40 || *tail[-1]!=32){Return 3;}
+tail[-2]=&values[1]; *tail[-2]=57;
+If(values[1]!=57){Return 4;}
+numbers:Double[2]={1.5,2.25}; last:Double*=numbers+1;
+last[-1]+=0.25; If(numbers[0]!=1.75 || *last!=2.25){Return 5;}
+Return 0;}''')
+
+    def test_indexed_reads_and_writes_preserve_bounds_and_lifetime_errors(self):
+        cases = (
+            ('read-one-past', 'a:I32[2];Return a[2];', 'array read out of bounds'),
+            ('write-one-past', 'a:I32[2];a[2]=1;', 'array write out of bounds'),
+            ('read-before-base', 'a:I32[2];Return a[-1];', 'pointer outside managed allocation'),
+            ('write-before-base', 'a:I32[2];a[-1]=1;', 'pointer outside managed allocation'),
+            ('read-after-end', 'a:I32[2];Return a[3];', 'pointer outside managed allocation'),
+            ('write-after-end', 'a:I32[2];a[3]=1;', 'pointer outside managed allocation'),
+            ('read-null', 'p:I32*=Null;Return p[0];', 'pointer outside managed allocation'),
+            ('write-null', 'p:I32*=Null;p[0]=1;', 'pointer outside managed allocation'),
+            ('negative-extreme', 'a:I32[2];p:I32*=a+1;delta:I64=-9223372036854775808;Return p[delta];', 'pointer outside managed allocation'),
+            ('positive-extreme', 'a:I32[2];p:I32*=a+1;p[9223372036854775807]=1;', 'pointer outside managed allocation'),
+            ('read-deleted', 'p:I32*=New I32[2];q:I32*=p+1;Delete p;Return q[0];', 'use after Delete'),
+            ('write-deleted', 'p:I32*=New I32[2];q:I32*=p+1;Delete p;q[0]=1;', 'use after Delete'),
+            ('read-expired-owner', 'p:I32*;{a:Owner;p=a.values+1;}Return p[0];', 'use after Delete'),
+            ('write-expired-owner', 'p:I32*;{a:Owner;p=a.values+1;}p[0]=1;', 'use after Delete'),
+        )
+        for name, body, diagnostic in cases:
+            with self.subTest(access=name):
+                result = self.run_source(
+                    'Class Owner{Public{values:I32[2]={4,5};}};I32 main(){' + body + 'Return 0;}', code=1)
+                self.assertIn(diagnostic, result.stderr)
+
     def test_null_host_arguments_reach_managed_gateway(self):
         cases = (
             ('string', 'cmotive_sys_io_print((Char*)Null);'),

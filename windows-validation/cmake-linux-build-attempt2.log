@@ -1,0 +1,282 @@
+[  1%] Building C object CMakeFiles/cmotive_fixture_exz.dir/src/exz.c.o
+[  2%] Building C object CMakeFiles/cmotive_core.dir/src/source.c.o
+[  4%] Building C object CMakeFiles/cmotive_fixture_preprocessor.dir/src/source.c.o
+[  5%] Building C object CMakeFiles/cmotive_fixture_preprocessor.dir/src/preprocess.c.o
+[  7%] Building C object CMakeFiles/cmotive_core.dir/src/preprocess.c.o
+[  8%] Building C object CMakeFiles/cmotive_fixture_exz.dir/tests/native_codec_fixture.c.o
+[  9%] Linking C shared library native-fixtures/libcmotive_fixture_exz.so
+[  9%] Built target cmotive_fixture_exz
+[ 11%] Building C object CMakeFiles/test_platform.dir/tests/test_platform.c.o
+[ 12%] Building C object CMakeFiles/test_platform.dir/src/platform.c.o
+[ 14%] Linking C executable bin/test_platform
+[ 14%] Built target test_platform
+[ 15%] Building C object CMakeFiles/cmotive_core.dir/src/compiler.c.o
+[ 16%] Building C object CMakeFiles/cmotive_fixture_preprocessor.dir/src/platform.c.o
+[ 18%] Building C object CMakeFiles/cmotive_core.dir/src/exz.c.o
+[ 19%] Linking C shared library native-fixtures/libcmotive_fixture_preprocessor.so
+[ 19%] Built target cmotive_fixture_preprocessor
+[ 21%] Building C object CMakeFiles/test_parrot_offsets.dir/tests/test_parrot_offsets.c.o
+[ 22%] Linking C executable bin/test_parrot_offsets
+[ 22%] Built target test_parrot_offsets
+[ 23%] Building C object CMakeFiles/cmotive_core.dir/src/parrot_bridge.c.o
+[ 25%] Building C object CMakeFiles/cmotive_core.dir/src/platform.c.o
+[ 26%] Building C object CMakeFiles/test_parrot_random.dir/tests/test_parrot_random.c.o
+[ 28%] Building C object CMakeFiles/cmotive_core.dir/src/host_services.c.o
+[ 29%] Linking C executable bin/test_parrot_random
+[ 29%] Built target test_parrot_random
+[ 30%] Building C object CMakeFiles/test_parrot_alarm.dir/tests/test_parrot_alarm.c.o
+[ 32%] Linking C executable bin/test_parrot_alarm
+[ 32%] Built target test_parrot_alarm
+[ 33%] Building C object CMakeFiles/cmotive_core.dir/src/host_bridge.c.o
+[ 35%] Building C object CMakeFiles/cmotive_core.dir/src/tool_services.c.o
+[ 36%] Generating callback-fixtures/callback-0.pbc
+[ 38%] Generating callback-fixtures/callback-1.pbc
+[ 39%] Generating callback-fixtures/callback-2.pbc
+[ 40%] Generating callback-fixtures/callback-3.pbc
+[ 40%] Built target callback_fixtures
+[ 42%] Building C object CMakeFiles/cmotive_core.dir/src/tool_images.c.o
+[ 43%] Building C object CMakeFiles/cmotive_core.dir/src/host_web.c.o
+[ 45%] Building C object CMakeFiles/test_exz.dir/tests/test_exz.c.o
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c: In function ‘codec’:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:159:21: warning: ‘length’ may be used uninitialized [-Wmaybe-uninitialized]
+  159 |         out=(char *)malloc(length+1);
+      |                     ^~~~~~~~~~~~~~~~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:153:15: note: ‘length’ declared here
+  153 |     size_t n, length;
+      |               ^~~~~~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:151:17: warning: ‘text’ may be used uninitialized [-Wmaybe-uninitialized]
+  151 |     const char *text;
+      |                 ^~~~
+In function ‘encoded_size’,
+    inlined from ‘codec’ at /workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:158:14:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:102:16: warning: ‘n’ may be used uninitialized [-Wmaybe-uninitialized]
+  102 |     for (i=0; i<n; ++i) {
+      |               ~^~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c: In function ‘codec’:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:153:12: note: ‘n’ was declared here
+  153 |     size_t n, length;
+      |            ^
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c: In function ‘html_escape’:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:180:17: warning: ‘text’ may be used uninitialized [-Wmaybe-uninitialized]
+  180 |     const char *text, *entity;
+      |                 ^~~~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:185:15: warning: ‘n’ may be used uninitialized [-Wmaybe-uninitialized]
+  185 |     for (i=0;i<n;++i) {
+      |              ~^~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:182:12: note: ‘n’ was declared here
+  182 |     size_t n,i,length=0,at=0,amount;
+      |            ^
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c: In function ‘cookie_build’:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:414:17: warning: ‘name’ may be used uninitialized [-Wmaybe-uninitialized]
+  414 |     const char *name,*value,*path,*domain,*same_site;
+      |                 ^~~~
+In function ‘token_name’,
+    inlined from ‘cookie_build’ at /workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:424:10:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:285:12: warning: ‘nn’ may be used uninitialized [-Wmaybe-uninitialized]
+  285 |     if (!n || n>WEB_HEADER_NAME) return 0;
+      |            ^
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c: In function ‘cookie_build’:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:415:12: note: ‘nn’ was declared here
+  415 |     size_t nn,vn,pn,dn,sn,encoded,length,at;
+      |            ^~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:414:23: warning: ‘value’ may be used uninitialized [-Wmaybe-uninitialized]
+  414 |     const char *name,*value,*path,*domain,*same_site;
+      |                       ^~~~~
+In function ‘encoded_size’,
+    inlined from ‘cookie_build’ at /workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:432:10:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:102:16: warning: ‘vn’ may be used uninitialized [-Wmaybe-uninitialized]
+  102 |     for (i=0; i<n; ++i) {
+      |               ~^~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c: In function ‘cookie_build’:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:415:15: note: ‘vn’ was declared here
+  415 |     size_t nn,vn,pn,dn,sn,encoded,length,at;
+      |               ^~
+In function ‘cookie_path’,
+    inlined from ‘cookie_build’ at /workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:424:34:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:390:18: warning: ‘path’ may be used uninitialized [-Wmaybe-uninitialized]
+  390 |     if (n && text[0]!='/') return 0;
+      |              ~~~~^~~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c: In function ‘cookie_build’:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:414:30: note: ‘path’ was declared here
+  414 |     const char *name,*value,*path,*domain,*same_site;
+      |                              ^~~~
+In function ‘cookie_path’,
+    inlined from ‘cookie_build’ at /workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:424:34:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:390:8: warning: ‘pn’ may be used uninitialized [-Wmaybe-uninitialized]
+  390 |     if (n && text[0]!='/') return 0;
+      |        ^
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c: In function ‘cookie_build’:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:415:18: note: ‘pn’ was declared here
+  415 |     size_t nn,vn,pn,dn,sn,encoded,length,at;
+      |                  ^~
+In function ‘cookie_domain’,
+    inlined from ‘cookie_build’ at /workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:424:59:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:400:13: warning: ‘domain’ may be used uninitialized [-Wmaybe-uninitialized]
+  400 |     if (text[0]=='.') start=1;
+      |         ~~~~^~~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c: In function ‘cookie_build’:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:414:36: note: ‘domain’ was declared here
+  414 |     const char *name,*value,*path,*domain,*same_site;
+      |                                    ^~~~~~
+In function ‘cookie_domain’,
+    inlined from ‘cookie_build’ at /workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:424:59:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:399:8: warning: ‘dn’ may be used uninitialized [-Wmaybe-uninitialized]
+  399 |     if (!n) return 1;
+      |        ^
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c: In function ‘cookie_build’:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:415:21: note: ‘dn’ was declared here
+  415 |     size_t nn,vn,pn,dn,sn,encoded,length,at;
+      |                     ^~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:426:73: warning: ‘same_site’ may be used uninitialized [-Wmaybe-uninitialized]
+  426 |         (sn && strcmp(same_site,"Lax") && strcmp(same_site,"Strict") && strcmp(same_site,"None")))
+      |                                                                         ^~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:414:44: note: ‘same_site’ was declared here
+  414 |     const char *name,*value,*path,*domain,*same_site;
+      |                                            ^~~~~~~~~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:425:80: warning: ‘sn’ may be used uninitialized [-Wmaybe-uninitialized]
+  424 |     if (!token_name(name,nn) || !cookie_path(path,pn) || !cookie_domain(domain,dn) ||
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  425 |         age < -1 || (secure!=0 && secure!=1) || (http_only!=0 && http_only!=1) ||
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+  426 |         (sn && strcmp(same_site,"Lax") && strcmp(same_site,"Strict") && strcmp(same_site,"None")))
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:415:24: note: ‘sn’ was declared here
+  415 |     size_t nn,vn,pn,dn,sn,encoded,length,at;
+      |                        ^~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:434:16: warning: ‘encoded’ may be used uninitialized [-Wmaybe-uninitialized]
+  434 |     length=nn+1+encoded+(pn?7+pn:0)+(dn?9+dn:0)+(age>=0?10+(size_t)age_length:0)+
+      |            ~~~~^~~~~~~~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:415:27: note: ‘encoded’ was declared here
+  415 |     size_t nn,vn,pn,dn,sn,encoded,length,at;
+      |                           ^~~~~~~
+In function ‘query_parse’,
+    inlined from ‘fields_call’ at /workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:345:56:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:264:39: warning: ‘text’ may be used uninitialized [-Wmaybe-uninitialized]
+  264 |         end=start;while (end<n && text[end]!='&') ++end;
+      |                                   ~~~~^~~~~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c: In function ‘fields_call’:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:249:17: note: ‘text’ was declared here
+  249 |     const char *text;
+      |                 ^~~~
+In function ‘query_parse’,
+    inlined from ‘fields_call’ at /workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:345:56:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:256:8: warning: ‘n’ may be used uninitialized [-Wmaybe-uninitialized]
+  256 |     if (n>(size_t)max_bytes) return cm_host_fail(error,capacity,"web query input exceeds its byte limit");
+      |        ^
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c: In function ‘fields_call’:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:250:12: note: ‘n’ was declared here
+  250 |     size_t n,start=0,end,equals,segments=0,nn,vn;
+      |            ^
+In function ‘fields_encode’,
+    inlined from ‘fields_call’ at /workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:384:45:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:311:12: warning: ‘nn’ may be used uninitialized [-Wmaybe-uninitialized]
+  311 |         if (nn>WEB_MAX_TEXT-length || vn>WEB_MAX_TEXT-length-nn ||
+      |            ^
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c: In function ‘fields_call’:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:303:14: note: ‘nn’ was declared here
+  303 |     size_t i,nn,vn,length=0,at=0;
+      |              ^~
+In function ‘fields_encode’,
+    inlined from ‘fields_call’ at /workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:384:45:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:311:36: warning: ‘vn’ may be used uninitialized [-Wmaybe-uninitialized]
+  311 |         if (nn>WEB_MAX_TEXT-length || vn>WEB_MAX_TEXT-length-nn ||
+      |             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c: In function ‘fields_call’:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:303:17: note: ‘vn’ was declared here
+  303 |     size_t i,nn,vn,length=0,at=0;
+      |                 ^~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:379:44: warning: ‘name’ may be used uninitialized [-Wmaybe-uninitialized]
+  379 |                 (pair->name_length==nn && !memcmp(pair->name,name,nn)))
+      |                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:338:17: note: ‘name’ was declared here
+  338 |     const char *name,*value;
+      |                 ^~~~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:379:40: warning: ‘nn’ may be used uninitialized [-Wmaybe-uninitialized]
+  379 |                 (pair->name_length==nn && !memcmp(pair->name,name,nn)))
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:339:12: note: ‘nn’ was declared here
+  339 |     size_t nn,vn,index;
+      |            ^~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:338:23: warning: ‘value’ may be used uninitialized [-Wmaybe-uninitialized]
+  338 |     const char *name,*value;
+      |                       ^~~~~
+In function ‘header_value’,
+    inlined from ‘fields_call’ at /workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:356:50:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:294:8: warning: ‘vn’ may be used uninitialized [-Wmaybe-uninitialized]
+  294 |     if (n>WEB_HEADER_VALUE) return 0;
+      |        ^
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c: In function ‘fields_call’:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:339:15: note: ‘vn’ was declared here
+  339 |     size_t nn,vn,index;
+      |               ^~
+[ 46%] Building C object CMakeFiles/test_exz.dir/src/exz.c.o
+In function ‘web_dispatch’,
+    inlined from ‘cm_web_call’ at /workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:531:8:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:513:21: warning: ‘text’ may be used uninitialized [-Wmaybe-uninitialized]
+  513 |             if (text[i]=='/' || text[i]=='\\') dot=n;
+      |                 ~~~~^~~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c: In function ‘cm_web_call’:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:486:17: note: ‘text’ was declared here
+  486 |     const char *text;
+      |                 ^~~~
+In function ‘web_dispatch’,
+    inlined from ‘cm_web_call’ at /workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:531:8:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:512:19: warning: ‘n’ may be used uninitialized [-Wmaybe-uninitialized]
+  512 |         for (i=0;i<n;++i) {
+      |                  ~^~
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c: In function ‘cm_web_call’:
+/workspace/scratch/91d2091f9332/recovery/windows-iteration-20/project/src/host_web.c:487:12: note: ‘n’ was declared here
+  487 |     size_t n,i,dot;
+      |            ^
+[ 47%] Building C object CMakeFiles/cmotive_core.dir/src/host_transfer.c.o
+[ 49%] Building C object CMakeFiles/test_compiler_fuzz.dir/tests/test_compiler_fuzz.c.o
+[ 50%] Linking C executable bin/test_exz
+[ 52%] Building C object CMakeFiles/test_compiler_fuzz.dir/src/compiler.c.o
+[ 52%] Built target test_exz
+[ 53%] Building C object CMakeFiles/cmotive_core.dir/src/host_ssh.c.o
+[ 54%] Building C object CMakeFiles/test_parrot_callback.dir/tests/test_parrot_callback.c.o
+[ 56%] Building C object CMakeFiles/test_parrot_callback.dir/src/platform.c.o
+[ 57%] Linking C executable bin/test_parrot_callback
+[ 57%] Built target test_parrot_callback
+[ 59%] Building C object CMakeFiles/cmotive_core.dir/src/host_snmp.c.o
+[ 60%] Building C object CMakeFiles/cmotive_core.dir/src/host_tls.c.o
+[ 61%] Building C object CMakeFiles/cmotive_core.dir/src/host_quic.c.o
+[ 63%] Building C object CMakeFiles/cmotive_core.dir/src/host_backend.c.o
+[ 64%] Building C object CMakeFiles/cmotive_core.dir/src/host_database.c.o
+[ 66%] Building C object CMakeFiles/cmotive_core.dir/src/host_xml.c.o
+[ 67%] Building C object CMakeFiles/cmotive_core.dir/src/host_regex.c.o
+[ 69%] Building C object CMakeFiles/cmotive_core.dir/src/host_unicode.c.o
+[ 70%] Linking C static library libcmotive_core.a
+[ 70%] Built target cmotive_core
+[ 73%] Building C object CMakeFiles/build-tool-images.dir/src/driver.c.o
+[ 73%] Building C object CMakeFiles/test_parrot_bridge.dir/tests/test_parrot_bridge.c.o
+[ 74%] Linking C executable bin/test_parrot_bridge
+[ 74%] Built target test_parrot_bridge
+[ 76%] Building C object CMakeFiles/test_extended_bridge.dir/tests/test_extended_bridge.c.o
+[ 77%] Linking C executable bin/test_extended_bridge
+[ 78%] Linking C executable bin/build-tool-images
+[ 78%] Built target test_extended_bridge
+[ 80%] Building C object CMakeFiles/test_format_bridge.dir/tests/test_format_bridge.c.o
+[ 80%] Built target build-tool-images
+[ 81%] Building C object CMakeFiles/test_parrot_bridge_stress.dir/tests/test_parrot_bridge_stress.c.o
+[ 83%] Linking C executable bin/test_format_bridge
+[ 83%] Built target test_format_bridge
+[ 84%] Linking C executable bin/test_parrot_bridge_stress
+[ 85%] Building C object CMakeFiles/test_parrot_lifetime_paths.dir/tests/test_parrot_lifetime_paths.c.o
+[ 85%] Built target test_parrot_bridge_stress
+[ 87%] Generating libexec/CMotive.exz, libexec/CMotiveBCC.exz
+[ 88%] Linking C executable bin/test_parrot_lifetime_paths
+[ 88%] Built target cmotive_tool_images
+[ 90%] Building C object CMakeFiles/CMotive.dir/src/driver.c.o
+[ 90%] Built target test_parrot_lifetime_paths
+[ 91%] Building C object CMakeFiles/CMotiveBCC.dir/src/driver.c.o
+[ 92%] Linking C executable bin/CMotiveBCC
+[ 92%] Built target CMotiveBCC
+[ 94%] Generating stdlib/CMotiveAndObjective.exz
+[ 95%] Linking C executable bin/CMotive
+[ 95%] Built target CMotive
+[ 97%] Generating stdlib/Sys.exz
+[ 98%] Generating stdlib/SysSTL.exz
+[100%] Linking C executable bin/test_compiler_fuzz
+[100%] Built target test_compiler_fuzz
+[100%] Built target cmotive_stdlib

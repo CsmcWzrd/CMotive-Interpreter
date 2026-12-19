@@ -138,7 +138,7 @@ static void formatted_values_tests(void){
  FILE *output=tmpfile();cm_host_context *context;cm_host_value a[CM_HOST_MAX_CALL_ARGS+1u],r;
  unsigned char destination[512],actual[512];char format[256],expected[256];size_t at,index;
  const char *mixed="signed=+00017 unsigned=0x000000ff text=[  hel] float=1.25 wide=9007199254740993 %\n";
- const char *bad[]={"before %n","before %p","%1$d","%*2$d","%ls","%lc","%Ls","%hhs","%llf","%Lx","%#d","%+u","% u","%0s","%+c","%.c","%.*c","unfinished %","%99999999999999999999999999999999d","%.1048577f","%1048577s"};
+ const char *bad[]={"before %n","before %p","%0$d","%*2$d","%ls","%lc","%Ls","%hhs","%llf","%Lx","%#d","%+u","% u","%0s","%+c","%.c","%.*c","unfinished %","%99999999999999999999999999999999d","%.1048577f","%1048577s"};
  CHECK(output);context=cm_host_create(NULL,output,NULL);CHECK(context);
  CHECK(cm_host_format_prefix(NULL)==0);
  CHECK(cm_host_format_prefix(cm_host_find("cmotive_sys_io_format_values"))==1);
@@ -286,6 +286,92 @@ static void formatted_values_tests(void){
 #endif
  cm_host_destroy(context);fclose(output);
 }
+static void positional_formatted_values_tests(void){
+ FILE *output=tmpfile();cm_host_context *context;cm_host_value a[CM_HOST_MAX_CALL_ARGS],r;
+ unsigned char destination[512],actual[32];char format[256],expected[256];size_t index,at,expected_at;
+ const char *bad[]={"%0$d","%33$d","%999999999999999999999999$d","%$d",
+  "%1$d %d","%d %1$d","%1$*d","%*1$d","%1$.*d","%.*1$d",
+  "%1$*0$d","%1$.*33$d","%2$d","%1$d %3$d","%1$*2$.*4$f",
+  "%1$%","%1$*2d","%1$.*2d","%1$ls","%1$n",
+  "%1$d:%1$s","%1$d:%1$u","%1$*1$f","%1$.*1$s"};
+ CHECK(output);context=cm_host_create(NULL,output,NULL);CHECK(context);
+
+ a[0]=b(destination,sizeof(destination));a[1]=s("%2$s:%1$d:%1$d");a[2]=i(7);a[3]=s("label");
+ CHECK(integer(context,"cmotive_sys_io_sprintf_values",a,4)==9);
+ CHECK(!strcmp((char *)destination,"label:7:7")&&a[0].size==10);
+ CHECK(integer(context,"cmotive_sys_io_format_values",a+1,3)==9);
+ rewind(output);CHECK(fread(actual,1,sizeof(actual),output)==9&&!memcmp(actual,"label:7:7",9));
+ CHECK(fseek(output,0,SEEK_END)==0);
+ r=call(context,"cmotive_sys_io_validate_values_format",a+1,1);cm_host_value_clear(&r);
+
+ a[0]=b(destination,sizeof(destination));a[1]=s("[%3$*1$.*2$f]");a[2]=i(8);a[3]=i(2);a[4]=d(1.25);
+ CHECK(integer(context,"cmotive_sys_io_sprintf_values",a,5)==10&&!strcmp((char *)destination,"[    1.25]"));
+ a[0]=b(destination,sizeof(destination));a[1]=s("%3$0*1$.*2$f|%3$.*2$f");a[2]=i(-10);a[3]=i(-1);
+ CHECK(integer(context,"cmotive_sys_io_sprintf_values",a,5)==19&&!strcmp((char *)destination,"1.250000  |1.250000"));
+ a[0]=b(destination,sizeof(destination));a[1]=s("%1$*1$d");a[2]=i(5);
+ CHECK(integer(context,"cmotive_sys_io_sprintf_values",a,3)==5&&!strcmp((char *)destination,"    5"));
+ a[0]=b(destination,sizeof(destination));a[1]=s("%1$.*1$d");a[2]=i(5);
+ CHECK(integer(context,"cmotive_sys_io_sprintf_values",a,3)==5&&!strcmp((char *)destination,"00005"));
+ a[0]=b(destination,sizeof(destination));a[1]=s("%1$d:%1$c");a[2]=i(65);
+ CHECK(integer(context,"cmotive_sys_io_sprintf_values",a,3)==4&&!strcmp((char *)destination,"65:A"));
+ r=call(context,"cmotive_sys_io_validate_values_format",a+1,1);cm_host_value_clear(&r);
+ a[0]=b(destination,sizeof(destination));a[1]=s("%1$c:%1$u");a[2]=u(65);
+ CHECK(integer(context,"cmotive_sys_io_sprintf_values",a,3)==4&&!strcmp((char *)destination,"A:65"));
+ r=call(context,"cmotive_sys_io_validate_values_format",a+1,1);cm_host_value_clear(&r);
+ a[0]=b(destination,sizeof(destination));a[1]=s("%2$.0Lf|%1$#x|%2$.0Lf");a[2]=u(UINT64_MAX);a[3]=ld(9007199254740993.0L);
+ CHECK(integer(context,"cmotive_sys_io_sprintf_values",a,4)==52);
+ CHECK(!strcmp((char *)destination,"9007199254740993|0xffffffffffffffff|9007199254740993"));
+ a[0]=b(destination,sizeof(destination));a[1]=s("%1$c:%1$c");a[2]=i(0);
+ CHECK(integer(context,"cmotive_sys_io_sprintf_values",a,3)==3&&!memcmp(destination,"\0:\0",4)&&a[0].size==4);
+ a[0]=b(destination,sizeof(destination));a[1]=s("%%[%01$d]%%");a[2]=i(7);
+ CHECK(integer(context,"cmotive_sys_io_sprintf_values",a,3)==5&&!strcmp((char *)destination,"%[7]%"));
+
+ /* Repeated reads finish before an aliased managed destination changes. */
+ strcpy((char *)destination,"saved");a[0]=b(destination,sizeof(destination));a[1]=s("%1$s/%1$s");a[2]=s((char *)destination);
+ CHECK(integer(context,"cmotive_sys_io_sprintf_values",a,3)==11&&!strcmp((char *)destination,"saved/saved"));
+
+ /* Every syntax/type/count failure preserves the complete destination and stdout. */
+ memset(destination,0x5a,sizeof(destination));
+ for(index=0;index<sizeof(bad)/sizeof(bad[0]);index++){
+  a[0]=b(destination,sizeof(destination));a[1]=s(bad[index]);a[2]=i(1);a[3]=i(2);
+  rejected_formatted_output(context,output,a,4,destination,sizeof(destination));
+  rejected(context,"cmotive_sys_io_validate_values_format",a+1,1);
+ }
+ a[0]=b(destination,sizeof(destination));a[1]=s("%1$d:%1$u");a[2]=i(7);
+ rejected_formatted_output(context,output,a,3,destination,sizeof(destination));
+ a[1]=s("%1$s:%1$d");a[2]=s("safe");rejected_formatted_output(context,output,a,3,destination,sizeof(destination));
+ a[1]=s("%1$*1$f");a[2]=i(7);rejected_formatted_output(context,output,a,3,destination,sizeof(destination));
+ a[1]=s("%2$d:%1$d");a[2]=i(7);rejected_formatted_output(context,output,a,3,destination,sizeof(destination));
+ a[1]=s("%1$d");a[3]=i(8);rejected_formatted_output(context,output,a,4,destination,sizeof(destination));
+ a[1]=s("%2$*1$s");a[2]=u(8);a[3]=s("safe");rejected_formatted_output(context,output,a,4,destination,sizeof(destination));
+ a[2]=i(INT64_MIN);rejected_formatted_output(context,output,a,4,destination,sizeof(destination));
+ a[1]=s("%2$.*1$s");a[2]=i(CM_HOST_MAX_BUFFER+1u);rejected_formatted_output(context,output,a,4,destination,sizeof(destination));
+ a[0]=b(destination,3);a[1]=s("%1$d:%1$d");a[2]=i(7);
+ {unsigned char saved[sizeof(destination)];memcpy(saved,destination,sizeof(destination));rejected(context,"cmotive_sys_io_sprintf_values",a,3);CHECK(!memcmp(saved,destination,sizeof(destination)));}
+
+ /* All 32 numbered slots may be visited in reverse order, with no skipped slot. */
+ at=expected_at=0;
+ for(index=0;index<CM_HOST_MAX_FORMAT_ARGS;index++){
+  size_t selected=CM_HOST_MAX_FORMAT_ARGS-index;
+  at+=(size_t)snprintf(format+at,sizeof(format)-at,"%%%zu$d,",selected);
+  expected_at+=(size_t)snprintf(expected+expected_at,sizeof(expected)-expected_at,"%zu,",selected-1u);
+  a[index+2u]=i((int64_t)index);
+ }
+ a[0]=b(destination,sizeof(destination));a[1]=s(format);
+ CHECK(integer(context,"cmotive_sys_io_sprintf_values",a,CM_HOST_MAX_CALL_ARGS)==(int64_t)expected_at&&!strcmp((char *)destination,expected));
+ r=call(context,"cmotive_sys_io_validate_values_format",a+1,1);cm_host_value_clear(&r);
+
+ /* Reusing one slot does not expand the existing 32-conversion budget. */
+ format[0]=0;for(index=0;index<CM_HOST_MAX_FORMAT_ARGS;index++)strcat(format,"%1$d");
+ a[0]=b(destination,sizeof(destination));a[1]=s(format);a[2]=i(7);
+ CHECK(integer(context,"cmotive_sys_io_sprintf_values",a,3)==CM_HOST_MAX_FORMAT_ARGS);
+ for(index=0;index<CM_HOST_MAX_FORMAT_ARGS;index++)CHECK(destination[index]=='7');
+ CHECK(destination[CM_HOST_MAX_FORMAT_ARGS]==0);
+ strcat(format,"%1$d");a[1]=s(format);
+ rejected_formatted_output(context,output,a,3,destination,sizeof(destination));
+ rejected(context,"cmotive_sys_io_validate_values_format",a+1,1);
+ cm_host_destroy(context);fclose(output);
+}
 static void ldouble_tests(cm_host_context *c){
  cm_host_value a[8],r;long double value,unpacked;unsigned char bytes[16],bad[16];size_t j,k;char operation[96];
  const char *invalid[]={""," ","1x","1 ","1.0L","1e5000","1e-5000"};
@@ -386,4 +472,4 @@ static void validation_tests(cm_host_context *c){
  rejected(c,"cmotive_sys_nonexistent",NULL,0);rejected(c,NULL,NULL,0);
  a[0]=i(0);r=call(c,"cmotive_sys_thread_sleep_ns",a,1);cm_host_value_clear(&r);r=call(c,"cmotive_sys_thread_sleep_us",a,1);cm_host_value_clear(&r);r=call(c,"cmotive_sys_thread_sleep_ms",a,1);cm_host_value_clear(&r);CHECK(integer(c,"cmotive_sys_thread_yield",NULL,0)==0);CHECK(integer(c,"cmotive_sys_thread_current",NULL,0)>0);a[0]=i(-1);rejected(c,"cmotive_sys_thread_sleep_ns",a,1);
 }
-int main(void){char dir[]="/tmp/cmotive-host-XXXXXX";cm_host_context *c;CHECK(mkdtemp(dir));c=cm_host_create(NULL,NULL,NULL);CHECK(c);io_tests();stream_format_tests();formatted_values_tests();file_tests(c,dir);string_tests(c);memory_clock_tests(c);math_tests(c);ldouble_tests(c);network_tests(c);lock_tests(c);validation_tests(c);cm_host_destroy(c);CHECK(rmdir(dir)==0);printf("managed host services: %u checks passed\n",checks);return 0;}
+int main(void){char dir[]="/tmp/cmotive-host-XXXXXX";cm_host_context *c;CHECK(mkdtemp(dir));c=cm_host_create(NULL,NULL,NULL);CHECK(c);io_tests();stream_format_tests();formatted_values_tests();positional_formatted_values_tests();file_tests(c,dir);string_tests(c);memory_clock_tests(c);math_tests(c);ldouble_tests(c);network_tests(c);lock_tests(c);validation_tests(c);cm_host_destroy(c);CHECK(rmdir(dir)==0);printf("managed host services: %u checks passed\n",checks);return 0;}

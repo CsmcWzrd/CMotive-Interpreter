@@ -1,5 +1,22 @@
 # Production follow-up: concrete continuation work
 
+## Current 0.9.1 development iteration — 2026-12-16
+
+The recovered fixed base and guarded loader-validator correction are retained
+as history. The current source integrates checked direct array access and a
+safe fast path for unsigned division, plus numbered typed format operands.
+The command tools, images and all three standard libraries have been rebuilt;
+complete current qualification is still in progress. See `VERIFICATION.md` for
+observed results. Existing 0.9.0 receipts do not qualify changed source or tests.
+
+The full thread-sanitizer run must retain the original 240-mutation map oracle
+and its compiler/VM deadlines. A detector control or partial suite pass cannot
+close the race gate. Current LeakSanitizer startup remains blocked; separately
+validated Memcheck diagnostics provide additional information without replacing
+the specified leak gate. Native Windows/macOS/ARM work also requires both
+implementation completion and actual matching hosts.
+
+
 This is a work plan, not an execution receipt. Writing it did not implement or
 run any of the proposed changes. The current decision is always the generated
 [PRODUCTION-READINESS.json](../PRODUCTION-READINESS.json), evaluated by

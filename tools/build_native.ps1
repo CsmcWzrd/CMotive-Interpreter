@@ -1,71 +1,60 @@
-# Native VS 2022 build. Boost Software License 1.0.
-[CmdletBinding()]
+# VS 2022 Windows core build launcher. Boost Software License 1.0.
+# SDK paths are explicit and architecture/configuration-specific; no Linux SDK reuse.
+[CmdletBinding(DefaultParameterSetName='Manifest')]
 param(
-    [Parameter(Mandatory=$true)][string]$ParrotSource,
-    [Parameter(Mandatory=$true)][string]$ParrotLibrary,
-    [Parameter(Mandatory=$true)][string]$ParrotRuntime,
-    [Parameter(Mandatory=$true)][string]$LzmaSdk,
-    [string]$LzmaRuntime = '',
-    [switch]$StaticLzma,
-    [string]$BuildDirectory = 'build/native/windows-vs2022-x64'
+    [ValidateSet('Win32','x64','ARM','ARM64')][string]$Platform = 'x64',
+    [ValidateSet('Debug','Release','RelWithDebInfo','MinSizeRel')][string]$Configuration = 'Release',
+    [ValidateSet('auto','native','runnable','compile-only')][string]$Mode = 'auto',
+    [ValidateSet('configure','build','rebuild','clean')][string]$Action = 'build',
+    [ValidateSet('v143','ClangCL')][string]$Toolset = 'v143',
+    [ValidateRange(1,64)][int]$Jobs = 4,
+    [Parameter(ParameterSetName='Manifest')][string]$SdkManifest = '',
+    [Parameter(Mandatory=$true,ParameterSetName='Legacy')][string]$ParrotSource,
+    [Parameter(Mandatory=$true,ParameterSetName='Legacy')][string]$ParrotLibrary,
+    [Parameter(Mandatory=$true,ParameterSetName='Legacy')][string]$ParrotRuntime,
+    [Parameter(Mandatory=$true,ParameterSetName='Legacy')][string]$LzmaSdk,
+    [Parameter(ParameterSetName='Legacy')][string]$LzmaLibrary = '',
+    [Parameter(ParameterSetName='Legacy')][string]$LzmaRuntime = '',
+    [Parameter(ParameterSetName='Legacy')][switch]$StaticLzma,
+    [Parameter(ParameterSetName='Legacy')][string]$BuildDirectory = ''
 )
 $ErrorActionPreference = 'Stop'
-if ($env:OS -ne 'Windows_NT') { throw 'Run this script on native Windows from a VS 2022 x64 developer shell.' }
-$project = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$buildRoot = [System.IO.Path]::GetFullPath((Join-Path $project $BuildDirectory))
-foreach ($command in @('cl.exe','cmake.exe','ctest.exe')) {
-    if (-not (Get-Command $command -ErrorAction SilentlyContinue)) { throw "Missing native build tool: $command" }
-}
-if ($env:VSCMD_ARG_TGT_ARCH -and $env:VSCMD_ARG_TGT_ARCH -ne 'x64') {
-    throw 'Select the native x64 VS 2022 developer shell; ARM cross builds do not establish native qualification.'
-}
-foreach ($file in @($ParrotLibrary,$ParrotRuntime)) {
-    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing native SDK file: $file" }
-}
-if (-not (Test-Path -LiteralPath (Join-Path $ParrotSource 'include/parrot/config.h'))) { throw 'Build Parrot on this Windows host before configuring CMotive.' }
-if (-not $StaticLzma -and -not (Test-Path -LiteralPath $LzmaRuntime -PathType Leaf)) { throw 'Provide the native liblzma DLL or select -StaticLzma for a static SDK.' }
-New-Item -ItemType Directory -Path $buildRoot -Force | Out-Null
-$log = Join-Path $buildRoot 'native-build.log'
-$commands = [System.Collections.Generic.List[object]]::new()
-function Invoke-Recorded([string]$Program,[string[]]$Arguments) {
-    $started = [DateTime]::UtcNow
-    & $Program @Arguments 2>&1 | Tee-Object -FilePath $log -Append
-    $status = $LASTEXITCODE
-    $commands.Add(@{ program=$Program; arguments=$Arguments; exit_code=$status; seconds=([DateTime]::UtcNow-$started).TotalSeconds })
-    if ($status -ne 0) { throw "Native command failed with exit $status : $Program" }
-}
-$receipt = @{ status='RUNNING'; scope='native Windows build and CTest components'; host=[Environment]::OSVersion.VersionString; architecture=$env:PROCESSOR_ARCHITECTURE; target_architecture='x64'; commands=$commands; limitations=@('This receipt does not substitute for the complete language and stdlib suites.','No other OS or architecture is qualified by this execution.') }
-function Save-Receipt {
-    $destination = Join-Path $buildRoot 'native-Windows-x64-build.json'
-    $temporary = Join-Path $buildRoot ('.native-receipt-' + [Guid]::NewGuid().ToString('N') + '.json')
-    try {
-        $receipt | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $temporary -Encoding UTF8
-        if (Test-Path -LiteralPath $destination) {
-            [System.IO.File]::Replace($temporary, $destination, $null)
-        } else {
-            [System.IO.File]::Move($temporary, $destination)
-        }
-    } finally {
-        if (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary }
+if ($env:OS -ne 'Windows_NT') { throw 'Run on Windows with the Visual Studio 2022 Desktop development with C++ workload.' }
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$python = if ($env:CMOTIVE_PYTHON) { $env:CMOTIVE_PYTHON } else { 'python.exe' }
+if (-not (Get-Command $python -ErrorAction SilentlyContinue)) { throw 'Python 3.10+ must be available (or set CMOTIVE_PYTHON).' }
+if ($PSCmdlet.ParameterSetName -eq 'Legacy' -and $Action -ne 'clean') {
+    if ($BuildDirectory) {
+        throw 'Custom legacy BuildDirectory is retired: architecture, configuration and mode now isolate build trees automatically.'
     }
+    $sdkRoot = (Resolve-Path -LiteralPath $LzmaSdk).Path
+    if (-not $LzmaLibrary) {
+        $names = @('liblzma.lib','lzma.lib','liblzmad.lib','lzmad.lib')
+        $libs = @(Get-ChildItem -LiteralPath (Join-Path $sdkRoot 'lib') -File |
+          Where-Object { $names -contains $_.Name })
+        if ($libs.Count -ne 1) { throw 'Specify -LzmaLibrary explicitly; exactly one candidate .lib is required.' }
+        $LzmaLibrary = $libs[0].FullName
+    }
+    if (-not $StaticLzma -and -not $LzmaRuntime) { throw 'Provide -LzmaRuntime or -StaticLzma.' }
+    $sdk = [ordered]@{
+        format=1; platform=$Platform; configuration=$Configuration
+        parrot_source=(Resolve-Path -LiteralPath $ParrotSource).Path
+        parrot_library=(Resolve-Path -LiteralPath $ParrotLibrary).Path
+        parrot_runtime=(Resolve-Path -LiteralPath $ParrotRuntime).Path
+        lzma_include=(Resolve-Path -LiteralPath (Join-Path $sdkRoot 'include')).Path
+        lzma_library=(Resolve-Path -LiteralPath $LzmaLibrary).Path
+        lzma_static=[bool]$StaticLzma
+        lzma_runtime=if ($StaticLzma) { $null } else { (Resolve-Path -LiteralPath $LzmaRuntime).Path }
+    }
+    $folder = Join-Path $root "windows/sdk/$Platform"
+    New-Item -ItemType Directory -Path $folder -Force | Out-Null
+    $SdkManifest = Join-Path $folder "$Configuration.compat.json"
+    $content = ($sdk | ConvertTo-Json -Depth 4) + [Environment]::NewLine
+    [IO.File]::WriteAllText($SdkManifest,$content,[Text.UTF8Encoding]::new($false))
 }
-# Invalidate a previous PASS before beginning a new native build.
-Save-Receipt
-try {
-    $configure = @('-S',$project,'-B',$buildRoot,'-G','Visual Studio 17 2022','-A','x64',"-DPARROT_SOURCE_DIR=$ParrotSource","-DPARROT_LIBRARY=$ParrotLibrary","-DPARROT_RUNTIME=$ParrotRuntime","-DCMAKE_PREFIX_PATH=$LzmaSdk",'-DCMOTIVE_ENABLE_TESTS=ON')
-    if ($StaticLzma) { $configure += '-DCMOTIVE_LZMA_STATIC=ON' } else { $configure += "-DCMOTIVE_LZMA_RUNTIME=$LzmaRuntime" }
-    Invoke-Recorded 'cmake.exe' $configure
-    Invoke-Recorded 'cmake.exe' @('--build',$buildRoot,'--config','Release','--parallel','4')
-    Invoke-Recorded 'ctest.exe' @('--test-dir',$buildRoot,'-C','Release','--output-on-failure','--no-tests=error')
-    Invoke-Recorded (Join-Path $buildRoot 'bin/CMotiveBCC.exe') @('--version')
-    Invoke-Recorded (Join-Path $buildRoot 'bin/CMotive.exe') @('--version')
-    Invoke-Recorded 'cmake.exe' @('--install',$buildRoot,'--config','Release','--prefix',(Join-Path $buildRoot 'stage'))
-    $receipt.status = 'PASS'
-} catch {
-    $receipt.status = 'FAIL'
-    $receipt.error = $_.Exception.Message
-    throw
-} finally {
-    $receipt.finished_utc = [DateTime]::UtcNow.ToString('o')
-    Save-Receipt
-}
+$arguments = @((Join-Path $root 'tools/windows_vs2022.py'),'--platform',$Platform,
+              '--configuration',$Configuration,'--mode',$Mode,'--action',$Action,
+              '--toolset',$Toolset,'--jobs',"$Jobs")
+if ($SdkManifest) { $arguments += @('--manifest',$SdkManifest) }
+& $python @arguments
+if ($LASTEXITCODE -ne 0) { throw "Windows build driver failed (exit $LASTEXITCODE)." }

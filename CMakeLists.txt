@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(CMotiveInterpreter VERSION 0.9.0 LANGUAGES C)
+project(CMotiveInterpreter VERSION 0.9.1 LANGUAGES C)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
@@ -20,6 +20,23 @@ option(CMOTIVE_ENABLE_TESTS "Build native component tests" ON)
 option(CMOTIVE_ENABLE_SANITIZERS "Instrument CMotive targets with ASan and UBSan" OFF)
 option(CMOTIVE_ALLOW_LZMA_ABI_SHIM "Allow the tested Linux liblzma.so.5 ABI shim without SDK headers" OFF)
 option(CMOTIVE_ENABLE_NETWORK "Build the source-compiled private networking/backend profile" ON)
+option(CMOTIVE_WINDOWS_COMPILE_ONLY "Windows target binaries only; do not execute target tools or produce a runnable distribution" OFF)
+if(CMOTIVE_WINDOWS_COMPILE_ONLY)
+    if(NOT WIN32)
+        message(FATAL_ERROR "CMOTIVE_WINDOWS_COMPILE_ONLY is a Windows cross-target build option")
+    endif()
+    if(CMOTIVE_ENABLE_TESTS)
+        message(FATAL_ERROR "Compile-only builds cannot execute target-generated test fixtures; set CMOTIVE_ENABLE_TESTS=OFF")
+    endif()
+endif()
+if(WIN32 AND CMOTIVE_ENABLE_NETWORK)
+    message(FATAL_ERROR "The locked provider build/verification and all network adapters are not yet Windows-qualified. Select the explicitly limited core profile with -DCMOTIVE_ENABLE_NETWORK=OFF; full provider portability remains a release gate.")
+endif()
+if(MSVC AND CMAKE_C_COMPILER_ID STREQUAL "MSVC")
+    # stdatomic.h is used by the runtime; modern VS 2022 requires this opt-in.
+    # clang-cl instead uses its own C11 atomics implementation.
+    add_compile_options(/experimental:c11atomics)
+endif()
 set(CMOTIVE_NETWORK_PREFIX "${CMAKE_CURRENT_SOURCE_DIR}/3rd_party/install" CACHE PATH "Private source-built networking SDK")
 if(CMOTIVE_ENABLE_SANITIZERS)
     if(MSVC)
@@ -224,6 +241,7 @@ target_link_libraries(build-tool-images PRIVATE cmotive_core)
 cmotive_stage_runtime(CMotive)
 cmotive_stage_runtime(CMotiveBCC)
 cmotive_stage_runtime(build-tool-images)
+if(NOT CMOTIVE_WINDOWS_COMPILE_ONLY)
 set(CMOTIVE_TOOL_IMAGES "${CMAKE_BINARY_DIR}/libexec/CMotive.exz" "${CMAKE_BINARY_DIR}/libexec/CMotiveBCC.exz")
 add_custom_command(OUTPUT ${CMOTIVE_TOOL_IMAGES}
     COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_BINARY_DIR}/libexec"
@@ -262,6 +280,12 @@ install(DIRECTORY stdlib/ DESTINATION share/cmotive/stdlib FILES_MATCHING
     PATTERN "*.HMOT" PATTERN "*.HMTV" PATTERN "*.CMOT" PATTERN "*.CMTV" PATTERN "*.json" PATTERN "*.md")
 install(FILES LICENSE DESTINATION share/cmotive/licenses)
 install(DIRECTORY licenses/ DESTINATION share/cmotive/licenses)
+else()
+    # The target compiler/VM binaries are useful for a cross-build check, but
+    # their mandatory command images and libraries have NOT been produced.
+    # Fail install explicitly instead of shipping an incomplete executable.
+    install(CODE "message(FATAL_ERROR \"Compile-only Windows build: install requires execution on the intended Windows target.\")")
+endif()
 
 if(CMOTIVE_ENABLE_TESTS)
     enable_testing()

@@ -1,6 +1,6 @@
 # CMotive-C-Frontend: interpreter phase two
 
-Version **0.9.0-dev — interpreter phase two**. This development release implements the isolated CMotive
+Version **0.9.1-dev — interpreter phase two**. This development release implements the isolated CMotive
 interpreter profile using the supplied **Parrot 8.2 VM**. Its production status
 is determined by executed evidence in `PRODUCTION-READINESS.json`, rather than
 by a release name or iteration count. Read `VERIFICATION.md` for the tested
@@ -46,11 +46,11 @@ It requires compatible glibc, libm, system `liblzma.so.5`, `libstdc++.so.6` and
 common library even though CMotive's adapter uses ICU's C API. The included
 Apache SDK also requires the system `libcrypt.so.1` ABI.
 
-This bundle was built and exercised on Debian 13 with glibc 2.41 and GCC 14.2.0.
-Read-only inspection of all 122 shipped ELF paths (75 distinct file contents)
-observed required symbol versions through **GLIBC_2.38**, **GLIBCXX_3.4.30**,
-**CXXABI_1.3.9** and **GCC_3.0**. These are observed symbol-version lower bounds;
-they do not establish compatibility with every other distribution. Rebuild
+The inherited 0.9.0 provider/runtime set was built on Debian 13 with glibc 2.41
+and GCC 14.2.0. Its historical inspection covered 122 ELF paths (75 distinct
+contents), with symbol versions through GLIBC_2.38, GLIBCXX_3.4.30,
+CXXABI_1.3.9 and GCC_3.0. A current archive needs its own measured loader and
+relocation report; historical bounds do not qualify a newly packaged runtime. Rebuild
 from source when the destination cannot satisfy the required ABIs. Native
 Windows, macOS and ARM execution requires its own build and qualification
 receipt.
@@ -146,8 +146,9 @@ parallel native execution; blocking host IO can block cooperative tasks.
 
 ## Typed formatted output
 
-This release adds multiple checked conversions, dynamic width and precision,
-and a managed `Sys::IO::FormatArguments` collection. Signed and unsigned 64-bit
+The typed output API supports multiple checked conversions, dynamic width and
+precision, and a managed `Sys::IO::FormatArguments` collection. Version 0.9.1
+adds numbered value, width and precision operands, including repeated values. Signed and unsigned 64-bit
 integers, Double, genuine extended-precision Ldouble and managed strings retain
 their types at the VM boundary. A request accepts at most 32 total typed slots,
 including dynamic width/precision operands, and a 4,096-byte format; all format, count, type and destination-capacity checks
@@ -155,8 +156,8 @@ finish before formatted bytes are committed.
 
 Bare implicit `cout.expect(format).write(...)` supports zero or multiple values.
 The existing one-value path keeps its legacy formatting rules. After a program
-imports the ordinary `Sys::IO::cout`, use `ExpectValues(...).write(&arguments)`
-or `WriteFormat(format, &arguments)` for the new collection API. The library also
+imports the ordinary `Sys::IO::cout`, use `stream.ExpectValues(format); stream.write(&arguments)`
+or `stream.WriteFormat(format, &arguments)` for the new collection API. The library also
 exports `Formatter.Printf`/`Sprintf` and Sys IO/Stdio collection overloads, which
 work with separately compiled, header-free consumers.
 
@@ -169,8 +170,11 @@ leave external output partially written; the staging guarantee applies to
 validation failures. Width and string precision count bytes, including for UTF-8.
 
 See `docs/FORMATTED-OUTPUT.md` for examples, conversion rules, error behavior and
-the exact legacy/new API distinction. Positional formats, `%n`, raw native
-addresses and arbitrary native varargs are not provided by this API.
+the exact legacy/new API distinction. `%2$s:%1$d:%1$d` selects and reuses
+typed arguments; `%3$*1$.*2$f` selects a value plus width and precision. Mixed
+numbering, missing positions and incompatible reuse fail before output. The
+`%n` writeback conversion, raw native addresses and arbitrary native varargs
+are outside this API.
 
 ## Libraries, linking and native-edition isolation
 
@@ -258,10 +262,9 @@ make PARROT_SRC=/absolute/path/to/parrot-master
 make PARROT_SRC=/absolute/path/to/parrot-master stdlib
 ```
 
-CMake/CTest, native presets and a Windows PowerShell build entry point are also
-provided. They require a matching native Parrot SDK. CMake and other native
-operating systems were unavailable here, so providing those files is not a
-claim that those builds passed. `tools/qualify_native.py` retains actual native
+A checked-in Visual Studio 2022 solution, architecture/configuration-isolated
+CMake presets and a Windows PowerShell/Python build entry point are provided.
+See [Windows build candidate](windows/README.md). They require architecture-matched SDKs. The limited core CMake graph has been tested on Linux; Windows and other native OS/architecture builds remain unverified. Providing the Windows solution is not a claim that those builds passed. `tools/qualify_native.py` retains actual native
 build/install/relocation results, source snapshots, host probes, CTest results and
 semantic-suite logs. It refuses to treat a cross build, skipped required test,
 renamed binary or status-only receipt as native execution evidence. Read

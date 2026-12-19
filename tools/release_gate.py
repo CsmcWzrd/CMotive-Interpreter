@@ -93,11 +93,11 @@ def source_fingerprint():
               p.suffix.upper() in {'.CMOT', '.CMTV', '.HMOT', '.HMTV'}]
     paths += [ROOT/name for name in ('Makefile', 'CMakeLists.txt',
               'tools/bootstrap.sh', 'tools/build_parrot.sh', 'CMakePresets.json',
-              'tools/build_native.ps1', 'tools/apply_parrot_patches.pl',
+              'tools/build_native.ps1', 'tools/windows_vs2022.py', 'tools/apply_parrot_patches.pl',
               'vendor/parrot-runtime-patches.json')]
     paths += list((ROOT/'vendor').glob('*.zip'))
     paths += list((ROOT/'vendor').glob('*.patch'))
-    paths += platform_evidence.phase2_product_inputs(ROOT)
+    paths += platform_evidence.phase2_product_inputs(ROOT) + platform_evidence.windows_layout_inputs(ROOT)
     base = ROOT/'3rd_party'
     if base.is_dir():
         paths += [p for p in base.iterdir() if p.is_file() and p.suffix in {'.json', '.py', '.sh', '.txt', '.md', '.c', '.patch'}]
@@ -455,6 +455,11 @@ def sanitizer_pin_errors(report, expected_sonames, label):
     return []
 
 
+def windows_snapshot_inputs():
+    return ("tools/windows_vs2022.py",) + tuple(
+        p.relative_to(ROOT).as_posix() for p in platform_evidence.windows_layout_inputs(ROOT))
+
+
 def sanitized_command_errors(report, source_id, test_id, binaries, components):
     label = 'sanitized-commands.json'
     errors = []
@@ -474,7 +479,7 @@ def sanitized_command_errors(report, source_id, test_id, binaries, components):
         errors.append(label + ': runtime differs from the instrumented component qualification')
     required = ('tools/qualify_sanitized_commands.py', 'tools/release_gate.py',
                 'src/compiler.c', 'src/host_bridge.c', 'src/host_services.c',
-                'src/driver.c', 'vendor/parrot-runtime-patches.json') + BACKEND_SNAPSHOT_INPUTS
+                'src/driver.c', 'vendor/parrot-runtime-patches.json') + BACKEND_SNAPSHOT_INPUTS + windows_snapshot_inputs()
     errors += check_manifest(report.get('snapshot_input_sha256'), required, label)
     errors += retained_manifest_errors(report.get('snapshot_directory'), report.get('snapshot_input_sha256'), required, label + ': snapshot inputs')
     suites = report.get('suites', [])
@@ -650,11 +655,27 @@ def clean_build_errors(report, source_id, test_id, binaries):
                     errors += check_manifest(loaded, set(loaded), label + ': freshly loaded private dependencies')
                     log = safe_report_path(row.get('log'))
                     observed = {}
-                    if log is not None:
+                    snapshot_root = retained_path(directory)
+                    private_root = snapshot_root / '3rd_party/install/lib' if snapshot_root is not None else None
+                    if (log is not None and sha(log) == row.get('log_sha256') and
+                            command.get('exit') == 0 and command.get('status') == 'PASS' and
+                            command.get('log') == row.get('log') and
+                            command.get('log_sha256') == row.get('log_sha256')):
                         for soname, resolved in re.findall(r'^\s*(\S+)\s*=>\s*(.*?)\s+\(0x[0-9a-fA-F]+\)\s*$', log.read_text(errors='replace'), re.MULTILINE):
                             if not any(soname == stem or soname.startswith(stem + '.') for stem in stems):
                                 continue
-                            path = retained_path(resolved)
+                            # ldd preserves $ORIGIN/../ spellings. Normalize
+                            # only authenticated absolute observations; receipt
+                            # paths retain the generic lexical traversal ban.
+                            path = None
+                            if Path(resolved).is_absolute() and '\\' not in resolved:
+                                try:
+                                    candidate = Path(resolved).resolve(strict=True)
+                                    if (private_root is not None and candidate.is_file() and
+                                            candidate.is_relative_to(private_root)):
+                                        path = candidate
+                                except (OSError, ValueError, RuntimeError):
+                                    pass
                             if soname in observed or path is None:
                                 errors.append(label + ': duplicate or external private dependency in loader output')
                             else:
@@ -705,7 +726,7 @@ def race_receipt_errors(report, source_id, test_id, binaries):
         if report.get(flag) is not True:
             errors.append(label + ': ' + flag + ' not established')
     required_inputs = ('tools/qualify_race.py', 'tools/release_gate.py', 'src/compiler.c',
-                       'src/host_services.c', 'src/host_bridge.c', 'vendor/parrot-runtime-patches.json') + BACKEND_SNAPSHOT_INPUTS
+                       'src/host_services.c', 'src/host_bridge.c', 'vendor/parrot-runtime-patches.json') + BACKEND_SNAPSHOT_INPUTS + windows_snapshot_inputs()
     errors += check_manifest(report.get('snapshot_input_sha256'), required_inputs, label)
     errors += retained_manifest_errors(report.get('snapshot_directory'), report.get('snapshot_input_sha256'), required_inputs, label + ': copied inputs')
     errors += retained_manifest_errors(report.get('snapshot_directory'), report.get('artifact_sha256'), BINARY_PATHS, label + ': artifacts')
@@ -1112,12 +1133,12 @@ def evaluate():
         'implemented_source_compatibility': [
             'Class-value arrays with initialized-prefix ownership, checked aliases and copy/assignment semantics.',
             'Dynamic/Type managed opaque aliases, flat nested class declarations, untyped New(), and $Class out-of-class method definitions.',
-            'Typed multiple-conversion output with dynamic width/precision and managed FormatArguments through separately compiled Sys libraries.',
+            'Typed multiple-conversion output with sequential or numbered argument selection, dynamic width/precision and managed FormatArguments through separately compiled Sys libraries.',
         ],
         'source_compatibility_execution_current': compatibility_current,
         'execution_profile_differences': [
             'Managed tasks are cooperatively scheduled rather than simultaneously executing callbacks on native OS threads.',
-            'Formatted output supports at most 32 typed values and a 4096-byte format, with sequential conversions and dynamic width/precision. Positional formats, unrestricted native variadics and matching general variadic input are not implemented; legacy single-value formatting retains its separate rules.',
+            'Formatted output supports at most 32 typed values, 32 conversions and a 4096-byte format, with sequential or positional conversions and dynamic width/precision. Unrestricted native variadics and matching general variadic input are not implemented; legacy single-value formatting retains its separate rules.',
         ],
         'audit': 'docs/ORIGINAL-LANGUAGE-BOUNDARIES.md',
         'example_inventory': 'docs/ORIGINAL-EXAMPLE-INVENTORY.md',
@@ -1144,7 +1165,7 @@ def evaluate():
             'evidence_errors': race_errors,
         }})
     return {
-        'version': '0.9.0-dev', 'status': 'NOT_GA' if blockers else 'GA',
+        'version': '0.9.1-dev', 'status': 'NOT_GA' if blockers else 'GA',
         'production_ready': not blockers, 'evidence_fresh': not errors,
         'source_fingerprint': source_id, 'test_fingerprint': test_fingerprint(),
         'binary_sha256': current_binary_hashes(),

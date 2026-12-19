@@ -4944,6 +4944,30 @@ static void emit_class_array_helpers(Ctx*c,Emit*e) {
         "done:\n    .return ()\n.end\n\n");
 }
 
+/* Array element access needs a checked index, not a fresh managed pointer.
+ * Keep offset's lifetime and inclusive arithmetic checks before rejecting the
+ * one-past element. Address-producing expressions still use the offset helper. */
+static void emit_array_access_helper(Ctx*c,Emit*e,int write) {
+    out(e,".sub '%s_%s'\n    .param pmc p\n    .param int delta\n",
+        c->helper,write?"set":"get");
+    if(write)out(e,"    .param pmc value\n");
+    out(e,"    if_null p, bad_pointer\n"
+        "    $P0 = p['__data']\n    if_null $P0, bad_pointer\n"
+        "    $P2 = getprop $P0, '__cm_owner'\n    if_null $P2, check_dead\n"
+        "    $I3 = $P2['__deleted']\n    if $I3 goto deleted\n"
+        "check_dead:\n    $P2 = getprop $P0, '__cm_dead'\n    if_null $P2, live\n"
+        "    $I3 = $P2\n    if $I3 goto deleted\n"
+        "live:\n    $I0 = p['__offset']\n    $I1 = elements $P0\n"
+        "    $I2 = neg $I0\n    if delta < $I2 goto bad_pointer\n"
+        "    $I2 = $I1 - $I0\n    if delta > $I2 goto bad_pointer\n"
+        "    $I0 = $I0 + delta\n    if $I0 >= $I1 goto bad_access\n");
+    if(write)out(e,"    $P0[$I0] = value\n    .return ()\n");
+    else out(e,"    $P2 = $P0[$I0]\n    .return ($P2)\n");
+    out(e,"deleted:\n    die 'use after Delete'\n"
+        "bad_pointer:\n    die 'pointer outside managed allocation'\n"
+        "bad_access:\n    die 'array %s out of bounds'\n.end\n\n",write?"write":"read");
+}
+
 static void emit_helpers(Ctx*c) {
     Emit e;
     emit_setup(c, &e, NULL, NULL);
@@ -4973,8 +4997,8 @@ static void emit_helpers(Ctx*c) {
     out(&e, ".sub '%s_ptr'\n    .param pmc data\n    .param int offset\n    $P0 = new ['Hash']\n    $P0['__data'] = data\n    $P0['__offset'] = offset\n    .return ($P0)\n.end\n\n", c->helper);
     out(&e, ".sub '%s_array'\n    .param int n\n    .param int pointers\n    if n < 0 goto bad\n    if n > 1048576 goto bad\n    $P0 = new ['ResizablePMCArray']\n    $I0 = 0\n    null $P1\nagain:\n    if $I0 >= n goto done\n    if pointers goto ptr\n    $P0[$I0] = 0\n    goto next\nptr:\n    $P0[$I0] = $P1\nnext:\n    inc $I0\n    goto again\ndone:\n    .return ($P0)\nbad:\n    die 'invalid array length'\n.end\n\n", c->helper);
     out(&e, ".sub '%s_offset'\n    .param pmc p\n    .param int delta\n    if_null p, bad\n    $P0 = p['__data']\n    if_null $P0, bad\n    $P2 = getprop $P0, '__cm_owner'\n    if_null $P2, check_dead\n    $I3 = $P2['__deleted']\n    if $I3 goto deleted\ncheck_dead:\n    $P2 = getprop $P0, '__cm_dead'\n    if_null $P2, live\n    $I3 = $P2\n    if $I3 goto deleted\nlive:\n    $I0 = p['__offset']\n    $I1 = elements $P0\n    $I2 = neg $I0\n    if delta < $I2 goto bad\n    $I2 = $I1 - $I0\n    if delta > $I2 goto bad\n    $I0 = $I0 + delta\n    $P1 = '%s_ptr'($P0, $I0)\n    .return ($P1)\ndeleted:\n    die 'use after Delete'\nbad:\n    die 'pointer outside managed allocation'\n.end\n\n", c->helper, c->helper);
-    out(&e, ".sub '%s_get'\n    .param pmc p\n    .param int delta\n    $P1 = '%s_offset'(p, delta)\n    $P0 = $P1['__data']\n    $I0 = $P1['__offset']\n    $I1 = elements $P0\n    if $I0 >= $I1 goto bad\n    $P2 = $P0[$I0]\n    .return ($P2)\nbad:\n    die 'array read out of bounds'\n.end\n\n", c->helper, c->helper);
-    out(&e, ".sub '%s_set'\n    .param pmc p\n    .param int delta\n    .param pmc value\n    $P1 = '%s_offset'(p, delta)\n    $P0 = $P1['__data']\n    $I0 = $P1['__offset']\n    $I1 = elements $P0\n    if $I0 >= $I1 goto bad\n    $P0[$I0] = value\n    .return ()\nbad:\n    die 'array write out of bounds'\n.end\n\n", c->helper, c->helper);
+    emit_array_access_helper(c,&e,0);
+    emit_array_access_helper(c,&e,1);
     out(&e, ".sub '%s_ptreq'\n    .param pmc a\n    .param pmc b\n    $I0 = issame a, b\n    if $I0 goto yes\n    a = '%s_canonical_pointer'(a)\n    b = '%s_canonical_pointer'(b)\n    if_null a, no\n    if_null b, no\n    $S0 = typeof a\n    if $S0 != 'Hash' goto no\n    $S0 = typeof b\n    if $S0 != 'Hash' goto no\n    $I1 = exists a['__data']\n    unless $I1 goto no\n    $I1 = exists b['__data']\n    unless $I1 goto no\n    $P0 = a['__data']\n    $P1 = b['__data']\n    $I1 = issame $P0, $P1\n    unless $I1 goto no\n    $I1 = a['__offset']\n    $I2 = b['__offset']\n    if $I1 != $I2 goto no\nyes:\n    .return (1)\nno:\n    .return (0)\n.end\n\n", c->helper, c->helper, c->helper);
     out(&e, ".sub '%s_alive'\n    .param pmc p\n    if_null p, null_object\n    $I0 = p['__deleted']\n    if $I0 goto deleted\n    .return ()\nnull_object:\n    die 'null object reference'\ndeleted:\n    die 'use after Delete'\n.end\n\n", c->helper);
     /* Validate source-level lifetime properties before entering the native
@@ -4992,7 +5016,15 @@ static void emit_helpers(Ctx*c) {
         "    '%s_offset'($P3,0)\nnext:\n    inc $I1\n    goto again\n"
         "bad:\n    die 'invalid managed format argument collection'\ndone:\n    .return ()\n.end\n\n",
         c->helper,c->helper,(unsigned)CM_HOST_MAX_FORMAT_ARGS,c->helper,c->helper);
-    out(&e, ".sub '%s_udiv'\n    .param int a\n    .param int b\n    .param int remainder\n    unless b goto bad\n    $I0 = 0\n    $I1 = 0\n    $I2 = 63\nagain:\n    $I3 = islt $I1, 0\n    shl $I1, $I1, 1\n    lsr $I4, a, $I2\n    band $I4, $I4, 1\n    bor $I1, $I1, $I4\n    if $I3 goto subtract\n    bxor $I5, $I1, -9223372036854775808\n    bxor $I6, b, -9223372036854775808\n    if $I5 < $I6 goto next\nsubtract:\n    sub $I1, $I1, b\n    shl $I4, 1, $I2\n    bor $I0, $I0, $I4\nnext:\n    dec $I2\n    if $I2 >= 0 goto again\n    if remainder goto rem\n    .return ($I0)\nrem:\n    .return ($I1)\nbad:\n    die 'division by zero'\n.end\n\n", c->helper);
+    /* The signed VM operation is exact when both unsigned operands fit in
+     * INTVAL. In this branch q*b cannot exceed a, so the remainder product
+     * cannot overflow either. Retain the full-width algorithm otherwise. */
+    out(&e, ".sub '%s_udiv'\n    .param int a\n    .param int b\n    .param int remainder\n"
+        "    unless b goto bad\n    if a < 0 goto full_width\n    if b < 0 goto full_width\n"
+        "    div $I0, a, b\n    unless remainder goto small_quotient\n"
+        "    mul $I1, $I0, b\n    sub $I1, a, $I1\n    .return ($I1)\n"
+        "small_quotient:\n    .return ($I0)\n"
+        "full_width:\n    $I0 = 0\n    $I1 = 0\n    $I2 = 63\nagain:\n    $I3 = islt $I1, 0\n    shl $I1, $I1, 1\n    lsr $I4, a, $I2\n    band $I4, $I4, 1\n    bor $I1, $I1, $I4\n    if $I3 goto subtract\n    bxor $I5, $I1, -9223372036854775808\n    bxor $I6, b, -9223372036854775808\n    if $I5 < $I6 goto next\nsubtract:\n    sub $I1, $I1, b\n    shl $I4, 1, $I2\n    bor $I0, $I0, $I4\nnext:\n    dec $I2\n    if $I2 >= 0 goto again\n    if remainder goto rem\n    .return ($I0)\nrem:\n    .return ($I1)\nbad:\n    die 'division by zero'\n.end\n\n", c->helper);
     out(&e, ".sub '%s_uprint'\n    .param int value\n    .param int newline\n    $S0 = \"\"\nagain:\n    $I0 = '%s_udiv'(value, 10, 1)\n    $I0 += 48\n    $S1 = chr $I0\n    concat $S0, $S1, $S0\n    value = '%s_udiv'(value, 10, 0)\n    if value goto again\n    print $S0\n    unless newline goto done\n    print \"\\n\"\ndone:\n    .return ()\n.end\n\n", c->helper, c->helper, c->helper);
     out(&e, ".sub '%s_print'\n    .param pmc p\n    .param int newline\n    .param int byte_mode\n    $I0 = 0\nagain:\n    $P0 = '%s_get'(p, $I0)\n    $I1 = $P0\n    unless byte_mode goto decoded\n    band $I1, $I1, 255\ndecoded:\n    unless $I1 goto done\n    $S0 = chr $I1\n    print $S0\n    inc $I0\n    goto again\ndone:\n    unless newline goto endprint\n    print \"\\n\"\nendprint:\n    .return ()\n.end\n\n", c->helper, c->helper);
     out(&e,".sub '%s_new_array'\n    .param int count\n    .param int pointers\n"

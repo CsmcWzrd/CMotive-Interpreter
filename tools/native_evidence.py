@@ -627,6 +627,15 @@ def phase2_test_inputs(root):
                   and p.suffix not in {".pyc", ".pyo"} and "__pycache__" not in p.parts)
 
 
+def windows_layout_inputs(root):
+    """Checked-in Windows solution inputs; never retain local SDK manifests."""
+    root = Path(root)
+    names = ("CMotive-Interpreter.sln", "windows/CMotive-Interpreter.vcxproj",
+             "windows/CMotive-Interpreter.vcxproj.filters", "windows/README.md",
+             "windows/sdk/SDK.template.json", "windows/sdk/.gitignore")
+    return [root / name for name in names]
+
+
 def input_files(root):
     """The retained source/test snapshot deliberately excludes generated products."""
     root = Path(root)
@@ -647,7 +656,7 @@ def input_files(root):
     # logs/provenance contain old absolute paths and are separate evidence;
     # generated SDK binaries receive their own measured identity below.
     paths += _network_build_module().source_inputs(root)
-    paths += phase2_product_inputs(root) + phase2_test_inputs(root)
+    paths += phase2_product_inputs(root) + phase2_test_inputs(root) + windows_layout_inputs(root)
     return sorted(set(path for path in paths if path.is_file()))
 
 

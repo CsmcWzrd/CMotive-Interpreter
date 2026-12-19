@@ -91,6 +91,38 @@ Int32 main () {
   Printf("[%*.*f] %c\\n", &values); Return 0;
 }''', expected=b"[   1.250] A\n")
 
+    def test_numbered_collection_fields_reorder_and_reuse_values(self):
+        self.run_source('''Plugin Sys::IO;
+Int32 main () {
+  values : FormatArguments; formatter : Formatter;
+  values.Add((Int)8).Add((Int)2).Add(1.25);
+  If (formatter.Printf("[%3$*1$.*2$f]|%3$.*2$f\\n",&values) != 16) { Return 1; }
+  text : FormatArguments; text.Add((Int)7).Add("ready");
+  buffer : Char[32];
+  If (formatter.Sprintf(buffer,"%2$s:%1$d:%1$d",&text) != 9) { Return 2; }
+  Println(buffer); Return 0;
+}''', expected=b"[    1.25]|1.25\nready:7:7\n")
+
+    def test_numbered_expect_validation_preserves_stream_state(self):
+        self.run_source('''Plugin Sys::IO;
+Int32 main () {
+  values : FormatArguments; values.Add((Int)7).Add("ready");
+  stream : OStream; stream.ExpectValues("%2$s/%1$d|"); stream.write(&values);
+  caught : Int32 = 0;
+  Try { stream.ExpectValues("%2$s"); } Catchall { caught = 1; }
+  If (caught != 1) { Return 1; }
+  stream.write(&values);
+  Try { stream.ExpectValues("%1$d %d"); } Catchall { caught = 2; }
+  If (caught != 2) { Return 2; }
+  stream.write(&values);
+  Try { stream.ExpectValues("%1$*1$f"); } Catchall { caught = 3; }
+  If (caught != 3) { Return 3; }
+  stream.write(&values);
+  Try { stream.ExpectValues("%1$d/%1$s"); } Catchall { caught = 4; }
+  If (caught != 4) { Return 4; }
+  stream.write(&values); Return 0;
+}''', expected=b"ready/7|ready/7|ready/7|ready/7|ready/7|")
+
     def test_embedded_nul_character_has_exact_byte_count(self):
         self.run_source('''Plugin Sys::IO;
 Int32 main () {
@@ -326,6 +358,19 @@ Int32 main () {
   If (Sys::Stdio::sprintf(buffer,"%d:%s",&values) != 9) { Return 2; }
   Sys::Stdio::printf("|%d:%s",&values); Return 0;
 }''', expected=b"42:linked|42:linked|42:linked|42:linked", links=(library,), include=False)
+        self.run_source('''Package Consumer;
+Fptr Int32 Output fmt : Char* values : Const Sys::IO::FormatArguments* ();
+Int32 main () {
+  values : Sys::IO::FormatArguments; values.Add((Int)42).Add("linked");
+  callback : Output = Sys::IO::Printf;
+  If (callback("%2$s:%1$d:%2$s|",&values) != 17) { Return 1; }
+  formatter : Sys::IO::Formatter; buffer : Char[32];
+  If (formatter.Sprintf(buffer,"%2$s:%1$d:%1$d",&values) != 12) { Return 2; }
+  Sys::IO::Print(buffer);
+  stream : Sys::IO::OStream; stream.ExpectValues("|%2$s/%1$d"); stream.write(&values);
+  If (Sys::Stdio::sprintf(buffer,"%1$d/%2$s",&values) != 9) { Return 3; }
+  Sys::Stdio::printf("|%2$s:%1$d",&values); Return 0;
+}''', expected=b"linked:42:linked|linked:42:42|linked/42|linked:42", links=(library,), include=False)
 
 
 if __name__ == "__main__":

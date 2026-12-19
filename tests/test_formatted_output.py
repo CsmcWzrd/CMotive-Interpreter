@@ -105,6 +105,84 @@ class FormattedOutput(unittest.TestCase):
             Return n==''' + str(len(expected.encode("utf-8"))) + '''?0:1;
         }''', expected)
 
+    def test_positional_values_reorder_reuse_and_evaluate_once(self):
+        self.execute('''Trace:I32=0;
+        Char* Format(){Trace=Trace*10+1;Return "%2$d/%1$d/%2$d\\n";}
+        I32 Value mark:I32 result:I32(){Trace=Trace*10+mark;Return result;}
+        I32 main(){
+            cout.expect(Format()).write(Value(2,7),Value(3,9));
+            If(Trace!=123){Return 1;}Println(Trace);Return 0;
+        }''', "9/7/9\n123\n")
+
+    def test_positional_width_precision_and_shared_operand(self):
+        self.execute('''I32 main(){
+            cmotive_sys_io_format_values("[%3$*1$.*2$f]|%3$.*2$f\\n",8,2,1.25);
+            cmotive_sys_io_format_values("[%3$0*1$.*2$f]\\n",-10,-1,1.25);
+            cmotive_sys_io_format_values("[%1$*1$d]|%1$.*1$d\\n",5);
+            Return 0;
+        }''', "[    1.25]|1.25\n[1.250000  ]\n[    5]|00005\n")
+
+    def test_positional_typed_boundaries_and_embedded_zero(self):
+        self.execute('''I32 main(){
+            buffer:Char[8];
+            If(cmotive_sys_io_sprintf_values(buffer,"%1$c:%1$c",0)!=3){Return 1;}
+            If(buffer[0]!=0||buffer[1]!=':'||buffer[2]!=0||buffer[3]!=0){Return 2;}
+            cmotive_sys_io_format_values("%2$.0Lf|%1$#x|%2$.0Lf\\n",18446744073709551615ULL,9007199254740993.0L);
+            cmotive_sys_io_format_values("%%[%01$d]%%\\n",7);
+            cmotive_sys_io_format_values("%1$d:%1$c|%2$c:%2$u\\n",65,(Uint)66);
+            Return 0;
+        }''', "9007199254740993|0xffffffffffffffff|9007199254740993\n%[7]%\n65:A|B:66\n")
+
+    def test_positional_syntax_validation_rejects_incompatible_reused_kinds(self):
+        for form in ("%1$d/%1$s", "%1$d/%1$u", "%1$*1$f", "%1$.*1$s"):
+            with self.subTest(format=form):
+                self.caught_without_output('cmotive_sys_io_validate_values_format("' + form + '");')
+
+    def test_positional_invalid_selectors_and_mixed_modes_write_nothing(self):
+        formats = ("%0$d", "%33$d", "%999999999999999999999999$d", "%$d",
+                   "%1$d %d", "%d %1$d", "%1$*d", "%*1$d", "%1$.*d", "%.*1$d",
+                   "%1$*0$d", "%1$.*33$d", "%2$d", "%1$d %3$d", "%1$%")
+        for form in formats:
+            with self.subTest(format=form):
+                self.caught_without_output('cmotive_sys_io_format_values("prefix:' + form + '",1,2,3);')
+
+    def test_positional_type_count_and_capacity_failures_are_transactional(self):
+        operations = (
+            'cmotive_sys_io_sprintf_values(buffer,"%1$d:%1$u",7);',
+            'cmotive_sys_io_sprintf_values(buffer,"%1$s:%1$d","valid");',
+            'cmotive_sys_io_sprintf_values(buffer,"%1$*1$f",7);',
+            'cmotive_sys_io_sprintf_values(buffer,"%2$d/%1$d",7);',
+            'cmotive_sys_io_sprintf_values(buffer,"%1$d",7,8);',
+            'cmotive_sys_io_sprintf_values(buffer,"%2$*1$s",(Uint)8,"valid");',
+            'cmotive_sys_io_sprintf_values(buffer,"%2$.*1$s",1048577,"valid");',
+            'cmotive_sys_io_sprintf_values(buffer,"%1$s/%1$s","too large");',
+        )
+        for operation in operations:
+            with self.subTest(operation=operation):
+                self.caught_without_output(operation, setup='buffer:Char[8]="stable";buffer[7]=\'Z\';',
+                    after="If(buffer[0]!='s'||buffer[1]!='t'||buffer[2]!='a'||buffer[3]!='b'||buffer[4]!='l'||buffer[5]!='e'||buffer[6]!=0||buffer[7]!='Z'){Return 92;}")
+
+    def test_positional_aliases_are_snapshotted_before_destination_write(self):
+        self.execute('''I32 main(){
+            buffer:Char[64]="saved";
+            If(cmotive_sys_io_sprintf_values(buffer,"%1$s/%1$s",buffer)!=11){Return 1;}
+            Println(buffer);
+            format:Char[64]="%2$s:%1$d:%2$s";
+            If(cmotive_sys_io_sprintf_values(format,format,7,"text")!=11){Return 2;}
+            Println(format);Return 0;
+        }''', "saved/saved\ntext:7:text\n")
+
+    def test_positional_maximum_slots_and_conversion_budget(self):
+        form = ",".join("%" + str(i) + "$d" for i in range(32, 0, -1))
+        values = ",".join(str(i) for i in range(32))
+        expected = ",".join(str(i) for i in range(31, -1, -1))
+        self.execute('I32 main(){cmotive_sys_io_format_values("' + form + '\\n",' + values + ');Return 0;}', expected + "\n")
+        self.execute('I32 main(){cmotive_sys_io_format_values("' + "%1$d" * 32 + '",7);Return 0;}', "7" * 32)
+        self.caught_without_output('cmotive_sys_io_format_values("' + "%1$d" * 33 + '",7);')
+
+    def test_positional_format_does_not_change_the_legacy_single_value_route(self):
+        self.caught_without_output('cout.expect("%1$d").write(7);')
+
     def test_zero_tail_direct_literal_and_empty_format(self):
         self.execute('''I32 main(){
             If(cmotive_sys_io_format_values("")!=0){Return 1;}
