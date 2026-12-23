@@ -575,6 +575,24 @@ class NativeEvidenceTests(unittest.TestCase):
                 native.native_binary_identity(path)
         self.assertEqual([native.architecture(x) for x in ("armv6l", "armv7l", "armv8l")], ["arm"] * 3)
 
+    def test_windows_os_identity_rejects_emulation_and_unknown_native_machine(self):
+        for machine, os_arch, pointer in (
+                ("AMD64", "aarch64", 8), ("x86", "x86_64", 4),
+                ("ARM", "aarch64", 4), ("ARM64", "", 8)):
+            with self.subTest(machine=machine, os_arch=os_arch):
+                with mock.patch.object(native.platform, "system", return_value="Windows"),                      mock.patch.object(native.platform, "machine", return_value=machine),                      mock.patch.object(native.struct, "calcsize", return_value=pointer),                      mock.patch.object(native, "windows_os_architecture", return_value=os_arch):
+                    host = native.host_identity()
+                self.assertTrue(native.host_errors(host))
+        for machine, arch, pointer in (
+                ("AMD64", "x86_64", 8), ("x86", "x86", 4),
+                ("ARM", "arm", 4), ("ARM64", "aarch64", 8)):
+            with self.subTest(machine=machine):
+                with mock.patch.object(native.platform, "system", return_value="Windows"),                      mock.patch.object(native.platform, "machine", return_value=machine),                      mock.patch.object(native.struct, "calcsize", return_value=pointer),                      mock.patch.object(native, "windows_os_architecture", return_value=arch):
+                    host = native.host_identity()
+                self.assertEqual(native.host_errors(host), [])
+                del host["os_native_architecture"]
+                self.assertTrue(native.host_errors(host))
+
     def test_library_command_archive_kind_and_padding_are_checked(self):
         path = self.fixture.work / "synthetic.exz"
         path.write_bytes(archive_bytes(False))

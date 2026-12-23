@@ -15,6 +15,7 @@ import sys
 import tempfile
 import unicodedata
 import unittest
+from unittest.mock import patch
 
 from native_tools import command_path
 
@@ -34,6 +35,10 @@ class UnicodeServices(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.directory=Path(temporary.name)
         self.sequence=0
+        # Only reuse bytecode for byte-identical generated query source within
+        # this isolated test method. Each query still launches a fresh VM and
+        # checks every oracle outcome. Other compiler tests are unchanged.
+        self.query_archives={}
 
     def compile(self,body,*,headers=True):
         self.sequence+=1
@@ -65,8 +70,8 @@ class UnicodeServices(unittest.TestCase):
                "lower":("LowerSize","Lower"),"upper":("UpperSize","Upper")}
         size_name,write_name=names[operation]
         parameter=str(option) if operation in ("normalize","fold") else "argv[3]"
-        archive=self.compile(f"""I32 main argc:I32 argv:Char** () {{
-            u:Sys::Unicode; file:File; input:Uchar[1048576]; output:Uchar[4096];
+        body=f"""I32 main argc:I32 argv:Char** () {{
+            u:Sys::Unicode; file:File; input:Uchar[{max(1,len(payload))}]; output:Uchar[4096];
             If(!u.Available()) {{Println(u.InitializationError());Return 90;}}
             If(!file.open(argv[1],"rb")) {{Return 1;}}
             If(file.read(input,{len(payload)})!={len(payload)}) {{Return 2;}} file.close();
@@ -76,7 +81,16 @@ class UnicodeServices(unittest.TestCase):
             actual:Int=u.{write_name}(input,{len(payload)},{parameter},output,{capacity}); Println(actual);
             If(!file.open(argv[2],"wb")) {{Return 3;}}
             If(file.write(output,4096)!=4096) {{Return 4;}} file.close();Return 0;
-        }}""")
+        }}"""
+        archive=self.query_archives.get(body)
+        if archive is None:
+            archive=self.compile(body)
+            self.query_archives[body]=archive
+        else:
+            self.assertTrue(archive.is_file(), "Cached query bytecode disappeared")
+        # A fresh VM is required even for identical bytecode. Also remove the
+        # preceding output so a skipped/failed write cannot look successful.
+        output_path.unlink(missing_ok=True)
         output=self.execute(archive,source_path,output_path,locale).splitlines()
         self.assertEqual(len(output),3)
         validated,needed,actual=map(int,output)
@@ -95,6 +109,18 @@ class UnicodeServices(unittest.TestCase):
         output=expected.encode("utf-8") if isinstance(expected,str) else expected
         actual=self.query(operation,payload,**options)
         self.assertEqual(actual,(0,len(output),len(output),output))
+
+    def test_query_cache_only_reuses_identical_generated_program(self):
+        with patch.object(self,"compile",wraps=self.compile) as compilation, \
+             patch.object(self,"execute",wraps=self.execute) as execution:
+            self.exact("lower","I","ı",locale="tr")
+            self.exact("lower","I","i",locale="")
+            self.assertEqual(compilation.call_count,1)
+            self.assertEqual(execution.call_count,2)
+            self.assertEqual(self.query("lower",b"I",locale="",capacity=0),
+                             (0,1,-11006,b""))
+            self.assertEqual(compilation.call_count,2)
+            self.assertEqual(execution.call_count,3)
 
     def test_provider_versions_and_stateless_copy(self):
         archive=self.compile("""I32 main () { first:Sys::Unicode; copy:Sys::Unicode=first;

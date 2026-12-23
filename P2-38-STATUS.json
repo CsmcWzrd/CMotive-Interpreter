@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "status": "VERIFIED_SOURCE_CANDIDATE_NOT_GA",
+  "production_ready": false,
+  "base_sha256": "a7680517c5ea6f9024d4ec4503b1936511e9db0d24b85e3280ec22d28f717b5e",
+  "source_fingerprint": "2d68a62444183dc919afeeca4ca98d3ec3999dec76bbad821990e5c5ef42c69e",
+  "test_fingerprint": "283586ad69c2ec6bd6e5a1c3ed1cbd3afad94ba4c47f7c696d58594780ead8c5",
+  "reported_failure": "Visual Studio 18 Community; prior version query [17.0,18.0) omitted VS 2026 and fixed v143/VS17 generator prevented correct selection.",
+  "changes": [
+    "Enumerate supported completed VS17/VS18 installations, prefer active IDE instance, probe real target developer environment including native ARM64 and x64-host fallback, and distinguish installed v143/v145 versions.",
+    "Default automatic MSVC selection; explicit v143/v145 plus existing ClangCL (registered SDK only). Bind same generator, installation, toolset version and target for source SDK and main project; verify actual compiler target and retain PE/COFF gates.",
+    "Require CMake generator capability and co-located CTest for runnable build; VS2026 requires CMake 4.2+, VS2022 requires 3.21+. Prefer usable bundle or compatible PATH installation; do not install components or silently substitute target.",
+    "VS2026 IDE NMake defaults and 32 additional CMake configure/build presets plus 16 runnable test presets; existing VS2022 configuration retained. Preserve incompatible build trees and refuse reuse."
+  ],
+  "tests": {
+    "bootstrap.log": {
+      "total": 22,
+      "executed_passed": 22,
+      "skipped": 0,
+      "log_sha256": "2d5f340245f126a3a3371b6104baac49d1759fc2c90c85f540ff0c63e809f937"
+    },
+    "vs.log": {
+      "total": 20,
+      "executed_passed": 20,
+      "skipped": 0,
+      "log_sha256": "9dd1177f1d9e8d80bb48c61bd2b0f206e8336b4211c337d70b6285ae3b437a5a"
+    },
+    "build-cmake.log": {
+      "total": 19,
+      "executed_passed": 18,
+      "skipped": 1,
+      "log_sha256": "46f03980600913ab37e715176f34fc27bf6f5bd9d26e537019c524df332cd4b7"
+    },
+    "release-gate.log": {
+      "total": 60,
+      "executed_passed": 60,
+      "skipped": 0,
+      "log_sha256": "02e3b008435b099c1b798f7a02ddb8b19827e952df736e9880719b4b5d83b496"
+    }
+  },
+  "cmake_presets_check": {
+    "status": "PASS_LINUX_HOST_SCHEMA_PARSE_ONLY",
+    "log_sha256": "840e6ebfa197ea1ff010aacd5b3ab0e39d20504fe1a2f5db2d5704f38fd5489f"
+  },
+  "scope": "120 executed host-independent tests passed, one skipped. Linux CMake preset schema parsed. No actual Windows Visual Studio or Windows ARM64 execution; VS2026 discovery, command construction and SDK bootstrap modeled in tests. No inherited native qualification.",
+  "remaining": [
+    "Actual native Windows ARM64 MSVC v145/VS2026 CMake, pinned XZ and legacy Parrot build/run",
+    "Windows v143/VS2022 and other targets on actual hardware",
+    "Windows core-only, full provider/extended-precision parity incomplete",
+    "Latest exact source full native aggregate, race/leak and reproducible release qualification."
+  ],
+  "overlay": {
+    "filename": "CMotive-Interpreter-0.9.1-dev-P2-38-VS2026-ARM64-Hotfix.zip",
+    "sha256": "4d6de6ab46cd8fa355b26e8ed804e9b073631edf4140bc8739b789ca9f1839b5",
+    "bytes": 77073
+  }
+}

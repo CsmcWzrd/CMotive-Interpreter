@@ -260,8 +260,9 @@ def build_provider(base, prefix, name, run, environment):
         env['PYTHON'] = tools['python']['resolved_executable']
         env['PYTHON3'] = tools['python']['resolved_executable']
     if provider['build_kind'] == 'cmake':
-        cmake = base / 'tools/cmake/cmake/data/bin/cmake'
-        ctest = cmake.with_name('ctest')
+        from build import selected_tool
+        cmake = selected_tool(base,'cmake')
+        ctest = selected_tool(base,'ctest')
         tools['cmake'] = {'resolved_executable': str(cmake), 'sha256': sha(cmake)}
         tools['ctest'] = {'resolved_executable': str(ctest), 'sha256': sha(ctest)}
         args = [cmake, '-S', source, '-B', build, '-DCMAKE_BUILD_TYPE=Release',

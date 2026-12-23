@@ -1,9 +1,9 @@
-# CMotive-Interpreter — Visual Studio 2022 (Windows core-build candidate)
+# CMotive-Interpreter — Visual Studio 2022 / 2026 (Windows core-build candidate)
 
-Open **CMotive-Interpreter.sln** in Visual Studio 2022. It is a checked-in
+Open **CMotive-Interpreter.sln** in Visual Studio 2022 or 2026. It is a checked-in
 C++ Makefile/NMake project that invokes the existing CMake target graph, not a second
 copy of the compiler source list. CMake generates a conventional
-`CMotiveInterpreter.sln` per architecture/configuration. The outer solution
+`CMotiveInterpreter.sln` (or `.slnx` when supported by CMake) per architecture/configuration. The outer solution
 shows sources, headers, intrinsic tables and build recipes.
 
 | VS platform | Machine | Target pointer width |
@@ -14,11 +14,9 @@ shows sources, headers, intrinsic tables and build recipes.
 | ARM64 | AArch64 | 64 |
 
 Debug, Release, RelWithDebInfo and MinSizeRel are available for every platform.
-Install Desktop development with C++, the Windows 10/11 SDK and the **v143**
-compiler components for each target. ARM and ARM64 toolsets are optional
-components. The interpreter uses C11 atomics; use a sufficiently recent VS
+Install Desktop development with C++, the Windows 10/11 SDK and the matching target compiler components. VS 2022 uses v143 (MSVC 14.30–14.44); VS 2026 uses v145 (MSVC 14.50+ in the supported 14.5x range). ARM and ARM64 tools are optional components. For VS 2026, install CMake/CTest 4.2 or newer; VS 2022 requires 3.21 or newer. The launcher checks generator capabilities before attempting a source build. The interpreter uses C11 atomics; use a sufficiently recent VS
 2022 update that supports `/experimental:c11atomics`, or the optional
-`ClangCL` toolset. Python 3.10+, CMake/CTest 3.21+ and Perl must be on PATH.
+`ClangCL` toolset. Python 3.10+, compatible CMake/CTest and Windows Perl are required.
 
 ## Prepare a matching SDK
 
@@ -49,6 +47,112 @@ relative to the manifest. A static liblzma SDK uses `"lzma_static": true`
 and `"lzma_runtime": null`. Local SDK manifests are intentionally excluded
 from source releases, evidence fingerprints and source control. Repeat for
 the other configurations/platforms when their SDKs become available.
+
+### Surface Laptop / Snapdragon X Plus (ARM64)
+
+**Visual Studio 2026 version-18 discovery fix (P2-38).** The previous error
+`VS 2022 target compiler component ...ARM64 not found` was also emitted
+when VS 2026 was installed, because discovery was restricted to version 17.
+The driver now enumerates VS 17.x and 18.x, checks the initialized target
+compiler and selects the matching CMake generator and MSVC version. It
+does not install or elevate Visual Studio components. For VS 2026 Community:
+1. Open Visual Studio Installer → Modify → Desktop development with C++.
+2. Under Individual components select MSVC Build Tools for ARM64/ARM64EC (Latest),
+   Windows 11 SDK and C++ CMake tools for Windows. Update CMake to 4.2+ if needed.
+3. Ensure `python --version` and `perl -v` work in a fresh PowerShell.
+4. Open the updated solution or run
+   `build-windows.bat --platform ARM64 --configuration Release --toolset auto`.
+
+Explicit v143 requires its installed ARM64 compatibility component
+`Microsoft.VisualStudio.Component.VC.14.44.17.14.ARM64` (or another supported
+installed 14.3x/14.4x version); use `--toolset v143`. Explicit v145 is available
+for version 18. If an older configured CMake tree exists, rename that tree
+and rebuild; the wrapper refuses incompatible toolchain/SDK reuse. The
+Windows core-only and native Release restrictions still apply.
+
+
+An MSBuild message such as `MSB3073 ... exited with code 1` is only the
+wrapper's exit status. The actual diagnostic appears earlier in the Build
+Output pane; the driver now prints the receipt and run-log paths on failure.
+A missing ARM64 Release manifest now triggers an automatic **native**
+source preparation attempt when running the driver in auto/native/runnable
+mode with an installed MSVC toolset (auto, v143, or v145). From a fresh PowerShell, run:
+
+```powershell
+.\build-windows.bat --platform ARM64 --configuration Release
+```
+
+The driver may initialize the installed VS 2022 or VS 2026 target environment and
+download the pinned XZ 5.8.5 release; Perl and the VS C++ components must be
+installed already. Use `--offline` with a verified local archive
+(`vendor/xz-5.8.5.tar.bz2`), or `--no-auto-sdk` to require an existing
+manifest. See [BUILDING.md](../BUILDING.md) for its URL and digest.
+An SDK is registered after the actual build and structural checks, not by
+fabricating a manifest. In an already initialized but wrong-architecture
+VS prompt, start a fresh PowerShell instead.
+
+Alternatively, when the matching SDK has already been built, open
+PowerShell in the project root:
+
+```powershell
+python tools/prepare_windows_sdk.py register --platform ARM64 --configuration Release `
+  --parrot-source C:/CMotiveSDK/ARM64/parrot-master `
+  --parrot-library C:/CMotiveSDK/ARM64/parrot-master/libparrot.lib `
+  --parrot-runtime C:/CMotiveSDK/ARM64/parrot-master/libparrot.dll `
+  --lzma-include C:/CMotiveSDK/ARM64/xz/include `
+  --lzma-library C:/CMotiveSDK/ARM64/xz/lib/liblzma.lib
+python tools/prepare_windows_sdk.py check --platform ARM64 --configuration Release
+```
+
+On the preceding command, the paths are **examples**; use the real configured
+Parrot source and liblzma installation. Omit `--lzma-runtime` only if the
+library is static; otherwise supply the matching DLL. Successful registration
+writes `windows/sdk/ARM64/Release.json` after validation. It rejects mixed
+architectures and does not replace a different manifest. For a foreign target,
+use `--mode compile-only` during registration and checks; that does not
+establish runtime compatibility. All 16 platform/configuration pairs can
+register existing correctly configured SDKs.
+
+### Native Release source-build candidate
+
+If no matching SDK exists, the helper can attempt to build both dependencies
+from source in a new isolated directory. This is an **unexecuted Windows
+build recipe**, not a claim the legacy Parrot source already compiles on
+ARM64. Use a VS 2022/2026 Developer Command Prompt with ARM64 selected and the corresponding MSVC tools, compatible CMake/CTest, Python and Windows Perl available. Obtain a trusted XZ Utils
+source release archive (ZIP or tar) from its official project and independently
+verify the release archive's SHA-256. This explicit helper never downloads
+anything; only the automatic driver bootstrap fetches the fixed pinned release.
+
+```bat
+python tools\prepare_windows_sdk.py build --platform ARM64 --configuration Release --sdk-root C:\CMotiveSDK\ARM64-Release --xz-archive "C:\Downloads\xz-source.tar.xz" --xz-sha256 VERIFIED_SHA256
+```
+
+Replace the archive path and digest with real values. The SDK work directory
+must not already exist or contain spaces. This avoids legacy Parrot path
+handling issues even when the CMotive repository itself contains spaces.
+The helper verifies the bundled Parrot archive, verifies the supplied XZ
+digest, compiles and runs an actual MSVC machine probe, applies the pinned
+Parrot patches, configures and invokes NMake, then builds and installs static
+liblzma using CMake. It publishes the platform manifest only if all of these
+steps succeed and PE/COFF checks pass. Keep its numbered logs and
+`sdk-preparation-receipt.json` on failure. No manifest is manufactured from
+a failed build. The source recipe is intentionally native Release only;
+Debug and other configurations need separately prepared SDKs, and foreign
+architecture SDKs require compatible hardware or an independently validated
+cross-build workflow. For failed attempts use a fresh SDK root; existing
+SDKs and files will not be overwritten.
+
+After SDK preparation succeeds, choose ARM64 / Release in Visual Studio
+or run:
+
+```powershell
+python tools/windows_vs2022.py --platform ARM64 --configuration Release --action rebuild
+```
+
+The most recent receipt is at
+`build/windows-vs2022/ARM64/Release/auto/windows-build-receipt.json`.
+An architecture-checked SDK by itself is not proof that the interpreter
+compiles, links, runs or passes tests.
 
 ## Build in the IDE or at the command line
 
@@ -81,14 +185,15 @@ msbuild CMotive-Interpreter.sln /p:Configuration=Release /p:Platform=ARM64 /p:CM
 The checked-in project defaults to `python.exe`. You can set the MSBuild
 properties `CMotivePythonExecutable`, `CMotiveWindowsSdkManifest`,
 `CMotiveWindowsMode` and `CMotiveWindowsToolset` before building. The CLI
-accepts `--manifest` and `--toolset ClangCL`. The build directory is
+accepts `--manifest` and `--toolset auto|v143|v145|ClangCL`. The build directory is
 `build/windows-vs2022/<VS platform>/<configuration>/<requested mode>/`;
-its generated solution is `CMotiveInterpreter.sln`. Separate modes and
+its generated solution is `CMotiveInterpreter.sln` or `.slnx`. Separate modes and
 configurations prevent accidental EXZ image or DLL mixing. If the bound SDK,
-toolset or host mode changes, retain/move the old tree aside and use a fresh
-one. The SDK is not downloaded by the runner.
+Visual Studio instance, toolset or host mode changes, retain/move the old tree aside and use a fresh
+one. The runner prepares an SDK from pinned sources on eligible native
+Release/MSVC builds if its manifest is missing; it never downloads a prebuilt SDK.
 
-CMake presets are also available for all 16 platform/configuration pairs,
+CMake presets are also available for both IDE generations and all 16 platform/configuration pairs,
 with a runnable/core preset and a compile-only/core preset for each. They are
 lower-level tools: explicitly set the architecture-matched environment
 variables `CMOTIVE_PARROT_SOURCE`, `CMOTIVE_PARROT_LIBRARY`,
@@ -97,7 +202,7 @@ variables `CMOTIVE_PARROT_SOURCE`, `CMOTIVE_PARROT_LIBRARY`,
 `CMOTIVE_LZMA_STATIC`. Use the driver for PE/COFF checks and host verification.
 Example: `cmake --preset windows-vs2022-arm64-debug-compile-only`, then
 `cmake --build --preset windows-vs2022-arm64-debug-compile-only`.
-Preset build trees are restricted to their chosen configuration.
+For VS 2026 (CMake 4.2+), use `windows-vs2026-arm64-debug-compile-only` instead; these explicit presets request v145 and require its matching architecture component. Use the launcher or explicit v143 if only legacy ARM tools are available. Preset build trees are restricted to their chosen configuration.
 
 ## Evidence and limits
 

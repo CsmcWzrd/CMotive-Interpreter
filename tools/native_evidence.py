@@ -412,10 +412,28 @@ def architecture(value):
             "armv8l": "arm", "arm32": "arm"}.get(value.lower(), value.lower())
 
 
+def windows_os_architecture():
+    """Measure native Windows OS architecture, not an emulated process."""
+    spec = importlib.util.spec_from_file_location(
+        "cmotive_native_windows_machine", Path(__file__).with_name("windows_vs2022.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    host = module.native_machine()
+    return {module.MACHINES["Win32"]: "x86", module.MACHINES["x64"]: "x86_64",
+            module.MACHINES["ARM"]: "arm", module.MACHINES["ARM64"]: "aarch64"}[host]
+
+
 def host_identity():
-    return {"system": platform.system(), "machine": platform.machine(),
-            "architecture": architecture(platform.machine()),
-            "pointer_bytes": struct.calcsize("P")}
+    machine = platform.machine()
+    host = {"system": platform.system(), "machine": machine,
+            "architecture": architecture(machine), "pointer_bytes": struct.calcsize("P")}
+    if host["system"] == "Windows":
+        try:
+            host["os_native_architecture"] = windows_os_architecture()
+        except (OSError, ValueError, KeyError):
+            # Unavailable OS identity cannot establish native execution.
+            host["os_native_architecture"] = ""
+    return host
 
 
 def target_id(host):
@@ -534,6 +552,8 @@ def host_errors(host):
     arch = host.get("architecture")
     if arch not in {"x86", "arm", "x86_64", "aarch64"} or architecture(host.get("machine")) != arch:
         errors.append("Native machine and architecture differ")
+    if host.get("system") == "Windows" and host.get("os_native_architecture") != arch:
+        errors.append("Windows native OS architecture is unavailable or differs from the executing process")
     pointer = host.get("pointer_bytes")
     if type(pointer) is not int or pointer != (4 if arch in {"x86", "arm"} else 8):
         errors.append("Native pointer width differs from the machine architecture")
@@ -628,9 +648,10 @@ def phase2_test_inputs(root):
 
 
 def windows_layout_inputs(root):
-    """Checked-in Windows solution inputs; never retain local SDK manifests."""
+    """Checked-in build entry points and Windows layout; never retain local SDK manifests."""
     root = Path(root)
-    names = ("CMotive-Interpreter.sln", "windows/CMotive-Interpreter.vcxproj",
+    names = ("CMotive-Interpreter.sln", "build-windows.bat", "build-unix.bash", "BUILDING.md",
+             "windows/CMotive-Interpreter.vcxproj",
              "windows/CMotive-Interpreter.vcxproj.filters", "windows/README.md",
              "windows/sdk/SDK.template.json", "windows/sdk/.gitignore")
     return [root / name for name in names]

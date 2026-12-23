@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Synthetic lifecycle tests: no native builds, loader checks or product credit.
+"""Provider lifecycle and private ELF loader regressions.
 
-Real archive extraction, source identity, staging, receipt publication and SDK
-replay code run against temporary fixture trees. External build and loader
-commands are simulated explicitly; their results are never release evidence.
+Provider lifecycle tests simulate external build and loader commands. The
+loader-path regression additionally compiles and moves a tiny native Linux
+ELF fixture; neither mode is full provider or product qualification.
 """
 from __future__ import annotations
 
@@ -12,6 +12,8 @@ import copy
 import hashlib
 import io
 import json
+import os
+import subprocess
 from pathlib import Path
 import shutil
 import sys
@@ -175,7 +177,12 @@ class BackendFixture:
         write(self.base / "logs/backend-feature-probe-build.log", "SYNTHETIC PROBE COMPILATION\n")
         write(self.base / "provenance/backend-feature-probe-build.json",
               {"command": ["synthetic-cc", "backend-feature-probe.c"], "exit_status": 0})
+        # Synthetic lifecycle fixtures contain no executable ELF headers. The
+        # separately executed LoaderMappingTests exercise the real machine check.
         with mock.patch.object(relocate, "BASE", self.base), mock.patch.object(relocate, "run", self.audit_command), \
+                mock.patch.object(relocate, "native_profile", return_value=relocate.architecture_profile(
+                    "x86_64", 8, {"machine":62, "class":2, "encoding":1, "flags":0})), \
+                mock.patch.object(relocate, "check_elf"), \
                 mock.patch.object(sys, "argv", ["relocate.py"]), redirect_stdout(io.StringIO()):
             self.assert_relocation_result = relocate.main()
 
@@ -514,6 +521,290 @@ class CurlLifecycleTests(unittest.TestCase):
         shutil.rmtree(fixture.base / "provenance")
         shutil.rmtree(fixture.base / "build")
         curl.verify_sdk(fixture.base, moved)
+
+
+class LoaderMappingTests(unittest.TestCase):
+    def test_complete_paths_and_direct_loader_rows(self):
+        text = (
+            "\tlinux-vdso.so.1 (0x7fFF)\n"
+            "\tlibfixture.so.1 => /tmp/SDK with spaces/bin/../lib/libfixture.so.1 (0x7f3)\n"
+            "\tlibsecond.so => /tmp/not found is a directory/libsecond.so (0xAB)\n"
+            "\t/lib64/ld-linux-x86-64.so.2 (0x7fc)\n"
+        )
+        self.assertEqual(list(relocate.loader_mappings(text)), [
+            ("libfixture.so.1", "/tmp/SDK with spaces/bin/../lib/libfixture.so.1"),
+            ("libsecond.so", "/tmp/not found is a directory/libsecond.so"),
+            ("ld-linux-x86-64.so.2", "/lib64/ld-linux-x86-64.so.2"),
+        ])
+
+    def test_fail_closed_missing_relative_and_malformed(self):
+        for row, error in (
+            ("libx.so => not found", "Unresolved"),
+            ("/tmp/check: /lib/libc.so.6: version X not found", "Unresolved"),
+            ("libx.so => path/relative (0x123)", "not an absolute"),
+            ("libx.so => /path/no/address", "Malformed"),
+            ("libx.so => /absolute (invalid)", "Malformed"),
+            ("/unexpected/direct/library.so (invalid)", "Malformed"),
+            ("unknown virtual row (0x123)", "Malformed"),
+        ):
+            with self.subTest(row=row), self.assertRaisesRegex(RuntimeError, error):
+                list(relocate.loader_mappings(row))
+
+    def test_machine_profiles_are_separate_and_arm_float_abi_is_explicit(self):
+        for name, machine, width, flags, loader in (
+                ("x86_64", 62, 2, 0, "ld-linux-x86-64.so.2"),
+                ("i686", 3, 1, 0, "ld-linux.so.2"),
+                ("aarch64", 183, 2, 0, "ld-linux-aarch64.so.1"),
+                ("armv7l", 40, 1, 0x05000400, "ld-linux-armhf.so.3"),
+                ("armv7l", 40, 1, 0x05000200, "ld-linux.so.3")):
+            with self.subTest(name=name, flags=flags):
+                header = {"machine": machine, "class": width, "encoding": 1, "flags": flags}
+                profile = relocate.architecture_profile(name, width * 4, header)
+                self.assertEqual(profile["loader"], loader)
+                self.assertEqual(relocate.system_libraries(profile) - relocate.SYSTEM_LIBRARIES, {loader})
+                with self.assertRaisesRegex(RuntimeError, "pointer width"):
+                    relocate.architecture_profile(name, 12, header)
+                with self.assertRaisesRegex(RuntimeError, "byte order"):
+                    relocate.architecture_profile(name, width * 4, dict(header, encoding=2))
+        with self.assertRaisesRegex(RuntimeError, "EABI5"):
+            relocate.architecture_profile("arm", 4, {"machine":40, "class":1, "encoding":1, "flags":0x05000000})
+
+    @staticmethod
+    def header_fixture(machine, width, flags=0, encoding=1):
+        import struct
+        size = width * 12 + 40  # 52 (ELF32), 64 (ELF64)
+        data = bytearray(size)
+        data[:7] = b"\x7fELF" + bytes([width, encoding, 1])
+        end = "<" if encoding == 1 else ">"
+        struct.pack_into(end + "HHI", data, 16, 3, machine, 1)
+        struct.pack_into(end + "I", data, 36 if width == 1 else 48, flags)
+        struct.pack_into(end + "H", data, 40 if width == 1 else 52, size)
+        return bytes(data)
+
+    def test_wrong_elf_or_arm_abi_rejected_before_tool_execution(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td); path = root / "wrong.so"
+            x64 = relocate.architecture_profile("x86_64", 8, {"machine":62,"class":2,"encoding":1,"flags":0})
+            arm = relocate.architecture_profile("arm", 4, {"machine":40,"class":1,"encoding":1,"flags":0x05000400})
+            for payload, profile, message in (
+                    (self.header_fixture(183, 2), x64, "machine"),
+                    (self.header_fixture(62, 2, encoding=2), x64, "byte order"),
+                    (self.header_fixture(3, 1), x64, "width"),
+                    (self.header_fixture(40, 1, 0x05000200), arm, "float ABI"),
+                    (b"\x7fELFtruncated", x64, "truncated")):
+                path.write_bytes(payload)
+                with mock.patch.object(relocate, "run") as run, self.assertRaisesRegex(RuntimeError, message):
+                    relocate.audit(root, {}, profile)
+                run.assert_not_called()
+
+    def test_missing_needed_and_foreign_bare_loader_are_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td); path = root / "object.so"
+            path.write_bytes(self.header_fixture(62, 2))
+            profile = relocate.architecture_profile("x86_64", 8, {"machine":62,"class":2,"encoding":1,"flags":0})
+            for output, error in (
+                    ("linux-vdso.so.1 (0x123)", "Missing resolved DT_NEEDED"),
+                    ("/lib/ld-linux-aarch64.so.1 (0x123)", "Unexpected system-library fallback")):
+                with mock.patch.object(relocate, "run", side_effect=[
+                        " (NEEDED) Shared library: [libfixture.so.1]", output]), self.assertRaisesRegex(RuntimeError,error):
+                    relocate.audit(root, {}, profile)
+
+    @unittest.skipUnless(sys.platform.startswith("linux") and all(shutil.which(x) for x in ("cc", "ldd", "readelf")),
+                         "native Linux C compiler, ldd, readelf required")
+    def test_real_private_elf_audit_relocated_sdk_in_spaces_and_outside_failure(self):
+        env = {key: value for key, value in os.environ.items() if not key.startswith(("LD_", "DYLD_"))}
+        with tempfile.TemporaryDirectory(prefix="CMotive SDK not found in path ") as td:
+            root = Path(td)
+            original = root / "SDK with spaces"
+            (original / "lib").mkdir(parents=True)
+            (original / "bin").mkdir()
+            src = root / "test.c"
+            impl = root / "fixture.c"
+            impl.write_text("int cmotive_relocation_fixture(void){return 42;}\n")
+            src.write_text("#include <stdio.h>\nextern int cmotive_relocation_fixture(void);\n"
+                           "int main(void){int r=cmotive_relocation_fixture();printf(\"%d\\n\",r);return r!=42;}\n")
+            lib = original / "lib/libcmotive_relocation_fixture.so.1"
+            exe = original / "bin/check"
+            subprocess.run(["cc", "-shared", "-fPIC", str(impl), "-Wl,-soname,libcmotive_relocation_fixture.so.1",
+                            "-o", str(lib)], env=env, check=True, capture_output=True)
+            subprocess.run(["cc", str(src), "-L"+str(lib.parent), "-l:libcmotive_relocation_fixture.so.1",
+                            "-Wl,-rpath,$ORIGIN/../lib", "-o", str(exe)], env=env, check=True, capture_output=True)
+            def audit_and_run(prefix):
+                rows=relocate.audit(prefix,env)
+                binary=next(row for row in rows if row["path"]=="bin/check")
+                mapping=dict(relocate.loader_mappings(binary["loader"]))
+                self.assertEqual(Path(mapping["libcmotive_relocation_fixture.so.1"]).resolve(),
+                                 prefix/"lib/libcmotive_relocation_fixture.so.1")
+                self.assertEqual(subprocess.check_output([prefix/"bin/check"],env=env,text=True).strip(),"42")
+            audit_and_run(original)
+            moved=root / "Relocated SDK with spaces"
+            original.rename(moved)
+            self.assertFalse(original.exists())
+            audit_and_run(moved)
+            # A private dependency loaded from a similarly prefixed sibling is
+            # still outside the SDK. Spaces must not weaken this rejection.
+            outside=root / "Relocated SDK with spaces outside"
+            outside.mkdir()
+            outside_lib=outside/lib.name
+            shutil.copyfile(moved/"lib"/lib.name,outside_lib)
+            subprocess.run(["cc", str(src), "-L"+str(outside), "-l:"+lib.name,
+                            "-Wl,-rpath,"+str(outside), "-o", str(moved/"bin/outside")],
+                           env=env,check=True,capture_output=True)
+            with self.assertRaisesRegex(RuntimeError,"Unexpected system-library fallback"):
+                relocate.audit(moved,env)
+
+
+class FreshSourceBuildClaimTests(unittest.TestCase):
+    @staticmethod
+    def setup_base(root):
+        for name in ("sources","install","tools","logs","build","provenance"):
+            (root/name).mkdir()
+        return {"libraries":[{"filename":"source.tar.gz"}],"build_tools":[],"build_tool_sources":[]}
+
+    def test_fetch_only_metadata_and_standalone_tool_receipts_do_not_block_fresh_claim(self):
+        import build
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(build,"BASE",Path(td)):
+            root=Path(td);lock=self.setup_base(root)
+            (root/"provenance/source.tar.gz.json").write_text("{}")
+            (root/"build/native-compiler-preflight-prior").mkdir()
+            (root/"build/native-host-tools-prior").mkdir()
+            owner=build.claim_fresh_source_build(lock)
+            path=root/owner["path"]
+            self.assertEqual(build.sha256(path),owner["sha256"])
+            self.assertEqual(json.loads(path.read_text())["claim"],"FRESH_SOURCE_BUILD_CLAIMED")
+            original=path.read_bytes()
+            with self.assertRaisesRegex(RuntimeError,"fresh checkout"):
+                build.claim_fresh_source_build(lock)
+            self.assertEqual(path.read_bytes(),original)
+
+    def test_stale_generated_outputs_refused_without_removal(self):
+        import build
+        for stale in ("sources/old","install/old","tools/old","logs/old","build/provider-old","provenance/source-build.json"):
+            with self.subTest(stale=stale), tempfile.TemporaryDirectory() as td, mock.patch.object(build,"BASE",Path(td)):
+                root=Path(td);lock=self.setup_base(root);path=root/stale
+                path.write_bytes(b"old evidence")
+                with self.assertRaisesRegex(RuntimeError,"fresh checkout"):
+                    build.claim_fresh_source_build(lock)
+                self.assertEqual(path.read_bytes(),b"old evidence")
+                self.assertFalse((root/"provenance/source-build-owner.json").exists())
+
+    def test_failed_or_missing_terminal_source_result_never_reusable(self):
+        import build
+        for code in (0,47):
+            with self.subTest(code=code), tempfile.TemporaryDirectory() as td, mock.patch.object(build,"BASE",Path(td)), \
+                    mock.patch.object(build,"execute_source_build",return_value=code):
+                root=Path(td);lock=self.setup_base(root)
+                if code:
+                    self.assertEqual(build.run_claimed_source_build(lock,None),code)
+                else:
+                    with self.assertRaisesRegex(RuntimeError,"without a complete bound receipt"):
+                        build.run_claimed_source_build(lock,None)
+                receipt=root/"provenance/source-build.json"
+                row=json.loads(receipt.read_text());self.assertEqual(row["status"],"FAIL")
+                self.assertFalse(row["fresh_source_build_commands_executed"])
+                original=receipt.read_bytes()
+                with self.assertRaisesRegex(RuntimeError,"fresh checkout"):
+                    build.run_claimed_source_build(lock,None)
+                self.assertEqual(receipt.read_bytes(),original)
+
+class NativeCompilerPreflightTests(unittest.TestCase):
+    @unittest.skipUnless(sys.platform.startswith("linux") and all(shutil.which(x) for x in ("cc", "c++")),
+                         "actual native Linux C/C++ compiler required")
+    def test_actual_compiler_preflight_and_binding_rejection(self):
+        import build
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(build, "BASE", Path(td)), \
+                mock.patch.dict(os.environ, {"CC": "cc", "CXX": "c++"}):
+            receipt, row = build.preflight_native_compilers()
+            self.assertEqual(row["status"], "PASS")
+            self.assertEqual(len(row["commands"]), 6)
+            self.assertEqual(json.loads(receipt.read_text()), row)
+            for role in ("CC", "CXX"):
+                self.assertTrue(row["compilers"][role]["probe_output"].endswith(
+                    f" {row['profile']['class'] * 4} 8"))
+                os.environ[role] = __import__("shlex").join(row["compilers"][role]["argv"])
+            build.verify_compiler_binding(row)
+            os.environ["CC"] = "cc -m32"
+            with self.assertRaisesRegex(RuntimeError,"binding changed"):
+                build.verify_compiler_binding(row)
+
+    @unittest.skipUnless(sys.platform.startswith("linux") and Path("/bin/false").is_file(),
+                         "actual Linux failure executable required")
+    def test_failing_compiler_creates_terminal_receipt_without_provider_build(self):
+        import build
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(build,"BASE",Path(td)), \
+                mock.patch.dict(os.environ, {"CC": "/bin/false"}):
+            with self.assertRaisesRegex(RuntimeError,"preflight command failed"):
+                build.preflight_native_compilers()
+            receipts = list(Path(td).glob("build/native-compiler-preflight-*/compiler-preflight.json"))
+            self.assertEqual(len(receipts),1)
+            row = json.loads(receipts[0].read_text())
+            self.assertEqual(row["status"],"FAIL")
+            self.assertNotEqual(row["commands"][0]["exit"],0)
+            self.assertFalse((Path(td)/"install").exists())
+
+    @unittest.skipUnless(sys.platform.startswith("linux") and shutil.which("cc"), "native Linux compiler path")
+    def test_compiler_invocation_alias_kept(self):
+        import build
+        with tempfile.TemporaryDirectory() as td:
+            alias = Path(td)/"compiler alias"
+            alias.symlink_to(Path(shutil.which("cc")).resolve())
+            self.assertEqual(build.compiler_argv(__import__("shlex").quote(str(alias)),"CC"),[str(alias)])
+            with self.assertRaisesRegex(RuntimeError,"Empty"):
+                build.compiler_argv("", "CC")
+
+
+class NativeHostToolReceiptTests(unittest.TestCase):
+    def test_default_locked_tool_resolution(self):
+        import build
+        with tempfile.TemporaryDirectory() as td, mock.patch.dict(os.environ,{},clear=True):
+            base=Path(td)
+            cmake=base/"tools/cmake/cmake/data/bin/cmake"
+            cmake.parent.mkdir(parents=True);cmake.write_bytes(b"wheel fixture")
+            patcher=base/"tools/patchelf/bin/patchelf";patcher.parent.mkdir(parents=True);patcher.write_bytes(b"wheel fixture")
+            self.assertEqual(build.selected_tool(base,"cmake"),cmake)
+            self.assertEqual(build.selected_tool(base,"patchelf"),patcher)
+            other=base/"tools/patchelf/extra/patchelf";other.parent.mkdir();other.write_bytes(b"ambiguous")
+            with self.assertRaisesRegex(RuntimeError,"unavailable"):
+                build.selected_tool(base,"patchelf")
+
+    @unittest.skipUnless(sys.platform.startswith("linux"),"Linux native ELF receipt selector")
+    def test_native_tool_machine_receipt_digests_and_escape_checks(self):
+        import build
+        with tempfile.TemporaryDirectory() as td:
+            base=Path(td);run=base/"build/native-host-tools-fixture";run.mkdir(parents=True)
+            # Actual native executable bytes, synthetic receipt only. No
+            # source-tool or product build is claimed by this selector test.
+            tool=run/"patchelf";shutil.copy2(Path(sys.executable).resolve(),tool)
+            receipt=run/"host-tools.json"
+            digest=build.sha256(tool)
+            row={"status":"PASS","machine":list(build.native_tool_machine()),
+                 "tools":{"patchelf":{"path":str(tool),"sha256":digest}}}
+            receipt.write_text(json.dumps(row))
+            with mock.patch.dict(os.environ,{build.NATIVE_TOOLS_ENV:str(receipt)}):
+                self.assertEqual(build.selected_tool(base,"patchelf"),tool)
+                row["status"]="RUNNING";receipt.write_text(json.dumps(row))
+                with self.assertRaisesRegex(RuntimeError,"incomplete"):
+                    build.selected_tool(base,"patchelf")
+                row["status"]="PASS";row["machine"]=[0,0];receipt.write_text(json.dumps(row))
+                with self.assertRaisesRegex(RuntimeError,"wrong-machine"):
+                    build.selected_tool(base,"patchelf")
+                row["machine"]=list(build.native_tool_machine());receipt.write_text(json.dumps(row))
+                tool.write_bytes(b"tampered")
+                with self.assertRaisesRegex(RuntimeError,"identity changed"):
+                    build.selected_tool(base,"patchelf")
+                outside=base/"outside";shutil.copy2(Path(sys.executable).resolve(),outside)
+                row["tools"]["patchelf"]={"path":str(outside),"sha256":build.sha256(outside)}
+                receipt.write_text(json.dumps(row))
+                with self.assertRaisesRegex(RuntimeError,"escaped"):
+                    build.selected_tool(base,"patchelf")
+                row["tools"]["patchelf"]={"path":str(tool),"sha256":build.sha256(tool)}
+                receipt.write_text(json.dumps(row))
+                with self.assertRaisesRegex(RuntimeError,"native ELF"):
+                    build.selected_tool(base,"patchelf")
+            with mock.patch.dict(os.environ,{build.NATIVE_TOOLS_ENV:str(base/"host-tools.json")}):
+                (base/"host-tools.json").write_text(json.dumps(row))
+                with self.assertRaisesRegex(RuntimeError,"outside"):
+                    build.selected_tool(base,"patchelf")
 
 
 if __name__ == "__main__":

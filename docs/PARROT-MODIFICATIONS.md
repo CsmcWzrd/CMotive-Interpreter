@@ -1,7 +1,7 @@
 # CMotive modifications to the supplied Parrot runtime
 
-CMotive builds the supplied Parrot 8.2.0-devel source with eight explicit,
-reviewed patches. Modifications are dated **2026-12-07/08**. The modified Parrot
+CMotive builds the supplied Parrot 8.2.0-devel source with nine explicit,
+reviewed patches. The original eight modifications are dated **2026-12-07/08**; the ninth candidate is dated **2026-12-21**. The modified Parrot
 files remain under **Artistic License 2.0**, with their original copyright and
 license notices preserved. The separate CMotive C frontend, archive codec,
 embedding adapter, build/test helpers and language libraries retain the
@@ -28,10 +28,11 @@ The complete modification set is:
 | `cmotive-parrot-alarm-synchronization.patch` | One synchronized alarm-counter snapshot in the scheduler reader | `b06b2b33f47a2ac5c287a59f1a6af08239041fd5d64d0f22ccf433ea13543ee4` |
 | `cmotive-parrot-empty-string-export.patch` | Guard empty-string copies while preserving allocated encoding terminators | `937f92403616289ff5b0cdefd8efa6cf384e06663ad26a5c0bf04436cf42a61b` |
 | `cmotive-parrot-debug-growth.patch` | Zero newly grown debug-line storage, including the serialized unused tail | `33cd0d5474c2100438ad15bfe975ac4ebc2753c8a2fbf4b4dcfc4da383a3ca6a` |
+| `cmotive-parrot-compiler-architecture.patch` | Compiler-target CPU/pointer-width probe | `5350a9a88f7a7046bb95f689fe9da6c3c8127e37590d9333f147ac32e44da583` |
 
 `vendor/parrot-runtime-patches.json` records the exact original and patched
-SHA-256 of all 30 distinct source targets. Its SHA-256 is
-`d0a72848b42985ab0598396585157af3272100b248661242b7eb842fa880ffe7`.
+SHA-256 of all 32 distinct source targets. Its SHA-256 is
+`958fc1bdcacfe46cc266c3dc505583f8bb10f81aec43b870de50e7013a360018`.
 `tools/apply_parrot_patches.pl` pins this manifest digest in its own source.
 These files plus the unchanged original ZIP reconstruct the modified runtime;
 no source download or package manager is required.
@@ -328,3 +329,17 @@ suspend this host's threads under ptrace, and no native Windows/macOS/ARM pass i
 claimed. See `NATIVE-RUNTIME-QUALIFICATION.md` and `TEST-SCENARIOS.md` for exact
 scope, commands, evidence and remaining acceptance work. Final release evidence
 must be tied to the final distributed runtime and source hashes.
+
+## 9. Compiler target architecture probe (candidate)
+
+The 8.2 configuration step inherited the Perl architecture, which can be
+wrong for an ARM64 Windows compiler or Apple Silicon compiler. The ninth
+patch reuses the trusted GCC probe template after the architecture flags
+are selected, compiles/runs it, and validates the CPU family and pointer
+width. It recognizes x86, x64, ARM32 and ARM64; ARM64EC is a distinct,
+unsupported ABI. Unsupported Windows/macOS targets fail rather than being
+inferred from Perl. The original Parrot archive remains unchanged.
+
+This is a configuration repair candidate, not evidence that native Windows
+ARM64 or macOS runtime compilation now succeeds. Every existing SDK requires
+a fresh patched source build and new evidence before integration.

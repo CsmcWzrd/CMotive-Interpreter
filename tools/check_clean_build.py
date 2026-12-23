@@ -23,6 +23,7 @@ import time
 
 from release_gate import current_binary_hashes, source_fingerprint, test_fingerprint
 from native_evidence import PRIVATE_LIBRARY_STEMS
+from network_build import verify_fresh_source_claim
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "evidence"
@@ -289,6 +290,9 @@ def main():
             external_receipt = directory / "3rd_party/provenance/source-build.json"
             external = json.loads(external_receipt.read_text())
             locked = json.loads((directory / "3rd_party/lock.json").read_text())
+            verify_fresh_source_claim(directory, external)
+            require(external.get("private_source_root") == str((directory / "3rd_party").resolve()),
+                    label + ": fresh provider ownership root differs from the actual build")
             require(external.get("mode") == "source-build" and external.get("fresh_source_build_commands_executed") is True and
                     external.get("exit_status") == 0 and external.get("libraries") == locked["libraries"] and
                     external.get("recipe_sha256") == digest(directory / "3rd_party/build_native.py") and

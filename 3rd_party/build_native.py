@@ -21,7 +21,7 @@ def run(label, command, cwd, env=None):
     print("START " + label, flush=True)
     with log.open("wb") as output:
         result = subprocess.run(command, cwd=cwd, env=env, stdout=output, stderr=subprocess.STDOUT)
-    recorded_keys = ("PATH", "PKG_CONFIG_PATH", "LD_LIBRARY_PATH", "CPPFLAGS", "LDFLAGS", "CFLAGS", "CXXFLAGS", "PYTHON", "PYTHON3", "LANG", "LC_ALL", "TZ", "PKG_CONFIG_LIBDIR", "SNMP_TMPDIR", "SNMP_TEST_DEST", "SNMP_TRANSPORT_SPEC", "SNMP_SNMPD_PORT", "SNMP_SNMPTRAPD_PORT", "SNMP_AGENTX_PORT")
+    recorded_keys = ("PATH", "PKG_CONFIG_PATH", "LD_LIBRARY_PATH", "CPPFLAGS", "LDFLAGS", "CC", "CXX", "CFLAGS", "CXXFLAGS", "PYTHON", "PYTHON3", "LANG", "LC_ALL", "TZ", "PKG_CONFIG_LIBDIR", "SNMP_TMPDIR", "SNMP_TEST_DEST", "SNMP_TRANSPORT_SPEC", "SNMP_SNMPD_PORT", "SNMP_SNMPTRAPD_PORT", "SNMP_AGENTX_PORT")
     record = {"label": label, "command": command, "cwd": str(cwd), "environment_overrides": {key: env[key] for key in recorded_keys if env and key in env and env.get(key) != os.environ.get(key)}, "exit_status": result.returncode, "elapsed_seconds": round(time.time()-started, 2), "log": str(log)}
     (BASE / "provenance" / (label + ".json")).write_text(json.dumps(record, indent=2) + "\n")
     print(json.dumps(record), flush=True)
@@ -92,7 +92,8 @@ def main():
         run("zlib-install", ["make", "install"], src, env)
     elif name == "libssh":
         src = extract("libssh-0.12.2.tar.xz", "49560f677d96e3706a904ac2de1116e25f3680937d51e5c92198fcba4a1c1e9f")
-        cmake = str(BASE / "tools/cmake/cmake/data/bin/cmake")
+        from build import selected_tool
+        cmake = str(selected_tool(BASE,"cmake"))
         build = BASE / "build/libssh"
         build.mkdir(parents=True, exist_ok=True)
         args = [cmake, "-S", str(src), "-B", str(build), "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_INSTALL_PREFIX="+str(PREFIX), "-DCMAKE_INSTALL_LIBDIR=lib", "-DCMAKE_INSTALL_RPATH=$ORIGIN", "-DOPENSSL_ROOT_DIR="+str(PREFIX), "-DOPENSSL_CRYPTO_LIBRARY="+str(PREFIX / "lib/libcrypto.so"), "-DOPENSSL_SSL_LIBRARY="+str(PREFIX / "lib/libssl.so"), "-DZLIB_ROOT="+str(PREFIX), "-DZLIB_LIBRARY="+str(PREFIX / "lib/libz.so"), "-DZLIB_INCLUDE_DIR="+str(PREFIX / "include"), "-DWITH_GSSAPI=OFF", "-DWITH_NACL=OFF", "-DWITH_PCAP=OFF", "-DWITH_EXEC=OFF", "-DWITH_EXAMPLES=OFF", "-DBUILD_SHARED_LIBS=ON", "-DUNIT_TESTING=OFF"]

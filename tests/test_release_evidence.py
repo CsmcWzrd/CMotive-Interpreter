@@ -65,7 +65,7 @@ class ReleaseEvidence(unittest.TestCase):
                   '3rd_party/curl_patch.py', '3rd_party/curl-patches.json', '3rd_party/curl-local.patch',
                   '3rd_party/source-verification/acquisition.json',
                   'tools/diagnose_sorting.py', 'tools/provider_imap_evidence.py']
-        inputs += list(gate.BACKEND_SNAPSHOT_INPUTS)
+        inputs += list(gate.BACKEND_SNAPSHOT_INPUTS) + list(gate.windows_snapshot_inputs())
         self.fixture_test_source = b'import unittest\nclass Fixture(unittest.TestCase):\n    def test_case(self): pass\n'
         self.inputs = {name: self.write(name, self.fixture_test_source if name.startswith('tests/') and name.endswith('.py')
                                        else ('source ' + name + '\n').encode()) for name in inputs}
@@ -252,7 +252,12 @@ class ReleaseEvidence(unittest.TestCase):
                      'source_inputs_unchanged': True, 'native_sha256': native,
                      'exz_sha256': dict(archives), 'sdk_config_sha256': config, 'loader_resolution': []}
             external_path = directory + '/3rd_party/provenance/source-build.json'
-            external = {'mode':'source-build', 'fresh_source_build_commands_executed':True, 'exit_status':0,
+            owner_root = str((self.root / directory / '3rd_party').resolve())
+            owner = {'format':1,'claim':'FRESH_SOURCE_BUILD_CLAIMED','pid':1,
+                     'started_unix':1,'private_source_root':owner_root}
+            owner_hash = self.write(directory + '/3rd_party/provenance/source-build-owner.json', json.dumps(owner).encode())
+            external = {'mode':'source-build', 'status':'PASS', 'fresh_source_build_commands_executed':True, 'exit_status':0,
+                        'private_source_root':owner_root,'fresh_owner':{'path':'provenance/source-build-owner.json','sha256':owner_hash},
                         'libraries':[{'name':'synthetic-locked-sdk'}],
                         'recipe_sha256':self.inputs['3rd_party/build_native.py'], 'lock_sha256':self.inputs['3rd_party/lock.json']}
             curl_state = {'status': 'READY', 'inputs': {'synthetic-curl-source': digest(b'current curl input')}}
@@ -827,6 +832,24 @@ class ReleaseEvidence(unittest.TestCase):
                     component.update(run_log=row['log'], run_log_sha256=row['log_sha256'])
                 self.rejects('race', changed, 'an overall PASS label cannot replace full VM and managed-task execution')
 
+    def test_required_native_targets_cover_explicit_32_and_64_bit_builds(self):
+        expected = {
+            "Linux-x86": "Linux-x86", "Linux-x86_64": "Linux-x86_64",
+            "Linux-arm32": "Linux-arm", "Linux-arm64": "Linux-aarch64",
+            "Windows-x86": "Windows-x86", "Windows-x86_64": "Windows-x86_64",
+            "Windows-arm32": "Windows-arm", "Windows-arm64": "Windows-aarch64",
+            "macOS-x86_64": "Darwin-x86_64", "macOS-arm64": "Darwin-aarch64",
+        }
+        self.assertEqual(gate.NATIVE_TARGETS, expected)
+        new_targets = {"Linux-x86", "Windows-x86", "Windows-arm"}
+        with patch.object(gate.platform_evidence, "native_receipt_errors",
+                          side_effect=lambda *args, expected_target: ["absent"] if expected_target in new_targets else []):
+            qualified, outstanding, evidence = gate.native_platform_results(
+                self.source, self.tests, self.binaries)
+        self.assertEqual(set(outstanding), {"Linux-x86", "Windows-x86", "Windows-arm32"})
+        self.assertEqual(len(qualified), 7)
+        self.assertTrue(all(evidence[name]["errors"] for name in outstanding))
+
     def test_missing_or_label_only_other_host_receipts_cannot_qualify(self):
         # These are deliberately incomplete claims, not fabricated successful
         # native runs. The production verifier must refuse every one of them.
@@ -922,6 +945,7 @@ class ReleaseEvidence(unittest.TestCase):
 
     def test_phase_two_nested_inputs_change_their_corresponding_identity(self):
         fixed = ('CMakeLists.txt', 'CMakePresets.json', 'tools/build_native.ps1',
+                 'tools/windows_sdk_bootstrap.py',
                  'stdlib/api-baseline.json', 'tools/qualify_linux.py',
                  'tools/package_release.py', 'tools/check_distribution.py',
                  'tools/qualify_native.py', 'tools/test_host_services.sh',
@@ -934,7 +958,13 @@ class ReleaseEvidence(unittest.TestCase):
                 ('apache/mod_cmotive.c', gate.source_fingerprint),
                 ('apache/build_server.py', gate.source_fingerprint),
                 ('3rd_party/apache/downloads/httpd-pinned.tar.bz2', gate.source_fingerprint),
-                ('tests/provider_imap/tests/imap_capability_probe.c', gate.test_fingerprint)):
+                ('tests/provider_imap/tests/imap_capability_probe.c', gate.test_fingerprint),
+                ('tools/prepare_windows_sdk.py', gate.source_fingerprint),
+                ('tools/windows_sdk_bootstrap.py', gate.source_fingerprint),
+                ('tools/build_cmake.py', gate.source_fingerprint),
+                ('build-windows.bat', gate.source_fingerprint),
+                ('build-unix.bash', gate.source_fingerprint),
+                ('CMotive-Interpreter.sln', gate.source_fingerprint)):
             with self.subTest(input=name):
                 self.write(name, b'original retained input')
                 before = function()
@@ -1000,6 +1030,24 @@ class ReleaseEvidence(unittest.TestCase):
                     self.assertTrue(any('source-build identity is invalid' in error for error in errors), errors)
                 finally:
                     for item,data in saved.items(): item.write_bytes(data)
+
+    def test_windows_snapshot_inputs_are_required_and_bound(self):
+        for kind in ('sanitized', 'race'):
+            original = getattr(self, kind)
+            self.assertEqual(self.errors(kind, original), [])
+            for name in gate.windows_snapshot_inputs():
+                with self.subTest(kind=kind, missing=name):
+                    report = copy.deepcopy(original)
+                    report['snapshot_input_sha256'].pop(name)
+                    self.rejects(kind, report, 'Windows build inputs may not disappear from the execution closure')
+                with self.subTest(kind=kind, changed=name):
+                    path = self.root / original['snapshot_directory'] / name
+                    saved = path.read_bytes()
+                    try:
+                        path.write_bytes(saved + b'changed after capture\n')
+                        self.rejects(kind, original, 'retained Windows build inputs must match captured bytes')
+                    finally:
+                        path.write_bytes(saved)
 
     def test_each_backend_native_component_is_required_once_in_each_mode(self):
         for kind in ('native', 'race'):
@@ -1157,6 +1205,92 @@ class ReleaseEvidence(unittest.TestCase):
                     self.assertTrue(any('complete rebuilt private SDK inventory differs' in error for error in errors), errors)
                 finally:
                     if extra is not None: extra.unlink()
+
+    def test_clean_build_requires_distinct_retained_provider_ownership(self):
+        self.assertEqual(self.errors('clean', self.clean), [])
+        report=copy.deepcopy(self.clean)
+        a,b=report['builds']
+        a_owner=self.root/a['directory']/'3rd_party/provenance/source-build-owner.json'
+        b_owner=self.root/b['directory']/'3rd_party/provenance/source-build-owner.json'
+        b_receipt=self.root/b['third_party_source_build']
+        saved_owner,saved_receipt=b_owner.read_bytes(),b_receipt.read_bytes()
+        try:
+            b_owner.write_bytes(a_owner.read_bytes())
+            r=json.loads(saved_receipt)
+            a_record=json.loads((self.root/a['third_party_source_build']).read_bytes())
+            r['fresh_owner']=a_record['fresh_owner']
+            r['private_source_root']=a_record['private_source_root']
+            b['third_party_source_build_sha256']=self.write(b['third_party_source_build'],json.dumps(r).encode())
+            errors=self.errors('clean',report)
+            self.assertTrue(any('owner reused across clean builds' in e for e in errors),errors)
+        finally:
+            b_owner.write_bytes(saved_owner)
+            b_receipt.write_bytes(saved_receipt)
+        b_owner.write_bytes(b'tampered')
+        try:
+            errors=self.errors('clean',self.clean)
+            self.assertTrue(any('malformed third-party build receipt' in e for e in errors),errors)
+        finally:
+            b_owner.write_bytes(saved_owner)
+
+    def test_clean_build_rejects_rehashed_malformed_owner_receipt(self):
+        self.assertEqual(self.errors('clean', self.clean), [])
+        b=self.clean['builds'][0]
+        receipt_file=self.root/b['third_party_source_build']
+        owner_file=self.root/b['directory']/'3rd_party/provenance/source-build-owner.json'
+        saved_owner,saved_receipt=owner_file.read_bytes(),receipt_file.read_bytes()
+        original=json.loads(saved_owner)
+        cases=[[], None, 3, 'owner', {**original,'format':True},
+               {**original,'started_unix':True}, {**original,'started_unix':float('nan')},
+               {**original,'started_unix':float('inf')}, {**original,'started_unix':-1},
+               {**original,'private_source_root':original['private_source_root']+'/../3rd_party'},
+               {**original,'private_source_root':original['private_source_root']+'/'}]
+        try:
+            for bad in cases:
+                with self.subTest(owner=bad):
+                    report=copy.deepcopy(self.clean)
+                    owner_file.write_text(json.dumps(bad))
+                    receipt=json.loads(saved_receipt)
+                    receipt['fresh_owner']['sha256']=digest(owner_file.read_bytes())
+                    if isinstance(bad,dict):
+                        receipt['private_source_root']=bad['private_source_root']
+                    report['builds'][0]['third_party_source_build_sha256']=self.write(
+                        b['third_party_source_build'],json.dumps(receipt).encode())
+                    errors=self.errors('clean',report)
+                    self.assertTrue(any('malformed third-party build receipt' in e for e in errors),errors)
+            for bad in ([],None,'receipt'):
+                with self.subTest(receipt=bad):
+                    report=copy.deepcopy(self.clean)
+                    report['builds'][0]['third_party_source_build_sha256']=self.write(
+                        b['third_party_source_build'],json.dumps(bad).encode())
+                    errors=self.errors('clean',report)
+                    self.assertTrue(any('malformed third-party build receipt' in e for e in errors),errors)
+        finally:
+            receipt_file.write_bytes(saved_receipt);owner_file.write_bytes(saved_owner)
+
+    def test_clean_build_rejects_same_origin_with_different_owner_digest(self):
+        self.assertEqual(self.errors('clean',self.clean),[])
+        report=copy.deepcopy(self.clean)
+        a,b=report['builds']
+        a_owner=self.root/a['directory']/'3rd_party/provenance/source-build-owner.json'
+        b_owner=self.root/b['directory']/'3rd_party/provenance/source-build-owner.json'
+        b_receipt=self.root/b['third_party_source_build']
+        saved_owner,saved_receipt=b_owner.read_bytes(),b_receipt.read_bytes()
+        try:
+            owner=json.loads(a_owner.read_bytes())
+            owner['pid']+=1
+            owner['started_unix']+=1
+            owner_hash=self.write(b['directory']+'/3rd_party/provenance/source-build-owner.json',
+                                  json.dumps(owner).encode())
+            self.assertNotEqual(owner_hash,digest(a_owner.read_bytes()))
+            r=json.loads(saved_receipt)
+            r['fresh_owner']['sha256']=owner_hash
+            r['private_source_root']=owner['private_source_root']
+            b['third_party_source_build_sha256']=self.write(b['third_party_source_build'],json.dumps(r).encode())
+            errors=self.errors('clean',report)
+            self.assertTrue(any('source root reused across clean builds' in e for e in errors),errors)
+        finally:
+            b_owner.write_bytes(saved_owner);b_receipt.write_bytes(saved_receipt)
 
     def test_clean_build_binds_completed_provider_states_inputs_and_observations(self):
         self.assertEqual(self.errors('clean', self.clean), [])

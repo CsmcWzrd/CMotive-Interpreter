@@ -163,6 +163,9 @@
     <None Include="..\src\xml_intrinsics.def">
       <Filter>Intrinsic Tables</Filter>
     </None>
+    <None Include="..\tools\prepare_windows_sdk.py">
+      <Filter>Build and SDK</Filter>
+    </None>
     <None Include="..\tools\windows_vs2022.py">
       <Filter>Build and SDK</Filter>
     </None>

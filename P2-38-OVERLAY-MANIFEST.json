@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "base": "CMotive-Interpreter-0.9.1-dev-P2-34-Portable-Build-Source.zip",
+  "base_sha256": "a7680517c5ea6f9024d4ec4503b1936511e9db0d24b85e3280ec22d28f717b5e",
+  "files": [
+    {
+      "path": "BUILDING.md",
+      "before_sha256": "1db3753d1ae49950116fde8861d1d3b5702d47e95d79eda2f8a4364e5ac4ad84",
+      "after_sha256": "c372f1db37b3510b5b9d8cc5695fbaec1805c594380a36dbaa232c9682f5bd84",
+      "mode": "0o644"
+    },
+    {
+      "path": "CMakePresets.json",
+      "before_sha256": "d1ba86ac0b55126be196e6c2df26c80fa3c319cf3ed799067728eae0572c3305",
+      "after_sha256": "f6613316cd1bd7dfe45e63b8ba14b023556f2187e5c0cf6ebf5a81a0bbdded27",
+      "mode": "0o644"
+    },
+    {
+      "path": "README.md",
+      "before_sha256": "1f881f55dbacbbe0f890783a65d889602c3d730494ddb3091c8c35508b38fc6f",
+      "after_sha256": "2ca414a1db9c9bc5f84c6c90fdeb8ee3540be18495eaa1915a93ec6facc22950",
+      "mode": "0o644"
+    },
+    {
+      "path": "tests/test_windows_sdk_bootstrap.py",
+      "before_sha256": "9591579a6be65314412ff82ee12e8940b48108b118cdb1a9012271014df67a44",
+      "after_sha256": "1983f34e2922c193bd0bccd90a503217e565792f455a338a132101b404d85802",
+      "mode": "0o644"
+    },
+    {
+      "path": "tests/test_windows_vs2022.py",
+      "before_sha256": "8e221647d547f3f11d674a6c9a54c5c310681ac97e1b8625bb605d498d365856",
+      "after_sha256": "4e69f4746ddda3658b471d479578a5edcd7faec2d22c6a626dcf3de7ce5af3c3",
+      "mode": "0o644"
+    },
+    {
+      "path": "tools/build_cmake.py",
+      "before_sha256": "8a4617db9f545884af570a39ddf2d55a6c1d985b47c2da9be0108f8e78b55440",
+      "after_sha256": "e6bc1aeffb0a6e4fe4063d8db7e63b24706d925e91f1644c3ea8ae5f6a0dbdef",
+      "mode": "0o755"
+    },
+    {
+      "path": "tools/build_native.ps1",
+      "before_sha256": "3b3f4bd68dfdf69375e9db75a5a81106e32280d534aeb543293eed3b456965c0",
+      "after_sha256": "afdf63559a9217bd1e22e54473a1a6f7ee0f137308cf93850146e542c7d03b41",
+      "mode": "0o644"
+    },
+    {
+      "path": "tools/prepare_windows_sdk.py",
+      "before_sha256": "93f2b98e5d458a29fd01df4973ec6793aaa47cab868b5c481067d9e970aaa724",
+      "after_sha256": "477be5bcdf0b338c6566a9750f0c5f14d778688596c13fab628301c23bac6d65",
+      "mode": "0o644"
+    },
+    {
+      "path": "tools/windows_sdk_bootstrap.py",
+      "before_sha256": "a02f8d566dcbc49f0f40899f51ed3aa83acfa923ea010909c479612b4174fb1c",
+      "after_sha256": "6b5b5e7f161c5dfb3b6a9b19ff2c94649974f6c1ad1b6da43702874f2f5f30c0",
+      "mode": "0o644"
+    },
+    {
+      "path": "tools/windows_vs2022.py",
+      "before_sha256": "270aaaa5167e3654dbb003ef58dcf139ff840cc8d990fd60efbe3b06685f474b",
+      "after_sha256": "3ec6c54db8269223d7b37586cc1411b8bb3b53f9f0891d4e440480ac513ac582",
+      "mode": "0o644"
+    },
+    {
+      "path": "windows/CMotive-Interpreter.vcxproj",
+      "before_sha256": "3006093ef7fb6a638f0fec66ea7d44ca4a375fb0ef2f357ab6aed30f407c2940",
+      "after_sha256": "3661dbb9bdb38f042c390d31511552163e0ed6efae6271727e5d78c4186f5b74",
+      "mode": "0o644"
+    },
+    {
+      "path": "windows/README.md",
+      "before_sha256": "2674dcb8f75f9749414d6845fa76d38c665763c482693fe268918ea4ef4a4865",
+      "after_sha256": "b7c5c2d938faef6a4acc0c943d99145c0ff0a35cd3b55c0796e40866aa3813ae",
+      "mode": "0o644"
+    }
+  ],
+  "source_fingerprint": "2d68a62444183dc919afeeca4ca98d3ec3999dec76bbad821990e5c5ef42c69e",
+  "test_fingerprint": "283586ad69c2ec6bd6e5a1c3ed1cbd3afad94ba4c47f7c696d58594780ead8c5"
+}

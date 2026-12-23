@@ -1,0 +1,83 @@
+--- a/config/auto/gcc/test_c.in
++++ b/config/auto/gcc/test_c.in
+@@ -19,6 +19,23 @@
+ #else
+     puts("__GNUC__ => undef,");
+ #endif
++    /* Report the selected compiler target, not the host Perl architecture.
++     * The pointer-width check in auto::arch rejects x32 and other mismatches.
++     * ARM64EC is a distinct hybrid ABI, not the supported ARM64 target. */
++#if defined(_M_ARM64EC)
++    puts("__CMOTIVE_CPU_ARCH__ => 'unsupported',");
++#elif defined(_M_ARM64) || defined(__aarch64__) || defined(__arm64__)
++    puts("__CMOTIVE_CPU_ARCH__ => 'aarch64',");
++#elif defined(_M_ARM) || defined(__arm__)
++    puts("__CMOTIVE_CPU_ARCH__ => 'arm',");
++#elif defined(_M_X64) || defined(_M_AMD64) || defined(__x86_64__) || defined(__amd64__)
++    puts("__CMOTIVE_CPU_ARCH__ => 'amd64',");
++#elif defined(_M_IX86) || defined(__i386__)
++    puts("__CMOTIVE_CPU_ARCH__ => 'i386',");
++#else
++    puts("__CMOTIVE_CPU_ARCH__ => 'unsupported',");
++#endif
++    printf("__CMOTIVE_POINTER_BYTES__ => %u,\n", (unsigned)sizeof(void *));
+     puts(");");
+     return EXIT_SUCCESS;
+ }
+--- a/config/auto/arch.pm
++++ b/config/auto/arch.pm
+@@ -135,6 +135,17 @@
+         }
+     }
+ 
++    # Parrot's inherited Perl archname can describe an emulated interpreter
++    # (not the selected MSVC/Clang/GCC C target). Probe the actual compiler
++    # again after all architecture-specific flag adjustments.
++    my $compiler_arch = _cmotive_compiler_arch($conf);
++    if (defined $compiler_arch) {
++        $cpuarch = $compiler_arch;
++    }
++    elsif ($osname eq 'MSWin32' || $osname eq 'darwin') {
++        die "CMotive: unsupported compiler target on Windows/macOS; refusing inferred architecture";
++    }
++
+     $conf->data->set(
+         cpuarch  => $cpuarch,
+         cputype  => $cpu_type,
+@@ -148,6 +159,36 @@
+     _report_verbose( $conf );
+ 
+     return 1;
++}
++
++sub _cmotive_parse_compiler_arch {
++    my ($output) = @_;
++    my @architectures = $output =~ /^__CMOTIVE_CPU_ARCH__ => '(i386|amd64|arm|aarch64|unsupported)',\r?$/mg;
++    my @widths = $output =~ /^__CMOTIVE_POINTER_BYTES__ => ([0-9]+),\r?$/mg;
++    die "CMotive: absent or ambiguous compiler architecture probe"
++        unless @architectures == 1 && @widths == 1;
++    my %width = (i386 => 4, amd64 => 8, arm => 4, aarch64 => 8);
++    my $name = $architectures[0];
++    return undef if $name eq 'unsupported';
++    die "CMotive: compiler target pointer width mismatch"
++        unless $width{$name} == $widths[0];
++    return $name;
++}
++
++sub _cmotive_compiler_arch {
++    my ($conf) = @_;
++    my ($output, $status);
++    my $ok = eval {
++        $conf->cc_gen('config/auto/gcc/test_c.in');
++        $conf->cc_build();
++        ($output, $status) = $conf->cc_run();
++        1;
++    };
++    my $failure = $@;
++    $conf->cc_clean();
++    die "CMotive: selected C compiler architecture probe failed: $failure"
++        unless $ok && defined($status) && $status == 0;
++    return _cmotive_parse_compiler_arch($output);
+ }
+ 
+ sub _get_platform {

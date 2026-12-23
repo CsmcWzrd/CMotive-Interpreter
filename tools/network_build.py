@@ -1,6 +1,8 @@
 """Shared network-profile inputs for builds and evidence; no downloads at runtime."""
 import hashlib
+import json
 import importlib.util
+import math
 from pathlib import Path
 import shutil
 
@@ -29,6 +31,38 @@ def verify_sdk(root, prefix=None):
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         records[name]=module.verify_sdk(root/'3rd_party',sdk(root) if prefix is None else prefix)
     return records
+
+
+def verify_fresh_source_claim(root, receipt):
+    """Verify a retained owner, not a PASS label; supports relocated proof roots."""
+    root = Path(root).resolve()
+    if not isinstance(receipt, dict):
+        raise ValueError("Fresh private SDK source-build receipt must be an object")
+    claim = receipt.get("fresh_owner", {})
+    path = root / "3rd_party/provenance/source-build-owner.json"
+    if (receipt.get("status") != "PASS" or receipt.get("mode") != "source-build" or
+            receipt.get("fresh_source_build_commands_executed") is not True or
+            not isinstance(claim, dict) or claim.get("path") != "provenance/source-build-owner.json" or
+            not path.is_file() or path.is_symlink() or path.resolve() != path or
+            hashlib.sha256(path.read_bytes()).hexdigest() != claim.get("sha256")):
+        raise ValueError("Fresh private SDK source-build owner is missing, changed or incomplete")
+    owner = json.loads(path.read_text())
+    if not isinstance(owner, dict):
+        raise ValueError("Fresh private SDK source-build owner must be an object")
+    started = owner.get("started_unix")
+    if (type(owner.get("format")) is not int or owner["format"] != 1 or
+            owner.get("claim") != "FRESH_SOURCE_BUILD_CLAIMED" or
+            type(owner.get("pid")) is not int or owner["pid"] <= 0 or
+            type(started) not in (int, float) or started <= 0 or
+            (type(started) is float and not math.isfinite(started)) or
+            not isinstance(owner.get("private_source_root"), str) or
+            not Path(owner["private_source_root"]).is_absolute() or
+            ".." in Path(owner["private_source_root"]).parts or
+            str(Path(owner["private_source_root"])) != owner["private_source_root"] or
+            "\x00" in owner["private_source_root"] or
+            owner["private_source_root"] != receipt.get("private_source_root")):
+        raise ValueError("Fresh private SDK source-build owner identity differs")
+    return claim["sha256"]
 
 
 def compile_flags(root):

@@ -1,0 +1,25 @@
+test_archive_rejects_traversal_reserved_names_and_symlinks (__main__.WindowsBuildTests.test_archive_rejects_traversal_reserved_names_and_symlinks) ... ok
+test_coff_regular_and_import_members (__main__.WindowsBuildTests.test_coff_regular_and_import_members) ... ok
+test_coff_reject_truncated_unknown_empty (__main__.WindowsBuildTests.test_coff_reject_truncated_unknown_empty) ... ok
+test_config_argument_matrix (__main__.WindowsBuildTests.test_config_argument_matrix) ... ok
+test_ctest_skip_never_counted_as_pass (__main__.WindowsBuildTests.test_ctest_skip_never_counted_as_pass) ... ok
+test_extract_bundled_parrot_verified_archive (__main__.WindowsBuildTests.test_extract_bundled_parrot_verified_archive) ... ok
+test_extract_regular_tar (__main__.WindowsBuildTests.test_extract_regular_tar) ... ok
+test_four_pe_machines_and_kinds (__main__.WindowsBuildTests.test_four_pe_machines_and_kinds) ... ok
+test_manifest_all_architectures_with_spaces_and_static (__main__.WindowsBuildTests.test_manifest_all_architectures_with_spaces_and_static) ... ok
+test_modes_never_conflate_cross_and_native (__main__.WindowsBuildTests.test_modes_never_conflate_cross_and_native) ... ok
+test_presets_cover_all_pairs_and_modes (__main__.WindowsBuildTests.test_presets_cover_all_pairs_and_modes) ... ok
+test_publication_rejects_mismatched_machine_without_manifest (__main__.WindowsBuildTests.test_publication_rejects_mismatched_machine_without_manifest) ... ok
+test_register_and_check_cli_all_platform_config_pairs (__main__.WindowsBuildTests.test_register_and_check_cli_all_platform_config_pairs) ... ok
+test_reject_elf_malformed_pe_and_wrong_width (__main__.WindowsBuildTests.test_reject_elf_malformed_pe_and_wrong_width) ... ok
+test_sdk_missing_manifest_has_actionable_diagnostic (__main__.WindowsBuildTests.test_sdk_missing_manifest_has_actionable_diagnostic) ... ok
+test_sdk_reject_invalid_manifest_and_static_runtime (__main__.WindowsBuildTests.test_sdk_reject_invalid_manifest_and_static_runtime) ... ok
+test_sdk_reject_wrong_dll_kind_and_missing_runnable_tool (__main__.WindowsBuildTests.test_sdk_reject_wrong_dll_kind_and_missing_runnable_tool) ... ok
+test_sdk_reject_wrong_machine_and_configuration (__main__.WindowsBuildTests.test_sdk_reject_wrong_machine_and_configuration) ... ok
+test_solution_matrix_and_project_files (__main__.WindowsBuildTests.test_solution_matrix_and_project_files) ... ok
+test_vs2026_presets_cover_same_matrix_without_overwriting_2022 (__main__.WindowsBuildTests.test_vs2026_presets_cover_same_matrix_without_overwriting_2022) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 5.453s
+
+OK

@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Host-independent Windows build-layout and SDK preflight oracles."""
 import importlib.util
+import io
+import subprocess
+import sys
+import tarfile
+import zipfile
 import json
 from pathlib import Path
 import struct
@@ -12,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("windows_vs2022", ROOT / "tools/windows_vs2022.py")
 w = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(w)
+sys.path.insert(0, str(ROOT / "tools"))
+import prepare_windows_sdk as prep
 NS = {"m": "http://schemas.microsoft.com/developer/msbuild/2003"}
 
 
@@ -169,6 +176,90 @@ class WindowsBuildTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 w.read_sdk(p, "x64", "Release", "native")
 
+    def test_sdk_missing_manifest_has_actionable_diagnostic(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "ARM64/Release.json"
+            with self.assertRaisesRegex(ValueError, "register --platform ARM64 --configuration Release"):
+                w.read_sdk(path, "ARM64", "Release", "native")
+
+    def test_register_and_check_cli_all_platform_config_pairs(self):
+        for platform in w.MACHINES:
+            for config in w.CONFIGS:
+                with self.subTest(platform=platform, config=config), tempfile.TemporaryDirectory(prefix="SDK with spaces ") as td:
+                    root = Path(td)
+                    _, original = self.create_sdk(root, platform, config, static=True)
+                    manifest = root / "new manifests" / config / "target.json"
+                    base = ["--platform", platform, "--configuration", config, "--manifest", str(manifest)]
+                    command = [sys.executable, str(ROOT / "tools/prepare_windows_sdk.py")]
+                    fields = ("parrot_source", "parrot_library", "parrot_runtime", "lzma_include", "lzma_library")
+                    registration = command + ["register", *base]
+                    for name in fields:
+                        registration += ["--" + name.replace("_", "-"), str(root / original[name])]
+                    for argv in (registration, registration, command + ["check", *base]):
+                        result = subprocess.run(argv, capture_output=True, text=True, timeout=10)
+                        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertEqual(w.read_sdk(manifest, platform, config, "native")["lzma_library"],
+                                     root.resolve() / original["lzma_library"])
+                    before = manifest.read_bytes()
+                    bad = registration + ["--lzma-runtime", str(root / "lzma/liblzma.dll")]
+                    result = subprocess.run(bad, capture_output=True, text=True, timeout=10)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(manifest.read_bytes(), before)
+
+    def test_publication_rejects_mismatched_machine_without_manifest(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            _, original = self.create_sdk(root, "ARM64", static=True)
+            original = {k: str(root / v) if k in {"parrot_source", "parrot_library", "parrot_runtime", "lzma_include", "lzma_library"} else v
+                        for k,v in original.items()}
+            make_lib(root / "lzma/liblzma.lib", [w.MACHINES["x64"]])
+            dest = root / "target.json"
+            with self.assertRaisesRegex(ValueError, "does not contain exclusively ARM64"):
+                prep.publish_manifest(dest, original, "native")
+            self.assertFalse(dest.exists())
+            self.assertFalse(list(root.glob(".sdk-*.json")))
+
+    def test_extract_bundled_parrot_verified_archive(self):
+        archive = ROOT / "vendor/parrot-source-8.2.0.zip"
+        manifest = json.loads((ROOT / "vendor/parrot-runtime-patches.json").read_text())
+        self.assertEqual(w.sha(archive), manifest["base_sha256"])
+        with tempfile.TemporaryDirectory() as td:
+            source = prep.extract_archive(archive, Path(td) / "extracted")
+            self.assertTrue((source / "Configure.pl").is_file())
+            self.assertTrue((source / "LICENSE").is_file())
+
+    def test_archive_rejects_traversal_reserved_names_and_symlinks(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            for index, name in enumerate(("../escaped", "root/../../escaped", "/absolute", "root/a:b",
+                                          "root/CON.txt", "root/hello.", "root\\escaped")):
+                archive = root / f"bad-{index}.zip"
+                with zipfile.ZipFile(archive, "w") as z:
+                    z.writestr(name, b"unsafe")
+                with self.assertRaises(ValueError):
+                    prep.extract_archive(archive, root / f"extract-{index}")
+            archive = root / "link.tar"
+            with tarfile.open(archive, "w") as t:
+                item = tarfile.TarInfo("root/link")
+                item.type = tarfile.SYMTYPE
+                item.linkname = "../escaped"
+                t.addfile(item)
+            with self.assertRaises(ValueError):
+                prep.extract_archive(archive, root / "link")
+            self.assertFalse((root / "escaped").exists())
+
+    def test_extract_regular_tar(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            archive = root / "source.tar"
+            data = b"cmake_minimum_required(VERSION 3.21)"
+            with tarfile.open(archive, "w") as t:
+                item = tarfile.TarInfo("xz-source/CMakeLists.txt")
+                item.size = len(data)
+                t.addfile(item, io.BytesIO(data))
+            result = prep.extract_archive(archive, root / "extract")
+            self.assertEqual((result / "CMakeLists.txt").read_bytes(), data)
+
     def test_config_argument_matrix(self):
         for platform, machine in w.MACHINES.items():
             for configuration in w.CONFIGS:
@@ -176,7 +267,14 @@ class WindowsBuildTests(unittest.TestCase):
                     p, d = self.create_sdk(Path(td), platform, configuration)
                     sdk = w.read_sdk(p, platform, configuration, "compile-only")
                     for mode in ("native", "compile-only", "runnable"):
-                        args = w.config_args(ROOT, Path(td) / "build dir", platform, configuration, mode, sdk, "v143")
+                        selection = {"generator":"Visual Studio 17 2022","toolset_spec":"v143,version=14.44.35207","instance":"VS 2022","target":platform}
+                        args = w.config_args(ROOT, Path(td) / "build dir", platform, configuration, mode, sdk, selection)
+                        self.assertIn("Visual Studio 17 2022", args)
+                        new = {**selection,"generator":"Visual Studio 18 2026","toolset_spec":"v145,version=14.50.35717","instance":"VS 2026"}
+                        vs18 = w.config_args(ROOT, Path(td) / "build dir", platform, configuration, mode, sdk, new)
+                        self.assertIn("Visual Studio 18 2026",vs18)
+                        self.assertIn("v145,version=14.50.35717",vs18)
+                        self.assertIn("-DCMAKE_GENERATOR_INSTANCE:PATH=VS 2026",vs18)
                         self.assertEqual(args[args.index("-A")+1], platform)
                         self.assertIn("-DCMAKE_CONFIGURATION_TYPES:STRING="+configuration, args)
                         self.assertIn("-DCMAKE_TRY_COMPILE_CONFIGURATION:STRING="+configuration, args)
@@ -191,6 +289,9 @@ class WindowsBuildTests(unittest.TestCase):
         found = {n.get("Include") for n in project.findall(".//m:ProjectConfiguration", NS)}
         expected = {f"{c}|{a}" for c in w.CONFIGS for a in w.MACHINES}
         self.assertEqual(found, expected)
+        self.assertEqual(project.findtext(".//m:CMotiveWindowsToolset", namespaces=NS), "auto")
+        for value in ("v143","v145"):
+            self.assertIn(value, [x.text for x in project.findall(".//m:PlatformToolset",NS)])
         guid = project.findtext(".//m:ProjectGuid", namespaces=NS)
         for item in expected:
             self.assertIn(f"{item} = {item}", sln)
@@ -218,6 +319,24 @@ class WindowsBuildTests(unittest.TestCase):
         self.assertEqual(names, builds)
         tests = {p["configurePreset"] for p in data["testPresets"] if p["name"].startswith("windows-vs2022-")}
         self.assertEqual(tests, {p["name"] for p in rows if p["cacheVariables"]["CMOTIVE_WINDOWS_COMPILE_ONLY"] == "OFF"})
+
+    def test_vs2026_presets_cover_same_matrix_without_overwriting_2022(self):
+        data = json.loads((ROOT / "CMakePresets.json").read_text())
+        rows = {x["name"]:x for x in data["configurePresets"]}
+        old = {n for n in rows if n.startswith("windows-vs2022-")}
+        new = {n for n in rows if n.startswith("windows-vs2026-")}
+        self.assertEqual(new, {n.replace("vs2022","vs2026") for n in old})
+        for name in old:
+            a,b=rows[name],rows[name.replace("vs2022","vs2026")]
+            self.assertEqual(a["generator"],"Visual Studio 17 2022")
+            self.assertEqual(b["generator"],"Visual Studio 18 2026")
+            self.assertEqual(b["toolset"],"v145")
+            self.assertEqual(a["architecture"],b["architecture"])
+            self.assertEqual(a["cacheVariables"],b["cacheVariables"])
+        for field in ("buildPresets","testPresets"):
+            names={x["name"] for x in data[field]}
+            self.assertEqual({x.replace("vs2022","vs2026") for x in names if x.startswith("windows-vs2022-")},
+                             {x for x in names if x.startswith("windows-vs2026-")})
 
     def test_ctest_skip_never_counted_as_pass(self):
         with tempfile.TemporaryDirectory() as td:

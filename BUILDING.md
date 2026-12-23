@@ -1,0 +1,172 @@
+# CMotive-Interpreter: CMake build launchers
+
+These are the native build entry points for the development source package.
+No global install or silent SDK substitution is performed. A missing native
+Windows Release SDK triggers private source preparation, downloading only the
+pinned XZ release when needed (opt out with --offline or --no-auto-sdk). Unix
+launchers also prepare a private static liblzma SDK from the same pin by default.
+Builds and receipts do not establish production qualification.
+
+## Windows (Intel/AMD and Snapdragon)
+
+Install VS 2022 or VS 2026 Desktop development with C++ and the Windows SDK. Select the target compiler components (Win32, x64, ARM, ARM64), Python 3.10+, CMake/CTest (3.21+ for VS 2022; 4.2+ for VS 2026) and Windows Perl. Auto toolset selection uses the confirmed installed MSVC family, normally v143 on VS 2022 and v145 on VS 2026. Explicit v143 on VS 2026 requires its installed compatibility tools. A matching VS Developer Command Prompt is
+recommended; the native SDK bootstrap also attempts to initialize an installed
+VS 2022 or VS 2026 from a fresh PowerShell. It also discovers the complete bundled CMake/CTest pair in an initialized VS developer prompt when present; a runnable build checks both tools before building. The batch file uses
+the same checked CMake build driver as the solution; it detects the **native
+Windows OS architecture**, not the Python process architecture.
+
+```bat
+build-windows.bat
+build-windows.bat --platform ARM64 --configuration Release
+build-windows.bat --platform x86 --configuration Debug
+build-windows.bat --platform x64 --configuration Release --mode runnable
+build-windows.bat --platform ARM32 --configuration Release --mode compile-only
+build-windows.bat --platform all --configuration Release
+build-windows.bat --platform all --configuration all
+```
+
+Default configuration is Release, platform is auto (native OS architecture).
+In auto mode only a native target is run, tested and staged. Foreign targets
+compile/link only; their required command images and standard libraries are
+not generated, and no runnable distribution is installed. Explicit runnable
+mode may attempt supported emulation; actual execution and the SDK are required.
+The matrix attempts every requested pair and returns nonzero if any fails.
+`--action configure|build|rebuild|clean`, `--toolset auto|v143|v145|ClangCL`, `--jobs N`
+and single-target `--manifest PATH` are also available.
+The launcher is **core-only on Windows**. `--profile full` fails rather than
+silently disabling unfinished network/provider capabilities.
+
+### First build on a fresh Windows ARM64 (or native x86/x64) system
+
+Use the same command without manually creating a manifest:
+
+```powershell
+.\build-windows.bat --platform ARM64 --configuration Release
+```
+
+If the SDK manifest is missing and the target is native Release/MSVC, the
+driver initializes matching VS tools when needed, checks Perl/CMake/CTest,
+obtains XZ Utils 5.8.5 from its fixed official release URL, verifies its SHA-256,
+and builds patched Parrot plus static liblzma in a fresh user-local SDK
+directory. It registers the manifest only after actual PE/COFF and architecture
+checks. Existing manifests are never silently replaced. Logs are printed and
+retained; a failed initial build can be retried in a fresh SDK directory.
+Windows ARM64 native compilation remains untested in the authoring environment.
+
+For offline preparation download the official release file
+[xz-5.8.5.tar.bz2](https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.bz2)
+and place it in `vendor/` (or the downloaded-source cache under
+`build/windows-sdk-downloads/`), preserving the filename. The pinned SHA-256 is
+`68510a9bfaf7ab6b76d2020dcbe1500d8d242b2f5fcb1402e18d31e3b8b58273`.
+
+```powershell
+.\build-windows.bat --platform ARM64 --configuration Release --offline
+```
+
+Use `--no-auto-sdk` to require a previously registered manifest. For a
+user-specified XZ release and SDK root, retain the explicit recipe in the
+matching VS Developer Command Prompt:
+
+```bat
+build-windows.bat --platform ARM64 --configuration Release --prepare-sdk --sdk-root C:\CMotiveSDK\ARM64-Release --xz-archive "C:\Downloads\xz-5.8.5.tar.bz2" --xz-sha256 68510a9bfaf7ab6b76d2020dcbe1500d8d242b2f5fcb1402e18d31e3b8b58273
+```
+
+The root must be fresh, writable and without spaces. Register matching SDKs
+for other configurations or foreign targets; the automatic build is native
+Release/MSVC only. The existing core-only and compile-only scope is unchanged.
+Matrix logs: `build/unified-windows/run-*/build-receipt.json`.
+Individual builds: `build/windows-vs2022/<platform>/<configuration>/<mode>/` (historical path name retained for both IDE releases). The receipt records the actual generator, installation, MSVC and toolset. Move an incompatible existing configured tree aside without deleting its receipts.
+
+## Linux, Unix and macOS (native shell / native compiler)
+
+Install Bash, Python 3.12+ for the full offline provider build (3.10+ for the
+launcher and existing SDKs), CMake 3.21+/CTest, a C11 compiler and native
+make/Perl. Linux x86-64 full builds additionally
+need the pinned provider prerequisites listed in `3rd_party/README.md`.
+Use a native terminal, not a translated macOS shell for a different target.
+
+```bash
+./build-unix.bash
+./build-unix.bash --arch x64 --configuration Release
+./build-unix.bash --arch arm64 --profile core
+./build-unix.bash --arch arm32 --profile core
+./build-unix.bash --arch x86 --profile core
+./build-unix.bash --profile full --jobs 4
+```
+
+The native compiler executes an architecture/pointer-width probe before any
+dependencies. A foreign target is refused rather than cross-executed. The
+launcher accepts x86/i686, x64/amd64/x86_64, arm32/armv7l and arm64/aarch64.
+Automatic full mode is Linux x64, or Linux with an explicitly supplied full
+SDK. On other Unix-like hosts the default is explicitly announced **core**.
+An explicit full request is never downgraded. The pinned provider source
+recipe is currently Linux x64-specific; Linux ARM/x86 needs a separately built
+and verified network SDK for a full request. macOS/BSD/Solaris core attempts
+require actual native SDKs and have not been verified here.
+
+By default Parrot is extracted from the SHA-pinned archive, patched, configured
+with a 64-bit integer and binary64 float, and built in a fresh private run folder.
+To reuse a configured SDK, specify both the source/header tree and shared library:
+
+```bash
+./build-unix.bash --profile full \
+  --parrot-source /path/to/configured/parrot-master \
+  --parrot-library /path/to/libparrot.so.8.2.0 \
+  --network-prefix /path/to/verified/private/network/sdk
+```
+
+The default Unix build obtains XZ Utils 5.8.5 from the same fixed source URL
+and SHA-256 specified above, then builds a private static liblzma using the
+selected native compiler and CMake. It compiles and executes a version/ABI
+probe to verify the built library and headers before starting Parrot. The
+receipt records the archive and static-library digests and observed library
+version. No global changes or prebuilt binaries are needed for XZ. A failed
+download, hash check, build or probe does not fall back to another SDK.
+
+For an offline build put the verified archive under `vendor/` or the Unix
+cache `build/unix-sdk-downloads/` and use:
+
+```bash
+./build-unix.bash --offline --arch arm64 --profile core
+```
+
+For macOS use the default private static SDK, an explicit static SDK or the
+matched dylib with `--lzma-runtime`. On any supported Unix architecture an
+independently verified XZ source archive can be provided instead:
+
+```bash
+./build-unix.bash --arch arm64 --profile core \
+  --xz-archive /path/to/xz-source.tar.xz --xz-sha256 VERIFIED_SHA256
+```
+
+Alternatively use `--lzma-include DIR --lzma-library FILE --lzma-static` for a
+native static archive. To use previously installed liblzma development headers
+and library on Linux/other non-macOS Unix hosts rather than fetching the pinned
+source, explicitly pass `--system-lzma`. This cannot be combined with explicit
+SDK inputs or the diagnostic shim. `--allow-linux-lzma-abi-shim` explicitly opts
+into the existing diagnostic ABI shim (not production SDK qualification). Use
+`--cc clang`, `--make gmake` or `--generator Ninja` as needed.
+
+The automatic Unix XZ path is candidate functionality; native macOS, BSD and
+ARM qualification and the real pinned upstream source build must still be
+performed. The full provider limitation above is unchanged.
+
+For a fresh Linux x64 full build including the independently built Apache
+server and module, use `./build-unix.bash --profile full --with-apache`.
+For an experimental fresh Linux x64 full provider build using native
+CMake/CTest and source-built patchelf rather than locked x64 build-tool wheels,
+add `--native-provider-build-tools`. See `3rd_party/README.md` for standalone
+native tool preparation. Apache retains its separate x64 tool recipe; no
+non-x64 full-provider qualification is implied.
+
+That additional pinned-source recipe requires its own prerequisites and is
+not executed on other operating systems or with a prebuilt network prefix.
+It produces a stage under the same run directory; see `apache/README.md` for
+configuration and integration testing.
+
+A fresh Unix run builds the compiler, VM, both command images, all three
+standard library EXZ archives, native component tests and a private install
+tree. It runs CTest with no-tests=error and verifies staged artifact presence
+and both installed commands, then compiles an installed-library example and checks the exact VM output. Logs, receipts, CMake cache, and stage are under
+`build/unified-unix/<OS>/<arch>/<configuration>/<profile>/run-*/`.
+This is deliberately different from full native relocation qualification.

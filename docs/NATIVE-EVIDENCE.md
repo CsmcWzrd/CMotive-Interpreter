@@ -91,6 +91,14 @@ architectures include `x86_64`, `aarch64`, `arm` and `x86`. User-facing release
 matrix labels can map these identifiers to names such as macOS or arm64. The
 mapping does not change the required execution evidence.
 
+The mandatory release matrix covers ten targets: Linux x86, x86_64, ARM32 and
+ARM64; Windows x86, x86_64, ARM32 and ARM64; macOS Intel x86_64 and Apple
+Silicon ARM64. Each target needs its own retained native receipt. On Windows,
+the OS architecture is measured independently via the native machine API;
+the executing process must agree with it. An emulated process cannot qualify
+a different native Windows host. Unix variants outside Linux and macOS remain
+unqualified and are not covered by this ten-target promotion matrix.
+
 The runner writes RUNNING atomically before checking prerequisites, then writes
 PASS, FAIL or BLOCKED. It returns zero only for a completed PASS. An interrupted
 or incomplete run cannot inherit an earlier successful receipt.

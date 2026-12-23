@@ -215,6 +215,22 @@
           "patched_sha256": "e1cda3e831b9bee510f3137d24f945f600785d1196e21f663183d4cab4ac33e4"
         }
       ]
+    },
+    {
+      "file": "cmotive-parrot-compiler-architecture.patch",
+      "sha256": "5350a9a88f7a7046bb95f689fe9da6c3c8127e37590d9333f147ac32e44da583",
+      "files": [
+        {
+          "path": "config/auto/gcc/test_c.in",
+          "original_sha256": "d8acdd6ee02a14a721b9104f0e89524ef624c6b9a027d68e25f5bc46bc9e7291",
+          "patched_sha256": "ef300302dbbaf9c696c9e920d15b468ca4345b680d1ab396f325f4c3db3f571a"
+        },
+        {
+          "path": "config/auto/arch.pm",
+          "original_sha256": "321bf46028bb5a3cb3cffa65f7cf147585d133ff17fc9e1dfbb45760b68f290c",
+          "patched_sha256": "3b7de5139cca75a4111b91c84b3c23e10a20988b40d9c148c163b42073170dd4"
+        }
+      ]
     }
   ]
 }

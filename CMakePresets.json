@@ -918,6 +918,870 @@
         "CMAKE_CONFIGURATION_TYPES": "MinSizeRel",
         "CMAKE_TRY_COMPILE_CONFIGURATION": "MinSizeRel"
       }
+    },
+    {
+      "name": "windows-vs2026-x86",
+      "displayName": "Windows Win32 Release / VS 2026 (runnable, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "Win32",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "ON",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "OFF",
+        "CMAKE_CONFIGURATION_TYPES": "Release",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "Release"
+      }
+    },
+    {
+      "name": "windows-vs2026-x86-compile-only",
+      "displayName": "Windows Win32 Release / VS 2026 (compile-only, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "Win32",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "OFF",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "ON",
+        "CMAKE_CONFIGURATION_TYPES": "Release",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "Release"
+      }
+    },
+    {
+      "name": "windows-vs2026-x86-debug",
+      "displayName": "Windows Win32 Debug / VS 2026 (runnable, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "Win32",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "ON",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "OFF",
+        "CMAKE_CONFIGURATION_TYPES": "Debug",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "Debug"
+      }
+    },
+    {
+      "name": "windows-vs2026-x86-debug-compile-only",
+      "displayName": "Windows Win32 Debug / VS 2026 (compile-only, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "Win32",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "OFF",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "ON",
+        "CMAKE_CONFIGURATION_TYPES": "Debug",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "Debug"
+      }
+    },
+    {
+      "name": "windows-vs2026-x86-relwithdebinfo",
+      "displayName": "Windows Win32 RelWithDebInfo / VS 2026 (runnable, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "Win32",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "ON",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "OFF",
+        "CMAKE_CONFIGURATION_TYPES": "RelWithDebInfo",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "windows-vs2026-x86-relwithdebinfo-compile-only",
+      "displayName": "Windows Win32 RelWithDebInfo / VS 2026 (compile-only, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "Win32",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "OFF",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "ON",
+        "CMAKE_CONFIGURATION_TYPES": "RelWithDebInfo",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "windows-vs2026-x86-minsizerel",
+      "displayName": "Windows Win32 MinSizeRel / VS 2026 (runnable, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "Win32",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "ON",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "OFF",
+        "CMAKE_CONFIGURATION_TYPES": "MinSizeRel",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "MinSizeRel"
+      }
+    },
+    {
+      "name": "windows-vs2026-x86-minsizerel-compile-only",
+      "displayName": "Windows Win32 MinSizeRel / VS 2026 (compile-only, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "Win32",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "OFF",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "ON",
+        "CMAKE_CONFIGURATION_TYPES": "MinSizeRel",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "MinSizeRel"
+      }
+    },
+    {
+      "name": "windows-vs2026-x64",
+      "displayName": "Windows x64 Release / VS 2026 (runnable, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "x64",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "ON",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "OFF",
+        "CMAKE_CONFIGURATION_TYPES": "Release",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "Release"
+      }
+    },
+    {
+      "name": "windows-vs2026-x64-compile-only",
+      "displayName": "Windows x64 Release / VS 2026 (compile-only, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "x64",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "OFF",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "ON",
+        "CMAKE_CONFIGURATION_TYPES": "Release",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "Release"
+      }
+    },
+    {
+      "name": "windows-vs2026-x64-debug",
+      "displayName": "Windows x64 Debug / VS 2026 (runnable, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "x64",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "ON",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "OFF",
+        "CMAKE_CONFIGURATION_TYPES": "Debug",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "Debug"
+      }
+    },
+    {
+      "name": "windows-vs2026-x64-debug-compile-only",
+      "displayName": "Windows x64 Debug / VS 2026 (compile-only, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "x64",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "OFF",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "ON",
+        "CMAKE_CONFIGURATION_TYPES": "Debug",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "Debug"
+      }
+    },
+    {
+      "name": "windows-vs2026-x64-relwithdebinfo",
+      "displayName": "Windows x64 RelWithDebInfo / VS 2026 (runnable, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "x64",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "ON",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "OFF",
+        "CMAKE_CONFIGURATION_TYPES": "RelWithDebInfo",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "windows-vs2026-x64-relwithdebinfo-compile-only",
+      "displayName": "Windows x64 RelWithDebInfo / VS 2026 (compile-only, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "x64",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "OFF",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "ON",
+        "CMAKE_CONFIGURATION_TYPES": "RelWithDebInfo",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "windows-vs2026-x64-minsizerel",
+      "displayName": "Windows x64 MinSizeRel / VS 2026 (runnable, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "x64",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "ON",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "OFF",
+        "CMAKE_CONFIGURATION_TYPES": "MinSizeRel",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "MinSizeRel"
+      }
+    },
+    {
+      "name": "windows-vs2026-x64-minsizerel-compile-only",
+      "displayName": "Windows x64 MinSizeRel / VS 2026 (compile-only, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "x64",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "OFF",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "ON",
+        "CMAKE_CONFIGURATION_TYPES": "MinSizeRel",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "MinSizeRel"
+      }
+    },
+    {
+      "name": "windows-vs2026-arm32",
+      "displayName": "Windows ARM Release / VS 2026 (runnable, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "ARM",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "ON",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "OFF",
+        "CMAKE_CONFIGURATION_TYPES": "Release",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "Release"
+      }
+    },
+    {
+      "name": "windows-vs2026-arm32-compile-only",
+      "displayName": "Windows ARM Release / VS 2026 (compile-only, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "ARM",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "OFF",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "ON",
+        "CMAKE_CONFIGURATION_TYPES": "Release",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "Release"
+      }
+    },
+    {
+      "name": "windows-vs2026-arm32-debug",
+      "displayName": "Windows ARM Debug / VS 2026 (runnable, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "ARM",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "ON",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "OFF",
+        "CMAKE_CONFIGURATION_TYPES": "Debug",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "Debug"
+      }
+    },
+    {
+      "name": "windows-vs2026-arm32-debug-compile-only",
+      "displayName": "Windows ARM Debug / VS 2026 (compile-only, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "ARM",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "OFF",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "ON",
+        "CMAKE_CONFIGURATION_TYPES": "Debug",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "Debug"
+      }
+    },
+    {
+      "name": "windows-vs2026-arm32-relwithdebinfo",
+      "displayName": "Windows ARM RelWithDebInfo / VS 2026 (runnable, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "ARM",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "ON",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "OFF",
+        "CMAKE_CONFIGURATION_TYPES": "RelWithDebInfo",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "windows-vs2026-arm32-relwithdebinfo-compile-only",
+      "displayName": "Windows ARM RelWithDebInfo / VS 2026 (compile-only, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "ARM",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "OFF",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "ON",
+        "CMAKE_CONFIGURATION_TYPES": "RelWithDebInfo",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "windows-vs2026-arm32-minsizerel",
+      "displayName": "Windows ARM MinSizeRel / VS 2026 (runnable, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "ARM",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "ON",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "OFF",
+        "CMAKE_CONFIGURATION_TYPES": "MinSizeRel",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "MinSizeRel"
+      }
+    },
+    {
+      "name": "windows-vs2026-arm32-minsizerel-compile-only",
+      "displayName": "Windows ARM MinSizeRel / VS 2026 (compile-only, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "ARM",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "OFF",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "ON",
+        "CMAKE_CONFIGURATION_TYPES": "MinSizeRel",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "MinSizeRel"
+      }
+    },
+    {
+      "name": "windows-vs2026-arm64",
+      "displayName": "Windows ARM64 Release / VS 2026 (runnable, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "ARM64",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "ON",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "OFF",
+        "CMAKE_CONFIGURATION_TYPES": "Release",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "Release"
+      }
+    },
+    {
+      "name": "windows-vs2026-arm64-compile-only",
+      "displayName": "Windows ARM64 Release / VS 2026 (compile-only, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "ARM64",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "OFF",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "ON",
+        "CMAKE_CONFIGURATION_TYPES": "Release",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "Release"
+      }
+    },
+    {
+      "name": "windows-vs2026-arm64-debug",
+      "displayName": "Windows ARM64 Debug / VS 2026 (runnable, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "ARM64",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "ON",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "OFF",
+        "CMAKE_CONFIGURATION_TYPES": "Debug",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "Debug"
+      }
+    },
+    {
+      "name": "windows-vs2026-arm64-debug-compile-only",
+      "displayName": "Windows ARM64 Debug / VS 2026 (compile-only, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "ARM64",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "OFF",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "ON",
+        "CMAKE_CONFIGURATION_TYPES": "Debug",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "Debug"
+      }
+    },
+    {
+      "name": "windows-vs2026-arm64-relwithdebinfo",
+      "displayName": "Windows ARM64 RelWithDebInfo / VS 2026 (runnable, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "ARM64",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "ON",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "OFF",
+        "CMAKE_CONFIGURATION_TYPES": "RelWithDebInfo",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "windows-vs2026-arm64-relwithdebinfo-compile-only",
+      "displayName": "Windows ARM64 RelWithDebInfo / VS 2026 (compile-only, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "ARM64",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "OFF",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "ON",
+        "CMAKE_CONFIGURATION_TYPES": "RelWithDebInfo",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "windows-vs2026-arm64-minsizerel",
+      "displayName": "Windows ARM64 MinSizeRel / VS 2026 (runnable, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "ARM64",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "ON",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "OFF",
+        "CMAKE_CONFIGURATION_TYPES": "MinSizeRel",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "MinSizeRel"
+      }
+    },
+    {
+      "name": "windows-vs2026-arm64-minsizerel-compile-only",
+      "displayName": "Windows ARM64 MinSizeRel / VS 2026 (compile-only, core only)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "ARM64",
+      "toolset": "v145",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "PARROT_SOURCE_DIR": "$env{CMOTIVE_PARROT_SOURCE}",
+        "PARROT_LIBRARY": "$env{CMOTIVE_PARROT_LIBRARY}",
+        "PARROT_RUNTIME": "$env{CMOTIVE_PARROT_RUNTIME}",
+        "LIBLZMA_INCLUDE_DIR": "$env{CMOTIVE_LZMA_INCLUDE}",
+        "LIBLZMA_LIBRARY": "$env{CMOTIVE_LZMA_LIBRARY}",
+        "CMOTIVE_LZMA_RUNTIME": "$env{CMOTIVE_LZMA_RUNTIME}",
+        "CMOTIVE_LZMA_STATIC": "$env{CMOTIVE_LZMA_STATIC}",
+        "CMOTIVE_ENABLE_NETWORK": "OFF",
+        "CMOTIVE_ENABLE_TESTS": "OFF",
+        "CMOTIVE_WINDOWS_COMPILE_ONLY": "ON",
+        "CMAKE_CONFIGURATION_TYPES": "MinSizeRel",
+        "CMAKE_TRY_COMPILE_CONFIGURATION": "MinSizeRel"
+      }
     }
   ],
   "buildPresets": [
@@ -1128,6 +1992,198 @@
     {
       "name": "windows-vs2022-arm64-minsizerel-compile-only",
       "configurePreset": "windows-vs2022-arm64-minsizerel-compile-only",
+      "configuration": "MinSizeRel",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-x86",
+      "configurePreset": "windows-vs2026-x86",
+      "configuration": "Release",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-x86-compile-only",
+      "configurePreset": "windows-vs2026-x86-compile-only",
+      "configuration": "Release",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-x86-debug",
+      "configurePreset": "windows-vs2026-x86-debug",
+      "configuration": "Debug",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-x86-debug-compile-only",
+      "configurePreset": "windows-vs2026-x86-debug-compile-only",
+      "configuration": "Debug",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-x86-relwithdebinfo",
+      "configurePreset": "windows-vs2026-x86-relwithdebinfo",
+      "configuration": "RelWithDebInfo",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-x86-relwithdebinfo-compile-only",
+      "configurePreset": "windows-vs2026-x86-relwithdebinfo-compile-only",
+      "configuration": "RelWithDebInfo",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-x86-minsizerel",
+      "configurePreset": "windows-vs2026-x86-minsizerel",
+      "configuration": "MinSizeRel",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-x86-minsizerel-compile-only",
+      "configurePreset": "windows-vs2026-x86-minsizerel-compile-only",
+      "configuration": "MinSizeRel",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-x64",
+      "configurePreset": "windows-vs2026-x64",
+      "configuration": "Release",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-x64-compile-only",
+      "configurePreset": "windows-vs2026-x64-compile-only",
+      "configuration": "Release",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-x64-debug",
+      "configurePreset": "windows-vs2026-x64-debug",
+      "configuration": "Debug",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-x64-debug-compile-only",
+      "configurePreset": "windows-vs2026-x64-debug-compile-only",
+      "configuration": "Debug",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-x64-relwithdebinfo",
+      "configurePreset": "windows-vs2026-x64-relwithdebinfo",
+      "configuration": "RelWithDebInfo",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-x64-relwithdebinfo-compile-only",
+      "configurePreset": "windows-vs2026-x64-relwithdebinfo-compile-only",
+      "configuration": "RelWithDebInfo",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-x64-minsizerel",
+      "configurePreset": "windows-vs2026-x64-minsizerel",
+      "configuration": "MinSizeRel",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-x64-minsizerel-compile-only",
+      "configurePreset": "windows-vs2026-x64-minsizerel-compile-only",
+      "configuration": "MinSizeRel",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-arm32",
+      "configurePreset": "windows-vs2026-arm32",
+      "configuration": "Release",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-arm32-compile-only",
+      "configurePreset": "windows-vs2026-arm32-compile-only",
+      "configuration": "Release",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-arm32-debug",
+      "configurePreset": "windows-vs2026-arm32-debug",
+      "configuration": "Debug",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-arm32-debug-compile-only",
+      "configurePreset": "windows-vs2026-arm32-debug-compile-only",
+      "configuration": "Debug",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-arm32-relwithdebinfo",
+      "configurePreset": "windows-vs2026-arm32-relwithdebinfo",
+      "configuration": "RelWithDebInfo",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-arm32-relwithdebinfo-compile-only",
+      "configurePreset": "windows-vs2026-arm32-relwithdebinfo-compile-only",
+      "configuration": "RelWithDebInfo",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-arm32-minsizerel",
+      "configurePreset": "windows-vs2026-arm32-minsizerel",
+      "configuration": "MinSizeRel",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-arm32-minsizerel-compile-only",
+      "configurePreset": "windows-vs2026-arm32-minsizerel-compile-only",
+      "configuration": "MinSizeRel",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-arm64",
+      "configurePreset": "windows-vs2026-arm64",
+      "configuration": "Release",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-arm64-compile-only",
+      "configurePreset": "windows-vs2026-arm64-compile-only",
+      "configuration": "Release",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-arm64-debug",
+      "configurePreset": "windows-vs2026-arm64-debug",
+      "configuration": "Debug",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-arm64-debug-compile-only",
+      "configurePreset": "windows-vs2026-arm64-debug-compile-only",
+      "configuration": "Debug",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-arm64-relwithdebinfo",
+      "configurePreset": "windows-vs2026-arm64-relwithdebinfo",
+      "configuration": "RelWithDebInfo",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-arm64-relwithdebinfo-compile-only",
+      "configurePreset": "windows-vs2026-arm64-relwithdebinfo-compile-only",
+      "configuration": "RelWithDebInfo",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-arm64-minsizerel",
+      "configurePreset": "windows-vs2026-arm64-minsizerel",
+      "configuration": "MinSizeRel",
+      "jobs": 4
+    },
+    {
+      "name": "windows-vs2026-arm64-minsizerel-compile-only",
+      "configurePreset": "windows-vs2026-arm64-minsizerel-compile-only",
       "configuration": "MinSizeRel",
       "jobs": 4
     }
@@ -1352,6 +2408,198 @@
     {
       "name": "windows-vs2022-arm64-minsizerel",
       "configurePreset": "windows-vs2022-arm64-minsizerel",
+      "configuration": "MinSizeRel",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    },
+    {
+      "name": "windows-vs2026-x86",
+      "configurePreset": "windows-vs2026-x86",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    },
+    {
+      "name": "windows-vs2026-x86-debug",
+      "configurePreset": "windows-vs2026-x86-debug",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    },
+    {
+      "name": "windows-vs2026-x86-relwithdebinfo",
+      "configurePreset": "windows-vs2026-x86-relwithdebinfo",
+      "configuration": "RelWithDebInfo",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    },
+    {
+      "name": "windows-vs2026-x86-minsizerel",
+      "configurePreset": "windows-vs2026-x86-minsizerel",
+      "configuration": "MinSizeRel",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    },
+    {
+      "name": "windows-vs2026-x64",
+      "configurePreset": "windows-vs2026-x64",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    },
+    {
+      "name": "windows-vs2026-x64-debug",
+      "configurePreset": "windows-vs2026-x64-debug",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    },
+    {
+      "name": "windows-vs2026-x64-relwithdebinfo",
+      "configurePreset": "windows-vs2026-x64-relwithdebinfo",
+      "configuration": "RelWithDebInfo",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    },
+    {
+      "name": "windows-vs2026-x64-minsizerel",
+      "configurePreset": "windows-vs2026-x64-minsizerel",
+      "configuration": "MinSizeRel",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    },
+    {
+      "name": "windows-vs2026-arm32",
+      "configurePreset": "windows-vs2026-arm32",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    },
+    {
+      "name": "windows-vs2026-arm32-debug",
+      "configurePreset": "windows-vs2026-arm32-debug",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    },
+    {
+      "name": "windows-vs2026-arm32-relwithdebinfo",
+      "configurePreset": "windows-vs2026-arm32-relwithdebinfo",
+      "configuration": "RelWithDebInfo",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    },
+    {
+      "name": "windows-vs2026-arm32-minsizerel",
+      "configurePreset": "windows-vs2026-arm32-minsizerel",
+      "configuration": "MinSizeRel",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    },
+    {
+      "name": "windows-vs2026-arm64",
+      "configurePreset": "windows-vs2026-arm64",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    },
+    {
+      "name": "windows-vs2026-arm64-debug",
+      "configurePreset": "windows-vs2026-arm64-debug",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    },
+    {
+      "name": "windows-vs2026-arm64-relwithdebinfo",
+      "configurePreset": "windows-vs2026-arm64-relwithdebinfo",
+      "configuration": "RelWithDebInfo",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": false
+      }
+    },
+    {
+      "name": "windows-vs2026-arm64-minsizerel",
+      "configurePreset": "windows-vs2026-arm64-minsizerel",
       "configuration": "MinSizeRel",
       "output": {
         "outputOnFailure": true

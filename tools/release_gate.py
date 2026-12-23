@@ -19,7 +19,10 @@ provider_imap_evidence = importlib.util.module_from_spec(_PROVIDER_SPEC)
 _PROVIDER_SPEC.loader.exec_module(provider_imap_evidence)
 NATIVE_TARGETS = {
     'Linux-x86_64': 'Linux-x86_64',
+    'Linux-x86': 'Linux-x86',
     'Windows-x86_64': 'Windows-x86_64',
+    'Windows-x86': 'Windows-x86',
+    'Windows-arm32': 'Windows-arm',
     'Windows-arm64': 'Windows-aarch64',
     'macOS-x86_64': 'Darwin-x86_64',
     'macOS-arm64': 'Darwin-aarch64',
@@ -93,7 +96,7 @@ def source_fingerprint():
               p.suffix.upper() in {'.CMOT', '.CMTV', '.HMOT', '.HMTV'}]
     paths += [ROOT/name for name in ('Makefile', 'CMakeLists.txt',
               'tools/bootstrap.sh', 'tools/build_parrot.sh', 'CMakePresets.json',
-              'tools/build_native.ps1', 'tools/windows_vs2022.py', 'tools/apply_parrot_patches.pl',
+              'tools/build_native.ps1', 'tools/windows_vs2022.py', 'tools/windows_sdk_bootstrap.py', 'tools/prepare_windows_sdk.py', 'tools/build_cmake.py', 'tools/apply_parrot_patches.pl',
               'vendor/parrot-runtime-patches.json')]
     paths += list((ROOT/'vendor').glob('*.zip'))
     paths += list((ROOT/'vendor').glob('*.patch'))
@@ -456,7 +459,7 @@ def sanitizer_pin_errors(report, expected_sonames, label):
 
 
 def windows_snapshot_inputs():
-    return ("tools/windows_vs2022.py",) + tuple(
+    return ("tools/windows_vs2022.py", "tools/prepare_windows_sdk.py", "tools/build_cmake.py") + tuple(
         p.relative_to(ROOT).as_posix() for p in platform_evidence.windows_layout_inputs(ROOT))
 
 
@@ -551,6 +554,8 @@ def clean_build_errors(report, source_id, test_id, binaries):
     directories = [retained_path(row.get('directory')) for row in builds if isinstance(row, dict)]
     if len(directories) != 2 or None in directories or len(set(directories)) != 2:
         errors.append(label + ': two distinct retained source builds are required')
+    fresh_provider_owners = set()
+    fresh_provider_source_roots = set()
     for build in builds:
         if not isinstance(build, dict):
             errors.append(label + ': invalid build record')
@@ -581,6 +586,8 @@ def clean_build_errors(report, source_id, test_id, binaries):
             try:
                 external = json.loads(external_path.read_text())
                 lock = json.loads((ROOT/'3rd_party/lock.json').read_text())
+                if not isinstance(external, dict):
+                    raise ValueError('third-party build receipt must be an object')
                 if (external.get('mode') != 'source-build' or external.get('fresh_source_build_commands_executed') is not True or
                         external.get('exit_status') != 0 or external.get('libraries') != lock['libraries'] or
                         external.get('recipe_sha256') != sha(ROOT/'3rd_party/build_native.py') or
@@ -589,7 +596,16 @@ def clean_build_errors(report, source_id, test_id, binaries):
                 rebuilt = retained_path(directory)
                 if rebuilt is None:
                     raise ValueError('rebuilt SDK directory is absent')
-                states = platform_evidence._network_build_module().verify_sdk(rebuilt)
+                helper = platform_evidence._network_build_module()
+                owner_digest = helper.verify_fresh_source_claim(rebuilt, external)
+                if owner_digest in fresh_provider_owners:
+                    errors.append(label + ': fresh provider source-build owner reused across clean builds')
+                fresh_provider_owners.add(owner_digest)
+                source_root = external['private_source_root']
+                if source_root in fresh_provider_source_roots:
+                    errors.append(label + ': fresh provider source root reused across clean builds')
+                fresh_provider_source_roots.add(source_root)
+                states = helper.verify_sdk(rebuilt)
                 curl_state, backend_state = states['curl_patch'], states['backend_providers']
                 if (external.get('curl_modification_state_sha256') != sha(rebuilt/'3rd_party/install/share/cmotive/curl-modification.json') or
                         external.get('curl_modification_inputs') != curl_state['inputs'] or

@@ -262,7 +262,7 @@ make PARROT_SRC=/absolute/path/to/parrot-master
 make PARROT_SRC=/absolute/path/to/parrot-master stdlib
 ```
 
-A checked-in Visual Studio 2022 solution, architecture/configuration-isolated
+A checked-in Visual Studio 2022/2026 solution, architecture/configuration-isolated
 CMake presets and a Windows PowerShell/Python build entry point are provided.
 See [Windows build candidate](windows/README.md). They require architecture-matched SDKs. The limited core CMake graph has been tested on Linux; Windows and other native OS/architecture builds remain unverified. Providing the Windows solution is not a claim that those builds passed. `tools/qualify_native.py` retains actual native
 build/install/relocation results, source snapshots, host probes, CTest results and
@@ -376,3 +376,7 @@ existing owner. Copy construction, assignment and by-value calls that would
 duplicate ownership are rejected before output is published. See
 [the ownership contract](docs/NONCOPYABLE.md). ABI 7 requires rebuilding older
 interpreted applications and libraries together.
+
+## Unified CMake build launchers
+
+See [BUILDING.md](BUILDING.md) for the Windows batch matrix and native Unix Bash launcher, SDK preparation, and limitations.

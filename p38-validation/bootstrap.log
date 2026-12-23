@@ -1,0 +1,22 @@
+...VS 17 developer tools configured for ARM64 (v143, 14.44.35207; host tools arm64)
+VS 18 developer tools configured for ARM64 (v143, 14.44.35207; host tools arm64)
+.Downloading pinned XZ source: https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.bz2
+Downloading pinned XZ source: https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.bz2
+Downloading pinned XZ source: https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.bz2
+Downloading pinned XZ source: https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.bz2
+.Selected Visual Studio 18 2026 / v145,version=14.50.35717 / ARM64
+> cmake.exe -S /tmp/tmpmyocjbwj -B /tmp/tmpmyocjbwj/build/windows-vs2022/ARM64/Release/auto -G "Visual Studio 18 2026" -T v145,version=14.50.35717 -DCMAKE_GENERATOR_INSTANCE:PATH=/tmp/tmpmyocjbwj -A ARM64 -DCMAKE_CONFIGURATION_TYPES:STRING=Release -DCMAKE_BUILD_TYPE:STRING=Release -DCMAKE_TRY_COMPILE_CONFIGURATION:STRING=Release -DCMOTIVE_ENABLE_NETWORK:BOOL=OFF -DCMOTIVE_ENABLE_TESTS:BOOL=ON -DCMOTIVE_WINDOWS_COMPILE_ONLY:BOOL=OFF -DCMOTIVE_ENABLE_SANITIZERS:BOOL=OFF -DCMOTIVE_ALLOW_LZMA_ABI_SHIM:BOOL=OFF -DPARROT_SOURCE_DIR:PATH=/tmp/tmpmyocjbwj/parrot -DPARROT_LIBRARY:FILEPATH=/tmp/tmpmyocjbwj/libparrot.lib -DPARROT_RUNTIME:FILEPATH=/tmp/tmpmyocjbwj/libparrot.dll -DLIBLZMA_INCLUDE_DIR:PATH=/tmp/tmpmyocjbwj/lzma/include -DLIBLZMA_LIBRARY:FILEPATH=/tmp/tmpmyocjbwj/liblzma.lib -DCMOTIVE_LZMA_STATIC:BOOL=ON -DCMOTIVE_LZMA_RUNTIME:FILEPATH= -U LIBLZMA_HAS_* -U LIBLZMA_LIBRARY_RELEASE -U LIBLZMA_LIBRARY_DEBUG
+
+....Preparing native ARM64 Release SDK from pinned sources: /tmp/tmpsrkod84z/sdk
+SDK preparation logs: /tmp/tmpsrkod84z/sdk/sdk-preparation-receipt.json and numbered .log files
+Preparing native ARM64 Release SDK from pinned sources: /tmp/tmpsrkod84z/sdk
+SDK preparation logs: /tmp/tmpsrkod84z/sdk/sdk-preparation-receipt.json and numbered .log files
+...WINDOWS CORE ONLY: network/provider and extended-precision limitations remain.
+.....Preparing native ARM64 Release SDK from pinned sources: /tmp/tmpdlehhxh9/private/sdk
+SDK preparation logs: /tmp/tmpdlehhxh9/private/sdk/sdk-preparation-receipt.json and numbered .log files
+....VS 18 developer tools configured for ARM64 (v145, 14.50.35717; host tools amd64)
+.
+----------------------------------------------------------------------
+Ran 22 tests in 0.033s
+
+OK

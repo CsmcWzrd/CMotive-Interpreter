@@ -61,6 +61,7 @@ class ParrotPatches(unittest.TestCase):
             5: "13f0d537481bbcf58268a6ea9a7178ad0a07a4a97aed3f56268d0978b509837c",
             6: "cc29840d901b5ec0f8b8a6e12215155274d9dbb17ca45a07e589f08120fabe03",
             7: "48ac863674c9c2bffaeb9206c4ff84afca53c8eb85d991ef6aa9f012af0c9c51",
+            8: "d0a72848b42985ab0598396585157af3272100b248661242b7eb842fa880ffe7",
         }
         manifest_path = self.root / "vendor/parrot-runtime-patches.json"
         installer_path = self.root / "tools/apply_parrot_patches.pl"
@@ -79,6 +80,35 @@ class ParrotPatches(unittest.TestCase):
         finally:
             manifest_path.write_bytes(full_manifest)
             installer_path.write_bytes(full_installer)
+
+    def test_native_compiler_arch_probe_parser(self):
+        self.apply()
+        # This fixture retains patched source targets rather than all upstream
+        # config modules. A minimal non-executing base class lets Perl load the
+        # actual patched parser; compiler execution is a separate native test.
+        code = r"""
+BEGIN {
+    package Parrot::Configure::Step; sub fixture { 1 }
+    $INC{'Parrot/Configure/Step.pm'} = 1;
+}
+require shift @ARGV;
+my $output = do { local $/; <STDIN> };
+my $result = auto::arch::_cmotive_parse_compiler_arch($output);
+print defined($result) ? $result : 'unsupported';
+"""
+        path = self.source / "config/auto/arch.pm"
+        for target, width in (("i386",4),("amd64",8),("arm",4),("aarch64",8),("unsupported",8)):
+            for newline in ("\n","\r\n"):
+                fixture = f"__CMOTIVE_CPU_ARCH__ => '{target}',{newline}__CMOTIVE_POINTER_BYTES__ => {width},{newline}"
+                result = subprocess.run(["perl", "-e", code, str(path)], input=fixture, text=True, capture_output=True, timeout=30)
+                self.assertEqual((result.returncode,result.stdout),(0,target),result.stderr)
+        for fixture in (
+                "__CMOTIVE_CPU_ARCH__ => 'aarch64',\n__CMOTIVE_POINTER_BYTES__ => 4,\n",
+                "__CMOTIVE_CPU_ARCH__ => 'arm',\n",
+                "__CMOTIVE_CPU_ARCH__ => 'amd64',\n__CMOTIVE_CPU_ARCH__ => 'aarch64',\n__CMOTIVE_POINTER_BYTES__ => 8,\n",
+                "__CMOTIVE_CPU_ARCH__ => 'arm64ec',\n__CMOTIVE_POINTER_BYTES__ => 8,\n"):
+            result = subprocess.run(["perl","-e",code,str(path)],input=fixture,text=True,capture_output=True,timeout=30)
+            self.assertNotEqual(result.returncode,0,fixture)
 
     def test_pristine_application_and_idempotence(self):
         original_zip = hashlib.sha256(self.archive.read_bytes()).hexdigest()
@@ -166,7 +196,7 @@ class ParrotPatches(unittest.TestCase):
         self.apply()
         self.assertEqual(self.hashes(), {target["path"]: target["patched_sha256"] for target in self.targets})
 
-    def test_completed_six_patch_prefix_upgrades_empty_export_and_debug_growth(self):
+    def test_completed_six_patch_prefix_upgrades_all_three_remaining_patches(self):
         self.apply_historical_prefix(6)
         patch = self.manifest["patches"][6]
         self.assertEqual(patch["file"], "cmotive-parrot-empty-string-export.patch")
@@ -180,10 +210,10 @@ class ParrotPatches(unittest.TestCase):
         self.apply()
         after = self.hashes()
         self.assertEqual({name for name in before if before[name] != after[name]},
-                         {"src/string/api.c", "src/packfile/api.c"})
+                         {"src/string/api.c", "src/packfile/api.c", "config/auto/arch.pm", "config/auto/gcc/test_c.in"})
         self.assertEqual(after, {target["path"]: target["patched_sha256"] for target in self.targets})
 
-    def test_completed_seven_patch_prefix_upgrades_only_debug_growth(self):
+    def test_completed_seven_patch_prefix_upgrades_debug_growth_and_arch_probe(self):
         self.apply_historical_prefix(7)
         patch = self.manifest["patches"][7]
         self.assertEqual(patch["file"], "cmotive-parrot-debug-growth.patch")
@@ -196,8 +226,22 @@ class ParrotPatches(unittest.TestCase):
         self.assertEqual(self.hashes(), before)
         self.apply()
         after = self.hashes()
-        self.assertEqual({name for name in before if before[name] != after[name]}, {"src/packfile/api.c"})
+        self.assertEqual({name for name in before if before[name] != after[name]}, {"src/packfile/api.c", "config/auto/arch.pm", "config/auto/gcc/test_c.in"})
         self.assertEqual(after, {target["path"]: target["patched_sha256"] for target in self.targets})
+
+    def test_completed_eight_patch_prefix_requires_only_arch_probe_targets(self):
+        self.apply_historical_prefix(8)
+        before = self.hashes()
+        command = ["perl", str(self.root / "tools/apply_parrot_patches.pl"), "--verify", str(self.source)]
+        result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 4)
+        self.assertIn("still requires", result.stderr)
+        self.assertEqual(self.hashes(), before)
+        self.apply()
+        after = self.hashes()
+        self.assertEqual({name for name in before if before[name] != after[name]},
+                         {"config/auto/arch.pm", "config/auto/gcc/test_c.in"})
+        self.assertEqual(after, {target["path"]:target["patched_sha256"] for target in self.targets})
 
     def test_symlink_target_is_rejected(self):
         row = self.targets[0]

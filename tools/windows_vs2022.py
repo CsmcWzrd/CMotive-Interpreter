@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the CMotive Windows core profile with VS 2022 and isolated target SDKs.
+"""Build the CMotive Windows core profile with VS 2022/2026 and isolated target SDKs.
 
 This is a build/smoke driver, NOT the production or native qualification gate.
 Boost Software License 1.0.
@@ -115,7 +115,7 @@ def archive_machines(path):
 def native_machine():
     # Never infer this from PROCESSOR_ARCHITECTURE or Python's bitness: both can
     # describe an emulated process. IsWow64Process2 reports the host machine.
-    require(os.name == "nt", "VS 2022 build requires Windows")
+    require(os.name == "nt", "Visual Studio build requires Windows")
     kernel = ctypes.WinDLL("kernel32", use_last_error=True)
     if hasattr(kernel, "IsWow64Process2"):
         process = kernel.GetCurrentProcess
@@ -161,6 +161,10 @@ def sdk_path(value, parent, kind):
 
 
 def read_sdk(manifest, platform, config, mode):
+    require(manifest.is_file(),
+            f"SDK manifest missing: {manifest}. Run tools/prepare_windows_sdk.py register "
+            f"--platform {platform} --configuration {config} with a matching SDK, or use its "
+            "build command for a native Release source-build attempt. See windows/README.md.")
     manifest = manifest.resolve(strict=True)
     def no_duplicates(pairs):
         data = {}
@@ -205,11 +209,14 @@ def read_sdk(manifest, platform, config, mode):
     return sdk
 
 
-def config_args(root, build, platform, config, mode, sdk, toolset):
+def config_args(root, build, platform, config, mode, sdk, selection):
     # Limit the generated solution to this configuration. Outputs such as EXZ
     # images are configuration-specific, so sharing the tree would be unsafe.
-    args = ["-S", str(root), "-B", str(build), "-G", "Visual Studio 17 2022",
-            "-A", platform, "-T", toolset, "-DCMAKE_CONFIGURATION_TYPES:STRING=" + config,
+    import windows_sdk_bootstrap as bootstrap
+    require(selection["target"] == platform, "Selected toolchain target differs from CMake target")
+    generator = bootstrap.generator_args(selection)
+    args = ["-S", str(root), "-B", str(build), *generator,
+            "-A", platform, "-DCMAKE_CONFIGURATION_TYPES:STRING=" + config,
             "-DCMAKE_BUILD_TYPE:STRING=" + config,
             "-DCMAKE_TRY_COMPILE_CONFIGURATION:STRING=" + config,
             "-DCMOTIVE_ENABLE_NETWORK:BOOL=OFF",
@@ -242,6 +249,10 @@ def ctest_results(path):
     return {"executed_passed": len(cases)-len(skipped), "skipped": skipped, "total": len(cases)}
 
 
+def windows_host():
+    return os.name == "nt"
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--platform", choices=MACHINES, required=True)
@@ -249,12 +260,14 @@ def main():
     p.add_argument("--mode", choices=MODES, default="auto")
     p.add_argument("--action", choices=("configure", "build", "rebuild", "clean"), default="build")
     p.add_argument("--manifest", type=Path)
-    p.add_argument("--toolset", choices=("v143", "ClangCL"), default="v143")
+    p.add_argument("--toolset", choices=("auto", "v143", "v145", "ClangCL"), default="auto")
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument("--no-auto-sdk", action="store_true", help="Require an existing SDK manifest; do not provision dependencies")
+    p.add_argument("--offline", action="store_true", help="Never download an SDK source archive; use only verified local inputs")
     args = p.parse_args()
     require(1 <= args.jobs <= 64, "--jobs must be 1..64")
-    if os.name != "nt":
-        print("VS 2022 build requires Windows", file=sys.stderr)
+    if not windows_host():
+        print("Visual Studio build requires Windows", file=sys.stderr)
         return 1
     # Stable directory for the IDE's auto mode, with a mode binding to prevent
     # an auto run on a different host silently reusing another mode's tree.
@@ -288,15 +301,16 @@ def main():
         save_json(run_dir / "receipt.json", receipt)
         save_json(receipt_path, receipt)
     save()
-    def run(program, command, env=None):
+    default_env = None
+    def run(program, command, env=None, cwd=ROOT):
         command = [str(program), *map(str, command)]
         log = run_dir / f"{len(receipt['commands']):02d}.log"
-        entry = {"argv":command, "log":str(log), "started_utc":utc(), "exit":None}
+        entry = {"argv":command, "cwd":str(cwd), "log":str(log), "started_utc":utc(), "exit":None}
         receipt["commands"].append(entry)
         save()
         print(">", subprocess.list2cmdline(command), flush=True)
         with log.open("wb") as f:
-            result = subprocess.run(command, cwd=ROOT, env=env, stdout=f, stderr=subprocess.STDOUT, check=False)
+            result = subprocess.run(command, cwd=cwd, env=default_env if env is None else env, stdout=f, stderr=subprocess.STDOUT, check=False)
         print(log.read_text(encoding="utf-8", errors="replace")[-16000:], flush=True)
         entry.update(exit=result.returncode, finished_utc=utc(), sha256=sha(log))
         save()
@@ -306,17 +320,50 @@ def main():
         target = MACHINES[args.platform]
         mode = resolve_mode(args.mode, host, target)
         receipt.update(host_machine=f"{host:#06x}", target_machine=f"{target:#06x}", effective_mode=mode)
-        cmake = shutil.which("cmake")
-        require(cmake, "CMake 3.21+ must be on PATH")
+        import windows_sdk_bootstrap as bootstrap
         if args.action == "clean":
             if (build / "CMakeCache.txt").exists():
+                cmake, _, default_env = bootstrap.cmake_tools(args.platform, host, False, toolset=args.toolset)
                 run(cmake, ["--build", build, "--config", args.configuration, "--target", "clean"])
             receipt["status"] = "CLEAN_COMPLETED"
             return 0
         manifest = args.manifest or ROOT / "windows" / "sdk" / args.platform / (args.configuration + ".json")
+        manifest = manifest.resolve()
+        # Resolve the IDE/compiler and CMake before provisioning or configuring
+        # anything. Prefer the initialized IDE when valid, otherwise discovery.
+        cmake, ctest, default_env = bootstrap.cmake_tools(
+            args.platform, host,
+            (mode != "compile-only" and args.action != "configure") or
+            (not manifest.exists() and not args.no_auto_sdk and bootstrap.eligible(
+                args.platform, args.configuration, mode, args.toolset, args.action, host)),
+            toolset=args.toolset)
+        selection = bootstrap.selected_toolchain(default_env, args.platform, args.toolset)
+        receipt["toolchain"] = selection
+        receipt["cmake"] = str(cmake)
+        receipt["toolset"] = selection["toolset"]
+        receipt["requested_toolset"] = args.toolset
+        print(f"Selected {selection['generator']} / {selection['toolset_spec']} / {args.platform}", flush=True)
+        save()
+        # Missing manifest on the supported native Release path is now a
+        # request to provision it, not an immediate generic build failure.
+        if not manifest.exists() and not args.no_auto_sdk and bootstrap.eligible(
+                args.platform, args.configuration, mode, args.toolset, args.action, host):
+            receipt["sdk_bootstrap"] = {"status": "RUNNING", "offline": args.offline}
+            save()
+            prepared_env = bootstrap.prepare(manifest, args.platform, args.jobs, host, args.offline, run,
+                                             env=default_env, toolset=selection["toolset"])
+            if prepared_env is not None:
+                default_env = prepared_env
+                receipt["sdk_bootstrap"]["status"] = "STRUCTURAL_CHECKS_COMPLETED_NOT_QUALIFIED"
+            else:
+                receipt["sdk_bootstrap"]["status"] = "MANIFEST_ALREADY_EXISTS_NO_REPLACEMENT"
+            save()
         sdk = read_sdk(manifest, args.platform, args.configuration, mode)
+        require(bootstrap.selected_toolchain(default_env, args.platform, args.toolset) == selection,
+                "SDK preparation changed the selected Visual Studio toolchain")
+
         binding = {"platform": args.platform, "configuration": args.configuration, "mode": mode,
-                   "toolset": args.toolset,
+                   "toolset": selection["toolset"], "toolchain": selection,
                    "paths":{k:str(v) for k,v in sdk.items()},
                    "hashes":{k:sha(v) for k,v in sdk.items() if isinstance(v, Path) and v.is_file()}}
         # Bind all configured public headers as well as binary and manifest bytes.
@@ -328,12 +375,14 @@ def main():
         binding_file = build / "sdk-binding.json"
         if (build / "CMakeCache.txt").exists():
             require(binding_file.is_file() and json.loads(binding_file.read_text(encoding="utf-8")) == binding,
-                    f"SDK, host mode or toolset changed for this configured tree. Move this tree aside and build fresh: {build}")
+                    f"SDK, host mode, Visual Studio instance or toolset changed for this configured tree. Move this tree aside and build fresh: {build}")
         receipt["sdk_binding"] = binding
         save_json(binding_file, binding)
-        run(cmake, config_args(ROOT, build, args.platform, args.configuration, mode, sdk, args.toolset))
-        require((build / "CMotiveInterpreter.sln").is_file(), "CMake did not generate the VS 2022 solution")
-        receipt["generated_solution"] = str(build / "CMotiveInterpreter.sln")
+        run(cmake, config_args(ROOT, build, args.platform, args.configuration, mode, sdk, selection))
+        solutions = [build / name for name in ("CMotiveInterpreter.sln", "CMotiveInterpreter.slnx")
+                     if (build / name).is_file()]
+        require(len(solutions) == 1, "CMake did not generate one unambiguous Visual Studio solution")
+        receipt["generated_solution"] = str(solutions[0])
         if args.action == "configure":
             receipt["status"] = "SOLUTION_GENERATED_NOT_BUILT"
             return 0
@@ -341,7 +390,7 @@ def main():
             run(cmake, ["--build", build, "--config", args.configuration, "--target", "clean"])
         # Parrot.exe itself is run for callback fixtures in runnable builds.
         # Its dependent DLL may sit in the SDK's non-executable directory.
-        build_env = dict(os.environ)
+        build_env = dict(default_env if default_env is not None else os.environ)
         runtime_dirs = [str(sdk[k].parent) for k in ("parrot_runtime", "lzma_runtime") if sdk[k]]
         build_env["PATH"] = os.pathsep.join(runtime_dirs + [build_env.get("PATH", "")])
         run(cmake, ["--build", build, "--config", args.configuration, "--parallel", str(args.jobs)], env=build_env)
@@ -353,7 +402,7 @@ def main():
         if mode == "compile-only":
             receipt["status"] = "TARGET_COMPILE_LINK_COMPLETED_NOT_RUNNABLE_DISTRIBUTION"
             return 0
-        ctest = shutil.which("ctest")
+        # Use the tool resolved before runtime DLL directories were prepended.
         require(ctest, "CTest 3.21+ is required for a runnable build")
         result = run_dir / "ctest.xml"
         run(ctest, ["--test-dir", build, "-C", args.configuration, "--output-on-failure",
@@ -368,13 +417,33 @@ def main():
             exe = stage / "bin" / name
             require(sha(exe) == receipt["executables"][name]["sha256"], f"Staged executable differs: {name}")
             run(exe, ["--version"])
+        # A native/runnable build must install all mandatory EXZ images.
+        receipt["staged_images"] = {}
+        for name in ("libexec/CMotive.exz", "libexec/CMotiveBCC.exz",
+                     "share/cmotive/stdlib/CMotiveAndObjective.exz", "share/cmotive/stdlib/Sys.exz",
+                     "share/cmotive/stdlib/SysSTL.exz"):
+            image = stage / name
+            require(image.is_file() and image.stat().st_size, f"Missing staged image: {name}")
+            receipt["staged_images"][name] = sha(image)
+        smoke = run_dir / "smoke working directory"
+        smoke.mkdir()
+        sample = smoke / "installed sample.exz"
+        run(stage / "bin/CMotiveBCC.exe", [ROOT / "examples/sample-example.CMOT",
+            "--link", stage / "share/cmotive/stdlib/CMotiveAndObjective.exz", "-o", sample], cwd=smoke)
+        run(stage / "bin/CMotive.exe", [sample], cwd=smoke)
+        output = Path(receipt["commands"][-1]["log"]).read_text(encoding="utf-8").splitlines()
+        require(output == ["Sorted values from interpreted CMotiveAndObjective:", "10", "20", "30",
+                           "Interpreted SHA-256 check passed."], "Installed standard-library smoke output differs")
+        receipt["installed_example_sha256"] = sha(sample)
         receipt["stage"] = str(stage)
         receipt["status"] = ("CORE_BUILD_AND_SMOKE_COMPLETED_WITH_SKIPS" if receipt["ctest"]["skipped"]
                              else "CORE_BUILD_AND_SMOKE_COMPLETED_NOT_QUALIFIED")
         return 0
     except Exception as exc:
+        if receipt.get("sdk_bootstrap", {}).get("status") == "RUNNING":
+            receipt["sdk_bootstrap"].update(status="FAIL", error=str(exc))
         receipt.update(status="FAIL", error=str(exc))
-        print(f"CMotive Windows build: {exc}", file=sys.stderr)
+        print(f"CMotive Windows build: {exc}\nReceipt: {receipt_path}\nRun logs: {run_dir}", file=sys.stderr)
         return 1
     finally:
         receipt["finished_utc"] = utc()

@@ -1,4 +1,4 @@
-# VS 2022 Windows core build launcher. Boost Software License 1.0.
+# VS 2022/2026 Windows core build launcher. Boost Software License 1.0.
 # SDK paths are explicit and architecture/configuration-specific; no Linux SDK reuse.
 [CmdletBinding(DefaultParameterSetName='Manifest')]
 param(
@@ -6,7 +6,7 @@ param(
     [ValidateSet('Debug','Release','RelWithDebInfo','MinSizeRel')][string]$Configuration = 'Release',
     [ValidateSet('auto','native','runnable','compile-only')][string]$Mode = 'auto',
     [ValidateSet('configure','build','rebuild','clean')][string]$Action = 'build',
-    [ValidateSet('v143','ClangCL')][string]$Toolset = 'v143',
+    [ValidateSet('auto','v143','v145','ClangCL')][string]$Toolset = 'auto',
     [ValidateRange(1,64)][int]$Jobs = 4,
     [Parameter(ParameterSetName='Manifest')][string]$SdkManifest = '',
     [Parameter(Mandatory=$true,ParameterSetName='Legacy')][string]$ParrotSource,

@@ -173,6 +173,9 @@ def main():
         return row, text, diagnostic
 
     try:
+        host_issues = native.host_errors(host)
+        if host_issues:
+            raise Blocked("; ".join(host_issues))
         config_path, cache_path = build / "cmotive-native-config.json", build / "CMakeCache.txt"
         if not config_path.is_file() or not cache_path.is_file() or not shutil.which("cmake") or not shutil.which("ctest"):
             raise Blocked("A configured native CMake build and actual CMake/CTest tools are required.")

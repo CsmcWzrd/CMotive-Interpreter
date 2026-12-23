@@ -34,6 +34,35 @@ library, TLS bypass, or global installation. Python 3.12+, a C/C++ compiler,
 GNU make, GNU patch, Perl, pkg-config, curl, readelf, ldd, and standard Unix build utilities
 are prerequisites. The included build-tool wheels target Linux x86-64.
 
+### Experimental native host build tools
+
+The existing exact x86-64 wheel path is the default. To prepare alternative
+native Linux x86/ARM host tools, without using its x86-64 wheels or building
+network libraries:
+
+```sh
+python3 3rd_party/build.py --prepare-native-tools-only --cmake-executable /absolute/path/to/cmake
+```
+
+Use a native CMake 3.21+ executable with adjacent CTest of the same version
+and native C/C++17 compilers. The command checks the ELF machine, pointer
+width, version and hashes; compiles the already locked patchelf 0.19.3.0
+source archive (upstream patchelf 0.19.3, large-file C++17 flags, native ELF
+page alignment), and executes a private dependency relocation fixture before
+publishing a receipt. This tools-only command never downloads a compiler,
+wheel or provider library. `--fetch` permits only retrieval of the locked
+patchelf source archive. It is host-tool preparation only, not a full SDK
+or target qualification.
+
+For a fresh full **Linux x64** SDK, the experimental alternative may be
+selected with `python3 3rd_party/build.py --native-build-tools` or the
+top-level `./build-unix.bash --profile full --native-provider-build-tools`.
+Each provider consumer verifies the receipt-bound native executable digest
+before use. The separately built Apache recipe still uses its locked x64
+build-tool wheel. Full non-x64 provider recipes, loader policy and peer-tool qualification
+remain unresolved. Native host tool preparation on those architectures is
+candidate functionality, not an executed target claim.
+
 ```sh
 python3 3rd_party/build.py --audit-sdk /absolute/path/to/a/supplied/sdk
 ```
@@ -193,6 +222,9 @@ fallbacks fail the audit. Only the explicitly listed base C/C++ runtime
 libraries are accepted from the host. The moved curl must report HTTP/3 and all
 required client protocols. The generated `provenance/loader-audit.json` includes
 the exact DSO names, resolved paths, hashes, commands and version output.
+The loader audit parses the complete path before each hexadecimal address,
+including embedded spaces in a source tree or moved SDK. Missing, malformed,
+relative and out-of-prefix private library mappings still fail closed.
 
 Source-build receipts identify exact argv, relevant environment settings,
 duration, exit status and raw logs. The lock's `source_build_required` field is
@@ -259,3 +291,45 @@ SQLite references are <https://www.sqlite.org/download.html>,
 <https://www.sqlite.org/releaselog/3_55_0.html>,
 <https://www.sqlite.org/copyright.html>, and
 <https://www.sqlite.org/compile.html>.
+
+### Native ELF relocation audit
+
+The provider relocation audit identifies the native Linux process architecture
+and checks the ELF machine, class, and byte order of every discovered ELF
+executable/shared object before mutation or loader inspection. ARM32 additionally
+requires matching explicit EABI5 soft/hard-float flags. The external system
+runtime allowance is the existing exact glibc/C++ ABI list plus only the
+selected architecture's glibc loader. Unknown mappings, missing DT_NEEDED
+entries, foreign binaries and private libraries loaded outside the SDK fail.
+This is an audit capability, **not** native provider-build qualification:
+the source recipe's qualified target remains Linux x86-64, and native x86,
+ARM32 and ARM64 source builds and execution are not yet qualified.
+
+### Native compiler binding
+
+Before a full source build, the recipe compiles and executes independent C11
+and C++17 probes using the selected CC/CXX commands and checks their ELF
+headers against the native profile. Compiler invocation aliases are preserved
+(e.g. clang++); resolved binary hashes and probe logs are retained. Full SDK
+recipe commands and feature probes reuse the measured compiler selectors, with
+binding checks before provider commands and at completion. The Unix launcher
+passes its selected C compiler into the provider recipe. The standalone
+`python3 3rd_party/build.py --check-native-compilers-only` checks tools on
+supported native Linux x86/ARM hosts without fetching/building any providers.
+This preflight alone does not qualify a native target or a full SDK.
+
+### Fresh source-build ownership and recovery
+
+A full direct `build.py` source build accepts only a fresh generated-provider
+tree. It atomically claims its private provenance directory and records RUNNING
+before executing compiler/provider commands. Failed and interrupted ownership,
+logs, sources and outputs are retained; a second invocation cannot silently
+reuse or overwrite them. The terminal PASS is bound to the exact owner and the
+clean-build verifier requires distinct ownership for both independent rebuilds.
+Fetch-only verifies pinned archives without extracting tools, and standalone
+native compiler/host-tool preflights do not claim a source build. For retries,
+use the Unix launcher (which creates a fresh private dependency tree), or a new
+source checkout. Never delete or relabel a failed receipt to claim fresh
+qualification.
+
+Fresh source qualification requires two distinct owner digests **and distinct recorded private source roots**. Retained receipts may be relocated, but non-object records, invalid or non-finite start times, non-canonical original source paths and a repeated source root fail the clean-build gate. These checks do not replace native qualification or reproducibility tests.
