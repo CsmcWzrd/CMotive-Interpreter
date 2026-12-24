@@ -1,0 +1,24 @@
+{
+  "iteration": "P2-77",
+  "status": "SSH_SNMP_NATIVE_AND_INTERPRETED_REGRESSION_PASS_NOT_GA",
+  "production_ready": false,
+  "baseline": {
+    "source_fingerprint": "33a6fffa68758cac7611146214bf630a07cce3a0ae0f463be5d1e13afc3c61f1",
+    "test_fingerprint": "41b25bb7ce6edc4c5465163fe15f3f4585d8d3f51e28e4fbf0a3046436f19f60"
+  },
+  "candidate": {
+    "source_fingerprint": "33a6fffa68758cac7611146214bf630a07cce3a0ae0f463be5d1e13afc3c61f1",
+    "test_fingerprint": "316e3cde849eafdf3064317099d32c8fbd046409124d8d977428f938b9f9c4ad"
+  },
+  "base_archive": "CMotive-Interpreter-0.9.1-dev-P2-75-Portable-Build-Source.zip",
+  "base_archive_sha256": "d000f52a56c22dbe985ec2a3b8fb5f99914f0b8292f6561d45fa33e2e9fdd274",
+  "changes": [
+    {
+      "path": "tests/test_ssh_snmp.py",
+      "preimage_sha256": "1d986be47bb93f89414286dd7d2fa9011d8ab4d268eed88906700222861312b8",
+      "sha256": "f5119d8cac9e235d3d8a461c81b15a7cc4fb9b266ed43c30672136af5f10b9c4",
+      "mode": 420
+    }
+  ],
+  "scope": "Fix standalone SSH/SNMP fixture dependency closure for native and disabled provider variants; unchanged runtime implementation, new test fingerprint. No qualification transfer."
+}

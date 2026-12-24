@@ -211,11 +211,14 @@ CMake profile and requires the experimental host and VM tests plus installed
 consumer smoke when target execution is possible. Cross-target compile-only
 is still not runnable qualification.
 
-Portable arithmetic, formatting, exact sqrt/cbrt, fused operations, rounding,
+Portable arithmetic, formatting, exact sqrt/cbrt/hypot, fused operations, rounding,
 remainder and adjacent values are available in the experimental path.
 `exp2l` supports integer arguments and special values; `log2l` supports exact
 positive powers of two and special values. Other finite inputs and general
 transcendental functions remain explicitly unsupported. Non-RNE is rejected.
+Portable `hypotl` uses an exact integer squared sum and one nearest-even
+rounding, preserves infinity precedence over quiet NaNs, and reports inexact,
+overflow or tininess-after-rounding underflow without intermediate range loss.
 The software status contract uses tininess after rounding, canonical generated
 quiet NaNs, deterministic signed-zero min/max, sticky host exception flags,
 and explicit domain/range mapping for supported math; full libc parity and

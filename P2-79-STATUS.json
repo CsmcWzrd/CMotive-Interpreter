@@ -1,0 +1,98 @@
+{
+  "iteration": "P2-79",
+  "status": "SCOPED_EXACT_BINARY80_HYPOT_PASS_NOT_GA",
+  "production_ready": false,
+  "source_fingerprint": "eb0b0fa20b2292bef6c33cfba298c66c83ddf56d6f3dfbf5a2efe050f562c0dd",
+  "test_fingerprint": "715788424fc429b139c00e5306a01745b7a5241b54954748ad79387ab5c945fd",
+  "validation": {
+    "overlay_replay_exact_fingerprints": true,
+    "all_changed_hashes_modes_verified": true,
+    "ctest": {
+      "experimental-core": {
+        "tests": 27,
+        "passed": 27,
+        "failed": 0,
+        "skipped": 0,
+        "test_names": [
+          "platform",
+          "native_launch",
+          "parrot_integer_opcodes",
+          "parrot_bridge",
+          "extended80_portable",
+          "extended80_parse",
+          "extended80_format",
+          "extended80_fma",
+          "extended80_integral",
+          "extended80_decimal",
+          "extended80_hex",
+          "extended80_sqrt_rem",
+          "extended80_status",
+          "extended80_algebra",
+          "extended_carrier",
+          "portable_ldouble_host",
+          "portable_ldouble_vm",
+          "extended_bridge",
+          "format_bridge",
+          "parrot_bridge_lifetime",
+          "parrot_lifetime_paths",
+          "parrot_offsets",
+          "parrot_random",
+          "parrot_alarm",
+          "parrot_callback",
+          "exz",
+          "compiler_fuzz"
+        ]
+      },
+      "default-full": {
+        "tests": 26,
+        "passed": 26,
+        "failed": 0,
+        "skipped": 0,
+        "test_names": [
+          "platform",
+          "secure_transport_helpers",
+          "native_launch",
+          "parrot_integer_opcodes",
+          "parrot_bridge",
+          "extended80_portable",
+          "extended80_parse",
+          "extended80_format",
+          "extended80_fma",
+          "extended80_integral",
+          "extended80_decimal",
+          "extended80_hex",
+          "extended80_sqrt_rem",
+          "extended80_status",
+          "extended80_algebra",
+          "extended_carrier",
+          "extended_bridge",
+          "format_bridge",
+          "parrot_bridge_lifetime",
+          "parrot_lifetime_paths",
+          "parrot_offsets",
+          "parrot_random",
+          "parrot_alarm",
+          "parrot_callback",
+          "exz",
+          "compiler_fuzz"
+        ]
+      }
+    },
+    "exact_hypot_oracle_vectors": 3287,
+    "exact_algebra_checks": 90893,
+    "abi_simulation": [
+      "GCC -mlong-double-64",
+      "GCC -mlong-double-128"
+    ],
+    "installed_experimental_smoke": "PASS",
+    "asan_ubsan_detect_leaks_disabled": "PASS",
+    "strict_leak_detection": "BLOCKED_BY_RUNTIME_NOT_PASS",
+    "strict_native_tracking": "P78 evaluates P77, no transfer to P79"
+  },
+  "limitations": [
+    "P79 is a scoped candidate, not a standalone release or production qualification.",
+    "Portable hypot uses round-to-nearest-even; other rounding modes and unsupported transcendentals are not yet equivalent.",
+    "Full strict native, cross-platform provider and precision parity, Windows all architectures, Linux ARM/x86, Unix, macOS and final release gates remain open."
+  ],
+  "base_source_sha256": "48e08eb4446776e72e753d9d5db761caa420041acb2c862dcb260e9fc1ca7313"
+}

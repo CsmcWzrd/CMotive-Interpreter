@@ -1040,7 +1040,7 @@ static int portable_ldouble_call(cm_host_context *context,const char *suffix,cm_
         static const struct {const char *name;enum cm_ext80_operation op;} operations[]={
             {"add",CM_EXT80_ADD},{"sub",CM_EXT80_SUB},{"mul",CM_EXT80_MUL},{"div",CM_EXT80_DIV},
             {"ldexp",CM_EXT80_SCALE},{"fma",CM_EXT80_FMA},{"sqrt",CM_EXT80_SQRT},{"fmod",CM_EXT80_FMOD},
-            {"remainder",CM_EXT80_REMAINDER},{"cbrt",CM_EXT80_CBRT},{"exp2",CM_EXT80_EXP2_INTEGER},
+            {"remainder",CM_EXT80_REMAINDER},{"cbrt",CM_EXT80_CBRT},{"hypot",CM_EXT80_HYPOT},{"exp2",CM_EXT80_EXP2_INTEGER},
             {"log2",CM_EXT80_LOG2_POWER},{"ceil",CM_EXT80_CEILING},{"floor",CM_EXT80_FLOORING},
             {"trunc",CM_EXT80_TRUNC},{"round",CM_EXT80_ROUND},{"nearbyint",CM_EXT80_NEARBYINT},{"rint",CM_EXT80_RINT},
             {"fabs",CM_EXT80_ABS},{"copysign",CM_EXT80_COPYSIGN},{"nextafter",CM_EXT80_NEXTAFTER},

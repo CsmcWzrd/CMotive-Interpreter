@@ -1,0 +1,14 @@
+test_snmp_classes_v2c_and_response_lifetime (__main__.InterpretedProtocolTests.test_snmp_classes_v2c_and_response_lifetime) ... ok
+test_snmp_classes_v3_authpriv (__main__.InterpretedProtocolTests.test_snmp_classes_v3_authpriv) ... ok
+test_snmp_invalid_oid_halts_before_request (__main__.InterpretedProtocolTests.test_snmp_invalid_oid_halts_before_request) ... ok
+test_ssh_classes_binary_streams_and_close (__main__.InterpretedProtocolTests.test_ssh_classes_binary_streams_and_close) ... ok
+test_ssh_parent_close_invalidates_channel (__main__.InterpretedProtocolTests.test_ssh_parent_close_invalidates_channel) ... ok
+test_disabled_profile_empty_owner_cleanup (__main__.NativeProtocolTests.test_disabled_profile_empty_owner_cleanup) ... ok
+test_snmp_exact_scalar_boundaries_and_typed_set_encoding (__main__.NativeProtocolTests.test_snmp_exact_scalar_boundaries_and_typed_set_encoding) ... ok
+test_snmp_versions_usm_isolation_values_and_lifetime (__main__.NativeProtocolTests.test_snmp_versions_usm_isolation_values_and_lifetime) ... ok
+test_ssh_transport_credentials_buffers_and_lifetime (__main__.NativeProtocolTests.test_ssh_transport_credentials_buffers_and_lifetime) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 7.351s
+
+OK

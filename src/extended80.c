@@ -568,6 +568,76 @@ static wide192 cube64(uint64_t v){
     return (wide192){hi.hi+(mid<hi.lo),mid,lo.lo};
 }
 static wide192 w192_lshift(wide192 a,unsigned n){while(n--)a=w192_left_one(a);return a;}
+
+/* Correctly rounded hypot, using exact squared significands. Work in units
+ * of 1/4 of the squared output ULP at the larger operand's effective
+ * exponent. With d = ea-eb >= 0 the exact scaled radicand is
+ * 4*a_sig^2 + (4*b_sig^2)*2^(-2*d). Its integer floor fits in 131 bits.
+ * A separate sticky bit preserves whether that floor is exact; unlike a
+ * jammed integer it cannot change the square or midpoint comparisons.
+ * When the sum crosses 2^128, double the output unit before rounding.
+ * No native floating arithmetic, intermediate overflow or double rounding.
+ */
+static wide192 w192_floor_right(wide192 v,unsigned n,int *sticky){
+    *sticky=0;
+    if(n>=192){*sticky=!w192_empty(v);return (wide192){0,0,0};}
+    while(n--){
+        *sticky|=(int)(v.lo&1);
+        v=(wide192){v.hi>>1,(v.mid>>1)|(v.hi<<63),(v.lo>>1)|(v.mid<<63)};
+    }
+    return v;
+}
+static wide192 w192_square_scaled(uint64_t v,unsigned shift){
+    wide80 sq=wide_mul(v,v);
+    return w192_lshift((wide192){0,sq.hi,sq.lo},shift);
+}
+static int hypot_impl(cm_ext80 a,cm_ext80 b,cm_ext80 *out,unsigned *flags){
+    int ea,eb,sticky,carry,i,order,inexact;unsigned shift,field;
+    wide192 sum,tail,floor_square,threshold;
+    uint64_t root=0,candidate;
+    if(!out||!cm_ext80_valid(a)||!cm_ext80_valid(b))return 0;
+    /* C hypot: infinity takes precedence over a quiet NaN. */
+    if(is_inf80(a)||is_inf80(b)){*out=infinity80(0);return 1;}
+    if(is_nan80(a)){*out=a;return 1;}
+    if(is_nan80(b)){*out=b;return 1;}
+    if(!a.significand||!b.significand){
+        cm_ext80 v=a.significand?a:b;v.sign_exponent&=E80;*out=v;return 1;
+    }
+    ea=effective_exp(a);eb=effective_exp(b);
+    if(ea<eb){cm_ext80 tmp=a;a=b;b=tmp;i=ea;ea=eb;eb=i;}
+    sum=w192_square_scaled(a.significand,2);
+    tail=w192_floor_right(w192_square_scaled(b.significand,2),(unsigned)(2*(ea-eb)),&sticky);
+    sum=w192_add(sum,tail,&carry);
+    /* 4*2^128 is bit 130; no sum can reach bit 131. */
+    shift=2;
+    if(sum.hi>=4){++ea;shift=4;}
+    for(i=63;i>=0;--i){
+        candidate=root|(UINT64_C(1)<<i);
+        if(w192_compare(w192_square_scaled(candidate,shift),sum)<=0)root=candidate;
+    }
+    floor_square=w192_square_scaled(root,shift);
+    inexact=sticky||w192_compare(sum,floor_square)!=0;
+    if(inexact){
+        if(flags)*flags|=CM_EXT80_INEXACT;
+        /* Scaled square of midpoint (root+1/2):
+         * floor_square + root * 2^shift + 2^(shift-2). */
+        threshold=w192_add(floor_square,w192_lshift((wide192){0,0,root},shift),&carry);
+        threshold=w192_add(threshold,(wide192){0,0,UINT64_C(1)<<(shift-2)},&carry);
+        order=w192_compare(sum,threshold);
+        if(order>0||(order==0&&(sticky||(root&1)))){
+            if(++root==0){root=I80;++ea;}
+        }
+    }
+    if(ea>BIAS80){
+        if(flags)*flags|=CM_EXT80_OVERFLOW|CM_EXT80_INEXACT;
+        *out=infinity80(0);return 1;
+    }
+    field=(root&I80)?(unsigned)(ea+BIAS80):0;
+    if(!field&&inexact&&flags)*flags|=CM_EXT80_UNDERFLOW;
+    *out=create(root,field,0);return 1;
+}
+int cm_ext80_hypot(cm_ext80 a,cm_ext80 b,cm_ext80 *out){return hypot_impl(a,b,out,NULL);}
+
 static int cbrt_impl(cm_ext80 v,cm_ext80 *out,unsigned *flags){
     uint64_t s,root=0,candidate;int e,q,r,i,carry;
     wide192 radicand,rem,square,base,threshold;wide80 sq;
@@ -632,6 +702,7 @@ int cm_ext80_execute(enum cm_ext80_operation op,cm_ext80 a,cm_ext80 b,cm_ext80 c
     case CM_EXT80_FMA:ok=fma_impl(a,b,c,&z,&st.exceptions);break;
     case CM_EXT80_SQRT:ok=sqrt_impl(a,&z,&st.exceptions);break;
     case CM_EXT80_CBRT:ok=cbrt_impl(a,&z,&st.exceptions);break;
+    case CM_EXT80_HYPOT:ok=hypot_impl(a,b,&z,&st.exceptions);break;
     case CM_EXT80_EXP2_INTEGER:ok=integer_exp2(a,&z,&st.exceptions);break;
     case CM_EXT80_LOG2_POWER:ok=power_log2(a,&z,&st);break;
     case CM_EXT80_FMOD:ok=cm_ext80_fmod(a,b,&z);break;
@@ -676,10 +747,10 @@ int cm_ext80_execute(enum cm_ext80_operation op,cm_ext80 a,cm_ext80 b,cm_ext80 c
     }
     if((st.exceptions&CM_EXT80_INVALID)&&(op==CM_EXT80_SQRT||op==CM_EXT80_FMOD||op==CM_EXT80_REMAINDER))
         st.error=CM_EXT80_ERROR_DOMAIN;
-    if((st.exceptions&CM_EXT80_OVERFLOW)&&(op==CM_EXT80_SCALE||op==CM_EXT80_EXP2_INTEGER||op==CM_EXT80_NEXTAFTER||op==CM_EXT80_FDIM))
+    if((st.exceptions&CM_EXT80_OVERFLOW)&&(op==CM_EXT80_SCALE||op==CM_EXT80_EXP2_INTEGER||op==CM_EXT80_NEXTAFTER||op==CM_EXT80_FDIM||op==CM_EXT80_HYPOT))
         st.error=CM_EXT80_ERROR_RANGE;
     if((st.exceptions&CM_EXT80_UNDERFLOW)&&
-       (((op==CM_EXT80_SCALE||op==CM_EXT80_EXP2_INTEGER)&&!z.significand)||(op==CM_EXT80_NEXTAFTER&&a.significand)))
+       (((op==CM_EXT80_SCALE||op==CM_EXT80_EXP2_INTEGER)&&!z.significand)||(op==CM_EXT80_NEXTAFTER&&a.significand)||op==CM_EXT80_HYPOT))
         st.error=CM_EXT80_ERROR_RANGE;
     *out=z;*status=st;return 1;
 }

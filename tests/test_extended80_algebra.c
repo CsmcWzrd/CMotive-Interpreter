@@ -12,6 +12,9 @@
 static const struct {cm_ext80 input,expected;unsigned flags;} vectors[]={
 #include "fixtures/extended80_cbrt_vectors.h"
 };
+static const struct {cm_ext80 a,b,expected;unsigned flags;enum cm_ext80_error error;} hypot_vectors[]={
+#include "fixtures/extended80_hypot_vectors.h"
+};
 static unsigned checks;
 #define CHECK(x) do{++checks;if(!(x)){fprintf(stderr,"algebra check %u at line %d: %s\n",checks,__LINE__,#x);return 1;}}while(0)
 static int same(cm_ext80 a,cm_ext80 b){return a.significand==b.significand&&a.sign_exponent==b.sign_exponent;}
@@ -23,6 +26,24 @@ int main(void){
  for(i=0;i<sizeof(vectors)/sizeof(vectors[0]);i++){
   CHECK(execute(CM_EXT80_CBRT,vectors[i].input,&z,&st)&&same(z,vectors[i].expected)&&st.exceptions==vectors[i].flags&&st.error==CM_EXT80_ERROR_NONE);
   CHECK(cm_ext80_cbrt(vectors[i].input,&z)&&same(z,vectors[i].expected));
+ }
+ for(i=0;i<sizeof(hypot_vectors)/sizeof(hypot_vectors[0]);i++){
+  cm_ext80 a1=hypot_vectors[i].a,b1=hypot_vectors[i].b;
+  CHECK(cm_ext80_execute(CM_EXT80_HYPOT,a1,b1,b,0,&z,&st)&&same(z,hypot_vectors[i].expected)&&
+        st.exceptions==hypot_vectors[i].flags&&st.error==hypot_vectors[i].error);
+  CHECK(cm_ext80_hypot(a1,b1,&z)&&same(z,hypot_vectors[i].expected));
+  CHECK(cm_ext80_execute(CM_EXT80_HYPOT,b1,a1,b,0,&z,&st)&&same(z,hypot_vectors[i].expected)&&
+        st.exceptions==hypot_vectors[i].flags&&st.error==hypot_vectors[i].error);
+ }
+ {cm_ext80 qnan={I|Q|13,0xffff},infinity=NEG_INF,zero={0,0x8000},invalid={I,0};
+  CHECK(cm_ext80_execute(CM_EXT80_HYPOT,qnan,infinity,b,0,&z,&st)&&same(z,(cm_ext80)INF)&&!st.exceptions&&!st.error);
+  CHECK(cm_ext80_execute(CM_EXT80_HYPOT,infinity,qnan,b,0,&z,&st)&&same(z,(cm_ext80)INF)&&!st.exceptions&&!st.error);
+  CHECK(cm_ext80_execute(CM_EXT80_HYPOT,zero,qnan,b,0,&z,&st)&&same(z,qnan)&&!st.exceptions&&!st.error);
+  CHECK(cm_ext80_execute(CM_EXT80_HYPOT,zero,zero,b,0,&z,&st)&&same(z,b)&&!st.exceptions&&!st.error);
+  z=(cm_ext80)ONE;st.exceptions=31;st.error=CM_EXT80_ERROR_DOMAIN;
+  CHECK(!cm_ext80_execute(CM_EXT80_HYPOT,invalid,infinity,b,0,&z,&st)&&same(z,(cm_ext80)ONE)&&st.exceptions==31&&st.error==CM_EXT80_ERROR_DOMAIN);
+  CHECK(!cm_ext80_hypot(z,invalid,&z)&&same(z,(cm_ext80)ONE));
+  CHECK(!cm_ext80_hypot(z,z,NULL));
  }
  for(n=-16445;n<=16383;n++){
   a=cm_ext80_from_i64(n);
@@ -50,5 +71,5 @@ int main(void){
  a=cm_ext80_from_i64(3);CHECK(!execute(CM_EXT80_LOG2_POWER,a,&z,&st));
  a=(cm_ext80){I,0};CHECK(!execute(CM_EXT80_CBRT,a,&z,&st));
  CHECK(same(z,(cm_ext80)ONE)&&st.exceptions==31&&st.error==CM_EXT80_ERROR_DOMAIN);
- printf("PASS: %u exact binary80 algebra checks; %zu independent cube-root vectors\n",checks,sizeof(vectors)/sizeof(vectors[0]));return 0;
+ printf("PASS: %u exact binary80 algebra checks; %zu independent cube-root vectors; %zu independent hypot vectors\n",checks,sizeof(vectors)/sizeof(vectors[0]),sizeof(hypot_vectors)/sizeof(hypot_vectors[0]));return 0;
 }

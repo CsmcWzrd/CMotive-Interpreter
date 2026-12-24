@@ -62,7 +62,7 @@ static void status_checks(void){
  cm_host_destroy(c);
 }
 static void algebra_checks(void){
- cm_host_context *c=cm_host_create(NULL,NULL,NULL);cm_host_value a[1];
+ cm_host_context *c=cm_host_create(NULL,NULL,NULL);cm_host_value a[2];
  CHECK(c!=NULL&&!feclearexcept(FE_ALL_EXCEPT));
  a[0]=ext(UINT64_C(0xd800000000000000),0x4003);eq(do_call(c,"cbrt",a,1),UINT64_C(0xc000000000000000),0x4000);
  CHECK(!fetestexcept(FE_ALL_EXCEPT));
@@ -72,6 +72,20 @@ static void algebra_checks(void){
  CHECK(!fetestexcept(FE_ALL_EXCEPT));
  a[0]=ext(1,0);eq(do_call(c,"log2",a,1),UINT64_C(0x807a000000000000),0xc00d);
  CHECK(!fetestexcept(FE_ALL_EXCEPT));
+ a[0]=ext(UINT64_C(0xc000000000000000),0x4000);a[1]=ext(I80,0xc001);
+ eq(do_call(c,"hypot",a,2),UINT64_C(0xa000000000000000),0x4001);
+ CHECK(!fetestexcept(FE_ALL_EXCEPT)&&errno==0);
+ a[0]=ext(I80,0x3fff);a[1]=a[0];eq(do_call(c,"hypot",a,2),UINT64_C(0xb504f333f9de6484),0x3fff);
+ CHECK(fetestexcept(FE_ALL_EXCEPT)==FE_INEXACT&&errno==0);
+ CHECK(!feclearexcept(FE_ALL_EXCEPT));
+ a[0]=ext(UINT64_MAX,0x7ffe);a[1]=a[0];eq(do_call(c,"hypot",a,2),I80,0x7fff);
+ CHECK(fetestexcept(FE_ALL_EXCEPT)==(FE_OVERFLOW|FE_INEXACT)&&errno==ERANGE);
+ CHECK(!feclearexcept(FE_ALL_EXCEPT));
+ a[0]=ext(1,0);a[1]=a[0];eq(do_call(c,"hypot",a,2),1,0);
+ CHECK(fetestexcept(FE_ALL_EXCEPT)==(FE_UNDERFLOW|FE_INEXACT)&&errno==ERANGE);
+ CHECK(!feclearexcept(FE_ALL_EXCEPT));
+ a[0]=ext(UINT64_C(0xc000000000000001),0x7fff);a[1]=ext(I80,0xffff);
+ eq(do_call(c,"hypot",a,2),I80,0x7fff);CHECK(!fetestexcept(FE_ALL_EXCEPT)&&errno==0);
  a[0]=ext(I80,0x3ffe);reject(c,"exp2",a,1,"not yet qualified for these arguments");
  a[0]=ext(UINT64_C(0xc000000000000000),0x4000);reject(c,"log2",a,1,"not yet qualified for these arguments");
  CHECK(!fetestexcept(FE_ALL_EXCEPT));

@@ -1,0 +1,70 @@
+{
+  "iteration": "P2-79",
+  "baseline": {
+    "source_fingerprint": "33a6fffa68758cac7611146214bf630a07cce3a0ae0f463be5d1e13afc3c61f1",
+    "test_fingerprint": "316e3cde849eafdf3064317099d32c8fbd046409124d8d977428f938b9f9c4ad"
+  },
+  "candidate": {
+    "source_fingerprint": "eb0b0fa20b2292bef6c33cfba298c66c83ddf56d6f3dfbf5a2efe050f562c0dd",
+    "test_fingerprint": "715788424fc429b139c00e5306a01745b7a5241b54954748ad79387ab5c945fd"
+  },
+  "base_archive": "CMotive-Interpreter-0.9.1-dev-P2-77-Portable-Build-Source.zip",
+  "base_archive_sha256": "48e08eb4446776e72e753d9d5db761caa420041acb2c862dcb260e9fc1ca7313",
+  "changes": [
+    {
+      "path": "BUILDING.md",
+      "preimage_sha256": "c6c78d0899b35c375eae5e0d9c64f26b545890bbe9eb93cffbe057d24c161a71",
+      "sha256": "aa4e6b3110193e424cf48b2e92e68c996fe192f61e06898ad45577c4740b014e",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.c",
+      "preimage_sha256": "e09968b5eed99898d08e457487654cf623607d8c3d23d5d45012fd85dbcdd4d0",
+      "sha256": "eb76c9c20a33b7a47ea0c04165d4a39421cf3d34452b1760b3d54dc7470d5620",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.h",
+      "preimage_sha256": "d8716250779f413aa5594e93dc2624b1267613afc26061e3948640b013f098ce",
+      "sha256": "2769028c52a5252def7e54f3cdab87b7995048e82ce28da62b709510c717a301",
+      "mode": 420
+    },
+    {
+      "path": "src/host_services.c",
+      "preimage_sha256": "550fed20fc6505015731ce642812216972dda901fe3547b22440e8997c95dbaa",
+      "sha256": "dd6db748130987d4c9d8d2dd487d3cd6d3e6e7a3e1cf8fd4e970abdfaff46f73",
+      "mode": 420
+    },
+    {
+      "path": "tests/generate_extended80_hypot.py",
+      "preimage_sha256": null,
+      "sha256": "331eaad2b483c296c29a3a710d73f2c4ebfc2c10ef51f772d0edea4d18b62d51",
+      "mode": 420
+    },
+    {
+      "path": "tests/fixtures/extended80_hypot_vectors.h",
+      "preimage_sha256": null,
+      "sha256": "dabec34bd62d7ac2e644716ec359ffa6a46aa42fee228a08d32e52458bd7ceb2",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_algebra.c",
+      "preimage_sha256": "ec64b0313db11d02022b1fed8db678fb3e1483657ac12809851e383e19994d7c",
+      "sha256": "f9607a5202c5f3d88ac9eb1bd3311ee4b168c20a24b98aa669876bc989804728",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_ldouble_host.c",
+      "preimage_sha256": "9a48adad423652127e257872f21ebf046dcdfc970f963d9b71f4e43b010d53c1",
+      "sha256": "610888e9bb1231b147b17ca8411c435955d18fbb5f5b0bc0dd04eee86b2e1365",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_extended.py",
+      "preimage_sha256": "ac7426316fd5d709d020356fab5a878ad711617a36fe86e70340275a4f97f600",
+      "sha256": "39c8b4ca924cbe20d76084376a708702fc831a1e61fe3dc957783fc3a3a02757",
+      "mode": 420
+    }
+  ],
+  "scope": "Exact integer round-to-nearest-even portable binary80 hypot, runtime host dispatch, test oracle, interpreted and host tests; isolated candidate, no strict qualification transfer."
+}

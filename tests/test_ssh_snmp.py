@@ -64,7 +64,16 @@ class LocalFixtures:
         # Compile unrelated host modules in their dependency-free profile.
         # This still uses the production descriptor registry and dispatcher.
         objects = {}
-        for source in ["host_services", "host_web", "host_transfer", "host_tls", "host_quic", "host_backend", "host_ssh", "host_snmp", "host_database", "host_xml", "host_regex", "host_unicode"]:
+        # The registry references binary80 even in the default native profile.
+        # Keep the complete arithmetic/parse/format closure in both fixtures.
+        sources = [
+            "host_services", "host_extended", "extended80", "extended80_parse",
+            "extended80_decimal", "extended80_hex",
+            "host_web", "host_transfer", "host_tls", "host_quic", "host_backend",
+            "host_ssh", "host_snmp", "host_database", "host_xml", "host_regex",
+            "host_unicode",
+        ]
+        for source in sources:
             output = self.directory / (source + ".o")
             network = source in ("host_ssh", "host_snmp")
             features = ["-DCMOTIVE_HAVE_NETWORK=1"] if network else []

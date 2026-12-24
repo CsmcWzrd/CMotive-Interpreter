@@ -48,6 +48,16 @@ Int32 main () {
   If (!caught || exp2l(8.0L) != 256.0L) { Return 5; }
   Return 0;
 }''')
+    def test_exact_hypot_without_intermediate_overflow_or_underflow(self):
+        self.run_cmotive('''Plugin Sys::MathExtended;
+Int32 main () {
+  If (hypotl(3.0L, -4.0L) != 5.0L || signbitl(hypotl(-0.0L,-0.0L))) { Return 1; }
+  If (hypotl(1.0L,1.0L) != 0xb.504f333f9de6484p-3L) { Return 2; }
+  If (hypotl(0x1p16383L, 0x1p-16445L) != 0x1p16383L) { Return 3; }
+  If (hypotl(0x1p-16445L,0x1p-16445L) != 0x1p-16445L) { Return 4; }
+  If (!isinfl(hypotl(maxl(),maxl())) || !isinfl(hypotl(sqrtl(-1.0L),exp2l(16384.0L)))) { Return 5; }
+  Return 0;
+}''')
     def test_explicit_unsupported_services_and_recovery(self):
         self.run_cmotive('''Plugin Sys::MathExtended;
 Int32 main () {

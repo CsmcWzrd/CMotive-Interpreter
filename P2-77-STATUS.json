@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "iteration": "P2-77",
+  "source_fingerprint": "33a6fffa68758cac7611146214bf630a07cce3a0ae0f463be5d1e13afc3c61f1",
+  "test_fingerprint": "316e3cde849eafdf3064317099d32c8fbd046409124d8d977428f938b9f9c4ad",
+  "status": "SSH_SNMP_NATIVE_AND_INTERPRETED_REGRESSION_PASS_NOT_GA",
+  "production_ready": false,
+  "strict_native_status": "NOT_QUALIFIED",
+  "scope": "Fix standalone SSH/SNMP fixture dependency closure for native and disabled provider variants; unchanged runtime implementation, new test fingerprint. No qualification transfer.",
+  "validation": {
+    "ssh_snmp": {
+      "name": "ssh-snmp",
+      "script": "tests/test_ssh_snmp.py",
+      "expected_count": 9,
+      "unittest": {
+        "status": "PASS",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 7.474,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/test_ssh_snmp.py"
+      ],
+      "script_sha256": "f5119d8cac9e235d3d8a461c81b15a7cc4fb9b266ed43c30672136af5f10b9c4",
+      "stdout_sha256": "53682a7ab18ce7050d2c5c9c89310c1356cc6df2be00e5bf396aef624a2f88f9",
+      "stderr_sha256": "f02246b75f5d5b26f929706bbd28edd2aac29b0d4ac484c05363e1b052524034"
+    },
+    "native_checks": 825,
+    "native_check_groups": [
+      17,
+      267,
+      340,
+      201
+    ],
+    "overlay_replay_exact_fingerprints": true,
+    "implementation_unchanged": true,
+    "strict_native_status": "NOT_QUALIFIED"
+  },
+  "limits": [
+    "Only the corrected SSH/SNMP suite (both standalone provider-enabled and disabled native harnesses plus interpreted loopback cases) has been executed for this P77 release checkpoint. The copied P76 installed implementation is byte-identical and verified by runtime artifact manifest, but there is no strict qualification transfer.",
+    "P76 exact P75 source/test failed at the SSH/SNMP link stage after 26 completed passing suites. P78 fresh strict qualification is required and no native credit is granted until independently verified terminal PASS.",
+    "Windows ARM64 build fix from P75 retained; all actual native Windows architectures, Linux ARM/x86, Unix/macOS and full provider/extended-precision parity remain unqualified. Strict sanitizer/leak/race, clean/distribution and final gates remain."
+  ]
+}
