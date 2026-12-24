@@ -34,6 +34,7 @@ HOST_PROBE = r'''#include <parrot/api.h>
 #include <limits.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 #if defined(_WIN32)
 #define HOST_SYSTEM "Windows"
 #elif defined(__APPLE__)
@@ -57,15 +58,26 @@ HOST_PROBE = r'''#include <parrot/api.h>
 int main(void) {
     const uint16_t word = 1;
     const unsigned char *bytes = (const unsigned char *)&word;
+    const long double one = 1.0L, negative_zero = -0.0L;
+    static const unsigned char one80[10] = {0,0,0,0,0,0,0,0x80,0xff,0x3f};
+    static const unsigned char negative_zero80[10] = {0,0,0,0,0,0,0,0,0,0x80};
+    int binary80_layout = 0;
+    if (CHAR_BIT == 8 && (sizeof(long double) == 12 || sizeof(long double) == 16) &&
+        LDBL_MANT_DIG == 64 && LDBL_MAX_EXP == 16384 && LDBL_MIN_EXP == -16381 &&
+        bytes[0] == 1) {
+        binary80_layout = !memcmp(&one, one80, sizeof(one80)) &&
+                          !memcmp(&negative_zero, negative_zero80, sizeof(negative_zero80));
+    }
     printf("{\"system\":\"%s\",\"architecture\":\"%s\",\"pointer_bytes\":%u,"
            "\"char_bit\":%u,\"parrot_int_bytes\":%u,\"parrot_float_bytes\":%u,"
            "\"long_double_bytes\":%u,\"long_double_mant_dig\":%u,"
            "\"long_double_max_exp\":%d,\"long_double_min_exp\":%d,"
-           "\"little_endian\":%s}\n",
+           "\"little_endian\":%s,\"long_double_binary80_layout\":%s}\n",
            HOST_SYSTEM, HOST_ARCH, (unsigned)sizeof(void *), (unsigned)CHAR_BIT,
            (unsigned)sizeof(Parrot_Int), (unsigned)sizeof(Parrot_Float),
            (unsigned)sizeof(long double), (unsigned)LDBL_MANT_DIG,
-           LDBL_MAX_EXP, LDBL_MIN_EXP, bytes[0] == 1 ? "true" : "false");
+           LDBL_MAX_EXP, LDBL_MIN_EXP, bytes[0] == 1 ? "true" : "false",
+           binary80_layout ? "true" : "false");
     return 0;
 }
 '''
@@ -327,8 +339,8 @@ def main():
              "Compiled native host probe identifies another host")
         report["host_probe"] = {"binary": relative(probe), "binary_sha256": native.sha(probe),
                                "source": relative(source), "source_sha256": native.sha(source), "identity": identity}
-        if any(identity.get(key) != expected for key, expected in native.NUMERIC_PROFILE.items()):
-            raise Blocked("Canonical Ldouble requires true little-endian x87 binary80 in 16-byte storage; this native host/compiler does not provide that profile.")
+        if not native.numeric_profile_supported(identity):
+            raise Blocked("Canonical Ldouble requires true little-endian x87 binary80 in 12- or 16-byte native storage with the checked wire layout; this native host/compiler does not provide that profile.")
 
         install, relocated = work / "installation", work / "relocated installation café 漢字"
         elsewhere = work / "different working directory"

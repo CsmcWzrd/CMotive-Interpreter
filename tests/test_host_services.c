@@ -387,7 +387,7 @@ static void ldouble_tests(cm_host_context *c){
   {"atan2",atan2l},{"pow",powl},{"hypot",hypotl},{"fmod",fmodl},{"remainder",remainderl},
   {"copysign",copysignl},{"fmax",fmaxl},{"fmin",fminl},{"fdim",fdiml},{"nextafter",nextafterl}
  };
- CHECK(cm_host_ldouble_supported());CHECK(sizeof(long double)==16&&LDBL_MANT_DIG==64);
+ CHECK(cm_host_ldouble_supported());CHECK((sizeof(long double)==12||sizeof(long double)==16)&&LDBL_MANT_DIG==64);
  for(j=0;j<sizeof(cases)/sizeof(cases[0]);j++){
   memset(bytes,0xff,sizeof(bytes));CHECK(cm_host_ldouble_pack(cases[j],bytes));
   for(k=10;k<16;k++)CHECK(bytes[k]==0);

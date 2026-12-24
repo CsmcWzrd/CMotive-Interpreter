@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "iteration": "P2-59",
+  "source_fingerprint": "430801e6b54487433c02b6b265ca849a3f4b1c676644409e6eb8571a897985db",
+  "test_fingerprint": "b955a119048650a69aef8c346383c7dc492978a5b8c38c5f3fd15cf0778a81a6",
+  "status": "STRICT_NATIVE_LINUX_X64_PASS_CANDIDATE_NOT_GA",
+  "strict_native_evidence_status": "PASS",
+  "commands": 90,
+  "suites": 41,
+  "qualified_candidate_targets": [
+    "Linux-x86_64"
+  ],
+  "production_ready": false,
+  "source_change": "Pinned IMCC label and PCC register indexing, prior P53 x87 ABI and secure transport changes. Exact P44 canonical parent. No timeout relaxed.",
+  "standalone_source_only": true,
+  "limitations": [
+    "No native Windows x86/x64/ARM32/ARM64, Linux ARM, Unix or macOS evidence claimed.",
+    "Cross-platform network provider and portable extended-precision VM parity remain incomplete.",
+    "Historical P2-44 native failure record is not replaced by this candidate."
+  ]
+}

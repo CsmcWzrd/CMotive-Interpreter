@@ -174,3 +174,15 @@ tree. It runs CTest with no-tests=error and verifies staged artifact presence
 and both installed commands, then compiles an installed-library example and checks the exact VM output. Logs, receipts, CMake cache, and stage are under
 `build/unified-unix/<OS>/<arch>/<configuration>/<profile>/run-*/`.
 This is deliberately different from full native relocation qualification.
+
+### Extended precision native storage (P2-46 candidate)
+
+The managed extended-number payload remains exactly 16 bytes: ten little-endian x87 binary80 encoding bytes and six zero padding bytes. A native compiler with the same real binary80 representation can use a 12-byte i386 ABI or a 16-byte ABI. The runtime and native host probe check the mantissa/exponent characteristics, endian order, and actual object bytes for one and negative zero. Neither binary64 (e.g. MSVC long double) nor binary128 qualifies. This candidate does not establish native Windows, ARM, Unix, or macOS execution, and does not implement the software binary80 backend needed on other numeric profiles.
+
+### P2-48 secure transport portability candidate
+
+TLS/QUIC uses per-socket SO_NOSIGPIPE on systems exposing it, including Darwin; the socket must be configured before passing it to OpenSSL. Linux retains the thread-local signal guard. Monotonic clock failures and unrepresentable event timer durations fail closed. This does not enable an unverified provider SDK on macOS, Unix or Windows; those native builds, loader closure, controlled peer tests and full provider parity remain release gates.
+
+### Indexed IMCC compiler candidate (P2-59)
+
+The pinned Parrot patch chain now includes the indexed set_addr label and PCC register-use paths. Existing Parrot SDKs with the older patch chain must be rebuilt; the patch verifier rejects incomplete or mixed source states. The mandatory model test timeout is unchanged. This candidate is not a release qualification.

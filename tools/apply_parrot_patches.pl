@@ -11,7 +11,7 @@ use File::Temp qw(tempfile);
 use FindBin;
 use JSON::PP qw(decode_json);
 
-my $MANIFEST_SHA256 = '958fc1bdcacfe46cc266c3dc505583f8bb10f81aec43b870de50e7013a360018';
+my $MANIFEST_SHA256 = '940292fd5f79012d5f01fb9fa2ce6a12e7082462b72312a559edd8d540d9bdd9';
 sub reject { die "CMotive Parrot patch validation: $_[0]\n"; }
 sub read_bytes {
     my ($path) = @_;

@@ -1,0 +1,244 @@
+--- a/compilers/imcc/cfg.c
++++ b/compilers/imcc/cfg.c
+@@ -48,19 +48,6 @@
+         FUNC_MODIFIES(*unit)
+         FUNC_MODIFIES(*to);
+ 
+-static void bb_check_set_addr(
+-    ARGMOD(imc_info_t *imcc),
+-    ARGMOD(IMC_Unit *unit),
+-    ARGMOD(Basic_block *bb),
+-    ARGIN(const SymReg *label))
+-        __attribute__nonnull__(1)
+-        __attribute__nonnull__(2)
+-        __attribute__nonnull__(3)
+-        __attribute__nonnull__(4)
+-        FUNC_MODIFIES(*imcc)
+-        FUNC_MODIFIES(*unit)
+-        FUNC_MODIFIES(*bb);
+-
+ static void bb_findadd_edge(
+     ARGMOD(imc_info_t *imcc),
+     ARGMOD(IMC_Unit *unit),
+@@ -153,11 +140,6 @@
+     , PARROT_ASSERT_ARG(unit) \
+     , PARROT_ASSERT_ARG(from) \
+     , PARROT_ASSERT_ARG(to))
+-#define ASSERT_ARGS_bb_check_set_addr __attribute__unused__ int _ASSERT_ARGS_CHECK = (\
+-       PARROT_ASSERT_ARG(imcc) \
+-    , PARROT_ASSERT_ARG(unit) \
+-    , PARROT_ASSERT_ARG(bb) \
+-    , PARROT_ASSERT_ARG(label))
+ #define ASSERT_ARGS_bb_findadd_edge __attribute__unused__ int _ASSERT_ARGS_CHECK = (\
+        PARROT_ASSERT_ARG(imcc) \
+     , PARROT_ASSERT_ARG(unit) \
+@@ -366,41 +348,16 @@
+ }
+ 
+ 
+-/*
+-
+-=item C<static void bb_check_set_addr(imc_info_t *imcc, IMC_Unit *unit,
+-Basic_block *bb, const SymReg *label)>
+-
+-Looks for a C<set_addr> op in the current unit referring to the given label.
+-
+-=cut
+-
+-*/
+-
+-static void
+-bb_check_set_addr(ARGMOD(imc_info_t *imcc), ARGMOD(IMC_Unit *unit),
+-        ARGMOD(Basic_block *bb), ARGIN(const SymReg *label))
++/* Sorted borrowed names; strcmp has exactly the original STREQ equality
++ * relation. Duplicate names are harmless. Never reorder graph insertion. */
++static int
++cmotive_compare_label_names(const void *left, const void *right)
+ {
+-    ASSERT_ARGS(bb_check_set_addr)
+-    const Instruction *ins;
+-    op_lib_t *core_ops = PARROT_GET_CORE_OPLIB(imcc->interp);
+-
+-    for (ins = unit->instructions; ins; ins = ins->next) {
+-        if ((ins->op == &core_ops->op_info_table[PARROT_OP_set_addr_p_ic])
+-        &&   STREQ(label->name, ins->symregs[1]->name)) {
+-            IMCC_debug(imcc, DEBUG_CFG, "set_addr %s\n",
+-                    ins->symregs[1]->name);
+-
+-            /* connect this block with first and last block */
+-            bb_add_edge(imcc, unit, unit->bb_list[0], bb);
+-            bb_add_edge(imcc, unit, unit->bb_list[unit->n_basic_blocks - 1], bb);
+-
+-            break;
+-        }
+-    }
++    const char * const *a = (const char * const *)left;
++    const char * const *b = (const char * const *)right;
++    return strcmp(*a, *b);
+ }
+ 
+-
+ /*
+ 
+ =item C<void build_cfg(imc_info_t *imcc, IMC_Unit *unit)>
+@@ -419,9 +376,27 @@
+     Basic_block *last = NULL;
+     unsigned int i;
+     int changes;
++    size_t label_count = 0, label_index = 0;
++    const Instruction *ins;
++    const char **labels = NULL;
++    op_lib_t *core_ops = PARROT_GET_CORE_OPLIB(imcc->interp);
+ 
+     IMCC_info(imcc, 2, "build_cfg\n");
+ 
++    /* The old bb_check_set_addr rescanned all instructions for every label.
++     * Collect only matching set_addr instructions once, keeping name equality
++     * (not pointer identity), then query this list in the original block order. */
++    for (ins = unit->instructions; ins; ins = ins->next)
++        if (ins->op == &core_ops->op_info_table[PARROT_OP_set_addr_p_ic])
++            ++label_count;
++    if (label_count) {
++        labels = mem_allocate_n_typed(label_count, const char *);
++        for (ins = unit->instructions; ins; ins = ins->next)
++            if (ins->op == &core_ops->op_info_table[PARROT_OP_set_addr_p_ic])
++                labels[label_index++] = ins->symregs[1]->name;
++        qsort(labels, label_count, sizeof(*labels), cmotive_compare_label_names);
++    }
++
+     for (i = 0; i < unit->n_basic_blocks; i++) {
+         Basic_block * const bb = unit->bb_list[i];
+         SymReg             *addr;
+@@ -431,8 +406,15 @@
+             bb_add_edge(imcc, unit, last, bb);
+ 
+         /* check first ins, if label try to find a set_addr op */
+-        if (bb->start->type & ITLABEL)
+-            bb_check_set_addr(imcc, unit, bb, bb->start->symregs[0]);
++        if (label_count && (bb->start->type & ITLABEL)) {
++            const char *label = bb->start->symregs[0]->name;
++            if (bsearch(&label, labels, label_count, sizeof(*labels),
++                    cmotive_compare_label_names)) {
++                IMCC_debug(imcc, DEBUG_CFG, "set_addr %s\n", label);
++                bb_add_edge(imcc, unit, unit->bb_list[0], bb);
++                bb_add_edge(imcc, unit, unit->bb_list[unit->n_basic_blocks - 1], bb);
++            }
++        }
+ 
+         /* look if last instruction is a branch */
+         addr = get_branch_reg(bb->end);
+@@ -447,6 +429,8 @@
+ 
+         last = bb;
+     }
++    if (labels)
++        mem_sys_free(labels);
+ 
+     /* Decouple unreachable blocks (not the first block, with no predecessors)
+      * from the CFG */
+--- a/compilers/imcc/reg_alloc.c
++++ b/compilers/imcc/reg_alloc.c
+@@ -30,6 +30,9 @@
+ */
+ 
+ #include <string.h>
++#include <stdlib.h>
++#include <stdint.h>
++#include "parrot/oplib/core_ops.h"
+ #include "imc.h"
+ #include "optimizer.h"
+ 
+@@ -513,12 +516,36 @@
+ 
+ */
+ 
++/* Pointer membership in the exact original register list. Convert to
++ * uintptr_t for ordering (relational comparison of unrelated C pointers is
++ * undefined). The sorted copy does not alter unit->reglist order. */
++static int
++cmotive_compare_reg_pointer(const void *left, const void *right)
++{
++    uintptr_t a = (uintptr_t)*(SymReg * const *)left;
++    uintptr_t b = (uintptr_t)*(SymReg * const *)right;
++    return (a > b) - (a < b);
++}
++
++static void
++cmotive_record_pcc_register(SymReg **sorted, unsigned int count,
++        SymReg *reg, Instruction *call)
++{
++    if (count && reg && bsearch(&reg, sorted, count, sizeof(*sorted),
++            cmotive_compare_reg_pointer))
++        record_du_chain_use(reg, call);
++}
++
+ static void
+ compute_du_chain(ARGMOD(IMC_Unit *unit))
+ {
+     ASSERT_ARGS(compute_du_chain)
+     Instruction *ins = unit->instructions;
+     Instruction *lastbranch = NULL;
++    Instruction *previous_args = NULL;
++    Instruction *next_results = unit->instructions;
++    SymReg **sorted = NULL;
++    op_lib_t *core_ops = PARROT_GET_CORE_OPLIB(NULL);
+     unsigned int i;
+ 
+     /* Compute last branch in this procedure, update instruction index */
+@@ -538,11 +565,45 @@
+         r->use_count = 0;
+         r->lhs_use_count = 0;
+     }
++    if (unit->n_symbols) {
++        sorted = mem_allocate_n_typed(unit->n_symbols, SymReg *);
++        memcpy(sorted, unit->reglist, unit->n_symbols * sizeof(*sorted));
++        qsort(sorted, unit->n_symbols, sizeof(*sorted), cmotive_compare_reg_pointer);
++    }
+     for (ins = unit->instructions; ins; ins = ins->next) {
+         int operand;
++        if (ins->op == &core_ops->op_info_table[PARROT_OP_set_args_pc])
++            previous_args = ins;
+         if (ins->type & ITPCCSUB) {
+-            for (i = 0; i < unit->n_symbols; ++i)
+-                record_du_chain_use(unit->reglist[i], ins);
++            /* A PCC instruction reads explicit input/key registers and the
++             * closest preceding set_args, and writes registers from the
++             * first get_results found by scanning from ins->prev. Enumerate
++             * this conservative candidate union, then use the unchanged
++             * instruction_reads/writes predicates to decide actual uses.
++             * Membership is exact, including aliases and external symbols. */
++            for (operand = 0; operand < ins->symreg_count; ++operand) {
++                SymReg * const r = ins->symregs[operand];
++                cmotive_record_pcc_register(sorted, unit->n_symbols, r, ins);
++                if (r->set == 'K') {
++                    SymReg *key;
++                    for (key = r->nextkey; key; key = key->nextkey)
++                        cmotive_record_pcc_register(sorted, unit->n_symbols, key->reg, ins);
++                }
++            }
++            if (previous_args)
++                for (operand = 0; operand < previous_args->symreg_count; ++operand)
++                    cmotive_record_pcc_register(sorted, unit->n_symbols,
++                            previous_args->symregs[operand], ins);
++            if (ins->prev) {
++                /* Starting positions are monotonic in instruction order. */
++                while (next_results && (next_results->index < ins->prev->index
++                       || next_results->op != &core_ops->op_info_table[PARROT_OP_get_results_pc]))
++                    next_results = next_results->next;
++                if (next_results)
++                    for (operand = 0; operand < next_results->symreg_count; ++operand)
++                        cmotive_record_pcc_register(sorted, unit->n_symbols,
++                                next_results->symregs[operand], ins);
++            }
+             continue;
+         }
+         for (operand = 0; operand < ins->symreg_count; ++operand) {
+@@ -557,6 +618,8 @@
+             }
+         }
+     }
++    if (sorted)
++        mem_sys_free(sorted);
+     for (i = 0; i < unit->n_symbols; ++i) {
+         SymReg * const r = unit->reglist[i];
+         if (r->type == VTIDENTIFIER

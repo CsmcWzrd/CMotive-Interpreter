@@ -1,5 +1,8 @@
 /* Native QUIC connections and streams. Boost Software License 1.0. */
 #define _POSIX_C_SOURCE 200809L
+#if defined(__APPLE__) && !defined(_DARWIN_C_SOURCE)
+#define _DARWIN_C_SOURCE 1
+#endif
 #include "tls_quic_internal.h"
 
 #if defined(CMOTIVE_HAVE_NETWORK) && CMOTIVE_HAVE_NETWORK && !defined(_WIN32)
@@ -65,22 +68,30 @@ static int cm_quic_wait(cm_quic_object *object, int64_t deadline) {
     item.fd = cm_quic_network_fd(object);
     if (item.fd < 0) { errno = EBADF; return 0; }
     for (;;) {
-        left = deadline - cm_sec_now_ms();
-        if (left <= 0) { errno = ETIMEDOUT; return 0; }
+        left = cm_sec_remaining(deadline);
+        if (left <= 0) return 0;
         item.events = 0; item.revents = 0;
         if (SSL_net_read_desired(ssl)) item.events |= POLLIN;
         if (SSL_net_write_desired(ssl)) item.events |= POLLOUT;
         if (!SSL_get_event_timeout(ssl, &timer, &infinite)) { errno = EIO; return 0; }
         timeout = left;
         if (!infinite) {
-            tick = (int64_t)timer.tv_sec * 1000 + (timer.tv_usec + 999) / 1000;
-            if (tick < timeout) timeout = tick;
+            if (timer.tv_sec < 0 || timer.tv_usec < 0 || timer.tv_usec >= 1000000) {
+                errno = EPROTO; return 0;
+            }
+            /* Bound before multiplication; OpenSSL's timer cannot expand the
+             * application's finite deadline or overflow signed milliseconds. */
+            if ((uint64_t)timer.tv_sec <= (uint64_t)left / 1000) {
+                tick = (int64_t)timer.tv_sec * 1000;
+                if (tick <= left - (timer.tv_usec + 999) / 1000)
+                    timeout = tick + (timer.tv_usec + 999) / 1000;
+            }
         }
         if (timeout < 0) timeout = 0;
         status = poll(&item, 1, (int)(timeout > INT_MAX ? INT_MAX : timeout));
         if (status < 0) { if (errno == EINTR) continue; return 0; }
         if (item.revents & POLLNVAL) { errno = EBADF; return 0; }
-        if (deadline <= cm_sec_now_ms()) { errno = ETIMEDOUT; return 0; }
+        if (cm_sec_remaining(deadline) <= 0) return 0;
         if (!SSL_handle_events(ssl)) { errno = EIO; return 0; }
         return 1;
     }

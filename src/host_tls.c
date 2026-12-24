@@ -1,5 +1,8 @@
 /* Verified TLS client/server transport. Boost Software License 1.0. */
 #define _POSIX_C_SOURCE 200809L
+#if defined(__APPLE__) && !defined(_DARWIN_C_SOURCE)
+#define _DARWIN_C_SOURCE 1
+#endif
 #include "tls_quic_internal.h"
 
 #if defined(CMOTIVE_HAVE_NETWORK) && CMOTIVE_HAVE_NETWORK && !defined(_WIN32)
@@ -150,9 +153,7 @@ listen_failure:
             if ((errno != EAGAIN && errno != EWOULDBLOCK) || !cm_sec_wait(listener->fd, POLLIN, deadline))
                 goto accept_failure;
         }
-        status = fcntl(connection->fd, F_GETFL, 0);
-        if (status < 0 || fcntl(connection->fd, F_SETFL, status | O_NONBLOCK) < 0 ||
-            fcntl(connection->fd, F_SETFD, FD_CLOEXEC) < 0) goto accept_failure;
+        if (!cm_sec_prepare_fd(connection->fd)) goto accept_failure;
         connection->config = listener->config;
         connection->config->references++;
         connection->ssl = SSL_new(connection->config->ssl);

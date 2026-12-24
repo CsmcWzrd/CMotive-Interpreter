@@ -62,6 +62,7 @@ class ParrotPatches(unittest.TestCase):
             6: "cc29840d901b5ec0f8b8a6e12215155274d9dbb17ca45a07e589f08120fabe03",
             7: "48ac863674c9c2bffaeb9206c4ff84afca53c8eb85d991ef6aa9f012af0c9c51",
             8: "d0a72848b42985ab0598396585157af3272100b248661242b7eb842fa880ffe7",
+            9: "958fc1bdcacfe46cc266c3dc505583f8bb10f81aec43b870de50e7013a360018",
         }
         manifest_path = self.root / "vendor/parrot-runtime-patches.json"
         installer_path = self.root / "tools/apply_parrot_patches.pl"
@@ -210,7 +211,7 @@ print defined($result) ? $result : 'unsupported';
         self.apply()
         after = self.hashes()
         self.assertEqual({name for name in before if before[name] != after[name]},
-                         {"src/string/api.c", "src/packfile/api.c", "config/auto/arch.pm", "config/auto/gcc/test_c.in"})
+                         {"src/string/api.c", "src/packfile/api.c", "config/auto/arch.pm", "config/auto/gcc/test_c.in", "compilers/imcc/cfg.c", "compilers/imcc/reg_alloc.c"})
         self.assertEqual(after, {target["path"]: target["patched_sha256"] for target in self.targets})
 
     def test_completed_seven_patch_prefix_upgrades_debug_growth_and_arch_probe(self):
@@ -226,10 +227,10 @@ print defined($result) ? $result : 'unsupported';
         self.assertEqual(self.hashes(), before)
         self.apply()
         after = self.hashes()
-        self.assertEqual({name for name in before if before[name] != after[name]}, {"src/packfile/api.c", "config/auto/arch.pm", "config/auto/gcc/test_c.in"})
+        self.assertEqual({name for name in before if before[name] != after[name]}, {"src/packfile/api.c", "config/auto/arch.pm", "config/auto/gcc/test_c.in", "compilers/imcc/cfg.c", "compilers/imcc/reg_alloc.c"})
         self.assertEqual(after, {target["path"]: target["patched_sha256"] for target in self.targets})
 
-    def test_completed_eight_patch_prefix_requires_only_arch_probe_targets(self):
+    def test_completed_eight_patch_prefix_requires_arch_and_imcc_targets(self):
         self.apply_historical_prefix(8)
         before = self.hashes()
         command = ["perl", str(self.root / "tools/apply_parrot_patches.pl"), "--verify", str(self.source)]
@@ -240,8 +241,30 @@ print defined($result) ? $result : 'unsupported';
         self.apply()
         after = self.hashes()
         self.assertEqual({name for name in before if before[name] != after[name]},
-                         {"config/auto/arch.pm", "config/auto/gcc/test_c.in"})
+                         {"config/auto/arch.pm", "config/auto/gcc/test_c.in", "compilers/imcc/cfg.c", "compilers/imcc/reg_alloc.c"})
         self.assertEqual(after, {target["path"]:target["patched_sha256"] for target in self.targets})
+
+    def test_completed_nine_patch_prefix_requires_imcc_indexes(self):
+        self.apply_historical_prefix(9)
+        before = self.hashes()
+        command = ["perl", str(self.root / "tools/apply_parrot_patches.pl"), "--verify", str(self.source)]
+        result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 4)
+        self.assertIn("still requires", result.stderr)
+        self.assertEqual(self.hashes(), before)
+        self.apply()
+        after = self.hashes()
+        self.assertEqual({name for name in before if before[name] != after[name]},
+                         {"compilers/imcc/cfg.c", "compilers/imcc/reg_alloc.c"})
+        self.assertEqual(after, {target["path"]: target["patched_sha256"] for target in self.targets})
+        self.assertEqual(subprocess.run(command, capture_output=True, text=True, timeout=30).returncode, 0)
+
+    def test_partly_applied_index_patch_rejects_without_writes(self):
+        self.apply()
+        with zipfile.ZipFile(self.archive) as archive:
+            (self.source / "compilers/imcc/cfg.c").write_bytes(
+                archive.read("parrot-master/compilers/imcc/cfg.c"))
+        self.assertIn("partially applied", self.rejected_without_writes().stderr)
 
     def test_symlink_target_is_rejected(self):
         row = self.targets[0]

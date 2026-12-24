@@ -33,7 +33,8 @@ typedef struct cm_host_value {
      * release. Zero denotes a GC-managed snapshot (e.g. parser.At/strerror). */
     int managed_owned;
     /* Exact host extended precision value. The qualified current profile is
-     * little-endian x87 binary80 in 16 bytes; never a Double substitute. */
+     * little-endian x87 binary80 in a canonical 16-byte VM value; native
+     * storage may be 12 or 16 bytes. Never a Double substitute. */
     long double extended;
 } cm_host_value;
 

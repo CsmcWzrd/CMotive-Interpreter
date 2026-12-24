@@ -1,0 +1,125 @@
+{
+  "format": 1,
+  "iteration": "P2-59",
+  "status": "SOURCE_CANDIDATE_NOT_GA",
+  "production_ready": false,
+  "base_source_fingerprint": "75ec80f39aeb381dc4ca3272f6e1e7ca4ef239d82ca64c285525439ee90da438",
+  "base_test_fingerprint": "35c63b28a5b316fcaed243918ea2f8ded8b3c07bc7ad1aa013a01316413266e3",
+  "candidate_source_fingerprint": "430801e6b54487433c02b6b265ca849a3f4b1c676644409e6eb8571a897985db",
+  "candidate_test_fingerprint": "b955a119048650a69aef8c346383c7dc492978a5b8c38c5f3fd15cf0778a81a6",
+  "scope": "Consolidates P53 native x87 ABI and POSIX secure transport candidate with P58 indexed IMCC algorithm into one exact P44-to-P59 overlay. Independent full qualification is not implied. Use a fresh patched Parrot SDK, not an older SDK.",
+  "changed_paths": [
+    {
+      "path": "BUILDING.md",
+      "base_sha256": "98d6bef5514ccc7e0adee502a71188128d0264d279ff4d57d125fe0c47de338b",
+      "candidate_sha256": "67cf105a98ffb344874e3f28eeace01ee9dcfcc5f08be7fb84f6a639a16ad42f",
+      "bytes": 11627,
+      "mode": 420
+    },
+    {
+      "path": "CMakeLists.txt",
+      "base_sha256": "3fec2b64910558aa0f37cff2e6ca540cf0893b617611f0581bc92cbcc13e6064",
+      "candidate_sha256": "7b800a55d6cc6fd6bd04f2a9d35475ba045461bd7fdffe1bc6691521d17f9fcf",
+      "bytes": 27106,
+      "mode": 420
+    },
+    {
+      "path": "src/host_quic.c",
+      "base_sha256": "b46bd2bc9e1366c602b91a59517594b0fe572c611a2d107757a23cf189bb4ef2",
+      "candidate_sha256": "be03f9814155c1a67c1f43e290d73682ea827b2f29e0245a044bb5b9d3fc6042",
+      "bytes": 14803,
+      "mode": 420
+    },
+    {
+      "path": "src/host_services.c",
+      "base_sha256": "e50ffc19f31c26937e8eea9d7d6ac6d5545560353bcbe6120a070a1fd152d983",
+      "candidate_sha256": "ec404d38d6c20651382de47817160254e521215026fb7645027a411e60ddf207",
+      "bytes": 79174,
+      "mode": 420
+    },
+    {
+      "path": "src/host_services.h",
+      "base_sha256": "36b143c8b88952110b63a65cc567395ae17f1bb39b24f7b2526957cf77a1a802",
+      "candidate_sha256": "f79cfc4e562937ac0f24a036a655d395fef4dfd6286e34376cb5c2bc3e7e567d",
+      "bytes": 4328,
+      "mode": 420
+    },
+    {
+      "path": "src/host_tls.c",
+      "base_sha256": "444c9d9a24cd090e620d51bc85f09766c698b5783dcf0a375e8576aa47517353",
+      "candidate_sha256": "500e1f8feac142e091d0011d64812531fabdddac4242ded1bd5311fc0b3a9f68",
+      "bytes": 10734,
+      "mode": 420
+    },
+    {
+      "path": "src/tls_quic_internal.h",
+      "base_sha256": "5714d3573509dca2e8d78675e460df8ba592a95fb84b453e9d908a1457c96c92",
+      "candidate_sha256": "8e9121ca22446a813fdc0a220fe9db9ecc6e7b5e2b82c621d7f9e07e535bd830",
+      "bytes": 12245,
+      "mode": 420
+    },
+    {
+      "path": "tests/test_host_services.c",
+      "base_sha256": "36b26066f9b35c4ee6db4f2510b17fb2d141c340a8e1e14b4e4a4673d7f81027",
+      "candidate_sha256": "eb5d277a6bdd80f97d20977e3713ce93a04fdfed48ab7d4106dff898b7e0ffd1",
+      "bytes": 44088,
+      "mode": 420
+    },
+    {
+      "path": "tests/test_native_evidence.py",
+      "base_sha256": "4eeff476f1e041bcaf2d423b2467122ddcdd1f24be7a36abe2dc815a08e05424",
+      "candidate_sha256": "1493edaa681d2e641f83c5665c2eafb8e598826dfc885379a17df5f9d693be76",
+      "bytes": 61545,
+      "mode": 420
+    },
+    {
+      "path": "tests/test_parrot_patches.py",
+      "base_sha256": "efba84052b428ce4810f031db7da00cfac91d40d0f51091ec7558cc16e7af5ed",
+      "candidate_sha256": "dd47abc02921bc25df97df43ae596c170d78589b30508ad11cc71d12ec2daf19",
+      "bytes": 15382,
+      "mode": 420
+    },
+    {
+      "path": "tests/test_secure_transport_helpers.c",
+      "base_sha256": null,
+      "candidate_sha256": "50e28214a0ad4bd8d46b858df7a03e8b3b69fe366beda58c999e616e5de23d0a",
+      "bytes": 2401,
+      "mode": 420
+    },
+    {
+      "path": "tools/apply_parrot_patches.pl",
+      "base_sha256": "14dc5758e8c84c109b8d43cb498042cd34188efab05bd31170c7892ee3384f00",
+      "candidate_sha256": "cd99b0a40082dcb4b16ddc457db9e6fe47355a01785063d5a7dcd64952807394",
+      "bytes": 9977,
+      "mode": 420
+    },
+    {
+      "path": "tools/native_evidence.py",
+      "base_sha256": "fb77ad22e6a39aae640bd26b14c526fac324015282fe04f9fcbbb0fc28fa6c03",
+      "candidate_sha256": "011d7f7892d5ce580764c4e602c150cc9e501bf422f2ac2c07ea95eeedc93cc5",
+      "bytes": 94860,
+      "mode": 420
+    },
+    {
+      "path": "tools/qualify_native.py",
+      "base_sha256": "1227a71d8a25190fcadf6e7396a433f7dd38bf0425e91e86fb5367f3d5a2c990",
+      "candidate_sha256": "f04de9dce646d873d955f520b6820a650331bbdd8fe7dc3b4cb9788eee7c30b4",
+      "bytes": 35523,
+      "mode": 420
+    },
+    {
+      "path": "vendor/cmotive-parrot-imcc-indexes.patch",
+      "base_sha256": null,
+      "candidate_sha256": "bc34fd7a06d0b35e1d480ae9b6b6af3dbc8d94534471186c8d4de5db9f389510",
+      "bytes": 9179,
+      "mode": 420
+    },
+    {
+      "path": "vendor/parrot-runtime-patches.json",
+      "base_sha256": "958fc1bdcacfe46cc266c3dc505583f8bb10f81aec43b870de50e7013a360018",
+      "candidate_sha256": "940292fd5f79012d5f01fb9fa2ce6a12e7082462b72312a559edd8d540d9bdd9",
+      "bytes": 11359,
+      "mode": 420
+    }
+  ]
+}

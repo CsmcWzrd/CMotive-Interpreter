@@ -102,10 +102,18 @@ void cm_host_value_clear(cm_host_value *value) {
     memset(value,0,sizeof(*value));
 }
 int cm_host_ldouble_supported(void) {
+    /* The fixed 16-byte VM wire value is not the native ABI's sizeof.
+     * i386 SysV commonly stores the same 80 bits in a 12-byte object. */
     const uint16_t endian=1;
-    return CHAR_BIT==8 && sizeof(long double)==CM_HOST_LDOUBLE_BYTES &&
-        LDBL_MANT_DIG==64 && LDBL_MAX_EXP==16384 && LDBL_MIN_EXP==-16381 &&
-        *(const unsigned char *)&endian==1;
+    const long double one=1.0L, negative_zero=-0.0L;
+    static const unsigned char one80[10]={0,0,0,0,0,0,0,0x80,0xff,0x3f};
+    static const unsigned char negative_zero80[10]={0,0,0,0,0,0,0,0,0,0x80};
+    if(CHAR_BIT!=8 || (sizeof(long double)!=12 && sizeof(long double)!=16) ||
+       LDBL_MANT_DIG!=64 || LDBL_MAX_EXP!=16384 || LDBL_MIN_EXP!=-16381 ||
+       *(const unsigned char *)&endian!=1) return 0;
+    /* Never infer the encoding from size/mantissa alone, nor inspect padding. */
+    return !memcmp(&one,one80,sizeof(one80)) &&
+           !memcmp(&negative_zero,negative_zero80,sizeof(negative_zero80));
 }
 static int ldouble_encoding_valid(const unsigned char *bytes) {
     unsigned exponent=(unsigned)bytes[8]|((unsigned)(bytes[9]&0x7f)<<8);

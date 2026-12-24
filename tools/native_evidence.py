@@ -124,9 +124,24 @@ NUMERIC_PROFILE = {
     "char_bit": 8, "parrot_int_bytes": 8, "parrot_float_bytes": 8,
     "long_double_bytes": 16, "long_double_mant_dig": 64,
     "long_double_max_exp": 16384, "long_double_min_exp": -16381,
-    "little_endian": True,
+    "little_endian": True, "long_double_binary80_layout": True,
 }
-HOST_PROBE_SOURCE_SHA256 = "0cd44fb0110fe8153efa9db02a560c792ae8e467ca61be199691cdc2fd33a038"
+
+
+def numeric_profile_supported(identity):
+    """Check native binary80 representation separately from the fixed VM wire width."""
+    if not isinstance(identity, dict):
+        return False
+    storage = identity.get("long_double_bytes")
+    if type(storage) is not int or storage not in (12, 16):
+        return False
+    if storage == 12 and identity.get("architecture") != "x86":
+        return False
+    return all(type(identity.get(key)) is type(expected) and identity[key] == expected
+               for key, expected in NUMERIC_PROFILE.items() if key != "long_double_bytes")
+
+
+HOST_PROBE_SOURCE_SHA256 = "022d4e9dc0aa5bd7c0c60b658bf457ad2cf9cdbfb61cbddac9f8dd4fcfcbe06d"
 SYSTEM_RUNTIME_LIBRARIES = frozenset({
     "libc.so.6", "libm.so.6", "libdl.so.2", "libpthread.so.0", "librt.so.1",
     "libresolv.so.2", "libgcc_s.so.1", "libstdc++.so.6", "liblzma.so.5",
@@ -1434,7 +1449,7 @@ def _native_receipt_errors(report, root, source_id, test_id, expected_target, al
                 errors.append("Native host probe output differs from the claimed metadata")
             if any(value.get(key) != host.get(key) for key in ("system", "architecture", "pointer_bytes")):
                 errors.append("Executed host probe identifies another native target")
-            if any(value.get(key) != expected for key, expected in NUMERIC_PROFILE.items()):
+            if not numeric_profile_supported(value):
                 errors.append("Canonical Ldouble/Parrot numeric profile is unsupported on this native target")
         if external_enabled and name in {"private-runtime-compile", "private-runtime-run"}:
             expected_input = scenario_row["directory"] + ("/private-runtime.CMOT" if name.endswith("-compile") else "/private-runtime.exz")

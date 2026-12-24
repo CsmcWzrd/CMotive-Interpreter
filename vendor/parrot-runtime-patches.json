@@ -231,6 +231,22 @@
           "patched_sha256": "3b7de5139cca75a4111b91c84b3c23e10a20988b40d9c148c163b42073170dd4"
         }
       ]
+    },
+    {
+      "file": "cmotive-parrot-imcc-indexes.patch",
+      "sha256": "bc34fd7a06d0b35e1d480ae9b6b6af3dbc8d94534471186c8d4de5db9f389510",
+      "files": [
+        {
+          "path": "compilers/imcc/cfg.c",
+          "original_sha256": "2200c0c78a71f57e0de6fcf960742404b5daf659ae9b8d2f5781f881e65552d7",
+          "patched_sha256": "3332bb37930b1f248e19ca32713eeefc3ae9363e18c38263ad16a7540c093e04"
+        },
+        {
+          "path": "compilers/imcc/reg_alloc.c",
+          "original_sha256": "cf91f0ccbc0e4b0741f5f7510cde7489b1f297c8661cb3d2a4de68723450564d",
+          "patched_sha256": "23acb3999eae4c2eb53fff8cce2396cad4b112aa4d94010ade1beec019562875"
+        }
+      ]
     }
   ]
 }

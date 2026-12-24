@@ -539,6 +539,21 @@ class NativeEvidenceTests(unittest.TestCase):
         f.report["build"]["files_sha256"][path.name] = native.sha(path)
         self.rejected(text="did not execute")
 
+    def test_binary80_native_storage_is_not_the_vm_wire_width(self):
+        baseline = dict(native.NUMERIC_PROFILE, architecture="x86_64")
+        self.assertTrue(native.numeric_profile_supported(baseline))
+        i386 = dict(baseline, architecture="x86", long_double_bytes=12)
+        self.assertTrue(native.numeric_profile_supported(i386))
+        self.assertFalse(native.numeric_profile_supported(dict(i386, architecture="x86_64")))
+        for invalid in ({"long_double_bytes": 8}, {"long_double_bytes": 10},
+                        {"long_double_bytes": 16, "long_double_mant_dig": 113},
+                        {"long_double_binary80_layout": False}, {"little_endian": False},
+                        {"long_double_binary80_layout": 1}):
+            self.assertFalse(native.numeric_profile_supported(dict(i386, **invalid)))
+        missing = dict(i386)
+        del missing["long_double_binary80_layout"]
+        self.assertFalse(native.numeric_profile_supported(missing))
+
     def test_unsupported_ldouble_profile_is_not_excluded(self):
         f = self.fixture
         f.report["host_probe"]["identity"]["long_double_bytes"] = 8
