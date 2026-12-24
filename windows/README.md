@@ -18,6 +18,40 @@ Install Desktop development with C++, the Windows 10/11 SDK and the matching tar
 2022 update that supports `/experimental:c11atomics`, or the optional
 `ClangCL` toolset. Python 3.10+, compatible CMake/CTest and Windows Perl are required.
 
+## Diagnose compiler discovery (P2-75)
+
+If the batch launcher reports no matching ARM64 compiler despite locating Visual
+Studio 2022/2026, first run from a fresh PowerShell in this new source tree:
+
+```powershell
+.\build-windows.bat --platform ARM64 --configuration Release --toolset auto --action diagnose
+.\build-windows.bat --platform ARM64 --configuration Release --toolset auto --action rebuild
+```
+
+The diagnostic action initializes the compiler and runs a small CMake C
+compile/link probe against the Windows SDK, verifies the resulting PE machine,
+and stops before loading or provisioning the CMotive SDK. It is not a native
+qualification or an interpreter build. The rebuild action runs the same preflight
+before provisioning/loading the real SDK. VS initialization now uses native cmd
+quoting, tries VsDevCmd and vcvarsall, and records each instance, host, selector,
+exit status, and rejection reason in the run's `toolchain-discovery.json`.
+A failed candidate can fall back to a different installed toolset/VS instance
+with compatible CMake. In auto mode the compiler must be discovered, not assumed
+from the VS version. Explicit v143 or v145 does not silently switch families.
+
+Read the path printed as "Toolchain diagnostics" even when no compiler matches.
+If all candidate initializers say the target tools are absent, modify the
+identified VS installation to include Desktop development with C++, the ARM64
+C++ build tools, and a Windows SDK. If the generator check fails, update CMake
+and CTest; if the compile/link probe fails, check its configure/link output.
+With a valid ARM64 developer command prompt, rerun the same batch command;
+the launcher verifies that prompt rather than trusting its name. On Snapdragon,
+it prefers native ARM64-host tools, then supported x64/x86-host alternatives.
+Use `--toolset v143` to pin VS 2022-family tools, or `--toolset v145` for VS 2026-family
+tools. No Visual Studio component installation is attempted automatically.
+The diagnostic log contains local paths and compiler errors; review it before
+sharing. A successful probe does not certify the Parrot SDK or interpreter.
+
 ## Prepare a matching SDK
 
 Each platform/configuration needs its own **configured, patched Parrot 8.2

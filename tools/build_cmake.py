@@ -520,7 +520,7 @@ def parse(argv=None):
     win.add_argument("--configuration", choices=CONFIGS, default="Release")
     win.add_argument("--profile", choices=("core", "full"), default="core")
     win.add_argument("--mode", choices=w.MODES, default="auto")
-    win.add_argument("--action", choices=("build", "rebuild", "configure", "clean"), default="build")
+    win.add_argument("--action", choices=("build", "rebuild", "configure", "clean", "diagnose"), default="build")
     win.add_argument("--toolset", choices=("auto", "v143", "v145", "ClangCL"), default="auto")
     win.add_argument("--manifest", type=Path)
     win.add_argument("--prepare-sdk", action="store_true")

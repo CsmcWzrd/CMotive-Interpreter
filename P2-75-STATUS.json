@@ -1,0 +1,121 @@
+{
+  "format": 1,
+  "iteration": "P2-75",
+  "source_fingerprint": "33a6fffa68758cac7611146214bf630a07cce3a0ae0f463be5d1e13afc3c61f1",
+  "test_fingerprint": "41b25bb7ce6edc4c5465163fe15f3f4585d8d3f51e28e4fbf0a3046436f19f60",
+  "status": "SCOPED_WINDOWS_DISCOVERY_REGRESSION_AND_LINUX_BUILD_PASS_NOT_GA",
+  "production_ready": false,
+  "strict_native_status": "NOT_RUN_EXACT_SOURCE",
+  "scope": "P74: cmd quoting and capture, vcvarsall/VS instance/host/toolset fallback, SDK selection details. P75: CMake compiler/Windows SDK compile-link PE preflight, diagnose action, regression tests and docs.",
+  "validation": {
+    "linux_default_full_provider_ctest": {
+      "count": 26,
+      "sha256": "735a8f3de645316bbff49a7d3d27b939260551f4147471914723121c0308c23d",
+      "names": [
+        "platform",
+        "secure_transport_helpers",
+        "native_launch",
+        "parrot_integer_opcodes",
+        "parrot_bridge",
+        "extended80_portable",
+        "extended80_parse",
+        "extended80_format",
+        "extended80_fma",
+        "extended80_integral",
+        "extended80_decimal",
+        "extended80_hex",
+        "extended80_sqrt_rem",
+        "extended80_status",
+        "extended80_algebra",
+        "extended_carrier",
+        "extended_bridge",
+        "format_bridge",
+        "parrot_bridge_lifetime",
+        "parrot_lifetime_paths",
+        "parrot_offsets",
+        "parrot_random",
+        "parrot_alarm",
+        "parrot_callback",
+        "exz",
+        "compiler_fuzz"
+      ]
+    },
+    "linux_native_universal_wrappers": {
+      "experimental": {
+        "ctest": {
+          "count": 27,
+          "sha256": "2391076fb74def50f0c8eefacb8ab26f371175e4e2e8dc886b3b2678b2272207",
+          "names": [
+            "platform",
+            "native_launch",
+            "parrot_integer_opcodes",
+            "parrot_bridge",
+            "extended80_portable",
+            "extended80_parse",
+            "extended80_format",
+            "extended80_fma",
+            "extended80_integral",
+            "extended80_decimal",
+            "extended80_hex",
+            "extended80_sqrt_rem",
+            "extended80_status",
+            "extended80_algebra",
+            "extended_carrier",
+            "portable_ldouble_host",
+            "portable_ldouble_vm",
+            "extended_bridge",
+            "format_bridge",
+            "parrot_bridge_lifetime",
+            "parrot_lifetime_paths",
+            "parrot_offsets",
+            "parrot_random",
+            "parrot_alarm",
+            "parrot_callback",
+            "exz",
+            "compiler_fuzz"
+          ]
+        },
+        "commands": 12,
+        "receipt_sha256": "dfff259b55c3501b59f08a34b5fbeeaccd279493046fd3c5b1c79e577c7e4e3d",
+        "installed_standard_library_smoke": "PASS",
+        "installed_portable_ldouble_smoke": {
+          "source_sha256": "cc977dac71ff32682b440741455fe9111be7f05cd53dbf201450dcd5660d247b",
+          "image_sha256": "788e7d0f6a829c892a5ac77d7a92c04321b0b3ca5802074bf5ffb4f610512bb1",
+          "executed_exit": 0,
+          "scope": "experimental smoke, not qualification"
+        }
+      }
+    },
+    "python_metadata_and_evidence_suites": {
+      "windows-bootstrap": {
+        "count": 28,
+        "skipped": 0
+      },
+      "windows-metadata": {
+        "count": 22,
+        "skipped": 0
+      },
+      "launcher-tests": {
+        "count": 20,
+        "skipped": 1
+      },
+      "release-evidence": {
+        "count": 60,
+        "skipped": 0
+      },
+      "native-evidence": {
+        "count": 50,
+        "skipped": 0
+      }
+    },
+    "overlay_replay_both_fingerprints": true,
+    "production_ready": false,
+    "strict_native_status": "NOT_RUN_EXACT_SOURCE"
+  },
+  "limits": [
+    "Windows compiler/PE and CMake discovery regression tests are simulated host-independent tests; real MSVC/Windows SDK compile-link and native Snapdragon build not executed here. Root cause on user machine not confirmed.",
+    "Native Linux x64 default full-provider CMake and experimental core wrapper/install smoke passed; strict source qualification still open. P73 exact P72 run interrupted with partial evidence, not PASS.",
+    "Windows core only; native Windows all architectures, Linux ARM/x86, macOS/Unix, full provider parity, general transcendental and non-RNE behavior, full sanitizers/race/distribution and release gates remain open.",
+    "P72 test fixture omitted newly required configuration metadata; updated fixture to represent actual generator output. No production checker weakened."
+  ]
+}

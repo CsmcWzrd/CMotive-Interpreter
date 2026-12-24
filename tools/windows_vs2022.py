@@ -306,7 +306,7 @@ def main():
     p.add_argument("--platform", choices=MACHINES, required=True)
     p.add_argument("--configuration", choices=CONFIGS, default="Release")
     p.add_argument("--mode", choices=MODES, default="auto")
-    p.add_argument("--action", choices=("configure", "build", "rebuild", "clean"), default="build")
+    p.add_argument("--action", choices=("configure", "build", "rebuild", "clean", "diagnose"), default="build")
     p.add_argument("--manifest", type=Path)
     p.add_argument("--toolset", choices=("auto", "v143", "v145", "ClangCL"), default="auto")
     p.add_argument("--jobs", type=int, default=4)
@@ -352,6 +352,7 @@ def main():
         save_json(receipt_path, receipt)
     save()
     default_env = None
+    discovery = []
     def run(program, command, env=None, cwd=ROOT):
         command = [str(program), *map(str, command)]
         log = run_dir / f"{len(receipt['commands']):02d}.log"
@@ -373,7 +374,7 @@ def main():
         import windows_sdk_bootstrap as bootstrap
         if args.action == "clean":
             if (build / "CMakeCache.txt").exists():
-                cmake, _, default_env = bootstrap.cmake_tools(args.platform, host, False, toolset=args.toolset)
+                cmake, _, default_env = bootstrap.cmake_tools(args.platform, host, False, toolset=args.toolset, diagnostics=discovery, preflight=False)
                 run(cmake, ["--build", build, "--config", args.configuration, "--target", "clean"])
             receipt["status"] = "CLEAN_COMPLETED"
             return 0
@@ -386,7 +387,7 @@ def main():
             (mode != "compile-only" and args.action != "configure") or
             (not manifest.exists() and not args.no_auto_sdk and bootstrap.eligible(
                 args.platform, args.configuration, mode, args.toolset, args.action, host)),
-            toolset=args.toolset)
+            toolset=args.toolset, diagnostics=discovery)
         selection = bootstrap.selected_toolchain(default_env, args.platform, args.toolset)
         receipt["toolchain"] = selection
         receipt["cmake"] = str(cmake)
@@ -394,6 +395,10 @@ def main():
         receipt["requested_toolset"] = args.toolset
         print(f"Selected {selection['generator']} / {selection['toolset_spec']} / {args.platform}", flush=True)
         save()
+        if args.action == "diagnose":
+            receipt["status"] = "TOOLCHAIN_DIAGNOSED_NOT_QUALIFIED"
+            print("Compiler and Windows SDK compile/link preflight succeeded; CMotive SDK/build not attempted.", flush=True)
+            return 0
         # Missing manifest on the supported native Release path is now a
         # request to provision it, not an immediate generic build failure.
         if not manifest.exists() and not args.no_auto_sdk and bootstrap.eligible(
@@ -507,6 +512,10 @@ def main():
         print(f"CMotive Windows build: {exc}\nReceipt: {receipt_path}\nRun logs: {run_dir}", file=sys.stderr)
         return 1
     finally:
+        discovery_path = run_dir / "toolchain-discovery.json"
+        save_json(discovery_path, {"target": args.platform, "requested_toolset": args.toolset, "attempts": discovery, "native_platform_qualified": False})
+        receipt["toolchain_discovery"] = str(discovery_path)
+        print(f"Toolchain diagnostics: {discovery_path}", flush=True)
         receipt["finished_utc"] = utc()
         try:
             save()

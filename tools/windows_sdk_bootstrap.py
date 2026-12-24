@@ -130,8 +130,24 @@ def vs_major(env):
     return version[0] if version and version[0] in VS_GENERATORS else None
 
 
-def valid_dev_env(env, target, toolset="auto"):
-    env = {k.upper(): v for k, v in env.items()}
+def normalized_environment(env):
+    result = {k.upper(): v for k, v in env.items()}
+    # Some vcvars scripts leave a trailing slash/space in VCToolsVersion.
+    if "VCTOOLSVERSION" in result:
+        result["VCTOOLSVERSION"] = result["VCTOOLSVERSION"].strip().rstrip("\\/")
+    for key in ("VSCMD_ARG_TGT_ARCH", "VSCMD_ARG_HOST_ARCH"):
+        if key in result:
+            value = result[key].strip().lower()
+            result[key] = {"x64": "amd64", "win32": "x86", "arm32": "arm"}.get(value, value)
+    return result
+
+
+def same_path(left, right):
+    return os.path.normcase(os.path.normpath(str(left).rstrip("\\/"))) == os.path.normcase(os.path.normpath(str(right).rstrip("\\/")))
+
+
+def environment_rejection(env, target, toolset="auto"):
+    env = normalized_environment(env)
     arch = env.get("VSCMD_ARG_TGT_ARCH", "").lower()
     if arch == "x64":
         arch = "amd64"
@@ -141,16 +157,30 @@ def valid_dev_env(env, target, toolset="auto"):
     nmake = shutil.which("nmake.exe", path=env.get("PATH", ""))
     bound = env.get("VCTOOLSINSTALLDIR")
     if bound and cl and not Path(cl).resolve().is_relative_to(Path(bound).resolve()):
-        return False
-    return (major is not None and family is not None and
-            (major == 18 or family == "v143") and
-            (toolset in ("auto", "ClangCL") or toolset == family) and
-            arch == ARCH[target] and bool(env.get("VSINSTALLDIR")) and
-            bool(cl and nmake))
+        return "cl.exe resolved outside VCToolsInstallDir"
+    if major is None:
+        return "unsupported or missing VisualStudioVersion"
+    if family is None:
+        return "unsupported or missing VCToolsVersion"
+    if major == 17 and family != "v143":
+        return "VS 2022 cannot select this toolset family"
+    if toolset not in ("auto", "ClangCL", family):
+        return "initialized toolset differs from explicit request"
+    if arch != ARCH[target]:
+        return "initialized target architecture differs from request"
+    if not env.get("VSINSTALLDIR"):
+        return "VSINSTALLDIR missing"
+    if not cl or not nmake:
+        return "cl.exe or nmake.exe missing from initialized PATH"
+    return None
+
+
+def valid_dev_env(env, target, toolset="auto"):
+    return environment_rejection(env, target, toolset) is None
 
 
 def selected_toolchain(env, target, requested="auto"):
-    env = {k.upper(): v for k, v in env.items()}
+    env = normalized_environment(env)
     w.require(valid_dev_env(env, target, requested), "Visual Studio developer environment does not match selected architecture/toolset")
     major = vs_major(env)
     family = msvc_family(env["VCTOOLSVERSION"])
@@ -178,18 +208,80 @@ def generator_args(selection):
             "-DCMAKE_GENERATOR_INSTANCE:PATH=" + selection["instance"]]
 
 
-def parse_environment(raw):
-    """cmd /u set writes UTF-16LE. Do not expose environment values in logs."""
+ENV_MARKER = "__CMOTIVE_VS_ENV_BEGIN__"
+
+
+def decode_cmd(raw):
+    """cmd /u builtins are UTF-16LE; native child diagnostics can be OEM."""
+    if raw.startswith(b"\xff\xfe"):
+        return raw.decode("utf-16")
+    if b"\0" in raw:
+        return raw.decode("utf-16-le", errors="replace")
+    return raw.decode("utf-8", errors="replace")
+
+
+def parse_environment(raw, *, require_marker=False):
+    """Parse the cmd built-in set output, preserving equals and Unicode."""
     values = {}
-    for line in raw.decode("utf-16-le").splitlines():
+    lines = decode_cmd(raw).splitlines()
+    if require_marker:
+        try:
+            lines = lines[next(i for i, line in enumerate(lines) if line.strip() == ENV_MARKER) + 1:]
+        except StopIteration:
+            return {}
+    for line in lines:
         key, sep, value = line.partition("=")
         if sep and key:
             values[key.upper()] = value
-    return values
+    return normalized_environment(values)
+
+
+def setup_command(command, arguments):
+    # Pass a raw Windows command line, NOT a list containing a /c program.
+    # subprocess.list2cmdline escapes embedded quotes for CRT argv parsing,
+    # but cmd.exe uses its own grammar. /s strips only the outer quotes.
+    # The batch path is provided as an environment variable, not interpolated
+    # into a command line. Only allow internally generated option tokens.
+    w.require(all(re.fullmatch(r"[A-Za-z0-9_.=-]+", arg) for arg in arguments),
+              "Unsafe developer command argument")
+    w.require(not any(c in str(command) for c in '"\r\n'), "Unsafe cmd.exe path")
+    body = 'call "%CMOTIVE_VS_INIT%" ' + " ".join(arguments) + ' 1>&2 && echo ' + ENV_MARKER + ' && set'
+    return f'"{command}" /d /u /v:off /s /c "{body}"'
+
+
+def attempt_setup(command, init, arguments, env):
+    # CALL expands its arguments twice; reject shell expansion/metacharacters
+    # rather than allowing an installation pathname to inject a command.
+    w.require(init.is_file() and not any(c in str(init) for c in '"%&|<>^!\r\n'),
+              "Missing or unsupported developer initialization path")
+    child = dict(env, CMOTIVE_VS_INIT=str(init))
+    result = subprocess.run(setup_command(command, arguments), executable=str(command),
+                            env=child, capture_output=True, timeout=90)
+    configured = parse_environment(result.stdout, require_marker=True) if result.returncode == 0 else {}
+    configured.pop("CMOTIVE_VS_INIT", None)
+    return result.returncode, configured, decode_cmd(getattr(result, "stderr", b""))[-3000:]
+
+
+def clean_developer_base(env):
+    """Reinitialize only in a child, from Microsoft's saved pre-init PATH."""
+    if not env.get("VSCMD_VER") and not env.get("VSCMD_ARG_TGT_ARCH"):
+        return dict(env)
+    original = env.get("__VSCMD_PREINIT_PATH")
+    w.require(original, "Existing VS developer prompt differs from the requested tools, and has no saved pre-init PATH. Open fresh PowerShell.")
+    result = {}
+    exact = {"VSINSTALLDIR", "VCINSTALLDIR", "VISUALSTUDIOVERSION", "DEVENVDIR", "INCLUDE", "LIB", "LIBPATH",
+             "PLATFORM", "COMMANDPROMPTTYPE", "UNIVERSALCRTSDKDIR", "EXTERNAL_INCLUDE", "EXTENSIONSDKDIR"}
+    prefixes = ("VSCMD", "__VSCMD", "VCTOOLS", "WINDOWSSDK", "WINDOWSLIBPATH", "UCRT", "VS170COMNTOOLS", "VS180COMNTOOLS")
+    for k, v in env.items():
+        if k not in exact and not k.startswith(prefixes):
+            result[k] = v
+    result["PATH"] = original
+    return result
 
 
 def vswhere_path(env):
-    for key in ("ProgramFiles(x86)", "ProgramFiles", "ProgramW6432"):
+    env = normalized_environment(env)
+    for key in ("PROGRAMFILES(X86)", "PROGRAMFILES", "PROGRAMW6432"):
         if env.get(key):
             path = Path(env[key]) / "Microsoft Visual Studio" / "Installer" / "vswhere.exe"
             if path.is_file():
@@ -214,20 +306,15 @@ def with_bundled_cmake(env, installation=None):
     return result
 
 
-def cmake_tools(target, host, require_ctest, env=None, toolset="auto"):
-    """Initialize the chosen VS once and verify CMake supports its generator.
-
-    Try the bundled pair first, then other entries on PATH. A VS 2026
-    installation must not run an older CMake which only supports VS 2022.
-    """
-    env = developer_environment(target, host, toolset) if env is None else env
+def cmake_pair(target, require_ctest, env, toolset):
+    """Find a compatible CMake/CTest pair for this exact selected instance."""
     selection = selected_toolchain(env, target, toolset)
     env = with_bundled_cmake(env)
     candidates = []
     for entry in env.get("PATH", "").split(os.pathsep):
         if entry:
             cmake = shutil.which("cmake", path=entry)
-            if cmake and cmake not in candidates:
+            if cmake and same_path(Path(cmake).parent, Path(entry)) and cmake not in candidates:
                 candidates.append(cmake)
     for cmake in candidates:
         ctest = shutil.which("ctest", path=str(Path(cmake).parent))
@@ -256,12 +343,93 @@ def cmake_tools(target, host, require_ctest, env=None, toolset="auto"):
                      "Install/update Visual Studio C++ CMake tools or put a compatible CMake installation on PATH.")
 
 
+def probe_generator(cmake, env, selection, diagnostics=None):
+    """Compile AND link with the selected instance, Windows SDK and PE target.
+    Never execute the probe (cross-target builds must not run foreign binaries).
+    """
+    record = {"stage": "generator-probe", "instance": selection["instance"],
+              "target": selection["target"], "toolset_spec": selection["toolset_spec"],
+              "cmake": str(cmake), "status": "RUNNING", "commands": []}
+    if diagnostics is not None:
+        diagnostics.append(record)
+    try:
+        with tempfile.TemporaryDirectory(prefix="cmotive-vs-probe-") as td:
+            root = Path(td)
+            source, build = root / "src", root / "build"
+            source.mkdir()
+            (source / "main.c").write_text("#include <windows.h>\nint main(void) { return GetCurrentProcessId() == 0; }\n", encoding="utf-8")
+            (source / "CMakeLists.txt").write_text(
+                'cmake_minimum_required(VERSION 3.21)\n'
+                'project(CMotiveToolchainProbe LANGUAGES C)\n'
+                'add_executable(cmotive_probe main.c)\n'
+                'target_link_libraries(cmotive_probe PRIVATE kernel32)\n'
+                'set_target_properties(cmotive_probe PROPERTIES RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_BINARY_DIR}/out")\n'
+                'file(WRITE "${CMAKE_BINARY_DIR}/probe-metadata.txt" '
+                '"${CMAKE_VS_PLATFORM_NAME}\\n${CMAKE_VS_PLATFORM_TOOLSET}\\n${CMAKE_C_COMPILER_ID}\\n${CMAKE_C_COMPILER_VERSION}\\n${CMAKE_C_COMPILER}\\n")\n',
+                encoding="utf-8")
+            commands = [[cmake, "-S", str(source), "-B", str(build), *generator_args(selection),
+                         "-A", selection["target"]],
+                        [cmake, "--build", str(build), "--config", "Release", "--target", "cmotive_probe", "--parallel", "1"]]
+            for phase, argv in zip(("configure", "compile-link"), commands):
+                entry = {"phase": phase, "argv": list(map(str, argv))}
+                record["commands"].append(entry)
+                result = subprocess.run(argv, env=env, capture_output=True, timeout=180)
+                entry.update(exit=result.returncode, stdout=result.stdout.decode("utf-8", errors="replace")[-5000:],
+                             stderr=result.stderr.decode("utf-8", errors="replace")[-5000:])
+                w.require(result.returncode == 0, f"CMake target {phase} probe failed (exit {result.returncode}); see generator-probe diagnostic")
+            meta = (build / "probe-metadata.txt").read_text(encoding="utf-8").splitlines()
+            w.require(len(meta) == 5, "CMake probe did not report compiler metadata")
+            platform, actual, compiler_id, version, compiler = meta
+            record.update(platform=platform, effective_toolset=actual, compiler_id=compiler_id,
+                          compiler_version=version, compiler=compiler)
+            w.require(platform.lower() == selection["target"].lower() and actual.lower() == selection["toolset"].lower(),
+                      "CMake probe selected a different target or toolset")
+            expected_id = "Clang" if selection["toolset"] == "ClangCL" else "MSVC"
+            w.require(compiler_id == expected_id, "CMake probe selected a different compiler family")
+            if expected_id == "MSVC":
+                vv, selected = numeric_version(version), numeric_version(selection["vc_tools_version"])
+                w.require(len(vv) >= 2 and vv[:2] == (19, selected[1]), "CMake compiler version differs from selected MSVC minor")
+                compiler_path = Path(compiler)
+                if compiler_path.is_absolute():
+                    expected_root = Path(selection["instance"]) / "VC/Tools/MSVC" / selection["vc_tools_version"]
+                    # CMake can report a path through a junction; resolve both.
+                    w.require(compiler_path.resolve().is_relative_to(expected_root.resolve()),
+                              "CMake compiler resolved outside selected MSVC installation")
+            exe = build / "out/cmotive_probe.exe"
+            machine = w.pe_machine(exe, False)
+            w.require(machine == w.MACHINES[selection["target"]], "CMake probe linked wrong PE machine")
+            record.update(status="COMPILE_LINK_PASS_NOT_QUALIFIED", machine=f"{machine:#06x}", exe_sha256=w.sha(exe))
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+        record.update(status="FAIL", reason=str(exc))
+        raise ValueError(str(exc)) from exc
+
+
+def cmake_tools(target, host, require_ctest, env=None, toolset="auto", *, diagnostics=None, preflight=True):
+    """Select a usable compiler AND compatible CMake pair, not just newest VS."""
+    def choose(candidate):
+        pair = cmake_pair(target, require_ctest, candidate, toolset)
+        if preflight and os.name == "nt":
+            probe_generator(pair[0], pair[2], selected_toolchain(pair[2], target, toolset), diagnostics)
+        return pair
+    if env is not None:
+        return choose(env)
+    selected = []
+    def accept(candidate):
+        try:
+            selected[:] = [choose(candidate)]
+        except ValueError as exc:
+            return str(exc)
+        return None
+    env = developer_environment(target, host, toolset, diagnostics=diagnostics, accept=accept)
+    return selected[0] if selected else choose(env)
+
+
 def discover_instances(env):
     locator = vswhere_path(env)
     # Component IDs are version-specific. Enumerate completed supported
     # instances; prove their real initialized toolchain rather than relying
     # on the VS2022-only component query (which excludes VS version 18).
-    result = subprocess.run([str(locator), "-products", "*", "-version", "[17.0,19.0)",
+    result = subprocess.run([str(locator), "-all", "-products", "*", "-version", "[17.0,19.0)",
                              "-format", "json", "-utf8"], capture_output=True, check=True, timeout=30)
     instances = json.loads(result.stdout.decode("utf-8-sig"))
     w.require(isinstance(instances, list), "Unexpected vswhere installation data")
@@ -272,7 +440,7 @@ def discover_instances(env):
         ver = numeric_version(row.get("installationVersion"))
         path = row.get("installationPath")
         if ver and ver[0] in VS_GENERATORS and isinstance(path, str) and path:
-            if row.get("isComplete", True) and row.get("isLaunchable", True) and not row.get("isPrerelease", False):
+            if row.get("isComplete", True) and not row.get("isPrerelease", False):
                 found.append((ver, Path(path)))
     # Prefer the VS instance supplied by the IDE (not an unrelated newer VS).
     preferred = next((v for k,v in env.items() if k.upper() == "VSINSTALLDIR"), "")
@@ -290,53 +458,130 @@ def installed_toolsets(root, major, requested):
                 if requested in ("auto", "ClangCL") or msvc_family(path.name) == requested:
                     versions.append(path.name)
     versions.sort(key=numeric_version, reverse=True)
-    # Default developer environment is a safe final probe when discovery
-    # metadata is incomplete, except explicit v143 on VS18: must request it.
+    choices = []
+    for version in versions:
+        for candidate in (version, ".".join(version.split(".")[:2])):
+            if candidate not in choices:
+                choices.append(candidate)
     if requested == "v143" and major == 18:
-        return versions + ([] if "14.44" in versions else ["14.44"])
+        return choices + ([] if "14.44" in choices else ["14.44"])
     if requested == "v145" and major == 17:
         return []
-    return versions + [None]
+    return choices + [None]
 
 
-def developer_environment(target, host, toolset="auto"):
-    env = {k.upper(): v for k,v in os.environ.items()}
+def setup_variants(installation, target, host_arch, compiler_version):
+    opt = ["-vcvars_ver=" + compiler_version] if compiler_version else []
+    dev = installation / "Common7/Tools/VsDevCmd.bat"
+    vc = installation / "VC/Auxiliary/Build/vcvarsall.bat"
+    yield dev, ["-no_logo", "-arch=" + ARCH[target], "-host_arch=" + host_arch, *opt]
+    target_arch = ARCH[target]
+    # vcvarsall uses combined host_target arguments (native: single token).
+    combined = host_arch if target_arch == host_arch else host_arch + "_" + target_arch
+    yield vc, [combined, *opt]
+    # Some newer scripts use x64 rather than amd64 in host/target arguments.
+    alias = combined.replace("amd64", "x64")
+    if alias != combined:
+        yield vc, [alias, *opt]
+
+
+def complete_vcvars_environment(configured, installation, major):
+    """Fill absent VsDevCmd metadata only from an actual selected cl.exe path."""
+    result = normalized_environment(configured)
+    compiler = shutil.which("cl.exe", path=result.get("PATH", ""))
+    if not compiler:
+        return result
+    root = installation / "VC/Tools/MSVC"
+    try:
+        parts = Path(compiler).resolve().relative_to(root.resolve()).parts
+    except ValueError:
+        return result
+    if len(parts) != 5 or parts[1].lower() != "bin" or parts[-1].lower() != "cl.exe" or not msvc_family(parts[0]):
+        return result
+    host = {"hostx86": "x86", "hostx64": "amd64", "hostarm64": "arm64"}.get(parts[2].lower())
+    target = {"x86": "x86", "x64": "amd64", "arm": "arm", "arm64": "arm64"}.get(parts[3].lower())
+    if not host or not target or not Path(compiler).is_file():
+        return result
+    for key, value in {"VISUALSTUDIOVERSION": f"{major}.0", "VSINSTALLDIR": str(installation),
+                       "VCTOOLSVERSION": parts[0], "VCTOOLSINSTALLDIR": str(root / parts[0]),
+                       "VSCMD_ARG_HOST_ARCH": host, "VSCMD_ARG_TGT_ARCH": target}.items():
+        if not result.get(key):
+            result[key] = value
+    return result
+
+
+def candidate_identity(configured, installation, major, target, toolset, compiler_version):
+    reason = environment_rejection(configured, target, toolset)
+    if reason:
+        return reason
+    if vs_major(configured) != major or not same_path(configured["VSINSTALLDIR"], installation):
+        return "initialized Visual Studio instance/version differs from discovery"
+    actual = configured["VCTOOLSVERSION"]
+    if compiler_version and not (actual == compiler_version or actual.startswith(compiler_version + ".")):
+        return "initialized MSVC version differs from requested version"
+    return None
+
+
+def developer_environment(target, host, toolset="auto", *, diagnostics=None, accept=None):
+    env = normalized_environment(os.environ)
+    diagnostics = [] if diagnostics is None else diagnostics
+    def record(row):
+        diagnostics.append(row)
     if valid_dev_env(env, target, toolset):
-        return with_bundled_cmake(env)
-    # Do not run a second setup on top of a mismatched developer prompt;
-    # Microsoft's tools do not support arbitrary reinitialization.
-    w.require(not env.get("VSCMD_VER"), "Existing VS developer prompt targets another architecture or toolset. Open a fresh PowerShell or matching VS 2022/2026 Developer Command Prompt.")
+        candidate = with_bundled_cmake(env)
+        reason = accept(candidate) if accept else None
+        record({"stage": "existing-environment", "status": "REJECTED" if reason else "SELECTED",
+                "instance": env["VSINSTALLDIR"], "vc_tools_version": env["VCTOOLSVERSION"], "reason": reason})
+        if not reason:
+            return candidate
+    else:
+        record({"stage": "existing-environment", "status": "REJECTED", "reason": environment_rejection(env, target, toolset)})
+    base = clean_developer_base(env)
     instances = discover_instances(os.environ)
     command = Path(env.get("SYSTEMROOT", r"C:\Windows")) / "System32" / "cmd.exe"
     choices = ["arm64", "amd64", "x86"] if host == w.MACHINES["ARM64"] else ["amd64", "x86"] if host == w.MACHINES["x64"] else ["x86"]
     for version, installation in instances:
         major = version[0]
-        init = installation / "Common7/Tools/VsDevCmd.bat"
-        if not init.is_file() or any(c in str(init) for c in '"%&|<>^!\r\n'):
-            continue
-        for compiler_version in installed_toolsets(installation, major, toolset):
+        tool_versions = installed_toolsets(installation, major, toolset)
+        record({"stage": "instance", "instance": str(installation), "vs_version": ".".join(map(str, version)),
+                "msvc_version_candidates": tool_versions, "host_candidates": choices})
+        for compiler_version in tool_versions:
             for host_arch in choices:
-                opt = f" -vcvars_ver={compiler_version}" if compiler_version else ""
-                cmd = f'call "{init}" -no_logo -arch={ARCH[target]} -host_arch={host_arch}{opt} >nul 2>&1 && set'
-                result = subprocess.run([str(command), "/d", "/u", "/v:off", "/c", cmd], env=env,
-                                        capture_output=True, timeout=90)
-                if result.returncode:
-                    continue
-                configured = parse_environment(result.stdout)
-                if (valid_dev_env(configured, target, toolset) and vs_major(configured) == major and
-                        os.path.normcase(os.path.normpath(configured["VSINSTALLDIR"])) == os.path.normcase(os.path.normpath(str(installation))) and
-                        (compiler_version is None or configured["VCTOOLSVERSION"] == compiler_version or
-                         configured["VCTOOLSVERSION"].startswith(compiler_version + "."))):
-                    selected = selected_toolchain(configured, target, toolset)
-                    print(f"VS {major} developer tools configured for {target} ({selected['toolset']}, {selected['vc_tools_version']}; host tools {host_arch})", flush=True)
-                    return with_bundled_cmake(configured, installation)
+                for init, arguments in setup_variants(installation, target, host_arch, compiler_version):
+                    row = {"stage": "initialization", "instance": str(installation), "vs_major": major,
+                           "requested_vc_version": compiler_version, "host_arch": host_arch, "target": target,
+                           "script": str(init), "arguments": arguments}
+                    if not init.is_file():
+                        record(dict(row, status="REJECTED", reason="initialization script missing"))
+                        continue
+                    try:
+                        exit_code, configured, diagnostic = attempt_setup(command, init, arguments, base)
+                        row.update(exit=exit_code, initializer_diagnostic=diagnostic)
+                        if not exit_code and init.name.lower() == "vcvarsall.bat":
+                            configured = complete_vcvars_environment(configured, installation, major)
+                        reason = ("initialization returned nonzero" if exit_code else
+                                  candidate_identity(configured, installation, major, target, toolset, compiler_version))
+                        if not reason:
+                            candidate = with_bundled_cmake(configured, installation)
+                            reason = accept(candidate) if accept else None
+                        if not reason:
+                            selected = selected_toolchain(candidate, target, toolset)
+                            record(dict(row, status="SELECTED", toolchain=selected))
+                            print(f"VS {major} developer tools configured for {target} ({selected['toolset']}, {selected['vc_tools_version']}; host tools {host_arch})", flush=True)
+                            return candidate
+                        record(dict(row, status="REJECTED", reason=reason))
+                    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+                        record(dict(row, status="REJECTED", reason=str(exc)))
     suffix = {"Win32": "x86.x64", "x64": "x86.x64", "ARM": "ARM", "ARM64": "ARM64"}[target]
     old = "Microsoft.VisualStudio.Component.VC.14.44.17.14." + suffix
+    recent = [r.get("reason") for r in diagnostics if r.get("reason") and r.get("stage") == "initialization"]
+    summary = "; ".join(dict.fromkeys(recent))[-1000:]
     raise ValueError(f"No matching VS 2022/2026 {target} compiler for requested toolset {toolset}. "
                      f"Discovered VS versions: {[v[0] for v,_ in instances]}. "
+                     f"Initialization reasons: {summary or 'no usable installations'}. "
                      f"In Visual Studio Installer install Desktop development with C++, {COMPONENT[target]} "
                      f"(latest), or {old} for explicit v143; install a Windows SDK. "
-                     "Open fresh PowerShell and retry. VS 2026 requires CMake 4.2+.")
+                     "Open fresh PowerShell and retry. VS 2026 requires CMake 4.2+. See toolchain-discovery.json in the run logs.")
 
 
 def eligible(platform, configuration, mode, toolset, action, host):

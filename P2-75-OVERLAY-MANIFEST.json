@@ -1,0 +1,54 @@
+{
+  "iteration": "P2-75",
+  "status": "SCOPED_WINDOWS_DISCOVERY_REGRESSION_AND_LINUX_BUILD_PASS_NOT_GA",
+  "production_ready": false,
+  "baseline": {
+    "source_fingerprint": "234a879b2f38ac04baad6ef4a38a0f2ed7b9587fb90c7ca4a9f91f9afbf06463",
+    "test_fingerprint": "ee3effd5d6e247eca4cfeba5a44a15fd8ae1b3214b1dfbeaf59e7ba2874752b6"
+  },
+  "candidate": {
+    "source_fingerprint": "33a6fffa68758cac7611146214bf630a07cce3a0ae0f463be5d1e13afc3c61f1",
+    "test_fingerprint": "41b25bb7ce6edc4c5465163fe15f3f4585d8d3f51e28e4fbf0a3046436f19f60"
+  },
+  "base_archive": "CMotive-Interpreter-0.9.1-dev-P2-72-Portable-Build-Source.zip",
+  "base_archive_sha256": "6d3d38c65c3a36d007187f39dd720752c207ce0eade71f52d5454576b17a6bcd",
+  "changes": [
+    {
+      "path": "BUILDING.md",
+      "preimage_sha256": "b60ff9a4097502646382a8e5bf5385eca3198209f3c47061950b08875b799b8b",
+      "sha256": "c6c78d0899b35c375eae5e0d9c64f26b545890bbe9eb93cffbe057d24c161a71",
+      "mode": 420
+    },
+    {
+      "path": "tools/windows_sdk_bootstrap.py",
+      "preimage_sha256": "6b5b5e7f161c5dfb3b6a9b19ff2c94649974f6c1ad1b6da43702874f2f5f30c0",
+      "sha256": "817a5224a4570374a9961c352123ba68c832c78bbdaa4c0e786e4e9f957048ba",
+      "mode": 420
+    },
+    {
+      "path": "tools/windows_vs2022.py",
+      "preimage_sha256": "0c1f271ed08cc27bd12aaaad8e8460e78327e070923f6717470a0801f3c5ed05",
+      "sha256": "597bbbe23d236c14d95b78454084d377d1bbd751446ce9dcc9f04be0853ede9b",
+      "mode": 420
+    },
+    {
+      "path": "tools/build_cmake.py",
+      "preimage_sha256": "064f696e3cef2601e3bdc3c922e9935ec08399c524476a875fc57f2b02404865",
+      "sha256": "ecf6e84009f8841b00f9a401a4b940503fca917ff407436a8c02ab63b4ef2015",
+      "mode": 493
+    },
+    {
+      "path": "tests/test_windows_sdk_bootstrap.py",
+      "preimage_sha256": "1983f34e2922c193bd0bccd90a503217e565792f455a338a132101b404d85802",
+      "sha256": "c9bfd8035a505a116f689c9da53f3ba50ff8b190762831f2af47ac8f41342287",
+      "mode": 420
+    },
+    {
+      "path": "windows/README.md",
+      "preimage_sha256": "f6db42640c5b31fdce7efef13ef181e697dbe4c04b6086e2392676f5ed2962b1",
+      "sha256": "f7e47208785df289b7a4b52eeb2a3fdeb6de598d82d1339c997a3651049f0686",
+      "mode": 420
+    }
+  ],
+  "scope": "P74: cmd quoting and capture, vcvarsall/VS instance/host/toolset fallback, SDK selection details. P75: CMake compiler/Windows SDK compile-link PE preflight, diagnose action, regression tests and docs."
+}

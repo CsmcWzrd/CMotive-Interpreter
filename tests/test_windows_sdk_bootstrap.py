@@ -8,7 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch, Mock
+from unittest.mock import patch, Mock, ANY
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -161,7 +161,7 @@ class BootstrapTests(unittest.TestCase):
         with patch.object(b,"developer_environment",return_value=env) as developer,patch.object(b.shutil,"which",side_effect=lookup),patch.object(b.subprocess,"run",side_effect=caps):
             cmake,ctest,got=b.cmake_tools("ARM64",b.w.MACHINES["ARM64"],True)
             self.assertEqual((cmake,ctest),("new/cmake","new/ctest"))
-            developer.assert_called_once_with("ARM64",b.w.MACHINES["ARM64"],"auto")
+            developer.assert_called_once_with("ARM64",b.w.MACHINES["ARM64"],"auto",diagnostics=None,accept=ANY)
             self.assertEqual(got["VSINSTALLDIR"],"VS")
 
     def test_runnable_cmake_lookup_refuses_missing_ctest(self):
@@ -176,7 +176,7 @@ class BootstrapTests(unittest.TestCase):
             root=Path(td); init=root/"Common7/Tools/VsDevCmd.bat"
             init.parent.mkdir(parents=True);init.write_text("fixture")
             (root/"VC/Tools/MSVC/14.50.35717").mkdir(parents=True)
-            environment="\r\n".join(k+"="+v for k,v in self.dev_env(root,host="amd64").items()).encode("utf-16-le")
+            environment=(b.ENV_MARKER+"\r\n"+"\r\n".join(k+"="+v for k,v in self.dev_env(root,host="amd64").items())).encode("utf-16-le")
             metadata=json.dumps([{"installationPath":str(root),"installationVersion":"18.0.0","isComplete":True}]).encode()
             outcomes=[SimpleNamespace(stdout=metadata,returncode=0),
                       SimpleNamespace(stdout=b"",returncode=1),
@@ -188,8 +188,8 @@ class BootstrapTests(unittest.TestCase):
                 calls=run.call_args_list
                 self.assertIn("[17.0,19.0)",calls[0].args[0])
                 self.assertNotIn("-requires",calls[0].args[0])
-                self.assertIn("-arch=arm64 -host_arch=arm64 -vcvars_ver=14.50.35717",calls[1].args[0][-1])
-                self.assertIn("-arch=arm64 -host_arch=amd64 -vcvars_ver=14.50.35717",calls[2].args[0][-1])
+                self.assertIn("-arch=arm64 -host_arch=arm64 -vcvars_ver=14.50.35717",calls[1].args[0])
+                self.assertIn("-arch=arm64 -host_arch=amd64 -vcvars_ver=14.50.35717",calls[2].args[0])
 
     def test_explicit_v143_on_vs2026_does_not_select_v145(self):
         with tempfile.TemporaryDirectory() as td:
@@ -197,8 +197,8 @@ class BootstrapTests(unittest.TestCase):
             for version in ("14.44.35207","14.50.35717"):
                 (root/"VC/Tools/MSVC"/version).mkdir(parents=True)
             self.assertEqual(b.installed_toolsets(root,18,"v143"),["14.44.35207","14.44"])
-            self.assertEqual(b.installed_toolsets(root,18,"v145"),["14.50.35717",None])
-            self.assertEqual(b.installed_toolsets(root,18,"auto"),["14.50.35717","14.44.35207",None])
+            self.assertEqual(b.installed_toolsets(root,18,"v145"),["14.50.35717","14.50",None])
+            self.assertEqual(b.installed_toolsets(root,18,"auto"),["14.50.35717","14.50","14.44.35207","14.44",None])
             self.assertEqual(b.installed_toolsets(root,17,"v145"),[])
 
     def test_discovery_vs2022_and_legacy_v143_on_vs2026(self):
@@ -209,15 +209,15 @@ class BootstrapTests(unittest.TestCase):
                 init.parent.mkdir(parents=True);init.touch()
                 (root/"VC/Tools/MSVC/14.44.35207").mkdir(parents=True)
                 if major==18:(root/"VC/Tools/MSVC/14.50.35717").mkdir()
-                environment="\r\n".join(k+"="+v for k,v in self.dev_env(root,major=major,vc="14.44.35207").items()).encode("utf-16-le")
+                environment=(b.ENV_MARKER+"\r\n"+"\r\n".join(k+"="+v for k,v in self.dev_env(root,major=major,vc="14.44.35207").items())).encode("utf-16-le")
                 with patch.dict(os.environ,{"PATH":"test"},clear=True),patch.object(b,"discover_instances",return_value=[((major,0,0),root)]),patch.object(b.shutil,"which",return_value="tool"),patch.object(b.subprocess,"run",return_value=SimpleNamespace(stdout=environment,returncode=0)) as run:
                     got=b.developer_environment("ARM64",b.w.MACHINES["ARM64"],"v143")
-                    self.assertIn("-vcvars_ver=14.44.35207",run.call_args.args[0][-1])
+                    self.assertIn("-vcvars_ver=14.44.35207",run.call_args.args[0])
                     self.assertEqual(b.selected_toolchain(got,"ARM64","v143")["generator"],b.VS_GENERATORS[major])
 
     def test_discovery_prefers_ide_instance_if_both_installed(self):
         from types import SimpleNamespace
-        rows=[{"installationPath":"new","installationVersion":"18.0.0"},
+        rows=[{"installationPath":"new","installationVersion":"18.0.0","isComplete":True,"isLaunchable":False},
               {"installationPath":"old","installationVersion":"17.14.0"},
               {"installationPath":"incomplete","installationVersion":"18.1.0","isComplete":False},
               {"installationPath":"preview","installationVersion":"18.2.0","isPrerelease":True}]
@@ -229,6 +229,135 @@ class BootstrapTests(unittest.TestCase):
         with patch.dict(os.environ,{"PATH":"fixture"},clear=True),patch.object(b,"discover_instances",return_value=[]):
             with self.assertRaisesRegex(ValueError,"VS 2022/2026 ARM64.*Microsoft.VisualStudio.Component.VC.Tools.ARM64"):
                 b.developer_environment("ARM64",b.w.MACHINES["ARM64"])
+
+
+    def test_raw_cmd_quotes_marker_and_diagnostic(self):
+        with tempfile.TemporaryDirectory(prefix="VS Unicode 工具 ") as td:
+            init=Path(td)/"VsDevCmd.bat";init.touch()
+            command=Path(td)/"cmd.exe"
+            out=("chatter=fake\r\n"+b.ENV_MARKER+"  \r\nPath=C:\\工具\r\nVCToolsVersion=14.50.1\\\r\n").encode("utf-16-le")
+            completed=subprocess.CompletedProcess([],0,out,"developer output".encode("utf-16-le"))
+            with patch.object(b.subprocess,"run",return_value=completed) as run:
+                code,env,diag=b.attempt_setup(command,init,["-arch=arm64","-host_arch=arm64"],{"PATH":"original"})
+                self.assertEqual(code,0); self.assertEqual(env,{"PATH":"C:\\工具","VCTOOLSVERSION":"14.50.1"})
+                self.assertEqual(diag,"developer output")
+                argv=run.call_args.args[0]
+                self.assertIsInstance(argv,str)
+                self.assertIn('/s /c "call "%CMOTIVE_VS_INIT%" -arch=arm64 -host_arch=arm64',argv)
+                self.assertNotIn(str(init),argv)
+                self.assertEqual(run.call_args.kwargs["env"]["CMOTIVE_VS_INIT"],str(init))
+                self.assertEqual(run.call_args.kwargs["executable"],str(command))
+            self.assertEqual(b.parse_environment(b"PATH=fake",require_marker=True),{})
+            with self.assertRaisesRegex(ValueError,"Unsafe developer command"):
+                b.setup_command(command,["-arch=arm64&echo"])
+
+    def test_vcvars_fallback_from_native_failure_and_missing_metadata(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            for init in (root/"Common7/Tools/VsDevCmd.bat",root/"VC/Auxiliary/Build/vcvarsall.bat"):
+                init.parent.mkdir(parents=True,exist_ok=True);init.touch()
+            compiler=root/"VC/Tools/MSVC/14.50.35717/bin/Hostarm64/arm64/cl.exe"
+            compiler.parent.mkdir(parents=True);compiler.touch()
+            env={"PATH":str(compiler.parent)}
+            records=[]
+            def lookup(name,**kw):return str(compiler) if name=="cl.exe" else "nmake"
+            with patch.dict(os.environ,{"PATH":"fixture"},clear=True),patch.object(b,"discover_instances",return_value=[((18,0,0),root)]),patch.object(b.shutil,"which",side_effect=lookup),patch.object(b,"attempt_setup",side_effect=[(1,{},"native VsDevCmd failed"),(0,env,"vcvars passed")]) as attempt:
+                found=b.developer_environment("ARM64",b.w.MACHINES["ARM64"],diagnostics=records)
+                self.assertEqual(found["VCTOOLSVERSION"],"14.50.35717")
+                self.assertEqual(found["VSCMD_ARG_TGT_ARCH"],"arm64")
+                self.assertEqual(found["VSINSTALLDIR"],str(root))
+                self.assertEqual(attempt.call_args_list[1].args[2],["arm64","-vcvars_ver=14.50.35717"])
+                self.assertTrue(any(r.get("initializer_diagnostic")=="native VsDevCmd failed" for r in records))
+                self.assertEqual(records[-1]["status"],"SELECTED")
+                # Conflicting metadata never silently overwritten.
+                mismatch=b.complete_vcvars_environment(dict(env,VSCMD_ARG_TGT_ARCH="x86"),root,18)
+                self.assertFalse(b.valid_dev_env(mismatch,"ARM64"))
+            # Unbound compiler must not be used to manufacture metadata.
+            with patch.object(b.shutil,"which",return_value="outside/cl.exe"):
+                self.assertEqual(b.complete_vcvars_environment(env,root,18),env)
+
+    def test_minor_selector_timeout_and_alternate_instance(self):
+        with tempfile.TemporaryDirectory() as td:
+            roots=[Path(td)/name for name in ("VS2026","VS2022")]
+            for root,version in zip(roots,("14.50.35717","14.44.35207")):
+                init=root/"Common7/Tools/VsDevCmd.bat";init.parent.mkdir(parents=True);init.touch()
+                (root/"VC/Tools/MSVC"/version).mkdir(parents=True)
+            records=[];attempts=[]
+            def initialize(command,init,args,env):
+                attempts.append((init,args))
+                if roots[0] in init.parents:
+                    if "-vcvars_ver=14.50.35717" in args:raise subprocess.TimeoutExpired("fixture",90)
+                    return 0,self.dev_env(roots[0]),"ok"
+                return 0,self.dev_env(roots[1],major=17,vc="14.44.35207"),"ok"
+            def pair(target,ctest,env,toolset):
+                if env["VSINSTALLDIR"]==str(roots[0]):raise ValueError("CMake 4.2 missing")
+                return "cmake","ctest",env
+            with patch.dict(os.environ,{"PATH":"fixture"},clear=True),patch.object(b,"discover_instances",return_value=[((18,0,0),roots[0]),((17,14,0),roots[1])]),patch.object(b.shutil,"which",return_value="tool"),patch.object(b,"attempt_setup",side_effect=initialize),patch.object(b,"cmake_pair",side_effect=pair):
+                _,_,env=b.cmake_tools("ARM64",b.w.MACHINES["ARM64"],True,diagnostics=records)
+                self.assertEqual(env["VSINSTALLDIR"],str(roots[1]))
+                self.assertTrue(any("-vcvars_ver=14.50" in a for _,a in attempts))
+                self.assertTrue(any("timed out" in r.get("reason","") for r in records))
+                self.assertTrue(any("CMake 4.2 missing"==r.get("reason") for r in records))
+
+    def test_developer_environment_cleanup_and_bound_version(self):
+        env=self.dev_env("old",major=17,vc="14.44.35207",path="polluted")
+        env.update({"__VSCMD_PREINIT_PATH":"original","INCLUDE":"old","LIB":"old","USERPROFILE":"keep"})
+        got=b.clean_developer_base(env)
+        self.assertEqual(got,{"PATH":"original","USERPROFILE":"keep"})
+        self.assertEqual(env["PATH"],"polluted")
+        with patch.object(b.shutil,"which",return_value="tool"):
+            self.assertIn("instance",b.candidate_identity(env,Path("new"),17,"ARM64","auto","14.44"))
+            self.assertIn("MSVC version",b.candidate_identity(env,Path("old"),17,"ARM64","auto","14.43"))
+            self.assertIn("architecture",b.candidate_identity(env,Path("old"),17,"x64","auto","14.44"))
+
+    def test_probe_checks_machine_toolset_compiler_and_no_execution(self):
+        import struct
+        for target,machine in b.w.MACHINES.items():
+            for failure in (None,"wrong-machine","wrong-toolset","compile-link-fail"):
+                with self.subTest(target=target,failure=failure):
+                    selection={"instance":"fixture","target":target,"toolset":"v145","toolset_spec":"v145,version=14.50.35717","vc_tools_version":"14.50.35717","generator":b.VS_GENERATORS[18]}
+                    records=[]
+                    def run(argv,**kw):
+                        if "-S" in argv:
+                            build=Path(argv[argv.index("-B")+1]);build.mkdir()
+                            (build/"probe-metadata.txt").write_text("\n".join([target,"v143" if failure=="wrong-toolset" else "v145","MSVC","19.50.35717","cl.exe"])+"\n")
+                            return subprocess.CompletedProcess(argv,0,b"configured",b"")
+                        self.assertIn("--build",argv)
+                        if failure=="compile-link-fail":return subprocess.CompletedProcess(argv,1,b"",b"missing Windows SDK")
+                        build=Path(argv[2]);out=build/"out";out.mkdir()
+                        wrong=b.w.MACHINES["x64"] if target!="x64" else b.w.MACHINES["ARM64"]
+                        m=wrong if failure=="wrong-machine" else machine
+                        data=bytearray(128);data[:2]=b"MZ";struct.pack_into("<I",data,60,64)
+                        data[64:68]=b"PE\0\0";struct.pack_into("<H",data,68,m)
+                        struct.pack_into("<HHH",data,84,2,2,0x20B if m in (0x8664,0xAA64) else 0x10B)
+                        (out/"cmotive_probe.exe").write_bytes(data)
+                        return subprocess.CompletedProcess(argv,0,b"linked",b"")
+                    with patch.object(b.subprocess,"run",side_effect=run) as cmd:
+                        if failure:
+                            with self.assertRaises(ValueError):b.probe_generator("cmake",{},selection,records)
+                            self.assertEqual(records[0]["status"],"FAIL")
+                        else:
+                            b.probe_generator("cmake",{},selection,records)
+                            self.assertEqual(records[0]["status"],"COMPILE_LINK_PASS_NOT_QUALIFIED")
+                            self.assertEqual(records[0]["machine"],f"{machine:#06x}")
+                        self.assertEqual(cmd.call_count,2)
+
+    def test_diagnose_has_no_dependency_provision_or_product_build(self):
+        import types
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);w=b.w
+            build=root/"build/windows-vs2022/ARM64/Release/auto"
+            env=self.dev_env(root)
+            lock=types.SimpleNamespace(locking=lambda *a:None,LK_NBLCK=1,LK_UNLCK=2)
+            argv=["windows_vs2022.py","--platform","ARM64","--configuration","Release","--action","diagnose"]
+            with patch.object(w,"ROOT",root),patch.object(w,"windows_host",return_value=True),patch.object(w,"native_machine",return_value=w.MACHINES["ARM64"]),patch.dict(sys.modules,{"msvcrt":lock}),patch.object(sys,"argv",argv),patch.object(b,"prepare") as prepare,patch.object(b,"cmake_tools",return_value=("cmake","ctest",env)),patch.object(w,"read_sdk") as sdk,patch.object(w.shutil,"which",return_value="tool"),patch.object(w.subprocess,"run") as run:
+                self.assertEqual(w.main(),0)
+                prepare.assert_not_called();sdk.assert_not_called();run.assert_not_called()
+            receipt=json.loads((build/"windows-build-receipt.json").read_text())
+            self.assertEqual(receipt["status"],"TOOLCHAIN_DIAGNOSED_NOT_QUALIFIED")
+            self.assertFalse(receipt["production_ready"])
+            self.assertTrue(Path(receipt["toolchain_discovery"]).is_file())
+            self.assertEqual(c.parse(["windows","--action","diagnose"]).action,"diagnose")
 
     def test_fresh_root_unique_never_preexisting(self):
         with tempfile.TemporaryDirectory() as td:
@@ -291,13 +420,13 @@ class BootstrapTests(unittest.TestCase):
                 self.assertTrue(manifest.exists())
                 self.assertEqual(kw["env"]["PATH"],"SDK dev env")
                 (build/"CMotiveInterpreter.sln").write_text("simulation")
+                (build/"cmotive-native-config.json").write_text(json.dumps({"cmotive_experimental_portable_ldouble":"OFF"}))
                 return types.SimpleNamespace(returncode=0)
             lock=types.SimpleNamespace(locking=lambda *a:None,LK_NBLCK=1,LK_UNLCK=2)
             argv=["windows_vs2022.py","--platform","ARM64","--configuration","Release","--action","configure","--offline"]
             with patch.object(w,"ROOT",root),patch.object(w,"windows_host",return_value=True),patch.object(w,"native_machine",return_value=w.MACHINES["ARM64"]),patch.dict(sys.modules,{"msvcrt":lock}),patch.object(sys,"argv",argv),patch.object(b,"prepare",side_effect=provision) as prepare,patch.object(b,"cmake_tools",return_value=("cmake.exe","ctest.exe",env)),patch.object(w,"read_sdk",return_value=sdk),patch.object(w.shutil,"which",return_value="cmake.exe"),patch.object(w.subprocess,"run",side_effect=fake_run):
                 self.assertEqual(w.main(),0)
                 prepare.assert_called_once()
-            import json
             receipt=json.loads((build/"windows-build-receipt.json").read_text())
             self.assertEqual(receipt["sdk_bootstrap"]["status"],"STRUCTURAL_CHECKS_COMPLETED_NOT_QUALIFIED")
             self.assertEqual(receipt["status"],"SOLUTION_GENERATED_NOT_BUILT")
