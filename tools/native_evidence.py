@@ -1113,6 +1113,23 @@ def _report_json_errors(name, result, artifacts):
     return errors
 
 
+def native_lzma_configuration_errors(config, cache):
+    """A native production receipt requires affirmative non-diagnostic evidence.
+
+    A successful executable test with the Linux ABI declaration shim does not
+    qualify this native product. Require the generated *effective* CMake
+    configuration and the user's cache option to agree that the shim is off.
+    This does not itself establish pinned XZ source provenance.
+    """
+    errors = []
+    false_values = {"OFF", "FALSE", "NO", "0"}
+    if str(config.get("cmotive_lzma_abi_shim", "")).upper() not in false_values:
+        errors.append("Native effective liblzma ABI shim state is enabled or missing; diagnostic builds cannot qualify")
+    if str(cache.get("CMOTIVE_ALLOW_LZMA_ABI_SHIM", "")).upper() not in false_values:
+        errors.append("Native CMake liblzma ABI shim option is enabled or missing; diagnostic builds cannot qualify")
+    return errors
+
+
 def native_receipt_errors(report, root, source_id, test_id, expected_target=None, *, allow_synthetic=False):
     """Validate retained evidence; loader queries never invoke program entrypoints."""
     try:
@@ -1251,6 +1268,7 @@ def _native_receipt_errors(report, root, source_id, test_id, expected_target, al
         if not line.startswith(("//", "#")) and "=" in line and ":" in line.split("=", 1)[0]:
             key, value = line.split("=", 1)
             cache[key.split(":", 1)[0]] = value
+    errors += native_lzma_configuration_errors(config, cache)
     if (cache.get("CMAKE_HOME_DIRECTORY", "").replace("\\", "/").rstrip("/") !=
             str(report.get("workspace_at_execution", "")).replace("\\", "/").rstrip("/")):
         errors.append("CMake build used a different source checkout")

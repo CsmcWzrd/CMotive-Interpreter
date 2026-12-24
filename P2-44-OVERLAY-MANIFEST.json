@@ -1,0 +1,34 @@
+{
+  "base_source_sha256": "89f2dd4eeeed80e79fbb074bc5a58bac8386c09bf401ec9a12189cd11c8f180a",
+  "base_source_fingerprint": "4f1bb8638b39011b699da713c0ef9974946862b9e58f68b71e86e30647b5a9f9",
+  "base_test_fingerprint": "283586ad69c2ec6bd6e5a1c3ed1cbd3afad94ba4c47f7c696d58594780ead8c5",
+  "source_fingerprint": "75ec80f39aeb381dc4ca3272f6e1e7ca4ef239d82ca64c285525439ee90da438",
+  "test_fingerprint": "35c63b28a5b316fcaed243918ea2f8ded8b3c07bc7ad1aa013a01316413266e3",
+  "changed_files": [
+    {
+      "path": "BUILDING.md",
+      "before_sha256": "c372f1db37b3510b5b9d8cc5695fbaec1805c594380a36dbaa232c9682f5bd84",
+      "after_sha256": "98d6bef5514ccc7e0adee502a71188128d0264d279ff4d57d125fe0c47de338b"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "before_sha256": "04a93c2251b6843c5eaa2191d2f82fae9ff481542c1c0db7be4d29478eabd684",
+      "after_sha256": "3fec2b64910558aa0f37cff2e6ca540cf0893b617611f0581bc92cbcc13e6064"
+    },
+    {
+      "path": "tests/test_native_evidence.py",
+      "before_sha256": "9278f3064ca6bb569b14b95351fe6d6428a5313acddb1eb87cea108aff31fb4d",
+      "after_sha256": "4eeff476f1e041bcaf2d423b2467122ddcdd1f24be7a36abe2dc815a08e05424"
+    },
+    {
+      "path": "tools/native_evidence.py",
+      "before_sha256": "0dcc9cffdaa3abcb2affda1be1ee4ddd321c8e25587f075fc64955e9d6d091c9",
+      "after_sha256": "fb77ad22e6a39aae640bd26b14c526fac324015282fe04f9fcbbb0fc28fa6c03"
+    },
+    {
+      "path": "tools/qualify_native.py",
+      "before_sha256": "a4847a14427d82713d01ecd509b7a68cf8bbf3192e0fad83c7da5553dec3747f",
+      "after_sha256": "1227a71d8a25190fcadf6e7396a433f7dd38bf0425e91e86fb5367f3d5a2c990"
+    }
+  ]
+}

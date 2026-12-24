@@ -147,9 +147,9 @@ class SyntheticNativeFixture:
         self.proof = self.work / "build-proof"
         self.write_json(self.proof / "cmotive-native-config.json", {
             "system": "Linux", "processor": "x86_64", "generator_platform": "",
-            "pointer_bytes": 8, "cross_compiling": "FALSE"})
+            "pointer_bytes": 8, "cross_compiling": "FALSE", "cmotive_lzma_abi_shim": "OFF"})
         self.write(self.proof / "CMakeCache.txt", "CMAKE_HOME_DIRECTORY:INTERNAL=" + str(root) +
-                   "\nCMOTIVE_ENABLE_TESTS:BOOL=ON\n")
+                   "\nCMOTIVE_ENABLE_TESTS:BOOL=ON\nCMOTIVE_ALLOW_LZMA_ABI_SHIM:BOOL=OFF\n")
         self.write_json(self.proof / "native-fixtures.json", {
             "format": 1, "fixture_preprocessor": str(self.work / "build-products/libsource.so"),
             "fixture_exz": str(self.work / "build-products/libexz.so")})
@@ -436,6 +436,31 @@ class NativeEvidenceTests(unittest.TestCase):
         f.write_json(path, value)
         f.report["build"]["files_sha256"][path.name] = native.sha(path)
         self.rejected(text="Cross-compiled")
+
+    def test_diagnostic_shim_effective_state_rejected_even_with_updated_digest(self):
+        f = self.fixture
+        path = f.proof / "cmotive-native-config.json"
+        base = json.loads(path.read_text())
+        for value in ("ON", "unknown", None):
+            with self.subTest(value=value):
+                config = dict(base)
+                if value is None:
+                    config.pop("cmotive_lzma_abi_shim")
+                else:
+                    config["cmotive_lzma_abi_shim"] = value
+                f.write_json(path, config)
+                f.report["build"]["files_sha256"][path.name] = native.sha(path)
+                self.rejected(text="effective liblzma ABI shim")
+
+    def test_diagnostic_shim_cache_opt_in_rejected_even_with_updated_digest(self):
+        f = self.fixture
+        path = f.proof / "CMakeCache.txt"
+        base = path.read_text()
+        for replacement in ("CMOTIVE_ALLOW_LZMA_ABI_SHIM:BOOL=ON", "", "CMOTIVE_ALLOW_LZMA_ABI_SHIM:BOOL=unknown"):
+            with self.subTest(replacement=replacement):
+                f.write(path, base.replace("CMOTIVE_ALLOW_LZMA_ABI_SHIM:BOOL=OFF", replacement))
+                f.report["build"]["files_sha256"][path.name] = native.sha(path)
+                self.rejected(text="CMake liblzma ABI shim option")
 
     def test_changed_canonical_and_snapshot_source_are_rejected(self):
         f = self.fixture

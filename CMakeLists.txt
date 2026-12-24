@@ -412,7 +412,7 @@ if(CMOTIVE_ENABLE_TESTS)
     add_test(NAME compiler_fuzz COMMAND test_compiler_fuzz)
 endif()
 file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/cmotive-native-config.json" CONTENT
-"{\n  \"system\": \"${CMAKE_SYSTEM_NAME}\",\n  \"processor\": \"${CMAKE_SYSTEM_PROCESSOR}\",\n  \"compiler\": \"${CMAKE_C_COMPILER_ID}\",\n  \"compiler_version\": \"${CMAKE_C_COMPILER_VERSION}\",\n  \"generator_platform\": \"${CMAKE_GENERATOR_PLATFORM}\",\n  \"pointer_bytes\": ${CMAKE_SIZEOF_VOID_P},\n  \"cross_compiling\": \"${CMAKE_CROSSCOMPILING}\",\n  \"cmotive_sanitizers\": \"${CMOTIVE_ENABLE_SANITIZERS}\"\n}\n")
+"{\n  \"system\": \"${CMAKE_SYSTEM_NAME}\",\n  \"processor\": \"${CMAKE_SYSTEM_PROCESSOR}\",\n  \"compiler\": \"${CMAKE_C_COMPILER_ID}\",\n  \"compiler_version\": \"${CMAKE_C_COMPILER_VERSION}\",\n  \"generator_platform\": \"${CMAKE_GENERATOR_PLATFORM}\",\n  \"pointer_bytes\": ${CMAKE_SIZEOF_VOID_P},\n  \"cross_compiling\": \"${CMAKE_CROSSCOMPILING}\",\n  \"cmotive_sanitizers\": \"${CMOTIVE_ENABLE_SANITIZERS}\",\n  \"cmotive_lzma_abi_shim\": \"${CMOTIVE_LZMA_SHIM}\"\n}\n")
 message(STATUS "Parrot source: ${PARROT_SOURCE_DIR}")
 message(STATUS "Parrot link library: ${PARROT_LIBRARY}")
 message(STATUS "Parrot runtime: ${PARROT_RUNTIME}")

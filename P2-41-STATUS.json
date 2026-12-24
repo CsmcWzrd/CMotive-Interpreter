@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "iteration": "P2-41",
+  "status": "VERIFIED_CUMULATIVE_SOURCE_CANDIDATE_NOT_GA",
+  "production_ready": false,
+  "source": {
+    "base_source_sha256": "363a2afc47a0b608b8015f6952e526b64bb5782a35eaa2db4aecb25e0ed33acb",
+    "base_source_fingerprint": "2d68a62444183dc919afeeca4ca98d3ec3999dec76bbad821990e5c5ef42c69e",
+    "source_fingerprint": "4f1bb8638b39011b699da713c0ef9974946862b9e58f68b71e86e30647b5a9f9",
+    "test_fingerprint": "283586ad69c2ec6bd6e5a1c3ed1cbd3afad94ba4c47f7c696d58594780ead8c5",
+    "changed_files": [
+      {
+        "path": "src/host_web.c",
+        "before_sha256": "5864b560a443ae35de37825c2abe498b4c46dede210abb2f015ef385f3719c99",
+        "after_sha256": "51745ca6b52ab6ad1305197262865b0f3b900199d3d8c8f2ce75ed53cf7bc85d"
+      }
+    ]
+  },
+  "change": "Make the two managed-web output-parameter helpers return literal failure locally after recording the same error. This makes success imply assignment to every output parameter and removes compiler ambiguity without suppressing warnings or changing behavior.",
+  "validation": {
+    "strict_compiler_original_errors": 26,
+    "strict_compiler_patched_warnings_or_errors": 0,
+    "native_web_checks_passed": 26714,
+    "interpreted_web_tests_passed": 14,
+    "native_core_ctest_passed": 14,
+    "native_core_ctest_skipped": 0,
+    "core_build_command_warnings": 0,
+    "native_core_commands_passed": 10,
+    "installed_sample_verified": true,
+    "staged_artifacts": {
+      "bin/CMotive": "ce6d99e70af801b79a03106d507394621b82bbb2cf6f4ba56bb277e2e535f301",
+      "bin/CMotiveBCC": "fe45d78ec75be502d01101ee5ef1e23e46c1466dfd4e1c600eff5dc4def6e1f0",
+      "libexec/CMotive.exz": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e",
+      "libexec/CMotiveBCC.exz": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47",
+      "share/cmotive/stdlib/CMotiveAndObjective.exz": "fee7f4dbaf1694b1959244d9be8c029fbc8506723802c26b781ce5c760d51656",
+      "share/cmotive/stdlib/Sys.exz": "e995616953d0803ebf158471e2fd1d4c797d950a5f5cf531a999a0bf40d1570f",
+      "share/cmotive/stdlib/SysSTL.exz": "2f0f14c80c6ce5acec159e3b82c6fa8dd9ba5b5b307a0105fe6f066896a256f4"
+    },
+    "source_sdk_reuse": {
+      "parrot_runtime_sha256": "6fc6f06ce4fa427dc726bf20ac8ec580c57acaf31c7daa6e53cefaa33f9f238d",
+      "source": "P2-39 fresh pinned patched Parrot retained locally and in saved proof",
+      "source_built_in_p41": false
+    },
+    "source_fingerprint_after": "4f1bb8638b39011b699da713c0ef9974946862b9e58f68b71e86e30647b5a9f9",
+    "test_fingerprint_after": "283586ad69c2ec6bd6e5a1c3ed1cbd3afad94ba4c47f7c696d58594780ead8c5"
+  },
+  "scope": "Linux x86-64 Release native core diagnostic; host liblzma ABI shim, reused exact fresh P39 Parrot. Actual web native and interpreted execution. No full provider, strict sanitizer/race/leak, Windows or other host qualification transferred from P38/P39. Earlier files labeled P2-38 or earlier in source package are historical evidence only.",
+  "remaining": [
+    "Exact new-source full product against independently verified current provider SDK and pinned XZ source",
+    "Strict sanitized, race/leak and reproducible clean-build gates",
+    "Native Windows VS 2022/2026 x86/x64/ARM32/ARM64, Unix/macOS target matrix and full provider/extended-precision parity"
+  ],
+  "evidence_sha256": {
+    "p41-validation/source-identity.json": "c476ea0a719846419be78741023d4913b854d573791e55bfe59729d3b9789569",
+    "p41-validation/original-strict.log": "92ea67304407d509a70e0dab43d9d368d0e0908451e248f1506f050a8fe41fed",
+    "p41-validation/patched-strict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "p41-validation/original-exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "p41-validation/patched-exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "p41-validation/host_web.diff": "2f7b5f38943b33808a7363d7823d82a571ea5ab3b914bcf129b398b49bbdb326",
+    "p41-validation/object-binding.txt": "356692f3bd729620b5f767136ec7dbb06542ae3c1f4225f192a9c366f3d77e41",
+    "p41-validation/web-fresh-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "p41-validation/web-fresh-native.log": "81df6b3ebb01ebc01edb7da55088012d0ed95fe92f70730ed0c8d25d24f9da1b",
+    "p41-validation/web-interpreted.log": "267f7e942a26776bdd2a14917b74a1ca8a1323cf45c68fedc37e61069c0bcfd8",
+    "p41-validation/core-build.log": "92be72badef3fa2fa50d8ba39a148827565ac4500b173a37921b8f376e0b531d",
+    "p41-validation/core-build-receipt.json": "aec2099307a0bd3e6350a9a30594db24b3a4e74c319bd623969520cee322fd49",
+    "p41-validation/core-ctest.xml": "76aba551a506233fe2a9db21881804c23c72cf220f0bc7725064e628c691c0f5",
+    "p41-validation/core-02.log": "c8732f156e6da77b359cccd39d9069f3c11ac16da2a3f952efa8f437837778f5",
+    "p41-validation/core-03.log": "7c4ab12ebdf3ab7197be235c346b7e3fdb2c1c72ec495415883adceedd8f121d",
+    "p41-validation/core-04.log": "174a8c56e851bc7eedd27ca694e31edbbe71fb7dc8e66fe9bf187157aafde74d",
+    "p41-validation/core-05.log": "6262dbb13ba289f40d46c1fec3a1d0c67a04937770f7fb953c2bd0c3011440de",
+    "p41-validation/core-06.log": "3f9530ac0a3065af2dac0e1c824c53e27659b211d78247029cc93757c5df93a4",
+    "p41-validation/core-07.log": "db88f6ca499c50bad82d9e5b52d04cec863182b2ee4265795f096ba83c630109",
+    "p41-validation/core-08.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "p41-validation/core-09.log": "dfc67b9a728fa5127fb5681423ce8570662efd18e76b61fee6bafa300c6ff1a6"
+  }
+}

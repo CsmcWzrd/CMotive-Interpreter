@@ -191,6 +191,11 @@ def main():
 
         check_config(config)
         cache = cache_values(cache_path)
+        lzma_errors = native.native_lzma_configuration_errors(
+            json.loads(config_path.read_text(encoding="utf-8-sig")), cache)
+        if lzma_errors:
+            raise Blocked("; ".join(lzma_errors) +
+                          ". Configure a real liblzma SDK with CMOTIVE_ALLOW_LZMA_ABI_SHIM=OFF.")
         need(Path(cache.get("CMAKE_HOME_DIRECTORY", "")).resolve() == ROOT,
              "The supplied native build belongs to a different source checkout")
         try:
@@ -254,6 +259,11 @@ def main():
         run("native-configure", configure, tool="cmake")
         check_config(json.loads(config_path.read_text(encoding="utf-8-sig")))
         cache = cache_values(cache_path)
+        lzma_errors = native.native_lzma_configuration_errors(
+            json.loads(config_path.read_text(encoding="utf-8-sig")), cache)
+        if lzma_errors:
+            raise Blocked("; ".join(lzma_errors) +
+                          ". Configure a real liblzma SDK with CMOTIVE_ALLOW_LZMA_ABI_SHIM=OFF.")
         sdk = Path(cache["PARROT_SOURCE_DIR"]).resolve(strict=True)
         patches = json.loads((snapshot / "vendor/parrot-runtime-patches.json").read_text())
         sdk_proof = work / "sdk-proof"

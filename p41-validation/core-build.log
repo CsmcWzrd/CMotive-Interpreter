@@ -1,0 +1,235 @@
+CORE ONLY: networking/XML/regex/Unicode provider capabilities are disabled; not full product parity.
+Build receipt: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/build-receipt.json
+> /usr/bin/gcc /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/machine.c -o /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/machine
+
+> /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/machine
+x64
+
+> /workspace/scratch/91d2091f9332/recovery/build-tools/cmake-3.31.10/cmake/data/bin/cmake -S /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project -B /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/cmake -DCMAKE_C_COMPILER:FILEPATH=/usr/bin/gcc -DCMAKE_BUILD_TYPE:STRING=Release -DCMOTIVE_ENABLE_TESTS=ON -DCMOTIVE_ENABLE_NETWORK=OFF -DPARROT_SOURCE_DIR:PATH=/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/build/unified-unix/Linux/x64/Release/core/run-x_sy5dpe/parrot-source/parrot-master -DPARROT_LIBRARY:FILEPATH=/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/build/unified-unix/Linux/x64/Release/core/run-x_sy5dpe/parrot-source/parrot-master/blib/lib/libparrot.so.8.2.0 -DPARROT_RUNTIME:FILEPATH=/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/build/unified-unix/Linux/x64/Release/core/run-x_sy5dpe/parrot-source/parrot-master/blib/lib/libparrot.so.8.2.0 -DCMOTIVE_WINDOWS_COMPILE_ONLY=OFF -DCMOTIVE_ALLOW_LZMA_ABI_SHIM=ON
+-- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found Perl: /usr/bin/perl (found version "5.40.1")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Performing Test CMOTIVE_PARROT_SDK_MATCHES
+-- Performing Test CMOTIVE_PARROT_SDK_MATCHES - Success
+-- Parrot source: /workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/build/unified-unix/Linux/x64/Release/core/run-x_sy5dpe/parrot-source/parrot-master
+-- Parrot link library: /workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/build/unified-unix/Linux/x64/Release/core/run-x_sy5dpe/parrot-source/parrot-master/blib/lib/libparrot.so.8.2.0
+-- Parrot runtime: /workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/build/unified-unix/Linux/x64/Release/core/run-x_sy5dpe/parrot-source/parrot-master/blib/lib/libparrot.so.8.2.0
+-- Using liblzma ABI shim: ON
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/cmake
+
+> /workspace/scratch/91d2091f9332/recovery/build-tools/cmake-3.31.10/cmake/data/bin/cmake --build /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/cmake --config Release --parallel 3
+[  1%] Building C object CMakeFiles/cmotive_fixture_exz.dir/src/exz.c.o
+[  4%] Building C object CMakeFiles/cmotive_fixture_preprocessor.dir/src/source.c.o
+[  4%] Building C object CMakeFiles/cmotive_core.dir/src/source.c.o
+[  7%] Building C object CMakeFiles/cmotive_fixture_preprocessor.dir/src/preprocess.c.o
+[  7%] Building C object CMakeFiles/cmotive_core.dir/src/preprocess.c.o
+[  8%] Building C object CMakeFiles/cmotive_fixture_exz.dir/tests/native_codec_fixture.c.o
+[  9%] Linking C shared library native-fixtures/libcmotive_fixture_exz.so
+[  9%] Built target cmotive_fixture_exz
+[ 11%] Building C object CMakeFiles/test_platform.dir/tests/test_platform.c.o
+[ 12%] Building C object CMakeFiles/test_platform.dir/src/platform.c.o
+[ 14%] Linking C executable bin/test_platform
+[ 14%] Built target test_platform
+[ 15%] Building C object CMakeFiles/test_parrot_offsets.dir/tests/test_parrot_offsets.c.o
+[ 16%] Linking C executable bin/test_parrot_offsets
+[ 16%] Built target test_parrot_offsets
+[ 18%] Building C object CMakeFiles/test_parrot_random.dir/tests/test_parrot_random.c.o
+[ 19%] Linking C executable bin/test_parrot_random
+[ 19%] Built target test_parrot_random
+[ 21%] Building C object CMakeFiles/test_parrot_alarm.dir/tests/test_parrot_alarm.c.o
+[ 22%] Linking C executable bin/test_parrot_alarm
+[ 22%] Built target test_parrot_alarm
+[ 23%] Generating callback-fixtures/callback-0.pbc
+[ 25%] Building C object CMakeFiles/cmotive_fixture_preprocessor.dir/src/platform.c.o
+[ 26%] Building C object CMakeFiles/cmotive_core.dir/src/compiler.c.o
+[ 28%] Generating callback-fixtures/callback-1.pbc
+[ 29%] Generating callback-fixtures/callback-2.pbc
+[ 30%] Generating callback-fixtures/callback-3.pbc
+[ 30%] Built target callback_fixtures
+[ 32%] Building C object CMakeFiles/test_exz.dir/tests/test_exz.c.o
+[ 33%] Linking C shared library native-fixtures/libcmotive_fixture_preprocessor.so
+[ 33%] Built target cmotive_fixture_preprocessor
+[ 35%] Building C object CMakeFiles/test_compiler_fuzz.dir/tests/test_compiler_fuzz.c.o
+[ 36%] Building C object CMakeFiles/test_exz.dir/src/exz.c.o
+[ 38%] Building C object CMakeFiles/test_compiler_fuzz.dir/src/compiler.c.o
+[ 39%] Linking C executable bin/test_exz
+[ 39%] Built target test_exz
+[ 40%] Building C object CMakeFiles/test_parrot_callback.dir/tests/test_parrot_callback.c.o
+[ 42%] Building C object CMakeFiles/test_parrot_callback.dir/src/platform.c.o
+[ 43%] Linking C executable bin/test_parrot_callback
+[ 43%] Built target test_parrot_callback
+[ 45%] Building C object CMakeFiles/cmotive_core.dir/src/exz.c.o
+[ 46%] Building C object CMakeFiles/cmotive_core.dir/src/parrot_bridge.c.o
+[ 47%] Building C object CMakeFiles/cmotive_core.dir/src/platform.c.o
+[ 49%] Building C object CMakeFiles/cmotive_core.dir/src/host_services.c.o
+[ 50%] Building C object CMakeFiles/cmotive_core.dir/src/host_bridge.c.o
+[ 52%] Building C object CMakeFiles/cmotive_core.dir/src/tool_services.c.o
+[ 53%] Building C object CMakeFiles/cmotive_core.dir/src/tool_images.c.o
+[ 54%] Building C object CMakeFiles/cmotive_core.dir/src/host_web.c.o
+[ 56%] Building C object CMakeFiles/cmotive_core.dir/src/host_transfer.c.o
+[ 57%] Building C object CMakeFiles/cmotive_core.dir/src/host_ssh.c.o
+[ 59%] Building C object CMakeFiles/cmotive_core.dir/src/host_snmp.c.o
+[ 60%] Building C object CMakeFiles/cmotive_core.dir/src/host_tls.c.o
+[ 61%] Building C object CMakeFiles/cmotive_core.dir/src/host_quic.c.o
+[ 63%] Building C object CMakeFiles/cmotive_core.dir/src/host_backend.c.o
+[ 64%] Building C object CMakeFiles/cmotive_core.dir/src/host_database.c.o
+[ 66%] Building C object CMakeFiles/cmotive_core.dir/src/host_xml.c.o
+[ 67%] Building C object CMakeFiles/cmotive_core.dir/src/host_regex.c.o
+[ 69%] Building C object CMakeFiles/cmotive_core.dir/src/host_unicode.c.o
+[ 70%] Linking C static library libcmotive_core.a
+[ 71%] Linking C executable bin/test_compiler_fuzz
+[ 71%] Built target cmotive_core
+[ 74%] Building C object CMakeFiles/test_parrot_bridge.dir/tests/test_parrot_bridge.c.o
+[ 74%] Building C object CMakeFiles/build-tool-images.dir/src/driver.c.o
+[ 74%] Built target test_compiler_fuzz
+[ 76%] Building C object CMakeFiles/test_extended_bridge.dir/tests/test_extended_bridge.c.o
+[ 77%] Linking C executable bin/test_extended_bridge
+[ 78%] Linking C executable bin/test_parrot_bridge
+[ 78%] Built target test_parrot_bridge
+[ 78%] Built target test_extended_bridge
+[ 81%] Building C object CMakeFiles/test_format_bridge.dir/tests/test_format_bridge.c.o
+[ 81%] Building C object CMakeFiles/test_parrot_bridge_stress.dir/tests/test_parrot_bridge_stress.c.o
+[ 83%] Linking C executable bin/test_format_bridge
+[ 84%] Linking C executable bin/test_parrot_bridge_stress
+[ 84%] Built target test_format_bridge
+[ 85%] Building C object CMakeFiles/test_parrot_lifetime_paths.dir/tests/test_parrot_lifetime_paths.c.o
+[ 85%] Built target test_parrot_bridge_stress
+[ 87%] Linking C executable bin/build-tool-images
+[ 88%] Linking C executable bin/test_parrot_lifetime_paths
+[ 88%] Built target build-tool-images
+[ 90%] Generating libexec/CMotive.exz, libexec/CMotiveBCC.exz
+[ 90%] Built target test_parrot_lifetime_paths
+[ 90%] Built target cmotive_tool_images
+[ 91%] Building C object CMakeFiles/CMotiveBCC.dir/src/driver.c.o
+[ 92%] Building C object CMakeFiles/CMotive.dir/src/driver.c.o
+[ 94%] Linking C executable bin/CMotive
+[ 95%] Linking C executable bin/CMotiveBCC
+[ 95%] Built target CMotive
+[ 95%] Built target CMotiveBCC
+[100%] Generating stdlib/SysSTL.exz
+[100%] Generating stdlib/CMotiveAndObjective.exz
+[100%] Generating stdlib/Sys.exz
+[100%] Built target cmotive_stdlib
+
+> /workspace/scratch/91d2091f9332/recovery/build-tools/cmake-3.31.10/cmake/data/bin/ctest --test-dir /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/cmake -C Release --output-on-failure --no-tests=error --output-junit /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/ctest.xml
+Internal ctest changing into directory: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/cmake
+Test project /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/cmake
+      Start  1: platform
+ 1/14 Test  #1: platform .........................   Passed    0.00 sec
+      Start  2: native_launch
+ 2/14 Test  #2: native_launch ....................   Passed    0.06 sec
+      Start  3: parrot_integer_opcodes
+ 3/14 Test  #3: parrot_integer_opcodes ...........   Passed    0.14 sec
+      Start  4: parrot_bridge
+ 4/14 Test  #4: parrot_bridge ....................   Passed    0.03 sec
+      Start  5: extended_bridge
+ 5/14 Test  #5: extended_bridge ..................   Passed    0.06 sec
+      Start  6: format_bridge
+ 6/14 Test  #6: format_bridge ....................   Passed    0.15 sec
+      Start  7: parrot_bridge_lifetime
+ 7/14 Test  #7: parrot_bridge_lifetime ...........   Passed    0.76 sec
+      Start  8: parrot_lifetime_paths
+ 8/14 Test  #8: parrot_lifetime_paths ............   Passed    0.37 sec
+      Start  9: parrot_offsets
+ 9/14 Test  #9: parrot_offsets ...................   Passed    0.00 sec
+      Start 10: parrot_random
+10/14 Test #10: parrot_random ....................   Passed    0.00 sec
+      Start 11: parrot_alarm
+11/14 Test #11: parrot_alarm .....................   Passed    0.13 sec
+      Start 12: parrot_callback
+12/14 Test #12: parrot_callback ..................   Passed    0.02 sec
+      Start 13: exz
+13/14 Test #13: exz ..............................   Passed    0.29 sec
+      Start 14: compiler_fuzz
+14/14 Test #14: compiler_fuzz ....................   Passed    2.19 sec
+
+100% tests passed, 0 tests failed out of 14
+
+Total Test time (real) =   4.23 sec
+
+> /workspace/scratch/91d2091f9332/recovery/build-tools/cmake-3.31.10/cmake/data/bin/cmake --install /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/cmake --config Release --prefix /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage
+eb-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/Sha256.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/Uri.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/Uuid.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/Utf16.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/Utf32.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/RedBlackTreeI64.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/VarInt.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/Base64.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/StackI64.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/BitManip.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/Endian.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/ArrayVectorI64.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/Internal
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/Internal/JsonLex.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/Internal/SLNode.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/Internal/DLNode.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/Internal/HashOps.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/Internal/RBNode.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/Internal/JsonOps.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/Internal/RBTreeOps.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/Pcg32.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/Utf8.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/Csv.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/HashMapI64.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/QueueI64.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/CMotiveAndObjective/CheckedInt.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/Logging.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/Database.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/Locks.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/String.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/QUIC.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/Net.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/TLS.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/Thread.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/Algorithms.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/STL.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/Stdio.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/XML.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/File.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/Filesystem.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/Math.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/Exception.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/MathExtended.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/SSH.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/IO.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/Regex.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/Wide.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/Web.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/Unicode.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/Backend.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/Network.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/include/Sys/SNMP.HMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/SysSTL.CMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/baseline-smoke.CMOT
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/licenses/LICENSE
+-- Up-to-date: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/licenses
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/licenses/Parrot-Artistic-2.0.txt
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/licenses/CMotive-Frontend-MIT.txt
+-- Installing: /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/licenses/Boost-1.0.txt
+
+> /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/bin/CMotive --version
+CMotive 0.9.1-dev; Parrot 8.2.0-devel / PBC 13.1 (Artistic License 2.0); EXZ format 2; module ABI 7
+
+> /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/bin/CMotiveBCC --version
+CMotiveBCC 0.9.1-dev; Parrot 8.2.0-devel / PBC 13.1 (Artistic License 2.0); EXZ format 2; module ABI 7
+
+> /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/bin/CMotiveBCC /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/examples/sample-example.CMOT --link /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/CMotiveAndObjective.exz -o "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/smoke working directory/sample.exz"
+
+> /workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/bin/CMotive "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/smoke working directory/sample.exz"
+Sorted values from interpreted CMotiveAndObjective:
+10
+20
+30
+Interpreted SHA-256 check passed.
+

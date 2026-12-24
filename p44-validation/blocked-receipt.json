@@ -1,0 +1,39 @@
+{
+  "format": 2,
+  "schema": "cmotive-native-evidence",
+  "status": "BLOCKED",
+  "scope": "Native installed interpreter profile; retained execution evidence",
+  "target": "Linux-x86_64",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "architecture": "x86_64",
+    "pointer_bytes": 8
+  },
+  "host_release": "6.18.64",
+  "workspace_at_execution": "/workspace/scratch/91d2091f9332/recovery/p44-cmake-abi-shim-gate/project",
+  "work_directory": "build/native-Linux-x86_64-xjvd3vf1",
+  "commands": [],
+  "suites": [],
+  "qualification_exclusions": {
+    "linux-native-components": "The Linux-only runner is replaced here by native CMake/CTest and the required native fixture suites.",
+    "linux-clean-build": "Two offline Linux Make builds do not qualify another native platform; this receipt proves the recorded native CMake build and relocation only.",
+    "linux-distribution-tools": "Linux release-archive infrastructure is qualified separately; it does not execute this native installation.",
+    "sanitizers-and-races": "Independent ASan/UBSan/LSan/TSan qualification remains a separate production requirement; this receipt makes no detector claim."
+  },
+  "source_identity_unchanged": false,
+  "test_identity_unchanged": false,
+  "snapshot_identity_unchanged": false,
+  "artifact_identity_unchanged": false,
+  "installed_identity_unchanged": false,
+  "build_identity_unchanged": false,
+  "limitations": [
+    "This is retained execution evidence, not remote hardware attestation.",
+    "No other host, cross target, sanitizer or race result is implied.",
+    "Canonical true Ldouble semantics are required; no weaker numeric alias qualifies.",
+    "Any skipped applicable test remains a native qualification blocker."
+  ],
+  "cleared_environment_keys": [],
+  "error": "Native effective liblzma ABI shim state is enabled or missing; diagnostic builds cannot qualify; Native CMake liblzma ABI shim option is enabled or missing; diagnostic builds cannot qualify. Configure a real liblzma SDK with CMOTIVE_ALLOW_LZMA_ABI_SHIM=OFF.",
+  "elapsed_seconds": 0.001
+}

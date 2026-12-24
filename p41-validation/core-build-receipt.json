@@ -1,0 +1,183 @@
+{
+  "format": 1,
+  "status": "NATIVE_CMAKE_BUILD_AND_SMOKE_COMPLETED_NOT_QUALIFIED",
+  "production_ready": false,
+  "native_platform_qualified": false,
+  "started_utc": "2026-12-23T10:12:51.380336+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/gcc",
+        "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/machine.c",
+        "-o",
+        "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/machine"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/00.log",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/machine"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/01.log",
+      "exit": 0,
+      "log_sha256": "2e61c33c4194e3b0927bd34aa0b087174c57cf7c7b262822a077cb554fa2ca3b"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/build-tools/cmake-3.31.10/cmake/data/bin/cmake",
+        "-S",
+        "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project",
+        "-B",
+        "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/cmake",
+        "-DCMAKE_C_COMPILER:FILEPATH=/usr/bin/gcc",
+        "-DCMAKE_BUILD_TYPE:STRING=Release",
+        "-DCMOTIVE_ENABLE_TESTS=ON",
+        "-DCMOTIVE_ENABLE_NETWORK=OFF",
+        "-DPARROT_SOURCE_DIR:PATH=/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/build/unified-unix/Linux/x64/Release/core/run-x_sy5dpe/parrot-source/parrot-master",
+        "-DPARROT_LIBRARY:FILEPATH=/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/build/unified-unix/Linux/x64/Release/core/run-x_sy5dpe/parrot-source/parrot-master/blib/lib/libparrot.so.8.2.0",
+        "-DPARROT_RUNTIME:FILEPATH=/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/build/unified-unix/Linux/x64/Release/core/run-x_sy5dpe/parrot-source/parrot-master/blib/lib/libparrot.so.8.2.0",
+        "-DCMOTIVE_WINDOWS_COMPILE_ONLY=OFF",
+        "-DCMOTIVE_ALLOW_LZMA_ABI_SHIM=ON"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/02.log",
+      "exit": 0,
+      "log_sha256": "c8732f156e6da77b359cccd39d9069f3c11ac16da2a3f952efa8f437837778f5"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/build-tools/cmake-3.31.10/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/cmake",
+        "--config",
+        "Release",
+        "--parallel",
+        "3"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/03.log",
+      "exit": 0,
+      "log_sha256": "7c4ab12ebdf3ab7197be235c346b7e3fdb2c1c72ec495415883adceedd8f121d"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/build-tools/cmake-3.31.10/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/cmake",
+        "-C",
+        "Release",
+        "--output-on-failure",
+        "--no-tests=error",
+        "--output-junit",
+        "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/ctest.xml"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/04.log",
+      "exit": 0,
+      "log_sha256": "174a8c56e851bc7eedd27ca694e31edbbe71fb7dc8e66fe9bf187157aafde74d"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/build-tools/cmake-3.31.10/cmake/data/bin/cmake",
+        "--install",
+        "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/cmake",
+        "--config",
+        "Release",
+        "--prefix",
+        "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/05.log",
+      "exit": 0,
+      "log_sha256": "6262dbb13ba289f40d46c1fec3a1d0c67a04937770f7fb953c2bd0c3011440de"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/bin/CMotive",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/06.log",
+      "exit": 0,
+      "log_sha256": "3f9530ac0a3065af2dac0e1c824c53e27659b211d78247029cc93757c5df93a4"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/bin/CMotiveBCC",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/07.log",
+      "exit": 0,
+      "log_sha256": "db88f6ca499c50bad82d9e5b52d04cec863182b2ee4265795f096ba83c630109"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/bin/CMotiveBCC",
+        "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/examples/sample-example.CMOT",
+        "--link",
+        "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/share/cmotive/stdlib/CMotiveAndObjective.exz",
+        "-o",
+        "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/smoke working directory/sample.exz"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/smoke working directory",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/08.log",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage/bin/CMotive",
+        "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/smoke working directory/sample.exz"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/smoke working directory",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/09.log",
+      "exit": 0,
+      "log_sha256": "dfc67b9a728fa5127fb5681423ce8570662efd18e76b61fee6bafa300c6ff1a6"
+    }
+  ],
+  "system": "Linux",
+  "architecture": "x64",
+  "configuration": "Release",
+  "profile": "core",
+  "native_execution": true,
+  "linux_lzma_abi_shim_requested": true,
+  "apache_requested": false,
+  "native_provider_build_tools_requested": false,
+  "compiler_probe": "x64",
+  "lzma": {
+    "mode": "diagnostic-linux-abi-shim",
+    "source_built_this_run": false
+  },
+  "parrot": {
+    "source": "/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/build/unified-unix/Linux/x64/Release/core/run-x_sy5dpe/parrot-source/parrot-master",
+    "runtime": "/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/build/unified-unix/Linux/x64/Release/core/run-x_sy5dpe/parrot-source/parrot-master/blib/lib/libparrot.so.8.2.0",
+    "runtime_sha256": "6fc6f06ce4fa427dc726bf20ac8ec580c57acaf31c7daa6e53cefaa33f9f238d",
+    "source_built_this_run": false
+  },
+  "network_sdk": null,
+  "ctest": {
+    "executed_passed": 14,
+    "skipped": [],
+    "total": 14
+  },
+  "installed_example": {
+    "archive_sha256": "2adf0a5bee2c15bc052f77812e64545648c44e9b6c2e6622e09924d3002bea4a",
+    "expected_output_verified": true
+  },
+  "stage": "/workspace/scratch/91d2091f9332/recovery/p41-web-output-contract/project/build/unified-unix/Linux/x64/Release/core/run-okxf2aej/stage",
+  "artifacts": {
+    "bin/CMotive": "ce6d99e70af801b79a03106d507394621b82bbb2cf6f4ba56bb277e2e535f301",
+    "bin/CMotiveBCC": "fe45d78ec75be502d01101ee5ef1e23e46c1466dfd4e1c600eff5dc4def6e1f0",
+    "libexec/CMotive.exz": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e",
+    "libexec/CMotiveBCC.exz": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47",
+    "share/cmotive/stdlib/CMotiveAndObjective.exz": "fee7f4dbaf1694b1959244d9be8c029fbc8506723802c26b781ce5c760d51656",
+    "share/cmotive/stdlib/Sys.exz": "e995616953d0803ebf158471e2fd1d4c797d950a5f5cf531a999a0bf40d1570f",
+    "share/cmotive/stdlib/SysSTL.exz": "2f0f14c80c6ce5acec159e3b82c6fa8dd9ba5b5b307a0105fe6f066896a256f4"
+  },
+  "finished_utc": "2026-12-23T10:13:09.615253+00:00"
+}

@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "iteration": "P2-44",
+  "status": "VERIFIED_CUMULATIVE_SOURCE_CANDIDATE_NOT_GA",
+  "production_ready": false,
+  "source": {
+    "base_source_sha256": "89f2dd4eeeed80e79fbb074bc5a58bac8386c09bf401ec9a12189cd11c8f180a",
+    "base_source_fingerprint": "4f1bb8638b39011b699da713c0ef9974946862b9e58f68b71e86e30647b5a9f9",
+    "base_test_fingerprint": "283586ad69c2ec6bd6e5a1c3ed1cbd3afad94ba4c47f7c696d58594780ead8c5",
+    "source_fingerprint": "75ec80f39aeb381dc4ca3272f6e1e7ca4ef239d82ca64c285525439ee90da438",
+    "test_fingerprint": "35c63b28a5b316fcaed243918ea2f8ded8b3c07bc7ad1aa013a01316413266e3",
+    "changed_files": [
+      {
+        "path": "BUILDING.md",
+        "before_sha256": "c372f1db37b3510b5b9d8cc5695fbaec1805c594380a36dbaa232c9682f5bd84",
+        "after_sha256": "98d6bef5514ccc7e0adee502a71188128d0264d279ff4d57d125fe0c47de338b"
+      },
+      {
+        "path": "CMakeLists.txt",
+        "before_sha256": "04a93c2251b6843c5eaa2191d2f82fae9ff481542c1c0db7be4d29478eabd684",
+        "after_sha256": "3fec2b64910558aa0f37cff2e6ca540cf0893b617611f0581bc92cbcc13e6064"
+      },
+      {
+        "path": "tests/test_native_evidence.py",
+        "before_sha256": "9278f3064ca6bb569b14b95351fe6d6428a5313acddb1eb87cea108aff31fb4d",
+        "after_sha256": "4eeff476f1e041bcaf2d423b2467122ddcdd1f24be7a36abe2dc815a08e05424"
+      },
+      {
+        "path": "tools/native_evidence.py",
+        "before_sha256": "0dcc9cffdaa3abcb2affda1be1ee4ddd321c8e25587f075fc64955e9d6d091c9",
+        "after_sha256": "fb77ad22e6a39aae640bd26b14c526fac324015282fe04f9fcbbb0fc28fa6c03"
+      },
+      {
+        "path": "tools/qualify_native.py",
+        "before_sha256": "a4847a14427d82713d01ecd509b7a68cf8bbf3192e0fad83c7da5553dec3747f",
+        "after_sha256": "1227a71d8a25190fcadf6e7396a433f7dd38bf0425e91e86fb5367f3d5a2c990"
+      }
+    ]
+  },
+  "change": "Record actual effective liblzma ABI shim state in generated CMake config. Strict portable native qualification producer checks it and the cached opt-in before and after configure; independent validator rejects enabled, invalid or absent state even with recomputed manifest digests. This protects the portable CMake native evidence gate, not all historical Make-based evidence or pinned XZ source provenance.",
+  "validation": {
+    "native_evidence_regression_tests": 48,
+    "native_evidence_regression_failures": 0,
+    "actual_configure_effective_shim": "ON",
+    "actual_producer_expected_blocked_exit": 1,
+    "actual_producer_commands_executed": 0,
+    "actual_core_CTest_passed": 14,
+    "actual_core_CTest_failed": 0,
+    "core_installed_example_verified": true,
+    "core_parrot_scope": "Reused exact P39 freshly built Parrot; host liblzma shim; core diagnostic only."
+  },
+  "evidence_sha256": {
+    "p44-validation/native-evidence-regression.log": "5c96d2171ac35bf59eade15634b38722d0cab3afc327bca25a3a8f98efd0a5a5",
+    "p44-validation/cmake-actual-shim.log": "78a4adc548a72a5a8ddcf26e0523bae1ab89495524024122e0bd3a3279698457",
+    "p44-validation/blocked-receipt.json": "bf9dc663056ee6797e8f172d84b367a8ce4f993ef76dda9a4c97dd8bee8a18c8",
+    "p44-validation/producer.log": "69d6a7047bffe1bb92318ef7f890f0761c37c082e731c44d275451985491dc43",
+    "p44-validation/actual-shim-exit.json": "d112e5706bd701e05bf5439d4ada66ef81cc1b63c1823f5ec52ac9e43a9d6777",
+    "p44-validation/core-build.log": "caf522f82c7a6eb9e66b0eb6995c3e2be42c6e47e3bc1d4a81bdb47698415356",
+    "p44-validation/actual-cmotive-native-config.json": "84e8d36ad26992116288849a151b22fe1751e92ac68063eb1e1f10a8bc6c0de7",
+    "p44-validation/actual-CMakeCache.txt": "e634d18edb1fa99095c8cfa1464722003b30c5b95f6831bbd7395fb87be1df2d",
+    "p44-validation/core-build-receipt.json": "9d0b47d9ded66dac8dcc2e42fcfbc4c3c78c0bd3edd81462f3c8c785f6dd7e30",
+    "p44-validation/core-ctest.xml": "14dca1cd0c2894677a887e3eba80ca3110bd1bc72654e61120eced5e091f144f"
+  },
+  "remaining": [
+    "P44 full product current source native run with actual real pinned XZ SDK",
+    "Pinned dependency provenance, sanitizer/leak/race, reproducibility and actual platform matrix",
+    "Historical P41 product test results cannot establish current P44 source/test qualification."
+  ]
+}

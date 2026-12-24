@@ -67,8 +67,13 @@ static int text_argument(const cm_host_value *value, const char **text,
                          size_t *length, char *error, size_t capacity) {
     if (!value || value->kind != CM_HOST_STRING || !value->data ||
         value->capacity > CM_HOST_MAX_BUFFER || value->size >= value->capacity ||
-        value->data[value->size] || !utf8_valid(value->data, value->size))
-        return cm_host_fail(error, capacity, "web text must be bounded, non-Null UTF-8 without embedded NUL");
+        value->data[value->size] || !utf8_valid(value->data, value->size)) {
+        /* Success guarantees that both output parameters were assigned.
+         * Keep the failure return local instead of relying on a separate
+         * translation unit's diagnostic helper to return zero. */
+        cm_host_fail(error, capacity, "web text must be bounded, non-Null UTF-8 without embedded NUL");
+        return 0;
+    }
     *text = (const char *)value->data;
     *length = value->size;
     return 1;
@@ -102,8 +107,10 @@ static int encoded_size(const char *text, size_t n, int form, size_t *length,
     for (i=0; i<n; ++i) {
         unsigned char c=(unsigned char)text[i];
         amount = unreserved(c) || (form && c == ' ') ? 1u : 3u;
-        if (amount > WEB_MAX_TEXT-total)
-            return cm_host_fail(error, capacity, "web encoded result exceeds the managed text limit");
+        if (amount > WEB_MAX_TEXT-total) {
+            cm_host_fail(error, capacity, "web encoded result exceeds the managed text limit");
+            return 0;
+        }
         total += amount;
     }
     *length=total;

@@ -1,0 +1,191 @@
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c: In function ‘codec’:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:159:21: error: ‘length’ may be used uninitialized [-Werror=maybe-uninitialized]
+  159 |         out=(char *)malloc(length+1);
+      |                     ^~~~~~~~~~~~~~~~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:153:15: note: ‘length’ declared here
+  153 |     size_t n, length;
+      |               ^~~~~~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:151:17: error: ‘text’ may be used uninitialized [-Werror=maybe-uninitialized]
+  151 |     const char *text;
+      |                 ^~~~
+In function ‘encoded_size’,
+    inlined from ‘codec’ at /workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:158:14:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:102:16: error: ‘n’ may be used uninitialized [-Werror=maybe-uninitialized]
+  102 |     for (i=0; i<n; ++i) {
+      |               ~^~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c: In function ‘codec’:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:153:12: note: ‘n’ was declared here
+  153 |     size_t n, length;
+      |            ^
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c: In function ‘html_escape’:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:180:17: error: ‘text’ may be used uninitialized [-Werror=maybe-uninitialized]
+  180 |     const char *text, *entity;
+      |                 ^~~~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:185:15: error: ‘n’ may be used uninitialized [-Werror=maybe-uninitialized]
+  185 |     for (i=0;i<n;++i) {
+      |              ~^~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:182:12: note: ‘n’ was declared here
+  182 |     size_t n,i,length=0,at=0,amount;
+      |            ^
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c: In function ‘cookie_build’:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:414:17: error: ‘name’ may be used uninitialized [-Werror=maybe-uninitialized]
+  414 |     const char *name,*value,*path,*domain,*same_site;
+      |                 ^~~~
+In function ‘token_name’,
+    inlined from ‘cookie_build’ at /workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:424:10:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:285:12: error: ‘nn’ may be used uninitialized [-Werror=maybe-uninitialized]
+  285 |     if (!n || n>WEB_HEADER_NAME) return 0;
+      |            ^
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c: In function ‘cookie_build’:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:415:12: note: ‘nn’ was declared here
+  415 |     size_t nn,vn,pn,dn,sn,encoded,length,at;
+      |            ^~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:414:23: error: ‘value’ may be used uninitialized [-Werror=maybe-uninitialized]
+  414 |     const char *name,*value,*path,*domain,*same_site;
+      |                       ^~~~~
+In function ‘encoded_size’,
+    inlined from ‘cookie_build’ at /workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:432:10:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:102:16: error: ‘vn’ may be used uninitialized [-Werror=maybe-uninitialized]
+  102 |     for (i=0; i<n; ++i) {
+      |               ~^~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c: In function ‘cookie_build’:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:415:15: note: ‘vn’ was declared here
+  415 |     size_t nn,vn,pn,dn,sn,encoded,length,at;
+      |               ^~
+In function ‘cookie_path’,
+    inlined from ‘cookie_build’ at /workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:424:34:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:390:18: error: ‘path’ may be used uninitialized [-Werror=maybe-uninitialized]
+  390 |     if (n && text[0]!='/') return 0;
+      |              ~~~~^~~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c: In function ‘cookie_build’:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:414:30: note: ‘path’ was declared here
+  414 |     const char *name,*value,*path,*domain,*same_site;
+      |                              ^~~~
+In function ‘cookie_path’,
+    inlined from ‘cookie_build’ at /workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:424:34:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:390:8: error: ‘pn’ may be used uninitialized [-Werror=maybe-uninitialized]
+  390 |     if (n && text[0]!='/') return 0;
+      |        ^
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c: In function ‘cookie_build’:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:415:18: note: ‘pn’ was declared here
+  415 |     size_t nn,vn,pn,dn,sn,encoded,length,at;
+      |                  ^~
+In function ‘cookie_domain’,
+    inlined from ‘cookie_build’ at /workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:424:59:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:400:13: error: ‘domain’ may be used uninitialized [-Werror=maybe-uninitialized]
+  400 |     if (text[0]=='.') start=1;
+      |         ~~~~^~~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c: In function ‘cookie_build’:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:414:36: note: ‘domain’ was declared here
+  414 |     const char *name,*value,*path,*domain,*same_site;
+      |                                    ^~~~~~
+In function ‘cookie_domain’,
+    inlined from ‘cookie_build’ at /workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:424:59:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:399:8: error: ‘dn’ may be used uninitialized [-Werror=maybe-uninitialized]
+  399 |     if (!n) return 1;
+      |        ^
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c: In function ‘cookie_build’:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:415:21: note: ‘dn’ was declared here
+  415 |     size_t nn,vn,pn,dn,sn,encoded,length,at;
+      |                     ^~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:426:73: error: ‘same_site’ may be used uninitialized [-Werror=maybe-uninitialized]
+  426 |         (sn && strcmp(same_site,"Lax") && strcmp(same_site,"Strict") && strcmp(same_site,"None")))
+      |                                                                         ^~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:414:44: note: ‘same_site’ was declared here
+  414 |     const char *name,*value,*path,*domain,*same_site;
+      |                                            ^~~~~~~~~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:425:80: error: ‘sn’ may be used uninitialized [-Werror=maybe-uninitialized]
+  424 |     if (!token_name(name,nn) || !cookie_path(path,pn) || !cookie_domain(domain,dn) ||
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  425 |         age < -1 || (secure!=0 && secure!=1) || (http_only!=0 && http_only!=1) ||
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+  426 |         (sn && strcmp(same_site,"Lax") && strcmp(same_site,"Strict") && strcmp(same_site,"None")))
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:415:24: note: ‘sn’ was declared here
+  415 |     size_t nn,vn,pn,dn,sn,encoded,length,at;
+      |                        ^~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:434:16: error: ‘encoded’ may be used uninitialized [-Werror=maybe-uninitialized]
+  434 |     length=nn+1+encoded+(pn?7+pn:0)+(dn?9+dn:0)+(age>=0?10+(size_t)age_length:0)+
+      |            ~~~~^~~~~~~~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:415:27: note: ‘encoded’ was declared here
+  415 |     size_t nn,vn,pn,dn,sn,encoded,length,at;
+      |                           ^~~~~~~
+In function ‘query_parse’,
+    inlined from ‘fields_call’ at /workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:345:56:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:264:39: error: ‘text’ may be used uninitialized [-Werror=maybe-uninitialized]
+  264 |         end=start;while (end<n && text[end]!='&') ++end;
+      |                                   ~~~~^~~~~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c: In function ‘fields_call’:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:249:17: note: ‘text’ was declared here
+  249 |     const char *text;
+      |                 ^~~~
+In function ‘query_parse’,
+    inlined from ‘fields_call’ at /workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:345:56:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:256:8: error: ‘n’ may be used uninitialized [-Werror=maybe-uninitialized]
+  256 |     if (n>(size_t)max_bytes) return cm_host_fail(error,capacity,"web query input exceeds its byte limit");
+      |        ^
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c: In function ‘fields_call’:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:250:12: note: ‘n’ was declared here
+  250 |     size_t n,start=0,end,equals,segments=0,nn,vn;
+      |            ^
+In function ‘fields_encode’,
+    inlined from ‘fields_call’ at /workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:384:45:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:311:12: error: ‘nn’ may be used uninitialized [-Werror=maybe-uninitialized]
+  311 |         if (nn>WEB_MAX_TEXT-length || vn>WEB_MAX_TEXT-length-nn ||
+      |            ^
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c: In function ‘fields_call’:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:303:14: note: ‘nn’ was declared here
+  303 |     size_t i,nn,vn,length=0,at=0;
+      |              ^~
+In function ‘fields_encode’,
+    inlined from ‘fields_call’ at /workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:384:45:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:311:36: error: ‘vn’ may be used uninitialized [-Werror=maybe-uninitialized]
+  311 |         if (nn>WEB_MAX_TEXT-length || vn>WEB_MAX_TEXT-length-nn ||
+      |             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c: In function ‘fields_call’:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:303:17: note: ‘vn’ was declared here
+  303 |     size_t i,nn,vn,length=0,at=0;
+      |                 ^~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:379:44: error: ‘name’ may be used uninitialized [-Werror=maybe-uninitialized]
+  379 |                 (pair->name_length==nn && !memcmp(pair->name,name,nn)))
+      |                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:338:17: note: ‘name’ was declared here
+  338 |     const char *name,*value;
+      |                 ^~~~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:379:40: error: ‘nn’ may be used uninitialized [-Werror=maybe-uninitialized]
+  379 |                 (pair->name_length==nn && !memcmp(pair->name,name,nn)))
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:339:12: note: ‘nn’ was declared here
+  339 |     size_t nn,vn,index;
+      |            ^~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:338:23: error: ‘value’ may be used uninitialized [-Werror=maybe-uninitialized]
+  338 |     const char *name,*value;
+      |                       ^~~~~
+In function ‘header_value’,
+    inlined from ‘fields_call’ at /workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:356:50:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:294:8: error: ‘vn’ may be used uninitialized [-Werror=maybe-uninitialized]
+  294 |     if (n>WEB_HEADER_VALUE) return 0;
+      |        ^
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c: In function ‘fields_call’:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:339:15: note: ‘vn’ was declared here
+  339 |     size_t nn,vn,index;
+      |               ^~
+In function ‘web_dispatch’,
+    inlined from ‘cm_web_call’ at /workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:531:8:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:513:21: error: ‘text’ may be used uninitialized [-Werror=maybe-uninitialized]
+  513 |             if (text[i]=='/' || text[i]=='\\') dot=n;
+      |                 ~~~~^~~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c: In function ‘cm_web_call’:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:486:17: note: ‘text’ was declared here
+  486 |     const char *text;
+      |                 ^~~~
+In function ‘web_dispatch’,
+    inlined from ‘cm_web_call’ at /workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:531:8:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:512:19: error: ‘n’ may be used uninitialized [-Werror=maybe-uninitialized]
+  512 |         for (i=0;i<n;++i) {
+      |                  ~^~
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c: In function ‘cm_web_call’:
+/workspace/scratch/91d2091f9332/recovery/p39-fresh-full-provider/project/src/host_web.c:487:12: note: ‘n’ was declared here
+  487 |     size_t n,i,dot;
+      |            ^
+cc1: all warnings being treated as errors

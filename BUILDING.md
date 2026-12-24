@@ -144,7 +144,11 @@ native static archive. To use previously installed liblzma development headers
 and library on Linux/other non-macOS Unix hosts rather than fetching the pinned
 source, explicitly pass `--system-lzma`. This cannot be combined with explicit
 SDK inputs or the diagnostic shim. `--allow-linux-lzma-abi-shim` explicitly opts
-into the existing diagnostic ABI shim (not production SDK qualification). Use
+into the existing diagnostic ABI shim (not production SDK qualification). The
+portable native qualification producer and independent evidence validator reject
+builds with this option enabled, an effective shim enabled, or missing shim
+state. Configure a real liblzma SDK with the option OFF before qualification.
+This rejection rule does not itself establish pinned XZ source provenance. Use
 `--cc clang`, `--make gmake` or `--generator Ninja` as needed.
 
 The automatic Unix XZ path is candidate functionality; native macOS, BSD and
