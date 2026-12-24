@@ -138,7 +138,8 @@ def windows_build(args):
     modes = {p: w.resolve_mode(args.mode, host, w.MACHINES[p]) for p in targets}
     print("WINDOWS CORE ONLY: network/provider and extended-precision limitations remain.", flush=True)
     run = Run(ROOT / "build/unified-windows", system="Windows", host_machine=f"{host:#06x}",
-              profile="WINDOWS_CORE_ONLY", requested_mode=args.mode, results=[])
+              profile="WINDOWS_CORE_ONLY", requested_mode=args.mode,
+              experimental_portable_ldouble_requested=args.experimental_portable_ldouble, results=[])
     try:
         if args.prepare_sdk:
             p, c = pairs[0]
@@ -157,9 +158,11 @@ def windows_build(args):
                 command += ["--no-auto-sdk"]
             if args.offline:
                 command += ["--offline"]
+            if args.experimental_portable_ldouble:
+                command += ["--experimental-portable-ldouble"]
             code = run.run(command, allow_failure=True)
             run.data["results"].append({"platform": p, "configuration": c, "effective_mode": modes[p],
-                "action": args.action, "exit": code, "child_receipt": str(ROOT / "build/windows-vs2022" / p / c / args.mode / "windows-build-receipt.json"),
+                "action": args.action, "exit": code, "child_receipt": str(w.ldouble_build_directory(ROOT, p, c, args.mode, args.experimental_portable_ldouble) / "windows-build-receipt.json"),
                 "scope": "See child receipt; compile-only never produces a runnable distribution."})
             run.save()
         failed = any(r["exit"] != 0 for r in run.data["results"])
@@ -408,10 +411,14 @@ def unix_build(args):
               "--with-apache needs the native Linux x64 full source-build profile (no prebuilt network SDK).")
     if profile == "core":
         print("CORE ONLY: networking/XML/regex/Unicode provider capabilities are disabled; not full product parity.", flush=True)
+    if args.experimental_portable_ldouble:
+        print("EXPERIMENTAL PORTABLE BINARY80: incomplete extended precision, not production-qualified.", flush=True)
     cmake, ctest, cc = program("cmake"), program("ctest"), program(args.cc)
     parent = ROOT / "build/unified-unix" / system / arch / args.configuration / profile
+    if args.experimental_portable_ldouble:
+        parent = parent / "portable-binary80"
     run = Run(parent, system=system, architecture=arch, configuration=args.configuration,
-              profile=profile, native_execution=True,
+              profile=profile, native_execution=True, experimental_portable_ldouble_requested=args.experimental_portable_ldouble,
               linux_lzma_abi_shim_requested=args.allow_linux_lzma_abi_shim, apache_requested=args.with_apache,
               native_provider_build_tools_requested=args.native_provider_build_tools)
     try:
@@ -429,6 +436,7 @@ def unix_build(args):
         configure = [cmake, "-S", ROOT, "-B", build, "-DCMAKE_C_COMPILER:FILEPATH=" + str(cc),
             "-DCMAKE_BUILD_TYPE:STRING=" + args.configuration, "-DCMOTIVE_ENABLE_TESTS=ON",
             "-DCMOTIVE_ENABLE_NETWORK=" + ("ON" if prefix else "OFF"),
+            "-DCMOTIVE_EXPERIMENTAL_PORTABLE_LDOUBLE:BOOL=" + ("ON" if args.experimental_portable_ldouble else "OFF"),
             "-DPARROT_SOURCE_DIR:PATH=" + str(parrot), "-DPARROT_LIBRARY:FILEPATH=" + str(library),
             "-DPARROT_RUNTIME:FILEPATH=" + str(library), "-DCMOTIVE_WINDOWS_COMPILE_ONLY=OFF",
             "-DCMOTIVE_ALLOW_LZMA_ABI_SHIM=" + ("ON" if args.allow_linux_lzma_abi_shim else "OFF"), *lzma]
@@ -439,10 +447,14 @@ def unix_build(args):
         if system == "Darwin":
             configure += ["-DCMAKE_OSX_ARCHITECTURES:STRING=" + ("arm64" if arch == "arm64" else "x86_64")]
         run.run(configure)
+        run.data["ldouble"] = w.ldouble_config(build, args.experimental_portable_ldouble)
+        run.save()
         run.run([cmake, "--build", build, "--config", args.configuration, "--parallel", args.jobs])
         junit = run.directory / "ctest.xml"
         run.run([ctest, "--test-dir", build, "-C", args.configuration, "--output-on-failure", "--no-tests=error", "--output-junit", junit])
         run.data["ctest"] = w.ctest_results(junit)
+        if args.experimental_portable_ldouble:
+            w.verify_portable_ctest(junit)
         run.run([cmake, "--install", build, "--config", args.configuration, "--prefix", stage])
         expected = ["bin/CMotive", "bin/CMotiveBCC", "libexec/CMotive.exz", "libexec/CMotiveBCC.exz",
                     *("share/cmotive/stdlib/" + m + ".exz" for m in ("CMotiveAndObjective", "Sys", "SysSTL"))]
@@ -467,6 +479,14 @@ def unix_build(args):
         w.require(output == ["Sorted values from interpreted CMotiveAndObjective:", "10", "20", "30",
                              "Interpreted SHA-256 check passed."], "Installed standard-library smoke output differs.")
         run.data["installed_example"] = {"archive_sha256": w.sha(sample), "expected_output_verified": True}
+        if args.experimental_portable_ldouble:
+            source = smoke / "portable binary80.CMOT"
+            source.write_text(w.portable_smoke_source(), encoding="utf-8")
+            image = smoke / "portable binary80.exz"
+            run.run([stage / "bin/CMotiveBCC", source, "-I", stage / "share/cmotive/stdlib/include", "-o", image], smoke)
+            run.run([stage / "bin/CMotive", image], smoke)
+            w.require(image.is_file() and image.stat().st_size, "Installed portable Ldouble smoke image missing")
+            run.data["installed_portable_ldouble"] = {"source_sha256": w.sha(source), "image_sha256": w.sha(image), "executed_exit": 0, "scope": "experimental smoke, not qualification"}
         if args.with_apache:
             # The existing Apache pinned-source recipe builds under the same
             # isolated project as the fresh network SDK. Never write the main tree.
@@ -527,6 +547,7 @@ def parse(argv=None):
     unix.add_argument("--native-provider-build-tools", action="store_true", help="Experimental native CMake/CTest and source-built patchelf for fresh Linux x64 full provider build")
     unix.add_argument("--with-apache", action="store_true", help="Also build pinned Apache server/module with fresh full Linux x64 dependencies")
     for p in (win, unix):
+        p.add_argument("--experimental-portable-ldouble", action="store_true", help="Opt into incomplete portable binary80; not production qualification")
         p.add_argument("--xz-archive", type=Path)
         p.add_argument("--xz-sha256")
         p.add_argument("--jobs", type=int, default=4)

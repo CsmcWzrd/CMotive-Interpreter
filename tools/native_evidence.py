@@ -89,7 +89,7 @@ REQUIRED_CTEST = frozenset({
     "extended_bridge", "format_bridge", "parrot_bridge_lifetime", "parrot_lifetime_paths",
     "parrot_offsets", "parrot_random", "parrot_alarm", "parrot_callback",
     "exz", "compiler_fuzz", "extended_carrier",
-    *("extended80_" + name for name in ("portable", "parse", "format", "fma", "integral", "decimal", "hex", "sqrt_rem")),
+    *("extended80_" + name for name in ("portable", "parse", "format", "fma", "integral", "decimal", "hex", "sqrt_rem", "status", "algebra")),
 })
 SNAPSHOT_EXCLUSIONS = (
     "Existing native binaries and generated EXZ/PBC files",

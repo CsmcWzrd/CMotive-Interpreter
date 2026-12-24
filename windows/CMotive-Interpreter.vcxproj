@@ -195,14 +195,18 @@
     <CMotiveWindowsMode Condition="'$(CMotiveWindowsMode)'==''">auto</CMotiveWindowsMode>
     <CMotiveWindowsToolset Condition="'$(CMotiveWindowsToolset)'==''">auto</CMotiveWindowsToolset>
     <CMotiveWindowsSdkManifest Condition="'$(CMotiveWindowsSdkManifest)'==''">$(ProjectDir)sdk\$(Platform)\$(Configuration).json</CMotiveWindowsSdkManifest>
-    <OutDir>$(ProjectDir)..\build\windows-vs2022\$(Platform)\$(Configuration)\$(CMotiveWindowsMode)\bin\</OutDir>
-    <IntDir>$(ProjectDir)..\build\windows-vs2022\$(Platform)\$(Configuration)\$(CMotiveWindowsMode)\ide\</IntDir>
-    <NMakeBuildCommandLine>"$(CMotivePythonExecutable)" "$(ProjectDir)..\tools\windows_vs2022.py" --platform "$(Platform)" --configuration "$(Configuration)" --mode "$(CMotiveWindowsMode)" --manifest "$(CMotiveWindowsSdkManifest)" --toolset "$(CMotiveWindowsToolset)" --action build</NMakeBuildCommandLine>
-    <NMakeReBuildCommandLine>"$(CMotivePythonExecutable)" "$(ProjectDir)..\tools\windows_vs2022.py" --platform "$(Platform)" --configuration "$(Configuration)" --mode "$(CMotiveWindowsMode)" --manifest "$(CMotiveWindowsSdkManifest)" --toolset "$(CMotiveWindowsToolset)" --action rebuild</NMakeReBuildCommandLine>
-    <NMakeCleanCommandLine>"$(CMotivePythonExecutable)" "$(ProjectDir)..\tools\windows_vs2022.py" --platform "$(Platform)" --configuration "$(Configuration)" --mode "$(CMotiveWindowsMode)" --manifest "$(CMotiveWindowsSdkManifest)" --toolset "$(CMotiveWindowsToolset)" --action clean</NMakeCleanCommandLine>
+    <CMotivePortableLdouble Condition="'$(CMotivePortableLdouble)'==''">false</CMotivePortableLdouble>
+    <CMotivePortableLdoubleArgument Condition="'$(CMotivePortableLdouble)'=='true'">--experimental-portable-ldouble</CMotivePortableLdoubleArgument>
+    <CMotivePortableLdoubleDirectory Condition="'$(CMotivePortableLdouble)'=='true'">portable-binary80\</CMotivePortableLdoubleDirectory>
+    <CMotivePortableLdoubleDefinition Condition="'$(CMotivePortableLdouble)'=='true'">;CMOTIVE_EXPERIMENTAL_PORTABLE_LDOUBLE=1</CMotivePortableLdoubleDefinition>
+    <OutDir>$(ProjectDir)..\build\windows-vs2022\$(Platform)\$(Configuration)\$(CMotiveWindowsMode)\$(CMotivePortableLdoubleDirectory)bin\</OutDir>
+    <IntDir>$(ProjectDir)..\build\windows-vs2022\$(Platform)\$(Configuration)\$(CMotiveWindowsMode)\$(CMotivePortableLdoubleDirectory)ide\</IntDir>
+    <NMakeBuildCommandLine>"$(CMotivePythonExecutable)" "$(ProjectDir)..\tools\windows_vs2022.py" --platform "$(Platform)" --configuration "$(Configuration)" --mode "$(CMotiveWindowsMode)" --manifest "$(CMotiveWindowsSdkManifest)" --toolset "$(CMotiveWindowsToolset)" $(CMotivePortableLdoubleArgument) --action build</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>"$(CMotivePythonExecutable)" "$(ProjectDir)..\tools\windows_vs2022.py" --platform "$(Platform)" --configuration "$(Configuration)" --mode "$(CMotiveWindowsMode)" --manifest "$(CMotiveWindowsSdkManifest)" --toolset "$(CMotiveWindowsToolset)" $(CMotivePortableLdoubleArgument) --action rebuild</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>"$(CMotivePythonExecutable)" "$(ProjectDir)..\tools\windows_vs2022.py" --platform "$(Platform)" --configuration "$(Configuration)" --mode "$(CMotiveWindowsMode)" --manifest "$(CMotiveWindowsSdkManifest)" --toolset "$(CMotiveWindowsToolset)" $(CMotivePortableLdoubleArgument) --action clean</NMakeCleanCommandLine>
     <NMakeOutput>$(OutDir)CMotive.exe</NMakeOutput>
     <NMakeIncludeSearchPath>$(ProjectDir)..\src;$(CMOTIVE_PARROT_SOURCE)\include;$(CMOTIVE_LZMA_INCLUDE)</NMakeIncludeSearchPath>
-    <NMakePreprocessorDefinitions>_WIN32;_CRT_SECURE_NO_WARNINGS</NMakePreprocessorDefinitions>
+    <NMakePreprocessorDefinitions>_WIN32;_CRT_SECURE_NO_WARNINGS$(CMotivePortableLdoubleDefinition)</NMakePreprocessorDefinitions>
     <LocalDebuggerCommand>$(OutDir)CMotive.exe</LocalDebuggerCommand>
     <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
     <LocalDebuggerCommandArguments>--version</LocalDebuggerCommandArguments>

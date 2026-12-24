@@ -1,0 +1,157 @@
+{
+  "format": 1,
+  "iteration": "P2-72",
+  "source_fingerprint": "234a879b2f38ac04baad6ef4a38a0f2ed7b9587fb90c7ca4a9f91f9afbf06463",
+  "test_fingerprint": "ee3effd5d6e247eca4cfeba5a44a15fd8ae1b3214b1dfbeaf59e7ba2874752b6",
+  "status": "SCOPED_NATIVE_AND_EXPERIMENTAL_PORTABLE_PASS",
+  "production_ready": false,
+  "strict_native_status": "NOT_RUN_EXACT_SOURCE",
+  "scope": "Cumulative P70-72: deterministic status and host exception mapping; exact cube root; restricted exp2/log2; experimental profile selection through universal launchers and VS solution, isolated output directories, effective profile receipt validation, mandatory experimental CTest and installed consumer.",
+  "validation": {
+    "linux_default_full_provider_ctest": {
+      "count": 26,
+      "sha256": "ea60b17717241656591de0ef3cc11922be1050331d43cb43496de7237cb358f2",
+      "names": [
+        "platform",
+        "secure_transport_helpers",
+        "native_launch",
+        "parrot_integer_opcodes",
+        "parrot_bridge",
+        "extended80_portable",
+        "extended80_parse",
+        "extended80_format",
+        "extended80_fma",
+        "extended80_integral",
+        "extended80_decimal",
+        "extended80_hex",
+        "extended80_sqrt_rem",
+        "extended80_status",
+        "extended80_algebra",
+        "extended_carrier",
+        "extended_bridge",
+        "format_bridge",
+        "parrot_bridge_lifetime",
+        "parrot_lifetime_paths",
+        "parrot_offsets",
+        "parrot_random",
+        "parrot_alarm",
+        "parrot_callback",
+        "exz",
+        "compiler_fuzz"
+      ]
+    },
+    "linux_native_universal_wrappers": {
+      "experimental": {
+        "ctest": {
+          "count": 27,
+          "sha256": "c58bae67682c4331fb5c104bd81e2650d23eebed6589d5941405d9db3c15f033",
+          "names": [
+            "platform",
+            "native_launch",
+            "parrot_integer_opcodes",
+            "parrot_bridge",
+            "extended80_portable",
+            "extended80_parse",
+            "extended80_format",
+            "extended80_fma",
+            "extended80_integral",
+            "extended80_decimal",
+            "extended80_hex",
+            "extended80_sqrt_rem",
+            "extended80_status",
+            "extended80_algebra",
+            "extended_carrier",
+            "portable_ldouble_host",
+            "portable_ldouble_vm",
+            "extended_bridge",
+            "format_bridge",
+            "parrot_bridge_lifetime",
+            "parrot_lifetime_paths",
+            "parrot_offsets",
+            "parrot_random",
+            "parrot_alarm",
+            "parrot_callback",
+            "exz",
+            "compiler_fuzz"
+          ]
+        },
+        "commands": 12,
+        "receipt_sha256": "6067fe69afe7a21fc3cb8a59d71326a6daf0d2380148e01ac7029cca5c971c02",
+        "ldouble": {
+          "requested_experimental": true,
+          "effective_profile": "PORTABLE_BINARY80_EXPERIMENTAL",
+          "cmake_config_sha256": "b4eaeee3206d8b001d6ab008333388fa29f6b04ec8f9ab3611a3656b92308891",
+          "cmake_config": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/portable-binary80/run-9zybgv3n/cmake/cmotive-native-config.json",
+          "production_qualified": false
+        },
+        "installed_standard_library_smoke": "PASS",
+        "installed_portable_ldouble_smoke": {
+          "source_sha256": "cc977dac71ff32682b440741455fe9111be7f05cd53dbf201450dcd5660d247b",
+          "image_sha256": "788e7d0f6a829c892a5ac77d7a92c04321b0b3ca5802074bf5ffb4f610512bb1",
+          "executed_exit": 0,
+          "scope": "experimental smoke, not qualification"
+        }
+      },
+      "default": {
+        "ctest": {
+          "count": 25,
+          "sha256": "4accee404c6b7a04008124cd45d785caee097a7d088f262f1cc6cfb7c6931e0c",
+          "names": [
+            "platform",
+            "native_launch",
+            "parrot_integer_opcodes",
+            "parrot_bridge",
+            "extended80_portable",
+            "extended80_parse",
+            "extended80_format",
+            "extended80_fma",
+            "extended80_integral",
+            "extended80_decimal",
+            "extended80_hex",
+            "extended80_sqrt_rem",
+            "extended80_status",
+            "extended80_algebra",
+            "extended_carrier",
+            "extended_bridge",
+            "format_bridge",
+            "parrot_bridge_lifetime",
+            "parrot_lifetime_paths",
+            "parrot_offsets",
+            "parrot_random",
+            "parrot_alarm",
+            "parrot_callback",
+            "exz",
+            "compiler_fuzz"
+          ]
+        },
+        "commands": 10,
+        "receipt_sha256": "e0afff7c8095468ac213e23d984b9a3ca9e07898ecaa7db9ca4bc48ba0d92ebb",
+        "ldouble": {
+          "requested_experimental": false,
+          "effective_profile": "PLATFORM_DEFAULT",
+          "cmake_config_sha256": "a7bcc9438f46ae698890ece2adbc50d7bedb6fe30549970aff68dc506d358388",
+          "cmake_config": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/cmake/cmotive-native-config.json",
+          "production_qualified": false
+        },
+        "installed_standard_library_smoke": "PASS",
+        "installed_portable_ldouble_smoke": null
+      }
+    },
+    "python_metadata_and_evidence_suites": {
+      "windows-metadata": 22,
+      "launcher-tests": 20,
+      "release-evidence": 60,
+      "native-evidence": 50
+    },
+    "overlay_replay_both_fingerprints": true,
+    "production_ready": false,
+    "strict_native_status": "NOT_RUN_EXACT_SOURCE"
+  },
+  "limits": [
+    "Native Linux x64 default full-provider CMake and core installer/smoke only; no strict current source qualification, no cross-target/native other host credit.",
+    "Windows metadata tests cover four architectures and four configurations, VS 2022/2026 layouts and toolsets, not actual native builds; Windows remains core-only.",
+    "Experimental binary80 profile is opt-in; no general transcendental, non-RNE, full libc errno/fenv, provider or extended precision parity. No transfer of historical P59 strict proof.",
+    "P70/P71 simulated ABI and sanitizer checks were on their exact earlier source; no LSan pass. Current full sanitizer, race, reproducible build and release gates remain.",
+    "A first P72 metadata validation attempt failed due to a missing helper reference; fixed before successful reruns. Failure logs retained."
+  ]
+}

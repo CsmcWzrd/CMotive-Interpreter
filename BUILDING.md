@@ -186,3 +186,37 @@ TLS/QUIC uses per-socket SO_NOSIGPIPE on systems exposing it, including Darwin; 
 ### Indexed IMCC compiler candidate (P2-59)
 
 The pinned Parrot patch chain now includes the indexed set_addr label and PCC register-use paths. Existing Parrot SDKs with the older patch chain must be rebuilt; the patch verifier rejects incomplete or mixed source states. The mandatory model test timeout is unchanged. This candidate is not a release qualification.
+
+## Experimental portable binary80 (P2-72)
+
+Native tools and compiler/SDK installation requirements remain unchanged.
+Opt in explicitly; the default build retains the platform-default Ldouble
+implementation. No build with the experimental option is production-qualified.
+
+```bat
+build-windows.bat --platform ARM64 --configuration Release --experimental-portable-ldouble
+build-windows.bat --platform all --configuration Release --experimental-portable-ldouble
+```
+
+```bash
+./build-unix.bash --arch auto --profile core --configuration Release --experimental-portable-ldouble
+```
+
+For Visual Studio solution builds set `CMotivePortableLdouble=true` as a
+local MSBuild property (for example in a local Directory.Build.props or
+`msbuild CMotive-Interpreter.sln /p:Platform=ARM64 /p:Configuration=Release /p:CMotivePortableLdouble=true`).
+The default remains false. Experimental build, IDE output and receipt paths
+are isolated under `portable-binary80`. The driver records the actual
+CMake profile and requires the experimental host and VM tests plus installed
+consumer smoke when target execution is possible. Cross-target compile-only
+is still not runnable qualification.
+
+Portable arithmetic, formatting, exact sqrt/cbrt, fused operations, rounding,
+remainder and adjacent values are available in the experimental path.
+`exp2l` supports integer arguments and special values; `log2l` supports exact
+positive powers of two and special values. Other finite inputs and general
+transcendental functions remain explicitly unsupported. Non-RNE is rejected.
+The software status contract uses tininess after rounding, canonical generated
+quiet NaNs, deterministic signed-zero min/max, sticky host exception flags,
+and explicit domain/range mapping for supported math; full libc parity and
+provider/native target qualification remain open. 

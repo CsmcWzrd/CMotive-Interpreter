@@ -279,9 +279,51 @@ class WindowsBuildTests(unittest.TestCase):
                         self.assertIn("-DCMAKE_CONFIGURATION_TYPES:STRING="+configuration, args)
                         self.assertIn("-DCMAKE_TRY_COMPILE_CONFIGURATION:STRING="+configuration, args)
                         self.assertIn("-DCMOTIVE_ENABLE_NETWORK:BOOL=OFF", args)
+                        self.assertIn("-DCMOTIVE_EXPERIMENTAL_PORTABLE_LDOUBLE:BOOL=OFF", args)
+                        portable=w.config_args(ROOT, Path(td)/"portable", platform, configuration, mode, sdk, selection, True)
+                        self.assertIn("-DCMOTIVE_EXPERIMENTAL_PORTABLE_LDOUBLE:BOOL=ON", portable)
                         self.assertIn("-DCMOTIVE_WINDOWS_COMPILE_ONLY:BOOL="+("ON" if mode=="compile-only" else "OFF"), args)
                         self.assertIn("-DCMOTIVE_ENABLE_TESTS:BOOL="+("OFF" if mode=="compile-only" else "ON"), args)
                         self.assertIn("-DPARROT_LIBRARY:FILEPATH="+str(sdk["parrot_library"]), args)
+
+    def test_experimental_profile_paths_and_effective_metadata(self):
+        for platform in w.MACHINES:
+            for config in w.CONFIGS:
+                for mode in w.MODES:
+                    default=w.ldouble_build_directory(ROOT,platform,config,mode)
+                    self.assertEqual(w.ldouble_build_directory(ROOT,platform,config,mode,True),default/"portable-binary80")
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            with self.assertRaisesRegex(ValueError,"did not emit"):
+                w.ldouble_config(root,True)
+            path=root/"cmotive-native-config.json"
+            for value in ("OFF","ON"):
+                path.write_text(json.dumps({"cmotive_experimental_portable_ldouble":value}))
+                portable=value=="ON"
+                result=w.ldouble_config(root,portable)
+                self.assertEqual(result["requested_experimental"],portable)
+                self.assertEqual(result["effective_profile"],"PORTABLE_BINARY80_EXPERIMENTAL" if portable else "PLATFORM_DEFAULT")
+                self.assertEqual(result["cmake_config_sha256"],w.sha(path))
+                self.assertFalse(result["production_qualified"])
+                with self.assertRaisesRegex(ValueError,"differs"):
+                    w.ldouble_config(root,not portable)
+            path.write_text('{"cmotive_experimental_portable_ldouble":"ON","cmotive_experimental_portable_ldouble":"OFF"}')
+            with self.assertRaises(ValueError):
+                w.ldouble_config(root,True)
+
+    def test_experimental_required_ctest_receipt_fails_closed(self):
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/"ctest.xml"
+            names=["portable_ldouble_host","portable_ldouble_vm","extended80_status","extended80_algebra"]
+            rows=[f'<testcase name="{name}" status="run"/>' for name in names]
+            def write(cases):
+                p.write_text("<testsuite>"+"".join(cases)+"</testsuite>")
+            write(rows);w.verify_portable_ctest(p)
+            for bad in (rows[:-1],rows+[rows[0]],rows[:-1]+['<testcase name="extended80_algebra"><skipped/></testcase>'],
+                        rows[:-1]+['<testcase name="extended80_algebra"><failure/></testcase>']):
+                write(bad)
+                with self.assertRaisesRegex(ValueError,"missing or not passed"):
+                    w.verify_portable_ctest(p)
 
     def test_solution_matrix_and_project_files(self):
         sln = (ROOT / "CMotive-Interpreter.sln").read_text()
@@ -290,6 +332,10 @@ class WindowsBuildTests(unittest.TestCase):
         expected = {f"{c}|{a}" for c in w.CONFIGS for a in w.MACHINES}
         self.assertEqual(found, expected)
         self.assertEqual(project.findtext(".//m:CMotiveWindowsToolset", namespaces=NS), "auto")
+        self.assertEqual(project.findtext(".//m:CMotivePortableLdouble",namespaces=NS),"false")
+        self.assertEqual(project.findtext(".//m:CMotivePortableLdoubleArgument",namespaces=NS),"--experimental-portable-ldouble")
+        self.assertEqual(project.findtext(".//m:CMotivePortableLdoubleDirectory",namespaces=NS),"portable-binary80\\")
+        self.assertIn("$(CMotivePortableLdoubleDirectory)",project.findtext(".//m:OutDir",namespaces=NS))
         for value in ("v143","v145"):
             self.assertIn(value, [x.text for x in project.findall(".//m:PlatformToolset",NS)])
         guid = project.findtext(".//m:ProjectGuid", namespaces=NS)
@@ -305,6 +351,7 @@ class WindowsBuildTests(unittest.TestCase):
             self.assertIn('--platform "$(Platform)"', cmd)
             self.assertIn('--configuration "$(Configuration)"', cmd)
             self.assertTrue(cmd.endswith("--action "+action))
+            self.assertIn("$(CMotivePortableLdoubleArgument)",cmd)
 
     def test_presets_cover_all_pairs_and_modes(self):
         data = json.loads((ROOT / "CMakePresets.json").read_text())

@@ -1,0 +1,54 @@
+/* Exact cube root and restricted transcendental-domain tests. BSL-1.0. */
+#include "extended80.h"
+#include <stdio.h>
+#include <stdlib.h>
+#define I UINT64_C(0x8000000000000000)
+#define Q UINT64_C(0x4000000000000000)
+#define N {I|Q,0x7fff}
+#define INF {I,0x7fff}
+#define ZERO {0,0}
+#define ONE {I,0x3fff}
+#define NEG_INF {I,0xffff}
+static const struct {cm_ext80 input,expected;unsigned flags;} vectors[]={
+#include "fixtures/extended80_cbrt_vectors.h"
+};
+static unsigned checks;
+#define CHECK(x) do{++checks;if(!(x)){fprintf(stderr,"algebra check %u at line %d: %s\n",checks,__LINE__,#x);return 1;}}while(0)
+static int same(cm_ext80 a,cm_ext80 b){return a.significand==b.significand&&a.sign_exponent==b.sign_exponent;}
+static int execute(enum cm_ext80_operation op,cm_ext80 a,cm_ext80 *z,cm_ext80_status *st){
+ cm_ext80 b=ZERO;return cm_ext80_execute(op,a,b,b,0,z,st);
+}
+int main(void){
+ size_t i;int n;cm_ext80 z,a,expected,b=ZERO;cm_ext80_status st;
+ for(i=0;i<sizeof(vectors)/sizeof(vectors[0]);i++){
+  CHECK(execute(CM_EXT80_CBRT,vectors[i].input,&z,&st)&&same(z,vectors[i].expected)&&st.exceptions==vectors[i].flags&&st.error==CM_EXT80_ERROR_NONE);
+  CHECK(cm_ext80_cbrt(vectors[i].input,&z)&&same(z,vectors[i].expected));
+ }
+ for(n=-16445;n<=16383;n++){
+  a=cm_ext80_from_i64(n);
+  expected=n< -16382?(cm_ext80){UINT64_C(1)<<(n+16445),0}:(cm_ext80){I,(uint16_t)(n+16383)};
+  CHECK(execute(CM_EXT80_EXP2_INTEGER,a,&z,&st)&&same(z,expected)&&!st.exceptions&&!st.error);
+  CHECK(execute(CM_EXT80_LOG2_POWER,expected,&z,&st)&&same(z,a)&&!st.exceptions&&!st.error);
+  if(n%3==0){CHECK(execute(CM_EXT80_CBRT,expected,&z,&st)&&same(z,(cm_ext80){I,(uint16_t)(n/3+16383)})&&!st.exceptions&&!st.error);}
+ }
+ {const cm_ext80 special[]={{0,0},{0,0x8000},INF,NEG_INF,{I|Q|17,0xffff}};
+  for(i=0;i<sizeof(special)/sizeof(special[0]);i++)
+    CHECK(execute(CM_EXT80_CBRT,special[i],&z,&st)&&same(z,special[i])&&!st.exceptions&&!st.error);}
+ a=cm_ext80_from_i64(16384);CHECK(execute(CM_EXT80_EXP2_INTEGER,a,&z,&st)&&same(z,(cm_ext80)INF)&&st.exceptions==20&&st.error==CM_EXT80_ERROR_RANGE);
+ a=cm_ext80_from_i64(-16446);CHECK(execute(CM_EXT80_EXP2_INTEGER,a,&z,&st)&&same(z,b)&&st.exceptions==24&&st.error==CM_EXT80_ERROR_RANGE);
+ a=(cm_ext80)NEG_INF;CHECK(execute(CM_EXT80_EXP2_INTEGER,a,&z,&st)&&same(z,b)&&!st.exceptions&&!st.error);
+ a=(cm_ext80)INF;CHECK(execute(CM_EXT80_EXP2_INTEGER,a,&z,&st)&&same(z,a)&&!st.exceptions&&!st.error);
+ a=(cm_ext80){I,0x7ffe};CHECK(execute(CM_EXT80_EXP2_INTEGER,a,&z,&st)&&same(z,(cm_ext80)INF)&&st.exceptions==20&&st.error==CM_EXT80_ERROR_RANGE);
+ a.sign_exponent|=0x8000;CHECK(execute(CM_EXT80_EXP2_INTEGER,a,&z,&st)&&same(z,b)&&st.exceptions==24&&st.error==CM_EXT80_ERROR_RANGE);
+ a=(cm_ext80){0,0x8000};CHECK(execute(CM_EXT80_LOG2_POWER,a,&z,&st)&&same(z,(cm_ext80)NEG_INF)&&st.exceptions==2&&st.error==CM_EXT80_ERROR_RANGE);
+ a=cm_ext80_from_i64(-1);CHECK(execute(CM_EXT80_LOG2_POWER,a,&z,&st)&&same(z,(cm_ext80)N)&&st.exceptions==1&&st.error==CM_EXT80_ERROR_DOMAIN);
+ a=(cm_ext80)NEG_INF;CHECK(execute(CM_EXT80_LOG2_POWER,a,&z,&st)&&same(z,(cm_ext80)N)&&st.exceptions==1&&st.error==CM_EXT80_ERROR_DOMAIN);
+ a=(cm_ext80){I|Q|1,0xffff};CHECK(execute(CM_EXT80_LOG2_POWER,a,&z,&st)&&same(z,a)&&!st.exceptions&&!st.error);
+ CHECK(execute(CM_EXT80_EXP2_INTEGER,a,&z,&st)&&same(z,a)&&!st.exceptions&&!st.error);
+ z=(cm_ext80)ONE;st.exceptions=31;st.error=CM_EXT80_ERROR_DOMAIN;
+ a=(cm_ext80){I,0x3ffe};CHECK(!execute(CM_EXT80_EXP2_INTEGER,a,&z,&st));
+ a=cm_ext80_from_i64(3);CHECK(!execute(CM_EXT80_LOG2_POWER,a,&z,&st));
+ a=(cm_ext80){I,0};CHECK(!execute(CM_EXT80_CBRT,a,&z,&st));
+ CHECK(same(z,(cm_ext80)ONE)&&st.exceptions==31&&st.error==CM_EXT80_ERROR_DOMAIN);
+ printf("PASS: %u exact binary80 algebra checks; %zu independent cube-root vectors\n",checks,sizeof(vectors)/sizeof(vectors[0]));return 0;
+}

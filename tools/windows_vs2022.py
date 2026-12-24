@@ -209,7 +209,54 @@ def read_sdk(manifest, platform, config, mode):
     return sdk
 
 
-def config_args(root, build, platform, config, mode, sdk, selection):
+def ldouble_build_directory(root, platform, config, mode, portable=False):
+    path = root / "build" / "windows-vs2022" / platform / config / mode
+    return path / "portable-binary80" if portable else path
+
+
+def ldouble_config(build, portable):
+    """Bind requested profile to actual CMake-generated configuration."""
+    path = build / "cmotive-native-config.json"
+    require(path.is_file(), "CMake did not emit native configuration metadata")
+    def unique_fields(pairs):
+        fields = {}
+        for key, value in pairs:
+            require(key not in fields, "CMake metadata contains duplicate key: " + key)
+            fields[key] = value
+        return fields
+    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
+    require(isinstance(data, dict) and data.get("cmotive_experimental_portable_ldouble") == ("ON" if portable else "OFF"),
+            "CMake portable Ldouble profile differs from the requested profile")
+    return {"requested_experimental": portable,
+            "effective_profile": "PORTABLE_BINARY80_EXPERIMENTAL" if portable else "PLATFORM_DEFAULT",
+            "cmake_config_sha256": sha(path), "cmake_config": str(path),
+            "production_qualified": False}
+
+
+def verify_portable_ctest(path):
+    cases = ET.parse(path).getroot().findall(".//testcase")
+    names = ("portable_ldouble_host", "portable_ldouble_vm", "extended80_status", "extended80_algebra")
+    for name in names:
+        found = [c for c in cases if c.get("name") == name]
+        require(len(found) == 1 and found[0].get("status") not in ("notrun", "disabled") and
+                all(found[0].find(tag) is None for tag in ("failure", "error", "skipped")),
+                "Experimental portable Ldouble required CTest missing or not passed: " + name)
+
+
+def portable_smoke_source():
+    return """#####CMotive
+Plugin Sys::MathExtended;
+Int32 main () {
+    If (9007199254740993.0L + 1.0L != 9007199254740994.0L) { Return 1; }
+    If (cbrtl(-8.0L) != -2.0L || sqrtl(4.0L) != 2.0L) { Return 2; }
+    If (exp2l(-16445.0L) != 0x1p-16445L || log2l(0x1p-16445L) != -16445.0L) { Return 3; }
+    Return 0;
+}
+#####CMotive-End
+"""
+
+
+def config_args(root, build, platform, config, mode, sdk, selection, portable=False):
     # Limit the generated solution to this configuration. Outputs such as EXZ
     # images are configuration-specific, so sharing the tree would be unsafe.
     import windows_sdk_bootstrap as bootstrap
@@ -220,6 +267,7 @@ def config_args(root, build, platform, config, mode, sdk, selection):
             "-DCMAKE_BUILD_TYPE:STRING=" + config,
             "-DCMAKE_TRY_COMPILE_CONFIGURATION:STRING=" + config,
             "-DCMOTIVE_ENABLE_NETWORK:BOOL=OFF",
+            "-DCMOTIVE_EXPERIMENTAL_PORTABLE_LDOUBLE:BOOL=" + ("ON" if portable else "OFF"),
             "-DCMOTIVE_ENABLE_TESTS:BOOL=" + ("OFF" if mode == "compile-only" else "ON"),
             "-DCMOTIVE_WINDOWS_COMPILE_ONLY:BOOL=" + ("ON" if mode == "compile-only" else "OFF"),
             "-DCMOTIVE_ENABLE_SANITIZERS:BOOL=OFF", "-DCMOTIVE_ALLOW_LZMA_ABI_SHIM:BOOL=OFF",
@@ -264,6 +312,7 @@ def main():
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--no-auto-sdk", action="store_true", help="Require an existing SDK manifest; do not provision dependencies")
     p.add_argument("--offline", action="store_true", help="Never download an SDK source archive; use only verified local inputs")
+    p.add_argument("--experimental-portable-ldouble", action="store_true", help="Opt into incomplete portable binary80; never qualified by this driver")
     args = p.parse_args()
     require(1 <= args.jobs <= 64, "--jobs must be 1..64")
     if not windows_host():
@@ -271,7 +320,7 @@ def main():
         return 1
     # Stable directory for the IDE's auto mode, with a mode binding to prevent
     # an auto run on a different host silently reusing another mode's tree.
-    build = ROOT / "build" / "windows-vs2022" / args.platform / args.configuration / args.mode
+    build = ldouble_build_directory(ROOT, args.platform, args.configuration, args.mode, args.experimental_portable_ldouble)
     build.mkdir(parents=True, exist_ok=True)
     # OS-managed byte-range lock drops automatically if this process exits.
     import msvcrt
@@ -293,9 +342,10 @@ def main():
                "production_ready": False, "native_platform_qualified": False,
                "platform": args.platform, "configuration": args.configuration,
                "requested_mode": args.mode, "action": args.action, "toolset": args.toolset,
+               "experimental_portable_ldouble_requested": args.experimental_portable_ldouble,
                "started_utc": utc(), "commands": [], "limitations": [
                    "Networking/backend providers are disabled; no full Windows provider support.",
-                   "MSVC's long double ABI does not establish the canonical extended-precision profile.",
+                   "Experimental portable binary80 is incomplete; platform default MSVC long double ABI does not establish canonical extended precision.",
                    "Build/smoke receipt is never native installation qualification or a release gate."]}
     def save():
         save_json(run_dir / "receipt.json", receipt)
@@ -378,7 +428,8 @@ def main():
                     f"SDK, host mode, Visual Studio instance or toolset changed for this configured tree. Move this tree aside and build fresh: {build}")
         receipt["sdk_binding"] = binding
         save_json(binding_file, binding)
-        run(cmake, config_args(ROOT, build, args.platform, args.configuration, mode, sdk, selection))
+        run(cmake, config_args(ROOT, build, args.platform, args.configuration, mode, sdk, selection, args.experimental_portable_ldouble))
+        receipt["ldouble"] = ldouble_config(build, args.experimental_portable_ldouble)
         solutions = [build / name for name in ("CMotiveInterpreter.sln", "CMotiveInterpreter.slnx")
                      if (build / name).is_file()]
         require(len(solutions) == 1, "CMake did not generate one unambiguous Visual Studio solution")
@@ -408,6 +459,8 @@ def main():
         run(ctest, ["--test-dir", build, "-C", args.configuration, "--output-on-failure",
                     "--no-tests=error", "--output-junit", result], env=build_env)
         receipt["ctest"] = ctest_results(result)
+        if args.experimental_portable_ldouble:
+            verify_portable_ctest(result)
         for name in ("CMotive.exe", "CMotiveBCC.exe"):
             run(build / "bin" / name, ["--version"])
         # Stage in a new run-specific directory rather than mixing old files.
@@ -435,6 +488,14 @@ def main():
         require(output == ["Sorted values from interpreted CMotiveAndObjective:", "10", "20", "30",
                            "Interpreted SHA-256 check passed."], "Installed standard-library smoke output differs")
         receipt["installed_example_sha256"] = sha(sample)
+        if args.experimental_portable_ldouble:
+            source = smoke / "portable binary80.CMOT"
+            source.write_text(portable_smoke_source(), encoding="utf-8")
+            image = smoke / "portable binary80.exz"
+            run(stage / "bin/CMotiveBCC.exe", [source, "-I", stage / "share/cmotive/stdlib/include", "-o", image], cwd=smoke)
+            run(stage / "bin/CMotive.exe", [image], cwd=smoke)
+            require(image.is_file() and image.stat().st_size, "Installed portable Ldouble smoke image missing")
+            receipt["installed_portable_ldouble"] = {"source_sha256": sha(source), "image_sha256": sha(image), "executed_exit": 0, "scope": "experimental smoke, not qualification"}
         receipt["stage"] = str(stage)
         receipt["status"] = ("CORE_BUILD_AND_SMOKE_COMPLETED_WITH_SKIPS" if receipt["ctest"]["skipped"]
                              else "CORE_BUILD_AND_SMOKE_COMPLETED_NOT_QUALIFIED")

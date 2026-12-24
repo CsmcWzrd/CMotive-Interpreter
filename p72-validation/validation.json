@@ -1,0 +1,323 @@
+{
+  "iteration": "P2-72",
+  "status": "SCOPED_NATIVE_AND_EXPERIMENTAL_PORTABLE_PASS",
+  "production_ready": false,
+  "baseline": {
+    "source_fingerprint": "02fc47b24fd385332d23149dc909845c4093dfac3e417df73a9ded555c02b0f1",
+    "test_fingerprint": "d9f77b067e7d2fb19b4e399ee70e9fecb08d6c51e57b6b1a8327925bfbcb9f02"
+  },
+  "candidate": {
+    "source_fingerprint": "234a879b2f38ac04baad6ef4a38a0f2ed7b9587fb90c7ca4a9f91f9afbf06463",
+    "test_fingerprint": "ee3effd5d6e247eca4cfeba5a44a15fd8ae1b3214b1dfbeaf59e7ba2874752b6"
+  },
+  "base_archive": "CMotive-Interpreter-0.9.1-dev-P2-68-Portable-Build-Source.zip",
+  "base_archive_sha256": "f546eb849f9358d585c3f281a2e66e1135eb86800cb27dfd4f0f62bf36995cdd",
+  "changes": [
+    {
+      "path": "BUILDING.md",
+      "preimage_sha256": "67cf105a98ffb344874e3f28eeace01ee9dcfcc5f08be7fb84f6a639a16ad42f",
+      "sha256": "b60ff9a4097502646382a8e5bf5385eca3198209f3c47061950b08875b799b8b",
+      "mode": 420
+    },
+    {
+      "path": "CMakeLists.txt",
+      "preimage_sha256": "1f11a314b27ee0782f7d8f86de55c1963b9b9c10db3f2f22335f82ba5c23d49d",
+      "sha256": "6f75934806d369633caf528c8361545d0e5e87c6a1e326a88abdff3079d59df5",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.c",
+      "preimage_sha256": "a9d5d4e1e72cb3a51c2fa2156e724c07a9afbfe3d0db0cc73b96445df77816c7",
+      "sha256": "e09968b5eed99898d08e457487654cf623607d8c3d23d5d45012fd85dbcdd4d0",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.h",
+      "preimage_sha256": "86ae6ece2080bb6969ac3875672b0a2117a558e763c9e7b109d7741534d51aac",
+      "sha256": "d8716250779f413aa5594e93dc2624b1267613afc26061e3948640b013f098ce",
+      "mode": 420
+    },
+    {
+      "path": "src/host_services.c",
+      "preimage_sha256": "b290bacf02d1cbf8bcf88f3a4655bd0ad1dd7f3811641cf66f274a9b5da49bfe",
+      "sha256": "550fed20fc6505015731ce642812216972dda901fe3547b22440e8997c95dbaa",
+      "mode": 420
+    },
+    {
+      "path": "tests/fixtures/extended80_cbrt_vectors.h",
+      "preimage_sha256": null,
+      "sha256": "c65a9a470a9ac151d18c2f7748ec63dfe4ce6c4abe41afb5280ccd655e770f93",
+      "mode": 420
+    },
+    {
+      "path": "tests/generate_extended80_cbrt_vectors.py",
+      "preimage_sha256": null,
+      "sha256": "13a9690e21add7ba3fb6f706105490b86bd0241d7a59b3b24517799ff35c3674",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_build_cmake.py",
+      "preimage_sha256": "844f1f977b04ce899daf376ace029fce830750f748d7644e866e60914432cad0",
+      "sha256": "c44d4e5f9d2c2c6f6b1b2def7beead403ff79b5213a63cdeaa8404b7ee85e35b",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_algebra.c",
+      "preimage_sha256": null,
+      "sha256": "ec64b0313db11d02022b1fed8db678fb3e1483657ac12809851e383e19994d7c",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_status.c",
+      "preimage_sha256": null,
+      "sha256": "ca3272fa8a8e515c688b2c18f90339cb961caee7cdba5cac6ed3edb4eb83b408",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_extended.py",
+      "preimage_sha256": "2166369abe6da2f7063b0a43e688d70218cf188006ef75b6143f70f45efb7dc6",
+      "sha256": "ac7426316fd5d709d020356fab5a878ad711617a36fe86e70340275a4f97f600",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_ldouble_host.c",
+      "preimage_sha256": "80f5e8d366e788c6e047001b95323544cc2d68a2d4a84a1c04d01c1b97ba2736",
+      "sha256": "9a48adad423652127e257872f21ebf046dcdfc970f963d9b71f4e43b010d53c1",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_windows_vs2022.py",
+      "preimage_sha256": "4e69f4746ddda3658b471d479578a5edcd7faec2d22c6a626dcf3de7ce5af3c3",
+      "sha256": "9799c2d09bfccaf819d5bcc912e4c278662fb3fdfe4ecb664589d215a7ad17f1",
+      "mode": 420
+    },
+    {
+      "path": "tools/build_cmake.py",
+      "preimage_sha256": "e6bc1aeffb0a6e4fe4063d8db7e63b24706d925e91f1644c3ea8ae5f6a0dbdef",
+      "sha256": "064f696e3cef2601e3bdc3c922e9935ec08399c524476a875fc57f2b02404865",
+      "mode": 493
+    },
+    {
+      "path": "tools/native_evidence.py",
+      "preimage_sha256": "ded56ca024974b45b16c682b6eddb61224dce03468b40706f84e296ebfa04167",
+      "sha256": "4971d5a4a432cfc6f51cdd4fd39a39da599b8828b64893df2899f84fd18a7c68",
+      "mode": 420
+    },
+    {
+      "path": "tools/windows_vs2022.py",
+      "preimage_sha256": "3ec6c54db8269223d7b37586cc1411b8bb3b53f9f0891d4e440480ac513ac582",
+      "sha256": "0c1f271ed08cc27bd12aaaad8e8460e78327e070923f6717470a0801f3c5ed05",
+      "mode": 420
+    },
+    {
+      "path": "windows/CMotive-Interpreter.vcxproj",
+      "preimage_sha256": "90d374998eedc3738d5c82e3221c52bdd1b32e2cd53619e4bb17273448e2a63d",
+      "sha256": "ae049e27b0f17a04e91f8328aaaebee219fa6b6d2cfa97cb3498c6f1d9259d4b",
+      "mode": 420
+    },
+    {
+      "path": "windows/README.md",
+      "preimage_sha256": "b7c5c2d938faef6a4acc0c943d99145c0ff0a35cd3b55c0796e40866aa3813ae",
+      "sha256": "f6db42640c5b31fdce7efef13ef181e697dbe4c04b6086e2392676f5ed2962b1",
+      "mode": 420
+    }
+  ],
+  "scope": "Cumulative P70-72: deterministic status and host exception mapping; exact cube root; restricted exp2/log2; experimental profile selection through universal launchers and VS solution, isolated output directories, effective profile receipt validation, mandatory experimental CTest and installed consumer.",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "validation": {
+    "linux_default_full_provider_ctest": {
+      "count": 26,
+      "sha256": "ea60b17717241656591de0ef3cc11922be1050331d43cb43496de7237cb358f2",
+      "names": [
+        "platform",
+        "secure_transport_helpers",
+        "native_launch",
+        "parrot_integer_opcodes",
+        "parrot_bridge",
+        "extended80_portable",
+        "extended80_parse",
+        "extended80_format",
+        "extended80_fma",
+        "extended80_integral",
+        "extended80_decimal",
+        "extended80_hex",
+        "extended80_sqrt_rem",
+        "extended80_status",
+        "extended80_algebra",
+        "extended_carrier",
+        "extended_bridge",
+        "format_bridge",
+        "parrot_bridge_lifetime",
+        "parrot_lifetime_paths",
+        "parrot_offsets",
+        "parrot_random",
+        "parrot_alarm",
+        "parrot_callback",
+        "exz",
+        "compiler_fuzz"
+      ]
+    },
+    "linux_native_universal_wrappers": {
+      "experimental": {
+        "ctest": {
+          "count": 27,
+          "sha256": "c58bae67682c4331fb5c104bd81e2650d23eebed6589d5941405d9db3c15f033",
+          "names": [
+            "platform",
+            "native_launch",
+            "parrot_integer_opcodes",
+            "parrot_bridge",
+            "extended80_portable",
+            "extended80_parse",
+            "extended80_format",
+            "extended80_fma",
+            "extended80_integral",
+            "extended80_decimal",
+            "extended80_hex",
+            "extended80_sqrt_rem",
+            "extended80_status",
+            "extended80_algebra",
+            "extended_carrier",
+            "portable_ldouble_host",
+            "portable_ldouble_vm",
+            "extended_bridge",
+            "format_bridge",
+            "parrot_bridge_lifetime",
+            "parrot_lifetime_paths",
+            "parrot_offsets",
+            "parrot_random",
+            "parrot_alarm",
+            "parrot_callback",
+            "exz",
+            "compiler_fuzz"
+          ]
+        },
+        "commands": 12,
+        "receipt_sha256": "6067fe69afe7a21fc3cb8a59d71326a6daf0d2380148e01ac7029cca5c971c02",
+        "ldouble": {
+          "requested_experimental": true,
+          "effective_profile": "PORTABLE_BINARY80_EXPERIMENTAL",
+          "cmake_config_sha256": "b4eaeee3206d8b001d6ab008333388fa29f6b04ec8f9ab3611a3656b92308891",
+          "cmake_config": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/portable-binary80/run-9zybgv3n/cmake/cmotive-native-config.json",
+          "production_qualified": false
+        },
+        "installed_standard_library_smoke": "PASS",
+        "installed_portable_ldouble_smoke": {
+          "source_sha256": "cc977dac71ff32682b440741455fe9111be7f05cd53dbf201450dcd5660d247b",
+          "image_sha256": "788e7d0f6a829c892a5ac77d7a92c04321b0b3ca5802074bf5ffb4f610512bb1",
+          "executed_exit": 0,
+          "scope": "experimental smoke, not qualification"
+        }
+      },
+      "default": {
+        "ctest": {
+          "count": 25,
+          "sha256": "4accee404c6b7a04008124cd45d785caee097a7d088f262f1cc6cfb7c6931e0c",
+          "names": [
+            "platform",
+            "native_launch",
+            "parrot_integer_opcodes",
+            "parrot_bridge",
+            "extended80_portable",
+            "extended80_parse",
+            "extended80_format",
+            "extended80_fma",
+            "extended80_integral",
+            "extended80_decimal",
+            "extended80_hex",
+            "extended80_sqrt_rem",
+            "extended80_status",
+            "extended80_algebra",
+            "extended_carrier",
+            "extended_bridge",
+            "format_bridge",
+            "parrot_bridge_lifetime",
+            "parrot_lifetime_paths",
+            "parrot_offsets",
+            "parrot_random",
+            "parrot_alarm",
+            "parrot_callback",
+            "exz",
+            "compiler_fuzz"
+          ]
+        },
+        "commands": 10,
+        "receipt_sha256": "e0afff7c8095468ac213e23d984b9a3ca9e07898ecaa7db9ca4bc48ba0d92ebb",
+        "ldouble": {
+          "requested_experimental": false,
+          "effective_profile": "PLATFORM_DEFAULT",
+          "cmake_config_sha256": "a7bcc9438f46ae698890ece2adbc50d7bedb6fe30549970aff68dc506d358388",
+          "cmake_config": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/cmake/cmotive-native-config.json",
+          "production_qualified": false
+        },
+        "installed_standard_library_smoke": "PASS",
+        "installed_portable_ldouble_smoke": null
+      }
+    },
+    "python_metadata_and_evidence_suites": {
+      "windows-metadata": 22,
+      "launcher-tests": 20,
+      "release-evidence": 60,
+      "native-evidence": 50
+    },
+    "overlay_replay_both_fingerprints": true,
+    "production_ready": false,
+    "strict_native_status": "NOT_RUN_EXACT_SOURCE"
+  },
+  "limits": [
+    "Native Linux x64 default full-provider CMake and core installer/smoke only; no strict current source qualification, no cross-target/native other host credit.",
+    "Windows metadata tests cover four architectures and four configurations, VS 2022/2026 layouts and toolsets, not actual native builds; Windows remains core-only.",
+    "Experimental binary80 profile is opt-in; no general transcendental, non-RNE, full libc errno/fenv, provider or extended precision parity. No transfer of historical P59 strict proof.",
+    "P70/P71 simulated ABI and sanitizer checks were on their exact earlier source; no LSan pass. Current full sanitizer, race, reproducible build and release gates remain.",
+    "A first P72 metadata validation attempt failed due to a missing helper reference; fixed before successful reruns. Failure logs retained."
+  ],
+  "proof_hashes": {
+    "default-full-build.log": "8a370dc67b05c8e8778c858d4940a89d8034082c990fc5ca50a5ff6fedf5b989",
+    "installed-portable-smoke.CMOT": "cc977dac71ff32682b440741455fe9111be7f05cd53dbf201450dcd5660d247b",
+    "default-full-configure.log": "5f4f084b59277e9ca70989dd1f96ea62e1d1c71c90f7bb1bc8ccbad78536d868",
+    "experimental-wrapper.log": "ea4b8fd01dd139a465f25f6e49b2777cdc85d6628d6a9b2075a8ce441f192bb4",
+    "default-full-ctest.log": "a26fa133bdf5823f68e6b54c165db8b71bda4ce9346b245807437a2fa1f60ffe",
+    "default-full-ctest.xml": "ea60b17717241656591de0ef3cc11922be1050331d43cb43496de7237cb358f2",
+    "launcher-tests.log": "9d24fb0af9a77e05d3a76a49df7c6bb352fd063c6be19bd1dbedb48a2e8d4efe",
+    "experimental-wrapper-initial-failure.log": "418dd04ebe26562e31d4cccd067e4e1ea5d6308e27f3c2606e0ca532c056c04f",
+    "installed-portable-smoke.exz": "788e7d0f6a829c892a5ac77d7a92c04321b0b3ca5802074bf5ffb4f610512bb1",
+    "default-wrapper.log": "0b92cd9bc88a2d16c8a2d2b174aaed55435f11ed820247e8d1d1c924922dd7f0",
+    "experimental-initial-failure-receipt.json": "79b7853ca252070b7235bd658cd31b403bf4dd39a55e74a686abff4c94ccba2b",
+    "release-evidence.log": "e8313f93f30fb430d9ceca99ffe01297e6cbe2c87bafad1ecfcaa828ceffeb2a",
+    "windows-metadata-initial-failure.log": "01f3d22a59eb8adf22556f9755bc0cf2167eebcc3a0ca81fc2b09e3265276d68",
+    "native-evidence.log": "93de95ea8b824b3eb63cde68ee7f39d917db95e47906d59507c505e600e04f3a",
+    "windows-metadata.log": "f0a0a08dd7a55c84e578a6bab8410696e72ddcc8310fb8d0e21a26948c4aca0f",
+    "experimental/07.log": "db88f6ca499c50bad82d9e5b52d04cec863182b2ee4265795f096ba83c630109",
+    "experimental/10.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experimental/ctest.xml": "c58bae67682c4331fb5c104bd81e2650d23eebed6589d5941405d9db3c15f033",
+    "experimental/11.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experimental/build-receipt.json": "6067fe69afe7a21fc3cb8a59d71326a6daf0d2380148e01ac7029cca5c971c02",
+    "experimental/01.log": "2e61c33c4194e3b0927bd34aa0b087174c57cf7c7b262822a077cb554fa2ca3b",
+    "experimental/04.log": "f572268d2498b8936134aeca46a09b555dc37962689fc57c9f540de8ab152409",
+    "experimental/09.log": "dfc67b9a728fa5127fb5681423ce8570662efd18e76b61fee6bafa300c6ff1a6",
+    "experimental/cmotive-native-config.json": "b4eaeee3206d8b001d6ab008333388fa29f6b04ec8f9ab3611a3656b92308891",
+    "experimental/06.log": "3f9530ac0a3065af2dac0e1c824c53e27659b211d78247029cc93757c5df93a4",
+    "experimental/00.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experimental/05.log": "0b3e7b2c4293911d4df1fc53729707f3ca60b75fcbf155cb05f7572b140033e7",
+    "experimental/02.log": "081aef56ce2ec2aba554bea7fbb575fc21dbe3ed809c8a2bb7db2eaa312d76d0",
+    "experimental/08.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experimental/03.log": "fcaac14e31f0f422fd31eef189cd750407e4582bbc8e40c0e77361741033c9bf",
+    "default/07.log": "db88f6ca499c50bad82d9e5b52d04cec863182b2ee4265795f096ba83c630109",
+    "default/ctest.xml": "4accee404c6b7a04008124cd45d785caee097a7d088f262f1cc6cfb7c6931e0c",
+    "default/build-receipt.json": "e0afff7c8095468ac213e23d984b9a3ca9e07898ecaa7db9ca4bc48ba0d92ebb",
+    "default/01.log": "2e61c33c4194e3b0927bd34aa0b087174c57cf7c7b262822a077cb554fa2ca3b",
+    "default/04.log": "5868414e2ad947fa6d6237f5cab7893fd57a8182ccca1b95feaaac5d91e49bc5",
+    "default/09.log": "dfc67b9a728fa5127fb5681423ce8570662efd18e76b61fee6bafa300c6ff1a6",
+    "default/cmotive-native-config.json": "a7bcc9438f46ae698890ece2adbc50d7bedb6fe30549970aff68dc506d358388",
+    "default/06.log": "3f9530ac0a3065af2dac0e1c824c53e27659b211d78247029cc93757c5df93a4",
+    "default/00.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "default/05.log": "7d67b56760976ec4ee53a2d433f6b77e09d27e24d029f881bcf28d4d17896fdf",
+    "default/02.log": "6111f1b162de2b5e2806ad1caf268e9e511f076faa3efea53d851a7cda159739",
+    "default/08.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "default/03.log": "6bc3b9c38160347bc4498875cffb3884d4a6a9ecc993ac8f42465c24f6f1497f"
+  },
+  "overlay_sha256": "d927ceb841fb5c325bb55d04e11544696a26f601416a4c69f7d83ee3ccdc47e4"
+}

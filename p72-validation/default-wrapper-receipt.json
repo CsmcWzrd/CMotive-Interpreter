@@ -1,0 +1,200 @@
+{
+  "format": 1,
+  "status": "NATIVE_CMAKE_BUILD_AND_SMOKE_COMPLETED_NOT_QUALIFIED",
+  "production_ready": false,
+  "native_platform_qualified": false,
+  "started_utc": "2026-12-24T09:44:35.060861+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/cc",
+        "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/machine.c",
+        "-o",
+        "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/machine"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/00.log",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/machine"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/01.log",
+      "exit": 0,
+      "log_sha256": "2e61c33c4194e3b0927bd34aa0b087174c57cf7c7b262822a077cb554fa2ca3b"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/build-tools/cmake-3.31.10/cmake/data/bin/cmake",
+        "-S",
+        "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project",
+        "-B",
+        "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/cmake",
+        "-DCMAKE_C_COMPILER:FILEPATH=/usr/bin/cc",
+        "-DCMAKE_BUILD_TYPE:STRING=Release",
+        "-DCMOTIVE_ENABLE_TESTS=ON",
+        "-DCMOTIVE_ENABLE_NETWORK=OFF",
+        "-DCMOTIVE_EXPERIMENTAL_PORTABLE_LDOUBLE:BOOL=OFF",
+        "-DPARROT_SOURCE_DIR:PATH=/workspace/scratch/91d2091f9332/recovery/p59-pinned-imcc-integration/parrot-source/parrot-master",
+        "-DPARROT_LIBRARY:FILEPATH=/workspace/scratch/91d2091f9332/recovery/p59-pinned-imcc-integration/parrot-source/parrot-master/blib/lib/libparrot.so.8.2.0",
+        "-DPARROT_RUNTIME:FILEPATH=/workspace/scratch/91d2091f9332/recovery/p59-pinned-imcc-integration/parrot-source/parrot-master/blib/lib/libparrot.so.8.2.0",
+        "-DCMOTIVE_WINDOWS_COMPILE_ONLY=OFF",
+        "-DCMOTIVE_ALLOW_LZMA_ABI_SHIM=OFF",
+        "-DLIBLZMA_INCLUDE_DIR:PATH=/workspace/scratch/91d2091f9332/recovery/p44-cmake-abi-shim-gate/project/build/unified-unix/Linux/x64/Release/full/run-kbhegaok/xz-install/include",
+        "-DLIBLZMA_LIBRARY:FILEPATH=/workspace/scratch/91d2091f9332/recovery/p44-cmake-abi-shim-gate/project/build/unified-unix/Linux/x64/Release/full/run-kbhegaok/xz-install/lib/liblzma.a",
+        "-DCMOTIVE_LZMA_STATIC:BOOL=ON"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/02.log",
+      "exit": 0,
+      "log_sha256": "6111f1b162de2b5e2806ad1caf268e9e511f076faa3efea53d851a7cda159739"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/build-tools/cmake-3.31.10/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/cmake",
+        "--config",
+        "Release",
+        "--parallel",
+        "4"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/03.log",
+      "exit": 0,
+      "log_sha256": "6bc3b9c38160347bc4498875cffb3884d4a6a9ecc993ac8f42465c24f6f1497f"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/build-tools/cmake-3.31.10/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/cmake",
+        "-C",
+        "Release",
+        "--output-on-failure",
+        "--no-tests=error",
+        "--output-junit",
+        "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/ctest.xml"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/04.log",
+      "exit": 0,
+      "log_sha256": "5868414e2ad947fa6d6237f5cab7893fd57a8182ccca1b95feaaac5d91e49bc5"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/build-tools/cmake-3.31.10/cmake/data/bin/cmake",
+        "--install",
+        "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/cmake",
+        "--config",
+        "Release",
+        "--prefix",
+        "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/stage"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/05.log",
+      "exit": 0,
+      "log_sha256": "7d67b56760976ec4ee53a2d433f6b77e09d27e24d029f881bcf28d4d17896fdf"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/stage/bin/CMotive",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/06.log",
+      "exit": 0,
+      "log_sha256": "3f9530ac0a3065af2dac0e1c824c53e27659b211d78247029cc93757c5df93a4"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/stage/bin/CMotiveBCC",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/07.log",
+      "exit": 0,
+      "log_sha256": "db88f6ca499c50bad82d9e5b52d04cec863182b2ee4265795f096ba83c630109"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/stage/bin/CMotiveBCC",
+        "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/examples/sample-example.CMOT",
+        "--link",
+        "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/stage/share/cmotive/stdlib/CMotiveAndObjective.exz",
+        "-o",
+        "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/smoke working directory/sample.exz"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/smoke working directory",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/08.log",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/stage/bin/CMotive",
+        "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/smoke working directory/sample.exz"
+      ],
+      "cwd": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/smoke working directory",
+      "log": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/09.log",
+      "exit": 0,
+      "log_sha256": "dfc67b9a728fa5127fb5681423ce8570662efd18e76b61fee6bafa300c6ff1a6"
+    }
+  ],
+  "system": "Linux",
+  "architecture": "x64",
+  "configuration": "Release",
+  "profile": "core",
+  "native_execution": true,
+  "experimental_portable_ldouble_requested": false,
+  "linux_lzma_abi_shim_requested": false,
+  "apache_requested": false,
+  "native_provider_build_tools_requested": false,
+  "compiler_probe": "x64",
+  "lzma": {
+    "mode": "explicit-sdk",
+    "source_built_this_run": false,
+    "cmake_options": [
+      "-DLIBLZMA_INCLUDE_DIR:PATH=/workspace/scratch/91d2091f9332/recovery/p44-cmake-abi-shim-gate/project/build/unified-unix/Linux/x64/Release/full/run-kbhegaok/xz-install/include",
+      "-DLIBLZMA_LIBRARY:FILEPATH=/workspace/scratch/91d2091f9332/recovery/p44-cmake-abi-shim-gate/project/build/unified-unix/Linux/x64/Release/full/run-kbhegaok/xz-install/lib/liblzma.a",
+      "-DCMOTIVE_LZMA_STATIC:BOOL=ON"
+    ]
+  },
+  "parrot": {
+    "source": "/workspace/scratch/91d2091f9332/recovery/p59-pinned-imcc-integration/parrot-source/parrot-master",
+    "runtime": "/workspace/scratch/91d2091f9332/recovery/p59-pinned-imcc-integration/parrot-source/parrot-master/blib/lib/libparrot.so.8.2.0",
+    "runtime_sha256": "1d8b4d66a59e15054bc4b082012746c477a3f7090749b4659ee210440747f31b",
+    "source_built_this_run": false
+  },
+  "network_sdk": null,
+  "ldouble": {
+    "requested_experimental": false,
+    "effective_profile": "PLATFORM_DEFAULT",
+    "cmake_config_sha256": "a7bcc9438f46ae698890ece2adbc50d7bedb6fe30549970aff68dc506d358388",
+    "cmake_config": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/cmake/cmotive-native-config.json",
+    "production_qualified": false
+  },
+  "ctest": {
+    "executed_passed": 25,
+    "skipped": [],
+    "total": 25
+  },
+  "installed_example": {
+    "archive_sha256": "2adf0a5bee2c15bc052f77812e64545648c44e9b6c2e6622e09924d3002bea4a",
+    "expected_output_verified": true
+  },
+  "stage": "/workspace/scratch/91d2091f9332/recovery/p72-experimental-launcher/project/build/unified-unix/Linux/x64/Release/core/run-u5wgnp9x/stage",
+  "artifacts": {
+    "bin/CMotive": "02b956507a2edbf98a30b2a0d313f0eea7d054129958dbfd9052cc90821e8b9e",
+    "bin/CMotiveBCC": "0e727ba9f9d78e1bf89714752b29e8b3617a6098e104224676b74cbcb54ce9da",
+    "libexec/CMotive.exz": "6c03499d888e9730f640ef0e36343d067f340bb69e06b48317381786cd57124e",
+    "libexec/CMotiveBCC.exz": "8814e3ee253e95c3780912dbc75e1dcf64e7004fa878b48e66801c455f6e4d47",
+    "share/cmotive/stdlib/CMotiveAndObjective.exz": "fee7f4dbaf1694b1959244d9be8c029fbc8506723802c26b781ce5c760d51656",
+    "share/cmotive/stdlib/Sys.exz": "e995616953d0803ebf158471e2fd1d4c797d950a5f5cf531a999a0bf40d1570f",
+    "share/cmotive/stdlib/SysSTL.exz": "2f0f14c80c6ce5acec159e3b82c6fa8dd9ba5b5b307a0105fe6f066896a256f4"
+  },
+  "finished_utc": "2026-12-24T09:45:03.793665+00:00"
+}

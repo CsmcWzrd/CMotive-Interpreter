@@ -58,6 +58,26 @@ int cm_ext80_fdim(cm_ext80 lhs,cm_ext80 rhs,cm_ext80 *out);
 int cm_ext80_logb(cm_ext80 value,cm_ext80 *out);
 /* Exact elementary services, nearest-even square root and IEEE remainder. */
 int cm_ext80_sqrt(cm_ext80 value,cm_ext80 *out);
+int cm_ext80_cbrt(cm_ext80 value,cm_ext80 *out);
 int cm_ext80_fmod(cm_ext80 lhs,cm_ext80 rhs,cm_ext80 *out);
 int cm_ext80_remainder(cm_ext80 lhs,cm_ext80 rhs,cm_ext80 *out);
+/* Software exception bits, never native FE_* or errno constants.
+ * RNE, tininess after rounding, quiet-only input NaNs. A failed call
+ * (including language-level divide by zero) changes neither output. */
+enum cm_ext80_exception {
+    CM_EXT80_INVALID=1, CM_EXT80_DIVBYZERO=2, CM_EXT80_OVERFLOW=4,
+    CM_EXT80_UNDERFLOW=8, CM_EXT80_INEXACT=16
+};
+enum cm_ext80_error { CM_EXT80_ERROR_NONE=0, CM_EXT80_ERROR_DOMAIN, CM_EXT80_ERROR_RANGE };
+typedef struct cm_ext80_status { unsigned exceptions; enum cm_ext80_error error; } cm_ext80_status;
+enum cm_ext80_operation {
+    CM_EXT80_ADD, CM_EXT80_SUB, CM_EXT80_MUL, CM_EXT80_DIV, CM_EXT80_SCALE,
+    CM_EXT80_FMA, CM_EXT80_SQRT, CM_EXT80_FMOD, CM_EXT80_REMAINDER,
+    CM_EXT80_CEILING, CM_EXT80_FLOORING, CM_EXT80_TRUNC, CM_EXT80_ROUND,
+    CM_EXT80_RINT, CM_EXT80_NEARBYINT, CM_EXT80_ABS, CM_EXT80_COPYSIGN,
+    CM_EXT80_NEXTAFTER, CM_EXT80_FMIN, CM_EXT80_FMAX, CM_EXT80_FDIM, CM_EXT80_LOGB,
+    CM_EXT80_CBRT, CM_EXT80_EXP2_INTEGER, CM_EXT80_LOG2_POWER
+};
+int cm_ext80_execute(enum cm_ext80_operation op,cm_ext80 a,cm_ext80 b,cm_ext80 c,
+                     int32_t n,cm_ext80 *out,cm_ext80_status *status);
 #endif

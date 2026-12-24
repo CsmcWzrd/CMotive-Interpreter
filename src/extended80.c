@@ -213,21 +213,26 @@ static int is_nan80(cm_ext80 v){return exponent80(v)==E80&&(v.significand&F80);}
 static int is_inf80(cm_ext80 v){return exponent80(v)==E80&&v.significand==I80;}
 static cm_ext80 infinity80(int neg){return create(I80,E80,neg);}
 static cm_ext80 invalid_nan80(void){return create(I80|Q80,E80,0);}
-static cm_ext80 normalize_round(wide80 v,int exp,int neg){
+static cm_ext80 normalize_round(wide80 v,int exp,int neg,unsigned *flags){
     const int min_exp=1-BIAS80;
     unsigned field;
     if(!v.hi&&!v.lo)return create(0,0,neg);
     while(!(v.hi&I80)&&exp>min_exp){v=shift_left_one(v);--exp;}
     if(exp<min_exp){v=shift_right_jam(v,(unsigned)(min_exp-exp));exp=min_exp;}
+    if(v.lo&&flags)*flags|=CM_EXT80_INEXACT;
     if(v.lo>I80||(v.lo==I80&&(v.hi&1))){
         if(++v.hi==0){v.hi=I80;++exp;}
     }
-    if(exp>BIAS80)return infinity80(neg);
-    if(!v.hi)return create(0,0,neg);
+    if(exp>BIAS80){
+        if(flags)*flags|=CM_EXT80_OVERFLOW|CM_EXT80_INEXACT;
+        return infinity80(neg);
+    }
     field=v.hi&I80?(unsigned)(exp+BIAS80):0;
+    if(!field&&flags&&(*flags&CM_EXT80_INEXACT))*flags|=CM_EXT80_UNDERFLOW;
+    if(!v.hi)return create(0,0,neg);
     return create(v.hi,field,neg);
 }
-int cm_ext80_add(cm_ext80 a,cm_ext80 b,cm_ext80 *out){
+static int add_impl(cm_ext80 a,cm_ext80 b,cm_ext80 *out,unsigned *flags){
     wide80 x,y,z;int exp,be,neg,carry=0;
     if(!out||!cm_ext80_valid(a)||!cm_ext80_valid(b))return 0;
     if(is_nan80(a)){*out=a;return 1;}
@@ -255,14 +260,14 @@ int cm_ext80_add(cm_ext80 a,cm_ext80 b,cm_ext80 *out){
         z=wide_sub(x,y);
         if(!z.hi&&!z.lo){*out=create(0,0,0);return 1;}
     }
-    *out=normalize_round(z,exp,neg);return 1;
+    *out=normalize_round(z,exp,neg,flags);return 1;
 }
-int cm_ext80_sub(cm_ext80 a,cm_ext80 b,cm_ext80 *out){
+static int sub_impl(cm_ext80 a,cm_ext80 b,cm_ext80 *out,unsigned *flags){
     if(!cm_ext80_valid(b))return 0;
     b.sign_exponent^=S80;
-    return cm_ext80_add(a,b,out);
+    return add_impl(a,b,out,flags);
 }
-int cm_ext80_mul(cm_ext80 a,cm_ext80 b,cm_ext80 *out){
+static int mul_impl(cm_ext80 a,cm_ext80 b,cm_ext80 *out,unsigned *flags){
     int neg;
     if(!out||!cm_ext80_valid(a)||!cm_ext80_valid(b))return 0;
     if(is_nan80(a)){*out=a;return 1;}
@@ -273,7 +278,7 @@ int cm_ext80_mul(cm_ext80 a,cm_ext80 b,cm_ext80 *out){
         return 1;
     }
     if(!a.significand||!b.significand){*out=create(0,0,neg);return 1;}
-    *out=normalize_round(wide_mul(a.significand,b.significand),effective_exp(a)+effective_exp(b)+1,neg);
+    *out=normalize_round(wide_mul(a.significand,b.significand),effective_exp(a)+effective_exp(b)+1,neg,flags);
     return 1;
 }
 /* Generate another quotient bit with a 65-bit conceptual doubled
@@ -285,7 +290,7 @@ static unsigned quotient_bit(uint64_t *rem,uint64_t divisor){
     if(carry||v>=divisor){*rem=v-divisor;return 1;}
     *rem=v;return 0;
 }
-int cm_ext80_div(cm_ext80 a,cm_ext80 b,cm_ext80 *out){
+static int div_impl(cm_ext80 a,cm_ext80 b,cm_ext80 *out,unsigned *flags){
     uint64_t numerator,divisor,remainder;
     wide80 result={I80,0};int n,exp,be,neg;
     if(!out||!cm_ext80_valid(a)||!cm_ext80_valid(b)||!b.significand)return 0;
@@ -304,20 +309,20 @@ int cm_ext80_div(cm_ext80 a,cm_ext80 b,cm_ext80 *out){
     for(n=62;n>=0;--n)result.hi|=(uint64_t)quotient_bit(&remainder,divisor)<<n;
     for(n=63;n>=0;--n)result.lo|=(uint64_t)quotient_bit(&remainder,divisor)<<n;
     if(remainder)result.lo|=1;
-    *out=normalize_round(result,exp,neg);return 1;
+    *out=normalize_round(result,exp,neg,flags);return 1;
 }
 
 /* Scaling uses exact binary exponent adjustment, with a single nearest-even
  * rounding at the subnormal boundary. Use int64_t for hostile int32 exponents. */
-int cm_ext80_scalbn(cm_ext80 v,int32_t n,cm_ext80 *out) {
+static int scalbn_impl(cm_ext80 v,int32_t n,cm_ext80 *out,unsigned *flags) {
     int64_t exp;
     if(!out||!cm_ext80_valid(v))return 0;
     if(!v.significand||exponent80(v)==E80){*out=v;return 1;}
     exp=(int64_t)effective_exp(v)+n;
     while(!(v.significand&I80)){v.significand<<=1;--exp;}
-    if(exp>BIAS80){*out=infinity80(negative80(v));return 1;}
-    if(exp<1-BIAS80-64){*out=create(0,0,negative80(v));return 1;}
-    *out=normalize_round((wide80){v.significand,0},(int)exp,negative80(v));return 1;
+    if(exp>BIAS80){if(flags)*flags|=CM_EXT80_OVERFLOW|CM_EXT80_INEXACT;*out=infinity80(negative80(v));return 1;}
+    if(exp<1-BIAS80-64){if(flags)*flags|=CM_EXT80_UNDERFLOW|CM_EXT80_INEXACT;*out=create(0,0,negative80(v));return 1;}
+    *out=normalize_round((wide80){v.significand,0},(int)exp,negative80(v),flags);return 1;
 }
 
 /* Fused multiply-add: retain the exact 128-bit product, and a third 64-bit
@@ -363,7 +368,7 @@ static wide192 w192_sub(wide192 a,wide192 b) {
     r.mid=mid-borrow;borrow=a.mid<b.mid||r.mid>mid;
     r.hi=a.hi-b.hi-borrow;return r;
 }
-int cm_ext80_fma(cm_ext80 a,cm_ext80 b,cm_ext80 c,cm_ext80 *out) {
+static int fma_impl(cm_ext80 a,cm_ext80 b,cm_ext80 c,cm_ext80 *out,unsigned *flags) {
     wide80 product;wide192 x,y,z;int exp,ce,negative,cn,carry=0;
     if(!out||!cm_ext80_valid(a)||!cm_ext80_valid(b)||!cm_ext80_valid(c))return 0;
     if(is_nan80(a)){*out=a;return 1;}
@@ -381,7 +386,7 @@ int cm_ext80_fma(cm_ext80 a,cm_ext80 b,cm_ext80 c,cm_ext80 *out) {
     product=wide_mul(a.significand,b.significand);
     exp=effective_exp(a)+effective_exp(b)+1;
     while(!(product.hi&I80)){product=shift_left_one(product);--exp;}
-    if(!c.significand){*out=normalize_round(product,exp,negative);return 1;}
+    if(!c.significand){*out=normalize_round(product,exp,negative,flags);return 1;}
     x=(wide192){product.hi,product.lo,0};y=(wide192){c.significand,0,0};
     ce=effective_exp(c);
     while(!(y.hi&I80)){y=w192_left_one(y);--ce;}
@@ -399,7 +404,7 @@ int cm_ext80_fma(cm_ext80 a,cm_ext80 b,cm_ext80 c,cm_ext80 *out) {
     /* Normalize full precision before jamming bottom word: cancellation
      * may expose bits from the exact product's low word. */
     while(!(z.hi&I80)){z=w192_left_one(z);--exp;}
-    *out=normalize_round((wide80){z.hi,z.mid|(z.lo!=0)},exp,negative);return 1;
+    *out=normalize_round((wide80){z.hi,z.mid|(z.lo!=0)},exp,negative,flags);return 1;
 }
 
 /* Explicit rounding modes keep behavior independent of the host's native
@@ -489,7 +494,7 @@ int cm_ext80_logb(cm_ext80 v,cm_ext80 *out){
 static int wide_cmp(wide80 a,wide80 b){
     return a.hi>b.hi?1:a.hi<b.hi?-1:a.lo>b.lo?1:a.lo<b.lo?-1:0;
 }
-int cm_ext80_sqrt(cm_ext80 v,cm_ext80 *out){
+static int sqrt_impl(cm_ext80 v,cm_ext80 *out,unsigned *flags){
     wide80 radicand,remainder;uint64_t root=0,candidate,s;int exponent,half,parity,i;
     if(!out||!cm_ext80_valid(v))return 0;
     if(is_nan80(v)||!v.significand){*out=v;return 1;}
@@ -505,6 +510,7 @@ int cm_ext80_sqrt(cm_ext80 v,cm_ext80 *out){
         if(wide_cmp(wide_mul(candidate,candidate),radicand)<=0)root=candidate;
     }
     remainder=wide_sub(radicand,wide_mul(root,root));
+    if(flags&&(remainder.hi||remainder.lo))*flags|=CM_EXT80_INEXACT;
     if(remainder.hi||remainder.lo>root){
         if(++root==0){root=I80;++half;}
     }
@@ -539,7 +545,141 @@ static int binary_remainder(cm_ext80 a,cm_ext80 b,int nearest,cm_ext80 *out){
         rem<<=1;odd=carry||rem>=bs;if(odd)rem-=bs;
     }
     if(nearest&&rem&&(rem>bs-rem||(rem==bs-rem&&odd))){rem=bs-rem;negative=!negative;}
-    *out=normalize_round((wide80){rem,0},be,negative);return 1;
+    *out=normalize_round((wide80){rem,0},be,negative,NULL);return 1;
 }
 int cm_ext80_fmod(cm_ext80 a,cm_ext80 b,cm_ext80 *out){return binary_remainder(a,b,0,out);}
 int cm_ext80_remainder(cm_ext80 a,cm_ext80 b,cm_ext80 *out){return binary_remainder(a,b,1,out);}
+
+int cm_ext80_add(cm_ext80 a,cm_ext80 b,cm_ext80 *out){return add_impl(a,b,out,NULL);}
+int cm_ext80_sub(cm_ext80 a,cm_ext80 b,cm_ext80 *out){return sub_impl(a,b,out,NULL);}
+int cm_ext80_mul(cm_ext80 a,cm_ext80 b,cm_ext80 *out){return mul_impl(a,b,out,NULL);}
+int cm_ext80_div(cm_ext80 a,cm_ext80 b,cm_ext80 *out){return div_impl(a,b,out,NULL);}
+int cm_ext80_scalbn(cm_ext80 v,int32_t n,cm_ext80 *out){return scalbn_impl(v,n,out,NULL);}
+int cm_ext80_fma(cm_ext80 a,cm_ext80 b,cm_ext80 c,cm_ext80 *out){return fma_impl(a,b,c,out,NULL);}
+int cm_ext80_sqrt(cm_ext80 v,cm_ext80 *out){return sqrt_impl(v,out,NULL);}
+/* Exact integer cube-root rounding. With s a normalized 64-bit
+ * significand and e=3q+r, cube the target significand to solve
+ * root^3 = s * 2^(126+r). All intermediates fit in three 64-bit words.
+ * Compare 8*(radicand-root^3) to 12*root^2+6*root+1, avoiding both
+ * double rounding and a native floating-point dependency. */
+static wide192 cube64(uint64_t v){
+    wide80 square=wide_mul(v,v),lo=wide_mul(square.lo,v),hi=wide_mul(square.hi,v);
+    uint64_t mid=hi.lo+lo.hi;
+    return (wide192){hi.hi+(mid<hi.lo),mid,lo.lo};
+}
+static wide192 w192_lshift(wide192 a,unsigned n){while(n--)a=w192_left_one(a);return a;}
+static int cbrt_impl(cm_ext80 v,cm_ext80 *out,unsigned *flags){
+    uint64_t s,root=0,candidate;int e,q,r,i,carry;
+    wide192 radicand,rem,square,base,threshold;wide80 sq;
+    if(!out||!cm_ext80_valid(v))return 0;
+    if(!v.significand||exponent80(v)==E80){*out=v;return 1;}
+    s=v.significand;e=effective_exp(v);
+    while(!(s&I80)){s<<=1;--e;}
+    q=e/3;if(e<0&&e%3)--q;r=e-3*q;
+    radicand=r==2?(wide192){s,0,0}:r==1?(wide192){s>>1,s<<63,0}:(wide192){s>>2,s<<62,0};
+    for(i=63;i>=0;--i){
+        candidate=root|(UINT64_C(1)<<i);
+        if(w192_compare(cube64(candidate),radicand)<=0)root=candidate;
+    }
+    rem=w192_sub(radicand,cube64(root));
+    if(!w192_empty(rem)){
+        if(flags)*flags|=CM_EXT80_INEXACT;
+        sq=wide_mul(root,root);square=(wide192){0,sq.hi,sq.lo};base=(wide192){0,0,root};
+        threshold=w192_add(w192_lshift(square,3),w192_lshift(square,2),&carry);
+        threshold=w192_add(threshold,w192_lshift(base,2),&carry);
+        threshold=w192_add(threshold,w192_lshift(base,1),&carry);
+        threshold=w192_add(threshold,(wide192){0,0,1},&carry);
+        /* Equality impossible: the threshold is odd, remainder*8 is even. */
+        if(w192_compare(w192_lshift(rem,3),threshold)>0&&++root==0){root=I80;++q;}
+    }
+    *out=create(root,(unsigned)(q+BIAS80),negative80(v));return 1;
+}
+int cm_ext80_cbrt(cm_ext80 v,cm_ext80 *out){return cbrt_impl(v,out,NULL);}
+/* Exact restricted transcendental domains; other finite arguments fail
+ * explicitly until general correctly rounded implementations are available. */
+static int integer_exp2(cm_ext80 v,cm_ext80 *out,unsigned *flags){
+    cm_ext80 integral;int order;int64_t n;int32_t scale;
+    if(!out||!cm_ext80_valid(v))return 0;
+    if(is_nan80(v)){*out=v;return 1;}
+    if(is_inf80(v)){*out=negative80(v)?create(0,0,0):v;return 1;}
+    if(!cm_ext80_round_integral(v,CM_EXT80_TRUNCATE,&integral)||
+       !cm_ext80_compare(v,integral,&order)||order!=0)return 0;
+    if(!cm_ext80_to_i64(v,&n))scale=negative80(v)?INT32_MIN:INT32_MAX;
+    else scale=n<INT32_MIN?INT32_MIN:n>INT32_MAX?INT32_MAX:(int32_t)n;
+    return scalbn_impl(create(I80,BIAS80,0),scale,out,flags);
+}
+static int power_log2(cm_ext80 v,cm_ext80 *out,cm_ext80_status *st){
+    if(!out||!cm_ext80_valid(v))return 0;
+    if(is_nan80(v)){*out=v;return 1;}
+    if(!v.significand){*out=infinity80(1);st->exceptions=CM_EXT80_DIVBYZERO;st->error=CM_EXT80_ERROR_RANGE;return 1;}
+    if(negative80(v)){*out=invalid_nan80();st->exceptions=CM_EXT80_INVALID;st->error=CM_EXT80_ERROR_DOMAIN;return 1;}
+    if(is_inf80(v)){*out=v;return 1;}
+    if(v.significand&(v.significand-1))return 0;
+    return cm_ext80_logb(v,out);
+}
+
+/* The status contract is independent of libc and fenv. Validate only the
+ * operands used by the selected operation; commit output/status together. */
+int cm_ext80_execute(enum cm_ext80_operation op,cm_ext80 a,cm_ext80 b,cm_ext80 c,int32_t n,cm_ext80 *out,cm_ext80_status *status){
+    cm_ext80 z;cm_ext80_status st={0,CM_EXT80_ERROR_NONE};int ok=0,order=0;
+    if(!out||!status)return 0;
+    switch(op){
+    case CM_EXT80_ADD:ok=add_impl(a,b,&z,&st.exceptions);break;
+    case CM_EXT80_SUB:ok=sub_impl(a,b,&z,&st.exceptions);break;
+    case CM_EXT80_MUL:ok=mul_impl(a,b,&z,&st.exceptions);break;
+    case CM_EXT80_DIV:ok=div_impl(a,b,&z,&st.exceptions);break;
+    case CM_EXT80_SCALE:ok=scalbn_impl(a,n,&z,&st.exceptions);break;
+    case CM_EXT80_FMA:ok=fma_impl(a,b,c,&z,&st.exceptions);break;
+    case CM_EXT80_SQRT:ok=sqrt_impl(a,&z,&st.exceptions);break;
+    case CM_EXT80_CBRT:ok=cbrt_impl(a,&z,&st.exceptions);break;
+    case CM_EXT80_EXP2_INTEGER:ok=integer_exp2(a,&z,&st.exceptions);break;
+    case CM_EXT80_LOG2_POWER:ok=power_log2(a,&z,&st);break;
+    case CM_EXT80_FMOD:ok=cm_ext80_fmod(a,b,&z);break;
+    case CM_EXT80_REMAINDER:ok=cm_ext80_remainder(a,b,&z);break;
+    case CM_EXT80_CEILING:ok=cm_ext80_round_integral(a,CM_EXT80_CEIL,&z);break;
+    case CM_EXT80_FLOORING:ok=cm_ext80_round_integral(a,CM_EXT80_FLOOR,&z);break;
+    case CM_EXT80_TRUNC:ok=cm_ext80_round_integral(a,CM_EXT80_TRUNCATE,&z);break;
+    case CM_EXT80_ROUND:ok=cm_ext80_round_integral(a,CM_EXT80_HALF_AWAY,&z);break;
+    case CM_EXT80_NEARBYINT:case CM_EXT80_RINT:
+        ok=cm_ext80_round_integral(a,CM_EXT80_NEAREST_EVEN,&z);
+        if(ok&&op==CM_EXT80_RINT&&cm_ext80_compare(a,z,&order)&&order!=0&&order!=2)st.exceptions|=CM_EXT80_INEXACT;
+        break;
+    case CM_EXT80_ABS:ok=cm_ext80_abs(a,&z);break;
+    case CM_EXT80_COPYSIGN:ok=cm_ext80_copysign(a,b,&z);break;
+    case CM_EXT80_FMIN:ok=cm_ext80_fmin(a,b,&z);break;
+    case CM_EXT80_FMAX:ok=cm_ext80_fmax(a,b,&z);break;
+    case CM_EXT80_FDIM:
+        if(cm_ext80_compare(a,b,&order)){
+            if(order==1)ok=sub_impl(a,b,&z,&st.exceptions);
+            else ok=cm_ext80_fdim(a,b,&z);
+        }break;
+    case CM_EXT80_NEXTAFTER:
+        ok=cm_ext80_nextafter(a,b,&z);
+        if(ok&&cm_ext80_compare(a,b,&order)&&order!=0&&order!=2){
+            if(is_inf80(z)&&!is_inf80(a))st.exceptions|=CM_EXT80_OVERFLOW|CM_EXT80_INEXACT;
+            else if(exponent80(z)==0)st.exceptions|=CM_EXT80_UNDERFLOW|CM_EXT80_INEXACT;
+        }break;
+    case CM_EXT80_LOGB:
+        ok=cm_ext80_logb(a,&z);
+        if(ok&&!a.significand)st.exceptions|=CM_EXT80_DIVBYZERO;
+        break;
+    default:return 0;
+    }
+    if(!ok)return 0;
+    /* Quiet input NaNs do not signal. A newly generated NaN in one of
+     * these operations indicates an invalid arithmetic/domain operation. */
+    if(is_nan80(z)&&!is_nan80(a)){
+        if(op==CM_EXT80_SQRT)st.exceptions|=CM_EXT80_INVALID;
+        else if((op==CM_EXT80_ADD||op==CM_EXT80_SUB||op==CM_EXT80_MUL||op==CM_EXT80_DIV||
+                 op==CM_EXT80_FMOD||op==CM_EXT80_REMAINDER||op==CM_EXT80_FMA)&&
+                !is_nan80(b)&&(op!=CM_EXT80_FMA||!is_nan80(c)))st.exceptions|=CM_EXT80_INVALID;
+    }
+    if((st.exceptions&CM_EXT80_INVALID)&&(op==CM_EXT80_SQRT||op==CM_EXT80_FMOD||op==CM_EXT80_REMAINDER))
+        st.error=CM_EXT80_ERROR_DOMAIN;
+    if((st.exceptions&CM_EXT80_OVERFLOW)&&(op==CM_EXT80_SCALE||op==CM_EXT80_EXP2_INTEGER||op==CM_EXT80_NEXTAFTER||op==CM_EXT80_FDIM))
+        st.error=CM_EXT80_ERROR_RANGE;
+    if((st.exceptions&CM_EXT80_UNDERFLOW)&&
+       (((op==CM_EXT80_SCALE||op==CM_EXT80_EXP2_INTEGER)&&!z.significand)||(op==CM_EXT80_NEXTAFTER&&a.significand)))
+        st.error=CM_EXT80_ERROR_RANGE;
+    *out=z;*status=st;return 1;
+}

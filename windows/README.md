@@ -232,3 +232,13 @@ not a Windows PASS. Use `tools/qualify_native.py` and the existing strict
 release gate only when all native prerequisites and the full platform
 profile are available. `tools/windows_vs2022.py` never sets production or
 native qualification to true.
+
+### Experimental binary80 (opt-in, not production-qualified)
+
+Use `build-windows.bat --platform ARM64 --configuration Release --experimental-portable-ldouble`
+or set the local MSBuild property `CMotivePortableLdouble=true` for the
+solution. The separate `portable-binary80` build directory records the
+effective CMake profile, requires the host/VM experimental tests for runnable
+builds, and cannot be confused with the default profile. All matching native
+compiler and SDK prerequisites still apply; compile-only targets are not
+runnable. See BUILDING.md for supported and intentionally unsupported math.

@@ -24,6 +24,30 @@ Int32 main () {
   If (signbitl(-0.0L) != True || (Boolean)(-0.0L)) { Return 6; }
   Return 0;
 }''')
+    def test_exact_elementary_math(self):
+        self.run_cmotive('''Plugin Sys::MathExtended;
+Int32 main () {
+  If (sqrtl(4.0L) != 2.0L || fmal(2.0L, 3.0L, 1.0L) != 7.0L || ldexpl(1.0L, 3) != 8.0L) { Return 1; }
+  If (fmodl(1.5L, 1.0L) != 0.5L || remainderl(1.5L, 1.0L) != -0.5L) { Return 2; }
+  If (ceill(0.5L) != 1.0L || floorl(-0.5L) != -1.0L || truncl(-0.5L) != 0.0L) { Return 3; }
+  If (roundl(0.5L) != 1.0L || rintl(0.5L) != 0.0L || nearbyintl(0.5L) != 0.0L) { Return 4; }
+  If (!signbitl(fminl(0.0L, -0.0L)) || signbitl(fmaxl(-0.0L, 0.0L))) { Return 5; }
+  If (logbl(0x1p-16445L) != -16445.0L || nextafterl(0.0L, 1.0L) != 0x1p-16445L) { Return 6; }
+  If (!isnanl(sqrtl(-1.0L)) || fabsl(-1.0L) != 1.0L || copysignl(1.0L, -0.0L) != -1.0L) { Return 7; }
+  Return 0;
+}''')
+    def test_exact_cube_root_and_restricted_transcendental_domains(self):
+        self.run_cmotive('''Plugin Sys::MathExtended;
+Int32 main () {
+  If (cbrtl(27.0L) != 3.0L || cbrtl(-8.0L) != -2.0L || !signbitl(cbrtl(-0.0L))) { Return 1; }
+  If (exp2l(-16445.0L) != 0x1p-16445L || exp2l(63.0L) != 0x1p63L || log2l(0x1p-16445L) != -16445.0L) { Return 2; }
+  If (!isinfl(exp2l(16384.0L)) || !isnanl(log2l(-1.0L))) { Return 3; }
+  caught : Boolean = False; Try { v : Ldouble = exp2l(0.5L); } Catchall { caught = True; }
+  If (!caught) { Return 4; }
+  caught = False; Try { v : Ldouble = log2l(3.0L); } Catchall { caught = True; }
+  If (!caught || exp2l(8.0L) != 256.0L) { Return 5; }
+  Return 0;
+}''')
     def test_explicit_unsupported_services_and_recovery(self):
         self.run_cmotive('''Plugin Sys::MathExtended;
 Int32 main () {

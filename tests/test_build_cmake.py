@@ -63,6 +63,30 @@ class BuildLauncherTests(unittest.TestCase):
         self.assertEqual(r.data["status"], "MATRIX_FAILED")
         self.assertTrue(all("windows_vs2022.py" in str(c[1]) for c in r.commands))
 
+    def test_windows_experimental_request_isolated_and_forwarded(self):
+        args=b.parse(["windows","--platform","all","--experimental-portable-ldouble"])
+        class FakeRun:
+            def __init__(self,parent,**info):
+                self.data=info
+                self.commands=[]
+            def run(self,argv,**kwargs):
+                self.commands.append(argv);return 0
+            def save(self):pass
+            def close(self,status,**kwargs):self.data["status"]=status
+        runs=[]
+        def make(*args,**kwargs):
+            r=FakeRun(*args,**kwargs);runs.append(r);return r
+        with patch.object(b.os,"name","nt"),patch.object(b.w,"native_machine",return_value=b.w.MACHINES["ARM64"]),patch.object(b,"Run",side_effect=make):
+            self.assertEqual(b.windows_build(args),0)
+        r=runs[0]
+        self.assertTrue(r.data["experimental_portable_ldouble_requested"])
+        self.assertEqual(len(r.commands),4)
+        self.assertTrue(all("--experimental-portable-ldouble" in c for c in r.commands))
+        self.assertTrue(all("/portable-binary80/windows-build-receipt.json" in x["child_receipt"].replace("\\","/") for x in r.data["results"]))
+        self.assertFalse(b.parse(["windows"]).experimental_portable_ldouble)
+        self.assertFalse(b.parse(["unix"]).experimental_portable_ldouble)
+        self.assertTrue(b.parse(["unix","--experimental-portable-ldouble"]).experimental_portable_ldouble)
+
     def test_windows_explicit_full_and_foreign_native_refused(self):
         for argv in (["--profile", "full"], ["--platform", "arm64", "--mode", "native"],
                      ["--platform", "all", "--prepare-sdk"], ["--platform", "all", "--manifest", "x.json"]):

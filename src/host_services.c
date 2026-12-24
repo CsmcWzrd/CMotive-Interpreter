@@ -1030,20 +1030,73 @@ static int portable_ldouble_call(cm_host_context *context,const char *suffix,cm_
     else if(!strcmp(suffix,"isfinite")){r->integer=klass>=CM_EXT80_ZERO;return 1;}
     else if(!strcmp(suffix,"signbit")){r->integer=(x.sign_exponent>>15)!=0;return 1;}
     else if(!strcmp(suffix,"fpclassify")){r->integer=klass;return 1;}
-    else if(!strcmp(suffix,"add"))ok=cm_ext80_add(x,y,&z);
-    else if(!strcmp(suffix,"sub"))ok=cm_ext80_sub(x,y,&z);
-    else if(!strcmp(suffix,"mul"))ok=cm_ext80_mul(x,y,&z);
-    else if(!strcmp(suffix,"div")){
-        if(!cm_ext80_div(x,y,&z))return fail(error,capacity,"division by zero in Ldouble expression");
-        ok=1;
-    }
     else if(!strcmp(suffix,"neg"))ok=cm_ext80_negate(x,&z);
     else if(!strcmp(suffix,"pi")){z=(cm_ext80){UINT64_C(0xc90fdaa22168c235),0x4000};ok=1;}
     else if(!strcmp(suffix,"e")){z=(cm_ext80){UINT64_C(0xadf85458a2bb4a9b),0x4000};ok=1;}
     else if(!strcmp(suffix,"epsilon")){z=(cm_ext80){UINT64_C(0x8000000000000000),0x3fc0};ok=1;}
     else if(!strcmp(suffix,"min")){z=(cm_ext80){UINT64_C(0x8000000000000000),1};ok=1;}
     else if(!strcmp(suffix,"max")){z=(cm_ext80){UINT64_MAX,0x7ffe};ok=1;}
-    else return fail(error,capacity,"experimental portable Ldouble operation '%s' is not yet qualified",suffix);
+    else {
+        static const struct {const char *name;enum cm_ext80_operation op;} operations[]={
+            {"add",CM_EXT80_ADD},{"sub",CM_EXT80_SUB},{"mul",CM_EXT80_MUL},{"div",CM_EXT80_DIV},
+            {"ldexp",CM_EXT80_SCALE},{"fma",CM_EXT80_FMA},{"sqrt",CM_EXT80_SQRT},{"fmod",CM_EXT80_FMOD},
+            {"remainder",CM_EXT80_REMAINDER},{"cbrt",CM_EXT80_CBRT},{"exp2",CM_EXT80_EXP2_INTEGER},
+            {"log2",CM_EXT80_LOG2_POWER},{"ceil",CM_EXT80_CEILING},{"floor",CM_EXT80_FLOORING},
+            {"trunc",CM_EXT80_TRUNC},{"round",CM_EXT80_ROUND},{"nearbyint",CM_EXT80_NEARBYINT},{"rint",CM_EXT80_RINT},
+            {"fabs",CM_EXT80_ABS},{"copysign",CM_EXT80_COPYSIGN},{"nextafter",CM_EXT80_NEXTAFTER},
+            {"fmin",CM_EXT80_FMIN},{"fmax",CM_EXT80_FMAX},{"fdim",CM_EXT80_FDIM},{"logb",CM_EXT80_LOGB}
+        };
+        cm_ext80 third={0,0};cm_ext80_status status;int32_t exponent=0;
+        size_t idx;int flags=0;
+        for(idx=0;idx<sizeof(operations)/sizeof(operations[0]);idx++)
+            if(!strcmp(suffix,operations[idx].name))break;
+        if(idx==sizeof(operations)/sizeof(operations[0]))
+            return fail(error,capacity,"experimental portable Ldouble operation '%s' is not yet qualified",suffix);
+        if(operations[idx].op==CM_EXT80_FMA&&!portable_ext_value(&a[2],&third))
+            return fail(error,capacity,"invalid or unavailable canonical Ldouble argument");
+        if(operations[idx].op==CM_EXT80_SCALE){
+            if(a[1].integer<INT32_MIN||a[1].integer>INT32_MAX)return fail(error,capacity,"Ldouble exponent exceeds Int32 range");
+            exponent=(int32_t)a[1].integer;
+        }
+        if(!cm_ext80_execute(operations[idx].op,x,y,third,exponent,&z,&status))
+            return fail(error,capacity,operations[idx].op==CM_EXT80_DIV?"division by zero in Ldouble expression":
+                operations[idx].op==CM_EXT80_EXP2_INTEGER||operations[idx].op==CM_EXT80_LOG2_POWER?
+                "experimental portable Ldouble operation is not yet qualified for these arguments":"invalid portable Ldouble operation");
+        /* Only advertise an operation when its exception flags can be
+         * represented by this host. Do not silently discard status. */
+#define CM_MAP_EXCEPTION(bit,host) if(status.exceptions&(bit))flags|=(host)
+#ifdef FE_INVALID
+        CM_MAP_EXCEPTION(CM_EXT80_INVALID,FE_INVALID);
+#else
+        if(status.exceptions&CM_EXT80_INVALID)return fail(error,capacity,"portable Ldouble missing FE_INVALID");
+#endif
+#ifdef FE_DIVBYZERO
+        CM_MAP_EXCEPTION(CM_EXT80_DIVBYZERO,FE_DIVBYZERO);
+#else
+        if(status.exceptions&CM_EXT80_DIVBYZERO)return fail(error,capacity,"portable Ldouble missing FE_DIVBYZERO");
+#endif
+#ifdef FE_OVERFLOW
+        CM_MAP_EXCEPTION(CM_EXT80_OVERFLOW,FE_OVERFLOW);
+#else
+        if(status.exceptions&CM_EXT80_OVERFLOW)return fail(error,capacity,"portable Ldouble missing FE_OVERFLOW");
+#endif
+#ifdef FE_UNDERFLOW
+        CM_MAP_EXCEPTION(CM_EXT80_UNDERFLOW,FE_UNDERFLOW);
+#else
+        if(status.exceptions&CM_EXT80_UNDERFLOW)return fail(error,capacity,"portable Ldouble missing FE_UNDERFLOW");
+#endif
+#ifdef FE_INEXACT
+        CM_MAP_EXCEPTION(CM_EXT80_INEXACT,FE_INEXACT);
+#else
+        if(status.exceptions&CM_EXT80_INEXACT)return fail(error,capacity,"portable Ldouble missing FE_INEXACT");
+#endif
+#undef CM_MAP_EXCEPTION
+        if(flags&&feraiseexcept(flags)!=0)return fail(error,capacity,"portable Ldouble cannot raise floating-point exceptions");
+        if(!portable_ext_result(r,z,error,capacity))return 0;
+        errno=status.error==CM_EXT80_ERROR_DOMAIN?EDOM:status.error==CM_EXT80_ERROR_RANGE?ERANGE:0;
+        if(errno)context->last_error=errno;
+        return 1;
+    }
     if(!ok)return fail(error,capacity,"invalid portable Ldouble operation");
     return portable_ext_result(r,z,error,capacity);
 }

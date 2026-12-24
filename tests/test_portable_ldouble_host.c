@@ -31,6 +31,54 @@ static void eq(cm_host_value v,uint64_t sig,uint16_t se){
  CHECK(cm_host_value_get_extended_wire(&v,b)&&cm_ext80_decode(b,&exact));
  CHECK(exact.significand==sig&&exact.sign_exponent==se);
 }
+static void status_checks(void){
+ cm_host_context *c=cm_host_create(NULL,NULL,NULL);cm_host_value a[3],r;
+ CHECK(c!=NULL);
+ a[0]=ext(I80,0x4000);
+ CHECK(!feclearexcept(FE_ALL_EXCEPT));eq(do_call(c,"sqrt",a,1),UINT64_C(0xb504f333f9de6484),0x3fff);
+ CHECK(fetestexcept(FE_ALL_EXCEPT)==FE_INEXACT&&errno==0);
+ a[0]=ext(I80,0xbfff);eq(do_call(c,"sqrt",a,1),UINT64_C(0xc000000000000000),0x7fff);
+ CHECK(fetestexcept(FE_ALL_EXCEPT)==(FE_INVALID|FE_INEXACT)&&errno==EDOM);
+ CHECK(cm_host_call(c,"cmotive_sys_error_last",NULL,0,&r,error,sizeof(error))&&r.integer==EDOM);
+ CHECK(!feclearexcept(FE_ALL_EXCEPT));a[0]=ext(I80,0x3fff);a[1]=i(3);
+ eq(do_call(c,"ldexp",a,2),I80,0x4002);CHECK(fetestexcept(FE_ALL_EXCEPT)==0&&errno==0);
+ CHECK(cm_host_call(c,"cmotive_sys_error_last",NULL,0,&r,error,sizeof(error))&&r.integer==EDOM);
+ a[0]=ext(UINT64_MAX,0x7ffe);a[1]=i(INT32_MAX);
+ eq(do_call(c,"ldexp",a,2),I80,0x7fff);CHECK(fetestexcept(FE_ALL_EXCEPT)==(FE_OVERFLOW|FE_INEXACT)&&errno==ERANGE);
+ CHECK(cm_host_call(c,"cmotive_sys_error_last",NULL,0,&r,error,sizeof(error))&&r.integer==ERANGE);
+ a[1]=i(INT64_MAX);reject(c,"ldexp",a,2,"exponent exceeds Int32");
+ CHECK(!feclearexcept(FE_ALL_EXCEPT));
+ a[0]=ext(I80,0x3fff);a[1]=a[0];a[2]=a[0];eq(do_call(c,"fma",a,3),I80,0x4000);
+ CHECK(!fetestexcept(FE_ALL_EXCEPT));
+ a[2].extended_wire.sign_exponent=0;reject(c,"fma",a,3,"canonical Ldouble argument");CHECK(!fetestexcept(FE_ALL_EXCEPT));
+ a[0]=ext(I80,0x3ffe);eq(do_call(c,"nearbyint",a,1),0,0);CHECK(!fetestexcept(FE_ALL_EXCEPT));
+ eq(do_call(c,"rint",a,1),0,0);CHECK(fetestexcept(FE_ALL_EXCEPT)==FE_INEXACT);
+ CHECK(!feclearexcept(FE_ALL_EXCEPT));a[0]=ext(0,0);eq(do_call(c,"logb",a,1),I80,0xffff);
+ CHECK(fetestexcept(FE_ALL_EXCEPT)==FE_DIVBYZERO&&errno==0);
+ a[1]=ext(I80,0x3fff);eq(do_call(c,"nextafter",a,2),1,0);
+ CHECK(fetestexcept(FE_ALL_EXCEPT)==(FE_DIVBYZERO|FE_UNDERFLOW|FE_INEXACT));
+ a[0]=ext(0,0x8000);a[1]=ext(0,0);eq(do_call(c,"fmin",a,2),0,0x8000);eq(do_call(c,"fmax",a,2),0,0);
+ CHECK(!feclearexcept(FE_ALL_EXCEPT));a[0]=a[1];reject(c,"div",a,2,"division by zero");CHECK(!fetestexcept(FE_ALL_EXCEPT));
+ cm_host_destroy(c);
+}
+static void algebra_checks(void){
+ cm_host_context *c=cm_host_create(NULL,NULL,NULL);cm_host_value a[1];
+ CHECK(c!=NULL&&!feclearexcept(FE_ALL_EXCEPT));
+ a[0]=ext(UINT64_C(0xd800000000000000),0x4003);eq(do_call(c,"cbrt",a,1),UINT64_C(0xc000000000000000),0x4000);
+ CHECK(!fetestexcept(FE_ALL_EXCEPT));
+ a[0]=ext(I80,0x4000);eq(do_call(c,"cbrt",a,1),UINT64_C(0xa14517cc6b945711),0x3fff);
+ CHECK(fetestexcept(FE_ALL_EXCEPT)==FE_INEXACT&&errno==0);
+ CHECK(!feclearexcept(FE_ALL_EXCEPT));a[0]=ext(I80,0x4002);eq(do_call(c,"exp2",a,1),I80,0x4007);
+ CHECK(!fetestexcept(FE_ALL_EXCEPT));
+ a[0]=ext(1,0);eq(do_call(c,"log2",a,1),UINT64_C(0x807a000000000000),0xc00d);
+ CHECK(!fetestexcept(FE_ALL_EXCEPT));
+ a[0]=ext(I80,0x3ffe);reject(c,"exp2",a,1,"not yet qualified for these arguments");
+ a[0]=ext(UINT64_C(0xc000000000000000),0x4000);reject(c,"log2",a,1,"not yet qualified for these arguments");
+ CHECK(!fetestexcept(FE_ALL_EXCEPT));
+ a[0]=ext(0,0);eq(do_call(c,"log2",a,1),I80,0xffff);
+ CHECK(fetestexcept(FE_ALL_EXCEPT)==FE_DIVBYZERO&&errno==ERANGE);
+ CHECK(!feclearexcept(FE_ALL_EXCEPT));cm_host_destroy(c);
+}
 static void format_checks(void) {
     FILE *output=tmpfile();cm_host_context *c;cm_host_value a[4],r;char text[128]={0},format_buffer[64],before[64];
     const char *expected="9007199254740993\n[   1.250] %\n0xa.000p-3";
@@ -89,7 +137,9 @@ int main(void){
  eq(do_call(c,"pi",NULL,0),UINT64_C(0xc90fdaa22168c235),0x4000);
  eq(do_call(c,"e",NULL,0),UINT64_C(0xadf85458a2bb4a9b),0x4000);
  eq(do_call(c,"epsilon",NULL,0),I80,0x3fc0);eq(do_call(c,"min",NULL,0),I80,1);eq(do_call(c,"max",NULL,0),UINT64_MAX,0x7ffe);
- a[0]=ext(I80,0x3fff);reject(c,"sin",a,1,"not yet qualified");reject(c,"sqrt",a,1,"not yet qualified");
+ a[0]=ext(I80,0x3fff);reject(c,"sin",a,1,"not yet qualified");eq(do_call(c,"sqrt",a,1),I80,0x3fff);
+ status_checks();
+ algebra_checks();
  format_checks();
  a[0].extended_wire.sign_exponent=0;a[0].extended_wire.significand=I80;
  reject(c,"to_bool",a,1,"canonical Ldouble argument");
