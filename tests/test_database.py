@@ -292,7 +292,7 @@ class DatabaseServices(unittest.TestCase):
             command += ["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-fno-omit-frame-pointer"]
         if mode != "disabled":
             command += network_build.compile_flags(ROOT)
-        command += ["tests/test_database.c", "src/host_services.c", "src/platform.c", *network_build.extension_sources(ROOT)]
+        command += ["tests/test_database.c", "src/host_services.c", "src/host_extended.c", "src/extended80.c", "src/extended80_parse.c", "src/extended80_decimal.c", "src/extended80_hex.c", "src/platform.c", *network_build.extension_sources(ROOT)]
         if mode != "disabled":
             command += network_build.link_flags(ROOT)
         command += ["-lm", "-pthread", "-o", str(binary)]

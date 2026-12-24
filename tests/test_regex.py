@@ -304,7 +304,7 @@ class RegexServices(unittest.TestCase):
             command += ["-DCMOTIVE_HAVE_REGEX=1","-I"+str(prefix / "include")]
         # test_regex.c includes host_regex.c once to observe private lifetimes.
         extensions=[path for path in network_build.extension_sources(ROOT) if Path(path).name!="host_regex.c"]
-        command += ["tests/test_regex.c","src/host_services.c","src/platform.c",*extensions]
+        command += ["tests/test_regex.c","src/host_services.c", "src/host_extended.c", "src/extended80.c", "src/extended80_parse.c", "src/extended80_decimal.c", "src/extended80_hex.c","src/platform.c",*extensions]
         if profile!="disabled":
             command += ["-L"+str(prefix / "lib"),"-Wl,-rpath,"+str(prefix / "lib"),"-lpcre2-8"]
         command += ["-lm","-pthread","-o",str(binary)]

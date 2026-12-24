@@ -42,6 +42,21 @@
     <ClCompile Include="..\src\host_services.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\src\host_extended.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\extended80.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\extended80_parse.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\extended80_decimal.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\extended80_hex.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="..\src\host_snmp.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -99,6 +114,21 @@
       <Filter>Headers</Filter>
     </ClInclude>
     <ClInclude Include="..\src\host_services.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\extended80_format.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\extended80.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\extended80_parse.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\extended80_hex.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\extended80_decimal.h">
       <Filter>Headers</Filter>
     </ClInclude>
     <ClInclude Include="..\src\parrot_bridge.h">

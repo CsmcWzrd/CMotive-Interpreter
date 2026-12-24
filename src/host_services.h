@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include "extended80.h"
 
 #define CM_HOST_MAX_BUFFER 1048576u
 #define CM_HOST_MAX_HANDLES 4096u
@@ -36,6 +37,12 @@ typedef struct cm_host_value {
      * little-endian x87 binary80 in a canonical 16-byte VM value; native
      * storage may be 12 or 16 bytes. Never a Double substitute. */
     long double extended;
+    /* Canonical VM value, independent of the native long double ABI.
+     * When extended_wire_valid is set, this is authoritative. The native
+     * mirror is usable only on the qualified x87 profile. Callers must use
+     * the setter to change a wire-backed value, not mutate the mirror. */
+    cm_ext80 extended_wire;
+    int extended_wire_valid;
 } cm_host_value;
 
 /* Signature characters: i=int64, n=double, l=exact long double,
@@ -85,7 +92,16 @@ void cm_host_value_clear(cm_host_value *value);
  * unsupported x87 pseudo encodings and signaling NaNs. Both fail closed on
  * an unqualified platform or a null argument. */
 int cm_host_ldouble_supported(void);
+/* True only in an explicitly experimental build. Not a qualification claim. */
+int cm_host_ldouble_uses_portable(void);
 int cm_host_ldouble_pack(long double value, unsigned char bytes[16]);
 int cm_host_ldouble_unpack(const unsigned char bytes[16], long double *value);
+/* Canonical carrier works on any supported C11 integer ABI; this does not
+ * qualify arithmetic, formatting, or transcendental services on that ABI.
+ * Both require an initialized CM_HOST_EXTENDED value. Invalid input leaves
+ * the destination unchanged. Legacy native callers may still use extended
+ * directly when extended_wire_valid is zero and the x87 profile qualifies. */
+int cm_host_value_set_extended_wire(cm_host_value *value, const unsigned char bytes[16]);
+int cm_host_value_get_extended_wire(const cm_host_value *value, unsigned char bytes[16]);
 
 #endif

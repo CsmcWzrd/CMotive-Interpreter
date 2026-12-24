@@ -85,7 +85,7 @@ class TLSQUIC(unittest.TestCase):
             "-ffunction-sections", "-fdata-sections", "-DCMOTIVE_HAVE_NETWORK=1",
             "-I" + str(ROOT / "src"), "-I" + str(PREFIX / "include"),
             str(ROOT / "tests/test_tls_quic.c"), str(ROOT / "src/host_tls.c"), str(ROOT / "src/host_quic.c"),
-            str(ROOT / "src/host_services.c"), str(ROOT / "src/platform.c"),
+            str(ROOT / "src/host_services.c"), str(ROOT / "src/host_extended.c"), str(ROOT / "src/extended80.c"), str(ROOT / "src/extended80_parse.c"), str(ROOT / "src/extended80_decimal.c"), str(ROOT / "src/extended80_hex.c"), str(ROOT / "src/platform.c"),
             "-L" + str(PREFIX / "lib"), "-Wl,--gc-sections", "-Wl,-rpath," + str(PREFIX / "lib"),
             "-lssl", "-lcrypto", "-lm", "-pthread", "-o", str(binary)]
         if sanitizer:

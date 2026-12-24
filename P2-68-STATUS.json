@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "iteration": "P2-68",
+  "source_fingerprint": "02fc47b24fd385332d23149dc909845c4093dfac3e417df73a9ded555c02b0f1",
+  "test_fingerprint": "d9f77b067e7d2fb19b4e399ee70e9fecb08d6c51e57b6b1a8327925bfbcb9f02",
+  "status": "SCOPED_NATIVE_AND_EXPERIMENTAL_PORTABLE_PASS",
+  "strict_native_evidence_status": "NOT_RUN_FOR_P2_68",
+  "historical_p59_strict_native_evidence": "PASS on P59 exact source ONLY",
+  "production_ready": false,
+  "standalone_source_only": true,
+  "scope": "Cumulative P66 carrier and P67 opt-in core/literal dispatch with P68 exact console, stream, typed decimal/hex output. Default x87 native behavior unchanged; remaining math is explicitly unsupported.",
+  "validation": {
+    "default_full_provider_release": "PASS",
+    "default_ctest": {
+      "count": 24,
+      "sha256": "0556adda5ee856dbd08924095fe6abc49e06ce42d47ccd4fe205f110e9fc6041",
+      "names": [
+        "platform",
+        "secure_transport_helpers",
+        "native_launch",
+        "parrot_integer_opcodes",
+        "parrot_bridge",
+        "extended80_portable",
+        "extended80_parse",
+        "extended80_format",
+        "extended80_fma",
+        "extended80_integral",
+        "extended80_decimal",
+        "extended80_hex",
+        "extended80_sqrt_rem",
+        "extended_carrier",
+        "extended_bridge",
+        "format_bridge",
+        "parrot_bridge_lifetime",
+        "parrot_lifetime_paths",
+        "parrot_offsets",
+        "parrot_random",
+        "parrot_alarm",
+        "parrot_callback",
+        "exz",
+        "compiler_fuzz"
+      ]
+    },
+    "experimental_core_build": "PASS",
+    "experimental_full_ctest": {
+      "count": 25,
+      "sha256": "d6ace103b973d7bd1467963d6824c37b33b9b666e7eed68d0285b943205957be",
+      "names": [
+        "platform",
+        "native_launch",
+        "parrot_integer_opcodes",
+        "parrot_bridge",
+        "extended80_portable",
+        "extended80_parse",
+        "extended80_format",
+        "extended80_fma",
+        "extended80_integral",
+        "extended80_decimal",
+        "extended80_hex",
+        "extended80_sqrt_rem",
+        "extended_carrier",
+        "portable_ldouble_host",
+        "portable_ldouble_vm",
+        "extended_bridge",
+        "format_bridge",
+        "parrot_bridge_lifetime",
+        "parrot_lifetime_paths",
+        "parrot_offsets",
+        "parrot_random",
+        "parrot_alarm",
+        "parrot_callback",
+        "exz",
+        "compiler_fuzz"
+      ]
+    },
+    "experimental_vm_unittest_cases": 3,
+    "experimental_direct_host_checks": {
+      "native": 147,
+      "simulated_ld64": 147,
+      "simulated_ld128": 147,
+      "asan_ubsan_without_lsan": 147
+    },
+    "default_native_host_service_checks": 130594,
+    "python_suites": {
+      "default-sys-extended": 8,
+      "default-formatted-output": 53,
+      "default-format-library": 28,
+      "portable-sys-extended-print": 1,
+      "portable-formatted-output": 53,
+      "portable-format-library": 28,
+      "release-evidence": 60,
+      "native-evidence": 50
+    },
+    "overlay_application_matches_both_identities": true,
+    "baseline_identity_unchanged": true,
+    "qualification_scope": "Linux x64 default full-provider scoped CMake and experimental core scoped CMake/VM; GCC binary64/128 long-double simulations do not qualify other hosts."
+  },
+  "limitations": [
+    "Experimental portable mode is opt-in; native qualification explicitly requires OFF.",
+    "Portable stream/typed/console formatting integrated; additional exact math services/transcendentals and errno/fenv parity remain incomplete.",
+    "Native non-x87 target tests, full strict current source, LSan, race, clean distribution remain outstanding."
+  ]
+}

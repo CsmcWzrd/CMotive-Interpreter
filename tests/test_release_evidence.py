@@ -65,7 +65,7 @@ class ReleaseEvidence(unittest.TestCase):
                   '3rd_party/curl_patch.py', '3rd_party/curl-patches.json', '3rd_party/curl-local.patch',
                   '3rd_party/source-verification/acquisition.json',
                   'tools/diagnose_sorting.py', 'tools/provider_imap_evidence.py']
-        inputs += list(gate.BACKEND_SNAPSHOT_INPUTS) + list(gate.windows_snapshot_inputs())
+        inputs += list(gate.BACKEND_SNAPSHOT_INPUTS) + list(gate.BINARY80_SNAPSHOT_INPUTS) + list(gate.windows_snapshot_inputs())
         self.fixture_test_source = b'import unittest\nclass Fixture(unittest.TestCase):\n    def test_case(self): pass\n'
         self.inputs = {name: self.write(name, self.fixture_test_source if name.startswith('tests/') and name.endswith('.py')
                                        else ('source ' + name + '\n').encode()) for name in inputs}

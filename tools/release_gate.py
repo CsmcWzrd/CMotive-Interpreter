@@ -51,6 +51,19 @@ BACKEND_NATIVE_MARKERS = {
     'regex': r'^regex native: ([1-9][0-9]*) checks passed\n\Z',
     'unicode': r'^Unicode native: ([1-9][0-9]*) checks passed\n\Z',
 }
+BINARY80_SNAPSHOT_INPUTS = (
+    'src/host_services.h',
+    'src/host_extended.c',
+    'src/extended80.c',
+    'src/extended80_parse.c',
+    'src/extended80_decimal.c',
+    'src/extended80_hex.c',
+    'src/extended80_format.h',
+    'src/extended80.h',
+    'src/extended80_parse.h',
+    'src/extended80_hex.h',
+    'src/extended80_decimal.h',
+)
 BACKEND_SNAPSHOT_INPUTS = (
     'src/host_extensions.h', 'src/host_intrinsics.def', 'stdlib/Sys.CMOT',
     'src/host_xml.c', 'src/xml_intrinsics.def', 'stdlib/include/Sys/XML.HMOT', 'tests/test_xml.c', 'tests/test_xml.py',
@@ -482,7 +495,7 @@ def sanitized_command_errors(report, source_id, test_id, binaries, components):
         errors.append(label + ': runtime differs from the instrumented component qualification')
     required = ('tools/qualify_sanitized_commands.py', 'tools/release_gate.py',
                 'src/compiler.c', 'src/host_bridge.c', 'src/host_services.c',
-                'src/driver.c', 'vendor/parrot-runtime-patches.json') + BACKEND_SNAPSHOT_INPUTS + windows_snapshot_inputs()
+                'src/driver.c', 'vendor/parrot-runtime-patches.json') + BACKEND_SNAPSHOT_INPUTS + BINARY80_SNAPSHOT_INPUTS + windows_snapshot_inputs()
     errors += check_manifest(report.get('snapshot_input_sha256'), required, label)
     errors += retained_manifest_errors(report.get('snapshot_directory'), report.get('snapshot_input_sha256'), required, label + ': snapshot inputs')
     suites = report.get('suites', [])
@@ -742,7 +755,7 @@ def race_receipt_errors(report, source_id, test_id, binaries):
         if report.get(flag) is not True:
             errors.append(label + ': ' + flag + ' not established')
     required_inputs = ('tools/qualify_race.py', 'tools/release_gate.py', 'src/compiler.c',
-                       'src/host_services.c', 'src/host_bridge.c', 'vendor/parrot-runtime-patches.json') + BACKEND_SNAPSHOT_INPUTS + windows_snapshot_inputs()
+                       'src/host_services.c', 'src/host_bridge.c', 'vendor/parrot-runtime-patches.json') + BACKEND_SNAPSHOT_INPUTS + BINARY80_SNAPSHOT_INPUTS + windows_snapshot_inputs()
     errors += check_manifest(report.get('snapshot_input_sha256'), required_inputs, label)
     errors += retained_manifest_errors(report.get('snapshot_directory'), report.get('snapshot_input_sha256'), required_inputs, label + ': copied inputs')
     errors += retained_manifest_errors(report.get('snapshot_directory'), report.get('artifact_sha256'), BINARY_PATHS, label + ': artifacts')

@@ -5,6 +5,7 @@
 */
 #include "compiler.h"
 #include "host_services.h"
+#include "extended80_parse.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -2381,8 +2382,14 @@ static Expr literal(Emit*e) {
         if(floating&&text_length&&(t->s[text_length-1]=='L'||t->s[text_length-1]=='l')) {
             char*text=strn(e->c,t->s,text_length-1),*endptr,*data=reg(e,ptrtype()),*pointer=reg(e,ptrtype());
             long double parsed;size_t i;Type chars=base_type(e->c,"Char");Expr argument;
-            errno=0;parsed=strtold(text,&endptr);
-            if(*endptr||!isfinite(parsed)||(errno&&!(errno==ERANGE&&parsed!=0.0L)))fail(e->c,t,"invalid Ldouble literal");
+            if(cm_host_ldouble_uses_portable()) {
+                cm_ext80 exact;enum cm_ext80_class klass;
+                if(cm_ext80_parse(text,&exact)!=CM_EXT80_PARSE_OK||!cm_ext80_classify(exact,&klass)||klass<CM_EXT80_ZERO)
+                    fail(e->c,t,"invalid Ldouble literal or portable parser range/limit");
+            } else {
+                errno=0;parsed=strtold(text,&endptr);
+                if(*endptr||!isfinite(parsed)||(errno&&!(errno==ERANGE&&parsed!=0.0L)))fail(e->c,t,"invalid Ldouble literal");
+            }
             chars.ptr=1;out(e,"    %s = new ['ResizablePMCArray']\n",data);
             for(i=0;i<text_length;i++)out(e,"    %s[%zu] = %u\n",data,i,(unsigned char)text[i]);
             out(e,"    %s = '%s'(%s,0)\n",pointer,helper(e,"ptr"),data);

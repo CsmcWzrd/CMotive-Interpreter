@@ -63,11 +63,11 @@ int main(int argc, char **argv)
         " if $I0 != 9007199254740993 goto bad\n";
     char pir[4096], pbc[4096], source[8192], error[2048];
     require(argc == 2, "fixture directory argument", "");
-    if (!cm_host_ldouble_supported()) {
+    if (!cm_host_ldouble_supported() && !cm_host_ldouble_uses_portable()) {
         fputs("SKIP: extended gateway requires the qualified little-endian x87 binary80 profile\n", stderr);
         return 77;
     }
-    require(cm_host_ldouble_supported(), "qualified x87 host", "unsupported extended-number profile");
+    require(cm_host_ldouble_supported() || cm_host_ldouble_uses_portable(), "available extended carrier service", "unsupported extended-number profile");
     for (size_t i = 0; i < sizeof(cases)/sizeof(cases[0]); ++i) {
         int length, status = -1;
         size_t size = 0;

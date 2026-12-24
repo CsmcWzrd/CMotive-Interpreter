@@ -27,7 +27,7 @@ import network_build
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "evidence"
 SANITIZER_FLAGS = ["-O1", "-g", "-fno-omit-frame-pointer", "-fsanitize=address,undefined", "-fno-sanitize-recover=all"]
-VM_SOURCES = ["src/parrot_bridge.c", "src/platform.c", "src/host_bridge.c", "src/host_services.c", *network_build.extension_sources(ROOT)]
+VM_SOURCES = ["src/parrot_bridge.c", "src/platform.c", "src/host_bridge.c", "src/host_services.c", "src/host_extended.c", "src/extended80.c", "src/extended80_parse.c", "src/extended80_decimal.c", "src/extended80_hex.c", *network_build.extension_sources(ROOT)]
 
 
 def digest(path):
@@ -170,12 +170,12 @@ def main():
         definitions = [
             ("exz", ["tests/test_exz.c", "src/exz.c"], ["-DCM_EXZ_LZMA_ABI_SHIM=1"], ["-l:liblzma.so.5"], False),
             ("platform", ["tests/test_platform.c", "src/platform.c"], [], [], False),
-            ("compiler-fuzz", ["tests/test_compiler_fuzz.c", "src/compiler.c"], [], ["-lm"], False),
+            ("compiler-fuzz", ["tests/test_compiler_fuzz.c", "src/compiler.c", "src/host_extended.c", "src/extended80.c", "src/extended80_parse.c"], [], ["-lm"], False),
             ("preprocessor", ["tests/test_preprocessor_native.c", "src/preprocess.c"], [], [], False),
-            ("host-services", ["tests/test_host_services.c", "src/host_services.c", *network_build.extension_sources(ROOT)], [], ["-lm", "-pthread"], False),
+            ("host-services", ["tests/test_host_services.c", "src/host_services.c", "src/host_extended.c", "src/extended80.c", "src/extended80_parse.c", "src/extended80_decimal.c", "src/extended80_hex.c", *network_build.extension_sources(ROOT)], [], ["-lm", "-pthread"], False),
             # Each contract includes its own adapter for internal fault/limit
             # assertions. Link every other registered dispatcher exactly once.
-            *((name, ["tests/test_" + name + ".c", "src/host_services.c", "src/platform.c",
+            *((name, ["tests/test_" + name + ".c", "src/host_services.c", "src/host_extended.c", "src/extended80.c", "src/extended80_parse.c", "src/extended80_decimal.c", "src/extended80_hex.c", "src/platform.c",
                        *[p for p in network_build.extension_sources(ROOT)
                          if Path(p).name != "host_" + name + ".c"]], [], ["-lm", "-pthread"], False)
               for name in ("xml", "regex", "unicode")),

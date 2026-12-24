@@ -21,7 +21,11 @@ LDFLAGS += -L$(CMOTIVE_NETWORK_PREFIX)/lib -Wl,-rpath,'$$ORIGIN/../3rd_party/ins
 LDLIBS += -lcurl -lssh -lnetsnmp -lssl -lcrypto -lz -lsqlite3 -lxml2 -lpcre2-8 -licuuc -licudata
 endif
 EXTENSIONS = src/host_web.c src/host_transfer.c src/host_ssh.c src/host_snmp.c src/host_tls.c src/host_quic.c src/host_backend.c src/host_database.c src/host_xml.c src/host_regex.c src/host_unicode.c
-COMMON = src/source.c src/preprocess.c src/compiler.c src/exz.c src/parrot_bridge.c src/platform.c src/host_services.c $(EXTENSIONS) src/host_bridge.c src/tool_services.c src/tool_images.c src/driver.c
+CMOTIVE_EXPERIMENTAL_PORTABLE_LDOUBLE ?= 0
+ifeq ($(CMOTIVE_EXPERIMENTAL_PORTABLE_LDOUBLE),1)
+CPPFLAGS += -DCMOTIVE_EXPERIMENTAL_PORTABLE_LDOUBLE=1
+endif
+COMMON = src/source.c src/preprocess.c src/compiler.c src/exz.c src/parrot_bridge.c src/platform.c src/host_services.c src/host_extended.c src/extended80.c src/extended80_parse.c src/extended80_decimal.c src/extended80_hex.c $(EXTENSIONS) src/host_bridge.c src/tool_services.c src/tool_images.c src/driver.c
 HEADERS = $(wildcard src/*.h)
 DEFINITIONS = $(wildcard src/*intrinsics.def)
 .PHONY: all clean check parrot stdlib test qualify tool-images FORCE

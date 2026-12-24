@@ -2,6 +2,11 @@
  * These are VM host operations, not native CMotive linkage or an FFI. */
 #define _POSIX_C_SOURCE 200809L
 #include "host_services.h"
+#include "extended80_parse.h"
+#include "extended80_format.h"
+#include "extended80_decimal.h"
+#include "extended80_hex.h"
+#include <fenv.h>
 #include "host_extensions.h"
 #include <errno.h>
 #include <float.h>
@@ -100,42 +105,6 @@ void cm_host_value_clear(cm_host_value *value) {
     if (!value) return;
     if (value->owned) free(value->data);
     memset(value,0,sizeof(*value));
-}
-int cm_host_ldouble_supported(void) {
-    /* The fixed 16-byte VM wire value is not the native ABI's sizeof.
-     * i386 SysV commonly stores the same 80 bits in a 12-byte object. */
-    const uint16_t endian=1;
-    const long double one=1.0L, negative_zero=-0.0L;
-    static const unsigned char one80[10]={0,0,0,0,0,0,0,0x80,0xff,0x3f};
-    static const unsigned char negative_zero80[10]={0,0,0,0,0,0,0,0,0,0x80};
-    if(CHAR_BIT!=8 || (sizeof(long double)!=12 && sizeof(long double)!=16) ||
-       LDBL_MANT_DIG!=64 || LDBL_MAX_EXP!=16384 || LDBL_MIN_EXP!=-16381 ||
-       *(const unsigned char *)&endian!=1) return 0;
-    /* Never infer the encoding from size/mantissa alone, nor inspect padding. */
-    return !memcmp(&one,one80,sizeof(one80)) &&
-           !memcmp(&negative_zero,negative_zero80,sizeof(negative_zero80));
-}
-static int ldouble_encoding_valid(const unsigned char *bytes) {
-    unsigned exponent=(unsigned)bytes[8]|((unsigned)(bytes[9]&0x7f)<<8);
-    unsigned integer_bit=bytes[7]>>7;size_t k;int fraction=(bytes[7]&0x7f)!=0;
-    for(k=0;k<7;k++)if(bytes[k])fraction=1;
-    for(k=10;k<CM_HOST_LDOUBLE_BYTES;k++)if(bytes[k])return 0;
-    if((exponent==0&&integer_bit)||(exponent!=0&&!integer_bit))return 0;
-    if(exponent==0x7fff&&fraction&&!(bytes[7]&0x40))return 0;
-    return 1;
-}
-int cm_host_ldouble_pack(long double value,unsigned char bytes[16]) {
-    unsigned exponent;size_t k;int fraction;
-    if(!bytes||!cm_host_ldouble_supported())return 0;
-    memset(bytes,0,CM_HOST_LDOUBLE_BYTES);memcpy(bytes,&value,10);
-    exponent=(unsigned)bytes[8]|((unsigned)(bytes[9]&0x7f)<<8);
-    fraction=(bytes[7]&0x7f)!=0;for(k=0;k<7;k++)if(bytes[k])fraction=1;
-    if(exponent==0x7fff&&fraction)bytes[7]|=0x40;
-    return ldouble_encoding_valid(bytes);
-}
-int cm_host_ldouble_unpack(const unsigned char bytes[16],long double *value) {
-    if(!bytes||!value||!cm_host_ldouble_supported()||!ldouble_encoding_valid(bytes))return 0;
-    memset(value,0,sizeof(*value));memcpy(value,bytes,10);return 1;
 }
 static void parse_free(parse_table *table) {
     size_t row,col;
@@ -277,7 +246,7 @@ static int validate_values(const cm_host_descriptor *d,cm_host_value *a,size_t n
             if(kind!=CM_HOST_INTEGER&&kind!=CM_HOST_UNSIGNED&&kind!=CM_HOST_NUMBER&&
                kind!=CM_HOST_EXTENDED&&kind!=CM_HOST_STRING)
                 return fail(error,capacity,"format argument %zu must be a typed scalar or string",i-prefix+1);
-            if(kind==CM_HOST_EXTENDED&&!cm_host_ldouble_supported())
+            if(kind==CM_HOST_EXTENDED&&!cm_host_ldouble_supported()&&!cm_host_ldouble_uses_portable())
                 return fail(error,capacity,"Ldouble requires the qualified little-endian x87 binary80 profile");
             if(kind==CM_HOST_STRING)type='s';
             break;
@@ -365,6 +334,8 @@ static int normalize_stream_format(const char *input,enum stream_value_kind kind
     }
     normalized[o]=0;*conversion=found;return 1;
 }
+static int formatted_values_call(cm_host_context *context,cm_host_value *arguments,size_t count,
+                                 int destination,cm_host_value *result,char *error,size_t capacity);
 static int stream_format_call(cm_host_context *context,const char *suffix,cm_host_value *a,cm_host_value *r,char *error,size_t capacity) {
     enum stream_value_kind kind;char normalized[256],conversion=0;char *rendered=NULL;int needed,written;size_t size;
 #if !defined(_WIN32)
@@ -378,7 +349,17 @@ static int stream_format_call(cm_host_context *context,const char *suffix,cm_hos
     else if(!strcmp(suffix,"format_ldouble"))kind=STREAM_EXTENDED;
     else return fail(error,capacity,"unknown typed stream format operation");
     if(!normalize_stream_format(string_arg(&a[0]),kind,normalized,&conversion,error,capacity))return 0;
-    if(kind==STREAM_EXTENDED&&!cm_host_ldouble_supported())return fail(error,capacity,"Ldouble requires the qualified little-endian x87 binary80 profile");
+    if(kind==STREAM_EXTENDED&&!cm_host_ldouble_supported()&&!cm_host_ldouble_uses_portable())
+        return fail(error,capacity,"Ldouble requires the qualified little-endian x87 binary80 profile");
+    if(kind==STREAM_EXTENDED&&cm_host_ldouble_uses_portable()&&conversion) {
+        /* Reuse the same validated, staged formatter as typed printf.
+         * This preserves literal percent escapes and writes nothing on error. */
+        cm_host_value staged[2]={a[0],a[1]};
+        staged[0].data=(unsigned char *)normalized;
+        staged[0].size=strlen(normalized);staged[0].capacity=staged[0].size+1;
+        staged[0].owned=0;
+        return formatted_values_call(context,staged,2,0,r,error,capacity);
+    }
     if(conversion=='c'&&(a[1].integer<0||a[1].integer>255))return fail(error,capacity,"stream character is outside the unsigned byte range");
     if(!conversion) {
         if(!literal_format(normalized,&rendered,&size,error,capacity))return 0;
@@ -407,6 +388,8 @@ typedef struct output_conversion {
     size_t start,end,argument;
     char normalized[48],code;
     cm_host_kind kind;
+    unsigned width,flags;
+    int precision;
 } output_conversion;
 typedef struct output_format {
     output_conversion conversions[CM_HOST_MAX_FORMAT_ARGS];
@@ -556,6 +539,10 @@ static int parse_output_format(const char *format,const cm_host_value *values,si
             if(length&&length!='l'&&length!='L')return fail(error,capacity,"floating format has an invalid length modifier");
         }else return fail(error,capacity,"unsupported formatted output conversion");
         conversion->code=code;
+        conversion->width=width;
+        conversion->precision=has_precision?(int)precision:-1;
+        conversion->flags=(left?CM_EXT80_FMT_LEFT:0)|(plus?CM_EXT80_FMT_PLUS:0)|
+                          (space?CM_EXT80_FMT_SPACE:0)|(alternate?CM_EXT80_FMT_ALT:0)|(zero?CM_EXT80_FMT_ZERO:0);
         if(!output_argument(values,count,syntax_only,&arguments,value_position,required_kinds,&conversion->argument,&value,error,capacity))return 0;
         conversion->kind=value?value->kind:CM_HOST_VOID;
         if(value) {
@@ -597,7 +584,17 @@ static int render_output_conversion(char *destination,size_t capacity,
     if(conversion->kind==CM_HOST_INTEGER)return snprintf(destination,capacity,format,(intmax_t)value->integer);
     if(conversion->kind==CM_HOST_UNSIGNED)return snprintf(destination,capacity,format,(uintmax_t)(uint64_t)value->integer);
     if(conversion->kind==CM_HOST_NUMBER)return snprintf(destination,capacity,format,value->number);
-    if(conversion->kind==CM_HOST_EXTENDED)return snprintf(destination,capacity,format,value->extended);
+    if(conversion->kind==CM_HOST_EXTENDED) {
+        if(cm_host_ldouble_uses_portable()) {
+            unsigned char wire[16];cm_ext80 exact;size_t length;
+            if(fegetround()!=FE_TONEAREST||!cm_host_value_get_extended_wire(value,wire)||!cm_ext80_decode(wire,&exact))return -1;
+            length=strchr("aA",conversion->code)?
+                cm_ext80_format_hex(exact,conversion->code,conversion->precision,conversion->width,conversion->flags,destination,capacity):
+                cm_ext80_format_decimal(exact,conversion->code,conversion->precision,conversion->width,conversion->flags,destination,capacity);
+            return length&&length<=INT_MAX?(int)length:-1;
+        }
+        return snprintf(destination,capacity,format,value->extended);
+    }
     return -1;
 }
 static size_t copy_output_literal(char *destination,const char *format,size_t first,size_t end) {
@@ -950,9 +947,111 @@ static int math_call(cm_host_context *context,const char *suffix,cm_host_value *
     else return fail(error,capacity,"unsupported math precision or service");
  done:if(errno)context->last_error=errno;return 1;
 }
+/* The portable core is deliberately opt-in until the complete math,
+ * formatting and floating-environment service contracts are qualified.
+ * No native long double arithmetic is performed in this dispatcher. */
+static int portable_ext_value(const cm_host_value *v,cm_ext80 *out) {
+    unsigned char wire[16];
+    return cm_host_value_get_extended_wire(v,wire)&&cm_ext80_decode(wire,out);
+}
+static int portable_ext_result(cm_host_value *r,cm_ext80 value,char *error,size_t capacity) {
+    unsigned char wire[16];
+    if(!cm_ext80_encode(value,wire)||!cm_host_value_set_extended_wire(r,wire))
+        return fail(error,capacity,"invalid portable Ldouble result");
+    return 1;
+}
+static int portable_binary64_abi(void) {
+    double one=1.0,negative_zero=-0.0;uint64_t u=0,v=0;
+    if(sizeof(double)!=sizeof(u)||FLT_RADIX!=2||DBL_MANT_DIG!=53||DBL_MAX_EXP!=1024||DBL_MIN_EXP!=-1021)return 0;
+    memcpy(&u,&one,sizeof(u));memcpy(&v,&negative_zero,sizeof(v));
+    return u==UINT64_C(0x3ff0000000000000)&&v==UINT64_C(0x8000000000000000);
+}
+static int portable_binary32_abi(void) {
+    float one=1.0f,negative_zero=-0.0f;uint32_t u=0,v=0;
+    if(sizeof(float)!=sizeof(u)||FLT_RADIX!=2||FLT_MANT_DIG!=24||FLT_MAX_EXP!=128||FLT_MIN_EXP!=-125)return 0;
+    memcpy(&u,&one,sizeof(u));memcpy(&v,&negative_zero,sizeof(v));
+    return u==UINT32_C(0x3f800000)&&v==UINT32_C(0x80000000);
+}
+static int portable_ldouble_call(cm_host_context *context,const char *suffix,cm_host_value *a,size_t count,cm_host_value *r,char *error,size_t capacity) {
+    cm_ext80 x={0,0},y={0,0},z={0,0};enum cm_ext80_class klass;
+    int order,ok=0;uint64_t bits;uint32_t narrow;
+    /* The component is fixed nearest-even. Reject other rounding modes
+     * instead of silently changing the process environment or approximating. */
+    if(fegetround()!=FE_TONEAREST)
+        return fail(error,capacity,"experimental portable Ldouble requires round-to-nearest-even");
+    if((count&&a[0].kind==CM_HOST_EXTENDED&&!portable_ext_value(&a[0],&x))||
+       (count>1&&a[1].kind==CM_HOST_EXTENDED&&!portable_ext_value(&a[1],&y)))
+        return fail(error,capacity,"invalid or unavailable canonical Ldouble argument");
+    if(!cm_ext80_classify(x,&klass))return fail(error,capacity,"invalid canonical Ldouble class");
+    if(!strcmp(suffix,"parse")) {
+        enum cm_ext80_parse_result rc=cm_ext80_parse(string_arg(&a[0]),&z);
+        if(rc==CM_EXT80_PARSE_RANGE){context->last_error=ERANGE;return fail(error,capacity,"Ldouble literal is outside the representable range");}
+        if(rc==CM_EXT80_PARSE_LIMIT)return fail(error,capacity,"Ldouble literal exceeds portable parser limits");
+        if(rc!=CM_EXT80_PARSE_OK)return fail(error,capacity,"invalid Ldouble literal or trailing input");
+        ok=1;
+    }
+    else if(!strcmp(suffix,"print")) {
+        char text[64];size_t length;
+        if(a[1].integer!=0&&a[1].integer!=1)
+            return fail(error,capacity,"Ldouble print newline flag must be zero or one");
+        length=cm_ext80_format_general(x,text,sizeof(text));
+        if(!length)return fail(error,capacity,"portable Ldouble formatting failed");
+        if(a[1].integer)text[length++]='\n';
+        r->integer=finish_console_output(context,fwrite(text,1,length,context->output)==length?(int64_t)length:-1);
+        return 1;
+    }
+    else if(!strcmp(suffix,"compare")){if(!cm_ext80_compare(x,y,&order))return fail(error,capacity,"invalid Ldouble comparison");r->integer=order;return 1;}
+    else if(!strcmp(suffix,"to_bool")){r->integer=klass!=CM_EXT80_ZERO;return 1;}
+    else if(!strcmp(suffix,"to_i64")) {
+        if(!cm_ext80_to_i64(x,&r->integer))return fail(error,capacity,"Ldouble conversion is outside Int64 range");
+        return 1;
+    }
+    else if(!strcmp(suffix,"to_u64")) {
+        if(!cm_ext80_to_u64(x,&bits))return fail(error,capacity,"Ldouble conversion is outside Uint64 range");
+        memcpy(&r->integer,&bits,sizeof(bits));return 1;
+    }
+    else if(!strcmp(suffix,"from_i64")){z=cm_ext80_from_i64(a[0].integer);ok=1;}
+    else if(!strcmp(suffix,"from_u64")){z=cm_ext80_from_u64((uint64_t)a[0].integer);ok=1;}
+    else if(!strcmp(suffix,"from_double")) {
+        if(!portable_binary64_abi())return fail(error,capacity,"portable Ldouble conversion requires IEEE binary64");
+        memcpy(&bits,&a[0].number,sizeof(bits));z=cm_ext80_from_binary64(bits);ok=1;
+    }
+    else if(!strcmp(suffix,"to_double")) {
+        if(!portable_binary64_abi()||!cm_ext80_to_binary64(x,&bits))return fail(error,capacity,"portable Ldouble conversion requires IEEE binary64");
+        memcpy(&r->number,&bits,sizeof(bits));return 1;
+    }
+    else if(!strcmp(suffix,"to_float")) {
+        float f;
+        if(!portable_binary32_abi()||!portable_binary64_abi()||!cm_ext80_to_binary32(x,&narrow))return fail(error,capacity,"portable Ldouble conversion requires IEEE binary32 and binary64");
+        memcpy(&f,&narrow,sizeof(narrow));r->number=(double)f;return 1;
+    }
+    else if(!strcmp(suffix,"isnan")){r->integer=klass==CM_EXT80_NAN;return 1;}
+    else if(!strcmp(suffix,"isinf")){r->integer=klass==CM_EXT80_INFINITY;return 1;}
+    else if(!strcmp(suffix,"isfinite")){r->integer=klass>=CM_EXT80_ZERO;return 1;}
+    else if(!strcmp(suffix,"signbit")){r->integer=(x.sign_exponent>>15)!=0;return 1;}
+    else if(!strcmp(suffix,"fpclassify")){r->integer=klass;return 1;}
+    else if(!strcmp(suffix,"add"))ok=cm_ext80_add(x,y,&z);
+    else if(!strcmp(suffix,"sub"))ok=cm_ext80_sub(x,y,&z);
+    else if(!strcmp(suffix,"mul"))ok=cm_ext80_mul(x,y,&z);
+    else if(!strcmp(suffix,"div")){
+        if(!cm_ext80_div(x,y,&z))return fail(error,capacity,"division by zero in Ldouble expression");
+        ok=1;
+    }
+    else if(!strcmp(suffix,"neg"))ok=cm_ext80_negate(x,&z);
+    else if(!strcmp(suffix,"pi")){z=(cm_ext80){UINT64_C(0xc90fdaa22168c235),0x4000};ok=1;}
+    else if(!strcmp(suffix,"e")){z=(cm_ext80){UINT64_C(0xadf85458a2bb4a9b),0x4000};ok=1;}
+    else if(!strcmp(suffix,"epsilon")){z=(cm_ext80){UINT64_C(0x8000000000000000),0x3fc0};ok=1;}
+    else if(!strcmp(suffix,"min")){z=(cm_ext80){UINT64_C(0x8000000000000000),1};ok=1;}
+    else if(!strcmp(suffix,"max")){z=(cm_ext80){UINT64_MAX,0x7ffe};ok=1;}
+    else return fail(error,capacity,"experimental portable Ldouble operation '%s' is not yet qualified",suffix);
+    if(!ok)return fail(error,capacity,"invalid portable Ldouble operation");
+    return portable_ext_result(r,z,error,capacity);
+}
 static int ldouble_call(cm_host_context *context,const char *suffix,cm_host_value *a,size_t count,cm_host_value *r,char *error,size_t capacity) {
-    long double x=count&&a[0].kind==CM_HOST_EXTENDED?a[0].extended:0.0L;
-    long double y=count>1&&a[1].kind==CM_HOST_EXTENDED?a[1].extended:0.0L;
+    long double x,y;
+    if(cm_host_ldouble_uses_portable())return portable_ldouble_call(context,suffix,a,count,r,error,capacity);
+    x=count&&a[0].kind==CM_HOST_EXTENDED?a[0].extended:0.0L;
+    y=count>1&&a[1].kind==CM_HOST_EXTENDED?a[1].extended:0.0L;
     if(!cm_host_ldouble_supported())return fail(error,capacity,"Ldouble requires the qualified little-endian x87 binary80 profile");
     if(!strcmp(suffix,"parse")) {
         const char *text=string_arg(&a[0]);char *end;int conversion_error;long double value;

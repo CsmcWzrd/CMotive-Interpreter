@@ -98,7 +98,7 @@ def main():
         work=ROOT/'build/network-resource-qualification';work.mkdir(parents=True,exist_ok=True)
         report['work_directory']=work.relative_to(ROOT).as_posix()
         base=['cc','-std=c11','-O1','-g','-ffunction-sections','-fdata-sections','-Isrc','-Wall','-Wextra','-Wpedantic','-Werror',
-              'tests/test_extension_resources.c','src/host_services.c','-Wl,--gc-sections','-lm','-pthread']
+              'tests/test_extension_resources.c','src/host_services.c', 'src/host_extended.c', 'src/extended80.c', 'src/extended80_parse.c', 'src/extended80_decimal.c', 'src/extended80_hex.c','-Wl,--gc-sections','-lm','-pthread']
         for mode,flags in [('ordinary',[]),('asan-ubsan',['-fsanitize=address,undefined','-fno-sanitize-recover=all','-fno-omit-frame-pointer']),
                            ('tsan',['-fsanitize=thread','-fno-omit-frame-pointer'])]:
             binary=work/('resource-'+mode)
@@ -117,7 +117,7 @@ def main():
                 enabled=mode!='disabled'
                 command=['cc','-std=c11','-O1','-g','-Isrc','-Wall','-Wextra','-Wpedantic','-Werror',*flags]
                 if enabled:command+=network_build.compile_flags(ROOT)
-                command += [source,'src/host_services.c','src/platform.c',*network_build.extension_sources(ROOT)]
+                command += [source,'src/host_services.c', 'src/host_extended.c', 'src/extended80.c', 'src/extended80_parse.c', 'src/extended80_decimal.c', 'src/extended80_hex.c','src/platform.c',*network_build.extension_sources(ROOT)]
                 if enabled:command+=network_build.link_flags(ROOT)
                 command+=['-lm','-pthread','-o',str(binary)]
                 row,_=run(name+'-build',command,timeout=180);report['commands'].append(row)

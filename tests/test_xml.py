@@ -498,7 +498,7 @@ class XMLServices(unittest.TestCase):
         # their explicit disabled profile here; never define NETWORK=0 when a
         # source's feature guard checks defined(CMOTIVE_HAVE_NETWORK).
         extensions = [path for path in network_build.extension_sources(ROOT) if Path(path).stem != "host_xml"]
-        command += ["tests/test_xml.c", "src/host_services.c", "src/platform.c", *extensions]
+        command += ["tests/test_xml.c", "src/host_services.c", "src/host_extended.c", "src/extended80.c", "src/extended80_parse.c", "src/extended80_decimal.c", "src/extended80_hex.c", "src/platform.c", *extensions]
         if mode != "disabled":
             command += [str(prefix / "lib/libxml2.so.16"), "-Wl,-rpath," + str(prefix / "lib")]
         command += ["-lm", "-pthread", "-o", str(binary)]

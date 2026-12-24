@@ -1,0 +1,434 @@
+{
+  "iteration": "P2-68",
+  "status": "SCOPED_NATIVE_AND_EXPERIMENTAL_PORTABLE_PASS",
+  "production_ready": false,
+  "baseline": {
+    "source_fingerprint": "430801e6b54487433c02b6b265ca849a3f4b1c676644409e6eb8571a897985db",
+    "test_fingerprint": "b955a119048650a69aef8c346383c7dc492978a5b8c38c5f3fd15cf0778a81a6"
+  },
+  "candidate": {
+    "source_fingerprint": "02fc47b24fd385332d23149dc909845c4093dfac3e417df73a9ded555c02b0f1",
+    "test_fingerprint": "d9f77b067e7d2fb19b4e399ee70e9fecb08d6c51e57b6b1a8327925bfbcb9f02"
+  },
+  "base_archive": "CMotive-Interpreter-0.9.1-dev-P2-59-Portable-Build-Source.zip",
+  "base_archive_sha256": "e68a20285ac4dc4f1142dae5e303f49db4ca689bd725b525dd4a781770669cbc",
+  "p65_component_archive_sha256": "69293ccc1c7863bdbd3d96478851e38617fdf8ff0dcd38d802b7d777981618c5",
+  "changes": [
+    {
+      "path": "CMakeLists.txt",
+      "preimage_sha256": "7b800a55d6cc6fd6bd04f2a9d35475ba045461bd7fdffe1bc6691521d17f9fcf",
+      "sha256": "1f11a314b27ee0782f7d8f86de55c1963b9b9c10db3f2f22335f82ba5c23d49d",
+      "mode": 420
+    },
+    {
+      "path": "Makefile",
+      "preimage_sha256": "6dbc8f47d688c93e1d076ecb92357e9b910fa68f97d388356a4ecaa8a6be88c6",
+      "sha256": "55d5582d953951c9d6aefaaf76af4053dcaf51a3c29364c932c072f8ceb648ea",
+      "mode": 420
+    },
+    {
+      "path": "src/compiler.c",
+      "preimage_sha256": "aba222b0d4b66dc6ffa73d7a4724fdd2469f301e718b14325e90e6d594ee1cf6",
+      "sha256": "8592d9de7b1d8e5fd6b023537baa5eff9e9e0ade42c84649125a63b131e96e5a",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.c",
+      "preimage_sha256": null,
+      "sha256": "a9d5d4e1e72cb3a51c2fa2156e724c07a9afbfe3d0db0cc73b96445df77816c7",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.h",
+      "preimage_sha256": null,
+      "sha256": "86ae6ece2080bb6969ac3875672b0a2117a558e763c9e7b109d7741534d51aac",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80_decimal.c",
+      "preimage_sha256": null,
+      "sha256": "fdff98f51ce461500b46b59e1e3d27b8b395d9a3b61286508d91d6bd744bfbc0",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80_decimal.h",
+      "preimage_sha256": null,
+      "sha256": "fa90d4556003d6d74b0a7287eb52e90e0cc1f3e409239147469381a4393026d5",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80_format.h",
+      "preimage_sha256": null,
+      "sha256": "dc8fa77871e04b9de4d50ae1d115c790b7c52bf2d0d02257cafdfdb8e7c2ced2",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80_hex.c",
+      "preimage_sha256": null,
+      "sha256": "74214af130abb31dd3007933f4ff3832c1a2020c724d2f71a6af9e8735ca1127",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80_hex.h",
+      "preimage_sha256": null,
+      "sha256": "2eee40f74414c52b0eb0319b27a01527fd5f278886a9def4deb4d6f9a36cae42",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80_parse.c",
+      "preimage_sha256": null,
+      "sha256": "84cff63084311a76c94f437aa3304cdfa2f800ece636c93d60bd5d519acfc269",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80_parse.h",
+      "preimage_sha256": null,
+      "sha256": "8c8da26d5bb2350ec495a7d56559d97eabc17edc642d97848fafdd8499aa2f22",
+      "mode": 420
+    },
+    {
+      "path": "src/host_bridge.c",
+      "preimage_sha256": "1284dafed08802e66993bd3afc33ff3569fdc85694ea02060c4f34d4438cf9a1",
+      "sha256": "018e9169f320740c1778086fcb88953a7124650754b6ef1d6bc26c47d46cb11b",
+      "mode": 420
+    },
+    {
+      "path": "src/host_extended.c",
+      "preimage_sha256": null,
+      "sha256": "13a76d8a0d9f99aad3ee9e5ee20a370f7e552abf666355be2a0deb5d7c9444b3",
+      "mode": 420
+    },
+    {
+      "path": "src/host_services.c",
+      "preimage_sha256": "ec404d38d6c20651382de47817160254e521215026fb7645027a411e60ddf207",
+      "sha256": "b290bacf02d1cbf8bcf88f3a4655bd0ad1dd7f3811641cf66f274a9b5da49bfe",
+      "mode": 420
+    },
+    {
+      "path": "src/host_services.h",
+      "preimage_sha256": "f79cfc4e562937ac0f24a036a655d395fef4dfd6286e34376cb5c2bc3e7e567d",
+      "sha256": "958bbe90c37207b9dc1f0b8289ec358b211b59d3ae39ac5d94ece4d985571da7",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_database.py",
+      "preimage_sha256": "4fe0352dfaf7be8afb6251b78e7e97561955b992151618638989b58c36ea7d0c",
+      "sha256": "dc0e3883791c72f3ab808062b5c1dc06aa7f41d73d5358be8620a4cb988cc138",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_decimal.c",
+      "preimage_sha256": null,
+      "sha256": "99adc1835f0a8e17564570e399c3378ed5553a6caf7bde77eb895d88d7cd3831",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_fma.c",
+      "preimage_sha256": null,
+      "sha256": "15e02d34dc13921e0e41117af84ef29fd390d73aba8215b0144a43fb8df94c63",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_format.c",
+      "preimage_sha256": null,
+      "sha256": "99f119e589b63274eb3730f22d097c97bd3106613b9e32567a7ca7a4c3775710",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_hex.c",
+      "preimage_sha256": null,
+      "sha256": "ea780845d0e64a70ce7c957a908e94d42eefa3ac10b94158eed02d8f74a9e23f",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_integral.c",
+      "preimage_sha256": null,
+      "sha256": "23387d607e02a3a02a14f0ed61bbbaf84fb64b7c17db300375c3e2fc4a01c3a9",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_parse.c",
+      "preimage_sha256": null,
+      "sha256": "cebca30c6438b3e2e006133441c985ca438fbb872ea2c45e399d2f4a6ea55bb3",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_portable.c",
+      "preimage_sha256": null,
+      "sha256": "bae23f41b777960d22783da437cc89886ff6849fcfddbd5ed7a73fb827fee4e0",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_sqrt_rem.c",
+      "preimage_sha256": null,
+      "sha256": "8907a0452debf848ae93e3e485db9c0a325b9c1e5af742afbc7cb1cc2e1d7906",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended_bridge.c",
+      "preimage_sha256": "be45fe24fdf8536af9801ae0a1d1e706d20b0397f83b4f4fc2af2314c7f2fa20",
+      "sha256": "33a2085d252278ac0ed2d50777552641955d7626d61994c2dba4e782cd029ab2",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended_carrier.c",
+      "preimage_sha256": null,
+      "sha256": "5eeb4907d5689bfb9c77778f71be323c82ca9cd098574d389e9fe95d95cb958d",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_native_evidence.py",
+      "preimage_sha256": "1493edaa681d2e641f83c5665c2eafb8e598826dfc885379a17df5f9d693be76",
+      "sha256": "7b329525a3440e3c4d860f5dad9aad9983befb7cc440d215a3c8f8df6d5147d5",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_network_transfer.py",
+      "preimage_sha256": "d4876d53c77b96e8a21debb5e406132a7df0e83de9a038340a696fcc0c6810f3",
+      "sha256": "68f402c536f8ef1d3c24374c0d5a1f7f905eb921f212d3e64beb6a9c8547b068",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_extended.py",
+      "preimage_sha256": null,
+      "sha256": "2166369abe6da2f7063b0a43e688d70218cf188006ef75b6143f70f45efb7dc6",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_ldouble_host.c",
+      "preimage_sha256": null,
+      "sha256": "80f5e8d366e788c6e047001b95323544cc2d68a2d4a84a1c04d01c1b97ba2736",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_regex.py",
+      "preimage_sha256": "32a2a35f8e2cbf7b54f98be1daff4330e7b2a810594a5ce7b5a0780719cfe988",
+      "sha256": "5093b3e05e6daef464de169defac3ef125d6177459f6ef5ac79d5a2ccc3c2256",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_release_evidence.py",
+      "preimage_sha256": "dd2d66b543303595e7fc975f78a1a2cc094f36f2bb7163b6e30d15706045560e",
+      "sha256": "f090c1d15c28c86f4936816f9a939511710588dd18d658a7e81a01d625d9a046",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_runtime_diagnostics.py",
+      "preimage_sha256": "00db0e4db3f3984d59b062b13ebd4d5874fb357034aa703ba0724275f4f7ae77",
+      "sha256": "e5901f26f960f23fdcb0c0f03c4b87860328ed155bc38011ac2647e8a78a0bf0",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_tls_quic.py",
+      "preimage_sha256": "83127966f6194cd14995bb5d6140c305bae9664469f776833fdf64810dd5a5ba",
+      "sha256": "008be011e575b32dc42cbffc1f675e76add165821e5cd8905ca86175c9e57b6a",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_unicode.py",
+      "preimage_sha256": "08759191c4a9d4d75f9860f91de180bb7423b3e7e85f29d86f41b438808f97b5",
+      "sha256": "69be74a26e904d13763c3e7c90aaba1dd2b4ebc1c02b3f92f99b6c1ce3a1f92c",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_xml.py",
+      "preimage_sha256": "5db33c84c2029755de9a564e9060514ac980eff0ba733ee591cf7593f3ca8ef5",
+      "sha256": "89705585f76b024de2e4baa856f1e1d94d862fb590b7211b2a89e038b35368bb",
+      "mode": 420
+    },
+    {
+      "path": "tools/native_evidence.py",
+      "preimage_sha256": "011d7f7892d5ce580764c4e602c150cc9e501bf422f2ac2c07ea95eeedc93cc5",
+      "sha256": "ded56ca024974b45b16c682b6eddb61224dce03468b40706f84e296ebfa04167",
+      "mode": 420
+    },
+    {
+      "path": "tools/qualify_native.py",
+      "preimage_sha256": "f04de9dce646d873d955f520b6820a650331bbdd8fe7dc3b4cb9788eee7c30b4",
+      "sha256": "93f0f4d0c1169b9ad83fafc1db86677c2a5bb74a61c75ffa22a26699367cc0d0",
+      "mode": 420
+    },
+    {
+      "path": "tools/qualify_native_components.py",
+      "preimage_sha256": "d2661d5fb7acd698962592fea274f7480fe789e9f726ff4e856b7a62a15bcc11",
+      "sha256": "36e64b68dbc1182a71fd973b27c278e41da1263d25937cd40f6f49275157f239",
+      "mode": 420
+    },
+    {
+      "path": "tools/qualify_network.py",
+      "preimage_sha256": "c830edc0c8f127c7a85ad43cb9fce99ab2af1f34ece57b7e129e8dba9376b60f",
+      "sha256": "5774a9c290fb7d5d7d8a59bbe27f0990c5142e8d430421b29f9e70944093e6d5",
+      "mode": 420
+    },
+    {
+      "path": "tools/qualify_race.py",
+      "preimage_sha256": "04725e5e791b7e176d489f2358abe8ef0eea03f7d53c1ad69adeb40a943dad1c",
+      "sha256": "f461299b0f94719f46a5a4167a3118e7d8ec5a5ca320fca042a2c3c437ea985c",
+      "mode": 420
+    },
+    {
+      "path": "tools/release_gate.py",
+      "preimage_sha256": "c7adfeaf59746cf8871150e60c74d86ab7af3eb69e8ef8c1fe627d59dd904c2a",
+      "sha256": "18b28231dad70c7066dcb87d3d3b4234939861232b3be357f6bc7dd4e350e5f4",
+      "mode": 420
+    },
+    {
+      "path": "tools/test_host_services.sh",
+      "preimage_sha256": "6919efd634debe2eab80729a227a55fbfb11a5df938523913aa1ae4603012878",
+      "sha256": "9a4e7d27a2e813e467138a09985c87088e50242e261b5c50bf9ec93ba3eac9c3",
+      "mode": 420
+    },
+    {
+      "path": "windows/CMotive-Interpreter.vcxproj",
+      "preimage_sha256": "3661dbb9bdb38f042c390d31511552163e0ed6efae6271727e5d78c4186f5b74",
+      "sha256": "90d374998eedc3738d5c82e3221c52bdd1b32e2cd53619e4bb17273448e2a63d",
+      "mode": 420
+    },
+    {
+      "path": "windows/CMotive-Interpreter.vcxproj.filters",
+      "preimage_sha256": "a483608703214ee69b79f610315749db9b71e23fc4a83fad442ae3e3b0d0b791",
+      "sha256": "9f9a6887de694c16a27bd123d196ed8a59ee59b22f13df6a37a2f752635689f5",
+      "mode": 420
+    }
+  ],
+  "scope": "Cumulative P66 carrier and P67 opt-in core/literal dispatch with P68 exact console, stream, typed decimal/hex output. Default x87 native behavior unchanged; remaining math is explicitly unsupported.",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "validation": {
+    "default_full_provider_release": "PASS",
+    "default_ctest": {
+      "count": 24,
+      "sha256": "0556adda5ee856dbd08924095fe6abc49e06ce42d47ccd4fe205f110e9fc6041",
+      "names": [
+        "platform",
+        "secure_transport_helpers",
+        "native_launch",
+        "parrot_integer_opcodes",
+        "parrot_bridge",
+        "extended80_portable",
+        "extended80_parse",
+        "extended80_format",
+        "extended80_fma",
+        "extended80_integral",
+        "extended80_decimal",
+        "extended80_hex",
+        "extended80_sqrt_rem",
+        "extended_carrier",
+        "extended_bridge",
+        "format_bridge",
+        "parrot_bridge_lifetime",
+        "parrot_lifetime_paths",
+        "parrot_offsets",
+        "parrot_random",
+        "parrot_alarm",
+        "parrot_callback",
+        "exz",
+        "compiler_fuzz"
+      ]
+    },
+    "experimental_core_build": "PASS",
+    "experimental_full_ctest": {
+      "count": 25,
+      "sha256": "d6ace103b973d7bd1467963d6824c37b33b9b666e7eed68d0285b943205957be",
+      "names": [
+        "platform",
+        "native_launch",
+        "parrot_integer_opcodes",
+        "parrot_bridge",
+        "extended80_portable",
+        "extended80_parse",
+        "extended80_format",
+        "extended80_fma",
+        "extended80_integral",
+        "extended80_decimal",
+        "extended80_hex",
+        "extended80_sqrt_rem",
+        "extended_carrier",
+        "portable_ldouble_host",
+        "portable_ldouble_vm",
+        "extended_bridge",
+        "format_bridge",
+        "parrot_bridge_lifetime",
+        "parrot_lifetime_paths",
+        "parrot_offsets",
+        "parrot_random",
+        "parrot_alarm",
+        "parrot_callback",
+        "exz",
+        "compiler_fuzz"
+      ]
+    },
+    "experimental_vm_unittest_cases": 3,
+    "experimental_direct_host_checks": {
+      "native": 147,
+      "simulated_ld64": 147,
+      "simulated_ld128": 147,
+      "asan_ubsan_without_lsan": 147
+    },
+    "default_native_host_service_checks": 130594,
+    "python_suites": {
+      "default-sys-extended": 8,
+      "default-formatted-output": 53,
+      "default-format-library": 28,
+      "portable-sys-extended-print": 1,
+      "portable-formatted-output": 53,
+      "portable-format-library": 28,
+      "release-evidence": 60,
+      "native-evidence": 50
+    },
+    "overlay_application_matches_both_identities": true,
+    "baseline_identity_unchanged": true,
+    "qualification_scope": "Linux x64 default full-provider scoped CMake and experimental core scoped CMake/VM; GCC binary64/128 long-double simulations do not qualify other hosts."
+  },
+  "overlay": {
+    "path": "/workspace/scratch/91d2091f9332/deliverables/CMotive-Interpreter-0.9.1-dev-P2-68-Portable-Binary80-Formatting-Overlay.zip",
+    "sha256": "1ddbcfef0c43a6e6f2103e25751d5c778e28bbc6bb34bf978dc9fa7fe7a81d2f",
+    "size": 288711
+  },
+  "log_sha256": {
+    "default-sys-extended.log": "df51c61628cb13c78bc9d6a75d5c346bdc3a7872ddc400344c17be130ade9b31",
+    "portable-configure.log": "7b2514c505051eb9155334e39fa63e9476a44bab39c5cb82e15ff1779ca5e384",
+    "host-native.log": "31fab38e31324e1928a9fe8c45b107dd5ba5b4e89d18866a2ad0f41a4c372719",
+    "portable-build.log": "1a5d288658f450a491a1b2b476487b357185557b95a9d18fbeca9b46bc769dc7",
+    "host-asan-ubsan.log": "31fab38e31324e1928a9fe8c45b107dd5ba5b4e89d18866a2ad0f41a4c372719",
+    "portable-ctest.log": "74dffadf8b1a12ca4dffefc37fc7ff7ef60c0a9d519732556e249e4fe20e71ce",
+    "host-ld64.log": "31fab38e31324e1928a9fe8c45b107dd5ba5b4e89d18866a2ad0f41a4c372719",
+    "portable-sys-extended-print.log": "2b95bce084fb8f8aba036c3d24f35886b598039842e404255c666948e13bd3e3",
+    "host-ld128-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "default-build.log": "42251c34c6669e12ea1dba07112406f6bd60bc970de6305fefdd2cfc644ee974",
+    "portable-format-library.log": "28e47deb61b273ec4b2c070c267a39d879747da005901b67ab2e3baf8672345c",
+    "host-ld64-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "default-configure.log": "5409cabedce7b5109c15767eb484e50f4723ef39bcc19a713d77894254d3b284",
+    "default-formatted-output.log": "70189746057da0295e018e9e88ea118e01a562e3ac0b4d8b907b984aa1696992",
+    "release-evidence.log": "b416ed9f1a6c4cee03f2a1dd994ea5695c27fe020f02591136f3472a967898ee",
+    "default-host-services.log": "1f800c34b4b4313e24090f5f9e824c2e465c294b12045e461db8140606356876",
+    "host-asan-ubsan-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host-ld128.log": "31fab38e31324e1928a9fe8c45b107dd5ba5b4e89d18866a2ad0f41a4c372719",
+    "default-ctest.log": "03906c5ba3222d367fcfcc26a190c9867d5ae080b8c0a6b74f67e3b11a0dd21d",
+    "native-evidence.log": "e6a70e54311c7470b04eeb85615e634c656a23d7dfd9d5126260d0c60035fb6c",
+    "default-format-library.log": "d550e032ab47b491e544a9f034fe5e00671e6fad688a56de46e4426b71c96cbb",
+    "host-native-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "portable-formatted-output.log": "84cf7ba2d1e78120e235220dfd9dd7d3b1780c8e80440a3be0fe1d2060977719"
+  },
+  "native_binary_sha256": {
+    "default": {
+      "CMotive": "b9beffd49b7a5e2d5214487c569a159343b80ecaea23e11cfc721dffa97286b4",
+      "CMotiveBCC": "9aaa6f98df111c1d3eb3f78ece38a9f087bbe10edd1634ad5c3ff1acd2679609",
+      "test_extended_bridge": "2fe7b18cee2c9af3273a89ee13f23d641ad768ea7f8c10677e46ce5bd3cc2add",
+      "test_extended_carrier": "cbe0302cbde5398123e58dc7bcee91d72264a501640fb5698f51d62c5bbb202a"
+    },
+    "portable": {
+      "CMotive": "04b6219a6d79c8c4782111bddbb36d6300345ed222a9b641a24188354d30fdee",
+      "CMotiveBCC": "a9f1bddda320b8990ce28bc114a1447eac380f164122b8dc1a7ff57cf06a0dbb",
+      "test_extended_bridge": "d7bd288bb874841162977e527cb7e0937529d41f4c45ee9f2e31808ead75f47f",
+      "test_extended_carrier": "9cf2b2d5891e1566e98bd485acc2b6eb8a8121a970dc502c79564a2ce0feb45e"
+    }
+  },
+  "limits": [
+    "Experimental portable mode is opt-in; native qualification explicitly requires OFF.",
+    "Portable stream/typed/console formatting integrated; additional exact math services/transcendentals and errno/fenv parity remain incomplete.",
+    "Native non-x87 target tests, full strict current source, LSan, race, clean distribution remain outstanding."
+  ]
+}

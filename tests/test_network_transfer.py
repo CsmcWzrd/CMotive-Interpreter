@@ -438,7 +438,7 @@ class NativeIMAPRev2(unittest.TestCase):
             command+=['-fsanitize=address,undefined','-fno-sanitize-recover=all','-fno-omit-frame-pointer']
         if mode!='disabled':command+=network_build.compile_flags(ROOT)
         extensions=[name for name in network_build.extension_sources(ROOT) if name!='src/host_transfer.c']
-        command+=['tests/test_imap_rev2.c','src/host_services.c','src/platform.c',*extensions]
+        command+=['tests/test_imap_rev2.c','src/host_services.c', 'src/host_extended.c', 'src/extended80.c', 'src/extended80_parse.c', 'src/extended80_decimal.c', 'src/extended80_hex.c','src/platform.c',*extensions]
         if mode!='disabled':command+=network_build.link_flags(ROOT)
         command+=['-lm','-pthread','-o',str(binary)]
         result=subprocess.run(command,cwd=ROOT,capture_output=True,timeout=180)

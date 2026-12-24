@@ -28,7 +28,7 @@ from release_gate import source_fingerprint, test_fingerprint, current_binary_ha
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / 'evidence'
 FLAGS = ['-O1', '-g', '-fno-omit-frame-pointer', '-fsanitize=thread']
-VM_SOURCES = ['src/parrot_bridge.c', 'src/platform.c', 'src/host_bridge.c', 'src/host_services.c', *network_build.extension_sources(ROOT)]
+VM_SOURCES = ['src/parrot_bridge.c', 'src/platform.c', 'src/host_bridge.c', 'src/host_services.c', 'src/host_extended.c', 'src/extended80.c', 'src/extended80_parse.c', 'src/extended80_decimal.c', 'src/extended80_hex.c', *network_build.extension_sources(ROOT)]
 PROBE = r'''#define _POSIX_C_SOURCE 200809L
 #include <pthread.h>
 #include <sched.h>
@@ -203,7 +203,7 @@ def main():
         inputs.update(report['peer_tool_sha256'])
         host = work / 'host-services'
         run('host-services-build', [cc, '-std=c11', *FLAGS, '-Wall', '-Wextra', '-Werror', '-pedantic', '-Isrc',
-                                   *network_build.compile_flags(snapshot), 'tests/test_host_services.c', 'src/host_services.c', *network_build.extension_sources(snapshot), *network_build.link_flags(snapshot), '-lm', '-pthread', '-o', host], snapshot)
+                                   *network_build.compile_flags(snapshot), 'tests/test_host_services.c', 'src/host_services.c', 'src/host_extended.c', 'src/extended80.c', 'src/extended80_parse.c', 'src/extended80_decimal.c', 'src/extended80_hex.c', *network_build.extension_sources(snapshot), *network_build.link_flags(snapshot), '-lm', '-pthread', '-o', host], snapshot)
         row, text = run('host-services', [host], snapshot, timeout=120)
         require('checks passed' in text, 'native host harness did not report completed checks')
         report['components'].append({'name': 'host-services', 'status': 'PASS', 'whole_vm_instrumented': False,
@@ -221,7 +221,7 @@ def main():
                           if Path(p).name != 'host_' + name + '.c']
             run(name + '-build', [cc, '-std=c11', *FLAGS, '-Wall', '-Wextra', '-Werror', '-pedantic', '-Isrc',
                 *network_build.compile_flags(snapshot), 'tests/test_' + name + '.c',
-                'src/host_services.c', 'src/platform.c', *extensions,
+                'src/host_services.c', 'src/host_extended.c', 'src/extended80.c', 'src/extended80_parse.c', 'src/extended80_decimal.c', 'src/extended80_hex.c', 'src/platform.c', *extensions,
                 *[flag for flag in network_build.link_flags(snapshot) if not flag.startswith('-Wl,-rpath,')],
                 '-Wl,-rpath,$ORIGIN/project/3rd_party/install/lib', '-lm', '-pthread', '-o', binary], snapshot)
             row, text = run(name, [binary], snapshot, timeout=120)

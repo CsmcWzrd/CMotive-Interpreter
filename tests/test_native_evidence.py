@@ -147,9 +147,10 @@ class SyntheticNativeFixture:
         self.proof = self.work / "build-proof"
         self.write_json(self.proof / "cmotive-native-config.json", {
             "system": "Linux", "processor": "x86_64", "generator_platform": "",
-            "pointer_bytes": 8, "cross_compiling": "FALSE", "cmotive_lzma_abi_shim": "OFF"})
+            "pointer_bytes": 8, "cross_compiling": "FALSE", "cmotive_lzma_abi_shim": "OFF",
+            "cmotive_experimental_portable_ldouble": "OFF"})
         self.write(self.proof / "CMakeCache.txt", "CMAKE_HOME_DIRECTORY:INTERNAL=" + str(root) +
-                   "\nCMOTIVE_ENABLE_TESTS:BOOL=ON\nCMOTIVE_ALLOW_LZMA_ABI_SHIM:BOOL=OFF\n")
+                   "\nCMOTIVE_ENABLE_TESTS:BOOL=ON\nCMOTIVE_ALLOW_LZMA_ABI_SHIM:BOOL=OFF\nCMOTIVE_EXPERIMENTAL_PORTABLE_LDOUBLE:BOOL=OFF\n")
         self.write_json(self.proof / "native-fixtures.json", {
             "format": 1, "fixture_preprocessor": str(self.work / "build-products/libsource.so"),
             "fixture_exz": str(self.work / "build-products/libexz.so")})
@@ -461,6 +462,30 @@ class NativeEvidenceTests(unittest.TestCase):
                 f.write(path, base.replace("CMOTIVE_ALLOW_LZMA_ABI_SHIM:BOOL=OFF", replacement))
                 f.report["build"]["files_sha256"][path.name] = native.sha(path)
                 self.rejected(text="CMake liblzma ABI shim option")
+
+    def test_experimental_binary80_cache_and_effective_config_fail_closed(self):
+        f = self.fixture
+        path = f.proof / "CMakeCache.txt"
+        base = path.read_text()
+        for replacement in ("CMOTIVE_EXPERIMENTAL_PORTABLE_LDOUBLE:BOOL=ON", "", "CMOTIVE_EXPERIMENTAL_PORTABLE_LDOUBLE:BOOL=unknown"):
+            with self.subTest(cache=replacement):
+                f.write(path, base.replace("CMOTIVE_EXPERIMENTAL_PORTABLE_LDOUBLE:BOOL=OFF", replacement))
+                f.report["build"]["files_sha256"][path.name] = native.sha(path)
+                self.rejected(text="CMake experimental portable Ldouble option")
+        f.write(path, base)
+        f.report["build"]["files_sha256"][path.name] = native.sha(path)
+        path = f.proof / "cmotive-native-config.json"
+        base = json.loads(path.read_text())
+        for value in ("ON", None, "unknown"):
+            with self.subTest(effective=value):
+                cfg = dict(base)
+                if value is None:
+                    cfg.pop("cmotive_experimental_portable_ldouble")
+                else:
+                    cfg["cmotive_experimental_portable_ldouble"] = value
+                f.write_json(path, cfg)
+                f.report["build"]["files_sha256"][path.name] = native.sha(path)
+                self.rejected(text="effective experimental portable Ldouble")
 
     def test_changed_canonical_and_snapshot_source_are_rejected(self):
         f = self.fixture

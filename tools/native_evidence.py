@@ -88,7 +88,8 @@ REQUIRED_CTEST = frozenset({
     "platform", "native_launch", "parrot_integer_opcodes", "parrot_bridge",
     "extended_bridge", "format_bridge", "parrot_bridge_lifetime", "parrot_lifetime_paths",
     "parrot_offsets", "parrot_random", "parrot_alarm", "parrot_callback",
-    "exz", "compiler_fuzz",
+    "exz", "compiler_fuzz", "extended_carrier",
+    *("extended80_" + name for name in ("portable", "parse", "format", "fma", "integral", "decimal", "hex", "sqrt_rem")),
 })
 SNAPSHOT_EXCLUSIONS = (
     "Existing native binaries and generated EXZ/PBC files",
@@ -1145,6 +1146,17 @@ def native_lzma_configuration_errors(config, cache):
     return errors
 
 
+def experimental_binary80_configuration_errors(config, cache):
+    """Neither an absent flag nor an opt-in experimental backend can qualify."""
+    off = {"OFF", "FALSE", "NO", "0"}
+    errors = []
+    if str(config.get("cmotive_experimental_portable_ldouble", "")).upper() not in off:
+        errors.append("Native effective experimental portable Ldouble state is enabled or missing")
+    if str(cache.get("CMOTIVE_EXPERIMENTAL_PORTABLE_LDOUBLE", "")).upper() not in off:
+        errors.append("Native CMake experimental portable Ldouble option is enabled or missing")
+    return errors
+
+
 def native_receipt_errors(report, root, source_id, test_id, expected_target=None, *, allow_synthetic=False):
     """Validate retained evidence; loader queries never invoke program entrypoints."""
     try:
@@ -1284,6 +1296,7 @@ def _native_receipt_errors(report, root, source_id, test_id, expected_target, al
             key, value = line.split("=", 1)
             cache[key.split(":", 1)[0]] = value
     errors += native_lzma_configuration_errors(config, cache)
+    errors += experimental_binary80_configuration_errors(config, cache)
     if (cache.get("CMAKE_HOME_DIRECTORY", "").replace("\\", "/").rstrip("/") !=
             str(report.get("workspace_at_execution", "")).replace("\\", "/").rstrip("/")):
         errors.append("CMake build used a different source checkout")

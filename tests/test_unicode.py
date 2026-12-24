@@ -283,7 +283,7 @@ class UnicodeServices(unittest.TestCase):
                 self.assertTrue((prefix/relative).is_file(),"Pinned real private ICU common/data SDK is required: "+relative)
             command += ["-DCMOTIVE_HAVE_UNICODE=1","-I"+str(prefix/"include")]
         extensions=[p for p in network_build.extension_sources(ROOT) if Path(p).name!="host_unicode.c"]
-        command += ["tests/test_unicode.c","src/host_services.c","src/platform.c",*extensions]
+        command += ["tests/test_unicode.c","src/host_services.c", "src/host_extended.c", "src/extended80.c", "src/extended80_parse.c", "src/extended80_decimal.c", "src/extended80_hex.c","src/platform.c",*extensions]
         if profile!="disabled":
             command += ["-L"+str(prefix/"lib"),"-Wl,-rpath,"+str(prefix/"lib"),"-licuuc","-licudata"]
         command += ["-lm","-pthread","-o",str(binary)]

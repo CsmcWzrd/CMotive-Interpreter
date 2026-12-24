@@ -205,7 +205,7 @@ Return 0; }''', library=library)
         command = ["cc", "-std=c11", "-O1", "-g", "-Isrc", "-Wall", "-Wextra", "-Wpedantic", "-Werror"]
         if instrumented:
             command += ["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-fno-omit-frame-pointer"]
-        command += ["tests/test_runtime_diagnostics.c", "src/host_services.c", "src/platform.c",
+        command += ["tests/test_runtime_diagnostics.c", "src/host_services.c", "src/host_extended.c", "src/extended80.c", "src/extended80_parse.c", "src/extended80_decimal.c", "src/extended80_hex.c", "src/platform.c",
                     *network_build.extension_sources(ROOT), "-lm", "-pthread", "-o", str(binary)]
         environment = clean_loader_environment()
         built = subprocess.run(command, cwd=ROOT, env=environment, capture_output=True, timeout=180)

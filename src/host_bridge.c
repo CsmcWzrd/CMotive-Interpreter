@@ -162,7 +162,7 @@ static int read_argument(CmHostBridge *b, char kind, Parrot_PMC value,
             bytes[i] = (unsigned char)integer;
         }
         out->kind = CM_HOST_EXTENDED;
-        if (!cm_host_ldouble_unpack(bytes, &out->extended))
+        if (!cm_host_value_set_extended_wire(out, bytes))
             return failed(error, capacity, "noncanonical or unsupported managed Ldouble representation");
         return 1;
     }
@@ -391,7 +391,7 @@ static int return_value(CmHostBridge *b, const cm_host_value *value, Parrot_PMC 
     case CM_HOST_EXTENDED: {
         Parrot_PMC data;
         unsigned char bytes[16];
-        if (!cm_host_ldouble_pack(value->extended, bytes) ||
+        if (!cm_host_value_get_extended_wire(value, bytes) ||
             !cm_pmc_new(b->interpreter, "ResizablePMCArray", &data) ||
             !cm_pmc_new(b->interpreter, "Hash", result) ||
             !cm_pmc_set_field(b->interpreter, *result, "__extended_data", data) ||

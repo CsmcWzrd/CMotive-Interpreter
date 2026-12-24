@@ -219,6 +219,11 @@
     <ClCompile Include="..\src\host_quic.c" />
     <ClCompile Include="..\src\host_regex.c" />
     <ClCompile Include="..\src\host_services.c" />
+    <ClCompile Include="..\src\host_extended.c" />
+    <ClCompile Include="..\src\extended80.c" />
+    <ClCompile Include="..\src\extended80_parse.c" />
+    <ClCompile Include="..\src\extended80_decimal.c" />
+    <ClCompile Include="..\src\extended80_hex.c" />
     <ClCompile Include="..\src\host_snmp.c" />
     <ClCompile Include="..\src\host_ssh.c" />
     <ClCompile Include="..\src\host_tls.c" />
@@ -240,6 +245,11 @@
     <ClInclude Include="..\src\host_bridge.h" />
     <ClInclude Include="..\src\host_extensions.h" />
     <ClInclude Include="..\src\host_services.h" />
+    <ClInclude Include="..\src\extended80_format.h" />
+    <ClInclude Include="..\src\extended80.h" />
+    <ClInclude Include="..\src\extended80_parse.h" />
+    <ClInclude Include="..\src\extended80_hex.h" />
+    <ClInclude Include="..\src\extended80_decimal.h" />
     <ClInclude Include="..\src\parrot_bridge.h" />
     <ClInclude Include="..\src\platform.h" />
     <ClInclude Include="..\src\preprocess.h" />

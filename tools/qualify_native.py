@@ -203,6 +203,10 @@ def main():
 
         check_config(config)
         cache = cache_values(cache_path)
+        experimental_errors = native.experimental_binary80_configuration_errors(
+            json.loads(config_path.read_text(encoding="utf-8-sig")), cache)
+        if experimental_errors:
+            raise Blocked("; ".join(experimental_errors))
         lzma_errors = native.native_lzma_configuration_errors(
             json.loads(config_path.read_text(encoding="utf-8-sig")), cache)
         if lzma_errors:
@@ -265,12 +269,17 @@ def main():
             run(name + "-version", [tools[name]["invocation"], "--version"], tool=name)
         cmake, ctest = tools["cmake"]["invocation"], tools["ctest"]["invocation"]
         configure = [cmake, "-S", ROOT, "-B", build,
-                     "-DCMOTIVE_ENABLE_TESTS=ON", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"]
+                     "-DCMOTIVE_ENABLE_TESTS=ON", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+                     "-DCMOTIVE_EXPERIMENTAL_PORTABLE_LDOUBLE=OFF"]
         if external_sources is not None:
             configure += ["-DCMOTIVE_ENABLE_NETWORK=ON", "-DCMOTIVE_NETWORK_PREFIX=" + str(network_build.sdk(ROOT))]
         run("native-configure", configure, tool="cmake")
         check_config(json.loads(config_path.read_text(encoding="utf-8-sig")))
         cache = cache_values(cache_path)
+        experimental_errors = native.experimental_binary80_configuration_errors(
+            json.loads(config_path.read_text(encoding="utf-8-sig")), cache)
+        if experimental_errors:
+            raise Blocked("; ".join(experimental_errors))
         lzma_errors = native.native_lzma_configuration_errors(
             json.loads(config_path.read_text(encoding="utf-8-sig")), cache)
         if lzma_errors:
