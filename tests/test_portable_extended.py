@@ -42,10 +42,27 @@ Int32 main () {
   If (cbrtl(27.0L) != 3.0L || cbrtl(-8.0L) != -2.0L || !signbitl(cbrtl(-0.0L))) { Return 1; }
   If (exp2l(-16445.0L) != 0x1p-16445L || exp2l(63.0L) != 0x1p63L || log2l(0x1p-16445L) != -16445.0L) { Return 2; }
   If (!isinfl(exp2l(16384.0L)) || !isnanl(log2l(-1.0L))) { Return 3; }
-  caught : Boolean = False; Try { v : Ldouble = exp2l(0.5L); } Catchall { caught = True; }
-  If (!caught) { Return 4; }
-  caught = False; Try { v : Ldouble = log2l(3.0L); } Catchall { caught = True; }
-  If (!caught || exp2l(8.0L) != 256.0L) { Return 5; }
+  If (exp2l(0.5L) != 0xb504f333f9de6484p-63L || exp2l(-0.5L) != 0xb504f333f9de6484p-64L) { Return 4; }
+  If (log2l(3.0L) != 0xcae00d1cfdeb43d0p-63L || exp2l(8.0L) != 256.0L) { Return 5; }
+  Return 0;
+}''')
+    def test_certified_exp2_fractional_and_final_range(self):
+        self.run_cmotive('''Plugin Sys::MathExtended;
+Int32 main () {
+  If (exp2l(0x8000000000000001p-63L) != 0x8000000000000001p-62L) { Return 1; }
+  If (exp2l(0x1p-65L) != 1.0L || exp2l(-0x1p-65L) != 1.0L) { Return 2; }
+  If (exp2l(-0x807bffffffffffffp-49L) != 0x1p-16445L) { Return 3; }
+  If (exp2l(-0x807c000000000001p-49L) != 0.0L) { Return 4; }
+  If (exp2l(0xffffffffffffffffp-50L) != 0xffffffffffffd3a3p16320L) { Return 5; }
+  Return 0;
+}''')
+    def test_certified_log2_near_one_subnormal_and_extreme(self):
+        self.run_cmotive('''Plugin Sys::MathExtended;
+Int32 main () {
+  If (log2l(0x8000000000000001p-63L) != 0xb8aa3b295c17f0bbp-126L) { Return 1; }
+  If (log2l(0xffffffffffffffffp-64L) != -0xb8aa3b295c17f0bcp-127L) { Return 2; }
+  If (log2l(0x3p-16445L) != -0x8076d47fcb8c0853p-49L) { Return 3; }
+  If (log2l(maxl()) != 16384.0L || log2l(1.0L) != 0.0L || signbitl(log2l(1.0L))) { Return 4; }
   Return 0;
 }''')
     def test_exact_hypot_without_intermediate_overflow_or_underflow(self):

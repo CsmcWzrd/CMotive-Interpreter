@@ -1,0 +1,70 @@
+{
+  "iteration": "P2-84",
+  "baseline": {
+    "source_fingerprint": "eb0b0fa20b2292bef6c33cfba298c66c83ddf56d6f3dfbf5a2efe050f562c0dd",
+    "test_fingerprint": "715788424fc429b139c00e5306a01745b7a5241b54954748ad79387ab5c945fd"
+  },
+  "candidate": {
+    "source_fingerprint": "02464089fe76423314c08e82b9ee498aff5b8d4e748f305cd25f6eade5665687",
+    "test_fingerprint": "149a6b6a0dcc5f9bd253430ad3c6f09b1a3467b0fda14899674fd2c157324913"
+  },
+  "base_archive": "CMotive-Interpreter-0.9.1-dev-P2-79-Portable-Build-Source.zip",
+  "base_archive_sha256": "0faf985c10bce8fcc3c7ac54181765d0465df14f2df7a8e9b4bf8c4914b36d99",
+  "changes": [
+    {
+      "path": "BUILDING.md",
+      "preimage_sha256": "aa4e6b3110193e424cf48b2e92e68c996fe192f61e06898ad45577c4740b014e",
+      "sha256": "740919f05383bdca4d81577c7b6a13ef90c491934c76cfc4b651ccb92d0d0fe5",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.c",
+      "preimage_sha256": "eb76c9c20a33b7a47ea0c04165d4a39421cf3d34452b1760b3d54dc7470d5620",
+      "sha256": "d2e0160764d1b895dee804f818fed6e0a3af670812d61911b6ed8042546f7164",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.h",
+      "preimage_sha256": "2769028c52a5252def7e54f3cdab87b7995048e82ce28da62b709510c717a301",
+      "sha256": "77fac4cb3c3ca6bed484d0746fc4e4db5c49e76491898743fc3e43530f6426da",
+      "mode": 420
+    },
+    {
+      "path": "src/host_services.c",
+      "preimage_sha256": "dd6db748130987d4c9d8d2dd487d3cd6d3e6e7a3e1cf8fd4e970abdfaff46f73",
+      "sha256": "3c240c472b995c2dbc0331f24136a78e14a79566fd7e975a2f50cc8cd68d7d62",
+      "mode": 420
+    },
+    {
+      "path": "tests/generate_extended80_log2.py",
+      "preimage_sha256": null,
+      "sha256": "cbf3a21f8f40a8077083a12c7cda881406545d10ca2e5a8f171b3554eb073766",
+      "mode": 420
+    },
+    {
+      "path": "tests/fixtures/extended80_log2_vectors.h",
+      "preimage_sha256": null,
+      "sha256": "4bb648dcc4bf0b701ef68c24b1dd19c6774cdf18831231ba54cc0d810d0b0ef4",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_algebra.c",
+      "preimage_sha256": "f9607a5202c5f3d88ac9eb1bd3311ee4b168c20a24b98aa669876bc989804728",
+      "sha256": "cec4e855425299e3533001f67e85aeaff0e7514d616bbc29be95824d8e28bf3b",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_ldouble_host.c",
+      "preimage_sha256": "610888e9bb1231b147b17ca8411c435955d18fbb5f5b0bc0dd04eee86b2e1365",
+      "sha256": "2b2bd5901a4687340f5ab1a34a0a5c372e4b3b9fde602448c9015cfe2abb97f6",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_extended.py",
+      "preimage_sha256": "39c8b4ca924cbe20d76084376a708702fc831a1e61fe3dc957783fc3a3a02757",
+      "sha256": "2c67f7a87e3e6bd9f393556cb2999125167a8118eb80d038f44eada5e2f6dcc1",
+      "mode": 420
+    }
+  ],
+  "scope": "Outward-rounded integer squaring intervals for portable binary80 log2, RNE endpoint certification, adaptive refinement, dispatch, independent atanh oracle and host/VM tests; no strict transfer."
+}

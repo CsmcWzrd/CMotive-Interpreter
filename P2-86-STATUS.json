@@ -1,0 +1,100 @@
+{
+  "iteration": "P2-86",
+  "status": "SCOPED_CERTIFIED_BINARY80_EXP2_PASS_NOT_GA",
+  "production_ready": false,
+  "source_fingerprint": "92fa11b375e6c09ac075447b5532be441af2647083928efa9dacb9a8db1de451",
+  "test_fingerprint": "610f599a3c8f972199c121723aeab0fecca694613740a44ef5c757d8b04af815",
+  "validation": {
+    "overlay_replay_exact_fingerprints": true,
+    "all_changed_hashes_modes_verified": true,
+    "ctest": {
+      "experimental-core": {
+        "tests": 27,
+        "passed": 27,
+        "failed": 0,
+        "skipped": 0,
+        "test_names": [
+          "platform",
+          "native_launch",
+          "parrot_integer_opcodes",
+          "parrot_bridge",
+          "extended80_portable",
+          "extended80_parse",
+          "extended80_format",
+          "extended80_fma",
+          "extended80_integral",
+          "extended80_decimal",
+          "extended80_hex",
+          "extended80_sqrt_rem",
+          "extended80_status",
+          "extended80_algebra",
+          "extended_carrier",
+          "portable_ldouble_host",
+          "portable_ldouble_vm",
+          "extended_bridge",
+          "format_bridge",
+          "parrot_bridge_lifetime",
+          "parrot_lifetime_paths",
+          "parrot_offsets",
+          "parrot_random",
+          "parrot_alarm",
+          "parrot_callback",
+          "exz",
+          "compiler_fuzz"
+        ]
+      },
+      "default-full": {
+        "tests": 26,
+        "passed": 26,
+        "failed": 0,
+        "skipped": 0,
+        "test_names": [
+          "platform",
+          "secure_transport_helpers",
+          "native_launch",
+          "parrot_integer_opcodes",
+          "parrot_bridge",
+          "extended80_portable",
+          "extended80_parse",
+          "extended80_format",
+          "extended80_fma",
+          "extended80_integral",
+          "extended80_decimal",
+          "extended80_hex",
+          "extended80_sqrt_rem",
+          "extended80_status",
+          "extended80_algebra",
+          "extended_carrier",
+          "extended_bridge",
+          "format_bridge",
+          "parrot_bridge_lifetime",
+          "parrot_lifetime_paths",
+          "parrot_offsets",
+          "parrot_random",
+          "parrot_alarm",
+          "parrot_callback",
+          "exz",
+          "compiler_fuzz"
+        ]
+      }
+    },
+    "certified_exp2_oracle_vectors": 7510,
+    "certified_log2_oracle_vectors_retained": 6105,
+    "exact_algebra_checks": 183787,
+    "refinement_low_precision_atomic_and_24_higher_precision_checks": "PASS",
+    "abi_simulation": [
+      "GCC -mlong-double-64",
+      "GCC -mlong-double-128"
+    ],
+    "installed_experimental_smoke": "PASS",
+    "asan_ubsan_detect_leaks_disabled": "PASS",
+    "strict_leak_detection": "BLOCKED_BY_RUNTIME_NOT_PASS",
+    "strict_native_tracking": "P83 evaluates P79, no transfer to P86"
+  },
+  "limitations": [
+    "P86 is a scoped candidate, not a standalone release or production qualification.",
+    "Portable exp2 and log2 use bounded RNE interval refinement; no uncertified result, no exhaustive resolution proof. Other rounding modes and transcendental functions remain incomplete.",
+    "Full strict native, cross-platform provider and precision parity, Windows all architectures, Linux ARM/x86, Unix, macOS and final release gates remain open."
+  ],
+  "base_source_sha256": "f2603817f841fc04641bc2fd5da7df826a4641186fdc819882d652466c201749"
+}

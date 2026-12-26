@@ -61,6 +61,12 @@ int cm_ext80_sqrt(cm_ext80 value,cm_ext80 *out);
 int cm_ext80_cbrt(cm_ext80 value,cm_ext80 *out);
 /* Exact squared sum and one nearest-even rounding, including subnormals. */
 int cm_ext80_hypot(cm_ext80 lhs,cm_ext80 rhs,cm_ext80 *out);
+/* Certified RNE log2. Unresolved bounded intervals fail without writing output. */
+int cm_ext80_log2(cm_ext80 value,cm_ext80 *out);
+/* Certified RNE natural logarithm, single final rounding. */
+int cm_ext80_log(cm_ext80 value,cm_ext80 *out);
+/* Certified RNE fractional exp2, including final subnormal rounding. */
+int cm_ext80_exp2(cm_ext80 value,cm_ext80 *out);
 int cm_ext80_fmod(cm_ext80 lhs,cm_ext80 rhs,cm_ext80 *out);
 int cm_ext80_remainder(cm_ext80 lhs,cm_ext80 rhs,cm_ext80 *out);
 /* Software exception bits, never native FE_* or errno constants.
@@ -78,7 +84,7 @@ enum cm_ext80_operation {
     CM_EXT80_CEILING, CM_EXT80_FLOORING, CM_EXT80_TRUNC, CM_EXT80_ROUND,
     CM_EXT80_RINT, CM_EXT80_NEARBYINT, CM_EXT80_ABS, CM_EXT80_COPYSIGN,
     CM_EXT80_NEXTAFTER, CM_EXT80_FMIN, CM_EXT80_FMAX, CM_EXT80_FDIM, CM_EXT80_LOGB,
-    CM_EXT80_CBRT, CM_EXT80_EXP2_INTEGER, CM_EXT80_LOG2_POWER, CM_EXT80_HYPOT
+    CM_EXT80_CBRT, CM_EXT80_EXP2_INTEGER, CM_EXT80_LOG2_POWER, CM_EXT80_HYPOT, CM_EXT80_LOG2, CM_EXT80_EXP2, CM_EXT80_LOG
 };
 int cm_ext80_execute(enum cm_ext80_operation op,cm_ext80 a,cm_ext80 b,cm_ext80 c,
                      int32_t n,cm_ext80 *out,cm_ext80_status *status);

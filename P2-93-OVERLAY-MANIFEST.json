@@ -1,0 +1,63 @@
+{
+  "iteration": "P2-92",
+  "baseline": {
+    "source_fingerprint": "92fa11b375e6c09ac075447b5532be441af2647083928efa9dacb9a8db1de451",
+    "test_fingerprint": "610f599a3c8f972199c121723aeab0fecca694613740a44ef5c757d8b04af815"
+  },
+  "candidate": {
+    "source_fingerprint": "d352fefd9b95dcc825c4fb12c84e954847d7592914018786804221209d9ae511",
+    "test_fingerprint": "a6463c0145b6f05de63cecc0f6f7bd293c5032bf5bc0ae8f7bcf6dfc04730047"
+  },
+  "base_archive": "CMotive-Interpreter-0.9.1-dev-P2-86-Portable-Build-Source.zip",
+  "base_archive_sha256": "3ab53c07e8cf3fc3c5e03eae390b88a4805e073b455c9900878549e69b9dc51d",
+  "changes": [
+    {
+      "path": "BUILDING.md",
+      "preimage_sha256": "72e2177d64082b7b39e78a3b8a0c9728d51dc5dc8c685765c23a01c9bda9ee5d",
+      "sha256": "90b37b6d3157f6afd1f3b58970d0eecc7afec2fb4975bd8e5cba3dbf9049d942",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.c",
+      "preimage_sha256": "19dd83e8ac7ee3bdcee9ba378bf030632169d4633d463fff9df2f4f8180dbf78",
+      "sha256": "23690b4193e2803a73729f109efcdb6fbd2743a2085b9a78613848b5aecd606b",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.h",
+      "preimage_sha256": "d7b34c3d38375c568e23927918344e6624eaa681b8f21bd964d4cd264ec074cc",
+      "sha256": "091a91194f7ef615df664f697492a1de7319ae6257716a5e2c323f8a0f2030fe",
+      "mode": 420
+    },
+    {
+      "path": "src/host_services.c",
+      "preimage_sha256": "1476f7e07e6e6be36f1d88516822a8431bd8659b3589f2e8878e55ae291a5085",
+      "sha256": "e9ea238201135b3bf179c98312afb536f3dcc5907655989e94e64b17372b751f",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_algebra.c",
+      "preimage_sha256": "e351ba74fda4f5f941a5f935b890d14cf7866cb5f2b18ed2f687008ca3f40bbc",
+      "sha256": "2cf1118c1e2c7eebd595110e1cf30aabc6ae7e77484c456c3dc9e2017ca08de2",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_ldouble_host.c",
+      "preimage_sha256": "16cecc245d71ee2923850818fc3dc83e052ee3893b3550374373face6c4a7464",
+      "sha256": "8a4ac79ccdf85672492da3ea3d48c49c35574d1f722df768b319e4ca65eeeb38",
+      "mode": 420
+    },
+    {
+      "path": "tests/generate_extended80_ln.py",
+      "preimage_sha256": null,
+      "sha256": "c115d0e2e7cf8586b465856754fd640d757f619c2b57341b5a11932bf4196457",
+      "mode": 420
+    },
+    {
+      "path": "tests/fixtures/extended80_ln_vectors.h",
+      "preimage_sha256": null,
+      "sha256": "d9b5bf7fa506c439e3f14bef8f3e474aa598f443e450c060b25a5dfaa12fefc2",
+      "mode": 420
+    }
+  ]
+}

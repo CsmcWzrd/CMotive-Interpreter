@@ -1,0 +1,194 @@
+{
+  "iteration": "P2-86",
+  "status": "SCOPED_CERTIFIED_BINARY80_EXP2_PASS_NOT_GA",
+  "production_ready": false,
+  "baseline": {
+    "source_fingerprint": "02464089fe76423314c08e82b9ee498aff5b8d4e748f305cd25f6eade5665687",
+    "test_fingerprint": "149a6b6a0dcc5f9bd253430ad3c6f09b1a3467b0fda14899674fd2c157324913"
+  },
+  "candidate": {
+    "source_fingerprint": "92fa11b375e6c09ac075447b5532be441af2647083928efa9dacb9a8db1de451",
+    "test_fingerprint": "610f599a3c8f972199c121723aeab0fecca694613740a44ef5c757d8b04af815"
+  },
+  "base_archive": "CMotive-Interpreter-0.9.1-dev-P2-84-Portable-Build-Source.zip",
+  "base_archive_sha256": "f2603817f841fc04641bc2fd5da7df826a4641186fdc819882d652466c201749",
+  "base_library_id": "libfile_851ac3bbc6888191ab0186d515174195",
+  "changes": [
+    {
+      "path": "BUILDING.md",
+      "preimage_sha256": "740919f05383bdca4d81577c7b6a13ef90c491934c76cfc4b651ccb92d0d0fe5",
+      "sha256": "72e2177d64082b7b39e78a3b8a0c9728d51dc5dc8c685765c23a01c9bda9ee5d",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.c",
+      "preimage_sha256": "d2e0160764d1b895dee804f818fed6e0a3af670812d61911b6ed8042546f7164",
+      "sha256": "19dd83e8ac7ee3bdcee9ba378bf030632169d4633d463fff9df2f4f8180dbf78",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.h",
+      "preimage_sha256": "77fac4cb3c3ca6bed484d0746fc4e4db5c49e76491898743fc3e43530f6426da",
+      "sha256": "d7b34c3d38375c568e23927918344e6624eaa681b8f21bd964d4cd264ec074cc",
+      "mode": 420
+    },
+    {
+      "path": "src/host_services.c",
+      "preimage_sha256": "3c240c472b995c2dbc0331f24136a78e14a79566fd7e975a2f50cc8cd68d7d62",
+      "sha256": "1476f7e07e6e6be36f1d88516822a8431bd8659b3589f2e8878e55ae291a5085",
+      "mode": 420
+    },
+    {
+      "path": "tests/generate_extended80_exp2.py",
+      "preimage_sha256": null,
+      "sha256": "4160bf65f62f0ab671f10f3d51cdc1b6c1a3d9d39beea9b5f21b247ffb00c651",
+      "mode": 420
+    },
+    {
+      "path": "tests/fixtures/extended80_exp2_vectors.h",
+      "preimage_sha256": null,
+      "sha256": "0945c6cfb9a400ce4d746fed8ba2d4df1da47f702516dfeee01526a98d8ef81a",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_algebra.c",
+      "preimage_sha256": "cec4e855425299e3533001f67e85aeaff0e7514d616bbc29be95824d8e28bf3b",
+      "sha256": "e351ba74fda4f5f941a5f935b890d14cf7866cb5f2b18ed2f687008ca3f40bbc",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_ldouble_host.c",
+      "preimage_sha256": "2b2bd5901a4687340f5ab1a34a0a5c372e4b3b9fde602448c9015cfe2abb97f6",
+      "sha256": "16cecc245d71ee2923850818fc3dc83e052ee3893b3550374373face6c4a7464",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_extended.py",
+      "preimage_sha256": "2c67f7a87e3e6bd9f393556cb2999125167a8118eb80d038f44eada5e2f6dcc1",
+      "sha256": "f0d1167237f76748b50ac15232d7608bbbeff837b21ea6dfc1b6b4900090427e",
+      "mode": 420
+    }
+  ],
+  "scope": "Outward-rounded fixed-point exp-series intervals for fractional binary80 exp2, certified ln2 constant, one final subnormal rounding, independent root-product oracle, host and VM tests; no strict qualification transfer.",
+  "native_target": "Linux-x86_64",
+  "validation": {
+    "overlay_replay_exact_fingerprints": true,
+    "all_changed_hashes_modes_verified": true,
+    "ctest": {
+      "experimental-core": {
+        "tests": 27,
+        "passed": 27,
+        "failed": 0,
+        "skipped": 0,
+        "test_names": [
+          "platform",
+          "native_launch",
+          "parrot_integer_opcodes",
+          "parrot_bridge",
+          "extended80_portable",
+          "extended80_parse",
+          "extended80_format",
+          "extended80_fma",
+          "extended80_integral",
+          "extended80_decimal",
+          "extended80_hex",
+          "extended80_sqrt_rem",
+          "extended80_status",
+          "extended80_algebra",
+          "extended_carrier",
+          "portable_ldouble_host",
+          "portable_ldouble_vm",
+          "extended_bridge",
+          "format_bridge",
+          "parrot_bridge_lifetime",
+          "parrot_lifetime_paths",
+          "parrot_offsets",
+          "parrot_random",
+          "parrot_alarm",
+          "parrot_callback",
+          "exz",
+          "compiler_fuzz"
+        ]
+      },
+      "default-full": {
+        "tests": 26,
+        "passed": 26,
+        "failed": 0,
+        "skipped": 0,
+        "test_names": [
+          "platform",
+          "secure_transport_helpers",
+          "native_launch",
+          "parrot_integer_opcodes",
+          "parrot_bridge",
+          "extended80_portable",
+          "extended80_parse",
+          "extended80_format",
+          "extended80_fma",
+          "extended80_integral",
+          "extended80_decimal",
+          "extended80_hex",
+          "extended80_sqrt_rem",
+          "extended80_status",
+          "extended80_algebra",
+          "extended_carrier",
+          "extended_bridge",
+          "format_bridge",
+          "parrot_bridge_lifetime",
+          "parrot_lifetime_paths",
+          "parrot_offsets",
+          "parrot_random",
+          "parrot_alarm",
+          "parrot_callback",
+          "exz",
+          "compiler_fuzz"
+        ]
+      }
+    },
+    "certified_exp2_oracle_vectors": 7510,
+    "certified_log2_oracle_vectors_retained": 6105,
+    "exact_algebra_checks": 183787,
+    "refinement_low_precision_atomic_and_24_higher_precision_checks": "PASS",
+    "abi_simulation": [
+      "GCC -mlong-double-64",
+      "GCC -mlong-double-128"
+    ],
+    "installed_experimental_smoke": "PASS",
+    "asan_ubsan_detect_leaks_disabled": "PASS",
+    "strict_leak_detection": "BLOCKED_BY_RUNTIME_NOT_PASS",
+    "strict_native_tracking": "P83 evaluates P79, no transfer to P86"
+  },
+  "limitations": [
+    "P86 is a scoped candidate, not a standalone release or production qualification.",
+    "Portable exp2 and log2 use bounded RNE interval refinement; no uncertified result, no exhaustive resolution proof. Other rounding modes and transcendental functions remain incomplete.",
+    "Full strict native, cross-platform provider and precision parity, Windows all architectures, Linux ARM/x86, Unix, macOS and final release gates remain open."
+  ],
+  "overlay_sha256": "c3c4f3a73e1410da6e32fdc04d4ad1c49431f20a145673018a36da41511196aa",
+  "evidence": {
+    "proof/algebra.log": "9e316d101f247f6fe8d02f902fe87b32c75e481215529584cd41a3f1546b25ee",
+    "proof/default-full-build.log": "463aa82b2868af644298a431082297974b0bec0d1175e852f2e6f9fb66e9051e",
+    "proof/default-full-configure.log": "e7091d20e7940ff654bdeec3be9d1016f9fd1f3177a562c1e5f9583425edc5a2",
+    "proof/default-full-ctest.log": "c9e9ef5dcd69e04a65c0899558094942dd6f72c4b72c9aa6a9371782a9e7e497",
+    "proof/default-full-ctest.xml": "369c651fe9f99813f2253a9fc1a302fca0026ee5fae16f16b066f186078ea383",
+    "proof/driver.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/exp2-log2.CMOT": "872eb166106e65103dfc16c65310d4eaf2c782abf23819dd89dd97fae918f52e",
+    "proof/experimental-core-build.log": "ad6eb7b77a65d13f36865a2cff3889ed21e2b23522de612c042a5a02492f22f6",
+    "proof/experimental-core-configure.log": "76ec8c67583548c00399aad687d3151a63aef8c5fe5907b586af62edbe0d4b7a",
+    "proof/experimental-core-ctest.log": "66c3510bb44acd5643a2158983ae10d645b7911a1582b88edf8542a501dd9d88",
+    "proof/experimental-core-ctest.xml": "a4eb54f660c76cbe5d31eba8eac89eb33d2d1095335f5bc28977a69c6879642c",
+    "proof/installed-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/installed-experimental.log": "5ebb181f5f78db1ac5c98d6f873b121cb0989a4460291cc1eac49084d2b47bd6",
+    "proof/installed-run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/installed-smoke.log": "2300427095a7f1ac0cd3dbfa478fd78c9cef76ed2f9b7983afeae822b7127947",
+    "proof/ld128-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/ld128.log": "9e316d101f247f6fe8d02f902fe87b32c75e481215529584cd41a3f1546b25ee",
+    "proof/ld64-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/ld64.log": "9e316d101f247f6fe8d02f902fe87b32c75e481215529584cd41a3f1546b25ee",
+    "proof/oracle-check.log": "258cc586bd0e53b5f31cd43b64d4b266e856e099463119906d6013145d90d109",
+    "proof/oracle.log": "239448bef7f9c8ac8f14bf62ba37404629ad629f2942f52666fe7f4a1b9c7b51",
+    "proof/refinement.log": "7304230b8faf04c77a4ef1e9c380fbf0bc64b5e0777b7bd544dfae6b63549fd0",
+    "proof/sanitize-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/sanitize-no-leak.log": "9e316d101f247f6fe8d02f902fe87b32c75e481215529584cd41a3f1546b25ee",
+    "proof/sanitize-strict-leak-not-run.log": "a1392021b6cfeaf4c6fbfe227f050d5ac09945e9929ae8913904eedc3f7a181b"
+  }
+}

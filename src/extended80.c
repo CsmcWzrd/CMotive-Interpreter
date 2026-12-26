@@ -688,6 +688,308 @@ static int power_log2(cm_ext80 v,cm_ext80 *out,cm_ext80_status *st){
     return cm_ext80_logb(v,out);
 }
 
+/* Portable log2: a certified interval for normalized m in [1,2).
+ * Squaring and (when >=2) halving emits one exact binary log bit.
+ * Endpoints are fixed-point integers, rounded outward at every step.
+ * If a threshold cannot be separated, or final RNE endpoints differ,
+ * double precision and restart. No guessed or host-libm value is returned.
+ * For non-powers of two log2 of a positive dyadic is irrational:
+ * a rational log2 would imply a rational power of two that is dyadic
+ * only for an integer exponent, so a successful non-power is inexact.
+ * The bounded implementation fails closed on an unresolved interval. */
+#define L2_MAX_FRACTION 1024u
+#define L2_MAX_LIMBS ((2u*L2_MAX_FRACTION+64u)/32u+1u)
+static void l2_square(const uint32_t *a,unsigned n,uint32_t *p){
+    unsigned i,j;
+    memset(p,0,2u*n*sizeof(*p));
+    for(i=0;i<n;++i){
+        uint64_t carry=0;
+        for(j=0;j<n;++j){
+            uint64_t v=(uint64_t)a[i]*a[j]+p[i+j]+carry;
+            p[i+j]=(uint32_t)v;carry=v>>32;
+        }
+        p[i+n]=(uint32_t)carry;
+    }
+}
+static void l2_inc(uint32_t *a,unsigned n){
+    unsigned i;for(i=0;i<n;++i)if(++a[i])break;
+}
+static void l2_dec(uint32_t *a,unsigned n){
+    unsigned i;for(i=0;i<n;++i)if(a[i]--)break;
+}
+static void l2_shift_square(uint32_t *dst,const uint32_t *p,unsigned k,
+                            unsigned bit,int upward){
+    unsigned i;int sticky=bit&&(p[k]&1u);
+    for(i=0;i<k;++i)if(p[i])sticky=1;
+    for(i=0;i<=k;++i){
+        dst[i]=p[k+i]>>bit;
+        if(bit)dst[i]|=p[k+i+1]<<31;
+    }
+    if(upward&&sticky)l2_inc(dst,k+1);
+}
+static unsigned l2_getbit(const uint32_t *a,unsigned i){
+    return (a[i/32u]>>(i%32u))&1u;
+}
+static cm_ext80 l2_round(const uint32_t *a,unsigned n,unsigned frac,int neg){
+    unsigned i=n,bit;int top,exp,sticky=0;
+    uint64_t q=0;
+    while(i&&!a[i-1])--i;
+    if(!i)return create(0,0,neg);
+    top=(int)((i-1u)*32u+highest_bit(a[i-1]));
+    exp=top-(int)frac;
+    for(i=0;i<64u;++i){q<<=1;if(top>=(int)i)q|=l2_getbit(a,(unsigned)(top-(int)i));}
+    if(top>=64){
+        bit=(unsigned)(top-64);
+        for(i=0;i<bit;++i)if(l2_getbit(a,i)){sticky=1;break;}
+        if(l2_getbit(a,bit)&&(sticky||(q&1u))&&++q==0){q=I80;++exp;}
+    }
+    /* All finite nonzero binary80 logarithms lie in normal range.
+     * Endpoint working values are also normal for the chosen precision. */
+    return create(q,(unsigned)(exp+BIAS80),neg);
+}
+static int l2_bounds(uint64_t sig,int exponent,unsigned frac,uint32_t *low_result,uint32_t *high_result){
+    uint32_t lower[L2_MAX_LIMBS]={0},upper[L2_MAX_LIMBS]={0};
+    uint32_t a[2u*L2_MAX_LIMBS],b[2u*L2_MAX_LIMBS];
+    uint32_t prefix[L2_MAX_FRACTION/32u+1u]={0};
+    unsigned k=(2u*frac+64u)/32u,n=k+1u,f=frac/32u,i,bit,other,index;
+    memset(low_result,0,(f+1u)*sizeof(*low_result));
+    memset(high_result,0,(f+1u)*sizeof(*high_result));
+    /* Exact powers have a zero fractional log; keep their bounds exact. */
+    if(sig==I80){
+        low_result[f]=high_result[f]=(uint32_t)(exponent<0?-exponent:exponent);
+        return 1;
+    }
+    /* sig/2^63 * 2^(32*k), exact, little-endian limbs. */
+    lower[k]=(uint32_t)(sig>>63);
+    lower[k-1]=(uint32_t)(sig>>31);
+    lower[k-2]=(uint32_t)(sig<<1);
+    memcpy(upper,lower,n*sizeof(*lower));
+    for(i=0;i<frac;++i){
+        l2_square(lower,n,a);l2_square(upper,n,b);
+        /* Values remain bounded by 2, therefore the full squares'
+         * integer parts are <=4 and higher limbs are zero. */
+        bit=a[2u*k]>=2u;other=b[2u*k]>=2u;
+        if(bit!=other)return 0;
+        l2_shift_square(lower,a,k,bit,0);
+        l2_shift_square(upper,b,k,bit,1);
+        index=frac-1u-i;
+        if(bit)prefix[index/32u]|=UINT32_C(1)<<(index%32u);
+    }
+    /* E + prefix/2^frac <= log2(x) <= E + (prefix+1)/2^frac.
+     * For E<0, invert the magnitude endpoints. */
+    if(exponent>=0){
+        memcpy(low_result,prefix,(f+1u)*sizeof(*prefix));
+        low_result[f]=(uint32_t)exponent;
+        memcpy(high_result,low_result,(f+1u)*sizeof(*prefix));l2_inc(high_result,f+1u);
+    }else{
+        uint64_t borrow=0;
+        high_result[f]=(uint32_t)(-exponent);
+        for(i=0;i<=f;++i){
+            uint64_t old=high_result[i],sub=(uint64_t)prefix[i]+borrow;
+            high_result[i]=(uint32_t)(old-sub);borrow=old<sub;
+        }
+        memcpy(low_result,high_result,(f+1u)*sizeof(*prefix));l2_dec(low_result,f+1u);
+    }
+    return 1;
+}
+static int l2_enclosure(uint64_t sig,int exponent,unsigned frac,cm_ext80 *out){
+    uint32_t low_result[L2_MAX_FRACTION/32u+1u],high_result[L2_MAX_FRACTION/32u+1u];
+    unsigned f=frac/32u;cm_ext80 lo,hi;
+    if(!l2_bounds(sig,exponent,frac,low_result,high_result))return 0;
+    lo=l2_round(low_result,f+1u,frac,exponent<0);
+    hi=l2_round(high_result,f+1u,frac,exponent<0);
+    if(lo.significand!=hi.significand||lo.sign_exponent!=hi.sign_exponent)return 0;
+    *out=lo;return 1;
+}
+static int log2_impl(cm_ext80 v,cm_ext80 *out,cm_ext80_status *st){
+    static const unsigned precisions[]={160u,256u,512u,1024u};
+    uint64_t sig;int exponent;unsigned i;
+    /* Handles zeros, NaNs, infinities, negatives, and all exact powers. */
+    if(power_log2(v,out,st))return 1;
+    if(!out||!cm_ext80_valid(v))return 0;
+    sig=v.significand;exponent=effective_exp(v);
+    while(!(sig&I80)){sig<<=1;--exponent;}
+    for(i=0;i<sizeof(precisions)/sizeof(precisions[0]);++i)
+        if(l2_enclosure(sig,exponent,precisions[i],out)){
+            st->exceptions|=CM_EXT80_INEXACT;return 1;
+        }
+    return 0;
+}
+int cm_ext80_log2(cm_ext80 v,cm_ext80 *out){
+    cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return log2_impl(v,out,&st);
+}
+
+/* Fractional exp2: multiply exact dyadic fractional input by a certified
+ * enclosure of ln(2), then enclose the positive exp series. All arithmetic
+ * is fixed-point with explicit outward rounding; bound the omitted tail.
+ * Round the scaled interval once, including subnormals. Fail closed if
+ * either endpoint cannot establish the same binary80 result. */
+static const uint32_t e2_ln2_floor[32]={
+    UINT32_C(0x0f3fd5c6), UINT32_C(0xda2d97c5), UINT32_C(0x2f20e3a2), UINT32_C(0x655fa187),
+    UINT32_C(0x38303248), UINT32_C(0xf5dfa6bd), UINT32_C(0x9d6548ca), UINT32_C(0x72ce87b1),
+    UINT32_C(0x7657f74b), UINT32_C(0x256fa0ec), UINT32_C(0xb136603b), UINT32_C(0xb9ea9bc3),
+    UINT32_C(0x317c387e), UINT32_C(0x1acbda11), UINT32_C(0x224ae8c5), UINT32_C(0x3e96ca16),
+    UINT32_C(0x1169b825), UINT32_C(0x27573b29), UINT32_C(0xc1382144), UINT32_C(0xed2eae35),
+    UINT32_C(0x4afa1b10), UINT32_C(0x559552fb), UINT32_C(0x6debac98), UINT32_C(0xe7b87620),
+    UINT32_C(0x8baafa2b), UINT32_C(0x8a0d175b), UINT32_C(0x7298b62d), UINT32_C(0x40f34326),
+    UINT32_C(0x03f2f6af), UINT32_C(0xc9e3b398), UINT32_C(0xd1cf79ab), UINT32_C(0xb17217f7)
+};
+static void e2_mul_shift(uint32_t *out,const uint32_t *x,const uint32_t *y,
+                         unsigned k,int upward){
+    uint32_t p[2u*L2_MAX_LIMBS];unsigned n=k+1u,i,j;
+    memset(p,0,2u*n*sizeof(*p));
+    for(i=0;i<n;++i){
+        uint64_t carry=0;
+        for(j=0;j<n;++j){
+            uint64_t v=(uint64_t)x[i]*y[j]+p[i+j]+carry;
+            p[i+j]=(uint32_t)v;carry=v>>32;
+        }
+        p[i+n]=(uint32_t)carry;
+    }
+    l2_shift_square(out,p,k,0,upward);
+}
+static void e2_div_small(uint32_t *a,unsigned n,unsigned d,int upward){
+    unsigned i=n;uint64_t rem=0;
+    while(i){uint64_t v=(rem<<32)|a[--i];a[i]=(uint32_t)(v/d);rem=v%d;}
+    if(upward&&rem)l2_inc(a,n);
+}
+static void e2_add(uint32_t *a,const uint32_t *b,unsigned n){
+    unsigned i;uint64_t carry=0;
+    for(i=0;i<n;++i){uint64_t v=(uint64_t)a[i]+b[i]+carry;a[i]=(uint32_t)v;carry=v>>32;}
+}
+static int e2_at_most_one_unit(const uint32_t *a,unsigned n){
+    unsigned i;for(i=1;i<n;++i)if(a[i])return 0;
+    return a[0]<=1u;
+}
+static cm_ext80 e2_round_scaled(const uint32_t *a,unsigned n,unsigned frac,int exponent){
+    unsigned i=n,j,shift;int top,e,sticky=0;
+    uint64_t q=0;cm_ext80 z;
+    while(i&&!a[i-1])--i;
+    if(!i)return create(0,0,0);
+    top=(int)((i-1u)*32u+highest_bit(a[i-1]));
+    e=exponent+top-(int)frac;
+    if(e>=1-BIAS80){
+        z=l2_round(a,n,frac,0);e=(int)exponent80(z)-BIAS80+exponent;
+        if(e>BIAS80)return infinity80(0);
+        return create(z.significand,(unsigned)(e+BIAS80),0);
+    }
+    /* Subnormal spacing is 2^-16445. Directly round that integer,
+     * not a previously rounded normalized significand. */
+    shift=(unsigned)((int)frac-exponent-16445);
+    if(top>=(int)shift)
+        for(j=(unsigned)top+1u;j>shift;){--j;q=(q<<1)|l2_getbit(a,j);}
+    if(shift&&shift-1u<=(unsigned)top){
+        for(j=0;j<shift-1u;++j)if(l2_getbit(a,j)){sticky=1;break;}
+        if(l2_getbit(a,shift-1u)&&(sticky||(q&1u)))++q;
+    }
+    return q==I80?create(I80,1,0):create(q,0,0);
+}
+static int e2_enclosure(uint64_t rem,unsigned input_bits,int negative,int exponent,
+                        unsigned frac,cm_ext80 *out){
+    uint32_t f[L2_MAX_LIMBS]={0},lnlo[L2_MAX_LIMBS]={0},lnhi[L2_MAX_LIMBS]={0};
+    uint32_t tlo[L2_MAX_LIMBS],thi[L2_MAX_LIMBS];
+    uint32_t termlo[L2_MAX_LIMBS]={0},termhi[L2_MAX_LIMBS]={0};
+    uint32_t sumlo[L2_MAX_LIMBS]={0},sumhi[L2_MAX_LIMBS]={0};
+    unsigned k=frac/32u,n=k+1u,i,j,off=frac-input_bits;cm_ext80 lo,hi;
+    /* f = rem/2^input_bits, or 1-f for a negative noninteger. */
+    for(i=0;i<64u;++i)if((rem>>i)&1u){
+        j=off+i;f[j/32u]|=UINT32_C(1)<<(j%32u);
+    }
+    if(negative){
+        uint64_t borrow=0;
+        for(i=0;i<n;++i){uint64_t old=i==k?1u:0u,sub=(uint64_t)f[i]+borrow;f[i]=(uint32_t)(old-sub);borrow=old<sub;}
+    }
+    memcpy(lnlo,e2_ln2_floor+(32u-k),k*sizeof(*lnlo));
+    memcpy(lnhi,lnlo,n*sizeof(*lnlo));l2_inc(lnhi,n);
+    e2_mul_shift(tlo,f,lnlo,k,0);e2_mul_shift(thi,f,lnhi,k,1);
+    termlo[k]=termhi[k]=sumlo[k]=sumhi[k]=1u;
+    for(i=1;i<=frac+2u;++i){
+        e2_mul_shift(termlo,termlo,tlo,k,0);e2_div_small(termlo,n,i,0);
+        e2_mul_shift(termhi,termhi,thi,k,1);e2_div_small(termhi,n,i,1);
+        e2_add(sumlo,termlo,n);e2_add(sumhi,termhi,n);
+        /* t <= ln2 < 1. After ith term (i>=1), the positive
+         * omitted tail is <= 2*ith term. At most two fixed units. */
+        if(e2_at_most_one_unit(termhi,n)){l2_inc(sumhi,n);l2_inc(sumhi,n);break;}
+    }
+    if(i>frac+2u)return 0;
+    lo=e2_round_scaled(sumlo,n,frac,exponent);hi=e2_round_scaled(sumhi,n,frac,exponent);
+    if(lo.significand!=hi.significand||lo.sign_exponent!=hi.sign_exponent)return 0;
+    *out=lo;return 1;
+}
+static int exp2_impl(cm_ext80 v,cm_ext80 *out,cm_ext80_status *st){
+    static const unsigned precisions[]={160u,256u,512u,1024u};
+    uint64_t sig,rem;int e,negative,integer;unsigned bits,i;
+    /* Special and all integer arguments retain exact existing semantics. */
+    if(integer_exp2(v,out,&st->exceptions))return 1;
+    if(!out||!cm_ext80_valid(v))return 0;
+    sig=v.significand;e=effective_exp(v);negative=negative80(v);
+    while(!(sig&I80)){sig<<=1;--e;}
+    /* For |x|<2^-65: 2^|x|-1<2|x|<2^-64 and
+     * 1-2^-|x|<|x|<2^-65. Both round to 1 at binary80 RNE. */
+    if(e<=-66){*out=create(I80,BIAS80,0);st->exceptions|=CM_EXT80_INEXACT;return 1;}
+    if(e>=15)integer=32768;
+    else integer=e<0?0:(int)(sig>>(63-e));
+    if((!negative&&integer>=16384)||(negative&&integer>=16446)){
+        *out=negative?create(0,0,0):infinity80(0);
+        st->exceptions|=(negative?CM_EXT80_UNDERFLOW:CM_EXT80_OVERFLOW)|CM_EXT80_INEXACT;
+        st->error=CM_EXT80_ERROR_RANGE;return 1;
+    }
+    bits=(unsigned)(63-e);rem=bits>=64u?sig:sig&((UINT64_C(1)<<bits)-1u);
+    if(negative)integer=-integer-1;
+    for(i=0;i<sizeof(precisions)/sizeof(precisions[0]);++i)
+        if(e2_enclosure(rem,bits,negative,integer,precisions[i],out)){
+            st->exceptions|=CM_EXT80_INEXACT;
+            if(is_inf80(*out)){st->exceptions|=CM_EXT80_OVERFLOW;st->error=CM_EXT80_ERROR_RANGE;}
+            else if(!exponent80(*out)){st->exceptions|=CM_EXT80_UNDERFLOW;st->error=CM_EXT80_ERROR_RANGE;}
+            return 1;
+        }
+    return 0;
+}
+int cm_ext80_exp2(cm_ext80 v,cm_ext80 *out){
+    cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return exp2_impl(v,out,&st);
+}
+
+/* Natural logarithm: use the UNROUNDED magnitude interval for log2(x)
+ * and multiply its endpoints by certified outward bounds on ln(2).
+ * This avoids double rounding at the binary80 precision, including near
+ * x=1 where the E + fractional term nearly cancels. All finite nonzero
+ * ln results on canonical binary80 inputs are normal. */
+static int natural_log_enclosure(uint64_t sig,int exponent,unsigned frac,cm_ext80 *out){
+    uint32_t l2lo[L2_MAX_FRACTION/32u+1u],l2hi[L2_MAX_FRACTION/32u+1u];
+    uint32_t lnlo[L2_MAX_FRACTION/32u+1u]={0},lnhi[L2_MAX_FRACTION/32u+1u]={0};
+    uint32_t lo[L2_MAX_FRACTION/32u+1u],hi[L2_MAX_FRACTION/32u+1u];
+    unsigned k=frac/32u,n=k+1u;cm_ext80 a,b;
+    if(!l2_bounds(sig,exponent,frac,l2lo,l2hi))return 0;
+    memcpy(lnlo,e2_ln2_floor+32u-k,k*sizeof(*lnlo));
+    memcpy(lnhi,lnlo,n*sizeof(*lnlo));l2_inc(lnhi,n);
+    e2_mul_shift(lo,l2lo,lnlo,k,0);e2_mul_shift(hi,l2hi,lnhi,k,1);
+    a=l2_round(lo,n,frac,exponent<0);b=l2_round(hi,n,frac,exponent<0);
+    if(a.significand!=b.significand||a.sign_exponent!=b.sign_exponent)return 0;
+    *out=a;return 1;
+}
+static int natural_log_impl(cm_ext80 v,cm_ext80 *out,cm_ext80_status *st){
+    static const unsigned precisions[]={160u,256u,512u,1024u};
+    uint64_t sig;int exponent;unsigned i;
+    if(!out||!cm_ext80_valid(v))return 0;
+    if(is_nan80(v)){*out=v;return 1;}
+    if(!v.significand){*out=infinity80(1);st->exceptions=CM_EXT80_DIVBYZERO;st->error=CM_EXT80_ERROR_RANGE;return 1;}
+    if(negative80(v)){*out=invalid_nan80();st->exceptions=CM_EXT80_INVALID;st->error=CM_EXT80_ERROR_DOMAIN;return 1;}
+    if(is_inf80(v)){*out=v;return 1;}
+    if(v.significand==I80&&exponent80(v)==BIAS80){*out=create(0,0,0);return 1;}
+    sig=v.significand;exponent=effective_exp(v);
+    while(!(sig&I80)){sig<<=1;--exponent;}
+    /* For positive algebraic x != 1, ln(x) cannot be a nonzero
+     * algebraic value, hence cannot be an exact finite binary80. */
+    for(i=0;i<sizeof(precisions)/sizeof(precisions[0]);++i)
+        if(natural_log_enclosure(sig,exponent,precisions[i],out)){
+            st->exceptions|=CM_EXT80_INEXACT;return 1;
+        }
+    return 0;
+}
+int cm_ext80_log(cm_ext80 v,cm_ext80 *out){
+    cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return natural_log_impl(v,out,&st);
+}
+
 /* The status contract is independent of libc and fenv. Validate only the
  * operands used by the selected operation; commit output/status together. */
 int cm_ext80_execute(enum cm_ext80_operation op,cm_ext80 a,cm_ext80 b,cm_ext80 c,int32_t n,cm_ext80 *out,cm_ext80_status *status){
@@ -705,6 +1007,9 @@ int cm_ext80_execute(enum cm_ext80_operation op,cm_ext80 a,cm_ext80 b,cm_ext80 c
     case CM_EXT80_HYPOT:ok=hypot_impl(a,b,&z,&st.exceptions);break;
     case CM_EXT80_EXP2_INTEGER:ok=integer_exp2(a,&z,&st.exceptions);break;
     case CM_EXT80_LOG2_POWER:ok=power_log2(a,&z,&st);break;
+    case CM_EXT80_LOG2:ok=log2_impl(a,&z,&st);break;
+    case CM_EXT80_EXP2:ok=exp2_impl(a,&z,&st);break;
+    case CM_EXT80_LOG:ok=natural_log_impl(a,&z,&st);break;
     case CM_EXT80_FMOD:ok=cm_ext80_fmod(a,b,&z);break;
     case CM_EXT80_REMAINDER:ok=cm_ext80_remainder(a,b,&z);break;
     case CM_EXT80_CEILING:ok=cm_ext80_round_integral(a,CM_EXT80_CEIL,&z);break;
@@ -747,10 +1052,10 @@ int cm_ext80_execute(enum cm_ext80_operation op,cm_ext80 a,cm_ext80 b,cm_ext80 c
     }
     if((st.exceptions&CM_EXT80_INVALID)&&(op==CM_EXT80_SQRT||op==CM_EXT80_FMOD||op==CM_EXT80_REMAINDER))
         st.error=CM_EXT80_ERROR_DOMAIN;
-    if((st.exceptions&CM_EXT80_OVERFLOW)&&(op==CM_EXT80_SCALE||op==CM_EXT80_EXP2_INTEGER||op==CM_EXT80_NEXTAFTER||op==CM_EXT80_FDIM||op==CM_EXT80_HYPOT))
+    if((st.exceptions&CM_EXT80_OVERFLOW)&&(op==CM_EXT80_SCALE||op==CM_EXT80_EXP2_INTEGER||op==CM_EXT80_EXP2||op==CM_EXT80_NEXTAFTER||op==CM_EXT80_FDIM||op==CM_EXT80_HYPOT))
         st.error=CM_EXT80_ERROR_RANGE;
     if((st.exceptions&CM_EXT80_UNDERFLOW)&&
-       (((op==CM_EXT80_SCALE||op==CM_EXT80_EXP2_INTEGER)&&!z.significand)||(op==CM_EXT80_NEXTAFTER&&a.significand)||op==CM_EXT80_HYPOT))
+       (((op==CM_EXT80_SCALE||op==CM_EXT80_EXP2_INTEGER||op==CM_EXT80_EXP2)&&!z.significand)||(op==CM_EXT80_NEXTAFTER&&a.significand)||op==CM_EXT80_HYPOT))
         st.error=CM_EXT80_ERROR_RANGE;
     *out=z;*status=st;return 1;
 }

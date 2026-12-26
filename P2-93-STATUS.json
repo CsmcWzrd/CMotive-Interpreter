@@ -1,0 +1,40 @@
+{
+  "iteration": "P2-93",
+  "status": "SCOPED_NATURAL_LOG_FULL_CMAKE_AND_INSTALLED_SMOKE_PASS_NOT_GA",
+  "production_ready": false,
+  "source_fingerprint": "d352fefd9b95dcc825c4fb12c84e954847d7592914018786804221209d9ae511",
+  "test_fingerprint": "a6463c0145b6f05de63cecc0f6f7bd293c5032bf5bc0ae8f7bcf6dfc04730047",
+  "validation": {
+    "standalone_algebra_checks": 196000,
+    "independent_ln_vectors": 6105,
+    "all_binary80_powers_of_two": 32829,
+    "power_api_checks_across_O0_O2": 131316,
+    "powers_digest": "eff50da030feee4f22662f00b67cc73fba918d19c2c1c1b8e679553c953f2c79",
+    "simulated_ld64_ld128": "PASS",
+    "ASan_UBSan_leak_detection_disabled": "PASS",
+    "strict_LSan": "NOT_RUN_PREVIOUS_ENVIRONMENT_BLOCKED",
+    "incremental_experimental_host_checks": 393,
+    "incremental_experimental_VM_smoke": "PASS",
+    "full_CMake_default_experimental": "PASS",
+    "native_qualification": "NOT_RUN_CURRENT_P93",
+    "source_promotion": "Complete standalone source; no strict native credit",
+    "limitations": [
+      "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof",
+      "No non-RNE or general host ABI parity",
+      "Incremental host/VM relink uses unchanged P86 objects and runtime, not clean full CMake",
+      "Initial harness failures preserved: preincluded stdint before POSIX feature macro and duplicate module link; corrected harness passed"
+    ],
+    "ctest_passed": {
+      "default-full": 26,
+      "experimental-core": 27
+    },
+    "installed_experimental_ln_smoke": "PASS",
+    "installed_default_compiler_version": "PASS"
+  },
+  "limitations": [
+    "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof",
+    "No non-RNE or general host ABI parity",
+    "Clean CMake builds and installed smoke subsequently passed in P93; strict native qualification and actual other hosts remain open."
+  ],
+  "base_source_sha256": "3ab53c07e8cf3fc3c5e03eae390b88a4805e073b455c9900878549e69b9dc51d"
+}

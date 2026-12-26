@@ -1,4 +1,4 @@
-/* Exact cube root and restricted transcendental-domain tests. BSL-1.0. */
+/* Exact binary80 algebra and certified log2 interval tests. BSL-1.0. */
 #include "extended80.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -14,6 +14,15 @@ static const struct {cm_ext80 input,expected;unsigned flags;} vectors[]={
 };
 static const struct {cm_ext80 a,b,expected;unsigned flags;enum cm_ext80_error error;} hypot_vectors[]={
 #include "fixtures/extended80_hypot_vectors.h"
+};
+static const struct {cm_ext80 input,expected;unsigned flags;enum cm_ext80_error error;} log2_vectors[]={
+#include "fixtures/extended80_log2_vectors.h"
+};
+static const struct {cm_ext80 input,expected;unsigned flags;enum cm_ext80_error error;} exp2_vectors[]={
+#include "fixtures/extended80_exp2_vectors.h"
+};
+static const struct {cm_ext80 input,expected;unsigned flags;enum cm_ext80_error error;} ln_vectors[]={
+#include "fixtures/extended80_ln_vectors.h"
 };
 static unsigned checks;
 #define CHECK(x) do{++checks;if(!(x)){fprintf(stderr,"algebra check %u at line %d: %s\n",checks,__LINE__,#x);return 1;}}while(0)
@@ -45,11 +54,25 @@ int main(void){
   CHECK(!cm_ext80_hypot(z,invalid,&z)&&same(z,(cm_ext80)ONE));
   CHECK(!cm_ext80_hypot(z,z,NULL));
  }
+ for(i=0;i<sizeof(log2_vectors)/sizeof(log2_vectors[0]);i++){
+  CHECK(execute(CM_EXT80_LOG2,log2_vectors[i].input,&z,&st)&&same(z,log2_vectors[i].expected)&&st.exceptions==log2_vectors[i].flags&&st.error==log2_vectors[i].error);
+  CHECK(cm_ext80_log2(log2_vectors[i].input,&z)&&same(z,log2_vectors[i].expected));
+ }
+ for(i=0;i<sizeof(exp2_vectors)/sizeof(exp2_vectors[0]);i++){
+  CHECK(execute(CM_EXT80_EXP2,exp2_vectors[i].input,&z,&st)&&same(z,exp2_vectors[i].expected)&&st.exceptions==exp2_vectors[i].flags&&st.error==exp2_vectors[i].error);
+  CHECK(cm_ext80_exp2(exp2_vectors[i].input,&z)&&same(z,exp2_vectors[i].expected));
+ }
+ for(i=0;i<sizeof(ln_vectors)/sizeof(ln_vectors[0]);i++){
+  CHECK(execute(CM_EXT80_LOG,ln_vectors[i].input,&z,&st)&&same(z,ln_vectors[i].expected)&&st.exceptions==ln_vectors[i].flags&&st.error==ln_vectors[i].error);
+  CHECK(cm_ext80_log(ln_vectors[i].input,&z)&&same(z,ln_vectors[i].expected));
+ }
  for(n=-16445;n<=16383;n++){
   a=cm_ext80_from_i64(n);
   expected=n< -16382?(cm_ext80){UINT64_C(1)<<(n+16445),0}:(cm_ext80){I,(uint16_t)(n+16383)};
   CHECK(execute(CM_EXT80_EXP2_INTEGER,a,&z,&st)&&same(z,expected)&&!st.exceptions&&!st.error);
+  CHECK(execute(CM_EXT80_EXP2,a,&z,&st)&&same(z,expected)&&!st.exceptions&&!st.error);
   CHECK(execute(CM_EXT80_LOG2_POWER,expected,&z,&st)&&same(z,a)&&!st.exceptions&&!st.error);
+  CHECK(execute(CM_EXT80_LOG2,expected,&z,&st)&&same(z,a)&&!st.exceptions&&!st.error);
   if(n%3==0){CHECK(execute(CM_EXT80_CBRT,expected,&z,&st)&&same(z,(cm_ext80){I,(uint16_t)(n/3+16383)})&&!st.exceptions&&!st.error);}
  }
  {const cm_ext80 special[]={{0,0},{0,0x8000},INF,NEG_INF,{I|Q|17,0xffff}};
@@ -70,6 +93,15 @@ int main(void){
  a=(cm_ext80){I,0x3ffe};CHECK(!execute(CM_EXT80_EXP2_INTEGER,a,&z,&st));
  a=cm_ext80_from_i64(3);CHECK(!execute(CM_EXT80_LOG2_POWER,a,&z,&st));
  a=(cm_ext80){I,0};CHECK(!execute(CM_EXT80_CBRT,a,&z,&st));
+ CHECK(!execute(CM_EXT80_LOG2,a,&z,&st)&&same(z,(cm_ext80)ONE)&&st.exceptions==31&&st.error==CM_EXT80_ERROR_DOMAIN);
+ CHECK(!cm_ext80_log2(a,&z)&&same(z,(cm_ext80)ONE));
+ CHECK(!cm_ext80_log2(z,NULL));
+ CHECK(!execute(CM_EXT80_EXP2,a,&z,&st)&&same(z,(cm_ext80)ONE)&&st.exceptions==31&&st.error==CM_EXT80_ERROR_DOMAIN);
+ CHECK(!cm_ext80_exp2(a,&z)&&same(z,(cm_ext80)ONE));
+ CHECK(!cm_ext80_exp2(z,NULL));
+ CHECK(!execute(CM_EXT80_LOG,a,&z,&st)&&same(z,(cm_ext80)ONE)&&st.exceptions==31&&st.error==CM_EXT80_ERROR_DOMAIN);
+ CHECK(!cm_ext80_log(a,&z)&&same(z,(cm_ext80)ONE));
+ CHECK(!cm_ext80_log(z,NULL));
  CHECK(same(z,(cm_ext80)ONE)&&st.exceptions==31&&st.error==CM_EXT80_ERROR_DOMAIN);
- printf("PASS: %u exact binary80 algebra checks; %zu independent cube-root vectors; %zu independent hypot vectors\n",checks,sizeof(vectors)/sizeof(vectors[0]),sizeof(hypot_vectors)/sizeof(hypot_vectors[0]));return 0;
+ printf("PASS: %u exact binary80 algebra checks; %zu independent cube-root vectors; %zu independent hypot vectors; %zu certified log2 vectors; %zu certified exp2 vectors; %zu certified ln vectors\n",checks,sizeof(vectors)/sizeof(vectors[0]),sizeof(hypot_vectors)/sizeof(hypot_vectors[0]),sizeof(log2_vectors)/sizeof(log2_vectors[0]),sizeof(exp2_vectors)/sizeof(exp2_vectors[0]),sizeof(ln_vectors)/sizeof(ln_vectors[0]));return 0;
 }

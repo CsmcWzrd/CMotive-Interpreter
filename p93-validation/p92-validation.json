@@ -1,0 +1,130 @@
+{
+  "iteration": "P2-92",
+  "status": "SCOPED_NATURAL_LOG_CANDIDATE_NOT_INTEGRATED_NOT_GA",
+  "production_ready": false,
+  "baseline": {
+    "source_fingerprint": "92fa11b375e6c09ac075447b5532be441af2647083928efa9dacb9a8db1de451",
+    "test_fingerprint": "610f599a3c8f972199c121723aeab0fecca694613740a44ef5c757d8b04af815"
+  },
+  "candidate": {
+    "source_fingerprint": "d352fefd9b95dcc825c4fb12c84e954847d7592914018786804221209d9ae511",
+    "test_fingerprint": "a6463c0145b6f05de63cecc0f6f7bd293c5032bf5bc0ae8f7bcf6dfc04730047"
+  },
+  "base_archive": "CMotive-Interpreter-0.9.1-dev-P2-86-Portable-Build-Source.zip",
+  "base_archive_sha256": "3ab53c07e8cf3fc3c5e03eae390b88a4805e073b455c9900878549e69b9dc51d",
+  "base_library_id": "libfile_a3e4a4cc0e78819188ff51c2b581937e",
+  "changes": [
+    {
+      "path": "BUILDING.md",
+      "preimage_sha256": "72e2177d64082b7b39e78a3b8a0c9728d51dc5dc8c685765c23a01c9bda9ee5d",
+      "sha256": "90b37b6d3157f6afd1f3b58970d0eecc7afec2fb4975bd8e5cba3dbf9049d942",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.c",
+      "preimage_sha256": "19dd83e8ac7ee3bdcee9ba378bf030632169d4633d463fff9df2f4f8180dbf78",
+      "sha256": "23690b4193e2803a73729f109efcdb6fbd2743a2085b9a78613848b5aecd606b",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.h",
+      "preimage_sha256": "d7b34c3d38375c568e23927918344e6624eaa681b8f21bd964d4cd264ec074cc",
+      "sha256": "091a91194f7ef615df664f697492a1de7319ae6257716a5e2c323f8a0f2030fe",
+      "mode": 420
+    },
+    {
+      "path": "src/host_services.c",
+      "preimage_sha256": "1476f7e07e6e6be36f1d88516822a8431bd8659b3589f2e8878e55ae291a5085",
+      "sha256": "e9ea238201135b3bf179c98312afb536f3dcc5907655989e94e64b17372b751f",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_algebra.c",
+      "preimage_sha256": "e351ba74fda4f5f941a5f935b890d14cf7866cb5f2b18ed2f687008ca3f40bbc",
+      "sha256": "2cf1118c1e2c7eebd595110e1cf30aabc6ae7e77484c456c3dc9e2017ca08de2",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_ldouble_host.c",
+      "preimage_sha256": "16cecc245d71ee2923850818fc3dc83e052ee3893b3550374373face6c4a7464",
+      "sha256": "8a4ac79ccdf85672492da3ea3d48c49c35574d1f722df768b319e4ca65eeeb38",
+      "mode": 420
+    },
+    {
+      "path": "tests/generate_extended80_ln.py",
+      "preimage_sha256": null,
+      "sha256": "c115d0e2e7cf8586b465856754fd640d757f619c2b57341b5a11932bf4196457",
+      "mode": 420
+    },
+    {
+      "path": "tests/fixtures/extended80_ln_vectors.h",
+      "preimage_sha256": null,
+      "sha256": "d9b5bf7fa506c439e3f14bef8f3e474aa598f443e450c060b25a5dfaa12fefc2",
+      "mode": 420
+    }
+  ],
+  "overlay_archive": {
+    "sha256": "c33334d36e553dfe6203a04a7db852a04c7bed8c61301adfc9e5bdfa396ede76",
+    "bytes": 143831,
+    "verified_postimages": 8,
+    "baseline_and_candidate_fingerprints_replayed": true
+  },
+  "validation": {
+    "standalone_algebra_checks": 196000,
+    "independent_ln_vectors": 6105,
+    "all_binary80_powers_of_two": 32829,
+    "power_api_checks_across_O0_O2": 131316,
+    "powers_digest": "eff50da030feee4f22662f00b67cc73fba918d19c2c1c1b8e679553c953f2c79",
+    "simulated_ld64_ld128": "PASS",
+    "ASan_UBSan_leak_detection_disabled": "PASS",
+    "strict_LSan": "NOT_RUN_PREVIOUS_ENVIRONMENT_BLOCKED",
+    "incremental_experimental_host_checks": 393,
+    "incremental_experimental_VM_smoke": "PASS",
+    "full_CMake_default_experimental": "NOT_RUN",
+    "native_qualification": "NOT_RUN",
+    "source_promotion": "No; P86 remains complete standalone checkpoint; integrate this exact overlay and rerun both profiles before promotion",
+    "limitations": [
+      "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof",
+      "No non-RNE or general host ABI parity",
+      "Incremental host/VM relink uses unchanged P86 objects and runtime, not clean full CMake",
+      "Initial harness failures preserved: preincluded stdint before POSIX feature macro and duplicate module link; corrected harness passed"
+    ]
+  },
+  "proof_file_sha256": {
+    "proof/ld64.log": "1482ba05e92278c86695164e5b56d189b5c3d106b5195a39b4db63900c699255",
+    "proof/vm-compile-duplicate-link-harness-failure.log": "19e39a3fb2cc00e36afda5ccd0bd78f12451de26e8cf09ca3c1e8b8398c0a242",
+    "proof/ld128.log": "1482ba05e92278c86695164e5b56d189b5c3d106b5195a39b4db63900c699255",
+    "proof/relink-host-initial-pass.log": "c223a9320da84fcee8ad802b948c6c837c3c6a2708fe71838df62f5456bf9503",
+    "proof/relink-compiler-version.log": "db88f6ca499c50bad82d9e5b52d04cec863182b2ee4265795f096ba83c630109",
+    "proof/vm-smoke.log": "62fa71e98ae7ddc0054cff36223533c7806bdea879ac747654ce5c718adc3aea",
+    "proof/relink-host-initial-harness-failure.log": "5cee42610636171e2121f2f2a7304481d30fba9798457e45ffdb8d8488ce15cc",
+    "proof/ld64-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/relink-host.log": "c223a9320da84fcee8ad802b948c6c837c3c6a2708fe71838df62f5456bf9503",
+    "proof/powers-o0.json": "1599583f98b7cfb697ad28c47ef0a7c75ac2709cb3f3f2348bf3244da4a7dc19",
+    "proof/vm-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/algebra.log": "1482ba05e92278c86695164e5b56d189b5c3d106b5195a39b4db63900c699255",
+    "proof/ld128-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/sanitize-no-leak.log": "1482ba05e92278c86695164e5b56d189b5c3d106b5195a39b4db63900c699255",
+    "proof/powers-o2.json": "2414e616e7752f9c0207bdcd74ddc65c0545fe4a1ef83ea5d12b3a7f18913077",
+    "proof/powers-o2-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/vm-run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/sanitize-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/algebra-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/log.CMOT": "b729339f0f63cb8b370130bea33225d14b5d21955440be8be9c81172c696093a",
+    "proof/relink-runpath.log": "1475260849e250ae5bec2930cd4628c8eeff94be6657472e5d707aa7c3f4cf2d",
+    "proof/relink-commands.json": "41122c13bedf2b0ca26c6adee1779e0f61d6e7329b4c9d55ddc3b60e8f5f806a",
+    "proof/powers-o0-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "prepare.py": "84e639e893239e29c04e9069644f370882aa65debba55146ba1ea0f6d138d1c0",
+    "relink.py": "37627ff69719390dda4569dad33e4310934d18b42a900a86ea3ee4f68ab0294d",
+    "check-powers.py": "f439e1d59389ed6cff25547c6af22bed88435e57d1e154c273d9dd9654201a4f",
+    "apply-overlay.py": "9262133be11ddf88d5051dc06e2fb6aee45ea7d5f9f6b2caee1f2dff74d2dff4",
+    "package.py": "bca770bdb346de66cdd21210726cf70e6e35393f9f9f3b6bc690b0fa19c447f5",
+    "candidate-overlay.zip": "c33334d36e553dfe6203a04a7db852a04c7bed8c61301adfc9e5bdfa396ede76",
+    "binaries/ln-o0.so": "39ef8c06be3a72a4c524ba828db87c786195f5fc871d34534229932cde2c26be",
+    "binaries/ln-o2.so": "44cdbfd91cd46e00f65481a38501e68dedb307394dd9a9f6c999a42af7e88b1f",
+    "binaries/bin/CMotive": "f2c6320070fdf5972da7aa2f811d90f4c554704ad40c52fe9a261c56319858ff",
+    "binaries/bin/CMotiveBCC": "040c01fab2c7655f215e16326fdb96c22cab2308870e8ed62e167219e870cb06",
+    "binaries/bin/test_portable_ldouble_host": "1c44d98a706b0d47983346c9c90ec523b1813b86142c876d1796ac037561dbe1",
+    "binaries/log.exz": "7bf5532aa411b92c44a9027d8d994123883ec73da84cb5fb91d81e362a2365ac"
+  }
+}

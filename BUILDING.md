@@ -213,9 +213,24 @@ is still not runnable qualification.
 
 Portable arithmetic, formatting, exact sqrt/cbrt/hypot, fused operations, rounding,
 remainder and adjacent values are available in the experimental path.
-`exp2l` supports integer arguments and special values; `log2l` supports exact
-positive powers of two and special values. Other finite inputs and general
-transcendental functions remain explicitly unsupported. Non-RNE is rejected.
+`exp2l` handles integer arguments and special values and now certifies general
+fractional RNE results by outward-rounded fixed-point exponential-series
+intervals, a certified 1024-bit ln(2) constant, and final direct subnormal
+rounding. A fractional result raises inexact; a tiny inexact result raises
+underflow/range, and overflow raises range. Unresolved intervals fail closed.
+`log2l` handles exact
+powers of two and special values, and now computes certified round-to-nearest-even
+results for non-powers by outward-rounded integer squaring intervals, refining
+160/256/512/1024 fractional bits. An unresolved interval fails explicitly,
+never returning an uncertified approximation. Full-domain exhaustiveness and
+other transcendental functions remain unqualified. Non-RNE is rejected.
+Candidate portable `logl` multiplies the unrounded magnitude interval for
+log2 by outward bounds on ln(2), and certifies one final RNE binary80
+rounding. One is exact; other positive finite arguments raise inexact;
+signed zeros map to divide-by-zero/range, negatives to invalid/domain.
+Bounded refinement fails closed. This candidate has standalone algebra,
+host incremental relink and interpreted smoke evidence; full CMake and
+native qualification are separate, outstanding gates.
 Portable `hypotl` uses an exact integer squared sum and one nearest-even
 rounding, preserves infinity precedence over quiet NaNs, and reports inexact,
 overflow or tininess-after-rounding underflow without intermediate range loss.
