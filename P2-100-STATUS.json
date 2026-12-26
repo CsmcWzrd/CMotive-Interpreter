@@ -1,0 +1,40 @@
+{
+  "iteration": "P2-100",
+  "status": "SCOPED_LOG1P_FULL_CMAKE_AND_INSTALLED_SMOKE_PASS_NOT_GA",
+  "production_ready": false,
+  "source_fingerprint": "f42ff6c3f2d072b1a8eb9b4ca22eb02ac1f266d71535b62152e5ffa1152894f6",
+  "test_fingerprint": "609578508f8812b50cfbe687db656a875e915d9dff0aad5a9f15c5f70c415afe",
+  "validation": {
+    "standalone_algebra_checks": 260189,
+    "independent_log1p_vectors": 14263,
+    "all_signed_binary80_powers_of_two": 65658,
+    "power_api_checks_across_O0_O2": 262632,
+    "powers_digest": "57d392b66c5add585e0a31184662ae54b4044c63d450c9d65059747b11aa3277",
+    "simulated_ld64_ld128": "PASS",
+    "ASan_UBSan_leak_detection_disabled": "PASS",
+    "strict_LSan": "NOT_RUN_PREVIOUS_ENVIRONMENT_BLOCKED",
+    "experimental_host_syntax": "PASS",
+    "experimental_host_runtime": "PASS_CTEST",
+    "full_CMake_default_experimental": "PASS_THREE_PROFILES",
+    "native_qualification": "NOT_RUN_CURRENT_P100",
+    "source_promotion": "Complete standalone source; no strict native credit",
+    "limitations": [
+      "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof",
+      "No non-RNE or general host ABI parity",
+      "Prior isolated host syntax compiled; R1 incorporates a one-line test-only flag reset and requires clean runtime qualification. This is a third-level isolated overlay, contingent on exact P97-R1/P98 integration."
+    ],
+    "ctest_passed": {
+      "default-full": 26,
+      "experimental-core": 27,
+      "experimental-full": 28
+    },
+    "installed_experimental_log1p_smoke": "PASS_BOTH_CORE_AND_FULL",
+    "installed_default_compiler_version": "PASS"
+  },
+  "limitations": [
+    "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof",
+    "No non-RNE or general host ABI parity",
+    "Clean CMake builds and installed smoke subsequently passed in P100; strict native qualification for changed source and actual other hosts remain open."
+  ],
+  "base_source_sha256": "7b69d3338ee67f4b08830807efd26586bb85a44677cebd8602278cedf9d1f523"
+}

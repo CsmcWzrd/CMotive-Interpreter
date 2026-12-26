@@ -1,0 +1,40 @@
+{
+  "iteration": "P2-96",
+  "status": "SCOPED_DECIMAL_LOG_FULL_CMAKE_AND_INSTALLED_SMOKE_PASS_NOT_GA",
+  "production_ready": false,
+  "source_fingerprint": "59b187299c9a9c089b4c66d2191a286274b0efd3c95cc435921c04befdc83efe",
+  "test_fingerprint": "799ef750ceeeef061fd3bcac89a6d52737d9c9c422aed81ea5eb81624d5ca440",
+  "validation": {
+    "standalone_algebra_checks": 208381,
+    "independent_log10_vectors": 6189,
+    "all_binary80_powers_of_two": 32829,
+    "power_api_checks_across_O0_O2": 131316,
+    "powers_digest": "b86cbce47db8c2c5de8071317c58c5c90c623a6aecc923aef6ec43e217ed2cfd",
+    "simulated_ld64_ld128": "PASS",
+    "ASan_UBSan_leak_detection_disabled": "PASS",
+    "strict_LSan": "NOT_RUN_PREVIOUS_ENVIRONMENT_BLOCKED",
+    "experimental_host_syntax": "PASS",
+    "experimental_host_runtime": "PASS_CTEST",
+    "full_CMake_default_experimental": "PASS_THREE_PROFILES",
+    "native_qualification": "NOT_RUN_CURRENT_P96",
+    "source_promotion": "Complete standalone source; no strict native credit",
+    "limitations": [
+      "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof",
+      "No non-RNE or general host ABI parity",
+      "Experimental host tests compile but not executed; initial mixed-header syntax harness failure preserved, corrected coherent checkout syntax passes."
+    ],
+    "ctest_passed": {
+      "default-full": 26,
+      "experimental-core": 27,
+      "experimental-full": 28
+    },
+    "installed_experimental_log10_smoke": "PASS_BOTH_CORE_AND_FULL",
+    "installed_default_compiler_version": "PASS"
+  },
+  "limitations": [
+    "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof",
+    "No non-RNE or general host ABI parity",
+    "Clean CMake builds and installed smoke subsequently passed in P96; strict native qualification for changed source and actual other hosts remain open."
+  ],
+  "base_source_sha256": "bb77179964984da036e43deb315ad5bfabc81f351e0bb2a9afbb830f701d6be4"
+}

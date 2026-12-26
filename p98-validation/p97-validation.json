@@ -1,0 +1,126 @@
+{
+  "iteration": "P2-97-R1",
+  "status": "SCOPED_EXP_CANDIDATE_WITH_TEST_ISOLATION_FIX_NOT_INTEGRATED_NOT_GA",
+  "production_ready": false,
+  "baseline": {
+    "source_fingerprint": "59b187299c9a9c089b4c66d2191a286274b0efd3c95cc435921c04befdc83efe",
+    "test_fingerprint": "799ef750ceeeef061fd3bcac89a6d52737d9c9c422aed81ea5eb81624d5ca440"
+  },
+  "candidate": {
+    "source_fingerprint": "698c76766c6755475a7eba782b1a19454dbbf587a98b9c1718dda9a286ab9d1b",
+    "test_fingerprint": "875ee21a0e8a7d414919db3a84a05d9bb887f4857ac60fd119c9c8f2f8934357"
+  },
+  "base_overlay": "CMotive-Interpreter-0.9.1-dev-P2-95-Certified-Binary80-Decimal-Log-Overlay.zip",
+  "base_overlay_sha256": "19d64e1261b5ab48d54acdd17e85feec4a26df9fea9928c65dd5e86323eda1c9",
+  "base_overlay_library_id": "libfile_4e9342bd14b0819188f3f4066502784a",
+  "base_scope": "Exact P95 overlay-applied checkout; P96 must complete before promotion; if P96 source/test fingerprints differ, rebase and rerun.",
+  "changes": [
+    {
+      "path": "BUILDING.md",
+      "preimage_sha256": "33dffbe7706e7d12511d750bd5e407e75edb50bfe5210646d325d0dbbba16ff3",
+      "sha256": "544f6d8ced19e399f0c0394647662417ebdcf4b5939918df8fe5e8c07b390c32",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.c",
+      "preimage_sha256": "dca95e18cf9a5cefd1e65c5c04ece4db533482f1ae9e81d8b80a6cfc56fe81e9",
+      "sha256": "5d6d783d90211b6e2e2cbae576d6a13fad31be7c6b46ba7ab71429181582cc73",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.h",
+      "preimage_sha256": "5c03105ae314663941cc3fe1baa364eb9e65177e0d570e4b0f155ffc5e4a12c4",
+      "sha256": "35129e42d42ea824fce31b2e4ee0044138cbce95e02aca7edd90e28685c2950f",
+      "mode": 420
+    },
+    {
+      "path": "src/host_services.c",
+      "preimage_sha256": "fcbae66a139ccf973a4e586fe72015af3b180867b91fb83dd46ff3fcf8b37542",
+      "sha256": "72f9e0fc92f43455c07177b032f476942ee6c0f99c5aca0966bb6ce9e4e6ce8f",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_algebra.c",
+      "preimage_sha256": "8414fd1728a18295d5c7aba8a8f7d8830f2a1bdfbabf08c40cff0711d24908c7",
+      "sha256": "e6df4fc204bb9703318f873daf65d43924e4ac841803cffdb179e841dfaec310",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_ldouble_host.c",
+      "preimage_sha256": "72abc3f2184e865a4a350e426f5e5a0548371fd167a28ba06d030627df5bb6d0",
+      "sha256": "a5482dc55c48b80c03574744d11f5241149fa2d68e7a656cac8cd95d94a51369",
+      "mode": 420
+    },
+    {
+      "path": "tests/generate_extended80_exp.py",
+      "preimage_sha256": null,
+      "sha256": "6e9baf4ae735dcf2ab8c5a7aa3c87f81dd7dd96c54029590b27d38c1942c94ea",
+      "mode": 420
+    },
+    {
+      "path": "tests/fixtures/extended80_exp_vectors.h",
+      "preimage_sha256": null,
+      "sha256": "64448caf51e846fa2808d8d362cc4a637853aa123e3fd614afe4a0710a79ee6f",
+      "mode": 420
+    }
+  ],
+  "overlay_archive": {
+    "sha256": "6b967d3bc97a5698e08b44d0fb9f9a125ae3c5aab938f888f98ea70e0fa90607",
+    "bytes": 164396,
+    "verified_postimages": 8,
+    "baseline_and_candidate_fingerprints_replayed": true
+  },
+  "validation": {
+    "standalone_algebra_checks": 231660,
+    "independent_exp_vectors": 11638,
+    "all_signed_binary80_powers_of_two": 65658,
+    "power_api_checks_across_O0_O2": 262632,
+    "powers_digest": "6dbc05d53b891906a4f395a4928e1b09a28b97ca3067dc627976ab27dfa92f41",
+    "simulated_ld64_ld128": "PASS",
+    "ASan_UBSan_leak_detection_disabled": "PASS",
+    "strict_LSan": "NOT_RUN_PREVIOUS_ENVIRONMENT_BLOCKED",
+    "experimental_host_syntax": "PASS_COMPILED_REVISED_HOST_TEST",
+    "experimental_host_runtime": "PASS_INCREMENTAL_TEST_ONLY_RELINK_800_CHECKS",
+    "full_CMake_default_experimental": "NOT_RUN",
+    "native_qualification": "NOT_RUN",
+    "source_promotion": "No; only integrate after P96 validates the exact P95 baseline, then rerun both full profiles and installed smoke on this overlay",
+    "limitations": [
+      "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof",
+      "No non-RNE or general host ABI parity",
+      "P98 initial clean experimental-core host test failed due sticky flags not cleared before an unrelated existing log2(0) assertion. Test-only fix; incremental host test passed 800 checks. No product source/numerical vector changes; full three-profile clean rerun required."
+    ]
+  },
+  "proof_file_sha256": {
+    "proof/test-isolation-correction.txt": "2fa8dfe98197320096c082335628be641cc8cf783d8da097b4d9aa0770d7679e",
+    "proof/ld64.log": "4fc76c5519f9039aea472193d17873932932b1f2441e775cb3335c70a25cfac9",
+    "proof/ld128.log": "4fc76c5519f9039aea472193d17873932932b1f2441e775cb3335c70a25cfac9",
+    "proof/experimental-core-ctest.xml": "2e527411481c2f9c35325dcd0c6b88d8a988b7f8e930efd20177ae9b27c4b3ed",
+    "proof/experimental-core-ctest.log": "b5127da0fb0e8c33e1ba2ebc6b692653aa350c06b8c615f16e859b25b51a24cc",
+    "proof/powers-o0.json": "f034b4ec20c5ea9031bd5127452d5c5a5788959ead87a6e1a4c6b13b86253457",
+    "proof/stage.log": "e7d77ec89b1ae01cba5b07cad0fcbdc78b66ed9e3fd0ba73a9739e8136d794a3",
+    "proof/sanitized.log": "4fc76c5519f9039aea472193d17873932932b1f2441e775cb3335c70a25cfac9",
+    "proof/host-r1": "84fda196b1ae3cb8de159d60d0d69e30957f34cf63b1ec858132bb370566f8fa",
+    "proof/generator.log": "f9a680d71c02e808142d16eaeaf6d2f9593fa539f16d97b5720663e8a88eca31",
+    "proof/algebra.log": "4fc76c5519f9039aea472193d17873932932b1f2441e775cb3335c70a25cfac9",
+    "proof/host-r1.o": "e6fb0f9475697b5f5441ee5ea2e36d225eae0bc1c288e35a64477f964a6d02da",
+    "proof/host-runtime-r1.log": "acebbff202622c06d88ab67f5482edccfbb2fcb238403dd4ccafc923aeb80f61",
+    "proof/failed-r1-preimage-build.log": "379446eaa427480b5ce1294c4a45f507df302a5ed443962488d2373a1e9899b1",
+    "proof/powers-o2.json": "8ff79ab809ce8b1a83f26afd45b05623cf6a9f609cb43064cc8684427f7f6511",
+    "proof/log2e-constant.txt": "2e691f79999385d864d3df2d4a65fd350274610b2ab99bad0b4c758133bda82c",
+    "proof/failed-r1-preimage-configure.log": "c0d3b782321939956790216ff961878e15504cd5c162175db249b8d0096f643e",
+    "prepare-exp.py": "8276a8d013405a9c3c91e9384f27861872cfb528aedc013d92d47d7b91242027",
+    "stage.py": "d3ccd1e228a069fe1cca32a36fc16100f9cd051565ac0ee8949cce392a62e2ee",
+    "powers-exp.py": "9eadfc049c5052d5d394612379213f54f52f1b55a46df5c4172a9db72b0eb1ed",
+    "range-reduction-plan.md": "48944528cb12f4403b9a92a3460f4d6058a5a5c59286c6e191760cccc4de2246",
+    "apply-overlay.py": "9921384f5735cd4c7e5397d2cf08c76b883811745df00c1665f4133b2214c192",
+    "package.py": "3b3c5442d8cfc478f5dc7f81918bed2d7211e842d26f0632b5485d7099bef35d",
+    "manifest.json": "c908dc361b5a76b2c9bd4ce189370a2d5cd46020649029dab18499e321efd737",
+    "candidate-overlay.zip": "6b967d3bc97a5698e08b44d0fb9f9a125ae3c5aab938f888f98ea70e0fa90607",
+    "binaries/algebra": "d31e6d37347e1009153ab188d621381fc1ee3e4bd72aa595cc491a2365a6807b",
+    "binaries/exp-o0.so": "5229559b0611807cfdf57c32b40f46b75a42be12c6bf0c67ad3e28591832d2bc",
+    "binaries/exp-o2.so": "a91e7e9e4aa43cc087fb474c34b1e1fec020fc5a89d6c37da267ee25e31173be",
+    "binaries/ld64": "d31e6d37347e1009153ab188d621381fc1ee3e4bd72aa595cc491a2365a6807b",
+    "binaries/ld128": "d31e6d37347e1009153ab188d621381fc1ee3e4bd72aa595cc491a2365a6807b",
+    "binaries/algebra-san": "e3f95458b385a7f8dc6eebbf558a6f95f43dd554667bad625e7d93246255e579"
+  }
+}

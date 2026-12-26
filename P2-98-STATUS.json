@@ -1,0 +1,40 @@
+{
+  "iteration": "P2-98",
+  "status": "SCOPED_EXP_FULL_CMAKE_AND_INSTALLED_SMOKE_PASS_NOT_GA",
+  "production_ready": false,
+  "source_fingerprint": "698c76766c6755475a7eba782b1a19454dbbf587a98b9c1718dda9a286ab9d1b",
+  "test_fingerprint": "875ee21a0e8a7d414919db3a84a05d9bb887f4857ac60fd119c9c8f2f8934357",
+  "validation": {
+    "standalone_algebra_checks": 231660,
+    "independent_exp_vectors": 11638,
+    "all_signed_binary80_powers_of_two": 65658,
+    "power_api_checks_across_O0_O2": 262632,
+    "powers_digest": "6dbc05d53b891906a4f395a4928e1b09a28b97ca3067dc627976ab27dfa92f41",
+    "simulated_ld64_ld128": "PASS",
+    "ASan_UBSan_leak_detection_disabled": "PASS",
+    "strict_LSan": "NOT_RUN_PREVIOUS_ENVIRONMENT_BLOCKED",
+    "experimental_host_syntax": "PASS_COMPILED_REVISED_HOST_TEST",
+    "experimental_host_runtime": "PASS_CTEST",
+    "full_CMake_default_experimental": "PASS_THREE_PROFILES",
+    "native_qualification": "NOT_RUN_CURRENT_P98",
+    "source_promotion": "Complete standalone source; no strict native credit",
+    "limitations": [
+      "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof",
+      "No non-RNE or general host ABI parity",
+      "P98 initial clean experimental-core host test failed due sticky flags not cleared before an unrelated existing log2(0) assertion. Test-only fix; incremental host test passed 800 checks. No product source/numerical vector changes; full three-profile clean rerun required."
+    ],
+    "ctest_passed": {
+      "default-full": 26,
+      "experimental-core": 27,
+      "experimental-full": 28
+    },
+    "installed_experimental_exp_smoke": "PASS_BOTH_CORE_AND_FULL",
+    "installed_default_compiler_version": "PASS"
+  },
+  "limitations": [
+    "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof",
+    "No non-RNE or general host ABI parity",
+    "Clean CMake builds and installed smoke subsequently passed in P98; strict native qualification for changed source and actual other hosts remain open."
+  ],
+  "base_source_sha256": "6477977b845977909963bf71e6ff28b538b6ae29478e0232956873236a73f2c2"
+}

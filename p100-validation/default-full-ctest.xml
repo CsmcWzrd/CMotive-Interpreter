@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="26"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="6"
+	timestamp="2026-12-26T14:20:36"
+	>
+	<testcase name="platform" classname="platform" time="0.00812775" status="run">
+		<properties/>
+		<system-out>PASS: 43 native platform checks
+</system-out>
+	</testcase>
+	<testcase name="secure_transport_helpers" classname="secure_transport_helpers" time="0.00721944" status="run">
+		<properties/>
+		<system-out>secure transport helpers: 26 checks passed
+</system-out>
+	</testcase>
+	<testcase name="native_launch" classname="native_launch" time="0.264512" status="run">
+		<properties/>
+		<system-out>{"arguments_per_case": 7, "cases": ["relocated unicode path", "source path and different cwd", "forged argv zero", "symlink launcher"], "status": "PASS"}
+</system-out>
+	</testcase>
+	<testcase name="parrot_integer_opcodes" classname="parrot_integer_opcodes" time="0.462535" status="run">
+		<properties/>
+		<system-out>PASS: 1269 integer word-arithmetic opcode checks
+</system-out>
+	</testcase>
+	<testcase name="parrot_bridge" classname="parrot_bridge" time="0.104827" status="run">
+		<properties/>
+		<system-out>PASS: 86 native embedding checks
+</system-out>
+	</testcase>
+	<testcase name="extended80_portable" classname="extended80_portable" time="0.769163" status="run">
+		<properties/>
+		<system-out>portable binary80: 4699620 checks passed (known answers and native x87 differential)
+</system-out>
+	</testcase>
+	<testcase name="extended80_parse" classname="extended80_parse" time="0.34227" status="run">
+		<properties/>
+		<system-out>portable binary80 parser: 28043 known-answer and native x87 differential checks passed
+</system-out>
+	</testcase>
+	<testcase name="extended80_format" classname="extended80_format" time="1.59605" status="run">
+		<properties/>
+		<system-out>portable binary80 scientific/general formatting: 13517 checks passed
+</system-out>
+	</testcase>
+	<testcase name="extended80_fma" classname="extended80_fma" time="0.706024" status="run">
+		<properties/>
+		<system-out>native x87 differential oracle executed
+portable binary80 scale/fma: 680016 checks passed
+</system-out>
+	</testcase>
+	<testcase name="extended80_integral" classname="extended80_integral" time="0.236626" status="run">
+		<properties/>
+		<system-out>native x87 differential oracle executed
+portable binary80 integral/adjacent services: 2520093 checks passed
+</system-out>
+	</testcase>
+	<testcase name="extended80_decimal" classname="extended80_decimal" time="1.72138" status="run">
+		<properties/>
+		<system-out>native x87 differential oracle executed
+portable binary80 decimal formatting: 6799 checks passed
+</system-out>
+	</testcase>
+	<testcase name="extended80_hex" classname="extended80_hex" time="0.260092" status="run">
+		<properties/>
+		<system-out>native x87 differential oracle executed
+portable binary80 hex formatting: 160012 checks passed
+</system-out>
+	</testcase>
+	<testcase name="extended80_sqrt_rem" classname="extended80_sqrt_rem" time="0.321966" status="run">
+		<properties/>
+		<system-out>native x87 differential oracle executed
+portable binary80 sqrt/remainder: 345036 checks passed
+</system-out>
+	</testcase>
+	<testcase name="extended80_status" classname="extended80_status" time="0.0158754" status="run">
+		<properties/>
+		<system-out>PASS: 61 portable binary80 status vectors, rejection atomicity, fenv isolation
+</system-out>
+	</testcase>
+	<testcase name="extended80_algebra" classname="extended80_algebra" time="4.25903" status="run">
+		<properties/>
+		<system-out>PASS: 260189 exact binary80 algebra checks; 2202 independent cube-root vectors; 3287 independent hypot vectors; 6105 certified log2 vectors; 7510 certified exp2 vectors; 6105 certified ln vectors; 6189 certified log10 vectors; 11638 certified exp vectors; 14263 certified log1p vectors
+</system-out>
+	</testcase>
+	<testcase name="extended_carrier" classname="extended_carrier" time="0.0095869" status="run">
+		<properties/>
+		<system-out>PASS: 92 portable carrier checks; native x87 mirror qualified
+</system-out>
+	</testcase>
+	<testcase name="extended_bridge" classname="extended_bridge" time="0.241119" status="run">
+		<properties/>
+		<system-out>PASS: 142 checks across 14 extended gateway scenarios
+</system-out>
+	</testcase>
+	<testcase name="format_bridge" classname="format_bridge" time="0.509696" status="run">
+		<properties/>
+		<system-out>PASS: 441 checks across 40 formatted gateway scenarios
+</system-out>
+	</testcase>
+	<testcase name="parrot_bridge_lifetime" classname="parrot_bridge_lifetime" time="2.21612" status="run">
+		<properties/>
+		<system-out>PASS: 86 native embedding checks
+PASS: 172 native embedding checks
+PASS: 258 native embedding checks
+PASS: 344 native embedding checks
+PASS: 430 native embedding checks
+PASS: 516 native embedding checks
+PASS: 602 native embedding checks
+PASS: 688 native embedding checks
+PASS: 774 native embedding checks
+PASS: 860 native embedding checks
+PASS: 946 native embedding checks
+PASS: 1032 native embedding checks
+PASS: 1118 native embedding checks
+PASS: 1204 native embedding checks
+PASS: 1290 native embedding checks
+PASS: 1376 native embedding checks
+PASS: 1462 native embedding checks
+PASS: 1548 native embedding checks
+PASS: 1634 native embedding checks
+PASS: 1720 native embedding checks
+PASS: 1806 native embedding checks
+PASS: 1892 native embedding checks
+PASS: 1978 native embedding checks
+PASS: 2064 native embedding checks
+PASS: 2150 native embedding checks
+PASS: 2236 native embedding checks
+PASS: 2322 native embedding checks
+PASS: 2408 native embedding checks
+PASS: 2494 native embedding checks
+PASS: 2580 native emb...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="parrot_lifetime_paths" classname="parrot_lifetime_paths" time="0.873331" status="run">
+		<properties/>
+		<system-out>PASS: seven compile/run/error paths, 36 complete lifetimes each
+PASS: seven compile/run/error paths, 36 complete lifetimes each
+compile-valid before=0 after=0 delta=0
+PASS: seven compile/run/error paths, 36 complete lifetimes each
+PASS: seven compile/run/error paths, 36 complete lifetimes each
+compile-invalid before=0 after=0 delta=0
+PASS: seven compile/run/error paths, 36 complete lifetimes each
+PASS: seven compile/run/error paths, 36 complete lifetimes each
+compile-existing before=0 after=0 delta=0
+PASS: seven compile/run/error paths, 36 complete lifetimes each
+PASS: seven compile/run/error paths, 36 complete lifetimes each
+run-exit0 before=0 after=0 delta=0
+PASS: seven compile/run/error paths, 36 complete lifetimes each
+PASS: seven compile/run/error paths, 36 complete lifetimes each
+run-exit7 before=0 after=0 delta=0
+PASS: seven compile/run/error paths, 36 complete lifetimes each
+PASS: seven compile/run/error paths, 36 complete lifetimes each
+run-return before=0 after=0 delta=0
+PASS: seven compile/run/erro...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="parrot_offsets" classname="parrot_offsets" time="0.00923916" status="run">
+		<properties/>
+		<system-out>PASS: 49 two-word file offset checks
+</system-out>
+	</testcase>
+	<testcase name="parrot_random" classname="parrot_random" time="0.00662545" status="run">
+		<properties/>
+		<system-out>PASS: 10000 deterministic rand48 oracle checks
+</system-out>
+	</testcase>
+	<testcase name="parrot_alarm" classname="parrot_alarm" time="0.237486" status="run">
+		<properties/>
+		<system-out>ALARM: 36 complete interpreter lifetimes and 72 observed alarms
+PASS: 1079 alarm checks
+</system-out>
+	</testcase>
+	<testcase name="parrot_callback" classname="parrot_callback" time="0.0826885" status="run">
+		<properties/>
+		<system-out>PASS: 187 public API callback checks across exit0, exit7, exception, return, and recovered API errors
+</system-out>
+	</testcase>
+	<testcase name="exz" classname="exz" time="0.535834" status="run">
+		<properties/>
+		<system-out>EXZ native tests: 8896 checks passed
+</system-out>
+	</testcase>
+	<testcase name="compiler_fuzz" classname="compiler_fuzz" time="3.5829" status="run">
+		<properties/>
+		<system-out>PASS: 1513 compiler mutation/boundary cases, 71 accepted, 1442 rejected, 6318 checks
+</system-out>
+	</testcase>
+</testsuite>

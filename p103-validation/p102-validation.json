@@ -1,0 +1,89 @@
+{
+  "iteration": "P2-102",
+  "status": "SCOPED_PROVIDER_ERROR_CONTRACT_HARDENING_NOT_INTEGRATED_NOT_GA",
+  "production_ready": false,
+  "baseline": {
+    "source_fingerprint": "f42ff6c3f2d072b1a8eb9b4ca22eb02ac1f266d71535b62152e5ffa1152894f6",
+    "test_fingerprint": "609578508f8812b50cfbe687db656a875e915d9dff0aad5a9f15c5f70c415afe"
+  },
+  "candidate": {
+    "source_fingerprint": "e52263d600d31c21a6de3345dc5483727340b99cfa3318602f1a933be0b7b0a0",
+    "test_fingerprint": "609578508f8812b50cfbe687db656a875e915d9dff0aad5a9f15c5f70c415afe"
+  },
+  "prerequisite": "Exact completed P2-100 base archive AND current P101 qualification result recorded before full clean integration. No prior exact-source credit transfers.",
+  "changes": [
+    {
+      "path": "src/host_backend.c",
+      "preimage_sha256": "ae886cae2f08681cec7add6bff724f36e70ae0132c329659139d3dc76623d5a5",
+      "sha256": "c8ae7d34643df722bfc3fc13ac265a1dfbfdc695117abf355b86bb31046efc7a",
+      "mode": 420
+    },
+    {
+      "path": "src/host_database.c",
+      "preimage_sha256": "53be5aa8a0c3fca1a63c7ea2705455f4ad3c77af99bcfb3636173fefd1504753",
+      "sha256": "7a5cb6dbf17d03ff1b0a808a772aedb4d8e6f9dcf0ea02c2a84b667a8befef2a",
+      "mode": 420
+    }
+  ],
+  "overlay_archive": {
+    "sha256": "5c60fc6eb51b4f5a7f01d6ace61557cb00b763c72a62372b876f13ea08de321b",
+    "bytes": 11849,
+    "verified_postimages": 2,
+    "baseline_and_candidate_fingerprints_replayed": true
+  },
+  "validation": {
+    "baseline_full_compiler_warning_fail_reproduced": true,
+    "candidate_full_and_core_compile_flags": "PASS GCC actual CMake flags + -Werror",
+    "incremental_relinked_existing_core_archive": "PASS",
+    "native_target": "Linux-x86_64",
+    "full_backend_checks": 1890,
+    "full_database_checks": 86906,
+    "disabled_backend_checks": 13,
+    "disabled_database_checks": 19,
+    "full_clean_CMake": "NOT_RUN",
+    "strict_native_qualification": "NOT_RUN",
+    "limitations": [
+      "No changed tests; existing native harnesses exercised real providers and disabled stubs, not a clean full build.",
+      "The warning source was compiler uncertainty about cm_host_fail returning zero; no verified product failure was observed."
+    ]
+  },
+  "proof_file_sha256": {
+    "proof/experimental-core-index.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/experimental-core-run-test_database.log": "a45c644a976be74cc5af2b10cab2c0a4feaf2649dc7bd354cc5bbe8f25ccbc22",
+    "proof/default-full-run-test_backend_services.log": "5b415d8d9938212558c1ffa4e38aeb41fda58d0f4b3c99367c0c9bd569a7c6c3",
+    "proof/default-full-link-test_backend_services.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/default-full-replace-host_backend.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/default-full-link-test_database.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/driver.log": "f3363d2ee72db8baec7d9ff6459786674aecee499e0fa5e02e360caa661ce8a4",
+    "proof/baseline-host_database.log": "194f93605a08fa5f85b47a008dcb4e40ea8ba36d6d0ebca1bddde3231fd58a36",
+    "proof/experimental-core-candidate-host_backend.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/commands.json": "f8fda0e6e04ec418f78cbc4b839e7d15a696d85ef111ee4fa5f4306ffd96c44c",
+    "proof/default-full-replace-host_database.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/baseline-host_backend.log": "b48f1e3c98ec9072fcf4614533b2fc8e16d75f32d8de5f63d58a421e9ef97cdb",
+    "proof/default-full-index.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/experimental-core-replace-host_database.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/experimental-core-run-test_backend_services.log": "01fb9739364681bf067821e641633f7aa7e5c9196c35ba4403b9b21cc0e9e663",
+    "proof/experimental-core-link-test_backend_services.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/experimental-core-replace-host_backend.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/default-full-run-test_database.log": "2b426c374b4cf70365d9c2aee48f7f0c0675039d96c2c63874e20326efb55601",
+    "proof/experimental-core-link-test_database.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/default-full-candidate-host_database.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/experimental-core-candidate-host_database.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/default-full-candidate-host_backend.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verify.py": "ff0ed8f092fcf740dcc49332549e9f3f2a6fba6e93cc6d0353f8aa45b6e6464c",
+    "package.py": "b253e89d52e10456df622e0ccdbd150edad8f1b56319adf9dccf0b54abdc30d5",
+    "apply-overlay.py": "b7283d137bf7acde8a06fafdadba9f4cf14c3fc773a87b0d658f07aa4c02945a",
+    "manifest.json": "c365589498bcb9cf846ea2d4ce50de213b8f97cb173ec506b9bbef29b41886a0",
+    "binaries/default-full/test_database": "52e705f5627acb73bc058bdca610362051b9372815006f8627bd591fe340437c",
+    "binaries/default-full/test_backend_services": "43f364db37c7149e4405140a69d9436d3675317098cf6500ab2be698f122361d",
+    "binaries/default-full/host_database.c.o": "981899365321d44c099c5e61cdcc502cfbfce0283467624bf60e3a8dedf12469",
+    "binaries/default-full/host_backend.c.o": "f9a509cebe269953e9ee5fcbd7e773e51bedb4923108fb99f993e748ce51b953",
+    "binaries/default-full/libcmotive_core.a": "a16bf818857097bc5c95f1177bacdfc99c698ea88c911e98ae2d9b778bcd6186",
+    "binaries/experimental-core/test_database": "dd94aad47e4f9ba76736b87d5b163856941459e611d916afeb52add3d49815c6",
+    "binaries/experimental-core/test_backend_services": "3c41aae62821c16626ff207d4ecc68c4a1030f99ec335e58065e7a92f7fdda9b",
+    "binaries/experimental-core/host_database.c.o": "8ffd0992836a744d35b6db73086f6adc22ca3792ce33892b53345e7dfedec696",
+    "binaries/experimental-core/host_backend.c.o": "57e8cfff8ea53c2791ae3e7ac61745ce4ebed5e02b529dd805f24e5fe585892a",
+    "binaries/experimental-core/libcmotive_core.a": "15ff85c9ee021c3784aa37724ce9e2aca329b8d3fb655b04f01b30b4b502bcbe",
+    "candidate-overlay.zip": "5c60fc6eb51b4f5a7f01d6ace61557cb00b763c72a62372b876f13ea08de321b"
+  }
+}

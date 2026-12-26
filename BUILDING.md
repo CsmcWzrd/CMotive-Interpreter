@@ -231,6 +231,26 @@ signed zeros map to divide-by-zero/range, negatives to invalid/domain.
 Bounded refinement fails closed. This candidate has standalone algebra,
 host incremental relink and interpreted smoke evidence; full CMake and
 native qualification are separate, outstanding gates.
+Candidate portable `log10l` uses an unrounded log2 magnitude interval and
+certified outward bounds on log10(2), with one final RNE rounding. It
+recognizes every exactly representable positive power of 10 (10^0 through
+10^27); other positive finite arguments raise inexact. Signed zeros,
+negative arguments, NaNs and infinity follow the same contract as logl.
+Unresolved bounded intervals fail closed; this isolated candidate requires
+full CMake and native integration before promotion.
+Candidate portable `expl` certifies the exponent floor using outward
+bounds on log2(e), subtracts k*ln(2) from the original exact dyadic input,
+and evaluates a positive residual interval with a single final rounding
+including the subnormal boundary. Finite nonzero input always raises
+inexact; overflow/underflow map to range. This bounded development
+candidate fails closed and requires clean integration.
+Candidate portable `log1pl` forms the full exact dyadic numerator of
+1+x (not a rounded binary80 addition), generates outward normalized
+mantissa bounds and uses certified single-RNE logarithm rounding. Tiny
+inputs use an analytically proven nearest interval, preserving signed zero
+and subnormals plus explicit inexact/underflow. Invalid domain and pole
+status follow log(1+x). Clean integration and full-domain resolution
+remain mandatory; bounded inability to resolve fails closed.
 Portable `hypotl` uses an exact integer squared sum and one nearest-even
 rounding, preserves infinity precedence over quiet NaNs, and reports inexact,
 overflow or tininess-after-rounding underflow without intermediate range loss.
@@ -273,3 +293,5 @@ tools. No Visual Studio component installation is attempted automatically.
 The diagnostic log contains local paths and compiler errors; review it before
 sharing. A successful probe does not certify the Parrot SDK or interpreter.
 
+
+Candidate portable expm1l subtracts one from certified unrounded residual exponential bounds, not from a rounded binary80 exp result. Tiny inputs preserve signed values with inexact and after-rounding underflow, and finite negative saturation to -1 raises only inexact. Bounded 160/256/512/1024-bit RNE certification fails closed. Full-domain resolution, non-RNE and native platform qualification remain outstanding.

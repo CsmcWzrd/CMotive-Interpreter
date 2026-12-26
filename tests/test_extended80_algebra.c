@@ -24,6 +24,18 @@ static const struct {cm_ext80 input,expected;unsigned flags;enum cm_ext80_error 
 static const struct {cm_ext80 input,expected;unsigned flags;enum cm_ext80_error error;} ln_vectors[]={
 #include "fixtures/extended80_ln_vectors.h"
 };
+static const struct {cm_ext80 input,expected;unsigned flags;enum cm_ext80_error error;} log10_vectors[]={
+#include "fixtures/extended80_log10_vectors.h"
+};
+static const struct {cm_ext80 input,expected;unsigned flags;enum cm_ext80_error error;} exp_vectors[]={
+#include "fixtures/extended80_exp_vectors.h"
+};
+static const struct {cm_ext80 input,expected;unsigned flags;enum cm_ext80_error error;} log1p_vectors[]={
+#include "fixtures/extended80_log1p_vectors.h"
+};
+static const struct {cm_ext80 input,expected;unsigned flags;enum cm_ext80_error error;} expm1_vectors[]={
+#include "fixtures/extended80_expm1_vectors.h"
+};
 static unsigned checks;
 #define CHECK(x) do{++checks;if(!(x)){fprintf(stderr,"algebra check %u at line %d: %s\n",checks,__LINE__,#x);return 1;}}while(0)
 static int same(cm_ext80 a,cm_ext80 b){return a.significand==b.significand&&a.sign_exponent==b.sign_exponent;}
@@ -66,6 +78,22 @@ int main(void){
   CHECK(execute(CM_EXT80_LOG,ln_vectors[i].input,&z,&st)&&same(z,ln_vectors[i].expected)&&st.exceptions==ln_vectors[i].flags&&st.error==ln_vectors[i].error);
   CHECK(cm_ext80_log(ln_vectors[i].input,&z)&&same(z,ln_vectors[i].expected));
  }
+ for(i=0;i<sizeof(log10_vectors)/sizeof(log10_vectors[0]);i++){
+  CHECK(execute(CM_EXT80_LOG10,log10_vectors[i].input,&z,&st)&&same(z,log10_vectors[i].expected)&&st.exceptions==log10_vectors[i].flags&&st.error==log10_vectors[i].error);
+  CHECK(cm_ext80_log10(log10_vectors[i].input,&z)&&same(z,log10_vectors[i].expected));
+ }
+ for(i=0;i<sizeof(exp_vectors)/sizeof(exp_vectors[0]);i++){
+  CHECK(execute(CM_EXT80_EXP,exp_vectors[i].input,&z,&st)&&same(z,exp_vectors[i].expected)&&st.exceptions==exp_vectors[i].flags&&st.error==exp_vectors[i].error);
+  CHECK(cm_ext80_exp(exp_vectors[i].input,&z)&&same(z,exp_vectors[i].expected));
+ }
+ for(i=0;i<sizeof(expm1_vectors)/sizeof(expm1_vectors[0]);i++){
+  CHECK(execute(CM_EXT80_EXPM1,expm1_vectors[i].input,&z,&st)&&same(z,expm1_vectors[i].expected)&&st.exceptions==expm1_vectors[i].flags&&st.error==expm1_vectors[i].error);
+  CHECK(cm_ext80_expm1(expm1_vectors[i].input,&z)&&same(z,expm1_vectors[i].expected));
+ }
+ for(i=0;i<sizeof(log1p_vectors)/sizeof(log1p_vectors[0]);i++){
+  CHECK(execute(CM_EXT80_LOG1P,log1p_vectors[i].input,&z,&st)&&same(z,log1p_vectors[i].expected)&&st.exceptions==log1p_vectors[i].flags&&st.error==log1p_vectors[i].error);
+  CHECK(cm_ext80_log1p(log1p_vectors[i].input,&z)&&same(z,log1p_vectors[i].expected));
+ }
  for(n=-16445;n<=16383;n++){
   a=cm_ext80_from_i64(n);
   expected=n< -16382?(cm_ext80){UINT64_C(1)<<(n+16445),0}:(cm_ext80){I,(uint16_t)(n+16383)};
@@ -102,6 +130,18 @@ int main(void){
  CHECK(!execute(CM_EXT80_LOG,a,&z,&st)&&same(z,(cm_ext80)ONE)&&st.exceptions==31&&st.error==CM_EXT80_ERROR_DOMAIN);
  CHECK(!cm_ext80_log(a,&z)&&same(z,(cm_ext80)ONE));
  CHECK(!cm_ext80_log(z,NULL));
+ CHECK(!execute(CM_EXT80_LOG10,a,&z,&st)&&same(z,(cm_ext80)ONE)&&st.exceptions==31&&st.error==CM_EXT80_ERROR_DOMAIN);
+ CHECK(!cm_ext80_log10(a,&z)&&same(z,(cm_ext80)ONE));
+ CHECK(!cm_ext80_log10(z,NULL));
+ CHECK(!execute(CM_EXT80_EXP,a,&z,&st)&&same(z,(cm_ext80)ONE)&&st.exceptions==31&&st.error==CM_EXT80_ERROR_DOMAIN);
+ CHECK(!cm_ext80_exp(a,&z)&&same(z,(cm_ext80)ONE));
+ CHECK(!cm_ext80_exp(z,NULL));
+ CHECK(!execute(CM_EXT80_LOG1P,a,&z,&st)&&same(z,(cm_ext80)ONE)&&st.exceptions==31&&st.error==CM_EXT80_ERROR_DOMAIN);
+ CHECK(!cm_ext80_log1p(a,&z)&&same(z,(cm_ext80)ONE));
+ CHECK(!cm_ext80_log1p(z,NULL));
+ CHECK(!execute(CM_EXT80_EXPM1,a,&z,&st)&&same(z,(cm_ext80)ONE)&&st.exceptions==31&&st.error==CM_EXT80_ERROR_DOMAIN);
+ CHECK(!cm_ext80_expm1(a,&z)&&same(z,(cm_ext80)ONE));
+ CHECK(!cm_ext80_expm1(z,NULL));
  CHECK(same(z,(cm_ext80)ONE)&&st.exceptions==31&&st.error==CM_EXT80_ERROR_DOMAIN);
- printf("PASS: %u exact binary80 algebra checks; %zu independent cube-root vectors; %zu independent hypot vectors; %zu certified log2 vectors; %zu certified exp2 vectors; %zu certified ln vectors\n",checks,sizeof(vectors)/sizeof(vectors[0]),sizeof(hypot_vectors)/sizeof(hypot_vectors[0]),sizeof(log2_vectors)/sizeof(log2_vectors[0]),sizeof(exp2_vectors)/sizeof(exp2_vectors[0]),sizeof(ln_vectors)/sizeof(ln_vectors[0]));return 0;
+ printf("PASS: %u exact binary80 algebra checks; %zu independent cube-root vectors; %zu independent hypot vectors; %zu certified log2 vectors; %zu certified exp2 vectors; %zu certified ln vectors; %zu certified log10 vectors; %zu certified exp vectors; %zu certified log1p vectors; %zu certified expm1 vectors\n",checks,sizeof(vectors)/sizeof(vectors[0]),sizeof(hypot_vectors)/sizeof(hypot_vectors[0]),sizeof(log2_vectors)/sizeof(log2_vectors[0]),sizeof(exp2_vectors)/sizeof(exp2_vectors[0]),sizeof(ln_vectors)/sizeof(ln_vectors[0]),sizeof(log10_vectors)/sizeof(log10_vectors[0]),sizeof(exp_vectors)/sizeof(exp_vectors[0]),sizeof(log1p_vectors)/sizeof(log1p_vectors[0]),sizeof(expm1_vectors)/sizeof(expm1_vectors[0]));return 0;
 }

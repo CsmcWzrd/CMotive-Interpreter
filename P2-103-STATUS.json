@@ -1,0 +1,42 @@
+{
+  "iteration": "P2-103",
+  "status": "SCOPED_PROVIDER_HARDENING_FULL_CMAKE_NATIVE_HARNESS_AND_INSTALLED_SMOKE_PASS_NOT_GA",
+  "production_ready": false,
+  "source_fingerprint": "e52263d600d31c21a6de3345dc5483727340b99cfa3318602f1a933be0b7b0a0",
+  "test_fingerprint": "609578508f8812b50cfbe687db656a875e915d9dff0aad5a9f15c5f70c415afe",
+  "validation": {
+    "baseline_full_compiler_warning_fail_reproduced": true,
+    "candidate_full_and_core_compile_flags": "PASS GCC actual CMake flags + -Werror",
+    "incremental_relinked_existing_core_archive": "PASS",
+    "native_target": "Linux-x86_64",
+    "full_backend_checks": 1890,
+    "full_database_checks": 86906,
+    "disabled_backend_checks": 13,
+    "disabled_database_checks": 19,
+    "full_clean_CMake": "PASS_THREE_PROFILES",
+    "strict_native_qualification": "NOT_RUN_CURRENT_P103",
+    "limitations": [
+      "No changed tests; existing native harnesses exercised real providers and disabled stubs, not a clean full build.",
+      "The warning source was compiler uncertainty about cm_host_fail returning zero; no verified product failure was observed."
+    ],
+    "full_CMake_default_experimental": "PASS_THREE_PROFILES",
+    "experimental_host_runtime": "PASS_CTEST",
+    "native_qualification": "NOT_RUN_CURRENT_P103",
+    "source_promotion": "Complete standalone source; no strict native credit",
+    "ctest_passed": {
+      "default-full": 26,
+      "experimental-core": 27,
+      "experimental-full": 28
+    },
+    "installed_provider_smoke": "PASS_ALL_THREE",
+    "installed_experimental_log1p_smoke": "PASS_BOTH_CORE_AND_FULL",
+    "installed_default_compiler_version": "PASS",
+    "warning_free_provider_units": 6,
+    "native_provider_harnesses": 6
+  },
+  "limitations": [
+    "Current changed source not strict-qualified; P101 applies only to P100.",
+    "Remaining portable math, non-RNE, full-domain and actual Windows ARM64/x86/x64/ARM32, Linux ARM/x86, Unix, macOS, leak/race/reproducibility and distribution remain open."
+  ],
+  "base_source_sha256": "4246295dddd17e1463290b556fd92d373fd43c3feb4b43a9f7dffb30a4172f9a"
+}

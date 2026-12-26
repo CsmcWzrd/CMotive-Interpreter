@@ -1,0 +1,40 @@
+{
+  "iteration": "P2-105",
+  "status": "SCOPED_EXPM1_FULL_CMAKE_AND_INSTALLED_SMOKE_PASS_NOT_GA",
+  "production_ready": false,
+  "source_fingerprint": "767ebb94d36d9ce66fc800c64a700bdee12c4ce39f8ebd15f3553a5ed9106126",
+  "test_fingerprint": "59cbc0c1d1a06b65ad7c85652a053a84a77ee6fd351ddcdb46cecff76fba5d89",
+  "validation": {
+    "standalone_algebra_checks": 287904,
+    "independent_expm1_vectors": 13856,
+    "all_signed_binary80_powers_of_two": 65658,
+    "power_api_checks_across_O0_O2": 262632,
+    "powers_digest": "de6b662faeffb435127ecc59ddba82c2023a0593fdca59364b7fb87bdd61080d",
+    "simulated_ld64_ld128": "PASS",
+    "ASan_UBSan_leak_detection_disabled": "PASS",
+    "strict_LSan": "NOT_RUN_PREVIOUS_ENVIRONMENT_BLOCKED",
+    "experimental_host_syntax": "PASS_WERROR",
+    "experimental_host_runtime": "PASS_CTEST",
+    "full_CMake_default_experimental": "PASS_THREE_PROFILES",
+    "native_qualification": "NOT_RUN_CURRENT_P105",
+    "source_promotion": "Complete standalone source; no strict native credit",
+    "limitations": [
+      "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof",
+      "No non-RNE or general host ABI parity",
+      "The 1080 host checks used an incremental relink of all four source-modified translation units against the actual P100 experimental-core archive. Full clean P105 integration is contingent on exact P102/P103."
+    ],
+    "ctest_passed": {
+      "default-full": 26,
+      "experimental-core": 27,
+      "experimental-full": 28
+    },
+    "installed_experimental_expm1_smoke": "PASS_BOTH_CORE_AND_FULL",
+    "installed_default_compiler_version": "PASS"
+  },
+  "limitations": [
+    "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof",
+    "No non-RNE or general host ABI parity",
+    "Clean CMake builds and installed smoke subsequently passed in P100; strict native qualification for changed source and actual other hosts remain open."
+  ],
+  "base_source_sha256": "9951a44ba9313957d0556ac9868af8c6be6a9d8ea764e0d460ec9c37d5ab3f2d"
+}

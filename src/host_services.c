@@ -1040,8 +1040,8 @@ static int portable_ldouble_call(cm_host_context *context,const char *suffix,cm_
         static const struct {const char *name;enum cm_ext80_operation op;} operations[]={
             {"add",CM_EXT80_ADD},{"sub",CM_EXT80_SUB},{"mul",CM_EXT80_MUL},{"div",CM_EXT80_DIV},
             {"ldexp",CM_EXT80_SCALE},{"fma",CM_EXT80_FMA},{"sqrt",CM_EXT80_SQRT},{"fmod",CM_EXT80_FMOD},
-            {"remainder",CM_EXT80_REMAINDER},{"cbrt",CM_EXT80_CBRT},{"hypot",CM_EXT80_HYPOT},{"exp2",CM_EXT80_EXP2},
-            {"log2",CM_EXT80_LOG2},{"log",CM_EXT80_LOG},{"ceil",CM_EXT80_CEILING},{"floor",CM_EXT80_FLOORING},
+            {"remainder",CM_EXT80_REMAINDER},{"cbrt",CM_EXT80_CBRT},{"hypot",CM_EXT80_HYPOT},{"exp2",CM_EXT80_EXP2},{"exp",CM_EXT80_EXP},{"expm1",CM_EXT80_EXPM1},
+            {"log2",CM_EXT80_LOG2},{"log",CM_EXT80_LOG},{"log10",CM_EXT80_LOG10},{"log1p",CM_EXT80_LOG1P},{"ceil",CM_EXT80_CEILING},{"floor",CM_EXT80_FLOORING},
             {"trunc",CM_EXT80_TRUNC},{"round",CM_EXT80_ROUND},{"nearbyint",CM_EXT80_NEARBYINT},{"rint",CM_EXT80_RINT},
             {"fabs",CM_EXT80_ABS},{"copysign",CM_EXT80_COPYSIGN},{"nextafter",CM_EXT80_NEXTAFTER},
             {"fmin",CM_EXT80_FMIN},{"fmax",CM_EXT80_FMAX},{"fdim",CM_EXT80_FDIM},{"logb",CM_EXT80_LOGB}
@@ -1060,7 +1060,7 @@ static int portable_ldouble_call(cm_host_context *context,const char *suffix,cm_
         }
         if(!cm_ext80_execute(operations[idx].op,x,y,third,exponent,&z,&status))
             return fail(error,capacity,operations[idx].op==CM_EXT80_DIV?"division by zero in Ldouble expression":
-                operations[idx].op==CM_EXT80_EXP2||operations[idx].op==CM_EXT80_LOG2||operations[idx].op==CM_EXT80_LOG?
+                operations[idx].op==CM_EXT80_EXP2||operations[idx].op==CM_EXT80_LOG2||operations[idx].op==CM_EXT80_LOG||operations[idx].op==CM_EXT80_LOG10||operations[idx].op==CM_EXT80_EXP||operations[idx].op==CM_EXT80_LOG1P||operations[idx].op==CM_EXT80_EXPM1?
                 "experimental portable Ldouble operation is not yet qualified for these arguments":"invalid portable Ldouble operation");
         /* Only advertise an operation when its exception flags can be
          * represented by this host. Do not silently discard status. */

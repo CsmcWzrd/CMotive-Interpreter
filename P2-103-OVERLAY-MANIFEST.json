@@ -1,0 +1,27 @@
+{
+  "iteration": "P2-102",
+  "baseline": {
+    "source_fingerprint": "f42ff6c3f2d072b1a8eb9b4ca22eb02ac1f266d71535b62152e5ffa1152894f6",
+    "test_fingerprint": "609578508f8812b50cfbe687db656a875e915d9dff0aad5a9f15c5f70c415afe"
+  },
+  "candidate": {
+    "source_fingerprint": "e52263d600d31c21a6de3345dc5483727340b99cfa3318602f1a933be0b7b0a0",
+    "test_fingerprint": "609578508f8812b50cfbe687db656a875e915d9dff0aad5a9f15c5f70c415afe"
+  },
+  "base_archive": "CMotive-Interpreter-0.9.1-dev-P2-100-Portable-Build-Source.zip",
+  "base_archive_sha256": "4246295dddd17e1463290b556fd92d373fd43c3feb4b43a9f7dffb30a4172f9a",
+  "changes": [
+    {
+      "path": "src/host_backend.c",
+      "preimage_sha256": "ae886cae2f08681cec7add6bff724f36e70ae0132c329659139d3dc76623d5a5",
+      "sha256": "c8ae7d34643df722bfc3fc13ac265a1dfbfdc695117abf355b86bb31046efc7a",
+      "mode": 420
+    },
+    {
+      "path": "src/host_database.c",
+      "preimage_sha256": "53be5aa8a0c3fca1a63c7ea2705455f4ad3c77af99bcfb3636173fefd1504753",
+      "sha256": "7a5cb6dbf17d03ff1b0a808a772aedb4d8e6f9dcf0ea02c2a84b667a8befef2a",
+      "mode": 420
+    }
+  ]
+}

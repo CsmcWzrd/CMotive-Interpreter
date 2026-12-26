@@ -20,7 +20,8 @@ static int backend_integer(cm_host_value *result, int64_t value) {
 }
 static int backend_error(cm_host_context *context, char *error, size_t capacity,
                          int code, const char *message) {
-    cm_host_set_error(context,code);return cm_host_fail(error,capacity,"%s",message);
+    /* Report the error, then return failure explicitly to every caller. */
+    cm_host_set_error(context,code);cm_host_fail(error,capacity,"%s",message);return 0;
 }
 
 #if defined(CMOTIVE_HAVE_NETWORK)

@@ -1,0 +1,63 @@
+{
+  "iteration": "P2-95",
+  "baseline": {
+    "source_fingerprint": "d352fefd9b95dcc825c4fb12c84e954847d7592914018786804221209d9ae511",
+    "test_fingerprint": "a6463c0145b6f05de63cecc0f6f7bd293c5032bf5bc0ae8f7bcf6dfc04730047"
+  },
+  "candidate": {
+    "source_fingerprint": "59b187299c9a9c089b4c66d2191a286274b0efd3c95cc435921c04befdc83efe",
+    "test_fingerprint": "799ef750ceeeef061fd3bcac89a6d52737d9c9c422aed81ea5eb81624d5ca440"
+  },
+  "base_archive": "CMotive-Interpreter-0.9.1-dev-P2-93-Portable-Build-Source.zip",
+  "base_archive_sha256": "bb77179964984da036e43deb315ad5bfabc81f351e0bb2a9afbb830f701d6be4",
+  "changes": [
+    {
+      "path": "BUILDING.md",
+      "preimage_sha256": "90b37b6d3157f6afd1f3b58970d0eecc7afec2fb4975bd8e5cba3dbf9049d942",
+      "sha256": "33dffbe7706e7d12511d750bd5e407e75edb50bfe5210646d325d0dbbba16ff3",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.c",
+      "preimage_sha256": "23690b4193e2803a73729f109efcdb6fbd2743a2085b9a78613848b5aecd606b",
+      "sha256": "dca95e18cf9a5cefd1e65c5c04ece4db533482f1ae9e81d8b80a6cfc56fe81e9",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.h",
+      "preimage_sha256": "091a91194f7ef615df664f697492a1de7319ae6257716a5e2c323f8a0f2030fe",
+      "sha256": "5c03105ae314663941cc3fe1baa364eb9e65177e0d570e4b0f155ffc5e4a12c4",
+      "mode": 420
+    },
+    {
+      "path": "src/host_services.c",
+      "preimage_sha256": "e9ea238201135b3bf179c98312afb536f3dcc5907655989e94e64b17372b751f",
+      "sha256": "fcbae66a139ccf973a4e586fe72015af3b180867b91fb83dd46ff3fcf8b37542",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_algebra.c",
+      "preimage_sha256": "2cf1118c1e2c7eebd595110e1cf30aabc6ae7e77484c456c3dc9e2017ca08de2",
+      "sha256": "8414fd1728a18295d5c7aba8a8f7d8830f2a1bdfbabf08c40cff0711d24908c7",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_ldouble_host.c",
+      "preimage_sha256": "8a4ac79ccdf85672492da3ea3d48c49c35574d1f722df768b319e4ca65eeeb38",
+      "sha256": "72abc3f2184e865a4a350e426f5e5a0548371fd167a28ba06d030627df5bb6d0",
+      "mode": 420
+    },
+    {
+      "path": "tests/generate_extended80_log10.py",
+      "preimage_sha256": null,
+      "sha256": "ade634d1184df035d8cb38058f5ee5d9b874ee96dff935b2cb665dc772c02407",
+      "mode": 420
+    },
+    {
+      "path": "tests/fixtures/extended80_log10_vectors.h",
+      "preimage_sha256": null,
+      "sha256": "431e5d79fcaade4b3b56f32f6a2ba27a63463d518a5511177c4cc3b8261745cd",
+      "mode": 420
+    }
+  ]
+}

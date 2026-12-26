@@ -1,0 +1,118 @@
+{
+  "iteration": "P2-95",
+  "status": "SCOPED_DECIMAL_LOG_CANDIDATE_NOT_INTEGRATED_NOT_GA",
+  "production_ready": false,
+  "baseline": {
+    "source_fingerprint": "d352fefd9b95dcc825c4fb12c84e954847d7592914018786804221209d9ae511",
+    "test_fingerprint": "a6463c0145b6f05de63cecc0f6f7bd293c5032bf5bc0ae8f7bcf6dfc04730047"
+  },
+  "candidate": {
+    "source_fingerprint": "59b187299c9a9c089b4c66d2191a286274b0efd3c95cc435921c04befdc83efe",
+    "test_fingerprint": "799ef750ceeeef061fd3bcac89a6d52737d9c9c422aed81ea5eb81624d5ca440"
+  },
+  "base_archive": "CMotive-Interpreter-0.9.1-dev-P2-93-Portable-Build-Source.zip",
+  "base_archive_sha256": "bb77179964984da036e43deb315ad5bfabc81f351e0bb2a9afbb830f701d6be4",
+  "base_library_id": "libfile_228b06f0464881919021d0225cdbae37",
+  "changes": [
+    {
+      "path": "BUILDING.md",
+      "preimage_sha256": "90b37b6d3157f6afd1f3b58970d0eecc7afec2fb4975bd8e5cba3dbf9049d942",
+      "sha256": "33dffbe7706e7d12511d750bd5e407e75edb50bfe5210646d325d0dbbba16ff3",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.c",
+      "preimage_sha256": "23690b4193e2803a73729f109efcdb6fbd2743a2085b9a78613848b5aecd606b",
+      "sha256": "dca95e18cf9a5cefd1e65c5c04ece4db533482f1ae9e81d8b80a6cfc56fe81e9",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.h",
+      "preimage_sha256": "091a91194f7ef615df664f697492a1de7319ae6257716a5e2c323f8a0f2030fe",
+      "sha256": "5c03105ae314663941cc3fe1baa364eb9e65177e0d570e4b0f155ffc5e4a12c4",
+      "mode": 420
+    },
+    {
+      "path": "src/host_services.c",
+      "preimage_sha256": "e9ea238201135b3bf179c98312afb536f3dcc5907655989e94e64b17372b751f",
+      "sha256": "fcbae66a139ccf973a4e586fe72015af3b180867b91fb83dd46ff3fcf8b37542",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_algebra.c",
+      "preimage_sha256": "2cf1118c1e2c7eebd595110e1cf30aabc6ae7e77484c456c3dc9e2017ca08de2",
+      "sha256": "8414fd1728a18295d5c7aba8a8f7d8830f2a1bdfbabf08c40cff0711d24908c7",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_ldouble_host.c",
+      "preimage_sha256": "8a4ac79ccdf85672492da3ea3d48c49c35574d1f722df768b319e4ca65eeeb38",
+      "sha256": "72abc3f2184e865a4a350e426f5e5a0548371fd167a28ba06d030627df5bb6d0",
+      "mode": 420
+    },
+    {
+      "path": "tests/generate_extended80_log10.py",
+      "preimage_sha256": null,
+      "sha256": "ade634d1184df035d8cb38058f5ee5d9b874ee96dff935b2cb665dc772c02407",
+      "mode": 420
+    },
+    {
+      "path": "tests/fixtures/extended80_log10_vectors.h",
+      "preimage_sha256": null,
+      "sha256": "431e5d79fcaade4b3b56f32f6a2ba27a63463d518a5511177c4cc3b8261745cd",
+      "mode": 420
+    }
+  ],
+  "overlay_archive": {
+    "sha256": "19d64e1261b5ab48d54acdd17e85feec4a26df9fea9928c65dd5e86323eda1c9",
+    "bytes": 147204,
+    "verified_postimages": 8,
+    "baseline_and_candidate_fingerprints_replayed": true
+  },
+  "validation": {
+    "standalone_algebra_checks": 208381,
+    "independent_log10_vectors": 6189,
+    "all_binary80_powers_of_two": 32829,
+    "power_api_checks_across_O0_O2": 131316,
+    "powers_digest": "b86cbce47db8c2c5de8071317c58c5c90c623a6aecc923aef6ec43e217ed2cfd",
+    "simulated_ld64_ld128": "PASS",
+    "ASan_UBSan_leak_detection_disabled": "PASS",
+    "strict_LSan": "NOT_RUN_PREVIOUS_ENVIRONMENT_BLOCKED",
+    "experimental_host_syntax": "PASS",
+    "experimental_host_runtime": "NOT_RUN",
+    "full_CMake_default_experimental": "NOT_RUN",
+    "native_qualification": "NOT_RUN",
+    "source_promotion": "No; P93 remains complete standalone checkpoint until clean profiles and installed smoke pass",
+    "limitations": [
+      "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof",
+      "No non-RNE or general host ABI parity",
+      "Experimental host tests compile but not executed; initial mixed-header syntax harness failure preserved, corrected coherent checkout syntax passes."
+    ]
+  },
+  "proof_file_sha256": {
+    "proof/ld64.log": "f42b2cb30aa12a5a46f6d88d2cb1099310fb3d846de90e9270ec1ca0e9206e3c",
+    "proof/ld128.log": "f42b2cb30aa12a5a46f6d88d2cb1099310fb3d846de90e9270ec1ca0e9206e3c",
+    "proof/log10-constant.txt": "30b81b43054ea4916f525df601fbc2d8262eb0906e0eb5f5525df214e38ec550",
+    "proof/powers-o0.json": "d7405ef36bd2c08efc02d4a6bb69b4ae78d70e0d6e14ce5f43e0ba22d36d1e55",
+    "proof/stage.log": "1674a2f91d8b80c08a76a5fa68c2b740b7f0cf04e2c400d9d03948904789d9d5",
+    "proof/sanitized.log": "f42b2cb30aa12a5a46f6d88d2cb1099310fb3d846de90e9270ec1ca0e9206e3c",
+    "proof/generator.log": "138472e16a71d46b3b54a59b770820204fb2fd72aaeb06c384e8d998ae61fd2f",
+    "proof/algebra.log": "f42b2cb30aa12a5a46f6d88d2cb1099310fb3d846de90e9270ec1ca0e9206e3c",
+    "proof/host-syntax-first-mixed-headers.log": "1e3439f6af242c592590a35c8051ea072d3189c82ba5e4058d23522560cbda65",
+    "proof/host-syntax.log": "8ac394ffbeda0ed20a97a73a5b1470e5c8b31bbe788fb931a3996812fa9abe89",
+    "proof/powers-o2.json": "7f06fc85e5bda1c0f7fd5f8f181de8271a13d40c2983def0e5bbea6b89699be3",
+    "prepare.py": "fc92eebe8699c4742c8248532527f92aafad13057acdb273fa1006f917fae209",
+    "stage.py": "48113b5ff0fe83fc9f02b9496bb9990f522bf49881398072baadb53cf33b4bdf",
+    "check-powers.py": "f20f7d3db60c54144bb7f002d7d9808c2bff11c94d01fcb20e1472750e012765",
+    "apply-overlay.py": "2be3dd81695d65acc569fe81daf5b556ddc50a32b85affeabd1329ef8f1ba147",
+    "package.py": "64bea1c0addf8c672473332fe2f56ceae39607e63fbb2b876d12fa894fb70867",
+    "manifest.json": "b0a60a39cfd12e69e202b08ae8f46d8f67f1c67a1a681f540f9d453c6ee403ae",
+    "candidate-overlay.zip": "19d64e1261b5ab48d54acdd17e85feec4a26df9fea9928c65dd5e86323eda1c9",
+    "binaries/algebra": "633f193a6484951aa8200970f021d2c69ab287ee0bd044543b06c0b98b09bf03",
+    "binaries/log10-o0.so": "1ead3dc96af0113cf92b2fa9f45836b6f5aa594092b11b759d1b85abef1c741c",
+    "binaries/log10-o2.so": "f58fa4b47cbbb1907d117da6740814b6e526d7ba497a63ee6f6df479ed822dd3",
+    "binaries/ld64": "633f193a6484951aa8200970f021d2c69ab287ee0bd044543b06c0b98b09bf03",
+    "binaries/ld128": "633f193a6484951aa8200970f021d2c69ab287ee0bd044543b06c0b98b09bf03",
+    "binaries/algebra-san": "e073dad9b8d05097106f876f1932dee14e47415d3f9b6b4eecad7ed8dedf27bd"
+  }
+}

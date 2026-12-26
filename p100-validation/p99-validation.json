@@ -1,0 +1,118 @@
+{
+  "iteration": "P2-99-R1",
+  "status": "SCOPED_LOG1P_CANDIDATE_ON_P97_NOT_INTEGRATED_NOT_GA",
+  "production_ready": false,
+  "baseline": {
+    "source_fingerprint": "698c76766c6755475a7eba782b1a19454dbbf587a98b9c1718dda9a286ab9d1b",
+    "test_fingerprint": "875ee21a0e8a7d414919db3a84a05d9bb887f4857ac60fd119c9c8f2f8934357"
+  },
+  "candidate": {
+    "source_fingerprint": "f42ff6c3f2d072b1a8eb9b4ca22eb02ac1f266d71535b62152e5ffa1152894f6",
+    "test_fingerprint": "609578508f8812b50cfbe687db656a875e915d9dff0aad5a9f15c5f70c415afe"
+  },
+  "base_overlay": "CMotive-Interpreter-0.9.1-dev-P2-97-R1-Certified-Binary80-Exponential-Overlay.zip",
+  "base_overlay_sha256": "6b967d3bc97a5698e08b44d0fb9f9a125ae3c5aab938f888f98ea70e0fa90607",
+  "base_overlay_library_id": "libfile_3d2d49c17c2881919918514234242bc1",
+  "base_scope": "Exact P97-R1 overlay-applied checkout; P98 must complete before promotion; if P98 source/test fingerprints differ, rebase and rerun.",
+  "changes": [
+    {
+      "path": "BUILDING.md",
+      "preimage_sha256": "544f6d8ced19e399f0c0394647662417ebdcf4b5939918df8fe5e8c07b390c32",
+      "sha256": "11db0f5ce53829774b6161733c2ab4a8bc027ea172ee734eee917d346ed7e98c",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.c",
+      "preimage_sha256": "5d6d783d90211b6e2e2cbae576d6a13fad31be7c6b46ba7ab71429181582cc73",
+      "sha256": "45c323739aee6e8d62e96d1d27fabcfcc8a4750306a825455b0802c882227755",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.h",
+      "preimage_sha256": "35129e42d42ea824fce31b2e4ee0044138cbce95e02aca7edd90e28685c2950f",
+      "sha256": "a0584c1e3a37b650ee922b3d53bd5f1198e59ecff73e7f2d6f749b23f72dac82",
+      "mode": 420
+    },
+    {
+      "path": "src/host_services.c",
+      "preimage_sha256": "72f9e0fc92f43455c07177b032f476942ee6c0f99c5aca0966bb6ce9e4e6ce8f",
+      "sha256": "d01fe763bc95c6589431b07f1f39277efef9e3b2b4bb4decf83c419de15d7343",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_algebra.c",
+      "preimage_sha256": "e6df4fc204bb9703318f873daf65d43924e4ac841803cffdb179e841dfaec310",
+      "sha256": "5a02d4988692cf363a63ac29ec72ad72c2c6a999f88ac194a5c2c632ef100841",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_ldouble_host.c",
+      "preimage_sha256": "a5482dc55c48b80c03574744d11f5241149fa2d68e7a656cac8cd95d94a51369",
+      "sha256": "4580498a5b7e5435d334f26adbc61983ed0e44c7aaa2472fa82706a05d0cb4fb",
+      "mode": 420
+    },
+    {
+      "path": "tests/generate_extended80_log1p.py",
+      "preimage_sha256": null,
+      "sha256": "3160c8525b5b0ffafded1cb5f59c2c2da728233edef543087bc74fc4e4e90a0a",
+      "mode": 420
+    },
+    {
+      "path": "tests/fixtures/extended80_log1p_vectors.h",
+      "preimage_sha256": null,
+      "sha256": "d69974015d172aa51cfd5dae6ebbd945f37364966ba0065192f5ab846d4bac4a",
+      "mode": 420
+    }
+  ],
+  "overlay_archive": {
+    "sha256": "085923c5131c31317f8e8a35f6a2358b84ce04f8d2211b35d3f62df2b3e00dd0",
+    "bytes": 241718,
+    "verified_postimages": 8,
+    "baseline_and_candidate_fingerprints_replayed": true
+  },
+  "validation": {
+    "standalone_algebra_checks": 260189,
+    "independent_log1p_vectors": 14263,
+    "all_signed_binary80_powers_of_two": 65658,
+    "power_api_checks_across_O0_O2": 262632,
+    "powers_digest": "57d392b66c5add585e0a31184662ae54b4044c63d450c9d65059747b11aa3277",
+    "simulated_ld64_ld128": "PASS",
+    "ASan_UBSan_leak_detection_disabled": "PASS",
+    "strict_LSan": "NOT_RUN_PREVIOUS_ENVIRONMENT_BLOCKED",
+    "experimental_host_syntax": "PASS",
+    "experimental_host_runtime": "NOT_RUN",
+    "full_CMake_default_experimental": "NOT_RUN",
+    "native_qualification": "NOT_RUN",
+    "source_promotion": "No; only integrate after P98 validates exact P97-R1 baseline, then rerun all three profiles and installed smoke",
+    "limitations": [
+      "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof",
+      "No non-RNE or general host ABI parity",
+      "Prior isolated host syntax compiled; R1 incorporates a one-line test-only flag reset and requires clean runtime qualification. This is a third-level isolated overlay, contingent on exact P97-R1/P98 integration."
+    ]
+  },
+  "proof_file_sha256": {
+    "proof/ld64.log": "2276ad0aa2b2f4e7ff22dd7006c6519e3e8dc3340104cd8457bb3432ae2af050",
+    "proof/test-isolation-rebase.txt": "ec3f5c5cb22e1236be1d02746276a1f4db149d3fe771987fbb7b8b6e783158e8",
+    "proof/ld128.log": "2276ad0aa2b2f4e7ff22dd7006c6519e3e8dc3340104cd8457bb3432ae2af050",
+    "proof/powers-o0.json": "88c7e0e8d4b44841a27ef2a19b04741ad542474ea2a321c33ee5664f5dd10a02",
+    "proof/stage.log": "a9bd60032f8343da093a8fa2bf825c84c07e474a0e94fac709178919783083f4",
+    "proof/sanitized.log": "2276ad0aa2b2f4e7ff22dd7006c6519e3e8dc3340104cd8457bb3432ae2af050",
+    "proof/generator.log": "f2e481f307c2f211dfdf0dd5fdd19b0ffaa86d1dd2efe3310a46a0a8fc6b0cf9",
+    "proof/algebra.log": "2276ad0aa2b2f4e7ff22dd7006c6519e3e8dc3340104cd8457bb3432ae2af050",
+    "proof/host-syntax.log": "ffa83f2a60cf77f7dedb938a385fa9400fa946e04f6eec5aaf8576bffa290caa",
+    "proof/powers-o2.json": "d890e193ecd5180bed8e2e5ca75c2afa07216b08a9637b35bee86bb21b917c04",
+    "prepare.py": "61f2e19b9f4240e3ce9eaffe04dc0e2fe5e4b83d31af950d938c7e04c1b4eb63",
+    "stage.py": "cb0d60c9ac9e02b2c3e06e6cdaa96b367410149d1c352994a2dc9012396ebba8",
+    "check-powers.py": "e263f44ea21f97e4594ab8f872f9169fac8e874262af5534144c8105ec2cee46",
+    "apply-overlay.py": "3e0bbabbb54fce56d44969700813d1f2e40eedbf3596e6b65e54408b7fe629eb",
+    "package.py": "5daee72de5bc1d405124f9ba5f69a25d8ba96cef21cda1044e5ae20733af63f8",
+    "manifest.json": "cd10cfd017ce9ec0acbd394186a7bcfa4244b2d55ea033f87b2cf8b577bfac30",
+    "candidate-overlay.zip": "085923c5131c31317f8e8a35f6a2358b84ce04f8d2211b35d3f62df2b3e00dd0",
+    "binaries/algebra": "7f24276522b2c0b351dbafcf6f10a868a81e95bcca67dd4e8d42c9e03cb4cffa",
+    "binaries/log1p-o0.so": "a0e41524e803fab1c79ddb1855aaabf2c5b9e14e7b41c603e027dfb76d7269ec",
+    "binaries/log1p-o2.so": "5fb4618611c05b4ef7b1764b6e0f3c183cf5f5c616e0f3d7a3eff28fca4a4615",
+    "binaries/ld64": "7f24276522b2c0b351dbafcf6f10a868a81e95bcca67dd4e8d42c9e03cb4cffa",
+    "binaries/ld128": "7f24276522b2c0b351dbafcf6f10a868a81e95bcca67dd4e8d42c9e03cb4cffa",
+    "binaries/algebra-san": "7b0184d83b9208bbf486fdd9d3e7dfaec75796e8f1363135a59568dbfdf1ffe6"
+  }
+}
