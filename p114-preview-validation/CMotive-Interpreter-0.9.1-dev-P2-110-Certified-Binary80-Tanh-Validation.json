@@ -1,0 +1,136 @@
+{
+  "iteration": "P2-110",
+  "status": "SCOPED_TANH_CANDIDATE_ON_P105_NOT_INTEGRATED_NOT_GA",
+  "production_ready": false,
+  "baseline": {
+    "source_fingerprint": "767ebb94d36d9ce66fc800c64a700bdee12c4ce39f8ebd15f3553a5ed9106126",
+    "test_fingerprint": "59cbc0c1d1a06b65ad7c85652a053a84a77ee6fd351ddcdb46cecff76fba5d89"
+  },
+  "candidate": {
+    "source_fingerprint": "bc38104c5831f3f3bdcd64130bcea02d85db2f61ab8eb7090a79b8a9511a832f",
+    "test_fingerprint": "2f9427ace608ec5f884e1acf46d345a4caf99e4a5d7daf923c01b32150bdc5f5"
+  },
+  "base_archive": "CMotive-Interpreter-0.9.1-dev-P2-105-Portable-Build-Source.zip",
+  "base_archive_sha256": "27da128b85ebe2b36e9a46e9aa6d385d88dfb13ff6822a375215f13e4c1b91ec",
+  "base_archive_library_id": "libfile_ed986b24ae788191b451c7b46b730143",
+  "base_scope": "Exact P105; P109 strict terminal proof must precede P111 clean integration; no transferred qualification.",
+  "changes": [
+    {
+      "path": "BUILDING.md",
+      "preimage_sha256": "0822e7c40958951b81191d36c7a64afba483af72ebfb9f37c761a2cb8455e457",
+      "sha256": "27074e214f88e8478e88f2e59eee1b221a42cd0ae100daa3accd98d03b7f2e5b",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.c",
+      "preimage_sha256": "068e6e68cf94ea46d3e1411325d976537c113d6f2d7e1f7cea1e17416aa78293",
+      "sha256": "f4a4b133f7947ad58ce34990475441efba84715f6a26a082457fe6a6dd8109fc",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.h",
+      "preimage_sha256": "3ac9a478195ada986cb1b868fe7481d4c93b77a0c0e2131ee27db0ead49d755e",
+      "sha256": "5c43e3cd6ebc85eaeb677b17ebb43595790441c3f63f6342ff211d84c04b3755",
+      "mode": 420
+    },
+    {
+      "path": "src/host_services.c",
+      "preimage_sha256": "34188f3de093be4139f7ee548fc76844e357eb5ef6bd32f22e3635dd3b7021d6",
+      "sha256": "cd0a6173e8089be515741fecae277773d64979b349c72e4b2387ddb5c57dab07",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_algebra.c",
+      "preimage_sha256": "976f7d2189e85427d1cd1ecd1ceec82909b8e4ee2a68087e6fd6b49fae9bad6f",
+      "sha256": "63a726b48ae41af3f196d95df59908e189f4c1dfa47ba7faf8cdfdb28c0aff5a",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_ldouble_host.c",
+      "preimage_sha256": "e3069750ea4ed1489fc2af9cb252fb20eb9eb307144b55e67be9dd27c71dffcd",
+      "sha256": "e109faa6d16b1d12aefdccffafaf65d2993070677168eb7d3f3bf524799c5368",
+      "mode": 420
+    },
+    {
+      "path": "tests/generate_extended80_tanh.py",
+      "preimage_sha256": null,
+      "sha256": "ea7dfb80d27d92d02716cbd10b0392a0bf01ae1cc76056a06e7573a109414956",
+      "mode": 420
+    },
+    {
+      "path": "tests/fixtures/extended80_tanh_vectors.h",
+      "preimage_sha256": null,
+      "sha256": "c4313e39a0594626fe2c22c2a9d9e7b6fc77a1d510d09256e50e2b8e19091b57",
+      "mode": 420
+    }
+  ],
+  "overlay_archive": {
+    "sha256": "80f00bdc6239acd112b3b340deda26a9461ac0569a005573f8ef5932a521f119",
+    "bytes": 190241,
+    "verified_postimages": 8,
+    "baseline_and_candidate_fingerprints_replayed": true
+  },
+  "validation": {
+    "standalone_algebra_checks": 309399,
+    "independent_tanh_vectors": 10746,
+    "all_signed_binary80_powers_of_two": 65658,
+    "power_api_checks_across_O0_O2": 262632,
+    "powers_digest": "3b76999e8c26410d130b10578c103943978aa99983a71a8dfde6fd6621a9b9e7",
+    "simulated_ld64_ld128": "PASS",
+    "ASan_UBSan_leak_detection_disabled": "PASS",
+    "strict_LSan": "NOT_RUN_PREVIOUS_ENVIRONMENT_BLOCKED",
+    "experimental_host_syntax": "PASS_WERROR",
+    "experimental_host_runtime": "PASS_INCREMENTAL_RELINK_1262_CHECKS",
+    "full_CMake_default_experimental": "NOT_RUN",
+    "native_qualification": "NOT_RUN",
+    "source_promotion": "No; integrate in P111 after P109 strict terminal evidence on exact P105, then rerun all three profiles and installed smoke",
+    "limitations": [
+      "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof",
+      "No non-RNE or general host ABI parity",
+      "The 1262 host checks used an incremental relink of both changed translation units against the exact P105 experimental-core archive. P111 clean integration and strict current-source qualification remain pending."
+    ]
+  },
+  "proof_file_sha256": {
+    "proof/ld64.log": "726d98003a19b4e4606d1284382ba8d29f374d15ee7300af363605a05763510c",
+    "proof/ld128.log": "726d98003a19b4e4606d1284382ba8d29f374d15ee7300af363605a05763510c",
+    "proof/sanitized-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/ld64-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/host-replace-host_services.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/host-commands.json": "23eec215e2f1ff1b6a77cc960b805b76803f77ea77afeadd37a25a81f6dd9189",
+    "proof/powers-o0.json": "7d3858298bcd50587aa8f267d88166536d51638d9d1287f826b6834dd768cb7c",
+    "proof/host-compile-extended80.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/host-compile-host_services.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/host-driver.log": "8ac7022f233a062c7b43fbc9a112009b5c4438c772b20120abe0cf38e8af30cc",
+    "proof/stage.log": "a5abc121d6e012159f6d4491bac30112bc077fcf398eadefdf536b06c4dfe74f",
+    "proof/sanitized.log": "726d98003a19b4e4606d1284382ba8d29f374d15ee7300af363605a05763510c",
+    "proof/generator.log": "c14bc70f1210c057feb797d327501d45b22bb60af1997e1202d14b2c8e2c37ab",
+    "proof/algebra.log": "726d98003a19b4e4606d1284382ba8d29f374d15ee7300af363605a05763510c",
+    "proof/ld128-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/host-runtime.log": "8ac7022f233a062c7b43fbc9a112009b5c4438c772b20120abe0cf38e8af30cc",
+    "proof/host-replace-extended80.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/host-index.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/powers-o2.json": "86d37234f25e9c9051aa3b5cb76727f2ffe25ee64dfc352a649908ff5741a189",
+    "proof/powers-o2-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/host-link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/algebra-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/powers-o0-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "prepare.py": "1a78aeb50d55e7e9097f5948533804f9e749211c19a0197b15e9faa3eec81285",
+    "stage.py": "31b18623a3d9b88725065222daa5ce36f0a76493254a4e5707b892828e54a528",
+    "check-powers.py": "75542eae2ee8650fd2426c2d8317fafa7586d25be22861bfe5998694cd00b56e",
+    "apply-overlay.py": "3fe0bd4019e23da395d7eb0c5fe7299ffbb1c96b7b16d39e461be1fc2040699b",
+    "package.py": "67f6406a1a38c18208f99f3255beb4da84403be9280b0c61bd5fbaef106cbe46",
+    "manifest.json": "7c61ec7f309f2b6f29db02def6b51083993e8186e87e132a950de994624a75a1",
+    "verify-host.py": "16186549d5d7088b786282e29dd74835c9d231d18e56c1bfc5d9a482da2d1542",
+    "candidate-overlay.zip": "80f00bdc6239acd112b3b340deda26a9461ac0569a005573f8ef5932a521f119",
+    "binaries/algebra": "a0b4faa63e5fb8d4b97538b8a5dcaf8b2fd293e7acadd64cd0f0441b38122d2d",
+    "binaries/tanh-o0.so": "3a1bc21a3b5f6868bedc8698bd9f32c168735b21fc6e4530894021741524c0b1",
+    "binaries/tanh-o2.so": "1365bc0724523e50e332a4456053cde4f1fd09b81863dcb4119d72901f00301d",
+    "binaries/ld64": "a0b4faa63e5fb8d4b97538b8a5dcaf8b2fd293e7acadd64cd0f0441b38122d2d",
+    "binaries/ld128": "a0b4faa63e5fb8d4b97538b8a5dcaf8b2fd293e7acadd64cd0f0441b38122d2d",
+    "binaries/algebra-san": "9fd8522e8419978032787266bddeb069cbadc208ddb17060bb05d5243c54a135",
+    "binaries/host-test": "11d929e85a2dc5d9585c91789fea1979552e99d29de0b1594f50abd21802c23e",
+    "binaries/host-core.a": "3b0485c08ebf71ab830f444050e68e3ab45db0f1fc28c5bb6238d86694fde640",
+    "binaries/host_services.c.o": "a38d66866f239bf6ed277a49bd53140fec3f41cdb732b722347aa9959380e3ce",
+    "binaries/extended80.c.o": "dc099f376b3b93ed294bc43639c30bf48f93f0bef93f6cae6d4bb9e02b6e525c"
+  }
+}

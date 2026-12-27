@@ -1,0 +1,226 @@
+{
+  "iteration": "P2-116",
+  "status": "SCOPED_ATANH_R1_CANDIDATE_NOT_INTEGRATED_NOT_GA",
+  "production_ready": false,
+  "baseline": {
+    "source_fingerprint": "f10f1f68b64d585f6dded4f99819cfadb4367402dbcb42849d82209dd5d0e1f8",
+    "test_fingerprint": "5dada293907ce7b63a1c31a461470b71c29e4dfc8c7b5bcacde4a40a0ea3451e"
+  },
+  "candidate": {
+    "source_fingerprint": "adb1032071bdd092d954b72dd8721a0b36a85a77ad8b77e5d0d60172b9642143",
+    "test_fingerprint": "91b26ff9fff3bdc32b06b7e6c5432941d37c3624f38ca40decd04f8f3b04c077"
+  },
+  "base_scope": "Exact P114 Windows compiler identity candidate; require P115 complete integrated source before promotion.",
+  "changes": [
+    {
+      "path": "src/extended80.c",
+      "preimage_sha256": "338c2af277c827d674181c9f31189a99edcb3991b7643e8d8794caf5890cab9b",
+      "sha256": "685c74f03ee510cb9ef148ce5a2d9d7fd2e342bf8638cebdd91377b0fb3685bf",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.h",
+      "preimage_sha256": "337db47fc596a6e8bb5b37b3da1439415877794205ba500a6e0ad454561b7e89",
+      "sha256": "7ddfcc386a99a8818f90a8b0818928d8aaa833f74edf96f7c539b0cf3053950f",
+      "mode": 420
+    },
+    {
+      "path": "src/host_services.c",
+      "preimage_sha256": "62d0403da684c9852b6634c71fa5b3c0aa0cd3e7a0def41bd83de66cb695d3c3",
+      "sha256": "990ea069070fcc68164bd687025ff4f1e66d64fdca8846873a426fb674bab621",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_algebra.c",
+      "preimage_sha256": "553bb8e6a237f784101cba2693630e620aa876d2eb3576a2154b8af3c3dfb1c0",
+      "sha256": "282ca5b6cfe70785d74e0dbcd286c23d98a8419c531d7a3fa0839472e7b77224",
+      "mode": 420
+    },
+    {
+      "path": "BUILDING.md",
+      "preimage_sha256": "39f714b21fd92bf7da92360aae491864cf14918e25b5f1c619f6cdcfe588c00a",
+      "sha256": "c2bce0bf9b145e89180c08c0091421762a196532746a710fac737acf4a0b4aca",
+      "mode": 420
+    },
+    {
+      "path": "tests/generate_extended80_atanh.py",
+      "preimage_sha256": null,
+      "sha256": "08e9bfb87ba7d61f09a76a659b8a113d90ab6b4fc83736e8394058742841d418",
+      "mode": 420
+    },
+    {
+      "path": "tests/fixtures/extended80_atanh_vectors.h",
+      "preimage_sha256": null,
+      "sha256": "928254c986bb1093de8c66a33528be83faeb8e9653005176947912f27f8149df",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_ldouble_host.c",
+      "preimage_sha256": "e385e3a89cd55693c8e2f411ebcba1fda26b2144a68afc396a8c0c0555f2c660",
+      "sha256": "cfb5e21cc2c9c142b73197ef40ca40141db758aa09f8455f14ab4a1f0d5d83b6",
+      "mode": 420
+    },
+    {
+      "path": "src/host_intrinsics.def",
+      "preimage_sha256": "a6822b5edc420c7bcbb78ffffbb76f9a1a77038886f338b66357c4562d340f63",
+      "sha256": "604fedd279f17ffcce2f8a9e8564b70e085007ac2df8b9b39f4ed6a8712f2754",
+      "mode": 420
+    },
+    {
+      "path": "stdlib/include/Sys/MathExtended.HMOT",
+      "preimage_sha256": "fc5b02e50db26e15ac45f1843b9133c1451936dc7f547223c0778f8663d35c96",
+      "sha256": "e57cd844ff451e90658ebc76cb16b8375060ae1e28fc464eff54beee75676bfb",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_host_services.c",
+      "preimage_sha256": "eb5d277a6bdd80f97d20977e3713ce93a04fdfed48ab7d4106dff898b7e0ffd1",
+      "sha256": "c56f2178d91669727abfb7178fe4a1e087196e3b8a35df62738f553dcc0dc964",
+      "mode": 420
+    }
+  ],
+  "attempt0_candidate": {
+    "source_fingerprint": "0b60c1e7b65283af5d0c26e34c260b53d1c592a1665bcd31c892b8c2b7bc2ab8",
+    "test_fingerprint": "63745204764e40992c6c6b5f2ed37542f48991bfc3aaa8fa17d9f57c56b82a49"
+  },
+  "revision_reason": "Initial language preflight revealed absent intrinsic declaration and stdlib wrapper; added registry, native gateway, both language-level wrappers and native oracle tests. Attempt 0 not promoted.",
+  "overlay_archive": {
+    "sha256": "9555792b21745320e11a38f785d36cf84fbef9153a0dfdba4a53ef9ef0a91b90",
+    "bytes": 255963,
+    "verified_postimages": 11,
+    "baseline_and_candidate_fingerprints_replayed": true
+  },
+  "validation": {
+    "standalone_algebra_checks": 405980,
+    "independent_atanh_vectors": 16370,
+    "all_signed_binary80_powers_of_two": 65658,
+    "power_api_checks_across_O0_O2": 262632,
+    "powers_digest": "280a44e2b76776e99f707490a0f59dd1d93d87529aa6556b36e0ac798f496e2b",
+    "simulated_ld64_ld128": "PASS",
+    "ASan_UBSan_leak_detection_disabled": "PASS",
+    "strict_LSan": "NOT_RUN_PREVIOUS_ENVIRONMENT_BLOCKED",
+    "experimental_host_runtime": "PASS_INCREMENTAL_RELINK_1976_CHECKS",
+    "native_default_host_runtime": "managed host services: 131111 checks passed",
+    "language_runtime": "PASS_RELINKED_COMPILER_AND_VM_22_EXACT_CHECKS",
+    "math_proof_reused_from_attempt0_exact_identical_math_inputs": {
+      "exact_identical_math_inputs": {
+        "src/extended80.c": "685c74f03ee510cb9ef148ce5a2d9d7fd2e342bf8638cebdd91377b0fb3685bf",
+        "src/extended80.h": "7ddfcc386a99a8818f90a8b0818928d8aaa833f74edf96f7c539b0cf3053950f",
+        "tests/test_extended80_algebra.c": "282ca5b6cfe70785d74e0dbcd286c23d98a8419c531d7a3fa0839472e7b77224",
+        "tests/generate_extended80_atanh.py": "08e9bfb87ba7d61f09a76a659b8a113d90ab6b4fc83736e8394058742841d418",
+        "tests/fixtures/extended80_atanh_vectors.h": "928254c986bb1093de8c66a33528be83faeb8e9653005176947912f27f8149df"
+      },
+      "reused_logs": {
+        "generator.log": "dbdd2121cc15e478ca9cc21cb7feb9d9574ecb2b7d9d69911ce3479e7d645a17",
+        "algebra.log": "6d3dca1f26092c2cff63d33ecaf50532df63c3d8b23de3937e3548ce39507725",
+        "algebra-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ld64.log": "6d3dca1f26092c2cff63d33ecaf50532df63c3d8b23de3937e3548ce39507725",
+        "ld64-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ld128.log": "6d3dca1f26092c2cff63d33ecaf50532df63c3d8b23de3937e3548ce39507725",
+        "ld128-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "powers-o0.json": "39c5841a3ae4ae8d537ed654ffa622c43e171c2ad948e64920e9c8552bbbbf7e",
+        "powers-o0-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "powers-o2.json": "de58de9de927ebc979cd4a95547c32f564dad9dbab26ef443b1557bcc91ffa1c",
+        "powers-o2-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sanitized.log": "6d3dca1f26092c2cff63d33ecaf50532df63c3d8b23de3937e3548ce39507725",
+        "sanitized-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reused_binaries": {
+        "algebra": "c6619e2f551d45791d7ab4a2dac35ba3e7498cc75b01b2e5c919a35903648c4a",
+        "atanh-o0.so": "177a59bf0fe3114603ec849ac737961f923220789342670879f19fb0076f74ef",
+        "atanh-o2.so": "db5060fe38090461db3a35f87de76af118d5c7bb991be4fbbbdf4aa5b9edebf6",
+        "ld64": "c6619e2f551d45791d7ab4a2dac35ba3e7498cc75b01b2e5c919a35903648c4a",
+        "ld128": "c6619e2f551d45791d7ab4a2dac35ba3e7498cc75b01b2e5c919a35903648c4a",
+        "algebra-san": "5f0b5c10ab1eeed3be94efb890cdea7f6532f2ea96cdf55dacf564d95d964e8e"
+      },
+      "scope": "Mathematics, public enum/header and algebra test files are byte-identical between attempt0 and R1. R1 modifies host registry, native adapter, language wrappers and native tests; all those get fresh scoped verification."
+    },
+    "full_CMake": "NOT_RUN",
+    "native_qualification": "NOT_RUN",
+    "source_promotion": "No; require P109 strict exact P105 terminal PASS, then P117 cumulative clean integration of independently replayed P110/P112/P114/P116-R1 and all installed smokes",
+    "limitations": [
+      "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof.",
+      "No non-RNE or general host ABI parity.",
+      "1,976 portable host checks, native default host-gateway test and 22 language checks used incremental relinks of actual P105 core with three replaced translation units including P110/P112/P116-R1. No clean CMake or strict native credit."
+    ]
+  },
+  "proof_file_sha256": {
+    "proof/experimental-core-index.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/default-full-compile-host_services.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/ld64.log": "6d3dca1f26092c2cff63d33ecaf50532df63c3d8b23de3937e3548ce39507725",
+    "proof/default-full-compile-compiler.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/ld128.log": "6d3dca1f26092c2cff63d33ecaf50532df63c3d8b23de3937e3548ce39507725",
+    "proof/default-full-host-link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/sanitized-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/math-proof-reuse.json": "8d1f0e5f6abd1e39fb5991ce9ae8da95bbb1ff59869c91b1dfb865b1a0dce2e8",
+    "proof/experimental-core-host-runtime.log": "786867f3ed4c86f3163e32d5a67884e1905181522278e56c2d11a2a69f9d74df",
+    "proof/ld64-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/default-full-replace-host_services.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/experimental-core-language-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/driver.log": "33f418a17ae7e17d7ada830e3d7bbd96beff34a20dd2dbf9f6ce92b28baf62c2",
+    "proof/experimental-core-replace-compiler.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/default-full-replace-compiler.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/experimental-core-compile-extended80.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/attempt0-host-runtime.log": "1179c16f7e16860081bac334dbfa6b17aad08087a860bf0156c1b4462cd1e538",
+    "proof/host-commands.json": "240f8d60a137bbe9a5c63b9124fc587057aaa47ac0be3082c5e3defcc2d46af7",
+    "proof/powers-o0.json": "39c5841a3ae4ae8d537ed654ffa622c43e171c2ad948e64920e9c8552bbbbf7e",
+    "proof/experimental-core-replace-host_services.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/attempt0-host-driver.log": "251d16a9a46899b596189bfc063b811d672d16406dad6c1620fccc37e3031e58",
+    "proof/experimental-core-relink-CMotiveBCC.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/experimental-core-relink-CMotive.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/stage.log": "a170365ac22ac8cd5b89fe9a57247fa053dc43386d54a461139c2dc05b09a5a9",
+    "proof/default-full-index.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/sanitized.log": "6d3dca1f26092c2cff63d33ecaf50532df63c3d8b23de3937e3548ce39507725",
+    "proof/default-full-compile-extended80.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/generator.log": "dbdd2121cc15e478ca9cc21cb7feb9d9574ecb2b7d9d69911ce3479e7d645a17",
+    "proof/algebra.log": "6d3dca1f26092c2cff63d33ecaf50532df63c3d8b23de3937e3548ce39507725",
+    "proof/ld128-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/default-full-host-runtime.log": "640cf9e6647f75c763b9da3f0cdd8dff052e7b32e18f396986748e571652139b",
+    "proof/attempt0-language-compile.log": "0774e11ce6c3a554a77903fee01559a3c6712de85cf847393cee3332bc964103",
+    "proof/default-full-replace-extended80.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/powers-o2.json": "de58de9de927ebc979cd4a95547c32f564dad9dbab26ef443b1557bcc91ffa1c",
+    "proof/powers-o2-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/experimental-core-host-link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/experimental-core-compile-compiler.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/algebra-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/atanh.CMOT": "9dc5c8ce543082a24565016207f19651b694795b51f8a0a169e164291e0a9587",
+    "proof/experimental-core-language-runtime.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/attempt0-driver.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/powers-o0-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/experimental-core-compile-host_services.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/experimental-core-replace-extended80.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "manifest.json": "a170365ac22ac8cd5b89fe9a57247fa053dc43386d54a461139c2dc05b09a5a9",
+    "prepare.py": "0dc533c9842978b844b4eff77390802fe2be854c6343385f15e01299473a57a9",
+    "finalize-stage.py": "4807fdab30223d4467c6a67e541a430d5c334d22a4f44eb4b1958f1493e0f0d2",
+    "generate_extended80_atanh.py": "08e9bfb87ba7d61f09a76a659b8a113d90ab6b4fc83736e8394058742841d418",
+    "host-source-values.json": "508db7357fac6e39068718193e37d13f6e287f71bf19796807605b94a244d3ee",
+    "package.py": "9130ace9424e69da93ee906a34392e29f631562bfe62471fee3488315217b304",
+    "apply-overlay.py": "dc9fdcf5d8c2bae22dfe326f3aab8594f36f9911255ffd76d891135142cf49c7",
+    "check-powers.py": "8155dd9a3d52a59189130d609150c8b4f82d7a704541708c28a2f0755792eeb1",
+    "revise.py": "c5158b39853e4721c160c42e8dc9f822a0fc9d5d82b65e74eadf7aaf900300d6",
+    "reuse-math-proof.py": "21797b5e8f52216b5da3c8f38e98162a1afffcd441aaef3c2b551732abc1c594",
+    "verify-relinked.py": "b96ddf92b23ab150d51cffbb83fef759003edf5a502eb5d6e2e3bcc4a0bfbcc4",
+    "run.sh": "c48b73aa84b06ce2492f3325986d1dc1d7e9f2a2539e1f50767ee02b581cb7ad",
+    "work-root.txt": "0fc0a629640dde7f4a0d23a1d866763359e852e795d87bd21b6eaa97221babc5",
+    "overlay.zip": "9555792b21745320e11a38f785d36cf84fbef9153a0dfdba4a53ef9ef0a91b90",
+    "binaries/algebra": "c6619e2f551d45791d7ab4a2dac35ba3e7498cc75b01b2e5c919a35903648c4a",
+    "binaries/atanh-o0.so": "177a59bf0fe3114603ec849ac737961f923220789342670879f19fb0076f74ef",
+    "binaries/atanh-o2.so": "db5060fe38090461db3a35f87de76af118d5c7bb991be4fbbbdf4aa5b9edebf6",
+    "binaries/ld64": "c6619e2f551d45791d7ab4a2dac35ba3e7498cc75b01b2e5c919a35903648c4a",
+    "binaries/ld128": "c6619e2f551d45791d7ab4a2dac35ba3e7498cc75b01b2e5c919a35903648c4a",
+    "binaries/algebra-san": "5f0b5c10ab1eeed3be94efb890cdea7f6532f2ea96cdf55dacf564d95d964e8e",
+    "binaries/experimental-core/host-test": "0220e2372634089661cf0161f1058971072ff360a40a1ec31c07e6c0749695c8",
+    "binaries/experimental-core/host-core.a": "1aad9a07a354f61ca27ffef9c340de0777a46199b68a461d469c9f8c27488738",
+    "binaries/experimental-core/host_services.c.o": "1ed56d15fe1ea5ee149cc804022b13ed4fbeb34c1363e7f41e278b43f6523101",
+    "binaries/experimental-core/extended80.c.o": "ba58eefe6c69e6d2e877c7b8baa76da777e8a8767569e743d0e173a35382f6bd",
+    "binaries/experimental-core/compiler.c.o": "c4ca2fadad04614d16a7ff40f07c89f0326646be6e5af413b5b759044545ce68",
+    "binaries/default-full/host-test": "37167fb5cdd9760d5ff9b7b2b13c478b6a234986f071c149b99b5411f96cc43a",
+    "binaries/default-full/host-core.a": "0932c889eb1a465140eab509f2e0d37f3778fb6fd6cfbb7755221cc94267e21e",
+    "binaries/default-full/host_services.c.o": "1ed56d15fe1ea5ee149cc804022b13ed4fbeb34c1363e7f41e278b43f6523101",
+    "binaries/default-full/extended80.c.o": "ba58eefe6c69e6d2e877c7b8baa76da777e8a8767569e743d0e173a35382f6bd",
+    "binaries/default-full/compiler.c.o": "c4ca2fadad04614d16a7ff40f07c89f0326646be6e5af413b5b759044545ce68",
+    "binaries/experimental-core/bin/CMotive": "d0451dc68fecf7d4477060a8d8b1381d64f5e9e3e6371aac488e2fb83f63d457",
+    "binaries/experimental-core/bin/CMotiveBCC": "42b23a0c094a7a130af8927d0110eb5d19617bc6dc44e9e55f95130a95c07237",
+    "binaries/experimental-core/atanh.exz": "8e5a2b85c1b73bf26b67af2fcef56f8e34584dcfa1babe6921ef4c8535c30d0f"
+  }
+}

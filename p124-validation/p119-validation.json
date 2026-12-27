@@ -1,0 +1,141 @@
+{
+  "iteration": "P2-119",
+  "status": "SCOPED_ATAN_CANDIDATE_NOT_INTEGRATED_NOT_GA",
+  "production_ready": false,
+  "baseline": {
+    "source_fingerprint": "adb1032071bdd092d954b72dd8721a0b36a85a77ad8b77e5d0d60172b9642143",
+    "test_fingerprint": "91b26ff9fff3bdc32b06b7e6c5432941d37c3624f38ca40decd04f8f3b04c077"
+  },
+  "candidate": {
+    "source_fingerprint": "aa5161b0887a65a83ab7ebca590edc24f852a541cbf885ac568a860afd51c572",
+    "test_fingerprint": "e00ab68309e5df900158698163b7c59b3b4c2592f594f80e3d9406ea19ded126"
+  },
+  "base_archive_sha256": "8280acaadfe1c358c1327a1a2ae4c8e031211cbe81ed3db5b489a840322dc25e",
+  "base_scope": "Exact P117 clean integrated source; require P118 strict terminal evidence before next clean integration.",
+  "changes": [
+    {
+      "path": "src/extended80.c",
+      "preimage_sha256": "685c74f03ee510cb9ef148ce5a2d9d7fd2e342bf8638cebdd91377b0fb3685bf",
+      "sha256": "a844c76d953fd70c6116f24b8fe313712c0c5fb65d6e30985bfee060575d869e",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.h",
+      "preimage_sha256": "7ddfcc386a99a8818f90a8b0818928d8aaa833f74edf96f7c539b0cf3053950f",
+      "sha256": "ef4173bf2dd6c1da705976168fc6802ee0afc413a2549da00a95d6d80edc7d0c",
+      "mode": 420
+    },
+    {
+      "path": "src/host_services.c",
+      "preimage_sha256": "990ea069070fcc68164bd687025ff4f1e66d64fdca8846873a426fb674bab621",
+      "sha256": "3f8a9c3f480b7030e96ed34212cf4ee571a05be4e1a8b813e30e1ad718e2bf01",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_algebra.c",
+      "preimage_sha256": "282ca5b6cfe70785d74e0dbcd286c23d98a8419c531d7a3fa0839472e7b77224",
+      "sha256": "bb21a679a3f1a0c657d853c6336d2bfb3a8379a9c5e5f2f64ee2ef811e11a847",
+      "mode": 420
+    },
+    {
+      "path": "BUILDING.md",
+      "preimage_sha256": "c2bce0bf9b145e89180c08c0091421762a196532746a710fac737acf4a0b4aca",
+      "sha256": "f27325cae29c1fcfc272d96fcfd4dcb4f4959c60c4aa22f774291c9f5d4a71d5",
+      "mode": 420
+    },
+    {
+      "path": "tests/generate_extended80_atan.py",
+      "preimage_sha256": null,
+      "sha256": "7cb00202b798bf0b52a354753db4ba206eee12dd1b497828dae8943cf4a5ec31",
+      "mode": 420
+    },
+    {
+      "path": "tests/fixtures/extended80_atan_vectors.h",
+      "preimage_sha256": null,
+      "sha256": "0aadb02b12eceff01b01e204e5aa9c756b6b84241e2f27ed0bddac062cb037d0",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_ldouble_host.c",
+      "preimage_sha256": "cfb5e21cc2c9c142b73197ef40ca40141db758aa09f8455f14ab4a1f0d5d83b6",
+      "sha256": "e8d08b42fe5acb74da66e7abc5a3a6a24c1891c0d3db276c1456e0169f7f44e2",
+      "mode": 420
+    }
+  ],
+  "host_oracle_cases": 36,
+  "overlay_archive": {
+    "sha256": "adec11b4ee9ecb58952fbe4262eadbe41760a03c458a14004befce24651528b7",
+    "bytes": 232233,
+    "verified_postimages": 8,
+    "baseline_and_candidate_fingerprints_replayed": true
+  },
+  "validation": {
+    "standalone_algebra_checks": 430075,
+    "independent_atan_vectors": 12046,
+    "pi4_constant_1024_bit_verified_by_two_identities": true,
+    "host_oracle_cases": 36,
+    "all_signed_binary80_powers_of_two": 65658,
+    "power_api_checks_across_O0_O2": 262632,
+    "powers_digest": "499122982964940d3d336b118c4f7f2f4f512db668bbf47532faf8b1f39c4a85",
+    "simulated_ld64_ld128": "PASS",
+    "ASan_UBSan_leak_detection_disabled": "PASS",
+    "strict_LSan": "NOT_RUN_PREVIOUS_ENVIRONMENT_BLOCKED",
+    "experimental_host_runtime": "PASS_INCREMENTAL_RELINK_2228_CHECKS",
+    "full_CMake": "NOT_RUN",
+    "native_qualification": "NOT_RUN",
+    "source_promotion": "No; require exact P118 strict terminal exact P117 PASS, then clean P120 integrated P119 and installed atan smokes",
+    "limitations": [
+      "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof.",
+      "No non-RNE or general host ABI parity.",
+      "2,228 host checks used incremental relink of the actual P117 core with both changed P119 math/runtime TUs; no clean CMake or native credit."
+    ]
+  },
+  "proof_file_sha256": {
+    "proof/ld64.log": "e3ade94e13f0374f5e8edbbaef44225c66d6520e0a6c324e9ba910adfba801fe",
+    "proof/ld128.log": "e3ade94e13f0374f5e8edbbaef44225c66d6520e0a6c324e9ba910adfba801fe",
+    "proof/sanitized-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/ld64-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/driver.log": "1659ee141e7d7996f9869316e8b4faf03bd2e41b5dc08fa1167bc0f729bd649b",
+    "proof/host-replace-host_services.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/host-commands.json": "962bb22450c2ff3076f927780a66b9064ffedd3ad874164779ae9076ef77d7c5",
+    "proof/powers-o0.json": "ac0bd8b5b7000004bbfe1e59db54388484c8c0248b09f0ac100907d2d3923bdc",
+    "proof/host-compile-extended80.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/host-compile-host_services.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/host-driver.log": "0f3856616439137fe0c6d2d63151ea4a5901d947fd38802fcce59b4e99a1d21d",
+    "proof/stage.log": "690a937dc2a4712a301db5d08c14246525de6b17e24c75f840c8c8f2d02355e4",
+    "proof/sanitized.log": "e3ade94e13f0374f5e8edbbaef44225c66d6520e0a6c324e9ba910adfba801fe",
+    "proof/generator.log": "4d057f22c7b3bd5c1c8518eae43a04aead2372f9cc250cc71cc18706e0a9d9f5",
+    "proof/algebra.log": "e3ade94e13f0374f5e8edbbaef44225c66d6520e0a6c324e9ba910adfba801fe",
+    "proof/ld128-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/host-runtime.log": "0f3856616439137fe0c6d2d63151ea4a5901d947fd38802fcce59b4e99a1d21d",
+    "proof/host-replace-extended80.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/host-index.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/powers-o2.json": "1a6e016b066a4063b2c7909ac38e40830ebea0ec63a11cf349a84e263a7dc6f7",
+    "proof/powers-o2-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/host-link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/algebra-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/powers-o0-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "manifest.json": "10ddce6e608fef1ce26553f8a8343fbbb12cc4062e5518ab3aa5ee70359fbf42",
+    "prepare.py": "ecf24c586303e9c2c88927af427c8a29b510a07ae102f19549c1793ec8737998",
+    "generate_extended80_atan.py": "7cb00202b798bf0b52a354753db4ba206eee12dd1b497828dae8943cf4a5ec31",
+    "gen_pi4.py": "13c51a66a99fd888914bc8ac58afdcad9ece9efb225820cebea52c8f527f6c13",
+    "pi4.json": "f97d40f687227138d5e85a5e868ae2c1b8bb2d0da784e51072187c7e51e4bc24",
+    "package.py": "f1d0c6a31b1b808d9f9ada22c3c3f5cf20cf9c607cc920d13daadc608bfa9102",
+    "apply-overlay.py": "85fae389ebde28bd617a642752939e7fadceaaa096153a56806c710f1403f248",
+    "check-powers.py": "b61e3958540b98250ce921afe53c589eea2b420eab35e373cafc7d32aefb453d",
+    "verify-host.py": "bb9e0b3b53b02871f2c71be0b586df569027b56567cdc67a573d429713aef648",
+    "run.sh": "6eba9b36a635770fafde7e8260d47848c331bf35212a718d1a0c5df1d6fbafa0",
+    "work-root.txt": "703a68e5868b866ff6fc4f1baf552e948542242c363f4b112aab26f16c7f57f2",
+    "overlay.zip": "adec11b4ee9ecb58952fbe4262eadbe41760a03c458a14004befce24651528b7",
+    "binaries/algebra": "366181989e4461be21549c5010a822f58cada42f5216a060bb8999586b0e9de2",
+    "binaries/atan-o0.so": "0c14b00bd69270090146f5b7285058f9b5ea7474fbecbcce8369682ff653a106",
+    "binaries/atan-o2.so": "11a0a2431df1a3da8dd418b11608cc4fb21106df871bf11ea17d9da403d3dc86",
+    "binaries/ld64": "366181989e4461be21549c5010a822f58cada42f5216a060bb8999586b0e9de2",
+    "binaries/ld128": "366181989e4461be21549c5010a822f58cada42f5216a060bb8999586b0e9de2",
+    "binaries/algebra-san": "cc4044b61aaa04debbd6de68eb5cf888b4b7c8258835c81dbaeec5acc3b52618",
+    "binaries/host-test": "70e2a733e5282bfa7ebf703260e4db4603829eef4cae00621750e0b80ca31571",
+    "binaries/host-core.a": "76968be474215f8d878dfdc96967578eaab5ccd257f808cb124047846ff8a601",
+    "binaries/host_services.c.o": "dc5d040a107ca22cea5cee7d8aed182233c046d6a47a7ab83bd2b57097ce0637",
+    "binaries/extended80.c.o": "76fd8832b395a9db9a3dab4c0d32e39246f9542fdb3d087785f6b867fb963c48"
+  }
+}

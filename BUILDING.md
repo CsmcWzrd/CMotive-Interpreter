@@ -295,3 +295,24 @@ sharing. A successful probe does not certify the Parrot SDK or interpreter.
 
 
 Candidate portable expm1l subtracts one from certified unrounded residual exponential bounds, not from a rounded binary80 exp result. Tiny inputs preserve signed values with inexact and after-rounding underflow, and finite negative saturation to -1 raises only inexact. Bounded 160/256/512/1024-bit RNE certification fails closed. Full-domain resolution, non-RNE and native platform qualification remain outstanding.
+
+Candidate portable `tanhl` forms an outward interval for `(exp(2|x|)-1)/(exp(2|x|)+1)` without rounding its exponential or ratio until final binary80 RNE. Tiny signed inputs and finite saturation are handled analytically with after-rounding underflow; the 160/256/512/1024-bit refinement fails closed if undecidable. Other rounding modes, full-domain certification and native ABI qualification remain outstanding.
+
+Candidate portable `sinhl`/`coshl` evaluate the unrounded exponential and its outward reciprocal correction at a common scale before final binary80 RNE, retaining the additional valid exponent when exp itself would overflow. Signed tiny sinh, cosh near one, signed infinity and after-rounding underflow/overflow statuses are analytic; bounded refinement fails closed. Full-domain/non-RNE/native parity remains outstanding.
+
+### Experimental portable inverse hyperbolic tangent
+
+Bounded integer-interval RNE atanh uses exact dyadic 1+|x| and 1-|x| numerators, unrounded log2 magnitude intervals and a single final rounding after multiplication by ln(2)/2. It fails closed on unresolved intervals; full-domain resolution, other rounding modes, ABI parity and native platform qualification remain incomplete.
+The language-level Sys::MathExtended wrapper and host-intrinsic registry expose atanhl and MathExtended.atanh; the native binary80 path uses atanhl from libc.
+
+### Experimental portable inverse tangent
+
+Bounded RNE atan uses exact dyadic argument reduction, outward alternating series and a certified 1024-bit pi/4 constant independently verified from two identities. Signed zero, NaN payloads, infinities, tiny/subnormal values, midpoint behavior and quadrant reduction are covered by the interval oracle. Fail closed if unresolved; no full-domain, non-RNE or native platform qualification is claimed.
+
+### Experimental portable two-argument inverse tangent
+
+Bounded RNE atan2(y,x) preserves exact dyadic ratios, including signed zero, infinities, NaN payloads, all quadrants and subnormal rounding with strict open endpoints. The interval series avoids a rounded division or atan intermediate. No full-domain, non-RNE or native platform qualification is claimed; unresolved enclosures fail closed.
+
+### Experimental portable asin and acos
+
+Bounded RNE asin/acos use outward integer-restoring square-root intervals for 1-x*x, exact dyadic inputs and interval inverse tangent; no rounded division or binary80 square root precedes the final rounding. Domain errors, endpoints, NaN, signed zero, subnormals and the 1/sqrt(2) switching boundary have independent rational vectors. No full-domain, non-RNE or native platform qualification is claimed; unresolved enclosures fail closed.

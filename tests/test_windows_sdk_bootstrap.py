@@ -276,6 +276,61 @@ class BootstrapTests(unittest.TestCase):
             with patch.object(b.shutil,"which",return_value="outside/cl.exe"):
                 self.assertEqual(b.complete_vcvars_environment(env,root,18),env)
 
+    def test_real_compiler_path_identity_all_targets(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);version="14.50.35717"
+            for hostdir,host in (("Hostarm64","arm64"),("Hostx64","amd64"),("Hostx86","x86")):
+                for platform,target in (("ARM64","arm64"),("ARM","arm"),("x64","x64"),("Win32","x86")):
+                    with self.subTest(host=host,platform=platform):
+                        cl=root/"VC/Tools/MSVC"/version/"bin"/hostdir/target/"cl.exe"
+                        cl.parent.mkdir(parents=True,exist_ok=True);cl.touch()
+                        env=self.dev_env(root,host=host);env["VSCMD_ARG_TGT_ARCH"]=b.ARCH[platform]
+                        def lookup(name,**kw):return str(cl) if name=="cl.exe" else "nmake"
+                        with patch.object(b.shutil,"which",side_effect=lookup):
+                            self.assertIsNone(b.environment_rejection(env,platform))
+                            bad_target="x86" if target!="x86" else "arm64"
+                            bad_platform="Win32" if bad_target=="x86" else "ARM64"
+                            self.assertIn("path target",b.environment_rejection(dict(env,VSCMD_ARG_TGT_ARCH=bad_target),bad_platform))
+                            self.assertIn("path MSVC version",b.environment_rejection(dict(env,VCTOOLSVERSION="14.50.99999"),platform))
+                            self.assertIn("path host",b.environment_rejection(dict(env,VSCMD_ARG_HOST_ARCH="x86" if host!="x86" else "arm64"),platform))
+                            self.assertIn("canonical MSVC",b.environment_rejection(dict(env,VSINSTALLDIR=str(root/"wrong")),platform))
+
+    def test_vsdevcmd_and_existing_prompt_recover_missing_metadata(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);init=root/"Common7/Tools/VsDevCmd.bat";init.parent.mkdir(parents=True);init.touch()
+            cl=root/"VC/Tools/MSVC/14.50.35717/bin/Hostarm64/arm64/cl.exe"
+            cl.parent.mkdir(parents=True);cl.touch()
+            def lookup(name,**kw):return str(cl) if name=="cl.exe" else "nmake"
+            with patch.dict(os.environ,{"PATH":"fixture"},clear=True),patch.object(b,"discover_instances",return_value=[((18,0,0),root)]),patch.object(b.shutil,"which",side_effect=lookup),patch.object(b,"attempt_setup",return_value=(0,{"PATH":str(cl.parent)},"ok")) as init_call:
+                result=b.developer_environment("ARM64",b.w.MACHINES["ARM64"])
+                init_call.assert_called_once()
+                self.assertEqual(result["VCTOOLSVERSION"],"14.50.35717")
+                self.assertEqual(result["VSCMD_ARG_HOST_ARCH"],"arm64")
+                self.assertEqual(result["VSCMD_ARG_TGT_ARCH"],"arm64")
+            with patch.dict(os.environ,{"PATH":str(cl.parent),"VSINSTALLDIR":str(root),"VISUALSTUDIOVERSION":"18.0"},clear=True),patch.object(b.shutil,"which",side_effect=lookup),patch.object(b,"discover_instances") as discover:
+                result=b.developer_environment("ARM64",b.w.MACHINES["ARM64"])
+                self.assertEqual(result["VCTOOLSVERSION"],"14.50.35717")
+                discover.assert_not_called()
+
+    def test_vsdevcmd_conflicting_real_target_falls_back(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);ver="14.50.35717"
+            for init in (root/"Common7/Tools/VsDevCmd.bat",root/"VC/Auxiliary/Build/vcvarsall.bat"):
+                init.parent.mkdir(parents=True,exist_ok=True);init.touch()
+            bad=root/"VC/Tools/MSVC"/ver/"bin/Hostarm64/x64/cl.exe"
+            good=root/"VC/Tools/MSVC"/ver/"bin/Hostarm64/arm64/cl.exe"
+            for cl in (bad,good):cl.parent.mkdir(parents=True);cl.touch()
+            def lookup(name,*,path=None):
+                if name!="cl.exe":return "nmake"
+                if path=="initial":return None
+                return str(Path(path)/"cl.exe")
+            records=[]
+            with patch.dict(os.environ,{"PATH":"initial"},clear=True),patch.object(b,"discover_instances",return_value=[((18,0,0),root)]),patch.object(b.shutil,"which",side_effect=lookup),patch.object(b,"attempt_setup",side_effect=[(0,self.dev_env(root,path=str(bad.parent)),"stale target metadata"),(0,{"PATH":str(good.parent)},"correct target")]):
+                result=b.developer_environment("ARM64",b.w.MACHINES["ARM64"],diagnostics=records)
+                self.assertEqual(result["VSCMD_ARG_TGT_ARCH"],"arm64")
+                self.assertTrue(any("path target" in str(r.get("reason")) for r in records))
+                self.assertEqual(records[-1]["status"],"SELECTED")
+
     def test_minor_selector_timeout_and_alternate_instance(self):
         with tempfile.TemporaryDirectory() as td:
             roots=[Path(td)/name for name in ("VS2026","VS2022")]

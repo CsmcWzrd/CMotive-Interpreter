@@ -1,0 +1,81 @@
+{
+  "iteration": "P2-116",
+  "baseline": {
+    "source_fingerprint": "f10f1f68b64d585f6dded4f99819cfadb4367402dbcb42849d82209dd5d0e1f8",
+    "test_fingerprint": "5dada293907ce7b63a1c31a461470b71c29e4dfc8c7b5bcacde4a40a0ea3451e"
+  },
+  "candidate": {
+    "source_fingerprint": "adb1032071bdd092d954b72dd8721a0b36a85a77ad8b77e5d0d60172b9642143",
+    "test_fingerprint": "91b26ff9fff3bdc32b06b7e6c5432941d37c3624f38ca40decd04f8f3b04c077"
+  },
+  "base_archive": "CMotive-Interpreter-0.9.1-dev-P2-114-Complete-Source-Preview.zip",
+  "base_archive_sha256": "7051f53d237e5d7d11084b96cc1022b9b896cb75b58abd6d759ffe698fa586a6",
+  "changes": [
+    {
+      "path": "src/extended80.c",
+      "preimage_sha256": "338c2af277c827d674181c9f31189a99edcb3991b7643e8d8794caf5890cab9b",
+      "sha256": "685c74f03ee510cb9ef148ce5a2d9d7fd2e342bf8638cebdd91377b0fb3685bf",
+      "mode": 420
+    },
+    {
+      "path": "src/extended80.h",
+      "preimage_sha256": "337db47fc596a6e8bb5b37b3da1439415877794205ba500a6e0ad454561b7e89",
+      "sha256": "7ddfcc386a99a8818f90a8b0818928d8aaa833f74edf96f7c539b0cf3053950f",
+      "mode": 420
+    },
+    {
+      "path": "src/host_services.c",
+      "preimage_sha256": "62d0403da684c9852b6634c71fa5b3c0aa0cd3e7a0def41bd83de66cb695d3c3",
+      "sha256": "990ea069070fcc68164bd687025ff4f1e66d64fdca8846873a426fb674bab621",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_extended80_algebra.c",
+      "preimage_sha256": "553bb8e6a237f784101cba2693630e620aa876d2eb3576a2154b8af3c3dfb1c0",
+      "sha256": "282ca5b6cfe70785d74e0dbcd286c23d98a8419c531d7a3fa0839472e7b77224",
+      "mode": 420
+    },
+    {
+      "path": "BUILDING.md",
+      "preimage_sha256": "39f714b21fd92bf7da92360aae491864cf14918e25b5f1c619f6cdcfe588c00a",
+      "sha256": "c2bce0bf9b145e89180c08c0091421762a196532746a710fac737acf4a0b4aca",
+      "mode": 420
+    },
+    {
+      "path": "tests/generate_extended80_atanh.py",
+      "preimage_sha256": null,
+      "sha256": "08e9bfb87ba7d61f09a76a659b8a113d90ab6b4fc83736e8394058742841d418",
+      "mode": 420
+    },
+    {
+      "path": "tests/fixtures/extended80_atanh_vectors.h",
+      "preimage_sha256": null,
+      "sha256": "928254c986bb1093de8c66a33528be83faeb8e9653005176947912f27f8149df",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_portable_ldouble_host.c",
+      "preimage_sha256": "e385e3a89cd55693c8e2f411ebcba1fda26b2144a68afc396a8c0c0555f2c660",
+      "sha256": "cfb5e21cc2c9c142b73197ef40ca40141db758aa09f8455f14ab4a1f0d5d83b6",
+      "mode": 420
+    },
+    {
+      "path": "src/host_intrinsics.def",
+      "preimage_sha256": "a6822b5edc420c7bcbb78ffffbb76f9a1a77038886f338b66357c4562d340f63",
+      "sha256": "604fedd279f17ffcce2f8a9e8564b70e085007ac2df8b9b39f4ed6a8712f2754",
+      "mode": 420
+    },
+    {
+      "path": "stdlib/include/Sys/MathExtended.HMOT",
+      "preimage_sha256": "fc5b02e50db26e15ac45f1843b9133c1451936dc7f547223c0778f8663d35c96",
+      "sha256": "e57cd844ff451e90658ebc76cb16b8375060ae1e28fc464eff54beee75676bfb",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_host_services.c",
+      "preimage_sha256": "eb5d277a6bdd80f97d20977e3713ce93a04fdfed48ab7d4106dff898b7e0ffd1",
+      "sha256": "c56f2178d91669727abfb7178fe4a1e087196e3b8a35df62738f553dcc0dc964",
+      "mode": 420
+    }
+  ]
+}

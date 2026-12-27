@@ -1040,7 +1040,7 @@ static int portable_ldouble_call(cm_host_context *context,const char *suffix,cm_
         static const struct {const char *name;enum cm_ext80_operation op;} operations[]={
             {"add",CM_EXT80_ADD},{"sub",CM_EXT80_SUB},{"mul",CM_EXT80_MUL},{"div",CM_EXT80_DIV},
             {"ldexp",CM_EXT80_SCALE},{"fma",CM_EXT80_FMA},{"sqrt",CM_EXT80_SQRT},{"fmod",CM_EXT80_FMOD},
-            {"remainder",CM_EXT80_REMAINDER},{"cbrt",CM_EXT80_CBRT},{"hypot",CM_EXT80_HYPOT},{"exp2",CM_EXT80_EXP2},{"exp",CM_EXT80_EXP},{"expm1",CM_EXT80_EXPM1},
+            {"remainder",CM_EXT80_REMAINDER},{"cbrt",CM_EXT80_CBRT},{"hypot",CM_EXT80_HYPOT},{"exp2",CM_EXT80_EXP2},{"exp",CM_EXT80_EXP},{"expm1",CM_EXT80_EXPM1},{"tanh",CM_EXT80_TANH},{"sinh",CM_EXT80_SINH},{"cosh",CM_EXT80_COSH},{"atanh",CM_EXT80_ATANH},{"atan",CM_EXT80_ATAN},{"atan2",CM_EXT80_ATAN2},{"asin",CM_EXT80_ASIN},{"acos",CM_EXT80_ACOS},
             {"log2",CM_EXT80_LOG2},{"log",CM_EXT80_LOG},{"log10",CM_EXT80_LOG10},{"log1p",CM_EXT80_LOG1P},{"ceil",CM_EXT80_CEILING},{"floor",CM_EXT80_FLOORING},
             {"trunc",CM_EXT80_TRUNC},{"round",CM_EXT80_ROUND},{"nearbyint",CM_EXT80_NEARBYINT},{"rint",CM_EXT80_RINT},
             {"fabs",CM_EXT80_ABS},{"copysign",CM_EXT80_COPYSIGN},{"nextafter",CM_EXT80_NEXTAFTER},
@@ -1060,7 +1060,7 @@ static int portable_ldouble_call(cm_host_context *context,const char *suffix,cm_
         }
         if(!cm_ext80_execute(operations[idx].op,x,y,third,exponent,&z,&status))
             return fail(error,capacity,operations[idx].op==CM_EXT80_DIV?"division by zero in Ldouble expression":
-                operations[idx].op==CM_EXT80_EXP2||operations[idx].op==CM_EXT80_LOG2||operations[idx].op==CM_EXT80_LOG||operations[idx].op==CM_EXT80_LOG10||operations[idx].op==CM_EXT80_EXP||operations[idx].op==CM_EXT80_LOG1P||operations[idx].op==CM_EXT80_EXPM1?
+                operations[idx].op==CM_EXT80_EXP2||operations[idx].op==CM_EXT80_LOG2||operations[idx].op==CM_EXT80_LOG||operations[idx].op==CM_EXT80_LOG10||operations[idx].op==CM_EXT80_EXP||operations[idx].op==CM_EXT80_LOG1P||operations[idx].op==CM_EXT80_EXPM1||operations[idx].op==CM_EXT80_TANH||operations[idx].op==CM_EXT80_SINH||operations[idx].op==CM_EXT80_COSH||operations[idx].op==CM_EXT80_ATANH||operations[idx].op==CM_EXT80_ATAN||operations[idx].op==CM_EXT80_ATAN2||operations[idx].op==CM_EXT80_ASIN||operations[idx].op==CM_EXT80_ACOS?
                 "experimental portable Ldouble operation is not yet qualified for these arguments":"invalid portable Ldouble operation");
         /* Only advertise an operation when its exception flags can be
          * represented by this host. Do not silently discard status. */
@@ -1169,7 +1169,7 @@ static int ldouble_call(cm_host_context *context,const char *suffix,cm_host_valu
     errno=0;
 #define LU(name) if(!strcmp(suffix,#name)){r->extended=name##l(x);goto done;}
 #define LB(name) if(!strcmp(suffix,#name)){r->extended=name##l(x,y);goto done;}
-    MATH_UNARY(LU) MATH_BINARY(LB)
+    MATH_UNARY(LU) LU(atanh) MATH_BINARY(LB)
 #undef LU
 #undef LB
     if(!strcmp(suffix,"add"))r->extended=x+y;

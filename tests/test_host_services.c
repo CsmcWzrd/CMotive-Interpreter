@@ -378,7 +378,7 @@ static void ldouble_tests(cm_host_context *c){
  const long double cases[]={0.0L,-0.0L,1.0L,9007199254740993.0L,LDBL_MIN,LDBL_MAX,LDBL_TRUE_MIN,INFINITY,-INFINITY,NAN};
  struct unary_case {const char *name;long double(*oracle)(long double);} unary[]={
   {"sin",sinl},{"cos",cosl},{"tan",tanl},{"asin",asinl},{"acos",acosl},{"atan",atanl},
-  {"sinh",sinhl},{"cosh",coshl},{"tanh",tanhl},{"exp",expl},{"exp2",exp2l},{"expm1",expm1l},
+  {"sinh",sinhl},{"cosh",coshl},{"tanh",tanhl},{"atanh",atanhl},{"exp",expl},{"exp2",exp2l},{"expm1",expm1l},
   {"log",logl},{"log10",log10l},{"log2",log2l},{"log1p",log1pl},{"sqrt",sqrtl},{"cbrt",cbrtl},
   {"ceil",ceill},{"floor",floorl},{"trunc",truncl},{"round",roundl},{"nearbyint",nearbyintl},
   {"rint",rintl},{"fabs",fabsl},{"erf",erfl},{"erfc",erfcl},{"tgamma",tgammal},{"lgamma",lgammal},{"logb",logbl}

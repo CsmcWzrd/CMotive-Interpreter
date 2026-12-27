@@ -275,3 +275,6 @@ CM_HOST_OP("cmotive_sys_io_format_ldouble", "sl", 'i')
 #include "xml_intrinsics.def"
 #include "regex_intrinsics.def"
 #include "unicode_intrinsics.def"
+
+/* Extended precision inverse hyperbolic tangent; append to preserve existing registry ordering. */
+CM_HOST_OP("cmotive_sys_ldouble_atanh", "l", 'l')

@@ -146,6 +146,22 @@ def same_path(left, right):
     return os.path.normcase(os.path.normpath(str(left).rstrip("\\/"))) == os.path.normcase(os.path.normpath(str(right).rstrip("\\/")))
 
 
+def compiler_location(compiler, installation):
+    """Identify real MSVC compiler by selected instance, version, host and target path."""
+    root = installation / "VC/Tools/MSVC"
+    try:
+        parts = Path(compiler).resolve().relative_to(root.resolve()).parts
+    except ValueError:
+        return None
+    if len(parts) != 5 or parts[1].lower() != "bin" or parts[-1].lower() != "cl.exe" or not msvc_family(parts[0]):
+        return None
+    host = {"hostx86": "x86", "hostx64": "amd64", "hostarm64": "arm64"}.get(parts[2].lower())
+    target = {"x86": "x86", "x64": "amd64", "arm": "arm", "arm64": "arm64"}.get(parts[3].lower())
+    if not host or not target or not Path(compiler).is_file():
+        return None
+    return parts[0], host, target
+
+
 def environment_rejection(env, target, toolset="auto"):
     env = normalized_environment(env)
     arch = env.get("VSCMD_ARG_TGT_ARCH", "").lower()
@@ -172,6 +188,23 @@ def environment_rejection(env, target, toolset="auto"):
         return "VSINSTALLDIR missing"
     if not cl or not nmake:
         return "cl.exe or nmake.exe missing from initialized PATH"
+    # shutil.which normally returns a real file. Bind real compiler path to
+    # its claimed instance/version/host/target before invoking any generator.
+    # The compile/link and PE-machine probe remains mandatory on Windows.
+    if Path(cl).is_file():
+        loc = compiler_location(cl, Path(env["VSINSTALLDIR"]))
+        if not loc:
+            return "cl.exe is outside the selected instance's canonical MSVC compiler layout"
+        version, actual_host, actual_target = loc
+        if version != env["VCTOOLSVERSION"]:
+            return "cl.exe path MSVC version differs from VCToolsVersion"
+        if actual_target != arch:
+            return "cl.exe path target differs from initialized target architecture"
+        declared_host = env.get("VSCMD_ARG_HOST_ARCH")
+        if declared_host and declared_host != actual_host:
+            return "cl.exe path host differs from initialized host architecture"
+        if bound and not same_path(bound, Path(env["VSINSTALLDIR"]) / "VC/Tools/MSVC" / version):
+            return "VCToolsInstallDir differs from selected compiler version root"
     return None
 
 
@@ -491,19 +524,13 @@ def complete_vcvars_environment(configured, installation, major):
     compiler = shutil.which("cl.exe", path=result.get("PATH", ""))
     if not compiler:
         return result
+    loc = compiler_location(compiler, installation)
+    if not loc:
+        return result
+    version, host, target = loc
     root = installation / "VC/Tools/MSVC"
-    try:
-        parts = Path(compiler).resolve().relative_to(root.resolve()).parts
-    except ValueError:
-        return result
-    if len(parts) != 5 or parts[1].lower() != "bin" or parts[-1].lower() != "cl.exe" or not msvc_family(parts[0]):
-        return result
-    host = {"hostx86": "x86", "hostx64": "amd64", "hostarm64": "arm64"}.get(parts[2].lower())
-    target = {"x86": "x86", "x64": "amd64", "arm": "arm", "arm64": "arm64"}.get(parts[3].lower())
-    if not host or not target or not Path(compiler).is_file():
-        return result
     for key, value in {"VISUALSTUDIOVERSION": f"{major}.0", "VSINSTALLDIR": str(installation),
-                       "VCTOOLSVERSION": parts[0], "VCTOOLSINSTALLDIR": str(root / parts[0]),
+                       "VCTOOLSVERSION": version, "VCTOOLSINSTALLDIR": str(root / version),
                        "VSCMD_ARG_HOST_ARCH": host, "VSCMD_ARG_TGT_ARCH": target}.items():
         if not result.get(key):
             result[key] = value
@@ -527,6 +554,11 @@ def developer_environment(target, host, toolset="auto", *, diagnostics=None, acc
     diagnostics = [] if diagnostics is None else diagnostics
     def record(row):
         diagnostics.append(row)
+    # Some initialized IDE/Developer Command Prompts omit vcvars metadata.
+    # Recover only absent keys from a canonical compiler path under the known
+    # instance; conflicting keys must be rejected, never repaired in place.
+    if env.get("VSINSTALLDIR") and vs_major(env):
+        env = complete_vcvars_environment(env, Path(env["VSINSTALLDIR"]), vs_major(env))
     if valid_dev_env(env, target, toolset):
         candidate = with_bundled_cmake(env)
         reason = accept(candidate) if accept else None
@@ -557,7 +589,9 @@ def developer_environment(target, host, toolset="auto", *, diagnostics=None, acc
                     try:
                         exit_code, configured, diagnostic = attempt_setup(command, init, arguments, base)
                         row.update(exit=exit_code, initializer_diagnostic=diagnostic)
-                        if not exit_code and init.name.lower() == "vcvarsall.bat":
+                        if not exit_code:
+                            # Both VsDevCmd and vcvarsall may omit identity
+                            # metadata, especially on native ARM64 hosts.
                             configured = complete_vcvars_environment(configured, installation, major)
                         reason = ("initialization returned nonzero" if exit_code else
                                   candidate_identity(configured, installation, major, target, toolset, compiler_version))

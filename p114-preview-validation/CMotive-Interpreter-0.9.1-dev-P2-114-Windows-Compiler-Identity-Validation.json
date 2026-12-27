@@ -1,0 +1,64 @@
+{
+  "iteration": "P2-114",
+  "status": "SCOPED_WINDOWS_DISCOVERY_CANDIDATE_NOT_INTEGRATED_NOT_GA",
+  "production_ready": false,
+  "baseline": {
+    "source_fingerprint": "37f7c9b41deb6040d49f9464209dcae91701e7340f7c0c0781540764b1189cdb",
+    "test_fingerprint": "2e3dfa5c5b9b12360cfa14cd2025b75b4bd8310e9144593955d86566d9b3ad84"
+  },
+  "candidate": {
+    "source_fingerprint": "f10f1f68b64d585f6dded4f99819cfadb4367402dbcb42849d82209dd5d0e1f8",
+    "test_fingerprint": "5dada293907ce7b63a1c31a461470b71c29e4dfc8c7b5bcacde4a40a0ea3451e"
+  },
+  "base_scope": "Exact P112 overlay-applied candidate; require P113 clean integrated source before promotion.",
+  "changes": [
+    {
+      "path": "tools/windows_sdk_bootstrap.py",
+      "preimage_sha256": "817a5224a4570374a9961c352123ba68c832c78bbdaa4c0e786e4e9f957048ba",
+      "sha256": "3f32584c59549a89a83c3ae830f2d9b3370346d1a642b03b55357ea1469d9975",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_windows_sdk_bootstrap.py",
+      "preimage_sha256": "c9bfd8035a505a116f689c9da53f3ba50ff8b190762831f2af47ac8f41342287",
+      "sha256": "ecc734f03841ed979bd8226212fdef42c85ccc6a8e6f1e7815e3e8612059bcff",
+      "mode": 420
+    },
+    {
+      "path": "windows/README.md",
+      "preimage_sha256": "f7e47208785df289b7a4b52eeb2a3fdeb6de598d82d1339c997a3651049f0686",
+      "sha256": "a564c954e5662017c5fb99d7b2857a9887f7497551d85804b3dad2b8932481de",
+      "mode": 420
+    }
+  ],
+  "overlay_archive": {
+    "sha256": "3b986842fd36ac52d0c5e6942bc125c669882b03e48b9f9218f5b5930629f949",
+    "bytes": 28916,
+    "verified_postimages": 3,
+    "baseline_and_candidate_fingerprints_replayed": true
+  },
+  "validation": {
+    "windows_host_independent_tests": 53,
+    "new_regression_tests": 3,
+    "compiler_fixture_host_target_combinations": 12,
+    "baseline_regression_detection": "3 tests nonpassing on exact P112",
+    "native_windows_compilation": "NOT_RUN",
+    "native_windows_execution": "NOT_RUN",
+    "full_CMake": "NOT_RUN",
+    "source_promotion": "No; require P113 complete verified archive and next clean CMake integration; strict native current-source qualification still pending",
+    "limitations": [
+      "Canonical compiler filesystem fixtures are not actual PE compilers or Windows native execution. Existing CMake compile/link and PE probe remains required.",
+      "No fix asserted for the user\u2019s real Snapdragon failure without hardware evidence."
+    ]
+  },
+  "proof_file_sha256": {
+    "proof/baseline-mutation.log": "48bf34685b798cf58b39f46891578b3fa7f734db2f81992e216ee7b35183427d",
+    "proof/stage.log": "70467ba1bee5284b940c57842c08fd86c186cf9489697dac0cc4c8b3ec343b87",
+    "proof/windows-tests.log": "d12da9d2435b8b4f3792021281b4c65b93facc7d9897f1da08543d5018db7271",
+    "manifest.json": "70467ba1bee5284b940c57842c08fd86c186cf9489697dac0cc4c8b3ec343b87",
+    "prepare.py": "89d97fdd90f3a9f14087393a759536934126bd3ee06a264d618efbcec3c9fbc5",
+    "package.py": "69e1c180c190a467fe4758b3bc2fa6a0f64fba6af35b5cd8a5a48b4bdb6c0510",
+    "apply-overlay.py": "5c6e862d92bb0bb7b5019f4a4585d0b9964387a0bab0dae66ab3301734411e83",
+    "overlay.zip": "3b986842fd36ac52d0c5e6942bc125c669882b03e48b9f9218f5b5930629f949"
+  }
+}

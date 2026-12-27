@@ -1,0 +1,82 @@
+{
+  "iteration": "P2-117",
+  "status": "CUMULATIVE_TANH_SINH_COSH_ATANH_WINDOWS_DISCOVERY_FULL_CMAKE_AND_INSTALLED_SMOKE_PASS_NOT_GA",
+  "production_ready": false,
+  "source_fingerprint": "adb1032071bdd092d954b72dd8721a0b36a85a77ad8b77e5d0d60172b9642143",
+  "test_fingerprint": "91b26ff9fff3bdc32b06b7e6c5432941d37c3624f38ca40decd04f8f3b04c077",
+  "validation": {
+    "standalone_algebra_checks": 405980,
+    "independent_atanh_vectors": 16370,
+    "all_signed_binary80_powers_of_two": 65658,
+    "power_api_checks_across_O0_O2": 262632,
+    "powers_digest": "280a44e2b76776e99f707490a0f59dd1d93d87529aa6556b36e0ac798f496e2b",
+    "simulated_ld64_ld128": "PASS",
+    "ASan_UBSan_leak_detection_disabled": "PASS",
+    "strict_LSan": "NOT_RUN_PREVIOUS_ENVIRONMENT_BLOCKED",
+    "experimental_host_runtime": "PASS_CTEST",
+    "native_default_host_runtime": "managed host services: 131111 checks passed",
+    "language_runtime": "PASS_RELINKED_COMPILER_AND_VM_22_EXACT_CHECKS",
+    "math_proof_reused_from_attempt0_exact_identical_math_inputs": {
+      "exact_identical_math_inputs": {
+        "src/extended80.c": "685c74f03ee510cb9ef148ce5a2d9d7fd2e342bf8638cebdd91377b0fb3685bf",
+        "src/extended80.h": "7ddfcc386a99a8818f90a8b0818928d8aaa833f74edf96f7c539b0cf3053950f",
+        "tests/test_extended80_algebra.c": "282ca5b6cfe70785d74e0dbcd286c23d98a8419c531d7a3fa0839472e7b77224",
+        "tests/generate_extended80_atanh.py": "08e9bfb87ba7d61f09a76a659b8a113d90ab6b4fc83736e8394058742841d418",
+        "tests/fixtures/extended80_atanh_vectors.h": "928254c986bb1093de8c66a33528be83faeb8e9653005176947912f27f8149df"
+      },
+      "reused_logs": {
+        "generator.log": "dbdd2121cc15e478ca9cc21cb7feb9d9574ecb2b7d9d69911ce3479e7d645a17",
+        "algebra.log": "6d3dca1f26092c2cff63d33ecaf50532df63c3d8b23de3937e3548ce39507725",
+        "algebra-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ld64.log": "6d3dca1f26092c2cff63d33ecaf50532df63c3d8b23de3937e3548ce39507725",
+        "ld64-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ld128.log": "6d3dca1f26092c2cff63d33ecaf50532df63c3d8b23de3937e3548ce39507725",
+        "ld128-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "powers-o0.json": "39c5841a3ae4ae8d537ed654ffa622c43e171c2ad948e64920e9c8552bbbbf7e",
+        "powers-o0-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "powers-o2.json": "de58de9de927ebc979cd4a95547c32f564dad9dbab26ef443b1557bcc91ffa1c",
+        "powers-o2-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sanitized.log": "6d3dca1f26092c2cff63d33ecaf50532df63c3d8b23de3937e3548ce39507725",
+        "sanitized-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reused_binaries": {
+        "algebra": "c6619e2f551d45791d7ab4a2dac35ba3e7498cc75b01b2e5c919a35903648c4a",
+        "atanh-o0.so": "177a59bf0fe3114603ec849ac737961f923220789342670879f19fb0076f74ef",
+        "atanh-o2.so": "db5060fe38090461db3a35f87de76af118d5c7bb991be4fbbbdf4aa5b9edebf6",
+        "ld64": "c6619e2f551d45791d7ab4a2dac35ba3e7498cc75b01b2e5c919a35903648c4a",
+        "ld128": "c6619e2f551d45791d7ab4a2dac35ba3e7498cc75b01b2e5c919a35903648c4a",
+        "algebra-san": "5f0b5c10ab1eeed3be94efb890cdea7f6532f2ea96cdf55dacf564d95d964e8e"
+      },
+      "scope": "Mathematics, public enum/header and algebra test files are byte-identical between attempt0 and R1. R1 modifies host registry, native adapter, language wrappers and native tests; all those get fresh scoped verification."
+    },
+    "full_CMake": "PASS_THREE_PROFILES",
+    "native_qualification": "NOT_RUN_CURRENT_P117",
+    "source_promotion": "Complete standalone source; no strict native credit",
+    "limitations": [
+      "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof.",
+      "No non-RNE or general host ABI parity.",
+      "1,976 portable host checks, native default host-gateway test and 22 language checks used incremental relinks of actual P105 core with three replaced translation units including P110/P112/P116-R1. No clean CMake or strict native credit."
+    ],
+    "full_CMake_default_experimental": "PASS_THREE_PROFILES",
+    "ctest_passed": {
+      "default-full": 26,
+      "experimental-core": 27,
+      "experimental-full": 28
+    },
+    "installed_experimental_tanh_smoke": "PASS_BOTH_CORE_AND_FULL",
+    "installed_experimental_hyperbolic_smoke": "PASS_BOTH_CORE_AND_FULL",
+    "installed_experimental_atanh_smoke": "PASS_BOTH_CORE_AND_FULL",
+    "windows_host_independent_tests": 53,
+    "clean_native_default_host_checks": 131111,
+    "installed_default_compiler_version": "PASS"
+  },
+  "limitations": [
+    "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof.",
+    "No non-RNE or general host ABI parity.",
+    "1,976 portable host checks, native default host-gateway test and 22 language checks used incremental relinks of actual P105 core with three replaced translation units including P110/P112/P116-R1. No clean CMake or strict native credit.",
+    "Clean CMake builds and installed smokes passed in P117; strict native qualification for changed source and actual other hosts remain open."
+  ],
+  "base_source_sha256": "27da128b85ebe2b36e9a46e9aa6d385d88dfb13ff6822a375215f13e4c1b91ec",
+  "immediate_preview_sha256": "7051f53d237e5d7d11084b96cc1022b9b896cb75b58abd6d759ffe698fa586a6",
+  "integration_strategy": "Cumulative clean final source; P111/P113/P115 preparations not individually executed; all exact validated overlays independently replayed; no transferred strict qualification."
+}

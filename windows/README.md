@@ -40,6 +40,12 @@ with compatible CMake. In auto mode the compiler must be discovered, not assumed
 from the VS version. Explicit v143 or v145 does not silently switch families.
 
 Read the path printed as "Toolchain diagnostics" even when no compiler matches.
+
+The discovery wrapper also cross-checks the actual selected cl.exe location against
+the installation, compiler version, host and target. Missing metadata from either
+VsDevCmd or vcvarsall can be recovered only from the canonical selected compiler
+path; contradictory metadata is rejected and other candidates are tried. This is
+not a substitute for the Windows SDK compile/link and PE-machine probe.
 If all candidate initializers say the target tools are absent, modify the
 identified VS installation to include Desktop development with C++, the ARM64
 C++ build tools, and a Windows SDK. If the generator check fails, update CMake

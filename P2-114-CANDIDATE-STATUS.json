@@ -1,0 +1,56 @@
+{
+  "iteration": "P2-114",
+  "status": "CUMULATIVE_COMPLETE_SOURCE_PREVIEW_NOT_CLEAN_INTEGRATED_NOT_QUALIFIED_NOT_GA",
+  "production_ready": false,
+  "source_fingerprint": "f10f1f68b64d585f6dded4f99819cfadb4367402dbcb42849d82209dd5d0e1f8",
+  "test_fingerprint": "5dada293907ce7b63a1c31a461470b71c29e4dfc8c7b5bcacde4a40a0ea3451e",
+  "exact_verified_base": {
+    "source_fingerprint": "767ebb94d36d9ce66fc800c64a700bdee12c4ce39f8ebd15f3553a5ed9106126",
+    "test_fingerprint": "59cbc0c1d1a06b65ad7c85652a053a84a77ee6fd351ddcdb46cecff76fba5d89",
+    "library_id": "libfile_ed986b24ae788191b451c7b46b730143",
+    "sha256": "27da128b85ebe2b36e9a46e9aa6d385d88dfb13ff6822a375215f13e4c1b91ec"
+  },
+  "overlay_chain": [
+    {
+      "iteration": "P2-110",
+      "source_identity": {
+        "source_fingerprint": "bc38104c5831f3f3bdcd64130bcea02d85db2f61ab8eb7090a79b8a9511a832f",
+        "test_fingerprint": "2f9427ace608ec5f884e1acf46d345a4caf99e4a5d7daf923c01b32150bdc5f5"
+      },
+      "overlay_sha256": "80f00bdc6239acd112b3b340deda26a9461ac0569a005573f8ef5932a521f119",
+      "overlay_library_id": "libfile_c1ca46e6bbbc8191a97d4620b421fb75"
+    },
+    {
+      "iteration": "P2-112",
+      "source_identity": {
+        "source_fingerprint": "37f7c9b41deb6040d49f9464209dcae91701e7340f7c0c0781540764b1189cdb",
+        "test_fingerprint": "2e3dfa5c5b9b12360cfa14cd2025b75b4bd8310e9144593955d86566d9b3ad84"
+      },
+      "overlay_sha256": "d68b8016dc1f1acde957043ff43428bdf021048dcbc59e60cea64314a2ba2633",
+      "overlay_library_id": "libfile_f5234bfd44e081918f4e4eb8578af82c"
+    },
+    {
+      "iteration": "P2-114",
+      "source_identity": {
+        "source_fingerprint": "f10f1f68b64d585f6dded4f99819cfadb4367402dbcb42849d82209dd5d0e1f8",
+        "test_fingerprint": "5dada293907ce7b63a1c31a461470b71c29e4dfc8c7b5bcacde4a40a0ea3451e"
+      },
+      "overlay_sha256": "3b986842fd36ac52d0c5e6942bc125c669882b03e48b9f9218f5b5930629f949",
+      "overlay_library_id": "libfile_2452197764348191a2beffe3597bf275"
+    }
+  ],
+  "scope": {
+    "P110": "Scoped bounded binary80 tanh implementation and independent oracle checks",
+    "P112": "Scoped bounded binary80 sinh/cosh implementation and independent oracle checks",
+    "P114": "53 host-independent Windows compiler/SDK tests; no actual Windows compilation or execution"
+  },
+  "clean_CMake_for_current_candidate": "NOT_RUN",
+  "strict_native_for_current_candidate": "NOT_RUN",
+  "candidate_only": "Do not promote. P111, P113, P115 clean CMake integration gates remain pending; P109 strict receipt applies only to P105.",
+  "windows_native": "NOT_RUN",
+  "known_limits": [
+    "Windows core-only provider limitations",
+    "Full rounding mode/domain parity not established",
+    "All required real native architectures and production gates not yet qualified"
+  ]
+}

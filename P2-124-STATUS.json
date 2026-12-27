@@ -1,0 +1,59 @@
+{
+  "iteration": "P2-124",
+  "status": "SCOPED_INVERSE_TRIG_FULL_CMAKE_AND_INSTALLED_SMOKE_PASS_NOT_GA",
+  "production_ready": false,
+  "source_fingerprint": "f79e01efadce4cc5cbb2e5c5ebf334ebc51f72c3f2c83e57f05b5b7affe942e1",
+  "test_fingerprint": "50012963899c4a4b578e5445f33a96330eb7ee5a4fa203b121d41bb0b3ba97f4",
+  "validation": {
+    "standalone_algebra_checks": 455702,
+    "independent_asin_acos_pairs": 4224,
+    "pi4_constant_1024_bit_verified_by_two_identities": true,
+    "host_oracle_cases": 72,
+    "all_signed_binary80_powers_of_two": 65658,
+    "power_api_checks_across_O0_O2": 525264,
+    "powers_digest": "736780050d1325aee3ab41520f4bc7d09e72bc62599b369ec2a1467873f87871",
+    "simulated_ld64_ld128": "PASS",
+    "ASan_UBSan_leak_detection_disabled": "PASS",
+    "strict_LSan": "NOT_RUN_PREVIOUS_ENVIRONMENT_BLOCKED",
+    "experimental_host_runtime": "PASS_CTEST",
+    "full_CMake": "PASS_THREE_PROFILES",
+    "native_qualification": "NOT_RUN_CURRENT_P124",
+    "source_promotion": "Complete standalone source; no strict native credit",
+    "limitations": [
+      "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof.",
+      "No non-RNE or general host ABI parity.",
+      "3,236 host checks used incremental relink of the actual P117 core with both changed cumulative P119/P121/P123 math/runtime TUs; no clean CMake or native credit."
+    ],
+    "initial_P123_actual_host_compile": "FAIL_GCC_ARRAY_BOUNDS_WARNING; explicit fixed buffer and precision guard corrected in R1; all R1 math and host tests rerun",
+    "full_CMake_default_experimental": "PASS_THREE_PROFILES",
+    "ctest_passed": {
+      "default-full": 26,
+      "experimental-core": 27,
+      "experimental-full": 28
+    },
+    "installed_experimental_tanh_smoke": "PASS_BOTH_CORE_AND_FULL",
+    "installed_experimental_hyperbolic_smoke": "PASS_BOTH_CORE_AND_FULL",
+    "installed_experimental_atanh_smoke": "PASS_BOTH_CORE_AND_FULL",
+    "installed_experimental_atan_smoke": "PASS_BOTH_CORE_AND_FULL",
+    "installed_experimental_atan2_smoke": "PASS_BOTH_CORE_AND_FULL",
+    "installed_experimental_asin_smoke": "PASS_BOTH_CORE_AND_FULL",
+    "installed_experimental_acos_smoke": "PASS_BOTH_CORE_AND_FULL",
+    "windows_host_independent_tests": 53,
+    "clean_native_default_host_checks": 131111,
+    "installed_default_compiler_version": "PASS"
+  },
+  "limitations": [
+    "Bounded 160/256/512/1024 refinement, fail closed, no full-domain resolution proof.",
+    "No non-RNE or general host ABI parity.",
+    "3,236 host checks used incremental relink of the actual P117 core with both changed cumulative P119/P121/P123 math/runtime TUs; no clean CMake or native credit.",
+    "Clean CMake builds and installed smokes passed in P124; strict native qualification for changed source and actual other hosts remain open."
+  ],
+  "base_source_sha256": "8280acaadfe1c358c1327a1a2ae4c8e031211cbe81ed3db5b489a840322dc25e",
+  "historical_strict_native_P118": {
+    "source_iteration": "P2-117",
+    "status": "PASS_EXACT_P117_ONLY",
+    "validation_sha256": "59aa47a36cf906cb454ff660f677d9d5c611eb2ad6d7df0148fff2b49713af8a",
+    "commands": 90,
+    "suites": 41
+  }
+}

@@ -13,6 +13,7 @@ Ldouble atanl x : Ldouble () { Return cmotive_sys_ldouble_atan(x); }
 Ldouble sinhl x : Ldouble () { Return cmotive_sys_ldouble_sinh(x); }
 Ldouble coshl x : Ldouble () { Return cmotive_sys_ldouble_cosh(x); }
 Ldouble tanhl x : Ldouble () { Return cmotive_sys_ldouble_tanh(x); }
+Ldouble atanhl x : Ldouble () { Return cmotive_sys_ldouble_atanh(x); }
 Ldouble expl x : Ldouble () { Return cmotive_sys_ldouble_exp(x); }
 Ldouble exp2l x : Ldouble () { Return cmotive_sys_ldouble_exp2(x); }
 Ldouble expm1l x : Ldouble () { Return cmotive_sys_ldouble_expm1(x); }
@@ -70,6 +71,7 @@ Class MathExtended { Public {
     Ldouble sinh x : Ldouble () { Return cmotive_sys_ldouble_sinh(x); }
     Ldouble cosh x : Ldouble () { Return cmotive_sys_ldouble_cosh(x); }
     Ldouble tanh x : Ldouble () { Return cmotive_sys_ldouble_tanh(x); }
+    Ldouble atanh x : Ldouble () { Return cmotive_sys_ldouble_atanh(x); }
     Ldouble exp x : Ldouble () { Return cmotive_sys_ldouble_exp(x); }
     Ldouble exp2 x : Ldouble () { Return cmotive_sys_ldouble_exp2(x); }
     Ldouble expm1 x : Ldouble () { Return cmotive_sys_ldouble_expm1(x); }

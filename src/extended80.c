@@ -1040,10 +1040,94 @@ static int expm1_residual(const uint32_t *rlo,const uint32_t *rhi,
     if(lo.significand!=hi.significand||lo.sign_exponent!=hi.sign_exponent)return 0;
     *out=lo;return 1;
 }
+/* Outward integer division of a nonnegative proper fraction. Each
+ * remainder is less than denominator; the extra integer limb can hold
+ * twice the denominator (here < 8 fixed-point units). The endpoint
+ * quotient lies in [0,1), with an optional outward increment. */
+static int ex_compare(const uint32_t *a,const uint32_t *b,unsigned n){
+    while(n){--n;if(a[n]!=b[n])return a[n]<b[n]?-1:1;}
+    return 0;
+}
+static int ex_fraction(uint32_t *out,const uint32_t *a,const uint32_t *b,
+                       unsigned frac,int upward){
+    uint32_t rem[L2_MAX_LIMBS];unsigned n=frac/32u+1u,i;
+    int comparison=ex_compare(a,b,n);
+    if(comparison>0)return 0;
+    memset(out,0,n*sizeof(*out));
+    if(!comparison){
+        /* The reciprocal of a nonzero exact unit is exactly one. */
+        for(i=0;i<n;++i)if(b[i])break;
+        if(i==n)return 0;
+        out[frac/32u]=1u;return 1;
+    }
+    memcpy(rem,a,n*sizeof(*rem));
+    for(i=frac;i;){
+        --i;e2_add(rem,rem,n);
+        if(ex_compare(rem,b,n)>=0){
+            if(!ex_sub(rem,rem,b,n))return 0;
+            out[i/32u]|=UINT32_C(1)<<(i%32u);
+        }
+    }
+    if(upward){for(i=0;i<n;++i)if(rem[i]){l2_inc(out,n);break;}}
+    return 1;
+}
+/* tanh(x)=(E-1)/(E+1), E=exp(2|x|). The function of E is
+ * increasing, so use each unrounded exponential endpoint together
+ * in numerator and denominator. 0 <= |x| < 32 implies exponent < 93,
+ * and 2^-exponent has an exact representation at all chosen precisions.
+ * For each endpoint, binary long division rounds outward; round the
+ * result only once to binary80 after both bounds agree. */
+static int tanh_residual(const uint32_t *rlo,const uint32_t *rhi,
+                         int exponent,unsigned frac,cm_ext80 *out){
+    uint32_t sumlo[L2_MAX_LIMBS],sumhi[L2_MAX_LIMBS];
+    uint32_t num[L2_MAX_LIMBS],den[L2_MAX_LIMBS],one[L2_MAX_LIMBS]={0};
+    uint32_t lower[L2_MAX_LIMBS],upper[L2_MAX_LIMBS];
+    unsigned n=frac/32u+1u,bit;cm_ext80 lo,hi;
+    if(exponent<0||(unsigned)exponent>frac)return 0;
+    bit=frac-(unsigned)exponent;one[bit/32u]=UINT32_C(1)<<(bit%32u);
+    if(!e2_residual_bounds(rlo,rhi,frac,sumlo,sumhi))return 0;
+    if(!ex_sub(num,sumlo,one,n))return 0;
+    memcpy(den,sumlo,n*sizeof(*den));e2_add(den,one,n);
+    if(!ex_fraction(lower,num,den,frac,0))return 0;
+    if(!ex_sub(num,sumhi,one,n))return 0;
+    memcpy(den,sumhi,n*sizeof(*den));e2_add(den,one,n);
+    if(!ex_fraction(upper,num,den,frac,1))return 0;
+    lo=e2_round_scaled(lower,n,frac,0);hi=e2_round_scaled(upper,n,frac,0);
+    if(lo.significand!=hi.significand||lo.sign_exponent!=hi.sign_exponent)return 0;
+    *out=lo;return 1;
+}
+/* For E = exp(|x|) = R * 2^e (R in [1,2]), evaluate
+ * sinh/cosh = (R +/- 2^(-2e)/R) * 2^(e-1).
+ * No intermediate binary80 result is rounded. Reciprocal reverses
+ * the interval, and shifting uses the outward direction even when
+ * the correction is below one fixed-point unit. */
+static int hyperbolic_residual(const uint32_t *rlo,const uint32_t *rhi,
+                               int exponent,unsigned frac,int cosine,cm_ext80 *out){
+    uint32_t sumlo[L2_MAX_LIMBS],sumhi[L2_MAX_LIMBS];
+    uint32_t invlo[L2_MAX_LIMBS],invhi[L2_MAX_LIMBS],one[L2_MAX_LIMBS]={0};
+    uint32_t corrlo[L2_MAX_LIMBS],corrhi[L2_MAX_LIMBS];
+    uint32_t lower[L2_MAX_LIMBS],upper[L2_MAX_LIMBS];
+    unsigned k=frac/32u,n=k+1u;cm_ext80 lo,hi;
+    if(exponent<0||exponent>16384)return 0;
+    one[k]=1u;
+    if(!e2_residual_bounds(rlo,rhi,frac,sumlo,sumhi))return 0;
+    if(!ex_fraction(invlo,one,sumhi,frac,0)||!ex_fraction(invhi,one,sumlo,frac,1))return 0;
+    ex_shift_right(corrlo,invlo,n,2u*(unsigned)exponent,0);
+    ex_shift_right(corrhi,invhi,n,2u*(unsigned)exponent,1);
+    if(cosine){
+        memcpy(lower,sumlo,n*sizeof(*lower));e2_add(lower,corrlo,n);
+        memcpy(upper,sumhi,n*sizeof(*upper));e2_add(upper,corrhi,n);
+    }else if(!ex_sub(lower,sumlo,corrhi,n)||!ex_sub(upper,sumhi,corrlo,n))return 0;
+    lo=e2_round_scaled(lower,n,frac,exponent-1);
+    hi=e2_round_scaled(upper,n,frac,exponent-1);
+    if(lo.significand!=hi.significand||lo.sign_exponent!=hi.sign_exponent)return 0;
+    *out=lo;return 1;
+}
+enum exp_mode {EXP_VALUE,EXP_MINUS_ONE,EXP_TANH,EXP_SINH,EXP_COSH};
 /* For nonzero dyadic argument, exact floor(x/ln2) cannot land on an
  * integer. Certify its floor first, then form r=x-k*ln2 using the
  * original exact x, not a rounded exp2 argument. */
-static int exp_enclosure(uint64_t sig,int e,int neg,unsigned frac,int minus_one,cm_ext80 *out){
+static int exp_enclosure(uint64_t sig,int e,int neg,unsigned frac,enum exp_mode mode,cm_ext80 *out){
     uint32_t x[L2_MAX_LIMBS]={0},invlo[L2_MAX_LIMBS]={0},invhi[L2_MAX_LIMBS]={0};
     uint32_t qlo[L2_MAX_LIMBS],qhi[L2_MAX_LIMBS];
     uint32_t llo[L2_MAX_LIMBS]={0},lhi[L2_MAX_LIMBS]={0};
@@ -1054,8 +1138,15 @@ static int exp_enclosure(uint64_t sig,int e,int neg,unsigned frac,int minus_one,
     e2_mul_shift(qlo,x,invlo,k,0);e2_mul_shift(qhi,x,invhi,k,1);
     if(qlo[k]!=qhi[k])return 0;
     exponent=neg?-(int)qlo[k]-1:(int)qlo[k];
-    if(exponent>=16384){*out=infinity80(0);return 1;}
-    if(exponent< -16446){*out=minus_one?create(I80,BIAS80,1):create(0,0,0);return 1;}
+    if(mode==EXP_TANH&&(neg||exponent<0||exponent>=93))return 0;
+    if((mode==EXP_SINH||mode==EXP_COSH)&&(neg||exponent<0))return 0;
+    /* Unlike exp(t), half exp(t) can still be finite at e=16384.
+     * At e>=16385, exp(t)/2 >= 2^16384. Even subtracting 1/(2 exp(t))
+     * stays above the RNE overflow midpoint 2^16384-2^16319. */
+    if(exponent>=(mode==EXP_SINH||mode==EXP_COSH?16385:16384)){
+        *out=infinity80(0);return 1;
+    }
+    if(exponent< -16446){*out=mode==EXP_MINUS_ONE?create(I80,BIAS80,1):create(0,0,0);return 1;}
     m=(unsigned)(neg?-exponent:exponent);
     memcpy(llo,e2_ln2_floor+32u-k,k*sizeof(*llo));memcpy(lhi,llo,n*sizeof(*lhi));l2_inc(lhi,n);
     if(!ex_mul_small(llo,n,m)||!ex_mul_small(lhi,n,m))return 0;
@@ -1065,7 +1156,9 @@ static int exp_enclosure(uint64_t sig,int e,int neg,unsigned frac,int minus_one,
         if(!ex_sub(rlo,x,lhi,n)||!ex_sub(rhi,x,llo,n))return 0;
     }
     if(rhi[k]||rlo[k])return 0; /* prove 0 <= residual < 1 before series */
-    return minus_one?expm1_residual(rlo,rhi,exponent,frac,out):e2_residual_enclosure(rlo,rhi,exponent,frac,out);
+    if(mode==EXP_TANH)return tanh_residual(rlo,rhi,exponent,frac,out);
+    if(mode==EXP_SINH||mode==EXP_COSH)return hyperbolic_residual(rlo,rhi,exponent,frac,mode==EXP_COSH,out);
+    return mode==EXP_MINUS_ONE?expm1_residual(rlo,rhi,exponent,frac,out):e2_residual_enclosure(rlo,rhi,exponent,frac,out);
 }
 static int exp_impl(cm_ext80 v,cm_ext80 *out,cm_ext80_status *st){
     static const unsigned p[]={160u,256u,512u,1024u};
@@ -1085,7 +1178,7 @@ static int exp_impl(cm_ext80 v,cm_ext80 *out,cm_ext80_status *st){
         st->exceptions|=(neg?CM_EXT80_UNDERFLOW:CM_EXT80_OVERFLOW)|CM_EXT80_INEXACT;
         st->error=CM_EXT80_ERROR_RANGE;return 1;
     }
-    for(i=0;i<sizeof(p)/sizeof(p[0]);++i)if(exp_enclosure(sig,e,neg,p[i],0,out)){
+    for(i=0;i<sizeof(p)/sizeof(p[0]);++i)if(exp_enclosure(sig,e,neg,p[i],EXP_VALUE,out)){
         st->exceptions|=CM_EXT80_INEXACT;
         if(is_inf80(*out)){st->exceptions|=CM_EXT80_OVERFLOW;st->error=CM_EXT80_ERROR_RANGE;}
         else if(!exponent80(*out)){st->exceptions|=CM_EXT80_UNDERFLOW;st->error=CM_EXT80_ERROR_RANGE;}
@@ -1120,7 +1213,7 @@ static int expm1_impl(cm_ext80 v,cm_ext80 *out,cm_ext80_status *st){
         *out=infinity80(0);st->exceptions|=CM_EXT80_OVERFLOW|CM_EXT80_INEXACT;
         st->error=CM_EXT80_ERROR_RANGE;return 1;
     }
-    for(i=0;i<sizeof(p)/sizeof(p[0]);++i)if(exp_enclosure(sig,e,neg,p[i],1,out)){
+    for(i=0;i<sizeof(p)/sizeof(p[0]);++i)if(exp_enclosure(sig,e,neg,p[i],EXP_MINUS_ONE,out)){
         st->exceptions|=CM_EXT80_INEXACT;
         if(is_inf80(*out)){st->exceptions|=CM_EXT80_OVERFLOW;st->error=CM_EXT80_ERROR_RANGE;}
         else if(!exponent80(*out)){st->exceptions|=CM_EXT80_UNDERFLOW;st->error=CM_EXT80_ERROR_RANGE;}
@@ -1130,6 +1223,77 @@ static int expm1_impl(cm_ext80 v,cm_ext80 *out,cm_ext80_status *st){
 }
 int cm_ext80_expm1(cm_ext80 v,cm_ext80 *out){
     cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return expm1_impl(v,out,&st);
+}
+
+static int tanh_impl(cm_ext80 v,cm_ext80 *out,cm_ext80_status *st){
+    static const unsigned p[]={160u,256u,512u,1024u};
+    uint64_t sig;int e,neg;unsigned i;
+    if(!out||!cm_ext80_valid(v))return 0;
+    if(is_nan80(v)||!v.significand){*out=v;return 1;}
+    neg=negative80(v);
+    if(is_inf80(v)){*out=create(I80,BIAS80,neg);return 1;}
+    sig=v.significand;e=effective_exp(v);
+    while(!(sig&I80)){sig<<=1;--e;}
+    /* For t=|x|>0, 0<t-tanh(t)=integral_0^t tanh(u)^2 du<t^3/3.
+     * If t<2^-32 then t^2/3<2^-65, so error is smaller than
+     * half the lower-neighbor spacing, even at a binade boundary.
+     * Tininess is measured after rounding; signed zero is exact. */
+    if(e<=-33){
+        *out=v;st->exceptions|=CM_EXT80_INEXACT;
+        if(!exponent80(v)){st->exceptions|=CM_EXT80_UNDERFLOW;st->error=CM_EXT80_ERROR_RANGE;}
+        return 1;
+    }
+    /* For t>=32, 1-tanh(t)<2 exp(-64)<2^-65 (e>5/2).
+     * Rounds to signed 1, finite saturation remains inexact. */
+    if(e>=5){*out=create(I80,BIAS80,neg);st->exceptions|=CM_EXT80_INEXACT;return 1;}
+    /* exp(2t) receives the original exact significand and exponent+1.
+     * Nonzero dyadic t has transcendental exp(2t), hence tanh(t)
+     * cannot be any rational (including a finite binary80 value). */
+    for(i=0;i<sizeof(p)/sizeof(p[0]);++i)if(exp_enclosure(sig,e+1,0,p[i],EXP_TANH,out)){
+        if(neg)out->sign_exponent|=UINT16_C(0x8000);
+        st->exceptions|=CM_EXT80_INEXACT;return 1;
+    }
+    return 0;
+}
+int cm_ext80_tanh(cm_ext80 v,cm_ext80 *out){
+    cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return tanh_impl(v,out,&st);
+}
+
+static int hyperbolic_impl(cm_ext80 v,cm_ext80 *out,cm_ext80_status *st,int cosine){
+    static const unsigned p[]={160u,256u,512u,1024u};
+    uint64_t sig;int e,neg;unsigned i;
+    if(!out||!cm_ext80_valid(v))return 0;
+    if(is_nan80(v)){*out=v;return 1;}
+    neg=!cosine&&negative80(v);
+    if(is_inf80(v)){*out=infinity80(neg);return 1;}
+    if(!v.significand){*out=cosine?create(I80,BIAS80,0):v;return 1;}
+    sig=v.significand;e=effective_exp(v);while(!(sig&I80)){sig<<=1;--e;}
+    /* t<2^-32: cosh(t)-1<t^2<2^-64, the upper half-ULP of 1.
+     * sinh(t)-t<t^3/3 (positive Taylor tail for t<1), which is
+     * smaller than t*2^-65, hence rounds back to the input.
+     * Both are inexact for nonzero dyadic t; use tininess after rounding. */
+    if(e<=-33){
+        *out=cosine?create(I80,BIAS80,0):v;st->exceptions|=CM_EXT80_INEXACT;
+        if(!cosine&&!exponent80(v)){st->exceptions|=CM_EXT80_UNDERFLOW;st->error=CM_EXT80_ERROR_RANGE;}
+        return 1;
+    }
+    if(e>=15){*out=infinity80(neg);st->exceptions|=CM_EXT80_OVERFLOW|CM_EXT80_INEXACT;st->error=CM_EXT80_ERROR_RANGE;return 1;}
+    /* If either hyperbolic result were rational, the transcendental
+     * exp(t) for nonzero dyadic t would satisfy a rational quadratic. */
+    for(i=0;i<sizeof(p)/sizeof(p[0]);++i)if(exp_enclosure(sig,e,0,p[i],cosine?EXP_COSH:EXP_SINH,out)){
+        if(neg)out->sign_exponent|=UINT16_C(0x8000);
+        st->exceptions|=CM_EXT80_INEXACT;
+        if(is_inf80(*out)){st->exceptions|=CM_EXT80_OVERFLOW;st->error=CM_EXT80_ERROR_RANGE;}
+        else if(!exponent80(*out)){st->exceptions|=CM_EXT80_UNDERFLOW;st->error=CM_EXT80_ERROR_RANGE;}
+        return 1;
+    }
+    return 0;
+}
+int cm_ext80_sinh(cm_ext80 v,cm_ext80 *out){
+    cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return hyperbolic_impl(v,out,&st,0);
+}
+int cm_ext80_cosh(cm_ext80 v,cm_ext80 *out){
+    cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return hyperbolic_impl(v,out,&st,1);
 }
 
 /* Natural logarithm: use the UNROUNDED magnitude interval for log2(x)
@@ -1225,9 +1389,9 @@ static int l1p_numerator(uint64_t sig,int e,int neg,uint32_t *num,int *top,int *
     i=L1P_WORDS;while(i&&!num[i-1])--i;if(!i)return 0;
     *top=(int)((i-1u)*32u+highest_bit(num[i-1]));return 1;
 }
-static int l1p_enclosure(const uint32_t *num,int top,int scale,unsigned frac,cm_ext80 *out){
+static int l1p_log2_bounds(const uint32_t *num,int top,int scale,unsigned frac,
+                              uint32_t *l2lo,uint32_t *l2hi){
     uint32_t lower[L2_MAX_LIMBS]={0},upper[L2_MAX_LIMBS]={0};
-    uint32_t l2lo[L2_MAX_FRACTION/32u+1u],l2hi[L2_MAX_FRACTION/32u+1u];
     unsigned k=(2u*frac+64u)/32u,n=k+1u,i,j,fixed=32u*k;int dropped=top-(int)fixed,e=top-scale;
     for(i=0;i<=fixed;++i){
         int src=(int)i+dropped;
@@ -1235,8 +1399,12 @@ static int l1p_enclosure(const uint32_t *num,int top,int scale,unsigned frac,cm_
     }
     memcpy(upper,lower,n*sizeof(*lower));
     for(i=0;i<(unsigned)(dropped>0?dropped:0);++i)if(l2_getbit(num,i)){l2_inc(upper,n);break;}
-    if(!l2_interval_bounds(lower,upper,e,frac,l2lo,l2hi))return 0;
-    return scaled_log_magnitude(l2lo,l2hi,e,frac,e2_ln2_floor,out);
+    return l2_interval_bounds(lower,upper,e,frac,l2lo,l2hi);
+}
+static int l1p_enclosure(const uint32_t *num,int top,int scale,unsigned frac,cm_ext80 *out){
+    uint32_t l2lo[L2_MAX_FRACTION/32u+1u],l2hi[L2_MAX_FRACTION/32u+1u];
+    if(!l1p_log2_bounds(num,top,scale,frac,l2lo,l2hi))return 0;
+    return scaled_log_magnitude(l2lo,l2hi,top-scale,frac,e2_ln2_floor,out);
 }
 static int log1p_impl(cm_ext80 v,cm_ext80 *out,cm_ext80_status *st){
     static const unsigned p[]={160u,256u,512u,1024u};
@@ -1270,6 +1438,424 @@ int cm_ext80_log1p(cm_ext80 v,cm_ext80 *out){
     cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return log1p_impl(v,out,&st);
 }
 
+/* atanh(x) = (ln(1+|x|)-ln(1-|x|))/2, signed. Form both
+ * dyadic numerators exactly. Sum unrounded, outward |log2| intervals,
+ * multiply by ln(2) bounds and apply the final factor 1/2 in the only
+ * binary80 rounding step. No cancellation or double rounding. */
+static int atanh_enclosure(const uint32_t *plus,int pt,int ps,const uint32_t *minus,int mt,int ms,
+                           unsigned frac,int neg,cm_ext80 *out){
+    uint32_t lo[L2_MAX_FRACTION/32u+1u],hi[L2_MAX_FRACTION/32u+1u];
+    uint32_t low[L2_MAX_FRACTION/32u+1u],high[L2_MAX_FRACTION/32u+1u];
+    uint32_t c0[L2_MAX_FRACTION/32u+1u]={0},c1[L2_MAX_FRACTION/32u+1u];
+    unsigned k=frac/32u,n=k+1u,i;uint64_t cl=0,ch=0;cm_ext80 a,b;
+    if(!l1p_log2_bounds(plus,pt,ps,frac,lo,hi)||!l1p_log2_bounds(minus,mt,ms,frac,low,high))return 0;
+    for(i=0;i<n;++i){
+        uint64_t x=(uint64_t)lo[i]+low[i]+cl,y=(uint64_t)hi[i]+high[i]+ch;
+        lo[i]=(uint32_t)x;hi[i]=(uint32_t)y;cl=x>>32;ch=y>>32;
+    }
+    if(cl||ch)return 0;
+    memcpy(c0,e2_ln2_floor+32u-k,k*sizeof(*c0));memcpy(c1,c0,n*sizeof(*c1));l2_inc(c1,n);
+    e2_mul_shift(low,lo,c0,k,0);e2_mul_shift(high,hi,c1,k,1);
+    a=l2_round(low,n,frac+1u,neg);b=l2_round(high,n,frac+1u,neg);
+    if(a.significand!=b.significand||a.sign_exponent!=b.sign_exponent)return 0;
+    *out=a;return 1;
+}
+static int atanh_impl(cm_ext80 v,cm_ext80 *out,cm_ext80_status *st){
+    static const unsigned p[]={160u,256u,512u,1024u};
+    uint32_t plus[L1P_WORDS],minus[L1P_WORDS];uint64_t sig;int e,neg,pt,ps,mt,ms;unsigned i;
+    if(!out||!cm_ext80_valid(v))return 0;
+    if(is_nan80(v)||!v.significand){*out=v;return 1;}
+    neg=negative80(v);sig=v.significand;e=effective_exp(v);
+    while(!(sig&I80)){sig<<=1;--e;}
+    if(is_inf80(v)||e>=0){
+        if(!is_inf80(v)&&e==0&&sig==I80){*out=infinity80(neg);st->exceptions=CM_EXT80_DIVBYZERO;st->error=CM_EXT80_ERROR_RANGE;}
+        else{*out=invalid_nan80();st->exceptions=CM_EXT80_INVALID;st->error=CM_EXT80_ERROR_DOMAIN;}
+        return 1;
+    }
+    /* |atanh(x)-x| <= |x|^3/(3*(1-x*x)); for |x|<2^-33
+     * round to x, including subnormal operands. */
+    if(e<=-34){
+        *out=v;st->exceptions=CM_EXT80_INEXACT;
+        if(!exponent80(v)){st->exceptions|=CM_EXT80_UNDERFLOW;st->error=CM_EXT80_ERROR_RANGE;}
+        return 1;
+    }
+    if(!l1p_numerator(sig,e,0,plus,&pt,&ps)||!l1p_numerator(sig,e,1,minus,&mt,&ms))return 0;
+    for(i=0;i<sizeof(p)/sizeof(p[0]);++i)if(atanh_enclosure(plus,pt,ps,minus,mt,ms,p[i],neg,out)){
+        st->exceptions|=CM_EXT80_INEXACT;return 1;
+    }
+    return 0;
+}
+int cm_ext80_atanh(cm_ext80 v,cm_ext80 *out){
+    cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return atanh_impl(v,out,&st);
+}
+
+/* Bounded certified RNE atan: exact dyadic reduction and outward
+ * alternating series on [0,1/2]. For intermediate x reduce about 1:
+ * atan(x)=pi/4+atan((x-1)/(x+1)). For x>=2 use pi/2-atan(1/x).
+ * Machin pi/4 constant floor at 1024 bits; independent rational
+ * pi/4=atan(1/2)+atan(1/3) verification is in the generator proof. */
+static const uint32_t atan_pi4_floor[32]={
+    UINT32_C(0x1c55d39a), UINT32_C(0x98da4836), UINT32_C(0xa163bf05), UINT32_C(0xc2007cb8),
+    UINT32_C(0xece45b3d), UINT32_C(0x49286651), UINT32_C(0x7c4b1fe6), UINT32_C(0xae9f2411),
+    UINT32_C(0x5a899fa5), UINT32_C(0xee386bfb), UINT32_C(0xf406b7ed), UINT32_C(0x0bff5cb6),
+    UINT32_C(0xa637ed6b), UINT32_C(0xf44c42e9), UINT32_C(0x625e7ec6), UINT32_C(0xe485b576),
+    UINT32_C(0x6d51c245), UINT32_C(0x4fe1356d), UINT32_C(0xf25f1437), UINT32_C(0x302b0a6d),
+    UINT32_C(0xcd3a431b), UINT32_C(0xef9519b3), UINT32_C(0x8e3404dd), UINT32_C(0x514a0879),
+    UINT32_C(0x3b139b22), UINT32_C(0x020bbea6), UINT32_C(0x8a67cc74), UINT32_C(0x29024e08),
+    UINT32_C(0x80dc1cd1), UINT32_C(0xc4c6628b), UINT32_C(0x2168c234), UINT32_C(0xc90fdaa2),
+};
+
+static int atan_small_bounds(const uint32_t *ylo,const uint32_t *yhi,unsigned frac,
+                             uint32_t *lo,uint32_t *hi){
+    uint32_t squarelo[L2_MAX_LIMBS],squarehi[L2_MAX_LIMBS],plo[L2_MAX_LIMBS],phi[L2_MAX_LIMBS];
+    uint32_t tlo[L2_MAX_LIMBS],thi[L2_MAX_LIMBS];
+    unsigned k=frac/32u,n=k+1u,i;
+    e2_mul_shift(squarelo,ylo,ylo,k,0);e2_mul_shift(squarehi,yhi,yhi,k,1);
+    memcpy(lo,ylo,n*sizeof(*lo));memcpy(hi,yhi,n*sizeof(*hi));
+    memcpy(plo,ylo,n*sizeof(*plo));memcpy(phi,yhi,n*sizeof(*phi));
+    for(i=1;i<=frac+2u;++i){
+        e2_mul_shift(plo,plo,squarelo,k,0);e2_mul_shift(phi,phi,squarehi,k,1);
+        memcpy(tlo,plo,n*sizeof(*tlo));memcpy(thi,phi,n*sizeof(*thi));
+        e2_div_small(tlo,n,2u*i+1u,0);e2_div_small(thi,n,2u*i+1u,1);
+        if(i&1u){
+            if(!ex_sub(lo,lo,thi,n))memset(lo,0,n*sizeof(*lo));
+            if(!ex_sub(hi,hi,tlo,n))return 0;
+        }else{e2_add(lo,tlo,n);e2_add(hi,thi,n);}
+        /* Alternating omitted tail is <= current term. With outward
+         * upper term <= one fixed-point unit, widen in the tail direction. */
+        if(e2_at_most_one_unit(thi,n)){
+            if(i&1u)l2_inc(hi,n);
+            else if(!e2_at_most_one_unit(lo,n)||lo[0]==1u)l2_dec(lo,n);
+            break;
+        }
+    }
+    return i<=frac+2u&&ex_compare(lo,hi,n)<=0;
+}
+static void atan_dyadic(uint32_t *out,uint64_t sig,int e,unsigned frac){
+    unsigned j,i;
+    for(i=0;i<64u;++i)if((sig>>i)&1u){
+        j=(unsigned)((int)frac+e-63+(int)i);
+        out[j/32u]|=UINT32_C(1)<<(j%32u);
+    }
+}
+static int atan_enclosure(uint64_t sig,int e,int negative,unsigned frac,cm_ext80 *out){
+    uint32_t x[L2_MAX_LIMBS]={0},one[L2_MAX_LIMBS]={0};
+    uint32_t ylo[L2_MAX_LIMBS]={0},yhi[L2_MAX_LIMBS]={0},num[L2_MAX_LIMBS],den[L2_MAX_LIMBS];
+    uint32_t lo[L2_MAX_LIMBS],hi[L2_MAX_LIMBS],c0[L2_MAX_LIMBS]={0},c1[L2_MAX_LIMBS]={0};
+    uint32_t a[L2_MAX_LIMBS],b[L2_MAX_LIMBS];
+    unsigned k=frac/32u,n=k+1u,mode=0;cm_ext80 z0,z1;
+    one[k]=1u;
+    if(e>=1){
+        mode=3; /* pi/2 minus reciprocal angle. Infinity has exact zero reciprocal. */
+        if(e<=BIAS80){
+            atan_dyadic(x,sig,0,frac);
+            if(!ex_fraction(num,one,x,frac,0)||!ex_fraction(den,one,x,frac,1))return 0;
+            ex_shift_right(ylo,num,n,(unsigned)e,0);ex_shift_right(yhi,den,n,(unsigned)e,1);
+        }
+    }else{
+        atan_dyadic(x,sig,e,frac);
+        if(e<=-2){memcpy(ylo,x,n*sizeof(*ylo));memcpy(yhi,x,n*sizeof(*yhi));}
+        else{
+            /* x in [1/2,2). The reduced argument magnitude <=1/3. */
+            mode=e<0?1u:2u;
+            if(!(mode==1?ex_sub(num,one,x,n):ex_sub(num,x,one,n)))return 0;
+            memcpy(den,one,n*sizeof(*den));e2_add(den,x,n);
+            if(!ex_fraction(ylo,num,den,frac,0)||!ex_fraction(yhi,num,den,frac,1))return 0;
+        }
+    }
+    if(!atan_small_bounds(ylo,yhi,frac,lo,hi))return 0;
+    if(mode){
+        memcpy(c0,atan_pi4_floor+32u-k,k*sizeof(*c0));memcpy(c1,c0,n*sizeof(*c1));l2_inc(c1,n);
+        if(mode==3){e2_add(c0,c0,n);e2_add(c1,c1,n);}
+        if(mode==2){memcpy(a,c0,n*sizeof(*a));memcpy(b,c1,n*sizeof(*b));e2_add(a,lo,n);e2_add(b,hi,n);}
+        else{if(!ex_sub(a,c0,hi,n)||!ex_sub(b,c1,lo,n))return 0;}
+    }else{memcpy(a,lo,n*sizeof(*a));memcpy(b,hi,n*sizeof(*b));}
+    z0=l2_round(a,n,frac,negative);z1=l2_round(b,n,frac,negative);
+    if(z0.significand!=z1.significand||z0.sign_exponent!=z1.sign_exponent)return 0;
+    *out=z0;return 1;
+}
+static int atan_impl(cm_ext80 v,cm_ext80 *out,cm_ext80_status *st){
+    static const unsigned p[]={160u,256u,512u,1024u};
+    uint64_t sig;int e,neg;unsigned i;
+    if(!out||!cm_ext80_valid(v))return 0;
+    if(is_nan80(v)||!v.significand){*out=v;return 1;}
+    neg=negative80(v);sig=v.significand;e=effective_exp(v);
+    while(!(sig&I80)){sig<<=1;--e;}
+    if(is_inf80(v))e=BIAS80+1;
+    /* |atan(x)-x|<|x|^3/3; for |x|<2^-33 round to x. */
+    if(e<=-34){
+        *out=v;st->exceptions=CM_EXT80_INEXACT;
+        if(!exponent80(v)){st->exceptions|=CM_EXT80_UNDERFLOW;st->error=CM_EXT80_ERROR_RANGE;}
+        return 1;
+    }
+    for(i=0;i<sizeof(p)/sizeof(p[0]);++i)if(atan_enclosure(sig,e,neg,p[i],out)){
+        st->exceptions|=CM_EXT80_INEXACT;return 1;
+    }
+    return 0;
+}
+int cm_ext80_atan(cm_ext80 v,cm_ext80 *out){
+    cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return atan_impl(v,out,&st);
+}
+
+/* Bounded RNE atan2, preserving the original exact dyadic ratio.
+ * Tiny direct angles are enclosed in a normalized scale so subnormal
+ * rounding does not lose the ratio. atan(t)<t for t>0 is strict, which
+ * resolves exact halfway ratios even when the decrement is below a unit. */
+static cm_ext80 atan2_round_open(const uint32_t *a,unsigned n,unsigned frac,
+                                  int exponent,int side){
+    uint32_t endpoint[L2_MAX_LIMBS];unsigned i=n,j;int top,e,shift;
+    while(i&&!a[i-1])--i;
+    if(!i)return create(0,0,0);
+    top=(int)((i-1u)*32u+highest_bit(a[i-1]));e=top-(int)frac+exponent;
+    shift=e>=1-BIAS80?top-63:(int)frac-exponent-16445;
+    if(shift>0&&shift-1<=top&&l2_getbit(a,(unsigned)shift-1u)){
+        for(j=0;j<(unsigned)shift-1u;++j)if(l2_getbit(a,j))break;
+        if(j==(unsigned)shift-1u){
+            /* Fixed-point unit is far smaller than binary80 ulp here. */
+            memcpy(endpoint,a,n*sizeof(*endpoint));
+            if(side>0)l2_inc(endpoint,n);else l2_dec(endpoint,n);
+            return e2_round_scaled(endpoint,n,frac,exponent);
+        }
+    }
+    return e2_round_scaled(a,n,frac,exponent);
+}
+static int atan2_pi_bounds(unsigned factor,unsigned frac,uint32_t *lo,uint32_t *hi){
+    unsigned k=frac/32u,n=k+1u;
+    memset(lo,0,n*sizeof(*lo));memcpy(lo,atan_pi4_floor+32u-k,k*sizeof(*lo));
+    memcpy(hi,lo,n*sizeof(*hi));l2_inc(hi,n);
+    return ex_mul_small(lo,n,factor)&&ex_mul_small(hi,n,factor);
+}
+static int atan2_tiny_bounds(const uint32_t *qlo,const uint32_t *qhi,int delta,
+                              unsigned frac,uint32_t *lo,uint32_t *hi){
+    uint32_t slo[L2_MAX_LIMBS],shi[L2_MAX_LIMBS],a[L2_MAX_LIMBS],b[L2_MAX_LIMBS];
+    uint32_t plo[L2_MAX_LIMBS],phi[L2_MAX_LIMBS],tlo[L2_MAX_LIMBS],thi[L2_MAX_LIMBS];
+    unsigned k=frac/32u,n=k+1u,i;
+    e2_mul_shift(a,qlo,qlo,k,0);e2_mul_shift(b,qhi,qhi,k,1);
+    ex_shift_right(slo,a,n,(unsigned)(-2*delta),0);
+    ex_shift_right(shi,b,n,(unsigned)(-2*delta),1);
+    memcpy(lo,qlo,n*sizeof(*lo));memcpy(hi,qhi,n*sizeof(*hi));
+    memcpy(plo,qlo,n*sizeof(*plo));memcpy(phi,qhi,n*sizeof(*phi));
+    for(i=1;i<=frac+2u;++i){
+        e2_mul_shift(plo,plo,slo,k,0);e2_mul_shift(phi,phi,shi,k,1);
+        memcpy(tlo,plo,n*sizeof(*tlo));memcpy(thi,phi,n*sizeof(*thi));
+        e2_div_small(tlo,n,2u*i+1u,0);e2_div_small(thi,n,2u*i+1u,1);
+        if(i&1u){
+            if(!ex_sub(lo,lo,thi,n)||!ex_sub(hi,hi,tlo,n))return 0;
+        }else{e2_add(lo,tlo,n);e2_add(hi,thi,n);}
+        if(e2_at_most_one_unit(thi,n)){
+            if(i&1u)l2_inc(hi,n);else l2_dec(lo,n);
+            if(ex_compare(hi,qhi,n)>0)memcpy(hi,qhi,n*sizeof(*hi));
+            break;
+        }
+    }
+    return i<=frac+2u&&ex_compare(lo,hi,n)<=0;
+}
+static int atan2_ratio_enclosure(uint64_t ns,uint64_t ds,int delta,int mode,
+                                 unsigned frac,cm_ext80 *out){
+    uint32_t num[L2_MAX_LIMBS]={0},den[L2_MAX_LIMBS]={0},one[L2_MAX_LIMBS]={0};
+    uint32_t qlo[L2_MAX_LIMBS],qhi[L2_MAX_LIMBS],tlo[L2_MAX_LIMBS],thi[L2_MAX_LIMBS];
+    uint32_t a[L2_MAX_LIMBS],b[L2_MAX_LIMBS],lo[L2_MAX_LIMBS],hi[L2_MAX_LIMBS];
+    uint32_t c0[L2_MAX_LIMBS],c1[L2_MAX_LIMBS],half[L2_MAX_LIMBS]={0};
+    unsigned k=frac/32u,n=k+1u;cm_ext80 z0,z1;
+    one[k]=1u;half[k-1u]=UINT32_C(0x80000000);
+    atan_dyadic(num,ns,0,frac);atan_dyadic(den,ds,0,frac);
+    if(ns>ds){e2_add(den,den,n);++delta;}
+    if(!ex_fraction(qlo,num,den,frac,0)||!ex_fraction(qhi,num,den,frac,1))return 0;
+    if(mode==0&&delta<=-34){
+        if(!atan2_tiny_bounds(qlo,qhi,delta,frac,lo,hi))return 0;
+        z0=atan2_round_open(lo,n,frac,delta,1);
+        z1=atan2_round_open(hi,n,frac,delta,-1);
+    }else{
+        ex_shift_right(tlo,qlo,n,(unsigned)-delta,0);
+        ex_shift_right(thi,qhi,n,(unsigned)-delta,1);
+        if(ex_compare(thi,half,n)<=0){
+            if(!atan_small_bounds(tlo,thi,frac,lo,hi))return 0;
+        }else{
+            /* (1-t)/(1+t) is decreasing, t <= 1. */
+            if(!ex_sub(num,one,thi,n))return 0;
+            memcpy(den,one,n*sizeof(*den));e2_add(den,thi,n);
+            if(!ex_fraction(a,num,den,frac,0))return 0;
+            if(!ex_sub(num,one,tlo,n))return 0;
+            memcpy(den,one,n*sizeof(*den));e2_add(den,tlo,n);
+            if(!ex_fraction(b,num,den,frac,1))return 0;
+            if(!atan_small_bounds(a,b,frac,tlo,thi))return 0;
+            if(!atan2_pi_bounds(1u,frac,c0,c1))return 0;
+            if(!ex_sub(lo,c0,thi,n)||!ex_sub(hi,c1,tlo,n))return 0;
+        }
+        if(mode){
+            if(!atan2_pi_bounds(mode==3?4u:2u,frac,c0,c1))return 0;
+            if(mode==2){
+                memcpy(a,c0,n*sizeof(*a));memcpy(b,c1,n*sizeof(*b));
+                e2_add(a,lo,n);e2_add(b,hi,n);
+            }else if(!ex_sub(a,c0,hi,n)||!ex_sub(b,c1,lo,n))return 0;
+        }else{memcpy(a,lo,n*sizeof(*a));memcpy(b,hi,n*sizeof(*b));}
+        z0=l2_round(a,n,frac,0);z1=l2_round(b,n,frac,0);
+    }
+    if(z0.significand!=z1.significand||z0.sign_exponent!=z1.sign_exponent)return 0;
+    *out=z0;return 1;
+}
+static int atan2_impl(cm_ext80 y,cm_ext80 x,cm_ext80 *out,cm_ext80_status *st){
+    static const unsigned p[]={160u,256u,512u,1024u};
+    uint64_t sy,sx;int ey,ex,swapped,mode,yn,xn;unsigned i,factor=0;
+    uint32_t lo[L2_MAX_LIMBS],hi[L2_MAX_LIMBS];cm_ext80 z0,z1;
+    if(!out||!cm_ext80_valid(y)||!cm_ext80_valid(x))return 0;
+    if(is_nan80(y)){*out=y;return 1;}
+    if(is_nan80(x)){*out=x;return 1;}
+    yn=negative80(y);xn=negative80(x);
+    if(!y.significand){if(!xn){*out=y;return 1;}factor=4;}
+    else if(!x.significand)factor=2;
+    else if(is_inf80(y))factor=is_inf80(x)?(xn?3u:1u):2u;
+    else if(is_inf80(x)){if(!xn){*out=create(0,0,yn);return 1;}factor=4;}
+    if(factor){
+        for(i=0;i<sizeof(p)/sizeof(p[0]);++i){
+            if(!atan2_pi_bounds(factor,p[i],lo,hi))return 0;
+            z0=l2_round(lo,p[i]/32u+1u,p[i],yn);
+            z1=l2_round(hi,p[i]/32u+1u,p[i],yn);
+            if(z0.significand==z1.significand&&z0.sign_exponent==z1.sign_exponent){
+                *out=z0;st->exceptions|=CM_EXT80_INEXACT;return 1;
+            }
+        }
+        return 0;
+    }
+    sy=y.significand;sx=x.significand;ey=effective_exp(y);ex=effective_exp(x);
+    while(!(sy&I80)){sy<<=1;--ey;}
+    while(!(sx&I80)){sx<<=1;--ex;}
+    swapped=ey>ex||(ey==ex&&sy>sx);
+    mode=xn?(swapped?2:3):(swapped?1:0);
+    for(i=0;i<sizeof(p)/sizeof(p[0]);++i){
+        if(atan2_ratio_enclosure(swapped?sx:sy,swapped?sy:sx,swapped?ex-ey:ey-ex,mode,p[i],&z0)){
+            *out=create(z0.significand,exponent80(z0),yn);
+            st->exceptions|=CM_EXT80_INEXACT;
+            if(!exponent80(z0)){st->exceptions|=CM_EXT80_UNDERFLOW;st->error=CM_EXT80_ERROR_RANGE;}
+            return 1;
+        }
+    }
+    return 0;
+}
+int cm_ext80_atan2(cm_ext80 y,cm_ext80 x,cm_ext80 *out){
+    cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return atan2_impl(y,x,out,&st);
+}
+
+/* Directed fixed-point square root via the integer restoring algorithm.
+ * Treat the input as an integer a and the radicand as a*2^frac. */
+static int inverse_sqrt_bound(uint32_t *out,const uint32_t *a,unsigned frac,int up){
+    uint32_t rem[L2_MAX_LIMBS]={0},trial[L2_MAX_LIMBS];unsigned k=frac/32u,n=k+1u,i,pos,pair,j;
+    if(frac>L2_MAX_FRACTION||(frac%32u))return 0;
+    memset(out,0,L2_MAX_LIMBS*sizeof(*out));
+    for(i=frac+1u;i;){
+        --i;pos=2u*i;pair=0;
+        for(j=0;j<2u;++j)if(pos+j>=frac&&pos+j-frac<32u*n)
+            pair|=l2_getbit(a,pos+j-frac)<<j;
+        e2_add(rem,rem,n);e2_add(rem,rem,n);rem[0]|=pair;
+        memcpy(trial,out,n*sizeof(*trial));e2_add(trial,trial,n);e2_add(trial,trial,n);trial[0]|=1u;
+        e2_add(out,out,n);
+        if(ex_compare(rem,trial,n)>=0){(void)ex_sub(rem,rem,trial,n);out[0]|=1u;}
+    }
+    if(up){for(i=0;i<n;++i)if(rem[i]){l2_inc(out,n);break;}}
+    return 1;
+}
+static void inverse_dyadic_bounds(uint32_t *lo,uint32_t *hi,uint64_t sig,int e,unsigned frac){
+    unsigned n=frac/32u+1u,i;int pos,sticky=0;
+    memset(lo,0,n*sizeof(*lo));
+    for(i=0;i<64u;++i)if((sig>>i)&1u){
+        pos=(int)frac+e-63+(int)i;
+        if(pos>=0)lo[(unsigned)pos/32u]|=UINT32_C(1)<<((unsigned)pos%32u);
+        else sticky=1;
+    }
+    memcpy(hi,lo,n*sizeof(*hi));if(sticky)l2_inc(hi,n);
+}
+/* Positive ratio in [0,1], using the same certified pi/4 bounds as atan2.
+ * Neither a rounded division nor a rounded binary80 square root is used. */
+static int inverse_acute_bounds(const uint32_t *tlo,const uint32_t *thi,unsigned frac,
+                                 uint32_t *lo,uint32_t *hi){
+    uint32_t half[L2_MAX_LIMBS]={0},one[L2_MAX_LIMBS]={0};
+    uint32_t a[L2_MAX_LIMBS],b[L2_MAX_LIMBS],num[L2_MAX_LIMBS],den[L2_MAX_LIMBS];
+    uint32_t al[L2_MAX_LIMBS],ah[L2_MAX_LIMBS],c0[L2_MAX_LIMBS],c1[L2_MAX_LIMBS];
+    unsigned k=frac/32u,n=k+1u;
+    one[k]=1u;half[k-1u]=UINT32_C(0x80000000);
+    if(ex_compare(thi,half,n)<=0)return atan_small_bounds(tlo,thi,frac,lo,hi);
+    if(!ex_sub(num,one,thi,n))return 0;
+    memcpy(den,one,n*sizeof(*den));e2_add(den,thi,n);
+    if(!ex_fraction(a,num,den,frac,0))return 0;
+    if(!ex_sub(num,one,tlo,n))return 0;
+    memcpy(den,one,n*sizeof(*den));e2_add(den,tlo,n);
+    if(!ex_fraction(b,num,den,frac,1))return 0;
+    if(!atan_small_bounds(a,b,frac,al,ah)||!atan2_pi_bounds(1u,frac,c0,c1))return 0;
+    return ex_sub(lo,c0,ah,n)&&ex_sub(hi,c1,al,n);
+}
+static int inverse_trig_enclosure(uint64_t sig,int e,int neg,int acos_mode,unsigned frac,cm_ext80 *out){
+    uint32_t xlo[L2_MAX_LIMBS],xhi[L2_MAX_LIMBS],slo[L2_MAX_LIMBS],shi[L2_MAX_LIMBS];
+    uint32_t a[L2_MAX_LIMBS],b[L2_MAX_LIMBS],rlo[L2_MAX_LIMBS],rhi[L2_MAX_LIMBS];
+    uint32_t tlo[L2_MAX_LIMBS],thi[L2_MAX_LIMBS],one[L2_MAX_LIMBS]={0};
+    uint32_t c0[L2_MAX_LIMBS],c1[L2_MAX_LIMBS],lo[L2_MAX_LIMBS],hi[L2_MAX_LIMBS];
+    unsigned k=frac/32u,n=k+1u;int swapped,mode;cm_ext80 z0,z1;
+    one[k]=1u;
+    inverse_dyadic_bounds(xlo,xhi,sig,e,frac);
+    e2_mul_shift(slo,xlo,xlo,k,0);e2_mul_shift(shi,xhi,xhi,k,1);
+    if(!ex_sub(a,one,shi,n)||!ex_sub(b,one,slo,n))return 0;
+    if(!inverse_sqrt_bound(rlo,a,frac,0)||!inverse_sqrt_bound(rhi,b,frac,1))return 0;
+    if(ex_compare(xhi,rlo,n)<=0)swapped=0;
+    else if(ex_compare(rhi,xlo,n)<=0)swapped=1;
+    else return 0; /* refine in the vicinity of 1/sqrt(2) */
+    if(!ex_fraction(tlo,swapped?rlo:xlo,swapped?xhi:rhi,frac,0)||
+       !ex_fraction(thi,swapped?rhi:xhi,swapped?xlo:rlo,frac,1))return 0;
+    if(!inverse_acute_bounds(tlo,thi,frac,lo,hi))return 0;
+    /* mode 0 = acute; 1 = pi/2-acute; 2 = pi/2+acute; 3 = pi-acute */
+    mode=acos_mode?(neg?(swapped?3:2):(swapped?0:1)):(swapped?1:0);
+    if(mode){
+        if(!atan2_pi_bounds(mode==3?4u:2u,frac,c0,c1))return 0;
+        if(mode==2){memcpy(a,c0,n*sizeof(*a));memcpy(b,c1,n*sizeof(*b));e2_add(a,lo,n);e2_add(b,hi,n);}
+        else if(!ex_sub(a,c0,hi,n)||!ex_sub(b,c1,lo,n))return 0;
+    }else{memcpy(a,lo,n*sizeof(*a));memcpy(b,hi,n*sizeof(*b));}
+    z0=l2_round(a,n,frac,!acos_mode&&neg);z1=l2_round(b,n,frac,!acos_mode&&neg);
+    if(z0.significand!=z1.significand||z0.sign_exponent!=z1.sign_exponent)return 0;
+    *out=z0;return 1;
+}
+static int inverse_trig_impl(cm_ext80 v,cm_ext80 *out,cm_ext80_status *st,int acos_mode){
+    static const unsigned p[]={160u,256u,512u,1024u};
+    uint64_t sig;int e,neg;unsigned factor=0,i;
+    uint32_t lo[L2_MAX_LIMBS],hi[L2_MAX_LIMBS];cm_ext80 z0,z1;
+    if(!out||!cm_ext80_valid(v))return 0;
+    if(is_nan80(v)){*out=v;return 1;}
+    neg=negative80(v);
+    if(!v.significand){if(!acos_mode){*out=v;return 1;}factor=2;}
+    else if(is_inf80(v)||exponent80(v)>BIAS80||
+            (exponent80(v)==BIAS80&&v.significand>I80)){
+        *out=invalid_nan80();st->exceptions=CM_EXT80_INVALID;st->error=CM_EXT80_ERROR_DOMAIN;return 1;
+    }else if(exponent80(v)==BIAS80){
+        if(acos_mode&&!neg){*out=create(0,0,0);return 1;}
+        factor=acos_mode?4u:2u;
+    }
+    if(factor){
+        for(i=0;i<sizeof(p)/sizeof(p[0]);++i){
+            if(!atan2_pi_bounds(factor,p[i],lo,hi))return 0;
+            z0=l2_round(lo,p[i]/32u+1u,p[i],!acos_mode&&neg);
+            z1=l2_round(hi,p[i]/32u+1u,p[i],!acos_mode&&neg);
+            if(z0.significand==z1.significand&&z0.sign_exponent==z1.sign_exponent){
+                *out=z0;st->exceptions=CM_EXT80_INEXACT;return 1;
+            }
+        }
+        return 0;
+    }
+    sig=v.significand;e=effective_exp(v);while(!(sig&I80)){sig<<=1;--e;}
+    /* asin(x)-x <= x^3/(3*(1-x*x)) for 0<x<2^-33; below half ulp. */
+    if(!acos_mode&&e<=-34){
+        *out=v;st->exceptions=CM_EXT80_INEXACT;
+        if(!exponent80(v)){st->exceptions|=CM_EXT80_UNDERFLOW;st->error=CM_EXT80_ERROR_RANGE;}
+        return 1;
+    }
+    for(i=0;i<sizeof(p)/sizeof(p[0]);++i)if(inverse_trig_enclosure(sig,e,neg,acos_mode,p[i],out)){
+        st->exceptions=CM_EXT80_INEXACT;return 1;
+    }
+    return 0;
+}
+int cm_ext80_asin(cm_ext80 v,cm_ext80 *out){
+    cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return inverse_trig_impl(v,out,&st,0);
+}
+int cm_ext80_acos(cm_ext80 v,cm_ext80 *out){
+    cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return inverse_trig_impl(v,out,&st,1);
+}
+
 /* The status contract is independent of libc and fenv. Validate only the
  * operands used by the selected operation; commit output/status together. */
 int cm_ext80_execute(enum cm_ext80_operation op,cm_ext80 a,cm_ext80 b,cm_ext80 c,int32_t n,cm_ext80 *out,cm_ext80_status *status){
@@ -1294,6 +1880,14 @@ int cm_ext80_execute(enum cm_ext80_operation op,cm_ext80 a,cm_ext80 b,cm_ext80 c
     case CM_EXT80_EXP:ok=exp_impl(a,&z,&st);break;
     case CM_EXT80_LOG1P:ok=log1p_impl(a,&z,&st);break;
     case CM_EXT80_EXPM1:ok=expm1_impl(a,&z,&st);break;
+    case CM_EXT80_TANH:ok=tanh_impl(a,&z,&st);break;
+    case CM_EXT80_SINH:ok=hyperbolic_impl(a,&z,&st,0);break;
+    case CM_EXT80_COSH:ok=hyperbolic_impl(a,&z,&st,1);break;
+    case CM_EXT80_ATANH:ok=atanh_impl(a,&z,&st);break;
+    case CM_EXT80_ATAN:ok=atan_impl(a,&z,&st);break;
+    case CM_EXT80_ATAN2:ok=atan2_impl(a,b,&z,&st);break;
+    case CM_EXT80_ASIN:ok=inverse_trig_impl(a,&z,&st,0);break;
+    case CM_EXT80_ACOS:ok=inverse_trig_impl(a,&z,&st,1);break;
     case CM_EXT80_FMOD:ok=cm_ext80_fmod(a,b,&z);break;
     case CM_EXT80_REMAINDER:ok=cm_ext80_remainder(a,b,&z);break;
     case CM_EXT80_CEILING:ok=cm_ext80_round_integral(a,CM_EXT80_CEIL,&z);break;
