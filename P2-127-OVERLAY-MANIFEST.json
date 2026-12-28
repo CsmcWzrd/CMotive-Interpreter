@@ -1,0 +1,72 @@
+{
+  "base_archive_sha256": "30acae83ad07a2f61f544027fe67a91c9c3ec51f4b9f9c5e300861d01ce5b9d0",
+  "changes": [
+    {
+      "path": "BUILDING.md",
+      "previous_sha256": "6370caa8a6e2cd74cd996865af03b6c807b1ce5705116f50247ce495223e934a",
+      "sha256": "320afd81b6b46f3b79605e50ff8a670969489dd661e286eacad0ec7e5f1bfd42"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "previous_sha256": "6f75934806d369633caf528c8361545d0e5e87c6a1e326a88abdff3079d59df5",
+      "sha256": "e44447004fa38c18910e078d0245fd11af7b1118827507be4441674ce4a9ecc6"
+    },
+    {
+      "path": "src/extended80.c",
+      "previous_sha256": "8aab70938f532e4a40e351298089d3186a51838f9e36a7172fc404f01a573b94",
+      "sha256": "3127006dedc5c1bff207857e3eb30b6132995c6648d0b33af409ce4e5000882d"
+    },
+    {
+      "path": "src/extended80.h",
+      "previous_sha256": "2fbbec18e8b80a233bd0755580f6258081c6cb7b3593b67681a84674645cb3f6",
+      "sha256": "a7d9b3f52bed5d600ff9bfd7331d0eab2f0b9ad4da057a50a4d71254e4a0672e"
+    },
+    {
+      "path": "src/extended80_trig_table.h",
+      "previous_sha256": null,
+      "sha256": "8931a70e2c44823a347bd94b79ebe706a8fb785d82e07cb4e9f29b67d606e435"
+    },
+    {
+      "path": "src/host_services.c",
+      "previous_sha256": "69c52d6c414058a53ef6b3ce549546c34b762b4d76ccb1cc5a0f7a1301423834",
+      "sha256": "7e0c4464a5363ecfad912fa93114c5edeb590ac77eb7083345ca3d750500978e"
+    },
+    {
+      "path": "tests/fixtures/extended80_trig_vectors.h",
+      "previous_sha256": null,
+      "sha256": "8c92194ef0307c3ab31ed8fefe5564b5b61796246959033d2d421e04afd09d99"
+    },
+    {
+      "path": "tests/generate_extended80_trig.py",
+      "previous_sha256": null,
+      "sha256": "a8d3b472569f3b9d1363037bd3fe52a9a797d520a45747a582f361515960bceb"
+    },
+    {
+      "path": "tests/test_extended80_trig.c",
+      "previous_sha256": null,
+      "sha256": "af3bc4acd8980f920c49a56b7549ea309ccd60234229b30ec6e52caa0f68c746"
+    },
+    {
+      "path": "tests/test_portable_extended.py",
+      "previous_sha256": "f0d1167237f76748b50ac15232d7608bbbeff837b21ea6dfc1b6b4900090427e",
+      "sha256": "c5f2d771812de39ae0453733bbff3627a0d46a8df40729802ab3e13d3c4715fa"
+    },
+    {
+      "path": "tests/test_portable_ldouble_host.c",
+      "previous_sha256": "0c4678d5daba8f13716b74192539b2cfa89367ec059d4a789600f2608efe5b67",
+      "sha256": "76d90b162bfbc0f06658a5b5989887902b2a6ef25ad609507c2fcf78e8e603ea"
+    },
+    {
+      "path": "tools/native_evidence.py",
+      "previous_sha256": "4971d5a4a432cfc6f51cdd4fd39a39da599b8828b64893df2899f84fd18a7c68",
+      "sha256": "29b97a2f6695ba93d2e60c98a34ae21871f08d9ff7a52f0aeb619b41523ffd7c"
+    },
+    {
+      "path": "tools/release_gate.py",
+      "previous_sha256": "18b28231dad70c7066dcb87d3d3b4234939861232b3be357f6bc7dd4e350e5f4",
+      "sha256": "45d6fc8afb8bb0012bfea30d28d760238315b78cd1d7dec1df70e9f0fa9ba26a"
+    }
+  ],
+  "new_source_fingerprint": "6075b03c0578baa16fe3b10b7e8422e1415c15ebe841d6d47cdab9352a2cefd3",
+  "new_test_fingerprint": "dc597cfac0914da1e2188af6fe0c6cc1236940dda8bde784b9f50e2c51b5cb91"
+}

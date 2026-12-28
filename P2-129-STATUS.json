@@ -1,0 +1,40 @@
+{
+  "iteration": "P2-129",
+  "source_base": "P2-127",
+  "production_ready": false,
+  "status": "SCOPED_DEFAULT_AND_EXPERIMENTAL_CORE_CANDIDATE_PASS",
+  "scope": "Native Linux x86_64 default/experimental core, not full provider/native target qualification",
+  "source_fingerprint": "8aafcb17c43becdd5d401734a4872138880db23ee03e082046706c2758e2db95",
+  "test_fingerprint": "5564cf251cb845c5d95bb4ee7faf091dfd431cd1849722e6f64fe437c69d7d11",
+  "validation": {
+    "certified_pow_input_pairs": 4940,
+    "exact_pow_checks": 9885,
+    "trig_power_sweep_inputs": 65658,
+    "trig_power_sweep_checks": 196974,
+    "experimental_core_ctests": 29,
+    "default_core_ctests": 27,
+    "host_gateway_checks": 178028,
+    "windows_host_independent_fixtures": 53,
+    "native_evidence_tests": 50,
+    "release_evidence_tests": 60,
+    "installed_relocated_pow_and_trig_smokes": "PASS",
+    "ld64_simulated_abi": "PASS",
+    "ld128_simulated_abi": "PASS",
+    "ubsan": "PASS",
+    "asan_ubsan_with_leak_detection_disabled": "PASS",
+    "lsan": "BLOCKED_BY_ENVIRONMENT_PTRACE"
+  },
+  "remaining_operations": [
+    "erf",
+    "erfc",
+    "tgamma",
+    "lgamma"
+  ],
+  "limitations": [
+    "Strict P125 exact P124 qualification remains separate.",
+    "No full-provider P129 build or strict release promotion credited.",
+    "No native Windows ARM64/x86/x64/ARM32, Linux ARM/x86, Unix/macOS result.",
+    "Bounded RNE only; whole-domain proof and alternate modes still open.",
+    "Strict LSan/race/reproducibility/signing outstanding."
+  ]
+}

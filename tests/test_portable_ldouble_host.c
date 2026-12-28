@@ -917,6 +917,54 @@ static void algebra_checks(void){
  CHECK(fetestexcept(FE_ALL_EXCEPT)==FE_DIVBYZERO&&errno==ERANGE);
  CHECK(!feclearexcept(FE_ALL_EXCEPT));cm_host_destroy(c);
 }
+static void trig_checks(void){
+ static const struct {cm_ext80 input,sin_result;unsigned sin_flags;enum cm_ext80_error sin_error;cm_ext80 cos_result;unsigned cos_flags;enum cm_ext80_error cos_error;cm_ext80 tan_result;unsigned tan_flags;enum cm_ext80_error tan_error;} vectors[]={
+#include "fixtures/extended80_trig_vectors.h"
+ };
+ cm_host_context *c=cm_host_create(NULL,NULL,NULL);cm_host_value a[1];
+ size_t j;CHECK(c!=NULL);
+ for(j=0;j<sizeof(vectors)/sizeof(vectors[0]);++j){
+   unsigned k;
+   a[0]=ext(vectors[j].input.significand,vectors[j].input.sign_exponent);
+   for(k=0;k<3u;++k){
+     unsigned flags=k==2u?vectors[j].tan_flags:k?vectors[j].cos_flags:vectors[j].sin_flags;
+     enum cm_ext80_error er=k==2u?vectors[j].tan_error:k?vectors[j].cos_error:vectors[j].sin_error;
+     cm_ext80 result=k==2u?vectors[j].tan_result:k?vectors[j].cos_result:vectors[j].sin_result;
+     int fe=0;
+     if(flags&CM_EXT80_INVALID)fe|=FE_INVALID;
+     if(flags&CM_EXT80_UNDERFLOW)fe|=FE_UNDERFLOW;
+     if(flags&CM_EXT80_INEXACT)fe|=FE_INEXACT;
+     CHECK(!feclearexcept(FE_ALL_EXCEPT));
+     eq(do_call(c,k==2u?"tan":k?"cos":"sin",a,1),result.significand,result.sign_exponent);
+     CHECK(fetestexcept(FE_ALL_EXCEPT)==fe);
+     CHECK(errno==(er==CM_EXT80_ERROR_RANGE?ERANGE:er==CM_EXT80_ERROR_DOMAIN?EDOM:0));
+   }
+ }
+ CHECK(!feclearexcept(FE_ALL_EXCEPT));cm_host_destroy(c);
+}
+static void pow_checks(void){
+ static const struct {cm_ext80 a,b,result;unsigned flags;enum cm_ext80_error error;} rows[]={
+#include "fixtures/extended80_pow_vectors.h"
+ };
+ cm_host_context *c=cm_host_create(NULL,NULL,NULL);cm_host_value a[2];
+ size_t j;CHECK(c!=NULL);
+ for(j=0;j<sizeof(rows)/sizeof(rows[0]);++j){
+   unsigned flags=rows[j].flags;
+   int fe=0;
+   a[0]=ext(rows[j].a.significand,rows[j].a.sign_exponent);
+   a[1]=ext(rows[j].b.significand,rows[j].b.sign_exponent);
+   if(flags&CM_EXT80_INVALID)fe|=FE_INVALID;
+   if(flags&CM_EXT80_DIVBYZERO)fe|=FE_DIVBYZERO;
+   if(flags&CM_EXT80_OVERFLOW)fe|=FE_OVERFLOW;
+   if(flags&CM_EXT80_UNDERFLOW)fe|=FE_UNDERFLOW;
+   if(flags&CM_EXT80_INEXACT)fe|=FE_INEXACT;
+   CHECK(!feclearexcept(FE_ALL_EXCEPT));
+   eq(do_call(c,"pow",a,2),rows[j].result.significand,rows[j].result.sign_exponent);
+   CHECK(fetestexcept(FE_ALL_EXCEPT)==fe);
+   CHECK(errno==(rows[j].error==CM_EXT80_ERROR_RANGE?ERANGE:rows[j].error==CM_EXT80_ERROR_DOMAIN?EDOM:0));
+ }
+ CHECK(!feclearexcept(FE_ALL_EXCEPT));cm_host_destroy(c);
+}
 static void format_checks(void) {
     FILE *output=tmpfile();cm_host_context *c;cm_host_value a[4],r;char text[128]={0},format_buffer[64],before[64];
     const char *expected="9007199254740993\n[   1.250] %\n0xa.000p-3";
@@ -975,9 +1023,11 @@ int main(void){
  eq(do_call(c,"pi",NULL,0),UINT64_C(0xc90fdaa22168c235),0x4000);
  eq(do_call(c,"e",NULL,0),UINT64_C(0xadf85458a2bb4a9b),0x4000);
  eq(do_call(c,"epsilon",NULL,0),I80,0x3fc0);eq(do_call(c,"min",NULL,0),I80,1);eq(do_call(c,"max",NULL,0),UINT64_MAX,0x7ffe);
- a[0]=ext(I80,0x3fff);reject(c,"sin",a,1,"not yet qualified");eq(do_call(c,"sqrt",a,1),I80,0x3fff);
+ a[0]=ext(I80,0x3fff);reject(c,"erf",a,1,"not yet qualified");eq(do_call(c,"sqrt",a,1),I80,0x3fff);
  status_checks();
  algebra_checks();
+ trig_checks();
+ pow_checks();
  format_checks();
  a[0].extended_wire.sign_exponent=0;a[0].extended_wire.significand=I80;
  reject(c,"to_bool",a,1,"canonical Ldouble argument");

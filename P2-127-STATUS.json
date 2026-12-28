@@ -1,0 +1,43 @@
+{
+  "iteration": "P2-127",
+  "source_base": "P2-124",
+  "production_ready": false,
+  "status": "SCOPED_EXPERIMENTAL_CORE_CANDIDATE_PASS",
+  "scope": "Native Linux x86_64 experimental core, not full provider/native target qualification",
+  "source_fingerprint": "6075b03c0578baa16fe3b10b7e8422e1415c15ebe841d6d47cdab9352a2cefd3",
+  "test_fingerprint": "dc597cfac0914da1e2188af6fe0c6cc1236940dda8bde784b9f50e2c51b5cb91",
+  "P126": {
+    "sine_cosine_pairs": 5924,
+    "exact_checks": 23716,
+    "ctests_passed": 28
+  },
+  "P127": {
+    "sin_cos_tan_triples": 5924,
+    "exact_checks": 35573,
+    "ctests_passed": 28,
+    "host_gateway_checks": 133566,
+    "windows_host_independent_fixtures": 53,
+    "native_evidence_tests": 50,
+    "release_evidence_tests": 60,
+    "installed_relocated_smoke": "PASS",
+    "ld64_simulated_abi": "PASS",
+    "ld128_simulated_abi": "PASS",
+    "ubsan": "PASS",
+    "asan_ubsan_with_leak_detection_disabled": "PASS",
+    "lsan": "BLOCKED_BY_ENVIRONMENT_PTRACE"
+  },
+  "remaining_operations": [
+    "pow",
+    "erf",
+    "erfc",
+    "tgamma",
+    "lgamma"
+  ],
+  "limitations": [
+    "Strict P125 exact P124 qualification is separate and not yet complete at this packet creation.",
+    "No full-provider P127 build or strict release promotion is credited.",
+    "No native Windows ARM64/x86/x64/ARM32, Linux ARM/x86, Unix/macOS result.",
+    "Bounded RNE only; whole-domain proof and alternate modes still open.",
+    "Strict LSan/race/reproducibility/signing outstanding."
+  ]
+}

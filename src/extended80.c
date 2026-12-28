@@ -1856,6 +1856,354 @@ int cm_ext80_acos(cm_ext80 v,cm_ext80 *out){
     cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return inverse_trig_impl(v,out,&st,1);
 }
 
+/* Portable sin/cos: reduce the full finite binary80 input with a certified
+ * 18432-bit floor of 2/pi (Payne-Hanek style). The product bounds differ
+ * by the original significand, so even max-exponent reduction retains
+ * > 2048 fractional guard bits. Refuse an uncertain integer/quadrant.
+ * Series on |r| <= pi/4 have outward integer bounds and alternating tails.
+ * Commit only matching RNE endpoints, never approximate via host libm. */
+#define TRIG_RECIP_BITS 18432u
+#define TRIG_RECIP_WORDS (TRIG_RECIP_BITS/32u)
+#define TRIG_PRODUCT_WORDS (TRIG_RECIP_WORDS+4u)
+static const uint32_t trig_recip[TRIG_RECIP_WORDS]={
+#include "extended80_trig_table.h"
+};
+static unsigned trig_bit(const uint32_t *a,unsigned bit){
+    return bit<TRIG_PRODUCT_WORDS*32u?l2_getbit(a,bit):0u;
+}
+static void trig_products(uint64_t sig,uint32_t *lo,uint32_t *hi){
+    unsigned i,j;uint32_t s[2]={(uint32_t)sig,(uint32_t)(sig>>32)};
+    memset(lo,0,TRIG_PRODUCT_WORDS*sizeof(*lo));
+    for(j=0;j<2u;++j){
+        uint64_t carry=0;
+        for(i=0;i<TRIG_RECIP_WORDS;++i){
+            uint64_t v=(uint64_t)trig_recip[i]*s[j]+lo[i+j]+carry;
+            lo[i+j]=(uint32_t)v;carry=v>>32;
+        }
+        lo[i+j]=(uint32_t)carry;
+    }
+    memcpy(hi,lo,TRIG_PRODUCT_WORDS*sizeof(*hi));
+    /* hi = sig*(floor(2^K * 2/pi)+1). */
+    {
+        uint64_t c=(uint64_t)hi[0]+s[0];
+        hi[0]=(uint32_t)c;c=(c>>32)+(uint64_t)hi[1]+s[1];
+        hi[1]=(uint32_t)c;c>>=32;
+        for(i=2u;c&&i<TRIG_PRODUCT_WORDS;++i){
+            c+=hi[i];hi[i]=(uint32_t)c;c>>=32;
+        }
+    }
+}
+static void trig_fraction(const uint32_t *a,unsigned point,unsigned frac,
+                          uint32_t *out,int upward){
+    unsigned i,n=frac/32u+1u;
+    memset(out,0,n*sizeof(*out));
+    /* point >= 2112 for all supported input exponents. */
+    for(i=0;i<frac;++i)
+        if(trig_bit(a,point-frac+i))out[i/32u]|=UINT32_C(1)<<(i%32u);
+    if(upward)
+        for(i=0;i<point-frac&&i<TRIG_PRODUCT_WORDS*32u;++i)
+            if(trig_bit(a,i)){l2_inc(out,n);break;}
+}
+static int trig_reduce(const uint32_t *lo,const uint32_t *hi,unsigned point,
+                       unsigned frac,uint32_t *anglelo,uint32_t *anglehi,
+                       unsigned *quadrant,int *negative){
+    unsigned i,k=frac/32u,n=k+1u,half;
+    uint32_t a[L2_MAX_LIMBS],b[L2_MAX_LIMBS],c[L2_MAX_LIMBS],d[L2_MAX_LIMBS];
+    uint32_t one[L2_MAX_LIMBS]={0};
+    /* The full integer part (not just its low two bits) must agree. */
+    for(i=point;i<TRIG_PRODUCT_WORDS*32u;++i)
+        if(trig_bit(lo,i)!=trig_bit(hi,i))return 0;
+    half=trig_bit(lo,point-1u);
+    if(half!=trig_bit(hi,point-1u))return 0;
+    *quadrant=(trig_bit(lo,point)+2u*trig_bit(lo,point+1u)+half)&3u;
+    *negative=(int)half;
+    trig_fraction(lo,point,frac,a,0);trig_fraction(hi,point,frac,b,1);
+    if(half){
+        one[k]=1u;
+        if(!ex_sub(c,one,b,n)||!ex_sub(d,one,a,n))return 0;
+        memcpy(a,c,n*sizeof(*a));memcpy(b,d,n*sizeof(*b));
+    }
+    if(!atan2_pi_bounds(2u,frac,c,d))return 0;
+    e2_mul_shift(anglelo,a,c,k,0);e2_mul_shift(anglehi,b,d,k,1);
+    return ex_compare(anglelo,anglehi,n)<=0;
+}
+static void trig_sub_clamp(uint32_t *a,const uint32_t *b,unsigned n){
+    if(ex_compare(a,b,n)<0)memset(a,0,n*sizeof(*a));
+    else (void)ex_sub(a,a,b,n);
+}
+static int trig_series(const uint32_t *a,const uint32_t *b,unsigned frac,
+                       int cosine,uint32_t *lo,uint32_t *hi){
+    unsigned k=frac/32u,n=k+1u,j;
+    uint32_t sl[L2_MAX_LIMBS],sh[L2_MAX_LIMBS],tl[L2_MAX_LIMBS],th[L2_MAX_LIMBS];
+    uint32_t one[L2_MAX_LIMBS]={0};
+    one[k]=1u;
+    e2_mul_shift(sl,a,a,k,0);e2_mul_shift(sh,b,b,k,1);
+    memcpy(lo,cosine?one:a,n*sizeof(*lo));memcpy(hi,cosine?one:b,n*sizeof(*hi));
+    memcpy(tl,lo,n*sizeof(*tl));memcpy(th,hi,n*sizeof(*th));
+    for(j=1;j<=frac+2u;++j){
+        unsigned div=(2u*j)*(cosine?2u*j-1u:2u*j+1u);
+        e2_mul_shift(tl,tl,sl,k,0);e2_mul_shift(th,th,sh,k,1);
+        e2_div_small(tl,n,div,0);e2_div_small(th,n,div,1);
+        if(j&1u){
+            trig_sub_clamp(lo,th,n);
+            if(!ex_sub(hi,hi,tl,n))return 0;
+        }else{e2_add(lo,tl,n);e2_add(hi,th,n);}
+        if(e2_at_most_one_unit(th,n)){
+            if(j&1u)l2_inc(hi,n);
+            else{
+                uint32_t unit[L2_MAX_LIMBS]={1};
+                trig_sub_clamp(lo,unit,n);
+            }
+            if(ex_compare(hi,one,n)>0)memcpy(hi,one,n*sizeof(*hi));
+            return ex_compare(lo,hi,n)<=0;
+        }
+    }
+    return 0;
+}
+/* Tangent uses the two unrounded reduced intervals. Normalize the upper
+ * quotient to <=1 using a common binary exponent, then outward-divide
+ * both endpoints. No rounded sine or cosine intermediate is used. */
+static int trig_ratio(const uint32_t *a,const uint32_t *b,unsigned frac,
+                      int reciprocal,cm_ext80 *z0,cm_ext80 *z1){
+    uint32_t sl[L2_MAX_LIMBS],sh[L2_MAX_LIMBS],cl[L2_MAX_LIMBS],ch[L2_MAX_LIMBS];
+    uint32_t lo[L2_MAX_LIMBS],hi[L2_MAX_LIMBS];
+    uint32_t *nl,*nh,*dl,*dh;
+    unsigned k=frac/32u,n=k+1u,i;int e=0;
+    if(!trig_series(a,b,frac,0,sl,sh)||!trig_series(a,b,frac,1,cl,ch))return 0;
+    nl=reciprocal?cl:sl;nh=reciprocal?ch:sh;
+    dl=reciprocal?sl:cl;dh=reciprocal?sh:ch;
+    for(i=0;i<n;++i)if(dl[i])break;
+    if(i==n)return 0;
+    while(ex_compare(nh,dl,n)>0){
+        /* A wide enclosure cannot be certified at this precision.
+         * Bound integer limbs before doubling (also for ex_fraction). */
+        if(dh[k]>=2u||e>=(int)frac+1)return 0;
+        e2_add(dl,dl,n);e2_add(dh,dh,n);++e;
+    }
+    if(!ex_fraction(lo,nl,dh,frac,0)||!ex_fraction(hi,nh,dl,frac,1))return 0;
+    *z0=e2_round_scaled(lo,n,frac,e);*z1=e2_round_scaled(hi,n,frac,e);
+    return 1;
+}
+static int trig_impl(cm_ext80 v,cm_ext80 *out,cm_ext80_status *st,int mode){
+    int cosine=mode==1;
+    static const unsigned precisions[]={160u,256u,512u,1024u};
+    uint32_t pl[TRIG_PRODUCT_WORDS],ph[TRIG_PRODUCT_WORDS];
+    uint32_t a[L2_MAX_LIMBS],b[L2_MAX_LIMBS],lo[L2_MAX_LIMBS],hi[L2_MAX_LIMBS];
+    unsigned p,i,q,n,point;int exp,rnegative,negative,series_cos;
+    cm_ext80 z0,z1;
+    if(!out||!cm_ext80_valid(v))return 0;
+    if(is_nan80(v)){*out=v;return 1;}
+    if(is_inf80(v)){
+        *out=invalid_nan80();st->exceptions=CM_EXT80_INVALID;st->error=CM_EXT80_ERROR_DOMAIN;return 1;
+    }
+    if(!v.significand){*out=cosine?create(I80,BIAS80,0):v;return 1;}
+    exp=effective_exp(v);
+    /* Small inputs: sin/tan round to input, cos to 1. These inequalities
+     * cover the smaller predecessor spacing of exact powers of two. */
+    if(exp<=-34){
+        *out=cosine?create(I80,BIAS80,0):v;st->exceptions=CM_EXT80_INEXACT;
+        if(!cosine&&!exponent80(v)){st->exceptions|=CM_EXT80_UNDERFLOW;st->error=CM_EXT80_ERROR_RANGE;}
+        return 1;
+    }
+    point=(unsigned)((int)TRIG_RECIP_BITS+63-exp);
+    trig_products(v.significand,pl,ph);
+    for(i=0;i<sizeof(precisions)/sizeof(precisions[0]);++i){
+        p=precisions[i];n=p/32u+1u;
+        if(!trig_reduce(pl,ph,point,p,a,b,&q,&rnegative))return 0;
+        if(mode==2){
+            negative=rnegative^(int)(q&1u)^negative80(v);
+            if(!trig_ratio(a,b,p,(int)(q&1u),&z0,&z1))continue;
+            if(negative){z0.sign_exponent|=S80;z1.sign_exponent|=S80;}
+        }else{
+        if(cosine){
+            series_cos=(q&1u)==0;
+            negative=q==2u||(q==1u&&!rnegative)||(q==3u&&rnegative);
+        }else{
+            series_cos=(q&1u)!=0;
+            negative=(q==3u||(q==0u&&rnegative)||(q==2u&&!rnegative))^negative80(v);
+        }
+        if(!trig_series(a,b,p,series_cos,lo,hi))continue;
+        z0=l2_round(lo,n,p,negative);z1=l2_round(hi,n,p,negative);
+        }
+        /* A nonzero rational argument cannot yield exactly zero. Do not
+         * infer a tiny nonzero result from a collapsed zero enclosure. */
+        if(z0.significand&&z0.significand==z1.significand&&z0.sign_exponent==z1.sign_exponent){
+            *out=z0;st->exceptions=CM_EXT80_INEXACT;return 1;
+        }
+    }
+    return 0;
+}
+int cm_ext80_sin(cm_ext80 v,cm_ext80 *out){
+    cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return trig_impl(v,out,&st,0);
+}
+int cm_ext80_cos(cm_ext80 v,cm_ext80 *out){
+    cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return trig_impl(v,out,&st,1);
+}
+int cm_ext80_tan(cm_ext80 v,cm_ext80 *out){
+    cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return trig_impl(v,out,&st,2);
+}
+
+/* Portable bounded RNE pow. Decompose exactly representable dyadics into
+ * odd integer and power of two. Resolve exact rational roots, exact
+ * dyadic results and halfway cases without a transcendental approximation.
+ * Other positive magnitudes use outward log2 * exact y and exp2 intervals.
+ * No rounded log2, host floating point, or rounded multiply intermediate. */
+static int pow_integer_kind(cm_ext80 y){
+    int e=effective_exp(y);
+    unsigned shift;
+    if(!y.significand)return 2; /* even */
+    if(is_inf80(y)||is_nan80(y)||e<0)return 0;
+    if(e>63)return 2;
+    shift=(unsigned)(63-e);
+    if(shift&&(y.significand&((UINT64_C(1)<<shift)-1u)))return 0;
+    return (y.significand>>shift)&1u?1:2;
+}
+static uint64_t pow_exact_sqrt(uint64_t m){
+    uint64_t r=0,c;int i;
+    for(i=31;i>=0;--i){
+        c=r|(UINT64_C(1)<<i);
+        if(c<=m/c)r=c;
+    }
+    return r*r==m?r:0;
+}
+static void pow_range(int small,int negative,cm_ext80 *out,cm_ext80_status *st){
+    *out=small?create(0,0,negative):infinity80(negative);
+    st->exceptions=(small?CM_EXT80_UNDERFLOW:CM_EXT80_OVERFLOW)|CM_EXT80_INEXACT;
+    st->error=CM_EXT80_ERROR_RANGE;
+}
+static void pow_status_range(cm_ext80_status *st){
+    if(st->exceptions&(CM_EXT80_UNDERFLOW|CM_EXT80_OVERFLOW))st->error=CM_EXT80_ERROR_RANGE;
+}
+/* Exact dyadic path, including a complete 128-bit odd integer. For
+ * non-dyadic real or very large odd powers, continue to the interval path. */
+static int pow_dyadic(cm_ext80 x,cm_ext80 y,int negative,cm_ext80 *out,cm_ext80_status *st){
+    uint64_t m=x.significand,n=y.significand;
+    int a=effective_exp(x)-63,b=effective_exp(y)-63;
+    int k,E;unsigned int i,count;
+    wide80 v={0,1},lo,hi;
+    while(!(m&1u)){m>>=1;++a;}
+    while(!(n&1u)){n>>=1;++b;}
+    if(b<0){
+        k=-b;
+        if(k>=15){if(a||m!=1u)return 0;}
+        else{
+            int d=1<<k;
+            if(a%d)return 0;
+            a/=d;
+        }
+        if(m!=1u){
+            if(k>=6)return 0;
+            while(k--){m=pow_exact_sqrt(m);if(!m)return 0;}
+        }
+        b=0;
+    }
+    /* If the root is a power of two, compute its *exact* final exponent.
+     * Bound before shifting a potentially enormous integer exponent. */
+    if(m==1u){
+        if(!a){*out=create(I80,BIAS80,negative);return 1;}
+        if(b>=15||n>(UINT64_C(32768)>>b)){
+            pow_range((a<0)^negative80(y),negative,out,st);return 1;
+        }
+        n<<=(unsigned)b;
+        if(n>UINT64_C(32768)/(unsigned)(a<0?-a:a)){
+            pow_range((a<0)^negative80(y),negative,out,st);return 1;
+        }
+        E=a*(int)n;if(negative80(y))E=-E;
+        if(E>BIAS80||E< -16445){pow_range(E<0,negative,out,st);return 1;}
+        if(E>=1-BIAS80)*out=create(I80,(unsigned)(E+BIAS80),negative);
+        else *out=create(UINT64_C(1)<<(unsigned)(E+16445),0,negative);
+        return 1;
+    }
+    if(negative80(y)||b>=7||n>(UINT64_C(127)>>b))return 0;
+    count=(unsigned)(n<<(unsigned)b);
+    for(i=0;i<count;++i){
+        lo=wide_mul(v.lo,m);hi=wide_mul(v.hi,m);
+        if(hi.hi||UINT64_MAX-hi.lo<lo.hi)return 0;
+        v.hi=lo.hi+hi.lo;v.lo=lo.lo;
+    }
+    E=a*(int)count+127;
+    while(!(v.hi&I80)){v=shift_left_one(v);--E;}
+    *out=normalize_round(v,E,negative,&st->exceptions);
+    pow_status_range(st);return 1;
+}
+static int pow_enclosure(uint64_t xs,int xe,uint64_t ys,int ye,int small,int negative,
+                         unsigned frac,cm_ext80 *out,cm_ext80_status *st){
+    uint32_t lo[L2_MAX_LIMBS],hi[L2_MAX_LIMBS],qlo[L2_MAX_LIMBS],qhi[L2_MAX_LIMBS];
+    uint32_t y[L2_MAX_LIMBS]={0},a[L2_MAX_LIMBS]={0},b[L2_MAX_LIMBS]={0};
+    uint32_t lnlo[L2_MAX_LIMBS]={0},lnhi[L2_MAX_LIMBS]={0},one[L2_MAX_LIMBS]={0};
+    unsigned k=frac/32u,n=k+1u,limit=small?16446u:16384u;int i,e;
+    cm_ext80 result;
+    if(!l2_bounds(xs,xe,frac,lo,hi))return 0;
+    atan_dyadic(y,ys,0,frac);
+    e2_mul_shift(qlo,lo,y,k,0);e2_mul_shift(qhi,hi,y,k,1);
+    if(ye<0){
+        ex_shift_right(lo,qlo,n,(unsigned)-ye,0);
+        ex_shift_right(hi,qhi,n,(unsigned)-ye,1);
+    }else{
+        memcpy(lo,qlo,n*sizeof(*lo));memcpy(hi,qhi,n*sizeof(*hi));
+        for(i=0;i<ye;++i){
+            if(lo[k]>=limit){pow_range(small,negative,out,st);return 1;}
+            if(hi[k]>=limit)return 0;
+            e2_add(lo,lo,n);e2_add(hi,hi,n);
+        }
+    }
+    if(lo[k]>=limit){pow_range(small,negative,out,st);return 1;}
+    if(hi[k]>=limit||lo[k]!=hi[k])return 0;
+    e=small?-(int)lo[k]-1:(int)lo[k];
+    lo[k]=hi[k]=0;one[k]=1u;
+    if(small){
+        if(!ex_sub(a,one,hi,n)||!ex_sub(b,one,lo,n))return 0;
+    }else{memcpy(a,lo,n*sizeof(*a));memcpy(b,hi,n*sizeof(*b));}
+    memcpy(lnlo,e2_ln2_floor+32u-k,k*sizeof(*lnlo));memcpy(lnhi,lnlo,n*sizeof(*lnhi));l2_inc(lnhi,n);
+    e2_mul_shift(lo,a,lnlo,k,0);e2_mul_shift(hi,b,lnhi,k,1);
+    if(!e2_residual_enclosure(lo,hi,e,frac,&result))return 0;
+    result.sign_exponent|=negative?S80:0u;*out=result;
+    st->exceptions=CM_EXT80_INEXACT;
+    if(is_inf80(result))st->exceptions|=CM_EXT80_OVERFLOW;
+    else if(!exponent80(result))st->exceptions|=CM_EXT80_UNDERFLOW;
+    pow_status_range(st);return 1;
+}
+static int pow_impl(cm_ext80 x,cm_ext80 y,cm_ext80 *out,cm_ext80_status *st){
+    static const unsigned p[]={160u,256u,512u,1024u};
+    cm_ext80 one=create(I80,BIAS80,0),ax=x;
+    uint64_t xs,ys;int kind,order,xneg,yn,negative,small,xe,ye;unsigned i;
+    if(!out||!cm_ext80_valid(x)||!cm_ext80_valid(y))return 0;
+    xneg=negative80(x);yn=negative80(y);
+    ax.sign_exponent&=E80;
+    if(!y.significand||(!xneg&&x.sign_exponent==BIAS80&&x.significand==I80)){
+        *out=one;return 1;
+    }
+    if(is_nan80(x)||is_nan80(y)){*out=is_nan80(x)?x:y;return 1;}
+    if(!cm_ext80_compare(ax,one,&order))return 0;
+    if(is_inf80(y)){
+        *out=order==0?one:((order<0)^yn)?create(0,0,0):infinity80(0);
+        return 1;
+    }
+    kind=pow_integer_kind(y);negative=xneg&&kind==1;
+    if(!x.significand){
+        *out=yn?infinity80(negative):create(0,0,negative);
+        if(yn){st->exceptions=CM_EXT80_DIVBYZERO;st->error=CM_EXT80_ERROR_RANGE;}
+        return 1;
+    }
+    if(is_inf80(x)){*out=yn?create(0,0,negative):infinity80(negative);return 1;}
+    if(xneg&&!kind){*out=invalid_nan80();st->exceptions=CM_EXT80_INVALID;st->error=CM_EXT80_ERROR_DOMAIN;return 1;}
+    if(order==0){*out=create(I80,BIAS80,negative);return 1;}
+    if(pow_dyadic(ax,y,negative,out,st))return 1;
+    xs=ax.significand;ys=y.significand;xe=effective_exp(ax);ye=effective_exp(y);
+    while(!(xs&I80)){xs<<=1;--xe;}while(!(ys&I80)){ys<<=1;--ye;}
+    small=(order<0)^yn;
+    /* Nearest nonunit binary80 magnitude has |log2(x)| > 2^-64.
+     * Every finite binary80 magnitude has |log2(x)| < 2^15. */
+    if(ye>=80){pow_range(small,negative,out,st);return 1;}
+    if(ye<=-81){*out=create(I80,BIAS80,negative);st->exceptions=CM_EXT80_INEXACT;return 1;}
+    for(i=0;i<sizeof(p)/sizeof(p[0]);++i)
+        if(pow_enclosure(xs,xe,ys,ye,small,negative,p[i],out,st))return 1;
+    return 0;
+}
+int cm_ext80_pow(cm_ext80 x,cm_ext80 y,cm_ext80 *out){
+    cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return pow_impl(x,y,out,&st);
+}
+
 /* The status contract is independent of libc and fenv. Validate only the
  * operands used by the selected operation; commit output/status together. */
 int cm_ext80_execute(enum cm_ext80_operation op,cm_ext80 a,cm_ext80 b,cm_ext80 c,int32_t n,cm_ext80 *out,cm_ext80_status *status){
@@ -1888,6 +2236,10 @@ int cm_ext80_execute(enum cm_ext80_operation op,cm_ext80 a,cm_ext80 b,cm_ext80 c
     case CM_EXT80_ATAN2:ok=atan2_impl(a,b,&z,&st);break;
     case CM_EXT80_ASIN:ok=inverse_trig_impl(a,&z,&st,0);break;
     case CM_EXT80_ACOS:ok=inverse_trig_impl(a,&z,&st,1);break;
+    case CM_EXT80_SIN:ok=trig_impl(a,&z,&st,0);break;
+    case CM_EXT80_COS:ok=trig_impl(a,&z,&st,1);break;
+    case CM_EXT80_TAN:ok=trig_impl(a,&z,&st,2);break;
+    case CM_EXT80_POW:ok=pow_impl(a,b,&z,&st);break;
     case CM_EXT80_FMOD:ok=cm_ext80_fmod(a,b,&z);break;
     case CM_EXT80_REMAINDER:ok=cm_ext80_remainder(a,b,&z);break;
     case CM_EXT80_CEILING:ok=cm_ext80_round_integral(a,CM_EXT80_CEIL,&z);break;

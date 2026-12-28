@@ -1,0 +1,62 @@
+{
+  "base_archive_sha256": "6366371fa98d08292eb35b0a739b0ec191ca20604c2223cd3130b81d4481c937",
+  "changes": [
+    {
+      "path": "BUILDING.md",
+      "previous_sha256": "320afd81b6b46f3b79605e50ff8a670969489dd661e286eacad0ec7e5f1bfd42",
+      "sha256": "b7e23e184d5a6685bae0464c944d2df0d57cc11faa29d5a4b6a9016cad29174a"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "previous_sha256": "e44447004fa38c18910e078d0245fd11af7b1118827507be4441674ce4a9ecc6",
+      "sha256": "631f782c2582583e296ca5f38741d477bcf9c29e09f224c86905c07161d08765"
+    },
+    {
+      "path": "src/extended80.c",
+      "previous_sha256": "3127006dedc5c1bff207857e3eb30b6132995c6648d0b33af409ce4e5000882d",
+      "sha256": "39022ae57dd3506b5e0635848f1ba1d3b4cfe6ea9b4da67fa2d3d26318384d27"
+    },
+    {
+      "path": "src/extended80.h",
+      "previous_sha256": "a7d9b3f52bed5d600ff9bfd7331d0eab2f0b9ad4da057a50a4d71254e4a0672e",
+      "sha256": "21c99e0f9a61c6de9cfac2c3589d3c5eb674e664d5383f973b29c8d4735fc4f9"
+    },
+    {
+      "path": "src/host_services.c",
+      "previous_sha256": "7e0c4464a5363ecfad912fa93114c5edeb590ac77eb7083345ca3d750500978e",
+      "sha256": "5571d361c1f8076b4e5c2ec6fdaecc3ae3045e28af54ae0f46f8ee3c11aff160"
+    },
+    {
+      "path": "tests/fixtures/extended80_pow_vectors.h",
+      "previous_sha256": null,
+      "sha256": "892ef2affbcc2e86d63e2a60b28ae74e5c914be4e762156577c48f69bbb57c9d"
+    },
+    {
+      "path": "tests/generate_extended80_pow.py",
+      "previous_sha256": null,
+      "sha256": "4e49bd8219b959448e67340a3682d48409c83b7d44cb1c9f9f3f1bd4c1f86109"
+    },
+    {
+      "path": "tests/test_extended80_pow.c",
+      "previous_sha256": null,
+      "sha256": "2081381ed35aea3123c1843c629e78637c09151e134e31d70f8990e90eff6ffd"
+    },
+    {
+      "path": "tests/test_portable_extended.py",
+      "previous_sha256": "c5f2d771812de39ae0453733bbff3627a0d46a8df40729802ab3e13d3c4715fa",
+      "sha256": "9b4cb52defcf908e36c51a4c34ea63f0f7918f5c8ee552a0dc0b8ea16bf649e2"
+    },
+    {
+      "path": "tests/test_portable_ldouble_host.c",
+      "previous_sha256": "76d90b162bfbc0f06658a5b5989887902b2a6ef25ad609507c2fcf78e8e603ea",
+      "sha256": "aa68eb4707ef2d997e949b852529e468ad3163dd87ebcf88c106ae0be222dd0a"
+    },
+    {
+      "path": "tools/native_evidence.py",
+      "previous_sha256": "29b97a2f6695ba93d2e60c98a34ae21871f08d9ff7a52f0aeb619b41523ffd7c",
+      "sha256": "18f9393a6fa226abc6c4dff03c0a96e31863046734afaf1da6812263c0c13a89"
+    }
+  ],
+  "new_source_fingerprint": "8aafcb17c43becdd5d401734a4872138880db23ee03e082046706c2758e2db95",
+  "new_test_fingerprint": "5564cf251cb845c5d95bb4ee7faf091dfd431cd1849722e6f64fe437c69d7d11"
+}

@@ -75,10 +75,30 @@ Int32 main () {
   If (!isinfl(hypotl(maxl(),maxl())) || !isinfl(hypotl(sqrtl(-1.0L),exp2l(16384.0L)))) { Return 5; }
   Return 0;
 }''')
+    def test_certified_sine_cosine_tangent_full_range(self):
+        self.run_cmotive('''Plugin Sys::MathExtended;
+Int32 main () {
+  If (sinl(1.0L) != 0xd76aa47848677021p-64L || cosl(1.0L) != 0x8a51407da8345c92p-64L) { Return 1; }
+  If (sinl(maxl()) != 0xfdfd9d4b6d0e5f7cp-64L || cosl(maxl()) != -0x800bbd0061d4f543p-66L) { Return 2; }
+  If (tanl(1.0L) != 0xc75922e5f71d2dc5p-63L || tanl(maxl()) != -0xfde654994ce86fdbp-61L) { Return 5; }
+  If (!signbitl(sinl(-0.0L)) || cosl(-0.0L) != 1.0L || sinl(0x1p-16445L) != 0x1p-16445L) { Return 3; }
+  If (!isnanl(sinl(exp2l(16384.0L))) || !isnanl(cosl(exp2l(16384.0L)))) { Return 4; }
+  Return 0;
+}''')
+    def test_certified_portable_pow(self):
+        self.run_cmotive('''Plugin Sys::MathExtended;
+Int32 main () {
+  If (powl(9.0L, 0.5L) != 3.0L || powl(81.0L, 0.25L) != 3.0L || powl(-3.0L, 3.0L) != -27.0L) { Return 1; }
+  If (powl(2.0L, 0.5L) != 0xb504f333f9de6484p-63L) { Return 2; }
+  If (powl(2.0L, -16445.0L) != 0x1p-16445L || powl(2.0L, -16446.0L) != 0.0L) { Return 3; }
+  If (!isinfl(powl(2.0L, 16384.0L)) || !isnanl(powl(-3.0L, 0.5L))) { Return 4; }
+  If (!signbitl(powl(-0.0L, 3.0L)) || powl(1.0L, sqrtl(-1.0L)) != 1.0L) { Return 5; }
+  Return 0;
+}''')
     def test_explicit_unsupported_services_and_recovery(self):
         self.run_cmotive('''Plugin Sys::MathExtended;
 Int32 main () {
-  caught : Boolean = False; Try { value : Ldouble = sinl(1.0L); } Catchall { caught = True; }
+  caught : Boolean = False; Try { value : Ldouble = erfl(1.0L); } Catchall { caught = True; }
   If (!caught) { Return 1; }
   caught = False; Try { value : Ldouble = 1.0L / -0.0L; } Catchall { caught = True; }
   If (!caught || (Int)(9007199254740993.0L + 1.0L) != 9007199254740994) { Return 2; }

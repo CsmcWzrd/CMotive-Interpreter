@@ -316,3 +316,26 @@ Bounded RNE atan2(y,x) preserves exact dyadic ratios, including signed zero, inf
 ### Experimental portable asin and acos
 
 Bounded RNE asin/acos use outward integer-restoring square-root intervals for 1-x*x, exact dyadic inputs and interval inverse tangent; no rounded division or binary80 square root precedes the final rounding. Domain errors, endpoints, NaN, signed zero, subnormals and the 1/sqrt(2) switching boundary have independent rational vectors. No full-domain, non-RNE or native platform qualification is claimed; unresolved enclosures fail closed.
+
+### Experimental portable circular trigonometry (P2-127 candidate)
+
+The opt-in portable binary80 implementation now includes bounded RNE
+`sinl`, `cosl` and `tanl` using certified large-argument reduction, outward
+fixed-point intervals and a single final binary80 rounding. Unsupported
+or uncertain arguments fail closed; no host `double` fallback is permitted.
+Run `python3 tests/generate_extended80_trig.py --check` to independently
+certify the embedded reciprocal table and replay the exact wire oracles.
+See P2-127-README.md and P2-127-STATUS.json for executed scope and remaining
+qualification requirements. Native Windows/ARM/Unix/macOS and full provider
+qualification remain separate gates.
+
+### Experimental portable power (P2-129 candidate)
+
+`powl` now uses a certified bounded portable binary80 RNE implementation.
+Exact dyadic roots, powers and rounding boundaries use integer
+factorization; other supported cases multiply unrounded logarithm
+intervals by the exact exponent before an outward residual exponential.
+Uncertain arguments fail closed rather than substituting host double or a
+rounded intermediate. Replay the independent references using
+`python3 tests/generate_extended80_pow.py --check`. See
+P2-129-README.md and P2-129-STATUS.json for actual executed scope.

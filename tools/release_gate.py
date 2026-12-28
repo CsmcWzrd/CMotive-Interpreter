@@ -55,6 +55,7 @@ BINARY80_SNAPSHOT_INPUTS = (
     'src/host_services.h',
     'src/host_extended.c',
     'src/extended80.c',
+    'src/extended80_trig_table.h',
     'src/extended80_parse.c',
     'src/extended80_decimal.c',
     'src/extended80_hex.c',
