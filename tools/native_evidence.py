@@ -816,6 +816,11 @@ def dependency_sources(root):
         profile_path = safe_path(root, (base / "backend-profiles.json").as_posix())
         profile = json.loads(profile_path.read_text(encoding="utf-8"))
         providers = profile.get("providers", [])
+        targets = ["linux-x86_64", "linux-aarch64"]
+        if ("native_targets" in lock or "native_targets" in profile) and (
+                lock.get("target") != "linux-x86_64" or
+                lock.get("native_targets") != targets or profile.get("native_targets") != targets):
+            raise ValueError("The backend native target contract differs from the source lock")
         if (profile.get("format") != 1 or profile.get("target") != "linux-x86_64" or
                 not isinstance(providers, list) or
                 [p.get("name") for p in providers if isinstance(p, dict)] != ["libxml2", "pcre2", "icu"] or len(providers) != 3):

@@ -1,0 +1,148 @@
+--- a/compilers/imcc/symreg.c
++++ b/compilers/imcc/symreg.c
+@@ -794,21 +794,16 @@
+ 
+ */
+ 
+-PARROT_WARN_UNUSED_RESULT
+-static int
+-int_overflows(ARGIN(const SymReg *r))
+-{
+-    ASSERT_ARGS(int_overflows)
+-    int base;
+-    const char *digits;
+-
+-    if (r->type & VT_CONSTP)
+-        r = r->reg;
+-
+-    /* Refactor this code to hoist common from functionality between
+-     * this function and IMCC_int_from_reg in pbc.c */
+-    digits = r->name;
+-    base   = 10;
++/* Parse against the configured VM integer width, not host C long (LLP64).
++ * Decimal constants are signed; explicit base prefixes retain their full
++ * unsigned bit-pattern semantics. Return nonzero for invalid/out-of-range
++ * input and leave the output untouched on failure. */
++int
++IMCC_parse_integer_literal(const char *digits, INTVAL *out)
++{
++    int base = 10;
++    char *end;
++    INTVAL result;
+ 
+     if (digits[0] == '0') {
+         switch (toupper((unsigned char)digits[1])) {
+@@ -820,13 +815,41 @@
+     }
+ 
+     errno = 0;
+-
+-    if (base == 10)
+-        (void)strtol(digits, NULL, base);
+-    else
+-        (void)strtoul(digits + 2, NULL, base);
+-
+-    return errno ? 1 : 0;
++    if (base == 10) {
++        const long long value = strtoll(digits, &end, base);
++        if (errno || end == digits || *end
++                || value < PARROT_INTVAL_MIN || value > PARROT_INTVAL_MAX)
++            return 1;
++        result = (INTVAL)value;
++    }
++    else {
++        const char *first = digits + 2;
++        const unsigned long long value = strtoull(first, &end, base);
++        const UINTVAL max_unsigned = (UINTVAL)~(UINTVAL)0;
++        if (errno || end == first || *end || *first == '-' || *first == '+'
++                || value > max_unsigned)
++            return 1;
++        /* Avoid implementation-defined unsigned-to-signed narrowing. */
++        if (value <= (UINTVAL)PARROT_INTVAL_MAX)
++            result = (INTVAL)value;
++        else
++            result = -(INTVAL)(max_unsigned - (UINTVAL)value) - 1;
++    }
++    *out = result;
++    return 0;
++}
++
++PARROT_WARN_UNUSED_RESULT
++static int
++int_overflows(ARGIN(const SymReg *r))
++{
++    ASSERT_ARGS(int_overflows)
++    INTVAL value;
++
++    if (r->type & VT_CONSTP)
++        r = r->reg;
++
++    return IMCC_parse_integer_literal(r->name, &value);
+ }
+ 
+ /*
+--- a/compilers/imcc/symreg.h
++++ b/compilers/imcc/symreg.h
+@@ -127,6 +127,9 @@
+ 
+ /* functions */
+ 
++/* Shared by constant classification and bytecode emission. */
++int IMCC_parse_integer_literal(const char *digits, INTVAL *out);
++
+ /* HEADERIZER BEGIN: compilers/imcc/symreg.c */
+ /* Don't modify between HEADERIZER BEGIN / HEADERIZER END.  Your changes will be lost. */
+ 
+--- a/compilers/imcc/pbc.c
++++ b/compilers/imcc/pbc.c
+@@ -1868,7 +1868,7 @@
+                 break;
+               case 'I':                       /* P[;42;..] */
+                 /* int constant */
+-                Parrot_key_set_integer(imcc->interp, tail, atol(r->name));
++                Parrot_key_set_integer(imcc->interp, tail, IMCC_int_from_reg(imcc, r));
+                 break;
+               default:
+                 IMCC_fatal(imcc, 1, "build_key: unknown set\n");
+@@ -1919,39 +1919,12 @@
+ IMCC_int_from_reg(ARGMOD(imc_info_t * imcc), ARGIN(const SymReg *r))
+ {
+     ASSERT_ARGS(IMCC_int_from_reg)
+-    INTVAL i;
+-    const char *digits;
+-    int base;
++    INTVAL i = 0;
+ 
+     if (r->type & VT_CONSTP)
+         r = r->reg;
+ 
+-    digits = r->name;
+-    base   = 10;
+-    errno  = 0;
+-
+-    if (digits[0] == '0') {
+-        switch (toupper((unsigned char)digits[1])) {
+-            case 'B': base =  2; break;
+-            case 'O': base =  8; break;
+-            case 'X': base = 16; break;
+-            default: break;
+-        }
+-    }
+-
+-    if (base == 10) {
+-        i = strtol(digits, NULL, base);
+-    }
+-    else {
+-        i = strtoul(digits + 2, NULL, base);
+-    }
+-
+-    /*
+-     * TODO
+-     * - is this portable?
+-     * - there are some more atol()s in this file
+-     */
+-    if (errno == ERANGE)
++    if (IMCC_parse_integer_literal(r->name, &i))
+         IMCC_fatal(imcc, 1, "add_1_const:" "Integer overflow '%s'", r->name);
+ 
+     return i;

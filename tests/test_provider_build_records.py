@@ -27,6 +27,8 @@ sys.path.insert(0, str(ROOT / "3rd_party"))
 import backend_providers as backend
 import curl_patch as curl
 import relocate
+# Include the dual-native-target guard suite in the existing strict provider suite.
+from test_native_provider_targets import NativeTargetTests
 
 
 FEATURES = {
@@ -93,6 +95,7 @@ class BackendFixture:
                 write(self.base / name, "SYNTHETIC NOTICE; not a distributable provider\n")
         write(self.base / "lock.json", {"libraries": libraries})
         profile = read(ROOT / "3rd_party/backend-profiles.json")
+        profile.pop("native_targets", None)  # legacy synthetic lifecycle fixture
         profile["providers"] = self.providers
         write(self.base / "backend-profiles.json", profile)
         tool_dir = self.base / "fixture-tools"

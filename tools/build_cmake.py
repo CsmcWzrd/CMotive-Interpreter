@@ -374,8 +374,9 @@ def network_sdk(args, run, system, arch):
     if args.network_prefix:
         return require_path(args.network_prefix, "private network SDK", True)
     # Do not auto-reuse a stale SDK from a different host; CMake verifies the explicit prefix.
-    w.require(system == "Linux" and arch == "x64",
-              "Automatic full network SDK source preparation is Linux x64 only. On other Linux architectures supply a matching verified --network-prefix.")
+    w.require(system == "Linux" and (arch == "x64" or
+              (arch == "arm64" and args.native_provider_build_tools)),
+              "Full provider source preparation requires Linux x64 or opt-in native ARM64 tools. Other architectures require a matching verified --network-prefix.")
     from network_build import source_inputs
     dest = run.directory / "dependencies"
     for p in source_inputs(ROOT):
@@ -401,12 +402,13 @@ def unix_build(args):
     w.require(profile != "full" or system == "Linux",
               "Full private provider recipes are Linux-specific; no automatic core fallback for --profile full.")
     if profile == "full" and not args.network_prefix:
-        w.require(arch == "x64", "For full Linux ARM/x86 supply a matching source-built --network-prefix; otherwise use explicit --profile core.")
+        w.require(arch == "x64" or (arch == "arm64" and args.native_provider_build_tools),
+                  "For full Linux ARM64 opt in to --native-provider-build-tools; other ARM/x86 targets need a matching source-built --network-prefix.")
     w.require(not args.allow_linux_lzma_abi_shim or (system == "Linux" and not any(
         (args.xz_archive, args.xz_sha256, args.lzma_include, args.lzma_library, args.lzma_runtime, args.lzma_static))),
         "The Linux ABI shim is diagnostic-only and cannot be combined with a supplied liblzma SDK.")
-    w.require(not args.native_provider_build_tools or (system == "Linux" and arch == "x64" and profile == "full" and not args.network_prefix),
-              "--native-provider-build-tools needs a fresh Linux x64 full provider build.")
+    w.require(not args.native_provider_build_tools or (system == "Linux" and arch in ("x64", "arm64") and profile == "full" and not args.network_prefix),
+              "--native-provider-build-tools needs a fresh Linux x64 or ARM64 full provider build.")
     w.require(not args.with_apache or (system == "Linux" and arch == "x64" and profile == "full" and not args.network_prefix),
               "--with-apache needs the native Linux x64 full source-build profile (no prebuilt network SDK).")
     if profile == "core":
@@ -544,7 +546,7 @@ def parse(argv=None):
     unix.add_argument("--offline", action="store_true", help="Use only local checksum-verified XZ source when automatically preparing liblzma")
     unix.add_argument("--system-lzma", action="store_true", help="Use the host system liblzma development SDK instead of the pinned private source build (not macOS)")
     unix.add_argument("--allow-linux-lzma-abi-shim", action="store_true", help="Explicit Linux diagnostic without SDK headers; never production qualification")
-    unix.add_argument("--native-provider-build-tools", action="store_true", help="Experimental native CMake/CTest and source-built patchelf for fresh Linux x64 full provider build")
+    unix.add_argument("--native-provider-build-tools", action="store_true", help="Experimental native CMake/CTest and source-built patchelf for fresh Linux x64 or ARM64 full provider build")
     unix.add_argument("--with-apache", action="store_true", help="Also build pinned Apache server/module with fresh full Linux x64 dependencies")
     for p in (win, unix):
         p.add_argument("--experimental-portable-ldouble", action="store_true", help="Opt into incomplete portable binary80; not production qualification")

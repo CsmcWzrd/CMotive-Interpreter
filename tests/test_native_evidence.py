@@ -934,6 +934,22 @@ class NativeEvidenceTests(unittest.TestCase):
                     else: command["command"].append("Checks.test_one")
                     self.rejected(changed)
 
+    def test_dual_native_provider_contract_in_retained_source(self):
+        root, _, _ = self.backend_source_bundle("dual-provider-source")
+        base = root / "3rd_party"
+        lock = json.loads((base / "lock.json").read_text())
+        profile = json.loads((base / "backend-profiles.json").read_text())
+        targets = ["linux-x86_64", "linux-aarch64"]
+        lock.update(target="linux-x86_64", native_targets=targets)
+        profile["native_targets"] = targets
+        self.fixture.write_json(base / "lock.json", lock)
+        self.fixture.write_json(base / "backend-profiles.json", profile)
+        self.assertEqual(native.dependency_sources(root)["libraries"], ["icu", "libxml2", "pcre2"])
+        profile["native_targets"] = ["linux-aarch64"]
+        self.fixture.write_json(base / "backend-profiles.json", profile)
+        with self.assertRaisesRegex(ValueError, "native target contract"):
+            native.dependency_sources(root)
+
     def test_backend_native_suite_raw_failure_overrides_pass_record(self):
         self.assertEqual(self.errors(), [])
         for name in ("xml", "regex", "unicode"):

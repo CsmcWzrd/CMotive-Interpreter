@@ -114,14 +114,23 @@ class BuildLauncherTests(unittest.TestCase):
                 b.unix_build(b.parse(["unix", "--profile", "full"]))
             prog.assert_not_called()
 
-    def test_native_provider_tools_require_fresh_full_linux_x64(self):
+    def test_native_provider_tools_require_fresh_full_linux_native_target(self):
         for system, arch, argv in (("Linux","x64",["--profile","core"]),
                                    ("Linux","x64",["--profile","full","--network-prefix","sdk"]),
                                    ("Linux","arm64",["--profile","full","--network-prefix","sdk"])):
             with self.subTest(system=system,arch=arch,argv=argv), patch.object(b,"unix_host",return_value=(system,arch)), patch.object(b,"program") as prog:
-                with self.assertRaisesRegex(ValueError,"fresh Linux x64 full"):
+                with self.assertRaisesRegex(ValueError,"fresh Linux x64 or ARM64 full"):
                     b.unix_build(b.parse(["unix","--native-provider-build-tools",*argv]))
                 prog.assert_not_called()
+
+    def test_arm64_full_source_build_is_opt_in(self):
+        with patch.object(b, "unix_host", return_value=("Linux", "arm64")), patch.object(b, "program", side_effect=RuntimeError("reached native tools")) as prog:
+            with self.assertRaisesRegex(ValueError,"opt in"):
+                b.unix_build(b.parse(["unix","--profile","full"]))
+            prog.assert_not_called()
+            with self.assertRaisesRegex(RuntimeError,"reached native tools"):
+                b.unix_build(b.parse(["unix","--profile","full","--native-provider-build-tools"]))
+            prog.assert_called_once()
 
     def test_native_provider_tool_selection_forwarded_to_isolated_recipe(self):
         import network_build
@@ -133,7 +142,10 @@ class BuildLauncherTests(unittest.TestCase):
                 def run(self,argv): self.commands.append(argv)
             run=Run()
             with patch.object(b,"ROOT",root),patch.object(network_build,"source_inputs",return_value=[src]),patch.object(b,"program",side_effect=lambda name: Path("/native/bin/cmake" if name == "cmake" else "/native/bin/cc")):
-                got=b.network_sdk(b.parse(["unix","--profile","full","--native-provider-build-tools","--cc","clang"]),run,"Linux","x64")
+                for arch in ("x64", "arm64"):
+                    got=b.network_sdk(b.parse(["unix","--profile","full","--native-provider-build-tools","--cc","clang"]),run,"Linux",arch)
+            self.assertEqual(len(run.commands),2)
+            self.assertEqual(run.commands[0],run.commands[1])
             self.assertEqual(got,root/"private/dependencies/3rd_party/install")
             self.assertEqual(run.commands[-1][2:4],["--cc",Path("/native/bin/cc")])
             self.assertEqual(run.commands[-1][-3:],["--native-build-tools","--cmake-executable",Path("/native/bin/cmake")])

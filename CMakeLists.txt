@@ -252,7 +252,7 @@ if(NOT CMOTIVE_WINDOWS_COMPILE_ONLY)
 set(CMOTIVE_TOOL_IMAGES "${CMAKE_BINARY_DIR}/libexec/CMotive.exz" "${CMAKE_BINARY_DIR}/libexec/CMotiveBCC.exz")
 add_custom_command(OUTPUT ${CMOTIVE_TOOL_IMAGES}
     COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_BINARY_DIR}/libexec"
-    COMMAND $<TARGET_FILE:build-tool-images> "${CMAKE_BINARY_DIR}/libexec"
+    COMMAND build-tool-images "${CMAKE_BINARY_DIR}/libexec"
     DEPENDS build-tool-images VERBATIM)
 add_custom_target(cmotive_tool_images ALL DEPENDS ${CMOTIVE_TOOL_IMAGES})
 add_dependencies(CMotive cmotive_tool_images)
@@ -275,7 +275,7 @@ foreach(module CMotiveAndObjective Sys SysSTL)
     set(module_image "${CMAKE_BINARY_DIR}/stdlib/${module}.exz")
     add_custom_command(OUTPUT "${module_image}"
         COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_BINARY_DIR}/stdlib"
-        COMMAND $<TARGET_FILE:CMotiveBCC> "${CMAKE_CURRENT_SOURCE_DIR}/stdlib/${module}.CMOT"
+        COMMAND CMotiveBCC "${CMAKE_CURRENT_SOURCE_DIR}/stdlib/${module}.CMOT"
             -I "${CMAKE_CURRENT_SOURCE_DIR}/stdlib/include" --library --module "${module}" -o "${module_image}"
         DEPENDS CMotiveBCC "${CMAKE_CURRENT_SOURCE_DIR}/stdlib/${module}.CMOT" ${CMOTIVE_STDLIB_HEADERS}
         VERBATIM)
@@ -347,6 +347,9 @@ if(CMOTIVE_ENABLE_TESTS)
             --platform-binary "$<TARGET_FILE:test_platform>")
         add_test(NAME parrot_integer_opcodes COMMAND "${Python3_EXECUTABLE}"
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_parrot_integer_ops.py"
+            --parrot "${PARROT_SOURCE_DIR}/parrot${CMAKE_EXECUTABLE_SUFFIX}")
+        add_test(NAME parrot_integer_literals COMMAND "${Python3_EXECUTABLE}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_parrot_integer_literals.py"
             --parrot "${PARROT_SOURCE_DIR}/parrot${CMAKE_EXECUTABLE_SUFFIX}")
     endif()
     add_executable(test_parrot_bridge tests/test_parrot_bridge.c)

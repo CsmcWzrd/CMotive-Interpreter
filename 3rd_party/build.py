@@ -2,8 +2,9 @@
 """Fetch pinned upstream archives explicitly, then build the network SDK offline.
 
 No runtime component performs downloads. Ordinary HTTPS, certificate checks and
-the caller's existing network policy are preserved. This recipe targets the
-qualified Linux x86-64 toolchain profile only.
+the caller's existing network policy are preserved. The existing x86-64
+recipe also has an opt-in, not-yet-qualified native Linux AArch64 route.
+AArch64 must use native build tools, never the locked x86-64 wheels.
 """
 import argparse
 import hashlib
@@ -416,6 +417,13 @@ def run_claimed_source_build(lock, args):
         raise
 
 
+def check_provider_target(lock, profile, args):
+    target, observed = backend_providers.native_target(lock, profile)
+    if target == 'linux-aarch64' and not (args.native_build_tools or args.fetch_only or args.audit_sdk):
+        raise RuntimeError('Native Linux AArch64 provider source builds require --native-build-tools (never x64 wheels)')
+    return target, observed
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fetch", action="store_true", help="allow exact pinned HTTPS source/build-tool downloads")
@@ -440,11 +448,14 @@ def main():
     os.environ.pop(NATIVE_TOOLS_ENV, None)
     if (args.native_build_tools and args.prepare_native_tools_only) or (args.cmake_executable and not (args.native_build_tools or args.prepare_native_tools_only)) or (args.fetch_only and (args.native_build_tools or args.prepare_native_tools_only)) or (args.audit_sdk and (args.native_build_tools or args.prepare_native_tools_only)):
         parser.error("Native tool preparation is separate from fetch-only or SDK audit; choose an explicit native tool mode")
-    if not args.prepare_native_tools_only and (platform.system() != "Linux" or platform.machine().lower() not in ("x86_64", "amd64")):
-        raise SystemExit("This recipe is qualified for Linux x86-64 only; provide a separately built and qualified SDK for another target")
+    lock = json.loads((BASE / "lock.json").read_text())
+    if not args.prepare_native_tools_only:
+        profile, _ = backend_providers.contract(BASE)
+        target, observed = check_provider_target(lock, profile, args)
+        if target == 'linux-aarch64':
+            print('EXPERIMENTAL NATIVE AARCH64 PROVIDER SDK: source build and qualification required; no x64 wheel execution.', flush=True)
     for name in ("downloads", "sources", "build", "install", "licenses", "provenance", "logs"):
         (BASE / name).mkdir(exist_ok=True)
-    lock = json.loads((BASE / "lock.json").read_text())
     if args.prepare_native_tools_only:
         prepare_native_tools(lock,args.fetch,args.cmake_executable)
         return 0
@@ -460,9 +471,10 @@ def main():
             raise RuntimeError("Source build already claimed; fetch in a fresh checkout")
         # Fetch-only never expands tools into generated output directories.
         fetch_locked_sources(lock, True)
-        for item in lock["build_tools"]:
-            artifact(item, True)
-        print("All locked archives and build tools are present and SHA256-verified")
+        if target == 'linux-x86_64':
+            for item in lock["build_tools"]:
+                artifact(item, True)
+        print("Locked native-target source/build-tool inputs are present and SHA256-verified")
         return 0
     return run_claimed_source_build(lock, args)
 
@@ -470,6 +482,10 @@ def main():
 def execute_source_build(lock, args, owner):
     started = time.time()
     compiler_receipt, compiler_record = preflight_native_compilers()
+    profile, _ = backend_providers.contract(BASE)
+    target, native = check_provider_target(lock, profile, args)
+    if compiler_record['profile'] != native:
+        raise RuntimeError('Compiler preflight does not match provider native target')
     for role in ("CC", "CXX"):
         os.environ[role] = shlex.join(compiler_record["compilers"][role]["argv"])
     online = args.fetch
@@ -526,7 +542,7 @@ def execute_source_build(lock, args, owner):
     receipt = {"format": 1, "mode": "source-build", "status": "PASS",
                "fresh_owner": owner, "fresh_source_build_commands_executed": True,
                "production_ready": False, "private_source_root": str(BASE.resolve()),
-               "target": platform.platform(), "build_tool_mode": "explicit-native-source-patchelf" if native_receipt else "locked-x64-wheels",
+               "target": platform.platform(), "provider_native_target": target, "build_tool_mode": "explicit-native-source-patchelf" if native_receipt else "locked-x64-wheels",
                "native_tool_preparation": {"path":str(native_receipt),"sha256":sha256(native_receipt)} if native_receipt else None,
                "native_compiler_preflight": {"path": str(compiler_receipt), "sha256": sha256(compiler_receipt),
                                              "profile": compiler_record["profile"], "unchanged_at_completion": True},

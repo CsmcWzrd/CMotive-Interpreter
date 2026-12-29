@@ -247,6 +247,27 @@
           "patched_sha256": "23acb3999eae4c2eb53fff8cce2396cad4b112aa4d94010ade1beec019562875"
         }
       ]
+    },
+    {
+      "file": "cmotive-parrot-imcc-integer-width.patch",
+      "sha256": "5df16a9ef2ae4e9dabe362d3ed52d4e4446b576bc2be288be7955055f84b5447",
+      "files": [
+        {
+          "path": "compilers/imcc/symreg.c",
+          "original_sha256": "a0e4e1153e96b360a22fb6127448b355a5bc48fa3a2fe2b32b3511be183bee65",
+          "patched_sha256": "1860c717d1208573169bce3587ef6ae17a39a8ef2bfd3df6f199463116f74c66"
+        },
+        {
+          "path": "compilers/imcc/symreg.h",
+          "original_sha256": "c99c7079a6e5b16826912f0b14a9d51bcfd657c91639419c869813411839b923",
+          "patched_sha256": "04207f49bcfce8a1f1955bc440150c44695176647651d84d0cabc932b47b3409"
+        },
+        {
+          "path": "compilers/imcc/pbc.c",
+          "original_sha256": "da3b748d7c4a27675c2680fb19d5bee36a29c0ad4ae5aa1202ae0d5b17eac592",
+          "patched_sha256": "9f68f8e45c8a2fdfcadc04c7a2a6c48ef99d30ff0d94ec636bd2849306605cd5"
+        }
+      ]
     }
   ]
 }

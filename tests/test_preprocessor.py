@@ -106,6 +106,44 @@ class PreprocessorTests(unittest.TestCase):
         self.source('#ifndef EARLY_GUARD\n#define EARLY_GUARD\n#endif\n#include "early.HMOT"',self.root/"early.HMOT")
         self.reject('#include "early.HMOT"')
 
+    def test_include_fallback_to_existing_regular_file(self):
+        first=self.root/"empty search";first.mkdir()
+        second=self.root/"library headers ü";second.mkdir()
+        self.source("Replace SELECTED 42;",second/"nested/Choice.HMOT")
+        self.assertIn("Return 42;",self.preprocess(
+            '#include "nested/Choice.HMOT"\nReturn SELECTED;', (first,second)))
+        # A directory with a header-shaped name is not a readable header.
+        (self.root/"nested/Choice.HMOT").mkdir(parents=True)
+        self.assertIn("Return 42;",self.preprocess(
+            '#include "nested/Choice.HMOT"\nReturn SELECTED;', (first,second)))
+
+    def test_local_regular_header_precedes_include_root(self):
+        inc=self.root/"external";inc.mkdir()
+        self.source("Replace SELECTED 9;",inc/"Choice.HMOT")
+        self.source("Replace SELECTED 42;",self.root/"Choice.HMOT")
+        self.assertIn("Return 42;",self.preprocess(
+            '#include "Choice.HMOT"\nReturn SELECTED;', (inc,)))
+
+    def test_plugin_fallback_to_second_extension_and_directory(self):
+        inc=self.root/"lib";inc.mkdir()
+        self.source("Replace SELECTED 42;",inc/"Package/Tool.HMTV")
+        self.assertIn("Return 42;",self.preprocess(
+            "Plugin Package::Tool;\nReturn SELECTED;", (inc,)))
+
+    def test_include_rejects_directory_argument_that_is_file(self):
+        regular=self.source("Return 1;",self.root/"not-directory.HMOT")
+        with self.assertRaises(ValueError):
+            self.preprocess("Return 0;", (regular,))
+
+    def test_include_rejects_symlink_escape(self):
+        with tempfile.TemporaryDirectory(prefix="cmotive-outside-") as outside:
+            external=self.source("Return 9;",Path(outside)/"External.HMOT")
+            try:
+                (self.root/"Escape.HMOT").symlink_to(external)
+            except (OSError,NotImplementedError):
+                self.skipTest("host cannot create file symlinks")
+            self.reject('#include "Escape.HMOT"')
+
     def test_plugin_resolution_requires_marked_sources(self):
         self.source("Replace VALUE 42;",self.root/"example/Tools.HMTV")
         self.expect("Plugin example::Tools;\nReturn VALUE;","Return 42;")

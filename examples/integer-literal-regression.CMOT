@@ -1,0 +1,14 @@
+#####CMotive
+I32 main() {
+    minimum:I64=-9223372036854775808;
+    maximum:I64=9223372036854775807;
+    word:U64=18446744073709551615;
+    high:U64=9223372036854775808;
+    If (minimum!=-9223372036854775808 || maximum!=9223372036854775807) {Return 1;}
+    If ((minimum^maximum)!=-1 || (word^high)!=9223372036854775807) {Return 2;}
+    If ((word/high)!=1 || (word%high)!=9223372036854775807) {Return 3;}
+    If ((high>>63)!=1 || (U64)(4294967296)!=4294967296) {Return 4;}
+    Println("Full-width integer and XOR check passed.");
+    Return 0;
+}
+#####CMotive-End

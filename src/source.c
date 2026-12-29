@@ -12,14 +12,70 @@
 #include <string.h>
 #include <stdint.h>
 #include <stdarg.h>
+#include <sys/stat.h>
 #ifdef _WIN32
-#include <direct.h>
-#define realpath(p,b) _fullpath((b),(p),4096)
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <wchar.h>
 #endif
 #define MAX_SOURCE (16u * 1024u * 1024u)
 #define MAX_FILES 1024
 #define MAX_DEPTH 64
 #define PATH_CAP 4096
+/* Resolve an actual existing object before accepting an include candidate.
+ * _fullpath only normalizes a name, even when the file is absent. Windows
+ * must follow the opened object's final path (including reparse points), not
+ * select the first lexical candidate before searching -I directories. */
+static int resolve_existing(const char *path,char out[PATH_CAP],int directory){
+#ifdef _WIN32
+    wchar_t wide[PATH_CAP],final[PATH_CAP];
+    int n=MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,path,-1,wide,PATH_CAP);
+    if(!n){errno=EINVAL;return 0;}
+    for(int i=0;i<n;i++)if(wide[i]==L'/')wide[i]=L'\\';
+    HANDLE h=CreateFileW(wide,FILE_READ_ATTRIBUTES,
+        FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,NULL,OPEN_EXISTING,
+        FILE_FLAG_BACKUP_SEMANTICS,NULL);
+    if(h==INVALID_HANDLE_VALUE){
+        DWORD e=GetLastError();
+        errno=(e==ERROR_FILE_NOT_FOUND||e==ERROR_PATH_NOT_FOUND)?ENOENT:EACCES;
+        return 0;
+    }
+    BY_HANDLE_FILE_INFORMATION info;
+    if(GetFileType(h)!=FILE_TYPE_DISK||!GetFileInformationByHandle(h,&info)||
+       !!(info.dwFileAttributes&FILE_ATTRIBUTE_DIRECTORY)!=!!directory){
+        CloseHandle(h);errno=directory?ENOTDIR:EINVAL;return 0;
+    }
+    DWORD len=GetFinalPathNameByHandleW(h,final,PATH_CAP,FILE_NAME_NORMALIZED|VOLUME_NAME_DOS);
+    CloseHandle(h);
+    if(!len||len>=PATH_CAP){errno=EINVAL;return 0;}
+    const wchar_t *normalized=final;
+    /* Use a single normalized DOS/UNC spelling for root containment and
+       ordinary dot/separator semantics. Long-path support still depends on
+       the host process and CRT; do not mix prefixed and unprefixed roots. */
+    if(wcsncmp(final,L"\\\\?\\UNC\\",8)==0){
+        final[6]=L'\\';final[7]=L'\\';normalized=final+6;
+    }else if(wcsncmp(final,L"\\\\?\\",4)==0&&
+             len>=7&&final[5]==L':'&&final[6]==L'\\'){
+        normalized=final+4;
+    }
+    if(!WideCharToMultiByte(CP_UTF8,WC_ERR_INVALID_CHARS,normalized,-1,
+                            out,PATH_CAP,NULL,NULL)){
+        errno=EINVAL;return 0;
+    }
+    return 1;
+#else
+    struct stat st;
+    char *resolved=realpath(path,NULL);
+    if(!resolved)return 0;
+    if(stat(resolved,&st)!=0){free(resolved);return 0;}
+    if(directory?!S_ISDIR(st.st_mode):!S_ISREG(st.st_mode)){
+        free(resolved);errno=directory?ENOTDIR:EINVAL;return 0;
+    }
+    size_t len=strlen(resolved);
+    if(len>=PATH_CAP){free(resolved);errno=ENAMETOOLONG;return 0;}
+    memcpy(out,resolved,len+1);free(resolved);return 1;
+#endif
+}
 typedef struct { char *p; size_t n,cap; } Buffer;
 typedef struct {
     const char *const *dirs;
@@ -71,11 +127,25 @@ static char *parent(const char *p){
 #ifdef _WIN32
     char *b=strrchr(x,'\\');if(b&&(!s||b>s))s=b;
 #endif
-    if(!s){free(x);return strdup(".");}if(s==x)s++;*s=0;return x;
+    if(!s){free(x);return strdup(".");}
+#ifdef _WIN32
+    if((s-x==2&&x[1]==':')||(s-x==6&&x[5]==':'&&!strncmp(x,"\\\\?\\",4)))s++;
+    else
+#endif
+    if(s==x)s++;
+    *s=0;return x;
+}
+static int path_sep(char c){
+#ifdef _WIN32
+    return c=='/'||c=='\\';
+#else
+    return c=='/';
+#endif
 }
 static int allowed(Reader *r,const char *p){
     for(size_t i=0;i<r->nroots;i++){size_t n=strlen(r->roots[i]);
-        if(!strncmp(p,r->roots[i],n)&&(p[n]=='/'||p[n]=='\\'||p[n]==0||n==1))return 1;
+        if(n&&!strncmp(p,r->roots[i],n)&&
+           (path_sep(p[n])||p[n]==0||path_sep(r->roots[i][n-1])))return 1;
     }return 0;
 }
 static int safe_include(const char *p){
@@ -93,8 +163,9 @@ static int include_one(Reader *r,const char *including,const char *name){
     char tmp[PATH_CAP],real[PATH_CAP];int found=0;
     for(size_t i=0;i<=r->ndirs;i++){
         const char *base=i?r->dirs[i-1]:dir;
-        if(snprintf(tmp,sizeof(tmp),"%s/%s",base,name)>=(int)sizeof(tmp))continue;
-        if(realpath(tmp,real)&&allowed(r,real)){found=1;break;}
+        int n=snprintf(tmp,sizeof(tmp),"%s/%s",base,name);
+        if(n<0||(size_t)n>=sizeof(tmp))continue;
+        if(resolve_existing(tmp,real,0)&&allowed(r,real)){found=1;break;}
     }
     free(dir);if(!found)return fail(r,"%s: include '%s' not found in allowed roots",including,name);
     return read_one(r,real);
@@ -108,7 +179,7 @@ static int plugin_one(Reader *r,const char *including,const char *module){
         const char *base=i?r->dirs[i-1]:dir;
         int n=snprintf(candidate,sizeof(candidate),"%s/%s%s",base,module,extensions[k]);
         if(n<0||(size_t)n>=sizeof(candidate))continue;
-        if(realpath(candidate,real)&&allowed(r,real)){free(dir);return read_one(r,real);}
+        if(resolve_existing(candidate,real,0)&&allowed(r,real)){free(dir);return read_one(r,real);}
     }
     free(dir);return fail(r,"%s: marked interpreter Plugin '%s' not found in allowed roots",including,module);
 }
@@ -121,7 +192,10 @@ static int read_one(Reader *r,const char *path){
     for(size_t i=0;i<r->nfiles;i++)if(!strcmp(path,r->files[i]))return 0;
     if(r->depth==MAX_DEPTH||r->nfiles==MAX_FILES)return fail(r,"include depth or file count limit exceeded");
     unsigned char *bytes=NULL;size_t n=0;
-    if(!cm_read_file(path,MAX_SOURCE,&bytes,&n,r->error,r->error_size))return -1;
+    if(!cm_read_file(path,MAX_SOURCE,&bytes,&n,r->error,r->error_size)){
+        char detail[256];snprintf(detail,sizeof(detail),"%s",r->error);
+        return fail(r,"%s: %s",path,detail);
+    }
     char *raw=(char *)bytes;
     if(!utf8((unsigned char *)raw,n)){free(raw);return fail(r,"%s: invalid UTF-8 or NUL byte",path);}
     size_t w=0;
@@ -166,10 +240,10 @@ int cm_source_read(const char *path,const char *const *dirs,size_t ndirs,CmSourc
     r.files=(char **)calloc(MAX_FILES,sizeof(char *));r.roots=(char **)calloc(ndirs+1,sizeof(char *));
     char real[PATH_CAP];int rc=-1;
     if(!r.files||!r.roots){fail(&r,"out of memory");goto done;}
-    if(!realpath(path,real)){fail(&r,"%s: %s",path,strerror(errno));goto done;}
+    if(!resolve_existing(path,real,0)){fail(&r,"%s: %s",path,strerror(errno));goto done;}
     r.roots[r.nroots++]=parent(real);
     if(!r.roots[0]){fail(&r,"out of memory");goto done;}
-    for(size_t i=0;i<ndirs;i++){char d[PATH_CAP];if(!realpath(dirs[i],d)){fail(&r,"include directory '%s' is unavailable",dirs[i]);goto done;}
+    for(size_t i=0;i<ndirs;i++){char d[PATH_CAP];if(!resolve_existing(dirs[i],d,1)){fail(&r,"include directory '%s' is unavailable",dirs[i]);goto done;}
         r.roots[r.nroots]=strdup(d);if(!r.roots[r.nroots++]){fail(&r,"out of memory");goto done;}}
     rc=read_one(&r,real);
     if(!rc){if(!r.output.p)r.output.p=strdup("");if(!r.output.p){rc=fail(&r,"out of memory");goto done;}

@@ -247,7 +247,7 @@ int exz_decode(const unsigned char *bytes,size_t size,CmExzArchive *a,char *err,
     if(!a->entries) { fail(err,cap,"out of memory allocating EXZ entries"); goto done; }
     a->kind=kind; a->count=count; pos=BLOCK;
     for(i=0;i<count;i++) {
-        const unsigned char *h,*interface,*data; CmExzEntry *e=&a->entries[i]; size_t namelen;
+        const unsigned char *h,*interface_bytes,*data; CmExzEntry *e=&a->entries[i]; size_t namelen;
         if(pos>n||n-pos<BLOCK) { fail(err,cap,"truncated EXZ entry header"); goto done; }
         h=raw+pos; v=rd32(h); namelen=rd32(h+4); ds=rd64(h+8); ms=rd64(h+16); dp=rd64(h+24); mp=rd64(h+32);
         if((v!=1&&v!=2)||!namelen||namelen>NAME_LIMIT||ds<18||ds>CM_EXZ_MAX_RAW||ms>CM_EXZ_MAX_INTERFACE||
@@ -261,16 +261,16 @@ int exz_decode(const unsigned char *bytes,size_t size,CmExzArchive *a,char *err,
         if(v==1) mains++;
         pos+=BLOCK;
         if(mp>n-pos) { fail(err,cap,"truncated EXZ interface"); goto done; }
-        interface=raw+pos; pos+=(size_t)mp;
+        interface_bytes=raw+pos; pos+=(size_t)mp;
         if(dp>n-pos) { fail(err,cap,"truncated EXZ bytecode member"); goto done; }
         data=raw+pos; pos+=(size_t)dp;
-        if(!utf8(interface,(size_t)ms)||!zeros(interface+(size_t)ms,(size_t)(mp-ms))||
+        if(!utf8(interface_bytes,(size_t)ms)||!zeros(interface_bytes+(size_t)ms,(size_t)(mp-ms))||
             !zeros(data+(size_t)ds,(size_t)(dp-ds))||!pbc_valid(data,(size_t)ds)) {
             fail(err,cap,"invalid UTF-8 metadata, bytecode header or member zero padding"); goto done;
         }
-        exz_sha256(interface,(size_t)ms,digest); if(memcmp(digest,h+72,32)) { fail(err,cap,"EXZ interface SHA-256 mismatch"); goto done; }
+        exz_sha256(interface_bytes,(size_t)ms,digest); if(memcmp(digest,h+72,32)) { fail(err,cap,"EXZ interface SHA-256 mismatch"); goto done; }
         exz_sha256(data,(size_t)ds,digest); if(memcmp(digest,h+40,32)) { fail(err,cap,"EXZ bytecode SHA-256 mismatch"); goto done; }
-        e->interface_text=copystr((const char *)interface,(size_t)ms); e->data=(unsigned char *)malloc((size_t)ds);
+        e->interface_text=copystr((const char *)interface_bytes,(size_t)ms); e->data=(unsigned char *)malloc((size_t)ds);
         if(!e->interface_text||!e->data) { fail(err,cap,"out of memory decoding EXZ entry"); goto done; }
         e->size=(size_t)ds; memcpy(e->data,data,e->size);
     }

@@ -24,6 +24,47 @@ STATE = Path('share/cmotive/backend-providers.json')
 PROOF = Path('share/cmotive/backend-provenance')
 NAMES = ('libxml2', 'pcre2', 'icu')
 VERSIONS = {'libxml2': '2.15.4', 'pcre2': '10.49', 'icu': '79.1'}
+NATIVE_TARGETS = ('linux-x86_64', 'linux-aarch64')
+
+
+def target_contract(lock, profile):
+    # Preserve legacy x64-only records for inspection; the new profile must
+    # explicitly and identically declare both targets in the two locked inputs.
+    require(profile.get('target') == 'linux-x86_64', 'Unsupported backend profile target')
+    if 'native_targets' not in lock and 'native_targets' not in profile:
+        return NATIVE_TARGETS[:1]
+    require(lock.get('target') == profile['target'] and
+            lock.get('native_targets') == profile.get('native_targets') == list(NATIVE_TARGETS),
+            'Private provider native target contract differs')
+    return NATIVE_TARGETS
+
+
+def native_target(lock, profile):
+    from relocate import native_profile
+    observed = native_profile()
+    target = 'linux-' + observed['architecture']
+    require(target in target_contract(lock, profile),
+            'Provider source-build target is unsupported: ' + target)
+    return target, observed
+
+
+def verify_native_payload(prefix, inventory, loader, expected):
+    # On new SDKs the closed loader record and actual bytes must agree with the
+    # native Python process ABI. A rewritten receipt cannot turn x64 into ARM64.
+    from relocate import check_elf, elf_files
+    require(loader.get('native_elf_profile') == expected,
+            'Retained SDK loader ABI differs from native host')
+    prefix = Path(prefix).resolve(strict=True)
+    required = {name for name in inventory if name.startswith('lib/') and
+                re.fullmatch(r'lib/[^/]+\.so(?:\.[0-9]+)*', name)}
+    required.update(('bin/cmotive-backend-probe', 'bin/cmotive-network-probe',
+                     'bin/curl', 'bin/openssl', 'lib/libcurl.so', 'lib/libsqlite3.so'))
+    for name in required:
+        check_elf(regular(prefix, name), expected)
+    for path in elf_files(prefix):
+        check_elf(path, expected)
+    return expected
+
 RECIPES = ('build.py', 'build_native.py', 'relocate.py', 'backend_providers.py',
            'backend-profiles.json', 'backend-feature-probe.c')
 
@@ -94,8 +135,8 @@ def contract(base):
     base = Path(base)
     lock = json.loads(regular(base, 'lock.json').read_text())
     profile = json.loads(regular(base, 'backend-profiles.json').read_text())
-    require(profile.get('format') == 1 and profile.get('target') == 'linux-x86_64',
-            'Unsupported backend profile contract')
+    require(profile.get('format') == 1, 'Unsupported backend profile contract')
+    target_contract(lock, profile)
     rows = profile.get('providers', [])
     require(isinstance(rows, list) and [p.get('name') for p in rows] == list(NAMES),
             'Backend provider inventory is incomplete or reordered')
@@ -479,6 +520,12 @@ def publish_sdk(base, prefix):
              'published_unix_ns': time.time_ns(),
              'scope': 'Current source/profile/output/probe/relocation identity; reuse is not a fresh build or CMotive qualification'}
     validate_closed_proof(prefix, state, providers)
+    lock = json.loads(regular(base, 'lock.json').read_text())
+    profile, _ = contract(base)
+    if 'native_targets' in lock:
+        target, expected = native_target(lock, profile)
+        state['native_target'] = target
+        state['native_elf_profile'] = verify_native_payload(prefix, state['provider_artifacts_sha256'], loader, expected)
     write_json(prefix / STATE, state)
     write_json(base / 'provenance/backend-sdk-state.json', state)
     return state
@@ -493,6 +540,14 @@ def verify_sdk(base, prefix):
     require(record.get('provider_artifacts_sha256') == artifact_inventory(prefix, providers),
             'Backend SDK artifact/header/pkg-config bytes differ')
     validate_closed_proof(prefix, record, providers)
+    lock = json.loads(regular(base, 'lock.json').read_text())
+    profile, _ = contract(base)
+    if 'native_targets' in lock:
+        target, expected = native_target(lock, profile)
+        require(record.get('native_target') == target and record.get('native_elf_profile') == expected,
+                'Backend SDK target/ABI record differs from native host')
+        loader = json.loads(regular(prefix, (PROOF / 'provenance/loader-audit.json').as_posix()).read_text())
+        verify_native_payload(prefix, record['provider_artifacts_sha256'], loader, expected)
     return record
 
 
