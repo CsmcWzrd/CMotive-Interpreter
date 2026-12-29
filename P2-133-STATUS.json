@@ -1,0 +1,35 @@
+{
+  "iteration": "P2-133",
+  "source_base": "P2-129",
+  "production_ready": false,
+  "status": "SCOPED_NATIVE_DEFAULT_AND_EXPERIMENTAL_FULL_PROFILE_PASS",
+  "source_fingerprint": "9377a14fc234895484145eb16b2082ea2d6485bf1de3642edf9efac99ce7b23f",
+  "test_fingerprint": "63f8951bbb363e32df1813477cfd3423413c62c2b29064f94c00facc8baa5df5",
+  "target": "Linux-x86_64",
+  "scope": "Full-provider native CMake default/experimental profiles with verified reused P125 SDK. Not strict qualification, fresh SDK source build or native target parity.",
+  "tests": {
+    "erf_oracle_inputs": 1780,
+    "erf_component_result_status_checks": 3563,
+    "experimental_full_ctests": 31,
+    "default_full_ctests": 29,
+    "native_evidence_tests": 50,
+    "release_evidence_tests": 60,
+    "relocated_provider_loader_audits": 2,
+    "relocated_erf_smoke": "PASS",
+    "simulated_long_double_64_128": "PASS",
+    "ubsan": "PASS",
+    "asan_ubsan_leak_detection_disabled": "PASS",
+    "p134_signed_power_of_two_sweep": 65658
+  },
+  "remaining_operations": [
+    "erfc",
+    "tgamma",
+    "lgamma"
+  ],
+  "remaining_gates": [
+    "Exact P133 strict native qualification",
+    "Real Windows ARM64 Snapdragon, x86/x64/ARM32, Linux ARM/x86, Unix/macOS native builds and execution",
+    "Full cross-platform provider parity and complete whole-domain/non-RNE binary80 parity",
+    "LSan/TSan, clean-build reproducibility, signing and deployment acceptance"
+  ]
+}

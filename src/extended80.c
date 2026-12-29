@@ -2204,6 +2204,251 @@ int cm_ext80_pow(cm_ext80 x,cm_ext80 y,cm_ext80 *out){
     cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return pow_impl(x,y,out,&st);
 }
 
+
+/* Certified RNE erf, without host floating-point arithmetic. For 0 < x < 7,
+ * erf(x)=(2/sqrt(pi))*x*sum_j (-1)^j x^(2j)/(j!*(2j+1)).
+ * Separate positive/negative sums avoid signed cancellation. The decreasing
+ * alternating tail is bounded after j>=64; each multiply/divide is outward.
+ * Four integer limbs are sufficient for the shared central ERFC interval:
+ * sum |terms| <= exp(64) < 2^93, including headroom for the recurrence.
+ * Work in x's normalized scale, including subnormal inputs. Use a certified
+ * floor of 2/sqrt(pi), independently verified by the integer test generator.
+ * For x>=7, 0<erfc(x)<exp(-49)/(7 sqrt(pi))<2^-70; RNE gives exactly 1.
+ * A finite result is accepted only when both endpoints round identically
+ * and inexactness is independently separated from the encoded output.
+ * All precision exhaustion and arithmetic overflow fail closed. */
+static const uint32_t erf_two_sqrt_pi_floor[33]={
+    UINT32_C(0xb9fed807), UINT32_C(0x31a7d235), UINT32_C(0x3d29a65a), UINT32_C(0xa0ea9681),
+    UINT32_C(0x7503638e), UINT32_C(0x58591177), UINT32_C(0x6de5e4e5), UINT32_C(0xd73fd648),
+    UINT32_C(0xb5b4e62d), UINT32_C(0xa4f46505), UINT32_C(0x7c2d6547), UINT32_C(0x2a45e5f2),
+    UINT32_C(0xf6ff6af9), UINT32_C(0x3845e8fe), UINT32_C(0x489b8cbd), UINT32_C(0xa4ac3b98),
+    UINT32_C(0xfffd84a2), UINT32_C(0xe9eedf0e), UINT32_C(0x91c394f0), UINT32_C(0x7a3e9ddc),
+    UINT32_C(0xd98f35d7), UINT32_C(0x81806c12), UINT32_C(0xb24e1e22), UINT32_C(0x80eb39f0),
+    UINT32_C(0x99cc4161), UINT32_C(0x7342b061), UINT32_C(0x587cea2e), UINT32_C(0x281341d7),
+    UINT32_C(0xd7fd8688), UINT32_C(0xe3a914fe), UINT32_C(0x29b6d11a), UINT32_C(0x20dd7504),
+    UINT32_C(0x00000001),
+};
+static int erf_add(uint32_t *a,const uint32_t *b,unsigned n){
+    unsigned i;uint64_t carry=0;
+    for(i=0;i<n;++i){uint64_t v=(uint64_t)a[i]+b[i]+carry;a[i]=(uint32_t)v;carry=v>>32;}
+    return carry==0;
+}
+static int erf_mul(uint32_t *out,const uint32_t *a,const uint32_t *b,
+                   unsigned k,unsigned n,int up){
+    uint32_t p[2u*L2_MAX_LIMBS];unsigned i,j;int sticky=0;
+    memset(p,0,2u*n*sizeof(*p));
+    for(i=0;i<n;++i){
+        uint64_t carry=0;
+        for(j=0;j<n;++j){
+            uint64_t v=(uint64_t)a[i]*b[j]+p[i+j]+carry;
+            p[i+j]=(uint32_t)v;carry=v>>32;
+        }
+        p[i+n]=(uint32_t)carry;
+    }
+    for(i=k+n;i<2u*n;++i)if(p[i])return 0;
+    for(i=0;i<k;++i)if(p[i])sticky=1;
+    memcpy(out,p+k,n*sizeof(*out));
+    if(up&&sticky){
+        for(i=0;i<n;++i)if(++out[i])return 1;
+        return 0;
+    }
+    return 1;
+}
+static int erf_bounds(uint64_t sig,int e,unsigned frac,uint32_t *lower,uint32_t *upper){
+    uint32_t m[L2_MAX_LIMBS]={0},x[L2_MAX_LIMBS]={0};
+    uint32_t xl[L2_MAX_LIMBS],xh[L2_MAX_LIMBS],sqlo[L2_MAX_LIMBS],sqhi[L2_MAX_LIMBS];
+    uint32_t pl[L2_MAX_LIMBS]={0},ph[L2_MAX_LIMBS]={0};
+    uint32_t poslo[L2_MAX_LIMBS]={0},poshi[L2_MAX_LIMBS]={0};
+    uint32_t neglo[L2_MAX_LIMBS]={0},neghi[L2_MAX_LIMBS]={0};
+    uint32_t tl[L2_MAX_LIMBS],th[L2_MAX_LIMBS],lo[L2_MAX_LIMBS],hi[L2_MAX_LIMBS];
+    uint32_t cl[L2_MAX_LIMBS]={0},ch[L2_MAX_LIMBS]={0};
+    unsigned k=frac/32u,n=k+4u,j;
+    atan_dyadic(m,sig,0,frac);
+    if(e>=0){
+        atan_dyadic(x,sig,e,frac);
+        if(!erf_mul(sqlo,x,x,k,n,0)||!erf_mul(sqhi,x,x,k,n,1))return 0;
+    }else{
+        if(!erf_mul(xl,m,m,k,n,0)||!erf_mul(xh,m,m,k,n,1))return 0;
+        ex_shift_right(sqlo,xl,n,2u*(unsigned)(-e),0);
+        ex_shift_right(sqhi,xh,n,2u*(unsigned)(-e),1);
+    }
+    pl[k]=ph[k]=poslo[k]=poshi[k]=1u;
+    for(j=1;j<=frac+192u;++j){
+        if(!erf_mul(pl,pl,sqlo,k,n,0)||!erf_mul(ph,ph,sqhi,k,n,1))return 0;
+        e2_div_small(pl,n,j,0);e2_div_small(ph,n,j,1);
+        memcpy(tl,pl,n*sizeof(*tl));memcpy(th,ph,n*sizeof(*th));
+        e2_div_small(tl,n,2u*j+1u,0);e2_div_small(th,n,2u*j+1u,1);
+        if(j&1u){if(!erf_add(neglo,tl,n)||!erf_add(neghi,th,n))return 0;}
+        else{if(!erf_add(poslo,tl,n)||!erf_add(poshi,th,n))return 0;}
+        if(j>=64u&&e2_at_most_one_unit(th,n))break;
+    }
+    if(j>frac+192u||!ex_sub(lo,poslo,neghi,n)||!ex_sub(hi,poshi,neglo,n))return 0;
+    if(j&1u)l2_inc(hi,n);
+    else if(e2_at_most_one_unit(lo,n)&&!lo[0])return 0;
+    else l2_dec(lo,n);
+    memcpy(cl,erf_two_sqrt_pi_floor+32u-k,(k+1u)*sizeof(*cl));
+    memcpy(ch,cl,n*sizeof(*ch));l2_inc(ch,n);
+    if(!erf_mul(lo,lo,m,k,n,0)||!erf_mul(hi,hi,m,k,n,1)||
+       !erf_mul(lo,lo,cl,k,n,0)||!erf_mul(hi,hi,ch,k,n,1))return 0;
+    if(ex_compare(lo,hi,n)>0)return 0;
+    memcpy(lower,lo,n*sizeof(*lo));memcpy(upper,hi,n*sizeof(*hi));
+    return 1;
+}
+/* Prove an interval's rounded value is not the exact value. The result's
+ * scaled dyadic must lie strictly outside the certified mathematical bounds. */
+static int erf_separated(const uint32_t *lo,const uint32_t *hi,unsigned n,
+                         unsigned frac,int scale,cm_ext80 z){
+    uint32_t target[L2_MAX_LIMBS]={0};
+    int shift=(int)frac+effective_exp(z)-63-scale,bit;unsigned i;
+    for(i=0;i<64u;++i)if((z.significand>>i)&1u){
+        bit=shift+(int)i;
+        if(bit<0||bit>=(int)(32u*n))return 0;
+        target[(unsigned)bit/32u]|=UINT32_C(1)<<((unsigned)bit%32u);
+    }
+    return ex_compare(lo,target,n)>0||ex_compare(hi,target,n)<0;
+}
+static int erf_enclosure(uint64_t sig,int e,unsigned frac,cm_ext80 *out){
+    uint32_t lo[L2_MAX_LIMBS],hi[L2_MAX_LIMBS];
+    unsigned n=frac/32u+4u;cm_ext80 z0,z1;
+    if(!erf_bounds(sig,e,frac,lo,hi))return 0;
+    z0=e2_round_scaled(lo,n,frac,e);z1=e2_round_scaled(hi,n,frac,e);
+    if(z0.significand!=z1.significand||z0.sign_exponent!=z1.sign_exponent)return 0;
+    /* |erf(x)|<1 strictly at every finite x. */
+    if(!(z0.sign_exponent==BIAS80&&z0.significand==I80)&&
+       !erf_separated(lo,hi,n,frac,e,z0))return 0;
+    *out=z0;return 1;
+}
+static int erf_impl(cm_ext80 v,cm_ext80 *out,cm_ext80_status *st){
+    static const unsigned p[]={160u,256u,512u,1024u};
+    unsigned i;int e,neg;uint64_t sig;cm_ext80 z;
+    if(!out||!cm_ext80_valid(v))return 0;
+    if(is_nan80(v)||!v.significand){*out=v;return 1;}
+    neg=negative80(v);
+    if(is_inf80(v)){*out=create(I80,BIAS80,neg);return 1;}
+    sig=v.significand;e=effective_exp(v);while(!(sig&I80)){sig<<=1;--e;}
+    if(e>=3||(e==2&&sig>=UINT64_C(0xe000000000000000))){
+        *out=create(I80,BIAS80,neg);st->exceptions=CM_EXT80_INEXACT;return 1;
+    }
+    for(i=0;i<sizeof(p)/sizeof(p[0]);++i)if(erf_enclosure(sig,e,p[i],&z)){
+        z.sign_exponent|=neg?S80:0u;*out=z;st->exceptions=CM_EXT80_INEXACT;
+        if(!exponent80(z)){st->exceptions|=CM_EXT80_UNDERFLOW;st->error=CM_EXT80_ERROR_RANGE;}
+        return 1;
+    }
+    return 0;
+}
+int cm_ext80_erf(cm_ext80 v,cm_ext80 *out){
+    cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return erf_impl(v,out,&st);
+}
+
+
+/* Central erfc uses the *unrounded* erf interval.  For positive x, subtract
+ * from 1 with reversed endpoints; for negative x, add to 1.  The bound
+ * computation is shared but not a subtraction from a rounded erf result. */
+static int erfc_central(uint64_t sig,int e,int neg,unsigned frac,cm_ext80 *out){
+    uint32_t lo[L2_MAX_LIMBS],hi[L2_MAX_LIMBS],a[L2_MAX_LIMBS],b[L2_MAX_LIMBS];
+    uint32_t one[L2_MAX_LIMBS]={0};unsigned k=frac/32u,n=k+4u;cm_ext80 z0,z1;
+    if(!erf_bounds(sig,e,frac,lo,hi))return 0;
+    if(e<0){
+        ex_shift_right(a,lo,n,(unsigned)-e,0);ex_shift_right(b,hi,n,(unsigned)-e,1);
+    }else{
+        memcpy(a,lo,n*sizeof(*a));memcpy(b,hi,n*sizeof(*b));
+        if(!ex_mul_small(a,n,1u<<(unsigned)e)||!ex_mul_small(b,n,1u<<(unsigned)e))return 0;
+    }
+    one[k]=1u;
+    if(neg){
+        memcpy(lo,one,n*sizeof(*lo));memcpy(hi,one,n*sizeof(*hi));
+        if(!erf_add(lo,a,n)||!erf_add(hi,b,n))return 0;
+    }else if(!ex_sub(lo,one,b,n)||!ex_sub(hi,one,a,n))return 0;
+    z0=l2_round(lo,n,frac,0);z1=l2_round(hi,n,frac,0);
+    if(z0.significand!=z1.significand||z0.sign_exponent!=z1.sign_exponent||!z0.significand)return 0;
+    /* erfc(x) differs strictly from 1 for x!=0 and from 2 at finite x. */
+    if(!(z0.significand==I80&&(z0.sign_exponent==BIAS80||z0.sign_exponent==BIAS80+1u))&&
+       !erf_separated(lo,hi,n,frac,0,z0))return 0;
+    *out=z0;return 1;
+}
+/* For x>=8, repeated integration by parts in the Gaussian tail yields
+ * erfc(x)=exp(-x*x)/(sqrt(pi)*x) * T,
+ * T=1-1/(2*x*x)+3/(2*x*x)^2-15/(2*x*x)^3+...
+ * Omitted remainder has the sign of the next term and magnitude no larger
+ * than it, by the positive integral remainder. Stop before terms increase,
+ * or earlier when the current term is one fixed-point unit. The bound is
+ * kept relative to exp(-x*x), avoiding cancellation and subnormal double
+ * rounding. No rounded binary80 square, exp or erf is used. */
+static int erfc_tail(uint64_t sig,int e,unsigned frac,cm_ext80 *out){
+    uint32_t x[L2_MAX_LIMBS]={0},sq[L2_MAX_LIMBS],one[L2_MAX_LIMBS]={0},twosq[L2_MAX_LIMBS];
+    uint32_t qlo[L2_MAX_LIMBS],qhi[L2_MAX_LIMBS],l0[L2_MAX_LIMBS]={0},l1[L2_MAX_LIMBS]={0};
+    uint32_t rlo[L2_MAX_LIMBS],rhi[L2_MAX_LIMBS],elo[L2_MAX_LIMBS],ehi[L2_MAX_LIMBS];
+    uint32_t il[L2_MAX_LIMBS],ih[L2_MAX_LIMBS],tl[L2_MAX_LIMBS]={0},th[L2_MAX_LIMBS]={0};
+    uint32_t lo[L2_MAX_LIMBS]={0},hi[L2_MAX_LIMBS]={0},cl[L2_MAX_LIMBS]={0},ch[L2_MAX_LIMBS]={0};
+    unsigned k=frac/32u,n=k+1u,j,cap,m;int exponent;cm_ext80 z0,z1;
+    one[k]=1;atan_dyadic(x,sig,e,frac);
+    /* x is a dyadic with at most 64 significant bits, x^2 is exact at
+       frac>=160 for this exponent range. Verify the directed endpoints. */
+    e2_mul_shift(sq,x,x,k,0);e2_mul_shift(qhi,x,x,k,1);
+    if(ex_compare(sq,qhi,n)!=0)return 0;
+    memcpy(l0,e2_log2e_floor+32u-k,n*sizeof(*l0));memcpy(l1,l0,n*sizeof(*l1));l2_inc(l1,n);
+    e2_mul_shift(qlo,sq,l0,k,0);e2_mul_shift(qhi,sq,l1,k,1);
+    if(qlo[k]!=qhi[k])return 0;
+    m=qlo[k]+1u;exponent=-(int)m;
+    if(exponent< -16446){*out=create(0,0,0);return 1;}
+    memset(l0,0,n*sizeof(*l0));memcpy(l0,e2_ln2_floor+32u-k,k*sizeof(*l0));memcpy(l1,l0,n*sizeof(*l1));l2_inc(l1,n);
+    if(!ex_mul_small(l0,n,m)||!ex_mul_small(l1,n,m)||!ex_sub(rlo,l0,sq,n)||!ex_sub(rhi,l1,sq,n)||rlo[k]||rhi[k])return 0;
+    if(!e2_residual_bounds(rlo,rhi,frac,elo,ehi))return 0;
+    memcpy(twosq,sq,n*sizeof(*sq));
+    if(!ex_mul_small(twosq,n,2u)||!ex_fraction(il,one,twosq,frac,0)||!ex_fraction(ih,one,twosq,frac,1))return 0;
+    if(sq[k]<64u)return 0;
+    cap=sq[k]-1u;if(cap>frac+2u)cap=frac+2u;
+    lo[k]=hi[k]=tl[k]=th[k]=1u;
+    for(j=1;j<=cap;++j){
+        e2_mul_shift(tl,tl,il,k,0);e2_mul_shift(th,th,ih,k,1);
+        if(!ex_mul_small(tl,n,2u*j-1u)||!ex_mul_small(th,n,2u*j-1u))return 0;
+        if(j&1u){if(!ex_sub(lo,lo,th,n)||!ex_sub(hi,hi,tl,n))return 0;}
+        else{e2_add(lo,tl,n);e2_add(hi,th,n);}
+        if(j==cap||e2_at_most_one_unit(th,n))break;
+    }
+    /* Next term <= current for j<=floor(x*x)-1. Widen in tail direction. */
+    if(j&1u)e2_add(hi,th,n);
+    else if(!ex_sub(lo,lo,th,n))return 0;
+    memcpy(cl,erf_two_sqrt_pi_floor+32u-k,n*sizeof(*cl));memcpy(ch,cl,n*sizeof(*ch));l2_inc(ch,n);
+    e2_div_small(cl,n,2,0);e2_div_small(ch,n,2,1);
+    if(!ex_fraction(il,one,x,frac,0)||!ex_fraction(ih,one,x,frac,1))return 0;
+    e2_mul_shift(lo,lo,cl,k,0);e2_mul_shift(hi,hi,ch,k,1);
+    e2_mul_shift(lo,lo,il,k,0);e2_mul_shift(hi,hi,ih,k,1);
+    e2_mul_shift(lo,lo,elo,k,0);e2_mul_shift(hi,hi,ehi,k,1);
+    if(ex_compare(lo,hi,n)>0)return 0;
+    z0=e2_round_scaled(lo,n,frac,exponent);z1=e2_round_scaled(hi,n,frac,exponent);
+    if(z0.significand!=z1.significand||z0.sign_exponent!=z1.sign_exponent)return 0;
+    if(z0.significand&&!erf_separated(lo,hi,n,frac,exponent,z0))return 0;
+    *out=z0;return 1;
+}
+static int erfc_impl(cm_ext80 v,cm_ext80 *out,cm_ext80_status *st){
+    static const unsigned p[]={160u,256u,512u,1024u};
+    unsigned i;int e,neg;uint64_t sig;cm_ext80 z;
+    if(!out||!cm_ext80_valid(v))return 0;
+    if(is_nan80(v)){*out=v;return 1;}
+    if(!v.significand){*out=create(I80,BIAS80,0);return 1;}
+    neg=negative80(v);
+    if(is_inf80(v)){*out=neg?create(I80,BIAS80+1u,0):create(0,0,0);return 1;}
+    sig=v.significand;e=effective_exp(v);while(!(sig&I80)){sig<<=1;--e;}
+    /* |erf(x)| <= (2/sqrt(pi))*|x| < 2^-65 for e<=-67. */
+    if(e<=-67){*out=create(I80,BIAS80,0);st->exceptions=CM_EXT80_INEXACT;return 1;}
+    if(neg&&(e>=3||(e==2&&sig>=UINT64_C(0xe000000000000000)))){
+        *out=create(I80,BIAS80+1u,0);st->exceptions=CM_EXT80_INEXACT;return 1;
+    }
+    if(!neg&&e>=7){*out=create(0,0,0);st->exceptions=CM_EXT80_UNDERFLOW|CM_EXT80_INEXACT;st->error=CM_EXT80_ERROR_RANGE;return 1;}
+    for(i=0;i<sizeof(p)/sizeof(p[0]);++i){
+        if(e>=3?erfc_tail(sig,e,p[i],&z):erfc_central(sig,e,neg,p[i],&z)){
+            *out=z;st->exceptions=CM_EXT80_INEXACT;
+            if(!exponent80(z)){st->exceptions|=CM_EXT80_UNDERFLOW;st->error=CM_EXT80_ERROR_RANGE;}
+            return 1;
+        }
+    }
+    return 0;
+}
+int cm_ext80_erfc(cm_ext80 v,cm_ext80 *out){
+    cm_ext80_status st={0,CM_EXT80_ERROR_NONE};return erfc_impl(v,out,&st);
+}
+
 /* The status contract is independent of libc and fenv. Validate only the
  * operands used by the selected operation; commit output/status together. */
 int cm_ext80_execute(enum cm_ext80_operation op,cm_ext80 a,cm_ext80 b,cm_ext80 c,int32_t n,cm_ext80 *out,cm_ext80_status *status){
@@ -2240,6 +2485,8 @@ int cm_ext80_execute(enum cm_ext80_operation op,cm_ext80 a,cm_ext80 b,cm_ext80 c
     case CM_EXT80_COS:ok=trig_impl(a,&z,&st,1);break;
     case CM_EXT80_TAN:ok=trig_impl(a,&z,&st,2);break;
     case CM_EXT80_POW:ok=pow_impl(a,b,&z,&st);break;
+    case CM_EXT80_ERF:ok=erf_impl(a,&z,&st);break;
+    case CM_EXT80_ERFC:ok=erfc_impl(a,&z,&st);break;
     case CM_EXT80_FMOD:ok=cm_ext80_fmod(a,b,&z);break;
     case CM_EXT80_REMAINDER:ok=cm_ext80_remainder(a,b,&z);break;
     case CM_EXT80_CEILING:ok=cm_ext80_round_integral(a,CM_EXT80_CEIL,&z);break;

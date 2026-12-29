@@ -95,10 +95,30 @@ Int32 main () {
   If (!signbitl(powl(-0.0L, 3.0L)) || powl(1.0L, sqrtl(-1.0L)) != 1.0L) { Return 5; }
   Return 0;
 }''')
+    def test_certified_portable_erf(self):
+        self.run_cmotive('''Plugin Sys::MathExtended;
+Int32 main () {
+  If (erfl(1.0L) != 0xd7bb3d3a08445637p-64L) { Return 1; }
+  If (erfl(-1.0L) != -0xd7bb3d3a08445637p-64L || !signbitl(erfl(-0.0L))) { Return 2; }
+  If (erfl(7.0L) != 1.0L || erfl(-7.0L) != -1.0L) { Return 3; }
+  If (erfl(0x1p-16445L) != 0x1p-16445L) { Return 4; }
+  If (erfl(exp2l(16384.0L)) != 1.0L || !isnanl(erfl(sqrtl(-1.0L)))) { Return 5; }
+  Return 0;
+}''')
+    def test_certified_portable_erfc(self):
+        self.run_cmotive('''Plugin Sys::MathExtended;
+Int32 main () {
+  If (erfcl(1.0L) != 0xa1130b17deeea726p-66L) { Return 1; }
+  If (erfcl(8.0L) != 0xe3a7e2090befdbb6p-160L) { Return 2; }
+  If (erfcl(-7.0L) != 2.0L || erfcl(-0.0L) != 1.0L) { Return 3; }
+  If (erfcl(128.0L) != 0.0L || erfcl(0x1p-16445L) != 1.0L) { Return 4; }
+  If (erfcl(exp2l(16384.0L)) != 0.0L || !isnanl(erfcl(sqrtl(-1.0L)))) { Return 5; }
+  Return 0;
+}''')
     def test_explicit_unsupported_services_and_recovery(self):
         self.run_cmotive('''Plugin Sys::MathExtended;
 Int32 main () {
-  caught : Boolean = False; Try { value : Ldouble = erfl(1.0L); } Catchall { caught = True; }
+  caught : Boolean = False; Try { value : Ldouble = tgammal(1.0L); } Catchall { caught = True; }
   If (!caught) { Return 1; }
   caught = False; Try { value : Ldouble = 1.0L / -0.0L; } Catchall { caught = True; }
   If (!caught || (Int)(9007199254740993.0L + 1.0L) != 9007199254740994) { Return 2; }

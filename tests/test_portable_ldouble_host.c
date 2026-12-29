@@ -965,6 +965,42 @@ static void pow_checks(void){
  }
  CHECK(!feclearexcept(FE_ALL_EXCEPT));cm_host_destroy(c);
 }
+static void erf_checks(void){
+ static const struct {cm_ext80 a,result;unsigned flags;enum cm_ext80_error error;} rows[]={
+#include "fixtures/extended80_erf_vectors.h"
+ };
+ cm_host_context *c=cm_host_create(NULL,NULL,NULL);cm_host_value a[1];
+ size_t j;CHECK(c!=NULL);
+ for(j=0;j<sizeof(rows)/sizeof(rows[0]);++j){
+   unsigned flags=rows[j].flags;int fe=0;
+   a[0]=ext(rows[j].a.significand,rows[j].a.sign_exponent);
+   if(flags&CM_EXT80_UNDERFLOW)fe|=FE_UNDERFLOW;
+   if(flags&CM_EXT80_INEXACT)fe|=FE_INEXACT;
+   CHECK(!feclearexcept(FE_ALL_EXCEPT));
+   eq(do_call(c,"erf",a,1),rows[j].result.significand,rows[j].result.sign_exponent);
+   CHECK(fetestexcept(FE_ALL_EXCEPT)==fe);
+   CHECK(errno==(rows[j].error==CM_EXT80_ERROR_RANGE?ERANGE:0));
+ }
+ CHECK(!feclearexcept(FE_ALL_EXCEPT));cm_host_destroy(c);
+}
+static void erfc_checks(void){
+ static const struct {cm_ext80 a,result;unsigned flags;enum cm_ext80_error error;} rows[]={
+#include "fixtures/extended80_erfc_vectors.h"
+ };
+ cm_host_context *c=cm_host_create(NULL,NULL,NULL);cm_host_value a[1];
+ size_t j;CHECK(c!=NULL);
+ for(j=0;j<sizeof(rows)/sizeof(rows[0]);++j){
+   unsigned flags=rows[j].flags;int fe=0;
+   a[0]=ext(rows[j].a.significand,rows[j].a.sign_exponent);
+   if(flags&CM_EXT80_UNDERFLOW)fe|=FE_UNDERFLOW;
+   if(flags&CM_EXT80_INEXACT)fe|=FE_INEXACT;
+   CHECK(!feclearexcept(FE_ALL_EXCEPT));
+   eq(do_call(c,"erfc",a,1),rows[j].result.significand,rows[j].result.sign_exponent);
+   CHECK(fetestexcept(FE_ALL_EXCEPT)==fe);
+   CHECK(errno==(rows[j].error==CM_EXT80_ERROR_RANGE?ERANGE:0));
+ }
+ CHECK(!feclearexcept(FE_ALL_EXCEPT));cm_host_destroy(c);
+}
 static void format_checks(void) {
     FILE *output=tmpfile();cm_host_context *c;cm_host_value a[4],r;char text[128]={0},format_buffer[64],before[64];
     const char *expected="9007199254740993\n[   1.250] %\n0xa.000p-3";
@@ -1023,11 +1059,13 @@ int main(void){
  eq(do_call(c,"pi",NULL,0),UINT64_C(0xc90fdaa22168c235),0x4000);
  eq(do_call(c,"e",NULL,0),UINT64_C(0xadf85458a2bb4a9b),0x4000);
  eq(do_call(c,"epsilon",NULL,0),I80,0x3fc0);eq(do_call(c,"min",NULL,0),I80,1);eq(do_call(c,"max",NULL,0),UINT64_MAX,0x7ffe);
- a[0]=ext(I80,0x3fff);reject(c,"erf",a,1,"not yet qualified");eq(do_call(c,"sqrt",a,1),I80,0x3fff);
+ a[0]=ext(I80,0x3fff);reject(c,"tgamma",a,1,"not yet qualified");eq(do_call(c,"sqrt",a,1),I80,0x3fff);
  status_checks();
  algebra_checks();
  trig_checks();
  pow_checks();
+ erf_checks();
+ erfc_checks();
  format_checks();
  a[0].extended_wire.sign_exponent=0;a[0].extended_wire.significand=I80;
  reject(c,"to_bool",a,1,"canonical Ldouble argument");

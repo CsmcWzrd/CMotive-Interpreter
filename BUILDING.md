@@ -339,3 +339,28 @@ Uncertain arguments fail closed rather than substituting host double or a
 rounded intermediate. Replay the independent references using
 `python3 tests/generate_extended80_pow.py --check`. See
 P2-129-README.md and P2-129-STATUS.json for actual executed scope.
+
+### Experimental portable error function (P2-133 candidate)
+
+`erfl` computes outward fixed-point bounds on the integrated Gaussian
+series using exact dyadic inputs and a certified reciprocal-square-root
+constant. Signed zeros and infinities are exact; finite saturation
+requires a proven tail bound. Subnormal results round once, and finite
+inexactness is proved by separation from the encoded result. The bounded
+160/256/512/1024-bit RNE path fails closed on unresolved cases. Replay the
+independent integer reference: `python3 tests/generate_extended80_erf.py --check`.
+`erfcl`, `tgammal`, and `lgammal`, non-RNE and complete native platform
+qualification remain outstanding. This is a development candidate.
+
+### Experimental portable complementary error function (P2-135 candidate)
+
+`erfcl` uses the shared unrounded central Gaussian interval for |x|<8;
+the large positive tail uses exact dyadic x*x, certified unrounded residual
+exponential bounds, and integration-by-parts bounds on the relative positive
+Gaussian tail. Negative saturation, tiny inputs, special values, subnormal
+rounding and underflow are handled explicitly. Both endpoints must round
+to the same binary80 result; finite inexactness is certified. No host-double
+fallback is used. The finite precision and asymptotic truncation may fail
+closed on undecidable inputs. Replay:
+`python3 tests/generate_extended80_erfc.py --check`. Non-RNE and full-domain
+proof remain pending, as do `tgammal`, `lgammal` and native parity.
