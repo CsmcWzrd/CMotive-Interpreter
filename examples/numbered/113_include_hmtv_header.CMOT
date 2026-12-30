@@ -1,0 +1,13 @@
+#####CMotive
+Plugin Sys::Stdio
+#include "ExampleTiny.HMTV"
+
+I32
+main
+()
+{
+    cout.expect("%s\n").write("CMOTIVE_EX113_INCLUDE_HMTV_HEADER");
+    tiny : ExampleTiny;
+    Return tiny.value==1 ? 0 : 1;
+}
+#####CMotive-End

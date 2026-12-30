@@ -21,3 +21,10 @@ if [ "${CMOTIVE_NETWORK:-1}" != 0 ]; then
     bin/CMotiveBCC examples/phase2-backend-demo.CMOT --link stdlib/Sys.exz -o examples/phase2-backend-demo.exz
     bin/CMotive examples/phase2-backend-demo.exz
 fi
+
+# The numbered corpus is a regression suite with both runnable examples and
+# intentional compiler rejections. Retain per-run outputs outside examples/.
+python3 tests/run_numbered_examples.py \
+    --examples examples/numbered --headers examples/numbered/headers \
+    --stdlib-include stdlib/include --bin bin \
+    --out build/numbered-example-receipts --unique-output

@@ -1,0 +1,13 @@
+#####CMotive
+Package Examples::Nested::Name;
+Plugin Sys::Stdio
+Plugin Examples::Nested::Name
+
+I32
+main
+()
+{
+    cout.expect("%s\n").write("CMOTIVE_EX115_PACKAGE_PLUGIN_NESTED_NAME");
+    Return Examples::Nested::Name::PluginValue()==42 ? 0 : 1;
+}
+#####CMotive-End

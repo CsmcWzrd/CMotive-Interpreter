@@ -1,0 +1,15 @@
+#####CMotive
+Plugin Sys::IO
+
+Int32
+main
+()
+{
+    out : OStream;
+    out.Expect("%s");
+    out.Write("CMotive Sys::IO object stream\n");
+    fmt : Formatter;
+    fmt.Println("CMotive formatter object");
+    Return 0;
+}
+#####CMotive-End

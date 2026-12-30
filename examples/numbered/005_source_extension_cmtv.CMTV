@@ -1,0 +1,12 @@
+#####CMotive
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    cout.expect("%s\n").write("CMOTIVE_EX005_SOURCE_EXTENSION_CMTV");
+    value : I32 = 3;
+    Return 0;
+}
+#####CMotive-End

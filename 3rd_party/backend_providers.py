@@ -261,6 +261,14 @@ def stage_subset(staging, prefix, provider):
     return staged
 
 
+def icu_macro_prefix_flag(source):
+    """Compiler-owned diagnostic normalization; preserve the original source bytes."""
+    prefix = str((Path(source) / 'source').resolve(strict=True))
+    # The single flag is recorded in the effective environment. Quoting keeps
+    # it one compiler argument when the configure/make recipes expand it.
+    return shlex.quote('-fmacro-prefix-map=' + prefix + '=icu-source')
+
+
 def build_provider(base, prefix, name, run, environment):
     """Recipe entry used only by an explicit build_native.py invocation."""
     base, prefix = Path(base), Path(prefix)
@@ -298,6 +306,11 @@ def build_provider(base, prefix, name, run, environment):
         tools[role] = {'invocation': argv, 'resolved_executable': str(resolved), 'sha256': sha(resolved)}
         command('tool-' + role, [*argv, '--version'])
     if name == 'icu':
+        # ICU 79.1 assertion self-tests inspect __FILE__ diagnostic text for
+        # numeric strings (e.g. "41"). Arbitrary source path names can falsely
+        # satisfy those negative assertions. Normalize the compile-time source
+        # prefix, without editing/skipping the tests or changing data paths.
+        env['CXXFLAGS'] += ' ' + icu_macro_prefix_flag(source)
         env['PYTHON'] = tools['python']['resolved_executable']
         env['PYTHON3'] = tools['python']['resolved_executable']
     if provider['build_kind'] == 'cmake':

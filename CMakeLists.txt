@@ -285,6 +285,8 @@ add_custom_target(cmotive_stdlib ALL DEPENDS ${CMOTIVE_STDLIB_IMAGES})
 install(FILES ${CMOTIVE_STDLIB_IMAGES} DESTINATION share/cmotive/stdlib)
 install(DIRECTORY stdlib/ DESTINATION share/cmotive/stdlib FILES_MATCHING
     PATTERN "*.HMOT" PATTERN "*.HMTV" PATTERN "*.CMOT" PATTERN "*.CMTV" PATTERN "*.json" PATTERN "*.md")
+# Distribute the source corpus, not host-specific compiled test images.
+install(DIRECTORY examples/numbered/ DESTINATION share/cmotive/examples/numbered)
 install(FILES LICENSE DESTINATION share/cmotive/licenses)
 install(DIRECTORY licenses/ DESTINATION share/cmotive/licenses)
 else()
@@ -342,6 +344,16 @@ if(CMOTIVE_ENABLE_TESTS)
     endif()
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)
+        if(NOT CMAKE_CROSSCOMPILING AND NOT CMOTIVE_WINDOWS_COMPILE_ONLY)
+            add_test(NAME numbered_examples COMMAND "${Python3_EXECUTABLE}"
+                "${CMAKE_CURRENT_SOURCE_DIR}/tests/run_numbered_examples.py"
+                --examples "${CMAKE_CURRENT_SOURCE_DIR}/examples/numbered"
+                --headers "${CMAKE_CURRENT_SOURCE_DIR}/examples/numbered/headers"
+                --stdlib-include "${CMAKE_CURRENT_SOURCE_DIR}/stdlib/include"
+                --bin "$<TARGET_FILE_DIR:CMotiveBCC>"
+                --out "${CMAKE_BINARY_DIR}/numbered-example-receipts" --unique-output)
+            set_tests_properties(numbered_examples PROPERTIES TIMEOUT 1800)
+        endif()
         add_test(NAME native_launch COMMAND "${Python3_EXECUTABLE}"
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_native_launch.py"
             --platform-binary "$<TARGET_FILE:test_platform>")

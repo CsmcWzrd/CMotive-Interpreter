@@ -1,0 +1,23 @@
+#####CMotive
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    cout.expect("%s\n").write("CMOTIVE_EX107_TRY_CATCH_TYPED");
+    value : I32 = 0;
+    Try
+    {
+        value = 1;
+    }
+    Catch ( Error:Char* )
+    {
+        value = 2;
+    }
+    caught : Bool = False;
+    Try { Throw "typed-error"; }
+    Catch (message:Char*) { If(message[0]=='t') { caught=True; } }
+    Return value == 1 && caught ? 0 : 1;
+}
+#####CMotive-End

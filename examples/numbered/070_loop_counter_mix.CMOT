@@ -1,0 +1,22 @@
+#####CMotive
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    cout.expect("%s\n").write("CMOTIVE_EX070_LOOP_COUNTER_MIX");
+    i : I32 = 0;
+    total : I32 = 0;
+    While ( i < 2 )
+    {
+        total++;
+        i++;
+    }
+    For ( i = 0; i < 2; i++ )
+    {
+        total++;
+    }
+    Return total == 4 ? 0 : 1;
+}
+#####CMotive-End

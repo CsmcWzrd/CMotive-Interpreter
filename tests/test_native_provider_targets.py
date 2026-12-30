@@ -33,6 +33,28 @@ def mock_elf(path,machine,kind=3):
     path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(h)
 
 class NativeTargetTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('c++'), 'native C++ compiler unavailable')
+    def test_icu_macro_prefix_avoids_assertion_path_false_positives(self):
+        # Execute a real native C++ probe with the same recipe flag, preserving
+        # the original file/line diagnostic macro and an independent data path.
+        import shlex
+        with tempfile.TemporaryDirectory(prefix='path-41-25-65-') as tmp:
+            source = Path(tmp) / 'icu'
+            unit = source / 'source/test/intltest/probe.cpp'
+            unit.parent.mkdir(parents=True)
+            unit.write_text('#include <cstdio>\nint main(){std::puts(__FILE__); return 0;}\n')
+            exe = Path(tmp) / 'probe'
+            flag = shlex.split(b.icu_macro_prefix_flag(source))
+            self.assertEqual(len(flag), 1)
+            subprocess.run(['c++', *flag, str(unit), '-o', str(exe)], check=True,
+                           capture_output=True, timeout=30)
+            out = subprocess.run([str(exe)], check=True, capture_output=True,
+                                 text=True, timeout=10).stdout.strip()
+            self.assertEqual(out, 'icu-source/test/intltest/probe.cpp')
+            self.assertNotIn('41', out)
+            self.assertNotIn('25', out)
+            self.assertNotIn('65', out)
+
     def test_real_source_contract_matches_pinned_profiles(self):
         profile,_=b.contract(ROOT/"3rd_party")
         lock=json.loads((ROOT/"3rd_party/lock.json").read_text())

@@ -1,0 +1,13 @@
+#####CMotive
+Plugin Sys::Stdio
+#include "ExampleTemplate.HMOT"
+
+I32
+main
+()
+{
+    cout.expect("%s\n").write("CMOTIVE_EX114_INCLUDE_TEMPLATE_HEADER");
+    holder : ExampleTemplateBox<I32>;
+    Return holder.data==Null ? 0 : 1;
+}
+#####CMotive-End

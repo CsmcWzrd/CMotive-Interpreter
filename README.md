@@ -14,6 +14,13 @@ requests without sharing a Parrot interpreter. Direct concurrent in-process
 embedding remains a separate requirement. Start with
 [the phase-two guide](docs/PHASE2-GUIDE.md) and [Apache setup](apache/README.md).
 
+## Numbered language examples (P2-153)
+
+All 158 numbered frontend examples are included in [examples/numbered](examples/numbered/README.md).
+The native CTest suite and the Unix example build command run the corpus, including
+explicit expected compiler rejections. The pinned, unmodified upstream originals
+are preserved in its source archive. See the corpus README for commands and limitations.
+
 ## Commands and interpreted images
 
 | Installed component | Purpose |

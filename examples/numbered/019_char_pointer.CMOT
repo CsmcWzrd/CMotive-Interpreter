@@ -1,0 +1,12 @@
+#####CMotive
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    cout.expect("%s\n").write("CMOTIVE_EX019_CHAR_POINTER");
+    text : Char* = "hello";
+    Return 0;
+}
+#####CMotive-End

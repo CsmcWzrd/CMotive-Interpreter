@@ -171,6 +171,8 @@ def main():
     source += ['vendor/parrot-runtime-patches.json']
     source += [str(p.relative_to(ROOT)) for p in (ROOT/'stdlib').rglob('*') if p.is_file() and p.suffix!='.exz']
     source += [str(p.relative_to(ROOT)) for p in (ROOT/'examples').glob('*') if p.is_file() and p.suffix!='.exz']
+    numbered_sources = [p.relative_to(ROOT).as_posix() for p in (ROOT/'examples/numbered').rglob('*') if p.is_file()]
+    source += numbered_sources
     runtime = ['README.md','LICENSE','THIRD-PARTY-NOTICES.md','VERIFICATION.md','PRODUCTION-READINESS.json',
                'ITERATIONS.json','bin/CMotive','bin/CMotiveBCC','lib/libparrot.so.8.2.0',
                'libexec/CMotive.exz','libexec/CMotiveBCC.exz','stdlib/CMotiveAndObjective.exz',
@@ -179,6 +181,7 @@ def main():
     runtime += [str(p.relative_to(ROOT)) for p in (ROOT/'stdlib').rglob('*')
                 if p.is_file() and p.suffix.upper() in {'.HMOT', '.HMTV', '.CMOT', '.CMTV', '.JSON', '.MD'}]
     runtime += [str(p.relative_to(ROOT)) for p in (ROOT/'examples').glob('*') if p.is_file()]
+    runtime += numbered_sources
     # Complete corresponding Parrot source travels with the runtime distribution.
     runtime += ['vendor/parrot-source-8.2.0.zip','tools/build_parrot.sh',
                 'tools/apply_parrot_patches.pl','vendor/parrot-runtime-patches.json']

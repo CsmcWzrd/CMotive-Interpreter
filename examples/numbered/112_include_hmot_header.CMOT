@@ -1,0 +1,13 @@
+#####CMotive
+Plugin Sys::Stdio
+#include "ExamplePoint.HMOT"
+
+I32
+main
+()
+{
+    cout.expect("%s\n").write("CMOTIVE_EX112_INCLUDE_HMOT_HEADER");
+    point : ExamplePoint;
+    Return point.x==0 && point.y==0 ? 0 : 1;
+}
+#####CMotive-End

@@ -1,0 +1,20 @@
+#####CMotive
+Plugin Sys::Stdio
+
+Inline
+I32
+HelperInline
+()
+{
+    Return 0;
+}
+
+I32
+main
+()
+{
+    cout.expect("%s\n").write("CMOTIVE_EX029_INLINE_FUNCTION_DECORATOR");
+    v : I32 = HelperInline();
+    Return 0;
+}
+#####CMotive-End

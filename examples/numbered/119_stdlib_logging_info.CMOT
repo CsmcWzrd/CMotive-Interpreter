@@ -1,0 +1,13 @@
+#####CMotive
+Plugin Sys::Stdio
+Plugin Sys::Logging
+
+I32
+main
+()
+{
+    cout.expect("%s\n").write("CMOTIVE_EX119_STDLIB_LOGGING_INFO");
+    Sys::Logging::info("logging info ok");
+    Return 0;
+}
+#####CMotive-End

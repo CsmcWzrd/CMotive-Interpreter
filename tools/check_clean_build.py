@@ -111,6 +111,11 @@ def snapshot_paths():
     for directory in ("stdlib", "examples"):
         paths += [path for path in (ROOT / directory).rglob("*")
                   if path.is_file() and path.suffix.upper() in SOURCE_SUFFIXES]
+    # The numbered corpus is executed separately, not published as canonical EXZs.
+    numbered = ROOT / "examples/numbered"
+    if numbered.is_dir():
+        paths += [ROOT / "tests/run_numbered_examples.py"]
+        paths += [path for path in numbered.rglob("*") if path.is_file()]
     manifest = json.loads((ROOT / "vendor/parrot-runtime-patches.json").read_text())
     for name in [manifest["base_archive"], *(patch["file"] for patch in manifest["patches"])]:
         require(isinstance(name, str) and PurePosixPath(name).name == name and "\\" not in name,
@@ -124,7 +129,8 @@ def snapshot_paths():
 
 
 def expected_archives(paths):
-    source_examples = [path for path in paths if path.relative_to(ROOT).parts[0] == "examples"]
+    source_examples = [path for path in paths if path.relative_to(ROOT).parts[0] == "examples"
+                       and path.relative_to(ROOT).parts[:2] != ("examples", "numbered")]
     examples = {str(path.relative_to(ROOT).with_suffix(".exz")) for path in source_examples}
     require(examples, "the source snapshot contains no examples")
     require(len(examples) == len(source_examples), "source examples collide on an output archive name")

@@ -128,6 +128,8 @@ def test_fingerprint():
     fixtures = ROOT/'tests/fixtures'
     paths += [p for p in fixtures.rglob('*') if p.is_file() and p.suffix not in {'.pyc', '.pyo'}
               and '__pycache__' not in p.relative_to(fixtures).parts[:-1]]
+    # Include the pinned, hash-bound numbered corpus in the qualification identity.
+    paths += [p for p in (ROOT/'examples/numbered').rglob('*') if p.is_file()]
     paths += platform_evidence.phase2_test_inputs(ROOT)
     paths += [ROOT/name for name in ('stdlib/api-baseline.json', 'tools/qualify_linux.py',
               'tools/release_gate.py', 'tools/package_release.py',
@@ -540,6 +542,7 @@ def clean_build_errors(report, source_id, test_id, binaries):
     expected = {name for name in BINARY_PATHS if name.endswith('.exz')}
     expected |= {str(path.relative_to(ROOT).with_suffix('.exz'))
                  for path in (ROOT/'examples').rglob('*') if path.is_file() and
+                 path.relative_to(ROOT).parts[:2] != ('examples', 'numbered') and
                  path.suffix.upper() in {'.CMOT', '.CMTV', '.HMOT', '.HMTV'}}
     if report.get('expected_exz_paths') != sorted(expected) or report.get('expected_exz_count') != len(expected) or report.get('byte_identical_exz_count') != len(expected):
         errors.append(label + ': incomplete required archive inventory')
@@ -551,6 +554,10 @@ def clean_build_errors(report, source_id, test_id, binaries):
                        'Makefile', 'src/compiler.c', 'src/driver.c',
                        '3rd_party/build.py', '3rd_party/build_native.py', '3rd_party/relocate.py',
                        '3rd_party/lock.json', '3rd_party/runtime-feature-probe.c', '3rd_party/sqlite-feature-test.c')
+    if (ROOT/'examples/numbered').is_dir():
+        required_inputs += ('tests/run_numbered_examples.py',)
+        required_inputs += tuple(p.relative_to(ROOT).as_posix()
+                                 for p in sorted((ROOT/'examples/numbered').rglob('*')) if p.is_file())
     errors += check_manifest(report.get('input_sha256'), required_inputs, label)
     snapshot = report.get('snapshot_input_sha256', {})
     snapshot_required = tuple(name for name in required_inputs if name not in {'tools/check_clean_build.py', 'tools/release_gate.py'})

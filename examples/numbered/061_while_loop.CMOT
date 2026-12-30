@@ -1,0 +1,16 @@
+#####CMotive
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    cout.expect("%s\n").write("CMOTIVE_EX061_WHILE_LOOP");
+    i : I32 = 0;
+    While ( i < 3 )
+    {
+        i++;
+    }
+    Return i == 3 ? 0 : 1;
+}
+#####CMotive-End

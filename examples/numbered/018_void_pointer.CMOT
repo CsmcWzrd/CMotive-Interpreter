@@ -1,0 +1,12 @@
+#####CMotive
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    cout.expect("%s\n").write("CMOTIVE_EX018_VOID_POINTER");
+    p : Void* = Null;
+    Return 0;
+}
+#####CMotive-End

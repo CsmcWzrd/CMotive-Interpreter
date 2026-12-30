@@ -1,0 +1,20 @@
+#####CMotive
+Plugin Sys::Stdio
+
+Tstore
+I32
+ThreadLocalHelper
+()
+{
+    Return 0;
+}
+
+I32
+main
+()
+{
+    cout.expect("%s\n").write("CMOTIVE_EX127_THREAD_LOCAL_TSTORE_SYNTAX");
+    value : I32 = ThreadLocalHelper();
+    Return 0;
+}
+#####CMotive-End

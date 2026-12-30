@@ -1,0 +1,33 @@
+#####CMotive
+Plugin Sys::Stdio
+
+RequiredCalled:I32=0;
+
+Class
+InterfaceItem
+{
+    Public
+    {
+        Overridable
+        Void
+        Required
+        () = 0;
+    }
+};
+
+Class ConcreteItem Inherits InterfaceItem Public
+{
+    Public { Void Required() { RequiredCalled=1; } }
+};
+
+I32
+main
+()
+{
+    cout.expect("%s\n").write("CMOTIVE_EX091_PURE_VIRTUAL_METHOD");
+    item : InterfaceItem* = New ConcreteItem();
+    item.Required();
+    Delete item;
+    Return RequiredCalled == 1 ? 0 : 1;
+}
+#####CMotive-End
