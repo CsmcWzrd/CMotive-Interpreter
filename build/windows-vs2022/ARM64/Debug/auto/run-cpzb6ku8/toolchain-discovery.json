@@ -1,0 +1,116 @@
+{
+  "target": "ARM64",
+  "requested_toolset": "auto",
+  "attempts": [
+    {
+      "stage": "existing-environment",
+      "status": "REJECTED",
+      "reason": "unsupported or missing VCToolsVersion"
+    },
+    {
+      "stage": "instance",
+      "instance": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community",
+      "vs_version": "18.13.12514.329",
+      "msvc_version_candidates": [
+        "14.53",
+        "14.52.37025",
+        "14.52",
+        "14.51.36231",
+        "14.51",
+        "14.50.35717",
+        "14.50",
+        "14.44.35207",
+        "14.44",
+        null
+      ],
+      "host_candidates": [
+        "arm64",
+        "amd64",
+        "x86"
+      ]
+    },
+    {
+      "stage": "generator-probe",
+      "instance": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community",
+      "target": "ARM64",
+      "toolset_spec": "v145,version=14.53",
+      "cmake": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.EXE",
+      "status": "COMPILE_LINK_PASS_NOT_QUALIFIED",
+      "commands": [
+        {
+          "phase": "configure",
+          "argv": [
+            "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.EXE",
+            "-S",
+            "C:\\Users\\anoop\\AppData\\Local\\Temp\\cmotive-vs-probe-mmjmv5h6\\src",
+            "-B",
+            "C:\\Users\\anoop\\AppData\\Local\\Temp\\cmotive-vs-probe-mmjmv5h6\\build",
+            "-G",
+            "Visual Studio 18 2026",
+            "-T",
+            "v145,version=14.53",
+            "-DCMAKE_GENERATOR_INSTANCE:PATH=C:\\Program Files\\Microsoft Visual Studio\\18\\Community",
+            "-A",
+            "ARM64"
+          ],
+          "exit": 0,
+          "stdout": "-- Selecting Windows SDK version 10.0.28000.0 to target Windows 10.0.26200.\n-- The C compiler identification is MSVC 19.53.37101.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.53/bin/Hostarm64/arm64/cl.exe - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Configuring done (4.5s)\n-- Generating done (0.0s)\n-- Build files have been written to: C:/Users/anoop/AppData/Local/Temp/cmotive-vs-probe-mmjmv5h6/build\n",
+          "stderr": ""
+        },
+        {
+          "phase": "compile-link",
+          "argv": [
+            "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.EXE",
+            "--build",
+            "C:\\Users\\anoop\\AppData\\Local\\Temp\\cmotive-vs-probe-mmjmv5h6\\build",
+            "--config",
+            "Release",
+            "--target",
+            "cmotive_probe",
+            "--parallel",
+            "1"
+          ],
+          "exit": 0,
+          "stdout": "MSBuild version 18.13.2-1.26607.2+b9476667e for .NET Framework\r\n\r\nC:\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Microsoft\\VC\\v180\\Microsoft.CppBuild.targets(560,5): warning MSB8029: The Intermediate directory or Output directory cannot reside under the Temporary directory as it could lead to issues with incremental build. [C:\\Users\\anoop\\AppData\\Local\\Temp\\cmotive-vs-probe-mmjmv5h6\\build\\ZERO_CHECK.vcxproj]\r\n  1>Checking Build System\r\nC:\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Microsoft\\VC\\v180\\Microsoft.CppBuild.targets(560,5): warning MSB8029: The Intermediate directory or Output directory cannot reside under the Temporary directory as it could lead to issues with incremental build. [C:\\Users\\anoop\\AppData\\Local\\Temp\\cmotive-vs-probe-mmjmv5h6\\build\\cmotive_probe.vcxproj]\r\n  Building Custom Rule C:/Users/anoop/AppData/Local/Temp/cmotive-vs-probe-mmjmv5h6/src/CMakeLists.txt\r\n  main.c\r\n  cmotive_probe.vcxproj -> C:\\Users\\anoop\\AppData\\Local\\Temp\\cmotive-vs-probe-mmjmv5h6\\build\\out\\cmotive_probe.exe\r\n",
+          "stderr": ""
+        }
+      ],
+      "platform": "ARM64",
+      "effective_toolset": "v145",
+      "compiler_id": "MSVC",
+      "compiler_version": "19.53.37101.0",
+      "compiler": "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.53/bin/Hostarm64/arm64/cl.exe",
+      "machine": "0xaa64",
+      "exe_sha256": "eb7b36d32b84db7a56c3b7cde10c11096305930197128480ac63230eda7764a2"
+    },
+    {
+      "stage": "initialization",
+      "instance": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community",
+      "vs_major": 18,
+      "requested_vc_version": "14.53",
+      "host_arch": "arm64",
+      "target": "ARM64",
+      "script": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\Tools\\VsDevCmd.bat",
+      "arguments": [
+        "-no_logo",
+        "-arch=arm64",
+        "-host_arch=arm64",
+        "-vcvars_ver=14.53"
+      ],
+      "exit": 0,
+      "initializer_diagnostic": "",
+      "status": "SELECTED",
+      "toolchain": {
+        "vs_major": 18,
+        "generator": "Visual Studio 18 2026",
+        "instance": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community",
+        "toolset": "v145",
+        "toolset_spec": "v145,version=14.53",
+        "vc_tools_version": "14.53",
+        "host_tools": "ARM64",
+        "target": "ARM64"
+      }
+    }
+  ],
+  "native_platform_qualified": false
+}

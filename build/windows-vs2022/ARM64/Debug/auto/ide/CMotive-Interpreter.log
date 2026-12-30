@@ -1,0 +1,7 @@
+﻿  VS 18 developer tools configured for ARM64 (v145, 14.53; host tools arm64)
+  Selected Visual Studio 18 2026 / v145,version=14.53 / ARM64
+  CMotive Windows build: SDK manifest missing: C:\Users\anoop\Downloads\CMotive-Interpreter-0.9.1-dev-P2-135-Portable-Build\windows\sdk\ARM64\Debug.json. Run tools/prepare_windows_sdk.py register --platform ARM64 --configuration Debug with a matching SDK, or use its build command for a native Release source-build attempt. See windows/README.md.
+  Receipt: C:\Users\anoop\Downloads\CMotive-Interpreter-0.9.1-dev-P2-135-Portable-Build\build\windows-vs2022\ARM64\Debug\auto\windows-build-receipt.json
+  Run logs: C:\Users\anoop\Downloads\CMotive-Interpreter-0.9.1-dev-P2-135-Portable-Build\build\windows-vs2022\ARM64\Debug\auto\run-cpzb6ku8
+  Toolchain diagnostics: C:\Users\anoop\Downloads\CMotive-Interpreter-0.9.1-dev-P2-135-Portable-Build\build\windows-vs2022\ARM64\Debug\auto\run-cpzb6ku8\toolchain-discovery.json
+C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.MakeFile.Targets(53,5): error MSB3073: The command ""python.exe" "C:\Users\anoop\Downloads\CMotive-Interpreter-0.9.1-dev-P2-135-Portable-Build\windows\..\tools\windows_vs2022.py" --platform "ARM64" --configuration "Debug" --mode "auto" --manifest "C:\Users\anoop\Downloads\CMotive-Interpreter-0.9.1-dev-P2-135-Portable-Build\windows\sdk\ARM64\Debug.json" --toolset "auto"  --action rebuild" exited with code 1.

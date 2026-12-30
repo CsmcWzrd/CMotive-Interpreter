@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "status": "FAIL",
+  "profile": "WINDOWS_CORE_ONLY",
+  "production_ready": false,
+  "native_platform_qualified": false,
+  "platform": "ARM64",
+  "configuration": "Debug",
+  "requested_mode": "auto",
+  "action": "rebuild",
+  "toolset": "v145",
+  "experimental_portable_ldouble_requested": false,
+  "started_utc": "2026-12-29T08:07:29.633365+00:00",
+  "commands": [],
+  "limitations": [
+    "Networking/backend providers are disabled; no full Windows provider support.",
+    "Experimental portable binary80 is incomplete; platform default MSVC long double ABI does not establish canonical extended precision.",
+    "Build/smoke receipt is never native installation qualification or a release gate."
+  ],
+  "host_machine": "0xaa64",
+  "target_machine": "0xaa64",
+  "effective_mode": "native",
+  "toolchain": {
+    "vs_major": 18,
+    "generator": "Visual Studio 18 2026",
+    "instance": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community",
+    "toolset": "v145",
+    "toolset_spec": "v145,version=14.53",
+    "vc_tools_version": "14.53",
+    "host_tools": "ARM64",
+    "target": "ARM64"
+  },
+  "cmake": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.EXE",
+  "requested_toolset": "auto",
+  "error": "SDK manifest missing: C:\\Users\\anoop\\Downloads\\CMotive-Interpreter-0.9.1-dev-P2-135-Portable-Build\\windows\\sdk\\ARM64\\Debug.json. Run tools/prepare_windows_sdk.py register --platform ARM64 --configuration Debug with a matching SDK, or use its build command for a native Release source-build attempt. See windows/README.md.",
+  "toolchain_discovery": "C:\\Users\\anoop\\Downloads\\CMotive-Interpreter-0.9.1-dev-P2-135-Portable-Build\\build\\windows-vs2022\\ARM64\\Debug\\auto\\run-cpzb6ku8\\toolchain-discovery.json",
+  "finished_utc": "2026-12-29T08:07:39.906464+00:00"
+}
