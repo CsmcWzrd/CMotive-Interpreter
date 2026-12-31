@@ -136,7 +136,7 @@ def windows_build(args):
                   "SDK source preparation supports one native Release MSVC target only.")
     # Validate entire matrix before its first build; mismatched native mode is a user error.
     modes = {p: w.resolve_mode(args.mode, host, w.MACHINES[p]) for p in targets}
-    print("WINDOWS CORE ONLY: network/provider and extended-precision limitations remain.", flush=True)
+    print("WINDOWS CORE ONLY: low-level Winsock candidate; private provider and extended-precision limitations remain.", flush=True)
     run = Run(ROOT / "build/unified-windows", system="Windows", host_machine=f"{host:#06x}",
               profile="WINDOWS_CORE_ONLY", requested_mode=args.mode,
               experimental_portable_ldouble_requested=args.experimental_portable_ldouble, results=[])

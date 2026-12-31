@@ -387,9 +387,9 @@
       "git_blob": "d34847090415ca3f03fed41cfdf4a8349ff4a8a3",
       "upstream_sha256": "9703373faa27b931990bb57da9f04cb9c93fdc22b00d095e6f330a9f7a79bf71",
       "source_sha256": "e75dc32c237e3f417f8ea43bd5187f07f60cc74eed98076b21ef0f37b2583cef",
-      "adaptation": "Interpreter boundary markers only",
-      "expected": "reject",
-      "diagnostic": "unsupported declaration 'Extern'",
+      "adaptation": "Envelope only; interpreted Extern definition (no native FFI)",
+      "expected": "run",
+      "diagnostic": null,
       "markers": [
         "CMOTIVE_EX030_EXTERN_FUNCTION_DECORATOR"
       ]
@@ -1023,10 +1023,10 @@
       "upstream_path": "examples/079_overridable_function_decorator.CMOT",
       "git_blob": "02d0146ea39c620fe0d26ccd6d50616626ee4a2e",
       "upstream_sha256": "5b464148a54f4b8b897aef311b0bbc1c62f7426fc0415b12698fcd70db5f4605",
-      "source_sha256": "84568f6d1086a8f859bce1e1f29b99873558af190a880f0e2de259dda573ebff",
-      "adaptation": "Interpreter boundary markers only",
-      "expected": "reject",
-      "diagnostic": "Overridable requires a class method",
+      "source_sha256": "164d811b1f87fea212c6b8ac097c5019ae47ff1efe710af4bc8e05e69f3a7678",
+      "adaptation": "Explicit typed free-function callback replacement (not implicit Overridable syntax)",
+      "expected": "run",
+      "diagnostic": null,
       "markers": [
         "CMOTIVE_EX079_OVERRIDABLE_FUNCTION_DECORATOR"
       ]
@@ -1153,10 +1153,10 @@
       "upstream_path": "examples/089_multiple_inheritance_metadata.CMOT",
       "git_blob": "fdc14b59833e639164bef98e528706707c930771",
       "upstream_sha256": "a0bb6622bd62b1f5f2e91f610112a47715deda7292722634048bfaebefacd5ce",
-      "source_sha256": "4fbc7b6f463650899187f00cb3ec7fe4b7a03f24ae693bc38a2655c44ebab5ae",
-      "adaptation": "Interpreter boundary markers only",
-      "expected": "reject",
-      "diagnostic": "expected '{', found 'MultiBaseB'",
+      "source_sha256": "fc3291de165c96c38e07a2a03db26f0c2a1d1f3f6a437d155422d55780dbe7c5",
+      "adaptation": "One public base plus private composition; verify virtual dispatch and delegated state (not multiple inheritance)",
+      "expected": "run",
+      "diagnostic": null,
       "markers": [
         "CMOTIVE_EX089_MULTIPLE_INHERITANCE_METADATA"
       ]
@@ -1244,10 +1244,10 @@
       "upstream_path": "examples/096_bit_member.CMOT",
       "git_blob": "0f8ad4140578bb7c6bbab71586c5668c4fd9db25",
       "upstream_sha256": "7ce8f845613970e97f9eefce7d87f4dfd0fefe6297648dc9ccfa54dfb4d761bf",
-      "source_sha256": "59d87acaaf6c521fe76774416b3c551e510b952d936aab44548ee43fb3ac374d",
-      "adaptation": "Interpreter boundary markers only",
-      "expected": "reject",
-      "diagnostic": "expected ';', found '{'",
+      "source_sha256": "71314ee31905cedfa31932cd257efd0649505071fe8c5f0cb4cdccc6faf0bb43",
+      "adaptation": "Explicit packed-byte accessors; test all 256 values and checked writes (not named bit-member declaration syntax)",
+      "expected": "run",
+      "diagnostic": null,
       "markers": [
         "CMOTIVE_EX096_BIT_MEMBER"
       ]
@@ -1348,10 +1348,10 @@
       "upstream_path": "examples/104_blend_declaration.CMOT",
       "git_blob": "da6a13ed7b68726ab2968c5634f536ce9fa32229",
       "upstream_sha256": "fc0fe8bc409ca7f887dac4191c8a253ccde3428b499f967e76dc94d5a66e44e4",
-      "source_sha256": "3aa77cf2a3a631cc87fa5934098cbc24e7b5ff904b4b8f268fb0ceb0f495be3d",
-      "adaptation": "Interpreter boundary markers only",
-      "expected": "reject",
-      "diagnostic": "unsupported declaration 'Blend'",
+      "source_sha256": "7e0840c4b487330c80e951adcabf8467f52cc8925683b6aec6f0df86fadd3ce9",
+      "adaptation": "Defined signed 32/64-bit shared integer views; test alias behavior and boundaries (not native union representation)",
+      "expected": "run",
+      "diagnostic": null,
       "markers": [
         "CMOTIVE_EX104_BLEND_DECLARATION"
       ]
@@ -2063,6 +2063,29 @@
       "file": "headers/Examples/Nested/Name.HMOT",
       "source_sha256": "8de368039b825d0e3c19186eeb326c8bdefb379109b4c65db12a2a348b68aac1",
       "adaptation": "New dependency fixture for 115"
+    },
+    {
+      "file": "headers/Examples/External/Helper.HMOT",
+      "source_sha256": "5095b4672fa8c86f469cb5cb5ba46d793ba301863f6175b3187fe76aac17e3d2",
+      "adaptation": "P154 interpreted package dependency replacing native FFI example"
+    }
+  ],
+  "original_compile_rejections": [
+    {
+      "file": "079_overridable_function_decorator.CMOT",
+      "diagnostic": "Overridable requires a class method"
+    },
+    {
+      "file": "089_multiple_inheritance_metadata.CMOT",
+      "diagnostic": "expected '{', found 'MultiBaseB'"
+    },
+    {
+      "file": "096_bit_member.CMOT",
+      "diagnostic": "expected ';', found '{'"
+    },
+    {
+      "file": "104_blend_declaration.CMOT",
+      "diagnostic": "unsupported declaration 'Blend'"
     }
   ]
 }

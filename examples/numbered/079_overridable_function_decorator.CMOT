@@ -1,20 +1,18 @@
 #####CMotive
 Plugin Sys::Stdio
-
-Overridable
-I32
-OverTarget
-()
+// Explicit typed callback rebinding is the portable free-function extension point.
+Fptr I32 TargetFunction value:I32();
+I32 DefaultTarget value:I32(){Return value+1;}
+I32 ReplacementTarget value:I32(){Return value*2;}
+I32 main()
 {
-    Return 0;
-}
-
-I32
-main
-()
-{
+    target:TargetFunction=DefaultTarget;
+    If(target(20)!=21){Return 1;}
+    target=ReplacementTarget;
+    If(target(21)!=42){Return 2;}
+    target=DefaultTarget;
+    If(target(41)!=42){Return 3;}
     cout.expect("%s\n").write("CMOTIVE_EX079_OVERRIDABLE_FUNCTION_DECORATOR");
-    value : I32 = OverTarget();
     Return 0;
 }
 #####CMotive-End

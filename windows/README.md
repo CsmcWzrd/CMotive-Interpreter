@@ -282,3 +282,41 @@ effective CMake profile, requires the host/VM experimental tests for runnable
 builds, and cannot be confused with the default profile. All matching native
 compiler and SDK prerequisites still apply; compile-only targets are not
 runnable. See BUILDING.md for supported and intentionally unsupported math.
+
+
+## P2-162 Windows runtime initialization and socket candidate
+
+Every target-native Windows CMake installation includes **the same checked-in**
+`windows/runtime/initialize-runtime.bat`, `run-sample.bat`, and
+`test-numbered-examples.bat`, the target image builder, sample sources and
+optional runtime DLLs. The native build driver executes the installed
+initializer and sample and checks their exit status/contents before completing.
+The initializer uses Windows PowerShell and ordinal whole-line equality, not
+FINDSTR line-ending interpretation; a failed stage never publishes a success
+stamp. In the installed (receipt stage) directory run:
+
+    .\initialize-runtime.bat
+    .\run-sample.bat
+    .\test-numbered-examples.bat
+
+The last command uses Python. The initializer needs only Windows PowerShell
+and the target runtime. No Visual Studio is required merely to initialize an
+already-built distribution.
+
+The managed socket host service now implements Windows TCP/UDP IPv4/IPv6
+via Winsock2 (ordinary OS permissions still apply to raw/ICMP). This is
+independent of the private protocol provider profile. Socket errors return
+the operating-system Winsock error code via LastError, not a Unix errno.
+The native socket regression uses actual local peers and is mandatory on
+Windows and Unix. Windows-native qualification is still outstanding.
+
+MSVC and Windows ARM64 do not supply the qualified little-endian native x87
+binary80 ABI. For the numbered `017_floating_types.CMOT` case, use the
+explicit experimental canonical binary80 profile:
+
+    .\build-windows-portable-binary80.bat --platform ARM64 --configuration Release --toolset auto --action rebuild
+
+or `--experimental-portable-ldouble` with build-windows.bat. The standard
+platform-default build remains unchanged; neither experimental precision nor
+this development socket candidate is promoted as production-qualified. The
+full private provider profile remains unavailable on Windows.

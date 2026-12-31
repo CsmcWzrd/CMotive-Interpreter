@@ -9,20 +9,29 @@ The original bytes, three upstream headers, upstream manifest and Boost 1.0
 license are preserved in `upstream-originals.zip`. The license applies to
 these imported examples. `expectations.json` records the upstream Git blob
 identities, SHA-256 identities, and expected results of all 158 files and
-four installed header fixtures.
+five installed header fixtures.
 
 The interpreter requires exact first and last-line markers. All files have
-these markers. Seven examples also have narrowly scoped source adaptations:
+these markers. Eleven examples also have narrowly scoped source adaptations (four detailed below):
 091 constructs a concrete subclass; 103 implements a real function template;
 107 exercises typed exception handling; 112–114 use allowed include roots
 and verify actual declarations; 115 uses a supplied nested package header.
 No include-traversal restriction is weakened.
 
-Five files are retained as **expected compiler rejections**, not runnable
-successes: 030 (Extern), 079 (free-function Overridable), 089 (multiple
-inheritance), 096 (named bit member) and 104 (Blend). They are not silently
-rewritten into different language constructs. The regression suite checks
-the exact diagnostic, exit 1 and absence of a compiled EXZ.
+P2-156 implements the body-defined interpreted Extern decorator; four remaining examples use the explicit P2-154 interpreted equivalents:
+
+- 030: unchanged upstream body plus the mandatory interpreter envelope. Native foreign linkage remains forbidden; bodyless Extern declarations fail. Separate compiler semantic tests assert local calls, overloads, linkage across EXZ libraries, and invalid contexts.
+- 079: typed callback rebinding, not an implicit free-function Overridable decorator.
+- 089: single public inheritance plus private composition; verify dynamic dispatch and component state, not multiple inheritance.
+- 096: bounded packing accessors with exhaustive 256-byte-state checks, not named bit-field declaration syntax.
+- 104: signed 32-bit and 64-bit views of a defined shared integer representation, not native union aliasing.
+
+The original frontend files are unchanged in the verified upstream ZIP. The
+runner constructs separate envelope-only copies and requires all four remaining original
+unsupported syntaxes to reject with the prior specific diagnostic, exit 1 and
+no output EXZ. These negative probes are not counted in the 158 runnable cases.
+The changes intentionally do not permit FFI or unsafe native-memory aliasing.
+Full language syntax parity remains outstanding.
 
 ## Compile and execute
 

@@ -143,6 +143,29 @@ I32 main(){value:I64=0;assign(&value);Return value==3628800 ? 0:1;}
         run = subprocess.run([str(VM), str(app)], capture_output=True, timeout=30)
         self.assertEqual(run.returncode, 0, run.stderr)
 
+    def test_interpreted_extern_calls_and_overloads(self):
+        self.run_source("""
+Extern I32 Helper(n:I32){Return n+2;}
+Extern I32 Helper(n:I32,b:I32){Return n+b;}
+I32 main(){Return Helper(40)==42 && Helper(3,4)==7?0:1;}
+""")
+
+    def test_interpreted_extern_separately_compiled_body(self):
+        built, library = self.build("Extern I32 Add(n:I32){Return n+2;}", name="externlib", library=True)
+        self.assertEqual(built.returncode, 0, built.stderr)
+        built, app = self.build("I32 main(){Return Add(40)==42?0:1;}", links=[library])
+        self.assertEqual(built.returncode, 0, built.stderr)
+        run = subprocess.run([str(VM), str(app)], capture_output=True, timeout=30)
+        self.assertEqual(run.returncode, 0, run.stderr)
+
+    def test_interpreted_extern_rejects_native_and_invalid_contexts(self):
+        self.rejected("Extern I32 Native(); I32 main(){Return 0;}", "Extern requires an interpreted function body")
+        self.rejected("Class A{Public{Extern I32 Method(){Return 1;}}}; I32 main(){Return 0;}",
+                      "Extern requires a package-scope interpreted function definition")
+        self.rejected("Extern I32 main(){Return 0;}", "Extern requires an ordinary unqualified package function")
+        self.rejected("Extern I32 Add(){Return 1;} Extern I32 Add(){Return 2;} I32 main(){Return 0;}",
+                      "duplicate definition")
+
     def test_inheritance_cycle_is_rejected(self):
         self.rejected("Class A Inherits B {Public{}}; Class B Inherits A{Public{}}; I32 main(){a:A;Return 0;}", "cyclic")
 

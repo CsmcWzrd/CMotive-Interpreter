@@ -1165,7 +1165,7 @@ static void parse_parameter(Ctx*c, Func*f, int parenthesized) {
     if(p->end==start)fail(c,at(c,c->pos),"empty default argument");
 }
 
-static void parse_function(Ctx*c, Cls*k, Type ret, char*n, int ctor, int dtor, int access, int virtual_method,int callback,char*operation,char*hit_sender,uint64_t hit_id,int outside) {
+static void parse_function(Ctx*c, Cls*k, Type ret, char*n, int ctor, int dtor, int access, int virtual_method,int callback,char*operation,char*hit_sender,uint64_t hit_id,int outside,int interpreted_extern) {
     Func f= {
         0
     };
@@ -1216,6 +1216,9 @@ static void parse_function(Ctx*c, Cls*k, Type ret, char*n, int ctor, int dtor, i
         if(callback)fail(c,at(c,f.body),"Fptr declaration may not have a body");
         if (c->importing)fail(c, at(c, f.body), "interfaces may not contain function bodies");
     }
+    /* Extern names a package-scoped interpreted definition, never native linkage. */
+    if(interpreted_extern&&f.external)
+        fail(c,at(c,c->pos),"Extern requires an interpreted function body; native linkage is unsupported");
     if(outside&&f.external)fail(c,at(c,c->pos),"out-of-class method requires a definition");
     if(callback) {
         if(f.required!=f.np)fail(c,NULL,"Fptr signatures may not have default arguments");
@@ -1339,6 +1342,15 @@ static void declarations(Ctx*c, Cls*k, int group) {
             else accept(c,";");
             continue;
         }
+        if(accept(c,"Extern")) {
+            Type t;char*n;
+            if(k||c->importing)fail(c,at(c,c->pos),"Extern requires a package-scope interpreted function definition");
+            t=parse_type(c);n=name(c);
+            if(eq(n,"main")||eq(at(c,c->pos)->s,"::")||eq(n,"Operation"))
+                fail(c,at(c,c->pos),"Extern requires an ordinary unqualified package function");
+            parse_function(c,NULL,t,n,0,0,2,0,0,NULL,NULL,0,0,1);
+            continue;
+        }
         if(!k&&accept(c,"Global")) {
             if(accept(c,"{")){declarations(c,NULL,0);need(c,"}");accept(c,";");}
             continue;
@@ -1347,7 +1359,7 @@ static void declarations(Ctx*c, Cls*k, int group) {
         if(accept(c,"Fptr")) {
             Type t;char*n;
             if(k)fail(c,at(c,c->pos),"Fptr types must be declared at package scope");
-            t=parse_type(c);n=name(c);parse_function(c,NULL,t,n,0,0,2,0,1,NULL,NULL,0,0);continue;
+            t=parse_type(c);n=name(c);parse_function(c,NULL,t,n,0,0,2,0,1,NULL,NULL,0,0,0);continue;
         }
         if(!k&&eq(at(c,c->pos)->s,"Dynamic")&&eq(at(c,c->pos+1)->s,"Struct")) {
             c->pos++;parse_dynamic(c);continue;
@@ -1381,7 +1393,7 @@ static void declarations(Ctx*c, Cls*k, int group) {
             if(declaring->external)fail(c,at(c,c->pos),"cannot define methods of an imported class");
             c->pkg=declaring->pkg;result=parse_type(c);method=name(c);
             if(eq(at(c,c->pos)->s,"::"))fail(c,at(c,c->pos),"out-of-class method name must be unqualified");
-            parse_function(c,declaring,result,method,0,0,2,0,0,NULL,NULL,0,1);
+            parse_function(c,declaring,result,method,0,0,2,0,0,NULL,NULL,0,1,0);
             c->pkg=saved;continue;
         }
         if(accept(c,"Hit")) {
@@ -1398,13 +1410,13 @@ static void declarations(Ctx*c, Cls*k, int group) {
             char*n=name(c);
             if(function_decorator)fail(c,at(c,c->pos),"%s compatibility decorator requires an ordinary function or method",function_decorator);
             if (!eq(n, k->name))fail(c, at(c, c->pos), "destructor name mismatch");
-            parse_function(c, k, tv(), n, 0, 1, group,virtual_method,0,NULL,hit_sender,hit_id,0);
+            parse_function(c, k, tv(), n, 0, 1, group,virtual_method,0,NULL,hit_sender,hit_id,0,0);
             continue;
         }
         if (k&&eq(s,k->name)&&(eq(at(c,c->pos+1)->s,"(")||(at(c,c->pos+1)->kind==1&&eq(at(c,c->pos+2)->s,":")))) {
             if(function_decorator)fail(c,at(c,c->pos),"%s compatibility decorator requires an ordinary function or method",function_decorator);
             c->pos++;
-            parse_function(c, k, tv(), s, 1, 0, group,virtual_method,0,NULL,hit_sender,hit_id,0);
+            parse_function(c, k, tv(), s, 1, 0, group,virtual_method,0,NULL,hit_sender,hit_id,0,0);
             continue;
         }
         if (at(c, c->pos)->kind==1&&eq(at(c, c->pos+1)->s, ":")) {
@@ -1452,7 +1464,7 @@ static void declarations(Ctx*c, Cls*k, int group) {
             }
             continue;
         }
-        if (eq(s, "NativeInclude")||eq(s, "Extern")||eq(s, "Template")||eq(s, "Fptr")||eq(s, "Overridable")||eq(s, "Hit")||eq(s, "Enum")||eq(s, "Blend")||eq(s, "Plugin")||eq(s, "Global")||eq(s, "Static"))fail(c, at(c, c->pos), "unsupported declaration '%s'", s);
+        if (eq(s, "NativeInclude")||eq(s, "Template")||eq(s, "Fptr")||eq(s, "Overridable")||eq(s, "Hit")||eq(s, "Enum")||eq(s, "Blend")||eq(s, "Plugin")||eq(s, "Global")||eq(s, "Static"))fail(c, at(c, c->pos), "unsupported declaration '%s'", s);
         {
             Type t=parse_type(c);
             char*n=qname(c),*saved_package=c->pkg,*last=strrchr(n,':'),*operation=NULL;
@@ -1465,7 +1477,7 @@ static void declarations(Ctx*c, Cls*k, int group) {
                 if(k)fail(c,at(c,c->pos),"qualified method definitions require class scope");
                 c->pkg=strn(c,n,(size_t)(last-n-1));n=last+1;
             }
-            parse_function(c,k,t,n,0,0,k?group:2,virtual_method,0,operation,hit_sender,hit_id,0);
+            parse_function(c,k,t,n,0,0,k?group:2,virtual_method,0,operation,hit_sender,hit_id,0,0);
             c->pkg=saved_package;
         }
         if (c->pos<=before)fail(c, at(c, c->pos), "declaration parser made no progress");

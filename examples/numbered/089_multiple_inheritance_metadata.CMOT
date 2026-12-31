@@ -1,40 +1,32 @@
 #####CMotive
 Plugin Sys::Stdio
-
-Class
-MultiBaseA
+// One public base plus an encapsulated second component (not multiple inheritance).
+Class MultiBaseA
 {
-    Public
-    {
-        a : I32 = 0; Block
-    }
+    Public { a:I32=10; Block
+             Overridable I32 Value(){Return a;} }
 };
-Class
-MultiBaseB
+Class MultiBaseB
 {
-    Public
-    {
-        b : I32 = 0; Block
-    }
+    Public { b:I32=20; Block
+             I32 Value(){Return b;} }
 };
-Class
-MultiChild
-Inherits
-MultiBaseA Public
-MultiBaseB Private
+Class MultiChild Inherits MultiBaseA Public
 {
-    Public
-    {
-        c : I32 = 0; Block
-    }
+    Private { component:MultiBaseB; }
+    Public { c:I32=12; Block
+             I32 Value(){Return a+component.Value()+c;}
+             Void SetSecond value:I32(){component.b=value;}
+             I32 Second(){Return component.Value();} }
 };
-
-I32
-main
-()
+I32 main()
 {
+    item:MultiChild;
+    base:MultiBaseA*=&item;
+    If(base.Value()!=42 || item.Second()!=20 || item.a!=10){Return 1;}
+    item.SetSecond(30);
+    If(base.Value()!=52 || item.Second()!=30){Return 2;}
     cout.expect("%s\n").write("CMOTIVE_EX089_MULTIPLE_INHERITANCE_METADATA");
-    item : MultiChild;
     Return 0;
 }
 #####CMotive-End

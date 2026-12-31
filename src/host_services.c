@@ -23,6 +23,9 @@
 #if defined(_WIN32)
 #include <direct.h>
 #include <io.h>
+/* Winsock2 must precede windows.h; SOCKET is pointer-width, not an int. */
+#include <winsock2.h>
+#include <ws2tcpip.h>
 #include <windows.h>
 #else
 #include <unistd.h>
@@ -38,6 +41,22 @@
 #endif
 #include <sys/stat.h>
 
+#if defined(_WIN32)
+typedef SOCKET cm_socket;
+typedef int cm_socklen;
+#define CM_INVALID_SOCKET INVALID_SOCKET
+#define cm_socket_close closesocket
+#define cm_socket_error WSAGetLastError
+#define cm_socket_parse InetPtonA
+#else
+typedef int cm_socket;
+typedef socklen_t cm_socklen;
+#define CM_INVALID_SOCKET (-1)
+#define cm_socket_close close
+static int cm_socket_error(void) { return errno; }
+#define cm_socket_parse inet_pton
+#endif
+
 #define MATH_UNARY(X) X(sin) X(cos) X(tan) X(asin) X(acos) X(atan) X(sinh) X(cosh) X(tanh) X(exp) X(exp2) X(expm1) X(log) X(log10) X(log2) X(log1p) X(sqrt) X(cbrt) X(ceil) X(floor) X(trunc) X(round) X(nearbyint) X(rint) X(fabs) X(erf) X(erfc) X(tgamma) X(lgamma) X(logb)
 #define MATH_BINARY(X) X(atan2) X(pow) X(hypot) X(fmod) X(remainder) X(copysign) X(fmax) X(fmin) X(fdim) X(nextafter)
 static const cm_host_descriptor descriptors[] = {
@@ -52,7 +71,7 @@ typedef enum resource_kind { R_FREE, R_FILE, R_SOCKET, R_THREAD, R_MUTEX, R_RWLO
 typedef struct resource {
     int64_t id;
     resource_kind kind;
-    union { FILE *file; int socket; parse_table *table;
+    union { FILE *file; cm_socket socket; parse_table *table;
         struct { const char *type; void *data; cm_host_resource_destructor destroy; } extension;
 #if !defined(_WIN32)
         pthread_mutex_t mutex; pthread_rwlock_t rwlock; pthread_cond_t cond; sem_t sem;
@@ -65,7 +84,9 @@ struct cm_host_context {
     int64_t next_id, current_thread;
     int last_error, log_level;
     char input_format[32], output_format[32];
-#if !defined(_WIN32)
+#if defined(_WIN32)
+    int winsock_started;
+#else
     locale_t numeric_locale;
 #endif
 };
@@ -135,15 +156,17 @@ void cm_host_destroy(cm_host_context *context) {
         if(r->kind==R_FILE) fclose(r->object.file);
         else if(r->kind==R_PARSE) parse_free(r->object.table);
         else if(r->kind==R_EXTENSION) r->object.extension.destroy(r->object.extension.data);
+        else if(r->kind==R_SOCKET) cm_socket_close(r->object.socket);
 #if !defined(_WIN32)
-        else if(r->kind==R_SOCKET) close(r->object.socket);
         else if(r->kind==R_MUTEX || r->kind==R_SPIN) pthread_mutex_destroy(&r->object.mutex);
         else if(r->kind==R_RWLOCK) pthread_rwlock_destroy(&r->object.rwlock);
         else if(r->kind==R_COND) pthread_cond_destroy(&r->object.cond);
         else if(r->kind==R_SEM) sem_destroy(&r->object.sem);
 #endif
     }
-#if !defined(_WIN32)
+#if defined(_WIN32)
+    if(context->winsock_started) WSACleanup();
+#else
     freelocale(context->numeric_locale);
 #endif
     free(context->handles); free(context);
@@ -1195,68 +1218,135 @@ static int ldouble_call(cm_host_context *context,const char *suffix,cm_host_valu
     else return fail(error,capacity,"unknown extended precision service");
  done:if(errno)context->last_error=errno;return 1;
 }
-static int network_call(cm_host_context *context,const char *suffix,cm_host_value *a,cm_host_value *r,char *error,size_t capacity) {
+/* Winsock is acquired lazily per host context and balanced after all its
+ * sockets are closed. Managed I32 IDs never contain a native descriptor. */
 #if defined(_WIN32)
-    (void)context;(void)suffix;(void)a;(void)r;
-    return fail(error,capacity,"network host services require a qualified platform socket backend; Windows backend is not available in this build");
+static int socket_start(cm_host_context *context) {
+    WSADATA data;
+    int rc;
+    if(context->winsock_started)return 1;
+    rc=WSAStartup(MAKEWORD(2,2),&data);
+    if(rc){context->last_error=rc;return 0;}
+    if(data.wVersion!=MAKEWORD(2,2)){
+        WSACleanup();context->last_error=WSAVERNOTSUPPORTED;return 0;
+    }
+    context->winsock_started=1;return 1;
+}
+#endif
+/* On accepted sockets enforce non-inheritance even if a provider did not
+ * preserve the listener property. Capture OS errors before closing. */
+static int socket_adopt(cm_host_context *context,cm_socket fd,
+                        cm_host_value *r,char *error,size_t capacity) {
+    resource *h;
+#if defined(_WIN32)
+    if(!SetHandleInformation((HANDLE)fd,HANDLE_FLAG_INHERIT,0)){
+        context->last_error=(int)GetLastError();cm_socket_close(fd);
+        r->integer=-1;return 1;
+    }
 #else
-    resource *h;int fd,rc;
+    if(fcntl(fd,F_SETFD,FD_CLOEXEC)<0){
+        context->last_error=errno;cm_socket_close(fd);r->integer=-1;return 1;
+    }
+#ifdef SO_NOSIGPIPE
+    {int one=1;setsockopt(fd,SOL_SOCKET,SO_NOSIGPIPE,&one,sizeof(one));}
+#endif
+#endif
+    h=allocate_handle(context,R_SOCKET,error,capacity);
+    if(!h){cm_socket_close(fd);return 0;}
+    h->object.socket=fd;r->integer=h->id;return 1;
+}
+static int network_call(cm_host_context *context,const char *suffix,cm_host_value *a,cm_host_value *r,char *error,size_t capacity) {
+    resource *h;cm_socket fd;int rc;
     if(!strncmp(suffix,"socket_",7)&&strcmp(suffix,"socket_close")) {
         int family=strstr(suffix,"ipv6")?AF_INET6:AF_INET;
         int type=strstr(suffix,"tcp")?SOCK_STREAM:strstr(suffix,"udp")?SOCK_DGRAM:SOCK_RAW;
         int protocol=type!=SOCK_RAW?0:strstr(suffix,"icmp")?(family==AF_INET6?IPPROTO_ICMPV6:IPPROTO_ICMP):IPPROTO_RAW;
-        fd=socket(family,type,protocol);if(fd<0){context->last_error=errno;r->integer=-1;return 1;}
-        if(fcntl(fd,F_SETFD,FD_CLOEXEC)<0){context->last_error=errno;close(fd);r->integer=-1;return 1;}
-#ifdef SO_NOSIGPIPE
-        {int one=1;setsockopt(fd,SOL_SOCKET,SO_NOSIGPIPE,&one,sizeof(one));}
+#if defined(_WIN32)
+        if(!socket_start(context)){r->integer=-1;return 1;}
+        /* OVERLAPPED is necessary for Winsock timeout options to work;
+         * the public calls remain synchronous. No inheritable socket. */
+        fd=WSASocketW(family,type,protocol,NULL,0,WSA_FLAG_OVERLAPPED|WSA_FLAG_NO_HANDLE_INHERIT);
+#else
+        fd=socket(family,type,protocol);
 #endif
-        h=allocate_handle(context,R_SOCKET,error,capacity);if(!h){close(fd);return 0;}h->object.socket=fd;r->integer=h->id;return 1;
+        if(fd==CM_INVALID_SOCKET){context->last_error=cm_socket_error();r->integer=-1;return 1;}
+        return socket_adopt(context,fd,r,error,capacity);
     }
     h=get_handle(context,a[0].integer,R_SOCKET,error,capacity);if(!h)return 0;fd=h->object.socket;
-    if(!strcmp(suffix,"socket_close")){r->integer=close(fd);close_handle(h);}
+    if(!strcmp(suffix,"socket_close")){
+        r->integer=cm_socket_close(fd);
+#if defined(_WIN32)
+        /* A failed closesocket can leave the descriptor live. Preserve
+         * ownership so destruction or a later close can release it. */
+        if(!r->integer)close_handle(h);
+#else
+        close_handle(h);
+#endif
+    }
     else if(!strcmp(suffix,"send")||!strcmp(suffix,"recv")) {
         size_t n=0;if(!requested_bytes(&a[1],a[2].integer,&n,error,capacity))return 0;
         if(!strcmp(suffix,"send")) {
-#ifdef MSG_NOSIGNAL
+#if defined(_WIN32)
+            r->integer=send(fd,(const char *)a[1].data,(int)n,0);
+#elif defined(MSG_NOSIGNAL)
             r->integer=send(fd,a[1].data,n,MSG_NOSIGNAL);
 #else
             r->integer=send(fd,a[1].data,n,0);
 #endif
-        }else {r->integer=recv(fd,a[1].data,n,0);a[1].size=r->integer<0?0:(size_t)r->integer;}
+        }else {
+#if defined(_WIN32)
+            r->integer=recv(fd,(char *)a[1].data,(int)n,0);
+#else
+            r->integer=recv(fd,a[1].data,n,0);
+#endif
+            a[1].size=r->integer<0?0:(size_t)r->integer;
+        }
     }else if(!strncmp(suffix,"bind_",5)||!strncmp(suffix,"connect_",8)) {
         int family=strstr(suffix,"ipv6")?AF_INET6:AF_INET;const char *ip=string_arg(&a[1]);int binding=!strncmp(suffix,"bind_",5);
-        struct sockaddr_storage address;socklen_t size;memset(&address,0,sizeof(address));
+        struct sockaddr_storage address;cm_socklen size;memset(&address,0,sizeof(address));
         if(a[2].integer<0||a[2].integer>65535)return fail(error,capacity,"socket port must be between 0 and 65535");
-        if(family==AF_INET6){struct sockaddr_in6 *p=(struct sockaddr_in6 *)&address;p->sin6_family=AF_INET6;p->sin6_port=htons((uint16_t)a[2].integer);rc=!*ip?1:inet_pton(AF_INET6,ip,&p->sin6_addr);size=sizeof(*p);}
-        else {struct sockaddr_in *p=(struct sockaddr_in *)&address;p->sin_family=AF_INET;p->sin_port=htons((uint16_t)a[2].integer);rc=!*ip?1:inet_pton(AF_INET,ip,&p->sin_addr);size=sizeof(*p);}
-        if(rc!=1){context->last_error=rc==0?EINVAL:errno;r->integer=-1;return 1;}
+        if(family==AF_INET6){struct sockaddr_in6 *p=(struct sockaddr_in6 *)&address;p->sin6_family=AF_INET6;p->sin6_port=htons((uint16_t)a[2].integer);rc=!*ip?1:cm_socket_parse(AF_INET6,ip,&p->sin6_addr);size=sizeof(*p);}
+        else {struct sockaddr_in *p=(struct sockaddr_in *)&address;p->sin_family=AF_INET;p->sin_port=htons((uint16_t)a[2].integer);rc=!*ip?1:cm_socket_parse(AF_INET,ip,&p->sin_addr);size=sizeof(*p);}
+        if(rc!=1){
+#if defined(_WIN32)
+            context->last_error=rc==0?WSAEINVAL:cm_socket_error();
+#else
+            context->last_error=rc==0?EINVAL:cm_socket_error();
+#endif
+            r->integer=-1;return 1;
+        }
         r->integer=binding?bind(fd,(struct sockaddr *)&address,size):connect(fd,(struct sockaddr *)&address,size);
     }else if(!strcmp(suffix,"listen")) {
         if(a[1].integer<0||a[1].integer>INT_MAX)return fail(error,capacity,"socket backlog is outside Int32 range");
         r->integer=listen(fd,(int)a[1].integer);
     }else if(!strcmp(suffix,"accept")) {
-        int accepted=accept(fd,NULL,NULL);resource *child;
-        if(accepted<0){context->last_error=errno;r->integer=-1;return 1;}
-        if(fcntl(accepted,F_SETFD,FD_CLOEXEC)<0){context->last_error=errno;close(accepted);r->integer=-1;return 1;}
-#ifdef SO_NOSIGPIPE
-        {int one=1;setsockopt(accepted,SOL_SOCKET,SO_NOSIGPIPE,&one,sizeof(one));}
-#endif
-        child=allocate_handle(context,R_SOCKET,error,capacity);if(!child){close(accepted);return 0;}child->object.socket=accepted;r->integer=child->id;
+        cm_socket accepted=accept(fd,NULL,NULL);
+        if(accepted==CM_INVALID_SOCKET){context->last_error=cm_socket_error();r->integer=-1;return 1;}
+        return socket_adopt(context,accepted,r,error,capacity);
     }else if(!strcmp(suffix,"local_port")) {
-        struct sockaddr_storage address;socklen_t size=sizeof(address);rc=getsockname(fd,(struct sockaddr *)&address,&size);
+        struct sockaddr_storage address;cm_socklen size=sizeof(address);rc=getsockname(fd,(struct sockaddr *)&address,&size);
         if(rc<0)r->integer=-1;else if(address.ss_family==AF_INET)r->integer=ntohs(((struct sockaddr_in *)&address)->sin_port);else if(address.ss_family==AF_INET6)r->integer=ntohs(((struct sockaddr_in6 *)&address)->sin6_port);else return fail(error,capacity,"socket has an unsupported address family");
     }else if(!strcmp(suffix,"set_nonblocking")) {
+#if defined(_WIN32)
+        u_long enabled=a[1].integer?1:0;r->integer=ioctlsocket(fd,FIONBIO,&enabled);
+#else
         int flags=fcntl(fd,F_GETFL,0);r->integer=flags<0?-1:fcntl(fd,F_SETFL,a[1].integer?flags|O_NONBLOCK:flags&~O_NONBLOCK);
+#endif
     }else if(!strcmp(suffix,"set_timeout_ms")) {
-        struct timeval duration;
         if(a[1].integer<0||a[1].integer>INT32_MAX)return fail(error,capacity,"socket timeout is outside the supported range");
+#if defined(_WIN32)
+        DWORD duration=(DWORD)a[1].integer;
+        r->integer=setsockopt(fd,SOL_SOCKET,SO_RCVTIMEO,(const char *)&duration,sizeof(duration));
+        if(!r->integer)r->integer=setsockopt(fd,SOL_SOCKET,SO_SNDTIMEO,(const char *)&duration,sizeof(duration));
+#else
+        struct timeval duration;
         duration.tv_sec=(time_t)(a[1].integer/1000);duration.tv_usec=(suseconds_t)((a[1].integer%1000)*1000);
         r->integer=setsockopt(fd,SOL_SOCKET,SO_RCVTIMEO,&duration,sizeof(duration));
         if(!r->integer)r->integer=setsockopt(fd,SOL_SOCKET,SO_SNDTIMEO,&duration,sizeof(duration));
-    }else return fail(error,capacity,"unknown network host service");
-    if(r->integer<0)context->last_error=errno;
-    return 1;
 #endif
+    }else return fail(error,capacity,"unknown network host service");
+    if(r->integer<0)context->last_error=cm_socket_error();
+    return 1;
 }
 static int locks_call(cm_host_context *context,const char *suffix,cm_host_value *a,cm_host_value *r,char *error,size_t capacity) {
 #if defined(_WIN32)
@@ -1317,7 +1407,20 @@ int cm_host_call(cm_host_context *context,const char *operation,cm_host_value *a
 #endif
         return 1;
     }
-    if(!strcmp(suffix,"error_message")){int ok;const char *s=strerror((int)arguments[0].integer);ok=string_result(result,s,strlen(s),error,error_capacity);result->managed_owned=0;return ok;}
+    if(!strcmp(suffix,"error_message")){
+        int ok;const char *s;
+#if defined(_WIN32)
+        char message[256];
+        int code=(int)arguments[0].integer;
+        if(code>=WSABASEERR&&code<12000){
+            DWORD length=FormatMessageA(FORMAT_MESSAGE_FROM_SYSTEM|FORMAT_MESSAGE_IGNORE_INSERTS,NULL,(DWORD)code,0,message,sizeof(message),NULL);
+            if(length){while(length&&(message[length-1]=='\r'||message[length-1]=='\n'))message[--length]=0;}
+            else snprintf(message,sizeof(message),"Winsock error %d",code);
+            s=message;
+        }else
+#endif
+        s=strerror((int)arguments[0].integer);ok=string_result(result,s,strlen(s),error,error_capacity);result->managed_owned=0;return ok;
+    }
     if(!strncmp(suffix,"io_",3)||!strncmp(suffix,"stdio_",6))return io_call(context,operation,arguments,count,result,error,error_capacity);
     if(!strncmp(suffix,"file_",5))return file_call(context,suffix+5,arguments,result,error,error_capacity);
     if(!strncmp(suffix,"filesystem_",11))return filesystem_call(context,suffix+11,arguments,result,error,error_capacity);

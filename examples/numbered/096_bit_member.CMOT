@@ -1,21 +1,35 @@
 #####CMotive
 Plugin Sys::Stdio
-
-Class
-BitBox
+// Explicit portable packed-bit representation: left=bits 0..2, middle=3..6,
+// right=bit 7. Setters reject out-of-range values without changing storage.
+Class BitBox
 {
-    Public
-    {
-        packed : Uchar { 3:left, 4:middle, 1:right } = 0xC5;
+    Private { packed:Uchar=0xC5; }
+    Public {
+        Uchar Raw(){Return packed;}
+        I32 Left(){Return ((I32)packed)&7;}
+        I32 Middle(){Return (((I32)packed)>>3)&15;}
+        I32 Right(){Return (((I32)packed)>>7)&1;}
+        I32 SetRaw value:I32(){If(value<0 || value>255){Return 0;} packed=(Uchar)value; Return 1;}
+        I32 SetLeft value:I32(){If(value<0 || value>7){Return 0;} packed=(Uchar)((((I32)packed)&248)|value); Return 1;}
+        I32 SetMiddle value:I32(){If(value<0 || value>15){Return 0;} packed=(Uchar)((((I32)packed)&135)|(value<<3)); Return 1;}
+        I32 SetRight value:I32(){If(value<0 || value>1){Return 0;} packed=(Uchar)((((I32)packed)&127)|(value<<7)); Return 1;}
     }
 };
-
-I32
-main
-()
+I32 main()
 {
+    item:BitBox;
+    If(item.Raw()!=197 || item.Left()!=5 || item.Middle()!=8 || item.Right()!=1){Return 1;}
+    i:I32=0;
+    While(i<256){
+        If(item.SetRaw(i)!=1 || item.Left()!=(i&7) || item.Middle()!=((i>>3)&15) || item.Right()!=((i>>7)&1)){Return 2;}
+        If(item.SetLeft(3)!=1 || item.Raw()!=((i&248)|3)){Return 3;}
+        If(item.SetMiddle(9)!=1 || item.Raw()!=((i&128)|75)){Return 4;}
+        If(item.SetRight(0)!=1 || item.Raw()!=75){Return 5;}
+        If(item.SetLeft(8)!=0 || item.SetMiddle(-1)!=0 || item.SetRight(2)!=0 || item.SetRaw(256)!=0 || item.Raw()!=75){Return 6;}
+        i++;
+    }
     cout.expect("%s\n").write("CMOTIVE_EX096_BIT_MEMBER");
-    item : BitBox;
     Return 0;
 }
 #####CMotive-End

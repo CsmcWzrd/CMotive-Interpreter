@@ -201,6 +201,10 @@ mutually dependent modules are diagnosed. Recursion within a module is allowed.
 Running any library archive, for example `CMotive stdlib/Sys.exz`, displays a
 warning and exits nonzero before loading library code. Native CMotive objects,
 shared libraries, native linker options and `NativeInclude` are rejected.
+P2-156 accepts `Extern` on body-defined, ordinary package-scope interpreted
+functions only (not the entry point, methods, or native foreign declarations).
+Normal interpreted package/EXZ linkage and signature checking apply; the
+decorator does not enable native ABI linkage or loading of external symbols.
 
 ## EXZ archive contract
 

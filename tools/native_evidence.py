@@ -666,10 +666,12 @@ def phase2_test_inputs(root):
 def windows_layout_inputs(root):
     """Checked-in build entry points and Windows layout; never retain local SDK manifests."""
     root = Path(root)
-    names = ("CMotive-Interpreter.sln", "build-windows.bat", "build-unix.bash", "BUILDING.md",
+    names = ("CMotive-Interpreter.sln", "build-windows.bat", "build-windows-portable-binary80.bat", "build-unix.bash", "BUILDING.md",
              "windows/CMotive-Interpreter.vcxproj",
              "windows/CMotive-Interpreter.vcxproj.filters", "windows/README.md",
-             "windows/sdk/SDK.template.json", "windows/sdk/.gitignore")
+             "windows/sdk/SDK.template.json", "windows/sdk/.gitignore",
+             "windows/runtime/initialize-runtime.bat", "windows/runtime/run-sample.bat",
+             "windows/runtime/test-numbered-examples.bat")
     return [root / name for name in names]
 
 

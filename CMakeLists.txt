@@ -260,6 +260,14 @@ add_dependencies(CMotiveBCC cmotive_tool_images)
 install(TARGETS CMotive CMotiveBCC RUNTIME DESTINATION bin)
 install(FILES ${CMOTIVE_TOOL_IMAGES} DESTINATION libexec)
 if(WIN32)
+    # A single checked-in initializer is shipped by every Windows install/
+    # binary packager. The image generator is target-native, not host PBC.
+    install(TARGETS build-tool-images RUNTIME DESTINATION bin)
+    install(FILES windows/runtime/initialize-runtime.bat
+                  windows/runtime/run-sample.bat
+                  windows/runtime/test-numbered-examples.bat DESTINATION .)
+    install(FILES examples/sample-example.CMOT examples/integer-literal-regression.CMOT DESTINATION examples)
+    install(FILES tests/run_numbered_examples.py DESTINATION tests)
     install(FILES "${PARROT_RUNTIME}" DESTINATION bin)
     if(CMOTIVE_LZMA_RUNTIME)
         install(FILES "${CMOTIVE_LZMA_RUNTIME}" DESTINATION bin)
@@ -336,6 +344,13 @@ if(CMOTIVE_ENABLE_TESTS)
         target_link_libraries(test_platform PRIVATE bcrypt shell32)
     endif()
     add_test(NAME platform COMMAND test_platform)
+    # Low-level OS sockets are part of the core profile; private protocol
+    # providers remain a separate, explicitly gated product profile.
+    add_executable(test_socket_host tests/test_socket_host.c)
+    target_link_libraries(test_socket_host PRIVATE cmotive_core)
+    cmotive_stage_runtime(test_socket_host)
+    add_test(NAME socket_host COMMAND test_socket_host)
+    set_tests_properties(socket_host PROPERTIES TIMEOUT 45)
     if(CMOTIVE_ENABLE_NETWORK AND NOT WIN32)
         add_executable(test_secure_transport_helpers tests/test_secure_transport_helpers.c)
         target_link_libraries(test_secure_transport_helpers PRIVATE cmotive_core)
@@ -344,6 +359,11 @@ if(CMOTIVE_ENABLE_TESTS)
     endif()
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)
+        if(WIN32)
+            add_test(NAME windows_initializer_lines COMMAND "${Python3_EXECUTABLE}"
+                "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_windows_initializer.py")
+            set_tests_properties(windows_initializer_lines PROPERTIES TIMEOUT 360)
+        endif()
         if(NOT CMAKE_CROSSCOMPILING AND NOT CMOTIVE_WINDOWS_COMPILE_ONLY)
             add_test(NAME numbered_examples COMMAND "${Python3_EXECUTABLE}"
                 "${CMAKE_CURRENT_SOURCE_DIR}/tests/run_numbered_examples.py"

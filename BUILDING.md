@@ -364,3 +364,13 @@ fallback is used. The finite precision and asymptotic truncation may fail
 closed on undecidable inputs. Replay:
 `python3 tests/generate_extended80_erfc.py --check`. Non-RNE and full-domain
 proof remain pending, as do `tgammal`, `lgammal` and native parity.
+
+
+### Windows P2-162 numbered-example compatibility candidate
+
+Use `build-windows-portable-binary80.bat` with the ordinary Windows options to
+explicitly select experimental exact portable binary80 instead of mapping
+Ldouble to binary64. Windows low-level Winsock TCP/UDP services are separate
+from the disabled private provider profile. Installed Windows runtime
+initialization scripts come from `windows/runtime/` and are tested by the
+native build driver. See `windows/README.md` for the complete procedure.

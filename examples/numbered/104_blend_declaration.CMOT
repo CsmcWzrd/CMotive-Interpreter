@@ -1,18 +1,48 @@
 #####CMotive
 Plugin Sys::Stdio
-
-Blend
+// A defined shared integer representation, not native union memory aliasing.
+// Val is the signed low 32-bit view; Big is the signed 64-bit view.
+Class BlendView
 {
-    Val : I32;
-    Big : I64;
+    Private { bits:U64=0; }
+    Public {
+        Void SetBig value:I64(){
+            If(value>=0){bits=(U64)value;}
+            Else {bits=18446744073709551615ULL-(U64)(-(value+1));}
+        }
+        I64 Big(){
+            If(bits<=9223372036854775807ULL){Return (I64)bits;}
+            Return -1-(I64)(18446744073709551615ULL-bits);
+        }
+        I32 Val(){
+            low:U64=bits&4294967295ULL;
+            If(low<=2147483647ULL){Return (I32)low;}
+            Return -1-(I32)(4294967295ULL-low);
+        }
+        Void SetVal value:I32(){
+            low:U64=0;
+            If(value>=0){low=(U64)value;}
+            Else {low=4294967295ULL-(U64)(-((I64)value+1));}
+            bits=(bits&18446744069414584320ULL)|low;
+        }
+    }
 };
-
-I32
-main
-()
+I32 main()
 {
+    view:BlendView;
+    view.SetBig(4294967338LL);
+    If(view.Val()!=42 || view.Big()!=4294967338LL){Return 1;}
+    view.SetVal(-1);
+    If(view.Val()!=-1 || view.Big()!=8589934591LL){Return 2;}
+    view.SetBig(-1);
+    If(view.Val()!=-1 || view.Big()!=-1){Return 3;}
+    view.SetVal(0);
+    If(view.Val()!=0 || view.Big()!=-4294967296LL){Return 4;}
+    view.SetBig(-9223372036854775807LL-1);
+    If(view.Val()!=0 || view.Big()!=(-9223372036854775807LL-1)){Return 5;}
+    view.SetVal(-2147483647-1);
+    If(view.Val()!=(-2147483647-1) || view.Big()!=(-9223372036854775807LL-1+2147483648LL)){Return 6;}
     cout.expect("%s\n").write("CMOTIVE_EX104_BLEND_DECLARATION");
-    value : I32 = 0;
     Return 0;
 }
 #####CMotive-End

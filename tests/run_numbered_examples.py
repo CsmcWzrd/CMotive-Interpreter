@@ -66,8 +66,16 @@ def main():
             if "upstream_path" in row:
                 raw = z.read(row["upstream_path"])
                 blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+                if (row["file"].startswith("030_") and path.read_bytes() !=
+                        b"#####CMotive\n" + raw.rstrip(b"\r\n") + b"\n#####CMotive-End\n"):
+                    raise RuntimeError("Extern example must retain exact envelope-only upstream source")
                 if sha(raw) != row["upstream_sha256"] or blob != row["git_blob"]:
                     raise RuntimeError("Upstream source hash mismatch: " + row["file"])
+    original_probes = manifest.get("original_compile_rejections", [])
+    by_file = {row["file"]: row for row in rows}
+    if ([int(row["file"][:3]) for row in original_probes] != [79, 89, 96, 104] or
+            any(row["file"] not in by_file or not row["diagnostic"] for row in original_probes)):
+        raise RuntimeError("Original unsupported-syntax probe inventory mismatch")
     for row in rows:
         if (row["expected"] not in ("run", "reject") or
                 (row["expected"] == "reject") != bool(row["diagnostic"])):
@@ -132,7 +140,40 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
         results = list(pool.map(one, rows))
     totals = {k: sum(r["status"] == k for r in results) for k in sorted({r["status"] for r in results})}
-    log = {"status_counts": totals, "compiler_sha256": file_sha(bcc), "vm_sha256": file_sha(vm),
+    # Independently compile pinned originals with only the interpreter envelope.
+    # These are negative language-boundary assertions, not numbered runnable examples.
+    original_results = []
+    with zipfile.ZipFile(archive) as z:
+        for probe in original_probes:
+            src_row = by_file[probe["file"]]
+            d = out / "original-syntax-rejections" / pathlib.Path(probe["file"]).stem
+            d.mkdir(parents=True)
+            src = d / probe["file"]
+            raw = z.read(src_row["upstream_path"])
+            src.write_bytes(b"#####CMotive\n" + raw.rstrip(b"\r\n") + b"\n#####CMotive-End\n")
+            image = d / "program.exz"
+            argv = [str(bcc), str(src), "-I", str(inc), "-I", str(headers), "-o", str(image)]
+            localenv = dict(env, HOME=str(d), USERPROFILE=str(d), TMPDIR=str(d), TEMP=str(d), TMP=str(d))
+            t = time.monotonic()
+            try:
+                result = subprocess.run(argv, cwd=d, env=localenv, stdin=subprocess.DEVNULL,
+                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=45)
+                code, stdout, stderr = result.returncode, result.stdout, result.stderr
+            except subprocess.TimeoutExpired as e:
+                code, stdout, stderr = None, e.stdout or b"", (e.stderr or b"") + b"\nTIMEOUT\n"
+            except OSError as e:
+                code, stdout, stderr = None, b"", str(e).encode("utf-8")
+            (d / "compile.stdout").write_bytes(stdout)
+            (d / "compile.stderr").write_bytes(stderr)
+            row = dict(probe, argv=argv, exit=code, seconds=round(time.monotonic()-t, 3),
+                       marked_sha256=file_sha(src), upstream_sha256=sha(raw),
+                       stdout_sha256=sha(stdout), stderr_sha256=sha(stderr),
+                       status=("EXPECTED_REJECTION" if code == 1 and not image.exists() and
+                               probe["diagnostic"].encode() in stderr else "UNEXPECTED_RESULT"))
+            (d / "receipt.json").write_text(json.dumps(row, indent=2)+"\n", encoding="utf-8")
+            original_results.append(row)
+    log = {"status_counts": totals, "original_syntax_probes": original_results,
+           "compiler_sha256": file_sha(bcc), "vm_sha256": file_sha(vm),
            "expectations_sha256": file_sha(manifest_path), "example_count": len(files), "results": results}
     (out / "summary.json").write_text(json.dumps(log, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(totals), flush=True)
@@ -141,7 +182,8 @@ def main():
             error = r["commands"][-1]
             print(r["example"], r["status"], (error["stderr"] or error["stdout"]).strip().splitlines()[:2])
     return int(totals.get("PASS", 0) != sum(r["expected"] == "run" for r in rows) or
-               totals.get("EXPECTED_REJECTION", 0) != sum(r["expected"] == "reject" for r in rows))
+               totals.get("EXPECTED_REJECTION", 0) != sum(r["expected"] == "reject" for r in rows) or
+               any(r["status"] != "EXPECTED_REJECTION" for r in original_results))
 
 if __name__ == "__main__":
     raise SystemExit(main())

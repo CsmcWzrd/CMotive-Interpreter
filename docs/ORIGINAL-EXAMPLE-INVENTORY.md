@@ -2,7 +2,7 @@
 
 **This is a check-only inventory, not an execution or full-language-parity result.**
 
-The run checked all **165** supplied example source/header bodies. **152** were accepted by `--check`; **13** were rejected. No example was executed.
+Historical inventory (pre-P2-156; see the current numbered corpus for new Extern support). The run checked all **165** supplied example source/header bodies. **152** were accepted by `--check`; **13** were rejected. No example was executed.
 
 ## Method and scope
 
